@@ -126,13 +126,13 @@
   <text x="64" y="637" font-size="16" font-weight="700" fill="#334155">维度</text>
   <text x="224" y="637" font-size="16" font-weight="700" fill="#334155">短期记忆</text>
   <text x="596" y="637" font-size="16" font-weight="700" fill="#334155">长期记忆</text>
-  <line x1="208" y1="616" x2="208" y2="756" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="580" y1="616" x2="580" y2="756" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="208" y1="616" x2="208" y2="758" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="580" y1="616" x2="580" y2="758" stroke="#CBD5E1" stroke-width="1.2"/>
   <line x1="48" y1="646" x2="1052" y2="646" stroke="#CBD5E1" stroke-width="1.2"/>
   <line x1="48" y1="674" x2="1052" y2="674" stroke="#E2E8F0" stroke-width="1"/>
   <line x1="48" y1="702" x2="1052" y2="702" stroke="#E2E8F0" stroke-width="1"/>
   <line x1="48" y1="730" x2="1052" y2="730" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="48" y="616" width="1004" height="140" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="48" y="616" width="1004" height="142" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="64" y="668" font-size="16" font-weight="700" fill="#475569">载体</text>
   <text x="224" y="668" font-size="16" fill="#334155">消息列表（thread 内）</text>
   <text x="596" y="668" font-size="16" fill="#334155">Store 键值（跨 thread）</text>
