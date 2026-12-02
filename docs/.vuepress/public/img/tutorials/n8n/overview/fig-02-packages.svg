@@ -63,9 +63,9 @@
   <text x="348" y="443" font-size="16" fill="#475569" text-anchor="middle">依赖</text>
 
   <line x1="380" y1="260" x2="322" y2="400" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="351" y="318" font-size="16" fill="#475569" text-anchor="middle">仅依赖类型</text>
+  <text x="392" y="300" font-size="16" fill="#475569">仅依赖类型</text>
 
-  <line x1="720" y1="252" x2="682" y2="356" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="720" y1="252" x2="620" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
   <text x="720" y="300" font-size="16" fill="#475569">依赖</text>
 
   <line x1="720" y1="455" x2="662" y2="455" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>

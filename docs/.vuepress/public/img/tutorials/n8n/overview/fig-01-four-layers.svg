@@ -45,7 +45,7 @@
   <text x="140" y="622" font-size="22" font-weight="700" fill="#FFFFFF">存储（DB · 二进制 · 可选 Redis）</text>
   <text x="140" y="656" font-size="16" fill="#E2E8F0">SQLite / Postgres · 文件系统 / S3 · Redis（队列模式）</text>
 
-  <rect x="30" y="716" width="1060" height="150" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="30" y="716" width="1060" height="150" rx="10" fill="#F1F5F9" stroke="#EA580C" stroke-width="2"/>
   <text x="50" y="748" font-size="17" font-weight="700" fill="#EA580C">单机模式：控制面与数据面同进程</text>
   <text x="50" y="780" font-size="16" fill="#475569">同一个 Node 进程同时服务「登录 / 保存 / Webhook」和「执行引擎」。</text>
   <text x="50" y="808" font-size="16" fill="#475569">死循环、超大文件解析、无超时 HTTP 请求都会占住事件循环，拖慢整个实例。</text>
