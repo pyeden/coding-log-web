@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 810" width="1100" height="810" role="img" aria-label="埋点与追踪后端示意图：顶部三个环境变量分别是总开关、API key 与项目名；中部从调用点传入 run_name、tags、metadata，经采样、脱敏、落库进入追踪后端，再到看板筛选与告警；底部两张卡片分别是 PII 三层处理与按价值采样的规则">
+  <title>埋点与后端：从一次调用到一块看板</title>
+  <desc>顶部三个环境变量是 LANGCHAIN_TRACING_V2 总开关、LANGSMITH_API_KEY 密钥、LANGCHAIN_PROJECT 项目名，三者缺一不可，项目名要带环境后缀。中部左侧是调用点，chain.invoke 通过 config 传入 run_name、tags 与 metadata；箭头进入追踪后端，依次经过采样、脱敏、落库；再进入看板，按 tags 筛选、按 run_name 聚合、看延迟错误率成本并触发告警。底部左侧卡片讲 PII 三层处理：入口掩码、字段白名单、区域驻留与保留期；右侧卡片讲采样按价值分：错误与慢请求全采、正常流量百分之五到十、dev 与 prod 分项目、保留输入版本号以便复现。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="810" fill="#FFFFFF"/>
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ar2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="46" font-size="30" font-weight="700" fill="#0F172A">埋点与后端：从一次调用到一块看板</text>
+  <text x="48" y="76" font-size="16" fill="#475569">先用环境变量打开开关，再用 run_name / tags / metadata 决定「以后怎么查」</text>
+
+  <text x="48" y="112" font-size="22" font-weight="700" fill="#0F172A">① 三个环境变量：缺一个，链路就断</text>
+
+  <rect x="48" y="130" width="300" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="198" y="165" font-size="16" fill="#1E3A8A" text-anchor="middle" class="mono">LANGCHAIN_TRACING_V2=true</text>
+  <text x="198" y="210" font-size="16" fill="#475569" text-anchor="middle">总开关；旧变量名仍然可用</text>
+
+  <rect x="376" y="130" width="300" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="526" y="165" font-size="16" fill="#1E3A8A" text-anchor="middle" class="mono">LANGSMITH_API_KEY=lsv2_***</text>
+  <text x="526" y="210" font-size="16" fill="#475569" text-anchor="middle">密钥只放服务端环境变量</text>
+
+  <rect x="704" y="130" width="300" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="854" y="165" font-size="16" fill="#1E3A8A" text-anchor="middle" class="mono">LANGCHAIN_PROJECT=prod-faq</text>
+  <text x="854" y="210" font-size="16" fill="#475569" text-anchor="middle">项目名带环境：dev 与 prod 分开</text>
+
+  <text x="48" y="240" font-size="16" fill="#64748B">缺 key 只能走本地回调；缺项目名，测试流量会倒进生产面板，排查时找不到重点。</text>
+
+  <text x="48" y="276" font-size="22" font-weight="700" fill="#0F172A">② 一次调用的数据流：标签进来，面板才查得动</text>
+
+  <rect x="48" y="294" width="300" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="322" font-size="18" font-weight="700" fill="#334155">调用点</text>
+  <text x="64" y="352" font-size="16" fill="#0F172A" class="mono">chain.invoke(q, config={</text>
+  <text x="64" y="374" font-size="16" fill="#2563EB" class="mono">"run_name": "rag-answer",</text>
+  <text x="64" y="396" font-size="16" fill="#2563EB" class="mono">"tags": ["prod", "faq"],</text>
+  <text x="64" y="418" font-size="16" fill="#2563EB" class="mono">"metadata": {"tier": "pro"}</text>
+  <text x="64" y="440" font-size="16" fill="#0F172A" class="mono">})</text>
+  <text x="64" y="462" font-size="16" fill="#64748B">run_name 决定看板里的名字</text>
+
+  <line x1="352" y1="382" x2="372" y2="382" stroke="#475569" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <rect x="376" y="294" width="398" height="176" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="392" y="322" font-size="18" font-weight="700" fill="#1E3A8A">追踪后端</text>
+  <rect x="392" y="338" width="100" height="54" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="442" y="371" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">采样</text>
+  <line x1="496" y1="365" x2="516" y2="365" stroke="#2563EB" stroke-width="2" marker-end="url(#ar2b)"/>
+  <rect x="520" y="338" width="100" height="54" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="570" y="371" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">脱敏</text>
+  <line x1="624" y1="365" x2="644" y2="365" stroke="#2563EB" stroke-width="2" marker-end="url(#ar2b)"/>
+  <rect x="648" y="338" width="100" height="54" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="698" y="371" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">落库</text>
+  <text x="392" y="424" font-size="16" fill="#334155">采样在入口决定，脱敏在落库前做</text>
+  <text x="392" y="448" font-size="16" fill="#334155">保留期按合规要求设定</text>
+
+  <line x1="778" y1="382" x2="796" y2="382" stroke="#475569" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <rect x="800" y="294" width="252" height="176" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="816" y="322" font-size="18" font-weight="700" fill="#065F46">看板与告警</text>
+  <text x="816" y="354" font-size="16" fill="#334155">按 tags 筛选请求</text>
+  <text x="816" y="382" font-size="16" fill="#334155">按 run_name 聚合</text>
+  <text x="816" y="410" font-size="16" fill="#334155">延迟 / 错误率 / 成本</text>
+  <text x="816" y="438" font-size="16" fill="#334155">超阈值触发告警</text>
+
+  <rect x="48" y="490" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="70" y="503" font-size="16" fill="#475569">蓝色 = 可配置项</text>
+  <rect x="210" y="490" width="14" height="14" rx="3" fill="#D1FAE5" stroke="#059669"/>
+  <text x="232" y="503" font-size="16" fill="#475569">绿色 = 观测产物</text>
+  <rect x="374" y="490" width="14" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="396" y="503" font-size="16" fill="#475569">橙色 = 风险与约束</text>
+
+  <text x="48" y="540" font-size="22" font-weight="700" fill="#0F172A">③ 两条默认规则：PII 先脱敏，采样先想清</text>
+
+  <rect x="48" y="558" width="490" height="196" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="64" y="588" font-size="18" font-weight="700" fill="#9A3412">PII：三层处理，缺一层都算泄露</text>
+  <text x="64" y="620" font-size="16" fill="#0F172A">1. 入口掩码：手机号、证件号 → 138****5678</text>
+  <text x="64" y="650" font-size="16" fill="#0F172A">2. 字段白名单：只记 question 与 answer</text>
+  <text x="64" y="680" font-size="16" fill="#0F172A">3. 驻留与保留：区域存储、30 天清理</text>
+  <text x="64" y="720" font-size="16" fill="#9A3412">脱敏要在进第三方之前完成，不是导出时再补</text>
+
+  <rect x="562" y="558" width="490" height="196" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="578" y="588" font-size="18" font-weight="700" fill="#1E3A8A">采样：按价值分，不是按比例分</text>
+  <text x="578" y="620" font-size="16" fill="#0F172A">错误与慢请求：100% 采样，宁可多存</text>
+  <text x="578" y="650" font-size="16" fill="#0F172A">正常流量：5% 到 10%，控制成本</text>
+  <text x="578" y="680" font-size="16" fill="#0F172A">dev 与 prod 分项目，互不淹没</text>
+  <text x="578" y="710" font-size="16" fill="#0F172A">保留输入版本号，采样也要能复现</text>
+
+  <text x="48" y="786" font-size="16" fill="#64748B">先决定记什么，再决定记多少；两件事都在入口做，事后补救通常来不及。</text>
+</svg>

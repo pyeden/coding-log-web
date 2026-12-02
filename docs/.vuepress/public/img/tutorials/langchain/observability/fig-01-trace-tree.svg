@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" role="img" aria-label="一次 RAG 请求的 trace 树：根节点 rag-answer 之下依次是 retriever、prompt、llm、parser 与 tool 五个子节点；每行标出输入输出、耗时、token 与排查角色；下方堆叠条显示 LLM 占总耗时 88%，再下方是三步排查顺序：先看根节点、再看 LLM、最后看 Retriever">
+  <title>一次 RAG 请求的 trace 树：每层的输入输出、耗时与 token</title>
+  <desc>根节点 rag-answer 记录整条链的问题与回答，总耗时 1840 毫秒、token 2194。五个子节点分别是：retriever 用 query 召回 3 篇文档、耗时 120 毫秒；prompt 把 3 篇文档与模板变量组装成 12 条消息、耗时 8 毫秒、输入 1984 token；llm 生成 210 token 文本、耗时 1620 毫秒，是成本与延迟的主要来源；parser 把原始文本解析成 answer 与 cites、耗时 6 毫秒；tool 查询订单状态、耗时 92 毫秒，只在 Agent 分支出现。下方堆叠条按耗时比例画出各段，LLM 占 88%。底部三张卡片给出排查顺序：先看根节点判断是否整体异常，再看 LLM 的首字延迟与 token 结构，最后看 Retriever 的命中文档与排序。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="840" fill="#FFFFFF"/>
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="46" font-size="30" font-weight="700" fill="#0F172A">一次 RAG 请求的 trace 树</text>
+  <text x="48" y="76" font-size="16" fill="#475569">树回答「慢在哪、错在哪」；同一层里对比输入与输出，比盯总耗时有用得多</text>
+
+  <text x="48" y="112" font-size="22" font-weight="700" fill="#0F172A">① 六个节点，六种证据</text>
+
+  <rect x="48" y="126" width="1004" height="486" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.6"/>
+
+  <text x="142" y="158" font-size="16" fill="#64748B">run 名称 · 类型</text>
+  <text x="430" y="158" font-size="16" fill="#64748B">输入 → 输出</text>
+  <text x="742" y="158" font-size="16" fill="#64748B">耗时</text>
+  <text x="846" y="158" font-size="16" fill="#64748B">token</text>
+  <text x="946" y="158" font-size="16" fill="#64748B">角色</text>
+
+  <!-- root -->
+  <rect x="90" y="168" width="310" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="104" y="196" font-size="18" font-weight="700" fill="#1E3A8A">rag-answer</text>
+  <text x="386" y="195" font-size="15" fill="#1D4ED8" text-anchor="end" class="mono">chain</text>
+  <text x="430" y="187" font-size="16" fill="#0F172A">「退款多久到账？」</text>
+  <text x="430" y="206" font-size="16" fill="#475569">→ 回答正文 + 引用列表</text>
+  <text x="742" y="196" font-size="16" fill="#0F172A">1840 ms</text>
+  <text x="846" y="196" font-size="16" fill="#0F172A">2194</text>
+  <rect x="946" y="177" width="98" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="995" y="195" font-size="16" fill="#1D4ED8" text-anchor="middle">全局</text>
+
+  <!-- connectors -->
+  <line x1="110" y1="212" x2="110" y2="470" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="110" y1="246" x2="140" y2="246" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="110" y1="302" x2="140" y2="302" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="110" y1="358" x2="140" y2="358" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="110" y1="414" x2="140" y2="414" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="110" y1="470" x2="140" y2="470" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <!-- retriever -->
+  <rect x="140" y="224" width="310" height="44" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="154" y="252" font-size="18" font-weight="700" fill="#065F46">retriever</text>
+  <text x="436" y="251" font-size="15" fill="#047857" text-anchor="end" class="mono">retriever</text>
+  <text x="466" y="243" font-size="16" fill="#0F172A">query</text>
+  <text x="466" y="262" font-size="16" fill="#475569">→ 3 篇 · top1 0.82</text>
+  <text x="742" y="252" font-size="16" fill="#0F172A">120 ms</text>
+  <text x="846" y="252" font-size="16" fill="#64748B">—</text>
+  <rect x="946" y="233" width="98" height="26" rx="13" fill="#D1FAE5"/>
+  <text x="995" y="251" font-size="16" fill="#047857" text-anchor="middle">召回</text>
+
+  <!-- prompt -->
+  <rect x="140" y="280" width="310" height="44" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+  <text x="154" y="308" font-size="18" font-weight="700" fill="#1E293B">prompt</text>
+  <text x="436" y="307" font-size="15" fill="#475569" text-anchor="end" class="mono">chain</text>
+  <text x="466" y="299" font-size="16" fill="#0F172A">3 篇 + 模板变量</text>
+  <text x="466" y="318" font-size="16" fill="#475569">→ 12 条 messages</text>
+  <text x="742" y="308" font-size="16" fill="#0F172A">8 ms</text>
+  <text x="846" y="308" font-size="16" fill="#0F172A">1984 in</text>
+  <rect x="946" y="289" width="98" height="26" rx="13" fill="#E2E8F0"/>
+  <text x="995" y="307" font-size="16" fill="#334155" text-anchor="middle">组装</text>
+
+  <!-- llm -->
+  <rect x="140" y="336" width="310" height="44" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="154" y="364" font-size="18" font-weight="700" fill="#9A3412">llm</text>
+  <text x="436" y="363" font-size="15" fill="#C2410C" text-anchor="end" class="mono">llm</text>
+  <text x="466" y="355" font-size="16" fill="#0F172A">messages</text>
+  <text x="466" y="374" font-size="16" fill="#475569">→ 210 token 文本</text>
+  <text x="742" y="364" font-size="16" font-weight="700" fill="#9A3412">1620 ms</text>
+  <text x="846" y="364" font-size="16" fill="#0F172A">1984/210</text>
+  <rect x="946" y="345" width="98" height="26" rx="13" fill="#FFEDD5"/>
+  <text x="995" y="363" font-size="16" fill="#C2410C" text-anchor="middle">成本</text>
+
+  <!-- parser -->
+  <rect x="140" y="392" width="310" height="44" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+  <text x="154" y="420" font-size="18" font-weight="700" fill="#1E293B">parser</text>
+  <text x="436" y="419" font-size="15" fill="#475569" text-anchor="end" class="mono">chain</text>
+  <text x="466" y="411" font-size="16" fill="#0F172A">原始文本</text>
+  <text x="466" y="430" font-size="16" fill="#475569">→ answer + cites</text>
+  <text x="742" y="420" font-size="16" fill="#0F172A">6 ms</text>
+  <text x="846" y="420" font-size="16" fill="#64748B">—</text>
+  <rect x="946" y="401" width="98" height="26" rx="13" fill="#E2E8F0"/>
+  <text x="995" y="419" font-size="16" fill="#334155" text-anchor="middle">格式</text>
+
+  <!-- tool -->
+  <rect x="140" y="448" width="310" height="44" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="154" y="476" font-size="18" font-weight="700" fill="#334155">tool</text>
+  <text x="436" y="475" font-size="15" fill="#64748B" text-anchor="end" class="mono">tool</text>
+  <text x="466" y="467" font-size="16" fill="#0F172A">order_id</text>
+  <text x="466" y="486" font-size="16" fill="#475569">→ 状态 JSON</text>
+  <text x="742" y="476" font-size="16" fill="#0F172A">92 ms</text>
+  <text x="846" y="476" font-size="16" fill="#64748B">—</text>
+  <rect x="946" y="457" width="98" height="26" rx="13" fill="#E2E8F0"/>
+  <text x="995" y="475" font-size="16" fill="#334155" text-anchor="middle">外部</text>
+
+  <text x="466" y="512" font-size="16" fill="#64748B">虚线：只有走 Agent 分支才会出现这个节点</text>
+
+  <!-- latency bar -->
+  <text x="90" y="546" font-size="16" font-weight="700" fill="#334155">总耗时分布（≈1846 ms）：LLM 一段就占了 88%</text>
+  <rect x="90" y="556" width="900" height="26" rx="6" fill="#E2E8F0"/>
+  <rect x="90" y="556" width="790" height="26" rx="6" fill="#EA580C"/>
+  <rect x="880" y="556" width="58" height="26" fill="#059669"/>
+  <rect x="938" y="556" width="45" height="26" fill="#475569"/>
+  <rect x="983" y="556" width="7" height="26" fill="#94A3B8"/>
+  <text x="470" y="575" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">LLM 1620 ms · 88%</text>
+  <text x="90" y="606" font-size="16" fill="#475569">LLM 1620 · Retriever 120 · Tool 92 · Prompt 8 · Parser 6（ms）</text>
+
+  <text x="48" y="648" font-size="22" font-weight="700" fill="#0F172A">② 三步排查顺序：先全局，再成本，最后检索</text>
+
+  <rect x="48" y="666" width="300" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <circle cx="76" cy="694" r="14" fill="#2563EB"/>
+  <text x="76" y="700" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="100" y="700" font-size="18" font-weight="700" fill="#1E3A8A">先看根节点</text>
+  <text x="68" y="730" font-size="16" fill="#334155">总耗时、总 token 是否超预算？</text>
+  <text x="68" y="756" font-size="16" fill="#334155">异常是普遍现象还是个例？</text>
+
+  <rect x="376" y="666" width="300" height="118" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+  <circle cx="404" cy="694" r="14" fill="#EA580C"/>
+  <text x="404" y="700" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="428" y="700" font-size="18" font-weight="700" fill="#9A3412">再看 LLM</text>
+  <text x="396" y="730" font-size="16" fill="#334155">首字慢 → 排队、网络或重试</text>
+  <text x="396" y="756" font-size="16" fill="#334155">输入膨胀 → 上下文没裁剪</text>
+
+  <rect x="704" y="666" width="300" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <circle cx="732" cy="694" r="14" fill="#059669"/>
+  <text x="732" y="700" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="756" y="700" font-size="18" font-weight="700" fill="#065F46">最后看 Retriever</text>
+  <text x="724" y="730" font-size="16" fill="#334155">top-k 里到底有没有答案？</text>
+  <text x="724" y="756" font-size="16" fill="#334155">正确文档被排序挤出去了吗？</text>
+
+  <text x="48" y="814" font-size="16" fill="#475569">顺序的意义：先排除全局异常，再定位成本大头，最后才怀疑检索质量。反过来查，容易在错误的一层耗掉半天。</text>
+</svg>

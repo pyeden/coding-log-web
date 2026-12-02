@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 830" width="1100" height="830" role="img" aria-label="评测闭环示意图：固定数据集、评估器、跑实验、对比基线四步横向排列；对比结果进入决策框，达标则灰度发布、不达标则回滚并保留旧版；线上失败样本沿橙色虚线回流到数据集；底部是回归门禁的四项条件">
+  <title>评测闭环：固定数据集、评估器、实验、决策与回流</title>
+  <desc>横向四步是固定数据集、评估器、跑实验、对比基线；对比框下标注基线版本与分数，强调同一份数据与同一套评估器才可比。箭头向下进入决策：达标才发布。左侧结果是不达标则回滚并保留旧版，右侧结果是达标则小流量灰度。橙色虚线从灰度框出发，经画布右侧回到数据集，表示线上失败样本回流、新增用例。底部橙框是回归门禁：exact 不降、contains 不低于基线两个点、P95 延迟涨幅不超过百分之十、成本涨幅不超过百分之二十，任一项不达标即阻断发布。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="830" fill="#FFFFFF"/>
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ar3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="46" font-size="30" font-weight="700" fill="#0F172A">评测闭环：把「感觉变好了」变成数</text>
+  <text x="48" y="76" font-size="16" fill="#475569">同一份数据 + 同一套评估器 = 可比；门禁把「质量」从个人习惯变成流程约束</text>
+
+  <text x="48" y="112" font-size="22" font-weight="700" fill="#0F172A">① 四步闭环，缺一步就退化成猜</text>
+
+  <rect x="48" y="140" width="222" height="112" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="66" y="172" font-size="18" font-weight="700" fill="#1E3A8A">固定数据集</text>
+  <text x="66" y="200" font-size="16" fill="#334155">20 条真实问题</text>
+  <text x="66" y="226" font-size="16" fill="#334155">含拒答与多条件</text>
+
+  <line x1="274" y1="196" x2="300" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <rect x="306" y="140" width="222" height="112" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="324" y="172" font-size="18" font-weight="700" fill="#065F46">评估器</text>
+  <text x="324" y="200" font-size="16" fill="#334155" class="mono">exact / contains</text>
+  <text x="324" y="226" font-size="16" fill="#334155">必要时加模型分</text>
+
+  <line x1="532" y1="196" x2="558" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <rect x="564" y="140" width="222" height="112" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="582" y="172" font-size="18" font-weight="700" fill="#1E3A8A">跑实验</text>
+  <text x="582" y="200" font-size="16" fill="#334155" class="mono">prompt-v3</text>
+  <text x="582" y="226" font-size="16" fill="#334155">记录版本与参数</text>
+
+  <line x1="790" y1="196" x2="816" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <rect x="822" y="140" width="222" height="112" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="840" y="172" font-size="18" font-weight="700" fill="#9A3412">对比基线</text>
+  <text x="840" y="200" font-size="16" fill="#334155">分数 / 成本 / 延迟</text>
+  <text x="840" y="226" font-size="16" fill="#334155">同一套评估器</text>
+
+  <rect x="810" y="262" width="246" height="30" rx="15" fill="#FFEDD5"/>
+  <text x="933" y="283" font-size="16" fill="#9A3412" text-anchor="middle">基线 prompt-v2 = 0.72</text>
+
+  <text x="48" y="326" font-size="22" font-weight="700" fill="#0F172A">② 对比之后是决策：门禁决定发不发</text>
+
+  <path d="M933,296 V310 H700 V340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <rect x="490" y="344" width="420" height="80" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="700" y="376" font-size="18" font-weight="700" fill="#9A3412" text-anchor="middle">决策：达标才发布</text>
+  <text x="700" y="404" font-size="16" fill="#334155" text-anchor="middle">Δ 分数 ≥ +2 点，延迟涨幅 ≤ 10%</text>
+
+  <path d="M520,424 V446 H270 V466" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+  <path d="M880,424 V446 H830 V466" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+
+  <rect x="120" y="470" width="300" height="76" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="138" y="500" font-size="18" font-weight="700" fill="#334155">不达标：回滚</text>
+  <text x="138" y="526" font-size="16" fill="#475569">保留旧版，问题进数据集</text>
+
+  <rect x="680" y="470" width="300" height="76" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="698" y="500" font-size="18" font-weight="700" fill="#065F46">达标：灰度发布</text>
+  <text x="698" y="526" font-size="16" fill="#334155">先 5% 流量，盯错误率</text>
+
+  <path d="M830,546 V600 H1060 V120 H160 V136" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar3o)"/>
+  <text x="452" y="592" font-size="16" fill="#C2410C">失败样本回流 → 新增用例</text>
+
+  <text x="48" y="640" font-size="22" font-weight="700" fill="#0F172A">③ 门禁：把质量变成流程约束</text>
+
+  <rect x="48" y="658" width="1004" height="100" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="66" y="690" font-size="18" font-weight="700" fill="#9A3412">回归门禁（每次发版前必跑）</text>
+  <text x="66" y="718" font-size="16" fill="#334155">exact 不降 · contains 不低于基线 2 点 · P95 延迟涨幅 ≤ 10% · 成本涨幅 ≤ 20%</text>
+  <text x="66" y="744" font-size="16" fill="#475569">任一项不达标就阻断发布；豁免要留记录与到期时间。</text>
+
+  <text x="48" y="796" font-size="16" fill="#64748B">基线不是上一次的结果，而是「通过门禁的那一版」——否则退步会被当成新基线，越跑越松。</text>
+</svg>
