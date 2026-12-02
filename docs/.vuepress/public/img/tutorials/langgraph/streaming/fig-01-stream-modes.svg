@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 860" width="1140" height="860" role="img" aria-label="五种 stream_mode 的粒度与体积对照图：values 吐完整状态、体积大，updates 吐节点增量、体积小，messages 吐消息片段与元信息、适合打字机，custom 吐节点内写入的任意数据、适合长任务进度，debug 吐全量事件、体积最大且只适合排障；右侧散点图说明粒度越细单条通常越小，debug 是细但全的例外；底部给出按前端显示需求选模式的口诀">
+  <title>五种 stream_mode：粒度、体积与前端显示</title>
+  <desc>左侧表格逐行列出 values、updates、messages、custom、debug 五种模式各自吐出什么、典型用途和前端显示方式。右侧散点图以数据粒度为横轴、单条体积为纵轴，说明粒度越细单条通常越小，而 debug 虽然粒度很细但事件全量，体积反而最大。底部给出选型口诀：阶段完成用 updates，逐字输出用 messages，节点内长任务用 custom，本地查状态用 values，生产前端不要开 debug。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+  </defs>
+  <rect width="1140" height="860" fill="#FFFFFF"/>
+
+  <text x="44" y="52" font-size="28" font-weight="700" fill="#0F172A">五种 stream_mode：粒度、体积与前端显示</text>
+  <text x="44" y="82" font-size="16" fill="#475569">同一个图换一种模式，前端看到的东西完全不同；先按「要显示什么」选，再按「体积能不能扛」筛</text>
+
+  <!-- table panel -->
+  <rect x="44" y="110" width="700" height="700" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="68" y="146" font-size="22" font-weight="700" fill="#0F172A">每种模式吐什么</text>
+  <text x="68" y="172" font-size="16" fill="#475569">粒度与体积不是一回事：单条小，也可能因为条数多而总量大</text>
+
+  <!-- table header -->
+  <rect x="64" y="190" width="660" height="42" rx="8" fill="#F1F5F9"/>
+  <text x="78" y="217" font-size="17" font-weight="700" fill="#334155">模式</text>
+  <text x="196" y="217" font-size="17" font-weight="700" fill="#334155">吐什么</text>
+  <text x="438" y="217" font-size="17" font-weight="700" fill="#334155">典型用途</text>
+  <text x="608" y="217" font-size="17" font-weight="700" fill="#334155">前端显示什么</text>
+
+  <!-- values -->
+  <rect x="64" y="244" width="660" height="104" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="74" y="262" width="108" height="32" rx="16" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="128" y="284" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">values</text>
+  <text x="196" y="278" font-size="16" fill="#334155">完整状态，每步一份</text>
+  <text x="196" y="302" font-size="16" fill="#64748B">第一份还包含输入状态</text>
+  <text x="438" y="278" font-size="16" fill="#334155">调试、状态对比</text>
+  <text x="438" y="302" font-size="16" fill="#64748B">数据大，别推给前端</text>
+  <text x="608" y="278" font-size="16" fill="#334155">整页状态刷新</text>
+  <text x="608" y="302" font-size="16" fill="#64748B">适合内部工具</text>
+
+  <!-- updates -->
+  <rect x="64" y="358" width="660" height="104" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="74" y="376" width="108" height="32" rx="16" fill="#ECFDF5" stroke="#059669"/>
+  <text x="128" y="398" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">updates</text>
+  <text x="196" y="392" font-size="16" fill="#334155">{节点名: 该节点增量}</text>
+  <text x="196" y="416" font-size="16" fill="#64748B">节点完成后才吐一次</text>
+  <text x="438" y="392" font-size="16" fill="#334155">进度条、阶段提示</text>
+  <text x="438" y="416" font-size="16" fill="#64748B">体积小、最常用</text>
+  <text x="608" y="392" font-size="16" fill="#334155">完成一项打勾</text>
+  <text x="608" y="416" font-size="16" fill="#64748B">显示「检索完成」</text>
+
+  <!-- messages -->
+  <rect x="64" y="472" width="660" height="104" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="74" y="490" width="108" height="32" rx="16" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="128" y="512" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">messages</text>
+  <text x="196" y="506" font-size="16" fill="#334155">消息片段 + 元信息</text>
+  <text x="196" y="530" font-size="16" fill="#64748B">元信息带节点名与消息 id</text>
+  <text x="438" y="506" font-size="16" fill="#334155">打字机逐字输出</text>
+  <text x="438" y="530" font-size="16" fill="#64748B">token 级流式</text>
+  <text x="608" y="506" font-size="16" fill="#334155">追加当前气泡</text>
+  <text x="608" y="530" font-size="16" fill="#64748B">不能直接覆盖</text>
+
+  <!-- custom -->
+  <rect x="64" y="586" width="660" height="104" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="74" y="604" width="108" height="32" rx="16" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="128" y="626" font-size="17" font-weight="700" fill="#C2410C" text-anchor="middle">custom</text>
+  <text x="196" y="620" font-size="16" fill="#334155">writer 写出的任意数据</text>
+  <text x="196" y="644" font-size="16" fill="#64748B">节点内主动发，可自定义结构</text>
+  <text x="438" y="620" font-size="16" fill="#334155">长任务进度、工具提示</text>
+  <text x="438" y="644" font-size="16" fill="#64748B">无模型输出时最有用</text>
+  <text x="608" y="620" font-size="16" fill="#334155">自定义进度条</text>
+  <text x="608" y="644" font-size="16" fill="#64748B">按字段渲染</text>
+
+  <!-- debug -->
+  <rect x="64" y="700" width="660" height="86" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-dasharray="5 4"/>
+  <rect x="74" y="714" width="108" height="32" rx="16" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="128" y="736" font-size="17" font-weight="700" fill="#C2410C" text-anchor="middle">debug</text>
+  <text x="196" y="730" font-size="16" fill="#334155">任务、检查点等全量事件</text>
+  <text x="196" y="754" font-size="16" fill="#64748B">最细也最全，日志量最大</text>
+  <text x="438" y="730" font-size="16" fill="#334155">排障、复现问题</text>
+  <text x="608" y="730" font-size="16" fill="#334155">不直接展示</text>
+  <text x="608" y="754" font-size="16" fill="#64748B">只进排障工具</text>
+
+  <text x="68" y="812" font-size="16" fill="#475569">同时传多个模式时，chunk 会变成 (mode, payload) 二元组；传单个字符串时则直接是 payload。</text>
+
+  <!-- scatter panel -->
+  <rect x="772" y="110" width="324" height="390" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="796" y="146" font-size="22" font-weight="700" fill="#0F172A">粒度与体积</text>
+  <text x="796" y="172" font-size="16" fill="#475569">横轴越往右越细，纵轴越往上越大</text>
+
+  <!-- axes -->
+  <line x1="800" y1="460" x2="1068" y2="460" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-blue)"/>
+  <line x1="800" y1="460" x2="800" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-blue)"/>
+  <text x="1068" y="486" font-size="16" fill="#475569" text-anchor="end">数据粒度：粗 → 细</text>
+  <text x="788" y="325" font-size="16" fill="#475569" text-anchor="middle" transform="rotate(-90 788 325)">单条体积：小 → 大</text>
+
+  <!-- inverse guide curve -->
+  <path d="M835,225 C900,280 960,330 1040,400" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="918" y="300" font-size="16" fill="#64748B">粒度越细单条越小</text>
+
+  <!-- points -->
+  <circle cx="847" cy="245" r="13" fill="#2563EB"/>
+  <text x="866" y="238" font-size="16" font-weight="700" fill="#1D4ED8">values</text>
+  <text x="866" y="258" font-size="16" fill="#64748B">粗 / 大</text>
+
+  <circle cx="883" cy="388" r="13" fill="#059669"/>
+  <text x="902" y="384" font-size="16" font-weight="700" fill="#047857">updates</text>
+  <text x="902" y="404" font-size="16" fill="#64748B">粗 / 小</text>
+
+  <circle cx="977" cy="328" r="13" fill="#2563EB"/>
+  <text x="996" y="322" font-size="16" font-weight="700" fill="#1D4ED8">messages</text>
+  <text x="996" y="342" font-size="16" fill="#64748B">细 / 中</text>
+
+  <circle cx="1008" cy="377" r="13" fill="#EA580C"/>
+  <text x="1027" y="370" font-size="16" font-weight="700" fill="#C2410C">custom</text>
+  <text x="1027" y="390" font-size="16" fill="#64748B">细/可控</text>
+
+  <circle cx="1029" cy="224" r="14" fill="#EA580C" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1012" y="204" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">debug（例外）</text>
+  <text x="1012" y="224" font-size="16" fill="#64748B" text-anchor="end">细但全 / 最大</text>
+
+  <text x="796" y="478" font-size="16" fill="#64748B">debug 细但全，别当常规流。</text>
+
+  <!-- selection panel -->
+  <rect x="772" y="520" width="324" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="796" y="556" font-size="22" font-weight="700" fill="#0F172A">按「前端要显示什么」选</text>
+
+  <circle cx="806" cy="592" r="6" fill="#059669"/>
+  <text x="824" y="598" font-size="16" fill="#334155">只要阶段与完成 → updates</text>
+
+  <circle cx="806" cy="634" r="6" fill="#2563EB"/>
+  <text x="824" y="640" font-size="16" fill="#334155">要逐字打字机 → messages</text>
+
+  <circle cx="806" cy="676" r="6" fill="#EA580C"/>
+  <text x="824" y="682" font-size="16" fill="#334155">节点内长任务 → custom</text>
+
+  <circle cx="806" cy="718" r="6" fill="#2563EB"/>
+  <text x="824" y="724" font-size="16" fill="#334155">本地查完整状态 → values</text>
+
+  <circle cx="806" cy="760" r="6" fill="#DC2626"/>
+  <text x="824" y="766" font-size="16" fill="#334155">生产前端 → 不开 debug</text>
+
+  <text x="796" y="792" font-size="16" fill="#64748B">常用组合：updates + custom 做进度，</text>
+  <text x="796" y="812" font-size="16" fill="#64748B">messages 单独给回答气泡。</text>
+</svg>
