@@ -13,31 +13,31 @@
   <rect x="80" y="126" width="560" height="62" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="104" y="152" font-size="20" font-weight="700" fill="#334155">你的应用代码</text>
   <text x="104" y="176" font-size="16" fill="#475569">业务逻辑、路由、提示词、调用参数</text>
-  <text x="616" y="158" font-size="16" fill="#64748B" text-anchor="end">只该 import core 与具体 provider</text>
+  <text x="616" y="158" font-size="16" fill="#475569" text-anchor="end">只该 import core 与具体 provider</text>
 
   <!-- langchain -->
   <rect x="80" y="212" width="266" height="92" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
   <text x="100" y="242" font-size="19" font-weight="700" fill="#9A3412">langchain</text>
   <text x="100" y="266" font-size="16" fill="#475569">高层组装 · 组合函数</text>
   <text x="100" y="288" font-size="16" fill="#475569">变化最快的一层</text>
-  <rect x="252" y="226" width="82" height="24" rx="12" fill="#EA580C"/>
-  <text x="293" y="243" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 中</text>
+  <rect x="246" y="272" width="88" height="26" rx="13" fill="#C2410C"/>
+  <text x="290" y="290" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 中</text>
 
   <!-- provider -->
   <rect x="374" y="212" width="266" height="92" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
   <text x="394" y="242" font-size="19" font-weight="700" fill="#065F46">langchain-&lt;provider&gt;</text>
   <text x="394" y="266" font-size="16" fill="#475569">官方合作包，单一厂商精修</text>
   <text x="394" y="288" font-size="16" fill="#475569">如 langchain-openai</text>
-  <rect x="548" y="226" width="82" height="24" rx="12" fill="#059669"/>
-  <text x="589" y="243" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">中高</text>
+  <rect x="556" y="272" width="78" height="26" rx="13" fill="#047857"/>
+  <text x="595" y="290" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">中高</text>
 
   <!-- community -->
   <rect x="80" y="328" width="266" height="92" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="100" y="358" font-size="19" font-weight="700" fill="#334155">langchain-community</text>
   <text x="100" y="382" font-size="16" fill="#475569">社区贡献的集成池</text>
-  <text x="100" y="404" font-size="16" fill="#475569">收录门槛低、维护不齐</text>
-  <rect x="252" y="342" width="82" height="24" rx="12" fill="#64748B"/>
-  <text x="293" y="359" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 低</text>
+  <text x="100" y="404" font-size="16" fill="#475569">门槛低、维护不齐</text>
+  <rect x="246" y="388" width="88" height="26" rx="13" fill="#64748B"/>
+  <text x="290" y="406" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 低</text>
 
   <!-- 选型提示 -->
   <text x="374" y="352" font-size="16" font-weight="700" fill="#0F172A">选型顺序</text>
@@ -49,19 +49,19 @@
   <text x="104" y="476" font-size="22" font-weight="700" fill="#1D4ED8">langchain-core · 契约层</text>
   <text x="104" y="502" font-size="16" fill="#334155">Runnable · 消息 · 提示词模板 · 工具接口 · 解析器</text>
   <text x="104" y="526" font-size="16" fill="#475569">不 import 任何厂商 SDK，也不认识任何应用</text>
-  <rect x="486" y="460" width="134" height="26" rx="13" fill="#2563EB"/>
-  <text x="553" y="478" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 高 · 锁版本</text>
+  <rect x="472" y="458" width="148" height="26" rx="13" fill="#2563EB"/>
+  <text x="546" y="476" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 高 · 锁版本</text>
 
   <!-- 依赖箭头：上 -> 下 -->
   <path d="M213 188 V208" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
   <path d="M507 188 V208" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
   <path d="M213 304 V324" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
   <path d="M213 420 V440" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
-  <path d="M507 304 V440" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
-  <text x="224" y="206" font-size="15" fill="#64748B">依赖</text>
-  <text x="518" y="206" font-size="15" fill="#64748B">依赖</text>
-  <text x="224" y="322" font-size="15" fill="#64748B">依赖</text>
-  <text x="224" y="438" font-size="15" fill="#64748B">依赖</text>
+  <path d="M600 304 V440" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <text x="224" y="206" font-size="16" fill="#64748B">依赖</text>
+  <text x="518" y="206" font-size="16" fill="#64748B">依赖</text>
+  <text x="224" y="322" font-size="16" fill="#64748B">依赖</text>
+  <text x="224" y="438" font-size="16" fill="#64748B">依赖</text>
 
   <!-- 规则 -->
   <rect x="80" y="566" width="560" height="72" rx="8" fill="#EFF6FF"/>

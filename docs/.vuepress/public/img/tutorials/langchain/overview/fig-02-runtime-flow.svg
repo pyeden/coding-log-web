@@ -18,21 +18,21 @@
   <text x="86" y="198" font-size="16" fill="#334155">填变量 + 组装消息序列</text>
 
   <rect x="420" y="126" width="310" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <circle cx="452" cy="160" r="15" fill="#EA580C"/>
+  <circle cx="452" cy="160" r="15" fill="#C2410C"/>
   <text x="452" y="166" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
   <text x="478" y="166" font-size="22" font-weight="700" fill="#9A3412">ChatModel</text>
   <text x="446" y="198" font-size="16" fill="#334155">序列化请求 + 收响应</text>
 
   <rect x="780" y="126" width="310" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <circle cx="812" cy="160" r="15" fill="#059669"/>
+  <circle cx="812" cy="160" r="15" fill="#047857"/>
   <text x="812" y="166" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
   <text x="838" y="166" font-size="22" font-weight="700" fill="#065F46">OutputParser</text>
   <text x="806" y="198" font-size="16" fill="#334155">文本 → 你要的结构</text>
 
   <path d="M374 174 H412" stroke="#475569" stroke-width="2.2" marker-end="url(#ar2)"/>
   <path d="M734 174 H772" stroke="#475569" stroke-width="2.2" marker-end="url(#ar2)"/>
-  <text x="393" y="164" font-size="15" fill="#64748B" text-anchor="middle">消息</text>
-  <text x="753" y="164" font-size="15" fill="#64748B" text-anchor="middle">内容</text>
+  <text x="393" y="164" font-size="16" fill="#64748B" text-anchor="middle">消息</text>
+  <text x="753" y="164" font-size="16" fill="#64748B" text-anchor="middle">内容</text>
 
   <!-- Prompt 栏 -->
   <rect x="60" y="246" width="310" height="366" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -53,11 +53,11 @@
 
   <!-- Model 栏 -->
   <rect x="420" y="246" width="310" height="366" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="442" y="274" font-size="17" font-weight="700" fill="#EA580C">输入</text>
+  <text x="442" y="274" font-size="17" font-weight="700" fill="#C2410C">输入</text>
   <text x="442" y="300" font-size="16" fill="#334155" class="mono">list[BaseMessage]</text>
   <text x="442" y="324" font-size="16" fill="#475569">角色 + 内容，由 provider 序列化</text>
   <line x1="442" y1="340" x2="708" y2="340" stroke="#E2E8F0"/>
-  <text x="442" y="366" font-size="17" font-weight="700" fill="#EA580C">输出</text>
+  <text x="442" y="366" font-size="17" font-weight="700" fill="#C2410C">输出</text>
   <text x="442" y="392" font-size="16" fill="#334155" class="mono">AIMessage</text>
   <text x="442" y="416" font-size="16" fill="#475569">content + response_metadata</text>
   <line x1="442" y1="432" x2="708" y2="432" stroke="#E2E8F0"/>
@@ -69,11 +69,11 @@
 
   <!-- Parser 栏 -->
   <rect x="780" y="246" width="310" height="366" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="802" y="274" font-size="17" font-weight="700" fill="#059669">输入</text>
+  <text x="802" y="274" font-size="17" font-weight="700" fill="#047857">输入</text>
   <text x="802" y="300" font-size="16" fill="#334155" class="mono">AIMessage.content</text>
   <text x="802" y="324" font-size="16" fill="#475569">纯字符串，角色信息已剥离</text>
   <line x1="802" y1="340" x2="1068" y2="340" stroke="#E2E8F0"/>
-  <text x="802" y="366" font-size="17" font-weight="700" fill="#059669">输出</text>
+  <text x="802" y="366" font-size="17" font-weight="700" fill="#047857">输出</text>
   <text x="802" y="392" font-size="16" fill="#475569">str / dict / Pydantic 对象</text>
   <text x="802" y="416" font-size="16" fill="#475569">由解析器类型决定</text>
   <line x1="802" y1="432" x2="1068" y2="432" stroke="#E2E8F0"/>
