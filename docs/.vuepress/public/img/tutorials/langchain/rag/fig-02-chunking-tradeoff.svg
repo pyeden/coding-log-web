@@ -92,9 +92,9 @@
   <rect x="880" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
   <rect x="924" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
   <rect x="968" y="528" width="52" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
-  <text x="582" y="576" font-size="16" fill="#475569">先段落 → 句子 → 字符，逐级退化</text>
-  <text x="582" y="602" font-size="16" fill="#475569">尽量不切断语义；中文要补「。；，」</text>
-  <text x="582" y="628" font-size="16" fill="#475569">依赖文档结构质量，扫描件收益有限</text>
+  <text x="582" y="570" font-size="16" fill="#475569">先段落 → 句子 → 字符，逐级退化</text>
+  <text x="582" y="596" font-size="16" fill="#475569">尽量不切断语义；中文要补「。；，」</text>
+  <text x="582" y="622" font-size="16" fill="#475569">依赖文档结构质量，扫描件收益有限</text>
 
   <!-- section C -->
   <text x="48" y="670" font-size="22" font-weight="700" fill="#0F172A">③ 参数起点与对比实验</text>
