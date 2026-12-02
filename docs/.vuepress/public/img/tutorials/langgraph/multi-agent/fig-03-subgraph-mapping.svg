@@ -79,7 +79,7 @@
   <line x1="805" y1="406" x2="805" y2="432" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
   <text x="819" y="426" font-size="16" fill="#1D4ED8">query / hits</text>
   <line x1="1010" y1="440" x2="1010" y2="296" stroke="#059669" stroke-width="2" marker-end="url(#f3-green)"/>
-  <text x="1024" y="372" font-size="16" fill="#047857" text-anchor="end">docs</text>
+  <text x="980" y="372" font-size="16" fill="#047857" text-anchor="end">docs</text>
 
   <text x="581" y="552" font-size="16" fill="#475569">子图可独立测试；耦合点只有这个函数</text>
 

@@ -34,8 +34,8 @@
   <line x1="336" y1="320" x2="400" y2="252" stroke="#2563EB" stroke-width="2" marker-start="url(#f2-blue)" marker-end="url(#f2-blue)"/>
   <line x1="293" y1="412" x2="293" y2="470" stroke="#2563EB" stroke-width="2" marker-start="url(#f2-blue)" marker-end="url(#f2-blue)"/>
 
-  <text x="148" y="300" font-size="16" fill="#475569">派活⇄交回</text>
-  <text x="404" y="300" font-size="16" fill="#475569">派活⇄交回</text>
+  <text x="72" y="330" font-size="16" fill="#475569">派活⇄交回</text>
+  <text x="420" y="330" font-size="16" fill="#475569">派活⇄交回</text>
 
   <rect x="66" y="430" width="196" height="34" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
   <text x="164" y="453" font-size="16" fill="#C2410C" text-anchor="middle">每轮多 1 次路由决策</text>
