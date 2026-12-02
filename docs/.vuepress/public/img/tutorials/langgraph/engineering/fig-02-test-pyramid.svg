@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" role="img" aria-label="三层测试金字塔：底层是节点单测，直接调用节点函数，毫秒级，用例最多，抓分支边界与格式转换；中层是图级集成，用 FakeListChatModel 替换真实模型跑通整张图，秒级，抓路由分支与状态合并；顶层是重放测试，用 InMemorySaver 与 interrupt 加 Command resume 回放，抓 HITL 挂起、恢复状态与重复副作用；右侧三张卡片列出每层做法与能抓到的问题，底部说明固定输入加假模型等于确定输出">
+  <title>LangGraph 三层测试金字塔</title>
+  <desc>金字塔自下而上分三层。底层节点单测数量最多、耗时毫秒级，直接调用节点函数并断言返回的增量，用来覆盖分支边界、格式转换和异常输入。中层图级集成用 FakeListChatModel 替换真实模型，秒级跑通整张图，断言路由分支、状态合并与终止条件。顶层重放测试数量最少但最关键，用 InMemorySaver 保存检查点，配合 interrupt 与 Command(resume=...) 回放人工审批与恢复流程，断言挂起内容、恢复后的状态，以及重复恢复不会产生第二次副作用。右侧卡片给出每层的具体做法，底部强调固定输入加固定假模型才有确定输出，真实模型只保留少量手动端到端测试。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1140" height="800" fill="#FFFFFF"/>
+
+  <text x="44" y="52" font-size="28" font-weight="700" fill="#0F172A">三层测试金字塔：越往上越像真实故障</text>
+  <text x="44" y="82" font-size="16" fill="#475569">节点单测锁纯逻辑，图级集成锁路由与状态合并，重放测试锁 HITL 与恢复</text>
+
+  <!-- legend -->
+  <rect x="812" y="56" width="284" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="826" y="69" width="12" height="12" rx="3" fill="#EA580C"/>
+  <text x="844" y="81" font-size="16" fill="#475569">重放</text>
+  <rect x="918" y="69" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="936" y="81" font-size="16" fill="#475569">集成</text>
+  <rect x="1002" y="69" width="12" height="12" rx="3" fill="#2563EB"/>
+  <text x="1020" y="81" font-size="16" fill="#475569">单测</text>
+
+  <!-- upward arrow -->
+  <line x1="44" y1="576" x2="44" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <text x="58" y="132" font-size="16" fill="#475569">越往上：更慢、更少、更贴近真实故障</text>
+
+  <!-- pyramid -->
+  <polygon points="350,150 428,280 272,280" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <polygon points="272,280 428,280 512,420 188,420" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <polygon points="188,420 512,420 620,600 80,600" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+
+  <text x="350" y="230" font-size="22" font-weight="700" fill="#9A3412" text-anchor="middle">重放测试</text>
+  <text x="350" y="258" font-size="16" fill="#C2410C" text-anchor="middle">最少 · 最关键</text>
+
+  <text x="350" y="350" font-size="22" font-weight="700" fill="#047857" text-anchor="middle">图级集成</text>
+  <text x="350" y="378" font-size="16" fill="#059669" text-anchor="middle">中等 · 秒级</text>
+
+  <text x="350" y="498" font-size="24" font-weight="700" fill="#1D4ED8" text-anchor="middle">节点单测</text>
+  <text x="350" y="528" font-size="16" fill="#2563EB" text-anchor="middle">最多 · 毫秒级</text>
+
+  <!-- cards -->
+  <rect x="660" y="140" width="436" height="150" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="660" y="140" width="6" height="150" fill="#EA580C"/>
+  <text x="684" y="170" font-size="19" font-weight="700" fill="#9A3412">重放测试 · 秒级</text>
+  <text x="684" y="198" font-size="16" fill="#334155">做法：InMemorySaver + interrupt，</text>
+  <text x="684" y="222" font-size="16" fill="#334155">再用 Command(resume=...) 回放</text>
+  <text x="684" y="252" font-size="16" fill="#C2410C">抓到：HITL 挂起、恢复状态、重复副作用</text>
+
+  <rect x="660" y="310" width="436" height="150" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="660" y="310" width="6" height="150" fill="#059669"/>
+  <text x="684" y="340" font-size="19" font-weight="700" fill="#047857">图级集成 · 秒到十几秒</text>
+  <text x="684" y="368" font-size="16" fill="#334155">做法：FakeListChatModel 替换真模型</text>
+  <text x="684" y="392" font-size="16" fill="#334155">断言：路由分支、状态合并、终止条件</text>
+  <text x="684" y="422" font-size="16" fill="#047857">抓到：条件边走错、增量被覆盖</text>
+
+  <rect x="660" y="480" width="436" height="150" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="660" y="480" width="6" height="150" fill="#2563EB"/>
+  <text x="684" y="510" font-size="19" font-weight="700" fill="#1D4ED8">节点单测 · 毫秒</text>
+  <text x="684" y="538" font-size="16" fill="#334155">做法：直接调用节点函数，断言增量</text>
+  <text x="684" y="562" font-size="16" fill="#334155">覆盖：分支边界、格式转换、异常输入</text>
+  <text x="684" y="592" font-size="16" fill="#1D4ED8">比例：用例数最多，改完先跑它</text>
+
+  <!-- bottom -->
+  <rect x="60" y="662" width="1020" height="92" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="84" y="692" font-size="17" font-weight="700" fill="#0F172A">固定输入 + 固定假模型 = 确定输出</text>
+  <text x="84" y="720" font-size="16" fill="#475569">真模型只留少量手动 E2E，别把「模型输出不确定」当成不写测试的理由</text>
+  <text x="84" y="744" font-size="16" fill="#475569">参考比例：节点单测最多 → 图级集成中等 → 重放覆盖关键路径 → 端到端少量手动</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" role="img" aria-label="上线前 12 项检查清单，按五组排列：并发与状态三项、超时重试幂等三项、密钥与日志脱敏两项、观测与告警两项、回滚两项；橙色实心方框标出最容易被跳过的四项高风险项，分别是 checkpointer 落库、副作用幂等、trace 验证和版本回退；右下角卡片汇总这四项并说明共同点">
+  <title>LangGraph 上线前 12 项检查清单</title>
+  <desc>清单分成五组。并发与状态：状态字段全部可序列化、checkpointer 已落库且多副本使用共享存储、thread_id 由服务端派生并带用户或租户前缀。超时重试幂等：循环有计数器与兜底出口、模型与工具调用都有超时且重试区分错误类型、有副作用的动作幂等。密钥与日志脱敏：密钥走环境变量或密钥服务、日志脱敏覆盖 prompt 与工具参数。观测与告警：结构化日志带 thread_id 与 request_id、trace 已验证可查并设好采样率。回滚：图版本与提示词版本可回退、降级行为已定义。橙色实心方框表示最容易被跳过的高风险项，右下角卡片把四项单独汇总，并指出它们的共同点是平时不疼、出事时无法补救。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1140" height="800" fill="#FFFFFF"/>
+
+  <text x="44" y="52" font-size="28" font-weight="700" fill="#0F172A">上线前 12 项检查：按风险分组，逐条打勾</text>
+  <text x="44" y="82" font-size="16" fill="#475569">橙色实心方框是最容易被跳过、出事又最难查的项</text>
+
+  <!-- ===== row 1 ===== -->
+  <!-- G1 -->
+  <rect x="44" y="112" width="336" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="44" y="112" width="336" height="46" rx="14" fill="#EFF6FF"/>
+  <rect x="44" y="140" width="336" height="18" fill="#EFF6FF"/>
+  <text x="66" y="143" font-size="18" font-weight="700" fill="#1D4ED8">并发与状态</text>
+
+  <rect x="62" y="180" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="90" y="195" font-size="16" fill="#334155">状态字段全部可序列化</text>
+  <text x="90" y="217" font-size="16" fill="#64748B">（无连接、锁、客户端对象）</text>
+
+  <rect x="62" y="244" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="90" y="259" font-size="16" fill="#334155">checkpointer 已落库</text>
+  <text x="90" y="281" font-size="16" fill="#64748B">多副本用共享存储</text>
+
+  <rect x="62" y="308" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="90" y="323" font-size="16" fill="#334155">thread_id 由服务端派生</text>
+  <text x="90" y="345" font-size="16" fill="#64748B">含用户 / 租户前缀</text>
+
+  <!-- G2 -->
+  <rect x="400" y="112" width="336" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="400" y="112" width="336" height="46" rx="14" fill="#ECFDF5"/>
+  <rect x="400" y="140" width="336" height="18" fill="#ECFDF5"/>
+  <text x="422" y="143" font-size="18" font-weight="700" fill="#047857">超时、重试与幂等</text>
+
+  <rect x="418" y="180" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="446" y="195" font-size="16" fill="#334155">循环有计数器与兜底出口</text>
+  <text x="446" y="217" font-size="16" fill="#64748B">recursion_limit 取值合理</text>
+
+  <rect x="418" y="244" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="446" y="259" font-size="16" fill="#334155">模型与工具调用都有超时</text>
+  <text x="446" y="281" font-size="16" fill="#64748B">重试区分错误类型</text>
+
+  <rect x="418" y="308" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="446" y="323" font-size="16" fill="#334155">副作用动作幂等</text>
+  <text x="446" y="345" font-size="16" fill="#64748B">恢复时能短路跳过</text>
+
+  <!-- G3 -->
+  <rect x="756" y="112" width="336" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="756" y="112" width="336" height="46" rx="14" fill="#F1F5F9"/>
+  <rect x="756" y="140" width="336" height="18" fill="#F1F5F9"/>
+  <text x="778" y="143" font-size="18" font-weight="700" fill="#334155">密钥与日志脱敏</text>
+
+  <rect x="774" y="180" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="802" y="195" font-size="16" fill="#334155">密钥走环境变量或密钥服务</text>
+  <text x="802" y="217" font-size="16" fill="#64748B">不进代码、不进镜像</text>
+
+  <rect x="774" y="244" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="802" y="259" font-size="16" fill="#334155">日志脱敏</text>
+  <text x="802" y="281" font-size="16" fill="#64748B">prompt、工具参数、连接串</text>
+
+  <!-- ===== row 2 ===== -->
+  <!-- G4 -->
+  <rect x="44" y="400" width="336" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="44" y="400" width="336" height="46" rx="14" fill="#EFF6FF"/>
+  <rect x="44" y="428" width="336" height="18" fill="#EFF6FF"/>
+  <text x="66" y="431" font-size="18" font-weight="700" fill="#1D4ED8">观测与告警</text>
+
+  <rect x="62" y="468" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="90" y="483" font-size="16" fill="#334155">结构化日志带 thread_id</text>
+  <text x="90" y="505" font-size="16" fill="#64748B">与 request_id 可关联</text>
+
+  <rect x="62" y="532" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="90" y="547" font-size="16" fill="#334155">trace 已验证可查</text>
+  <text x="90" y="569" font-size="16" fill="#64748B">采样率与留存期已设定</text>
+
+  <!-- G5 -->
+  <rect x="400" y="400" width="336" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="400" y="400" width="336" height="46" rx="14" fill="#FFF7ED"/>
+  <rect x="400" y="428" width="336" height="18" fill="#FFF7ED"/>
+  <text x="422" y="431" font-size="18" font-weight="700" fill="#C2410C">回滚与降级</text>
+
+  <rect x="418" y="468" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="446" y="483" font-size="16" fill="#334155">图版本与提示词版本可回退</text>
+  <text x="446" y="505" font-size="16" fill="#64748B">旧版本能重新部署</text>
+
+  <rect x="418" y="532" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="446" y="547" font-size="16" fill="#334155">降级行为已定义</text>
+  <text x="446" y="569" font-size="16" fill="#64748B">兜底话术还是明确报错</text>
+
+  <!-- spotlight -->
+  <rect x="756" y="400" width="336" height="272" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="778" y="434" font-size="18" font-weight="700" fill="#C2410C">最容易被跳过的 4 项</text>
+  <rect x="778" y="452" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="806" y="467" font-size="16" fill="#334155">② checkpointer 落库</text>
+  <rect x="778" y="486" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="806" y="501" font-size="16" fill="#334155">⑥ 副作用幂等</text>
+  <rect x="778" y="520" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="806" y="535" font-size="16" fill="#334155">⑩ trace 验证</text>
+  <rect x="778" y="554" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="806" y="569" font-size="16" fill="#334155">⑪ 版本可回退</text>
+  <text x="778" y="606" font-size="16" fill="#9A3412">共同点：平时不疼，出事时没法补救</text>
+  <text x="778" y="632" font-size="16" fill="#9A3412">上线前四项必须单独验收一次</text>
+
+  <!-- bottom -->
+  <rect x="44" y="692" width="1048" height="88" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="66" y="712" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="94" y="727" font-size="16" fill="#475569">必查项</text>
+  <rect x="196" y="712" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="224" y="727" font-size="16" fill="#475569">高风险：最容易被跳过</text>
+  <text x="66" y="762" font-size="16" fill="#334155">12 项不必一次全绿；每漏一条，都要清楚自己在承担什么风险。</text>
+</svg>
