@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 700" width="1090" height="700" role="img" aria-label="一次 invoke 的调用链泳道图：构图编译、写入初始状态、超步推进、路由、checkpoint 落盘与 END，并标出 thread_id 与 get_state 的读取路径">
+  <title>一次 invoke 的调用链：五步与三条泳道</title>
+  <desc>三条泳道分别为你的代码、运行时、checkpointer。时间从左到右，展示编译、invoke、写入初始状态、plan 与 act 两个超步、路由到 END，以及每个超步边界的 checkpoint。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1090" height="700" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#0F172A">一次 invoke 的调用链</text>
+  <text x="40" y="78" font-size="16" fill="#475569">时间从左到右；thread_id 在第 ② 步确定，之后所有快照都挂在这条线程下</text>
+
+  <!-- lanes -->
+  <rect x="24" y="100" width="1042" height="140" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="40" y="126" font-size="20" font-weight="600" fill="#475569">你的代码</text>
+
+  <rect x="24" y="250" width="1042" height="180" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="40" y="276" font-size="20" font-weight="600" fill="#475569">运行时</text>
+
+  <rect x="24" y="440" width="1042" height="170" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="40" y="466" font-size="20" font-weight="600" fill="#475569">Checkpointer</text>
+
+  <!-- code lane -->
+  <rect x="100" y="130" width="220" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="118" y="160" font-size="22" font-weight="700" fill="#1D4ED8">① 构图 + 编译</text>
+  <text x="118" y="186" font-size="16" fill="#1E3A8A">compile()</text>
+  <text x="118" y="206" font-size="16" fill="#1E3A8A">checkpointer=...</text>
+
+  <rect x="355" y="130" width="240" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="371" y="160" font-size="22" font-weight="700" fill="#1D4ED8">invoke()</text>
+  <text x="371" y="186" font-size="16" fill="#1E3A8A">input + config</text>
+  <text x="371" y="206" font-size="16" fill="#1E3A8A">thread_id = demo-1</text>
+
+  <rect x="870" y="130" width="180" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="886" y="160" font-size="22" font-weight="700" fill="#1D4ED8">get_state()</text>
+  <text x="886" y="186" font-size="16" fill="#1E3A8A">传同一个 config</text>
+  <text x="886" y="206" font-size="16" fill="#1E3A8A">读最新快照</text>
+
+  <!-- runtime lane -->
+  <rect x="355" y="280" width="240" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="371" y="312" font-size="22" font-weight="700" fill="#1D4ED8">② 写入初始状态</text>
+  <text x="371" y="340" font-size="16" fill="#1E3A8A">按 schema 落通道</text>
+
+  <text x="640" y="272" font-size="17" font-weight="600" fill="#475569">③ 超步推进（同超步可并行）</text>
+
+  <rect x="640" y="290" width="130" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="654" y="318" font-size="22" font-weight="700" fill="#1D4ED8">plan</text>
+  <text x="654" y="344" font-size="16" fill="#1E3A8A">超步 0</text>
+
+  <rect x="800" y="290" width="130" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="814" y="318" font-size="22" font-weight="700" fill="#1D4ED8">act</text>
+  <text x="814" y="344" font-size="16" fill="#1E3A8A">超步 1</text>
+
+  <rect x="950" y="290" width="116" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="962" y="318" font-size="22" font-weight="700" fill="#1D4ED8">④ 路由</text>
+  <text x="962" y="344" font-size="16" fill="#1E3A8A">→ END</text>
+
+  <!-- checkpoint lane -->
+  <rect x="500" y="480" width="180" height="90" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="516" y="510" font-size="22" font-weight="700" fill="#065F46">step 0</text>
+  <text x="516" y="536" font-size="16" fill="#065F46">state.step = 0</text>
+  <text x="516" y="558" font-size="16" fill="#065F46">next = plan</text>
+
+  <rect x="700" y="480" width="180" height="90" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="716" y="510" font-size="22" font-weight="700" fill="#065F46">step 1</text>
+  <text x="716" y="536" font-size="16" fill="#065F46">state.step = 1</text>
+  <text x="716" y="558" font-size="16" fill="#065F46">next = act</text>
+
+  <rect x="880" y="480" width="180" height="90" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="896" y="510" font-size="22" font-weight="700" fill="#065F46">step 2</text>
+  <text x="896" y="536" font-size="16" fill="#065F46">state.step = 2</text>
+  <text x="896" y="558" font-size="16" fill="#065F46">next = ()</text>
+
+  <!-- arrows -->
+  <line x1="320" y1="170" x2="349" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="475" y1="212" x2="475" y2="274" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="595" y1="320" x2="634" y2="320" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="770" y1="325" x2="794" y2="325" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <line x1="930" y1="325" x2="944" y2="325" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <line x1="585" y1="362" x2="585" y2="474" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <path d="M705,362 L705,420 L790,420 L790,474" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <path d="M865,362 L865,430 L970,430 L970,474" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+
+  <path d="M1060,525 L1078,525 L1078,170 L1054,170" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-gray)"/>
+
+  <!-- legend -->
+  <line x1="60" y1="645" x2="110" y2="645" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <text x="120" y="651" font-size="16" fill="#475569">执行流</text>
+  <line x1="230" y1="645" x2="280" y2="645" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-gray)"/>
+  <text x="290" y="651" font-size="16" fill="#475569">按线程读取快照</text>
+  <text x="60" y="686" font-size="16" fill="#475569">五个步骤：① 编译　② 写初始状态　③ 超步推进　④ 路由　⑤ 每个超步边界落盘，直到 END</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
