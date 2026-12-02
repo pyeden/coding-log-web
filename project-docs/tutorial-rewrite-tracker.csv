@@ -33,7 +33,7 @@
 32,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/04.质量、安全与团队落地.md,/note/vibe-coding/quality/,质量、安全与团队落地,0,3148,待改造,,,,,
 33,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/00.导读：为什么要读-Dify-的架构.md,/note/dify/intro/,导读：为什么要读 Dify 的架构,0,2869,已上线,pm,82f64f3,2026-12-03-tutorial-dify-intro-e647d54,2026-12-03,QA PASS 9/9；三入口/请求流/三条阅读线自洽；UI 修胶囊贴边/对比度/箭头间隙未提交，PM 补 82f64f3；P3 四类→五类 e647d54；线上 3 图 200
 34,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/01.全景：从应用到-LLMOps-平台.md,/note/dify/overview/,全景：从应用到 LLMOps 平台,0,2894,已上线,pm,3415585,2026-12-03-tutorial-dify-overview-87c7e45,2026-12-03,QA PASS 9/9；六层映射/同镜像 MODE/3 持久化/2 单实例自洽；UI 修 fig-03 单实例标记压边 3415585；线上 3 图 200
-35,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/02.应用运行时：六种形态与一次请求.md,/note/dify/runtime/,应用运行时：六种形态与一次请求,0,2879,视觉复核中,ui,810948c,,,
+35,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/02.应用运行时：六种形态与一次请求.md,/note/dify/runtime/,应用运行时：六种形态与一次请求,0,2879,待验证,qa,6356554,,,
 36,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/03.Workflow-引擎：图、变量池与执行.md,/note/dify/workflow/,Workflow 引擎：图、变量池与执行,0,2864,待改造,,,,,
 37,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/04.RAG-与知识库：从文档到召回.md,/note/dify/rag/,RAG 与知识库：从文档到召回,0,2858,待改造,,,,,
 38,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/05.模型、插件与工具：能力如何外挂.md,/note/dify/plugins/,模型、插件与工具：能力如何外挂,0,2801,待改造,,,,,
