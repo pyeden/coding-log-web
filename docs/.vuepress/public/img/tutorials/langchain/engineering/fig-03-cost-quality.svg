@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="成本与质量的权衡以及上线闸门：左侧坐标系以成本为横轴、质量为纵轴，从基线出发画出缓存、模型路由、上下文裁剪三种移动及其质量代价；右侧是依赖锁定的三条硬性做法与四步升级流程；底部是上线前要打勾的八项检查">
+  <title>成本-质量权衡与上线闸门</title>
+  <desc>左图：基线位于中等成本与较高质量处；缓存向左平移，成本下降而质量不变；模型路由向左下方移动，成本明显下降、质量略降；上下文裁剪同样降成本但质量损失更明显，必须用评测集验证。右图：依赖锁定要求提交锁文件、CI 与生产使用同一份、升级按迁移说明、评测、灰度、观察四步走。底部八项上线检查覆盖延迟、流式兜底、并发与退避、幂等、缓存键、依赖锁定、追踪脱敏与成本告警。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="760" fill="#FFFFFF"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="a3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">成本-质量权衡与上线闸门</text>
+  <text x="48" y="78" font-size="16" fill="#475569">四个杠杆的确定性不同：先做不伤质量的，再做拿质量换成本的</text>
+
+  <text x="48" y="116" font-size="22" font-weight="700" fill="#0F172A">① 成本-质量：三种移动，三种风险</text>
+
+  <!-- plane -->
+  <rect x="48" y="132" width="600" height="320" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.6"/>
+  <line x1="120" y1="410" x2="120" y2="170" stroke="#475569" stroke-width="2"/>
+  <line x1="120" y1="410" x2="612" y2="410" stroke="#475569" stroke-width="2"/>
+  <text x="120" y="162" font-size="16" fill="#475569" text-anchor="middle">质量 ↑</text>
+  <text x="612" y="438" font-size="16" fill="#475569" text-anchor="end">成本 →</text>
+  <line x1="120" y1="300" x2="612" y2="300" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="120" y1="210" x2="612" y2="210" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="280" y1="170" x2="280" y2="410" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="440" y1="170" x2="440" y2="410" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- baseline -->
+  <circle cx="390" cy="205" r="8" fill="#2563EB"/>
+  <text x="390" y="190" font-size="16" font-weight="700" fill="#1E3A8A" text-anchor="middle">基线</text>
+
+  <!-- cache -->
+  <line x1="380" y1="205" x2="258" y2="205" stroke="#059669" stroke-width="2" marker-end="url(#a3)"/>
+  <circle cx="250" cy="205" r="8" fill="#059669"/>
+  <text x="250" y="232" font-size="16" fill="#047857" text-anchor="middle">缓存：成本↓ 质量不变</text>
+
+  <!-- route -->
+  <line x1="378" y1="212" x2="248" y2="242" stroke="#059669" stroke-width="2" marker-end="url(#a3)"/>
+  <circle cx="240" cy="245" r="8" fill="#059669"/>
+  <text x="256" y="252" font-size="16" fill="#047857">路由：成本↓↓ 质量略降</text>
+
+  <!-- trim -->
+  <line x1="384" y1="216" x2="336" y2="264" stroke="#EA580C" stroke-width="2" marker-end="url(#a3o)"/>
+  <circle cx="330" cy="268" r="8" fill="#EA580C"/>
+  <text x="330" y="296" font-size="16" fill="#C2410C" text-anchor="middle">裁剪：成本↓ 质量降</text>
+  <text x="330" y="318" font-size="16" fill="#475569" text-anchor="middle">要过评测集</text>
+
+  <!-- pareto -->
+  <path d="M250,205 C290,222 300,232 240,245" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="150" y="186" font-size="16" fill="#475569">不伤质量</text>
+
+  <!-- lock card -->
+  <rect x="680" y="132" width="372" height="320" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="700" y="168" font-size="18" font-weight="700" fill="#1E3A8A">依赖锁定：让明天的构建</text>
+  <text x="700" y="194" font-size="18" font-weight="700" fill="#1E3A8A">和今天一样</text>
+  <text x="700" y="230" font-size="16" fill="#0F172A"><tspan font-weight="700">1</tspan> 锁文件提交仓库，含间接依赖</text>
+  <text x="700" y="258" font-size="16" fill="#0F172A"><tspan font-weight="700">2</tspan> CI 与生产装同一份锁定版本</text>
+  <text x="700" y="286" font-size="16" fill="#0F172A"><tspan font-weight="700">3</tspan> 不用范围版本，不做隐式升级</text>
+  <line x1="700" y1="306" x2="1032" y2="306" stroke="#DBEAFE" stroke-width="1.4"/>
+  <text x="700" y="332" font-size="16" font-weight="700" fill="#1D4ED8">升级四步，不跳步</text>
+  <text x="700" y="360" font-size="16" fill="#475569">读迁移说明 → 跑评测集</text>
+  <text x="700" y="386" font-size="16" fill="#475569">→ 灰度 → 观察一周</text>
+  <text x="700" y="418" font-size="16" fill="#EA580C">回滚方案先准备好再升级</text>
+
+  <text x="48" y="492" font-size="22" font-weight="700" fill="#0F172A">② 上线前，把这 8 项打勾</text>
+
+  <!-- checklist col 1 -->
+  <rect x="48" y="519" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="533" font-size="16" fill="#0F172A">首字延迟与整体延迟实测过</text>
+  <rect x="48" y="563" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="577" font-size="16" fill="#0F172A">流中断、超时、错误事件有兜底</text>
+  <rect x="48" y="607" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="621" font-size="16" fill="#0F172A">并发上限与重试退避已配置</text>
+  <rect x="48" y="651" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="665" font-size="16" fill="#0F172A">写操作幂等，重试无副作用</text>
+
+  <!-- checklist col 2 -->
+  <rect x="560" y="519" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="533" font-size="16" fill="#0F172A">缓存键含模型与知识版本</text>
+  <rect x="560" y="563" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="577" font-size="16" fill="#0F172A">锁文件已提交，CI 与生产一致</text>
+  <rect x="560" y="607" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="621" font-size="16" fill="#0F172A">追踪开启，敏感字段已脱敏</text>
+  <rect x="560" y="651" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="665" font-size="16" fill="#0F172A">成本有日/周监控与告警阈值</text>
+
+  <rect x="48" y="692" width="1004" height="34" rx="8" fill="#F1F5F9"/>
+  <text x="68" y="715" font-size="16" fill="#0F172A">这 8 项不是「最佳实践」，是上线的最低门槛；缺一项就等事故替你补</text>
+
+  <!-- legend -->
+  <rect x="48" y="740" width="14" height="14" rx="3" fill="#2563EB"/>
+  <text x="70" y="753" font-size="16" fill="#475569">基线 / 检查项</text>
+  <rect x="238" y="740" width="14" height="14" rx="3" fill="#059669"/>
+  <text x="260" y="753" font-size="16" fill="#475569">不伤质量或小幅换质量</text>
+  <rect x="500" y="740" width="14" height="14" rx="3" fill="#EA580C"/>
+  <text x="522" y="753" font-size="16" fill="#475569">质量损失明显，必须评测</text>
+</svg>

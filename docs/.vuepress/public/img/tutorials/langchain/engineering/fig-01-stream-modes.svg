@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" role="img" aria-label="流式的三种模式与一条 SSE 链路：上半部分对比 stream、astream_events、callback 三种模式各自拿到什么、适合什么、代价是什么；中间是从浏览器 EventSource 经反向代理、FastAPI StreamingResponse 到 Runnable.astream_events 的推送链路，标出必须关闭代理缓冲；底部是流内错误事件与前端兜底">
+  <title>流式三种模式与一条 SSE 链路</title>
+  <desc>三种模式对比：stream 只拿最终文本增量，首字最快但看不到中间步骤；astream_events 按节点产出事件，能展示检索中与生成中，但事件多必须白名单过滤；callback 提供生命周期钩子，适合埋点审计，但要自己处理线程与异常。下方 SSE 链路依次是浏览器、反向代理或 CDN、FastAPI、Runnable，代理必须关闭缓冲并设置 X-Accel-Buffering: no。最下方说明响应头已经发出后，错误只能以 data 事件返回，前端应停止追加并提示重试。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="840" fill="#FFFFFF"/>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">流式三种模式与一条 SSE 链路</text>
+  <text x="48" y="78" font-size="16" fill="#475569">模式决定「能看到什么」，链路决定「能不能真的边生成边到达」</text>
+
+  <text x="48" y="116" font-size="22" font-weight="700" fill="#0F172A">① 三种模式：拿到的东西不同，代价也不同</text>
+
+  <!-- card 1 -->
+  <rect x="48" y="130" width="328" height="44" rx="10" fill="#2563EB"/>
+  <text x="66" y="159" font-size="20" font-weight="700" fill="#FFFFFF">stream</text>
+  <text x="358" y="158" font-size="16" fill="#DBEAFE" text-anchor="end">最终文本</text>
+  <rect x="48" y="174" width="328" height="208" rx="10" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="1.6"/>
+  <text x="66" y="206" font-size="16" fill="#0F172A"><tspan font-weight="700">拿到</tspan>　最终文本的增量片段</text>
+  <text x="66" y="238" font-size="16" fill="#0F172A"><tspan font-weight="700">适合</tspan>　纯文本聊天、打字机</text>
+  <text x="66" y="270" font-size="16" fill="#0F172A"><tspan font-weight="700">代价</tspan>　看不到中间步骤</text>
+  <text x="66" y="302" font-size="16" fill="#475569" class="mono">chain.stream(input)</text>
+  <text x="66" y="334" font-size="16" fill="#EA580C">chunk.content 可能为空</text>
+  <text x="66" y="366" font-size="16" fill="#475569">首字延迟最低，实现最简单</text>
+
+  <!-- card 2 -->
+  <rect x="386" y="130" width="328" height="44" rx="10" fill="#059669"/>
+  <text x="404" y="159" font-size="20" font-weight="700" fill="#FFFFFF">astream_events</text>
+  <text x="696" y="158" font-size="16" fill="#D1FAE5" text-anchor="end">过程事件</text>
+  <rect x="386" y="174" width="328" height="208" rx="10" fill="#F8FAFC" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="404" y="206" font-size="16" fill="#0F172A"><tspan font-weight="700">拿到</tspan>　每个节点的事件</text>
+  <text x="404" y="238" font-size="16" fill="#0F172A"><tspan font-weight="700">适合</tspan>　「检索中 / 生成中」</text>
+  <text x="404" y="270" font-size="16" fill="#0F172A"><tspan font-weight="700">代价</tspan>　事件多，必须白名单</text>
+  <text x="404" y="302" font-size="16" fill="#475569" class="mono">astream_events(v="v2")</text>
+  <text x="404" y="334" font-size="16" fill="#EA580C">别把原始事件透传前端</text>
+  <text x="404" y="366" font-size="16" fill="#475569">实测 95 条事件 → 保留 27 条</text>
+
+  <!-- card 3 -->
+  <rect x="724" y="130" width="328" height="44" rx="10" fill="#EA580C"/>
+  <text x="742" y="159" font-size="20" font-weight="700" fill="#FFFFFF">callback</text>
+  <text x="1034" y="158" font-size="16" fill="#FFEDD5" text-anchor="end">旁路钩子</text>
+  <rect x="724" y="174" width="328" height="208" rx="10" fill="#F8FAFC" stroke="#FFEDD5" stroke-width="1.6"/>
+  <text x="742" y="206" font-size="16" fill="#0F172A"><tspan font-weight="700">拿到</tspan>　生命周期钩子</text>
+  <text x="742" y="238" font-size="16" fill="#0F172A"><tspan font-weight="700">适合</tspan>　埋点、审计、进度条</text>
+  <text x="742" y="270" font-size="16" fill="#0F172A"><tspan font-weight="700">代价</tspan>　线程与异常自己处理</text>
+  <text x="742" y="302" font-size="16" fill="#475569" class="mono">BaseCallbackHandler</text>
+  <text x="742" y="334" font-size="16" fill="#EA580C">回调异常会污染主流程</text>
+  <text x="742" y="366" font-size="16" fill="#475569">不改变返回值，只观察或记录</text>
+
+  <text x="48" y="424" font-size="22" font-weight="700" fill="#0F172A">② 一条 SSE 链路：任何一段缓冲，都会毁掉流式</text>
+
+  <!-- sse chain -->
+  <rect x="48" y="444" width="190" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="143" y="478" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="middle">浏览器</text>
+  <text x="143" y="506" font-size="16" fill="#1D4ED8" text-anchor="middle">EventSource / fetch</text>
+  <text x="143" y="530" font-size="16" fill="#475569" text-anchor="middle">逐帧渲染</text>
+
+  <rect x="288" y="444" width="210" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="393" y="478" font-size="18" font-weight="700" fill="#9A3412" text-anchor="middle">反向代理 / CDN</text>
+  <text x="393" y="506" font-size="16" fill="#C2410C" text-anchor="middle">proxy_buffering off</text>
+  <text x="393" y="530" font-size="16" fill="#EA580C" text-anchor="middle">最常见的事故点</text>
+
+  <rect x="548" y="444" width="230" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="663" y="478" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="middle">FastAPI</text>
+  <text x="663" y="506" font-size="16" fill="#1D4ED8" text-anchor="middle">StreamingResponse</text>
+  <text x="663" y="530" font-size="16" fill="#475569" text-anchor="middle">async generator</text>
+
+  <rect x="828" y="444" width="224" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="940" y="478" font-size="18" font-weight="700" fill="#065F46" text-anchor="middle">Runnable</text>
+  <text x="940" y="506" font-size="16" fill="#047857" text-anchor="middle">astream_events</text>
+  <text x="940" y="530" font-size="16" fill="#475569" text-anchor="middle">产出事件</text>
+
+  <line x1="238" y1="492" x2="282" y2="492" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+  <line x1="498" y1="492" x2="542" y2="492" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+  <line x1="778" y1="492" x2="822" y2="492" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="48" y="562" width="1004" height="88" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.6"/>
+  <text x="68" y="594" font-size="16" fill="#0F172A"><tspan font-weight="700">响应头</tspan>　Content-Type: text/event-stream　Cache-Control: no-cache　X-Accel-Buffering: no</text>
+  <text x="68" y="622" font-size="16" fill="#0F172A"><tspan font-weight="700">数据帧</tspan>　data: {...}\n\n　结束帧 data: [DONE]\n\n　心跳注释行 : ping</text>
+  <text x="68" y="644" font-size="16" fill="#EA580C">代理与 CDN 关闭缓冲和 gzip；否则前端会在几十秒后一次性收到全文</text>
+
+  <text x="48" y="690" font-size="22" font-weight="700" fill="#0F172A">③ 流内错误：响应头已发出，只能发一条错误事件</text>
+
+  <rect x="48" y="706" width="1004" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="68" y="740" font-size="16" fill="#9A3412" class="mono">data: {"type":"error","code":"upstream_timeout","retryable":true}</text>
+  <text x="68" y="768" font-size="16" fill="#9A3412" class="mono">data: [DONE]</text>
+  <text x="730" y="740" font-size="16" fill="#0F172A">前端：停止追加半截文本</text>
+  <text x="730" y="768" font-size="16" fill="#0F172A">展示错误原因与「重试」按钮</text>
+
+  <!-- legend -->
+  <rect x="48" y="822" width="14" height="14" rx="3" fill="#2563EB"/>
+  <text x="70" y="835" font-size="16" fill="#475569">stream 最终文本</text>
+  <rect x="278" y="822" width="14" height="14" rx="3" fill="#059669"/>
+  <text x="300" y="835" font-size="16" fill="#475569">astream_events 过程事件</text>
+  <rect x="588" y="822" width="14" height="14" rx="3" fill="#EA580C"/>
+  <text x="610" y="835" font-size="16" fill="#475569">callback 旁路钩子 / 风险点</text>
+</svg>
