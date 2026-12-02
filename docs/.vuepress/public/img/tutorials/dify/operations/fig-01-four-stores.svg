@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="四类存储（元数据库、对象存储、向量库、Redis）的职责、是否可重建、丢失后果与备份优先级，标出元数据库与对象存储两个真相源">
+  <title>四类存储：谁是真相源</title>
+  <desc>四类存储各存什么、是否可重建、丢失后果与备份优先级；元数据库与对象存储是真相源（P0 每日备份），向量库可从文档重建（P1），Redis 部分可重建（P2）。底部标注备份优先级排序与「只备份元数据库」的常见误区。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="40" y="44" font-size="28" font-weight="700" fill="#0F172A">四类存储：谁是真相源</text>
+  <text x="40" y="74" font-size="16" fill="#475569">元数据库与对象存储是真相源（不可重建，P0 每日备份 + 恢复演练）；向量库可从文档重建（P1）；Redis 部分可重建（P2）</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#0F172A">① 四类存储：职责 / 可重建 / 丢失后果 / 备份优先级</text>
+
+  <!-- Card A 元数据库 真相源 -->
+  <rect x="40" y="128" width="510" height="220" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="56" y="162" font-size="17" font-weight="700" fill="#1D4ED8">元数据库（PostgreSQL/MySQL）</text>
+  <rect x="438" y="140" width="96" height="26" rx="13" fill="#2563EB"/>
+  <text x="486" y="158" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">真相源</text>
+  <text x="56" y="196" font-size="16" fill="#475569">存什么：租户、账号、应用配置、会话、</text>
+  <text x="56" y="222" font-size="16" fill="#475569">消息、文档元数据、任务状态</text>
+  <text x="56" y="256" font-size="16" fill="#475569">是否可重建：</text><text x="180" y="256" font-size="16" font-weight="700" fill="#B91C1C">否 · 不可重建</text>
+  <text x="56" y="286" font-size="16" fill="#475569">丢失后果：</text><text x="156" y="286" font-size="16" font-weight="700" fill="#B91C1C">平台数据全丢（最严重）</text>
+  <text x="56" y="316" font-size="16" fill="#475569">备份优先级：</text><text x="172" y="316" font-size="16" font-weight="700" fill="#1D4ED8">P0 · 每日备份 + 恢复演练</text>
+
+  <!-- Card B 对象存储 真相源 -->
+  <rect x="570" y="128" width="510" height="220" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="586" y="162" font-size="17" font-weight="700" fill="#065F46">对象存储</text>
+  <rect x="968" y="140" width="96" height="26" rx="13" fill="#059669"/>
+  <text x="1016" y="158" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">真相源</text>
+  <text x="586" y="196" font-size="16" fill="#475569">存什么：上传文件、生成文件、插件包、</text>
+  <text x="586" y="222" font-size="16" fill="#475569">部分日志</text>
+  <text x="586" y="256" font-size="16" fill="#475569">是否可重建：</text><text x="710" y="256" font-size="16" font-weight="700" fill="#B91C1C">否 · 不可重建</text>
+  <text x="586" y="286" font-size="16" fill="#475569">丢失后果：</text><text x="686" y="286" font-size="16" font-weight="700" fill="#B91C1C">附件与插件丢失</text>
+  <text x="586" y="316" font-size="16" fill="#475569">备份优先级：</text><text x="702" y="316" font-size="16" font-weight="700" fill="#065F46">P0 · 每日备份 + 恢复演练</text>
+
+  <!-- Card C 向量库 -->
+  <rect x="40" y="376" width="510" height="220" rx="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="410" font-size="17" font-weight="700" fill="#475569">向量库</text>
+  <text x="56" y="444" font-size="16" fill="#475569">存什么：分段向量、关键词索引、</text>
+  <text x="56" y="470" font-size="16" fill="#475569">摘要索引</text>
+  <text x="56" y="504" font-size="16" fill="#475569">是否可重建：</text><text x="180" y="504" font-size="16" font-weight="700" fill="#059669">是 · 可从文档重建</text>
+  <text x="56" y="534" font-size="16" fill="#475569">丢失后果：</text><text x="156" y="534" font-size="16" font-weight="700" fill="#EA580C">检索失效，需全量重索引</text>
+  <text x="56" y="564" font-size="16" fill="#475569">备份优先级：</text><text x="172" y="564" font-size="16" font-weight="700" fill="#475569">P1 · 定期备份 + 重建预案</text>
+
+  <!-- Card D Redis -->
+  <rect x="570" y="376" width="510" height="220" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="586" y="410" font-size="17" font-weight="700" fill="#9A3412">Redis</text>
+  <text x="586" y="444" font-size="16" fill="#475569">存什么：Celery broker、缓存、限流、</text>
+  <text x="586" y="470" font-size="16" fill="#475569">短期状态</text>
+  <text x="586" y="504" font-size="16" fill="#475569">是否可重建：</text><text x="710" y="504" font-size="16" font-weight="700" fill="#EA580C">部分可重建</text>
+  <text x="586" y="534" font-size="16" fill="#475569">丢失后果：</text><text x="686" y="534" font-size="16" font-weight="700" fill="#EA580C">队列任务丢失、缓存击穿</text>
+  <text x="586" y="564" font-size="16" fill="#475569">备份优先级：</text><text x="702" y="564" font-size="16" font-weight="700" fill="#9A3412">P2 · AOF 持久化，队列可重放</text>
+
+  <text x="40" y="624" font-size="22" font-weight="700" fill="#0F172A">② 备份优先级与常见误区</text>
+
+  <rect x="40" y="640" width="1040" height="88" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="672" font-size="16" fill="#475569">优先级排序：P0 真相源（每日备份 + 每季度恢复演练）＞ P1 可重建但成本高（定期备份 + 重建预案）＞ P2 可接受丢失（持久化兜底）。</text>
+  <text x="60" y="700" font-size="16" fill="#475569">按「能不能重建」定优先级；不能把「可重建」当「随时可丢」——向量库重建成本随文档量线性上升。</text>
+
+  <rect x="40" y="744" width="1040" height="84" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="60" y="776" font-size="16" font-weight="700" fill="#9A3412">常见误区：只备份元数据库</text>
+  <text x="60" y="804" font-size="16" fill="#475569">恢复后应用配置都在，但用户上传的 PDF 附件、插件包全丢，知识库指向空文件、模型供应商不可用。备份必须覆盖四类存储，并记录版本号与配置。</text>
+
+  <text x="40" y="848" font-size="16" fill="#475569">蓝 = 元数据库（真相源） · 绿 = 对象存储（真相源）/可重建 · 橙 = Redis/重建代价 · 灰 = 向量库</text>
+</svg>

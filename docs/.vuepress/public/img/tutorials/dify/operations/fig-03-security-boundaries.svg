@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="多租户层级（workspace/tenant 隔离 account、app、dataset、plugin）与三道入口（/console/api、/v1、/api）信任域不同；四道安全关卡（nginx、sandbox、ssrf_proxy、plugin_daemon）加元数据库最小权限，并标注越界风险与加固点">
+  <title>多租户与安全边界</title>
+  <desc>workspace/tenant 是隔离边界，下面挂 account、app、dataset、plugin；三道入口 /console/api、/v1、/api 信任域不同；四道安全关卡 nginx、sandbox、ssrf_proxy、plugin_daemon 加元数据库最小权限；底部标注各自的越界风险与加固点。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="40" y="44" font-size="28" font-weight="700" fill="#0F172A">多租户与安全边界</text>
+  <text x="40" y="74" font-size="16" fill="#475569">workspace/tenant 隔离 account/app/dataset/plugin；三道入口信任域不同；四道安全关卡 + 元数据库最小权限</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#0F172A">① 多租户层级与三道入口</text>
+
+  <!-- hierarchy top box -->
+  <rect x="40" y="128" width="520" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="300" y="166" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">workspace / tenant · 隔离边界</text>
+
+  <!-- connectors -->
+  <line x1="300" y1="192" x2="300" y2="214" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="98" y1="214" x2="494" y2="214" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="98" y1="214" x2="98" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="230" y1="214" x2="230" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="362" y1="214" x2="362" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="494" y1="214" x2="494" y2="230" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- children -->
+  <rect x="40" y="230" width="116" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="98" y="258" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">账号</text>
+  <text x="98" y="282" font-size="16" fill="#475569" text-anchor="middle">account</text>
+  <rect x="172" y="230" width="116" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="230" y="258" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">应用</text>
+  <text x="230" y="282" font-size="16" fill="#475569" text-anchor="middle">app</text>
+  <rect x="304" y="230" width="116" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="362" y="258" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">知识库</text>
+  <text x="362" y="282" font-size="16" fill="#475569" text-anchor="middle">dataset</text>
+  <rect x="436" y="230" width="116" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="494" y="258" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">插件</text>
+  <text x="494" y="282" font-size="16" fill="#475569" text-anchor="middle">plugin</text>
+
+  <text x="40" y="334" font-size="16" fill="#EA580C">越界风险：跨 workspace 读应用、低权限成员改配置、Key 泄露、伪造 user 读他人会话</text>
+
+  <!-- 三道入口 -->
+  <text x="620" y="136" font-size="16" font-weight="700" fill="#0F172A">三道入口 · 信任域不同</text>
+  <rect x="620" y="152" width="460" height="62" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="180" font-size="16" font-weight="700" fill="#065F46">/console/api · 构建者</text>
+  <text x="640" y="204" font-size="16" fill="#475569">登录会话 / SSO</text>
+  <rect x="620" y="228" width="460" height="62" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="640" y="256" font-size="16" font-weight="700" fill="#1D4ED8">/v1 · 外部系统</text>
+  <text x="640" y="280" font-size="16" fill="#475569">Bearer Service API Key</text>
+  <rect x="620" y="304" width="460" height="62" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="640" y="332" font-size="16" font-weight="700" fill="#475569">/api · 终端用户</text>
+  <text x="640" y="356" font-size="16" fill="#475569">用户标识 / 会话</text>
+  <text x="620" y="392" font-size="16" fill="#475569">共用 service 与 core，但鉴权 / 限流 / 审计要分开</text>
+
+  <text x="40" y="428" font-size="22" font-weight="700" fill="#0F172A">② 四道安全关卡 + 元数据库最小权限</text>
+
+  <!-- chain boxes -->
+  <rect x="40" y="444" width="240" height="80" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="478" font-size="16" font-weight="700" fill="#475569">nginx · 入口</text>
+  <text x="56" y="504" font-size="16" fill="#475569">TLS · 请求体 · SSE 缓冲</text>
+
+  <rect x="306" y="444" width="240" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="322" y="478" font-size="16" font-weight="700" fill="#1D4ED8">sandbox · 代码执行</text>
+  <text x="322" y="504" font-size="16" fill="#475569">独立镜像 · 限网 · 超时</text>
+
+  <rect x="572" y="444" width="240" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="588" y="478" font-size="16" font-weight="700" fill="#065F46">ssrf_proxy · 出站</text>
+  <text x="588" y="504" font-size="16" fill="#475569">允许列表 · 拦元数据地址</text>
+
+  <rect x="838" y="444" width="240" height="80" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="854" y="478" font-size="16" font-weight="700" fill="#9A3412">plugin_daemon · 插件</text>
+  <text x="854" y="504" font-size="16" fill="#475569">签名校验 · 5003 仅开发</text>
+
+  <line x1="282" y1="484" x2="304" y2="484" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="548" y1="484" x2="570" y2="484" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="814" y1="484" x2="836" y2="484" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="540" width="1040" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="576" font-size="16" font-weight="700" fill="#475569">元数据库 · 数据层</text>
+  <text x="220" y="576" font-size="16" fill="#475569">最小权限：独立账号、最小权限、加密连接</text>
+
+  <!-- 越界风险与加固点 cards -->
+  <rect x="40" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="56" y="646" font-size="16" font-weight="700" fill="#9A3412">nginx 越界</text>
+  <text x="56" y="674" font-size="16" fill="#EA580C">请求体太小→413，太大→被滥用</text>
+  <text x="56" y="698" font-size="16" fill="#EA580C">SSE 缓冲→流式卡顿</text>
+  <text x="56" y="740" font-size="16" font-weight="700" fill="#059669">加固：请求体/超时/关 SSE 缓冲</text>
+
+  <rect x="306" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="322" y="646" font-size="16" font-weight="700" fill="#9A3412">sandbox 越界</text>
+  <text x="322" y="674" font-size="16" fill="#EA580C">放开网络/共享文件系统</text>
+  <text x="322" y="698" font-size="16" fill="#EA580C">→任意 Python 逃逸</text>
+  <text x="322" y="740" font-size="16" font-weight="700" fill="#059669">加固：限网/超时内存/固定依赖源</text>
+
+  <rect x="572" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="588" y="646" font-size="16" font-weight="700" fill="#9A3412">ssrf_proxy 越界</text>
+  <text x="588" y="674" font-size="16" fill="#EA580C">不限制→读云元数据</text>
+  <text x="588" y="698" font-size="16" fill="#EA580C">/内网管理接口</text>
+  <text x="588" y="740" font-size="16" font-weight="700" fill="#059669">加固：允许列表 + DNS 解析校验</text>
+
+  <rect x="838" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="854" y="646" font-size="16" font-weight="700" fill="#9A3412">plugin_daemon 越界</text>
+  <text x="854" y="674" font-size="16" fill="#EA580C">公网 5003</text>
+  <text x="854" y="698" font-size="16" fill="#EA580C">→任意装插件</text>
+  <text x="854" y="740" font-size="16" font-weight="700" fill="#059669">加固：关调试端口/固定来源/签名</text>
+
+  <text x="40" y="806" font-size="16" fill="#475569">SSRF 是 LLM 应用高频风险：模型代访问 URL，服务端不限制就会读云厂商元数据 / 内网管理接口；后台任务要显式带 tenant_id，并在数据访问层二次校验。</text>
+  <text x="40" y="838" font-size="16" fill="#475569">蓝 = 多租户/入口 · 橙 = 越界风险 · 绿 = 加固点 · 灰 = 通用</text>
+</svg>
