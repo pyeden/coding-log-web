@@ -107,33 +107,33 @@
   <rect x="906" y="356" width="24" height="34" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
   <text x="918" y="378" font-size="16" fill="#334155" text-anchor="middle" class="mono">n</text>
   <text x="940" y="380" font-size="16" fill="#64748B">…</text>
-  <path d="M 918 392 L 918 404 L 803 404 L 803 412" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <rect x="748" y="414" width="110" height="36" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
-  <text x="803" y="438" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" class="mono">join(chunks)</text>
-  <line x1="860" y1="432" x2="878" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <rect x="882" y="414" width="132" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-  <text x="948" y="438" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">== invoke 结果</text>
+  <path d="M 918 392 L 918 404 L 811 404 L 811 412" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="748" y="414" width="126" height="36" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="811" y="438" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" class="mono">join(chunks)</text>
+  <line x1="877" y1="432" x2="884" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="886" y="414" width="132" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="952" y="438" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">== invoke 结果</text>
   <text x="748" y="494" font-size="16" fill="#334155">片段粒度由实现决定</text>
   <text x="748" y="520" font-size="16" fill="#64748B">以官方文档为准，先真机验证</text>
 
   <!-- conventions -->
   <text x="64" y="606" font-size="20" font-weight="700" fill="#0F172A">自定义 Runnable 的四条约定</text>
-  <rect x="64" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="64" y="622" width="236" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="82" y="650" font-size="16" font-weight="700" fill="#1D4ED8">契约一致</text>
   <text x="82" y="676" font-size="16" fill="#475569">四个入口共享同一份</text>
-  <text x="82" y="696" font-size="16" fill="#475569">输入 / 输出 schema</text>
-  <rect x="316" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="82" y="702" font-size="16" fill="#475569">输入 / 输出 schema</text>
+  <rect x="316" y="622" width="236" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="334" y="650" font-size="16" font-weight="700" fill="#1D4ED8">batch 保序</text>
   <text x="334" y="676" font-size="16" fill="#475569">输出顺序必须等于</text>
-  <text x="334" y="696" font-size="16" fill="#475569">输入列表顺序</text>
-  <rect x="568" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="334" y="702" font-size="16" fill="#475569">输入列表顺序</text>
+  <rect x="568" y="622" width="236" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="586" y="650" font-size="16" font-weight="700" fill="#1D4ED8">stream 可聚合</text>
   <text x="586" y="676" font-size="16" fill="#475569">片段拼接结果必须</text>
-  <text x="586" y="696" font-size="16" fill="#475569">等于 invoke</text>
-  <rect x="820" y="622" width="232" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="586" y="702" font-size="16" fill="#475569">等于 invoke</text>
+  <rect x="820" y="622" width="232" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="838" y="650" font-size="16" font-weight="700" fill="#1D4ED8">同步异步同源</text>
   <text x="838" y="676" font-size="16" fill="#475569">异步版本不复制</text>
-  <text x="838" y="696" font-size="16" fill="#475569">业务逻辑</text>
+  <text x="838" y="702" font-size="16" fill="#475569">业务逻辑</text>
 
   <text x="48" y="760" font-size="16" fill="#64748B">图 1 · Runnable 契约四方法</text>
   <text x="1052" y="760" font-size="16" fill="#64748B" text-anchor="end">契约只规定形状与入口</text>

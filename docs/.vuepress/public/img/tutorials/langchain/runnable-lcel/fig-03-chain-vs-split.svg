@@ -73,21 +73,21 @@
   <text x="610" y="232" font-size="16" fill="#334155" class="mono">query → retriever → docs</text>
   <text x="610" y="256" font-size="16" fill="#64748B">可单测 · 失败只影响取数</text>
   <rect x="906" y="186" width="106" height="26" rx="13" fill="#047857"/>
-  <text x="959" y="204" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">retry ×2</text>
+  <text x="959" y="205" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">retry ×2</text>
 
   <rect x="592" y="288" width="436" height="94" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
   <text x="610" y="316" font-size="18" font-weight="700" fill="#047857">② 生成子链</text>
   <text x="610" y="344" font-size="16" fill="#334155" class="mono">docs → prompt → model → parser</text>
   <text x="610" y="368" font-size="16" fill="#64748B">备用模型 · 解析器可换</text>
   <rect x="890" y="298" width="122" height="26" rx="13" fill="#047857"/>
-  <text x="951" y="316" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">fallback</text>
+  <text x="951" y="317" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">fallback</text>
 
   <rect x="592" y="400" width="436" height="94" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
   <text x="610" y="428" font-size="18" font-weight="700" fill="#047857">③ 后处理子链</text>
   <text x="610" y="456" font-size="16" fill="#334155" class="mono">text → format → validate</text>
   <text x="610" y="480" font-size="16" fill="#64748B">独立观测 · 可复用</text>
   <rect x="890" y="410" width="122" height="26" rx="13" fill="#047857"/>
-  <text x="951" y="428" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">run_name</text>
+  <text x="951" y="429" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">run_name</text>
 
   <line x1="810" y1="272" x2="810" y2="286" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
   <line x1="810" y1="384" x2="810" y2="398" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
