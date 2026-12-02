@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="内置、自定义、插件、MCP、workflow_as_tool 五类工具来源汇聚到 tool_engine 统一调度，底部标注失败降级策略与递归、超时风险">
+  <title>工具的五类来源与统一调度</title>
+  <desc>五类工具来源（builtin、custom、plugin、MCP、workflow_as_tool）汇聚到 core/tools/tool_engine.py 统一调度；底部标注失败降级策略（可判定、不静默）与递归、超时风险。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="40" y="44" font-size="28" font-weight="700" fill="#0F172A">工具的五类来源与统一调度</text>
+  <text x="40" y="74" font-size="16" fill="#475569">builtin / custom / plugin / MCP / workflow_as_tool 五类来源，由 core/tools/tool_engine.py 统一调度；底部标失败降级与递归/超时风险</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#0F172A">① 五类工具来源</text>
+
+  <rect x="40" y="128" width="200" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="56" y="156" font-size="16" font-weight="700" fill="#1D4ED8">builtin_tool</text>
+  <text x="56" y="182" font-size="16" fill="#475569">内置工具 · 搜索/抓取</text>
+  <text x="56" y="208" font-size="16" fill="#475569">通用能力，随平台</text>
+  <text x="56" y="234" font-size="16" fill="#475569">版本发布</text>
+  <text x="56" y="258" font-size="16" fill="#EA580C">约束：跟主版本走</text>
+
+  <rect x="250" y="128" width="200" height="140" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="266" y="156" font-size="16" font-weight="700" fill="#065F46">custom_tool</text>
+  <text x="266" y="182" font-size="16" fill="#475569">自定义工具 · 接内部</text>
+  <text x="266" y="208" font-size="16" fill="#475569">REST API，落地最快</text>
+  <text x="266" y="234" font-size="16" fill="#475569">一份 schema + 鉴权</text>
+  <text x="266" y="258" font-size="16" fill="#EA580C">约束：要写 OpenAPI schema</text>
+
+  <rect x="460" y="128" width="200" height="140" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="476" y="156" font-size="16" font-weight="700" fill="#9A3412">plugin_tool</text>
+  <text x="476" y="182" font-size="16" fill="#475569">插件工具 · 可复用</text>
+  <text x="476" y="208" font-size="16" fill="#475569">可分发的工具包</text>
+  <text x="476" y="234" font-size="16" fill="#475569">跨应用复用</text>
+  <text x="476" y="258" font-size="16" fill="#EA580C">约束：打包 + 签名</text>
+
+  <rect x="670" y="128" width="200" height="140" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="686" y="156" font-size="16" font-weight="700" fill="#475569">mcp_tool</text>
+  <text x="686" y="182" font-size="16" fill="#475569">MCP 工具 · 接生态</text>
+  <text x="686" y="208" font-size="16" fill="#475569">协议统一、可复用</text>
+  <text x="686" y="234" font-size="16" fill="#475569">多一层网络依赖</text>
+  <text x="686" y="258" font-size="16" fill="#EA580C">约束：依赖 MCP 服务可用性</text>
+
+  <rect x="880" y="128" width="200" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="896" y="156" font-size="16" font-weight="700" fill="#1D4ED8">workflow_as_tool</text>
+  <text x="896" y="182" font-size="16" fill="#475569">把工作流发布成工具</text>
+  <text x="896" y="208" font-size="16" fill="#475569">封装稳定内部流程</text>
+  <text x="896" y="234" font-size="16" fill="#475569">供其他应用调用</text>
+  <text x="896" y="258" font-size="16" fill="#EA580C">约束：递归 + 超时风险</text>
+
+  <line x1="140" y1="268" x2="140" y2="300" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="350" y1="268" x2="350" y2="300" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="560" y1="268" x2="560" y2="300" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="770" y1="268" x2="770" y2="300" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="980" y1="268" x2="980" y2="300" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="302" width="1040" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="60" y="334" font-size="18" font-weight="700" fill="#1D4ED8">② tool_engine 统一调度 · core/tools/tool_engine.py</text>
+  <text x="60" y="364" font-size="16" fill="#475569">解析工具类型 → 取对应 provider → 组装请求/注入凭据 → 归一化结果：成功回变量池，失败给「错误类型 + 可重试标记」</text>
+
+  <text x="40" y="432" font-size="22" font-weight="700" fill="#0F172A">③ 失败降级：别让一个工具拖垮整条流程</text>
+
+  <rect x="40" y="448" width="510" height="270" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="60" y="480" font-size="16" font-weight="700" fill="#1D4ED8">失败降级 · 可判定</text>
+  <text x="60" y="510" font-size="16" fill="#475569">模型 provider 不可用 → 切备用模型/供应商，提示降级</text>
+  <text x="60" y="536" font-size="16" fill="#475569">插件守护进程不可用 → 熔断，走非插件路径或明确报错</text>
+  <text x="60" y="562" font-size="16" fill="#475569">单个工具超时 → 节点级重试 + 超时，别拖垮 run</text>
+  <text x="60" y="588" font-size="16" fill="#475569">MCP Server 不可用 → 标记工具不可用，别让模型反复试</text>
+  <text x="60" y="614" font-size="16" fill="#475569">凭据过期 → 提前告警，按租户轮换</text>
+  <text x="60" y="640" font-size="16" font-weight="700" fill="#EA580C">不要静默降级 → 让用户知道答案来自备用/缺数据</text>
+
+  <rect x="570" y="448" width="510" height="270" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="590" y="480" font-size="16" font-weight="700" fill="#9A3412">递归 / 超时风险</text>
+  <text x="590" y="510" font-size="16" fill="#475569">workflow_as_tool 调用自己 → 可能无限循环</text>
+  <text x="590" y="536" font-size="16" fill="#475569">要设调用深度限制与超时，别让循环拖垮 run</text>
+  <text x="590" y="562" font-size="16" fill="#475569">不同工具错误形态差异大：404 / 鉴权过期 / 超时 / 空结果</text>
+  <text x="590" y="588" font-size="16" fill="#475569">直接把错误字符串丢给模型，模型会「编一个合理答案」</text>
+  <text x="590" y="614" font-size="16" fill="#475569">正确做法：把错误转成明确状态，让工作流</text>
+  <text x="590" y="640" font-size="16" fill="#475569">走失败分支或重试，而不是让模型猜</text>
+
+  <rect x="40" y="744" width="1040" height="54" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="778" font-size="16" fill="#475569">核心原则「可判定」：工作流里要有明确条件分支——主模型失败是否切备用、工具失败是否用缓存、检索失败是否退化为纯生成；没有分支，所谓降级只是把错误往后传。</text>
+
+  <text x="40" y="826" font-size="16" fill="#475569">蓝 = builtin/workflow_as_tool · 绿 = custom · 橙 = plugin/风险 · 灰 = MCP</text>
+</svg>

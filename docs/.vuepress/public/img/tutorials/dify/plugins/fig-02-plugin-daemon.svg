@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="主进程 api 与 plugin_daemon（端口 5002、独立数据库 dify_plugin）之间的插件调用与 /inner/api 回调，provider 插件连外部 API，并标注强随机 Key、签名校验、5003 仅开发、目录备份四点与故障域">
+  <title>插件守护进程：边界与代价</title>
+  <desc>主进程 api 通过 plugin_daemon（5002，独立数据库 dify_plugin）加载 provider 插件并连接外部 API，/inner/api 回调主进程；标注强随机 Key、签名校验、5003 仅开发、目录备份四点与故障域变多的代价。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="40" y="44" font-size="28" font-weight="700" fill="#0F172A">插件守护进程：边界与代价</text>
+  <text x="40" y="74" font-size="16" fill="#475569">主进程 api ↔ plugin_daemon(5002) ↔ provider 插件 ↔ 外部 API；下方标安全运维四点与故障域</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#0F172A">① 一次插件调用的往返</text>
+
+  <rect x="40" y="128" width="230" height="120" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="56" y="158" font-size="16" font-weight="700" fill="#1D4ED8">主进程 · api (5001)</text>
+  <text x="56" y="186" font-size="16" fill="#475569">编排工作流</text>
+  <text x="56" y="212" font-size="16" fill="#475569">渲染配置表单</text>
+  <text x="56" y="238" font-size="16" fill="#475569">不实现推理/工具协议</text>
+
+  <rect x="310" y="128" width="290" height="120" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="326" y="158" font-size="16" font-weight="700" fill="#065F46">plugin_daemon · 5002</text>
+  <text x="326" y="186" font-size="16" fill="#475569">安装/运行 provider 插件</text>
+  <text x="326" y="212" font-size="16" fill="#475569">独立 DB · dify_plugin</text>
+  <text x="326" y="238" font-size="16" fill="#475569">进程隔离</text>
+
+  <rect x="640" y="128" width="210" height="120" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="656" y="158" font-size="16" font-weight="700" fill="#1D4ED8">provider 插件</text>
+  <text x="656" y="186" font-size="16" fill="#475569">鉴权</text>
+  <text x="656" y="212" font-size="16" fill="#475569">请求外部 API</text>
+  <text x="656" y="238" font-size="16" fill="#475569">解析响应</text>
+
+  <rect x="890" y="128" width="190" height="120" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="906" y="158" font-size="16" font-weight="700" fill="#475569">外部 API</text>
+  <text x="906" y="186" font-size="16" fill="#475569">OpenAI / 通义</text>
+  <text x="906" y="212" font-size="16" fill="#475569">自建模型…</text>
+
+  <line x1="270" y1="188" x2="308" y2="188" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="600" y1="188" x2="638" y2="188" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="850" y1="188" x2="888" y2="188" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <path d="M 455 248 L 455 274 L 155 274 L 155 250" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrGreen)"/>
+  <text x="196" y="268" font-size="16" fill="#059669">/inner/api 回调 · 签名校验</text>
+
+  <text x="40" y="330" font-size="22" font-weight="700" fill="#0F172A">② 安全与运维四点</text>
+
+  <rect x="40" y="348" width="245" height="110" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="56" y="376" font-size="16" font-weight="700" fill="#1D4ED8">① 强随机 Key</text>
+  <text x="56" y="402" font-size="16" fill="#475569">SERVER_KEY / 内部 Key</text>
+  <text x="56" y="428" font-size="16" fill="#475569">默认值只适合本地，生产必改</text>
+
+  <rect x="305" y="348" width="245" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="321" y="376" font-size="16" font-weight="700" fill="#065F46">② 签名校验</text>
+  <text x="321" y="402" font-size="16" fill="#475569">默认开启，生产保持</text>
+  <text x="321" y="428" font-size="16" fill="#475569">别为装来路不明的插件关掉</text>
+
+  <rect x="570" y="348" width="245" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="586" y="376" font-size="16" font-weight="700" fill="#9A3412">③ 5003 仅开发</text>
+  <text x="586" y="402" font-size="16" fill="#475569">远程装插件端口</text>
+  <text x="586" y="428" font-size="16" fill="#475569">公网开放 = 装插件入口</text>
+
+  <rect x="835" y="348" width="245" height="110" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="851" y="376" font-size="16" font-weight="700" fill="#475569">④ 目录备份</text>
+  <text x="851" y="402" font-size="16" fill="#475569">插件库 + 插件目录</text>
+  <text x="851" y="428" font-size="16" fill="#475569">恢复后避免插件全部重装</text>
+
+  <text x="40" y="500" font-size="22" font-weight="700" fill="#0F172A">③ 故障域变多</text>
+
+  <rect x="40" y="520" width="1040" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="60" y="556" font-size="22" font-weight="700" fill="#9A3412">⚠ 独立进程的代价：故障域变多</text>
+  <text x="60" y="592" font-size="16" fill="#475569">plugin_daemon 挂了 → 所有依赖插件的模型与工具都会失败；插件进程卡死 → 拖慢调用方。</text>
+  <text x="60" y="620" font-size="16" fill="#475569">必须像核心服务一样监控：健康检查 / 错误率 / 调用延迟 / 安装队列，一个都不能少。</text>
+  <text x="60" y="648" font-size="16" fill="#475569">排查插件问题要同时看三份日志：主进程日志、插件守护进程日志、插件自身日志。</text>
+
+  <text x="40" y="710" font-size="16" fill="#475569">蓝 = 主进程/插件 · 绿 = 守护进程/安全 · 橙 = 风险/仅开发 · 灰 = 外部 · 绿虚线 = /inner/api 回调</text>
+
+  <rect x="40" y="736" width="1040" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="772" font-size="16" fill="#475569">关键配置：SERVER_KEY / 内部 API Key 强随机；FORCE_VERIFYING_SIGNATURE=true；PLUGIN_REMOTE_INSTALLING_PORT=5003 仅开发；PLUGIN_STORAGE_TYPE=local 目录要备份。</text>
+</svg>

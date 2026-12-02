@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="六类模型（LLM、Text Embedding、Rerank、Speech2Text、TTS、Moderation）的输入输出与常见坑，以及上层节点、ModelManager、provider 插件、外部 API 的取实例路径，并标注最小公倍数代价与 workspace 凭据边界">
+  <title>六类模型：统一接口，能力外挂</title>
+  <desc>六类模型各自的输入、输出与常见坑；下层是上层节点、ModelManager、provider 插件、外部 API 的取实例路径；底部标注「最小公倍数」代价与 workspace 凭据边界。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="40" y="44" font-size="28" font-weight="700" fill="#0F172A">六类模型：统一接口，能力外挂</text>
+  <text x="40" y="74" font-size="16" fill="#475569">ModelManager 按 租户/供应商/类型 取实例，provider 插件声明能力后连外部 API；底部标「最小公倍数」代价与 workspace 凭据边界</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#0F172A">① 六类模型：输入 / 输出 / 常见坑</text>
+
+  <rect x="40" y="128" width="330" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="56" y="154" font-size="16" font-weight="700" fill="#1D4ED8">LLM · 生成</text>
+  <text x="56" y="178" font-size="16" fill="#475569">消息/文本 → 文本或流</text>
+  <text x="56" y="204" font-size="16" fill="#EA580C">坑：上下文长度、停止词、计费口径</text>
+
+  <rect x="395" y="128" width="330" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="411" y="154" font-size="16" font-weight="700" fill="#1D4ED8">Text Embedding · 向量化</text>
+  <text x="411" y="178" font-size="16" fill="#475569">文本 → 向量</text>
+  <text x="411" y="204" font-size="16" fill="#EA580C">坑：维度/归一化，换模型需重建</text>
+
+  <rect x="750" y="128" width="330" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="766" y="154" font-size="16" font-weight="700" fill="#065F46">Rerank · 重排</text>
+  <text x="766" y="178" font-size="16" fill="#475569">查询 + 候选 → 分数</text>
+  <text x="766" y="204" font-size="16" fill="#EA580C">坑：候选数量与延迟</text>
+
+  <rect x="40" y="232" width="330" height="92" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="56" y="258" font-size="16" font-weight="700" fill="#9A3412">Speech2Text · 转写</text>
+  <text x="56" y="282" font-size="16" fill="#475569">音频 → 文本</text>
+  <text x="56" y="308" font-size="16" fill="#EA580C">坑：采样率/格式、长音频切分</text>
+
+  <rect x="395" y="232" width="330" height="92" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="411" y="258" font-size="16" font-weight="700" fill="#9A3412">TTS · 合成</text>
+  <text x="411" y="282" font-size="16" fill="#475569">文本 → 音频</text>
+  <text x="411" y="308" font-size="16" fill="#EA580C">坑：音色/流式、并发限制</text>
+
+  <rect x="750" y="232" width="330" height="92" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="766" y="258" font-size="16" font-weight="700" fill="#475569">Moderation · 审核</text>
+  <text x="766" y="282" font-size="16" fill="#475569">文本 → 判定</text>
+  <text x="766" y="308" font-size="16" fill="#EA580C">坑：误杀、区域合规差异</text>
+
+  <text x="40" y="362" font-size="22" font-weight="700" fill="#0F172A">② 下层：一次「取实例」的路径</text>
+
+  <rect x="40" y="380" width="230" height="84" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="412" font-size="16" font-weight="700" fill="#475569">① 上层节点</text>
+  <text x="56" y="438" font-size="16" fill="#475569">只要说「我要一个 LLM」</text>
+
+  <rect x="310" y="380" width="230" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="326" y="412" font-size="16" font-weight="700" fill="#1D4ED8">② ModelManager</text>
+  <text x="326" y="438" font-size="16" fill="#475569">按租户/供应商/类型取实例</text>
+
+  <rect x="580" y="380" width="230" height="84" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="596" y="412" font-size="16" font-weight="700" fill="#065F46">③ provider 插件</text>
+  <text x="596" y="438" font-size="16" fill="#475569">凭据 schema / 模型列表 / 能力</text>
+
+  <rect x="850" y="380" width="230" height="84" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="866" y="412" font-size="16" font-weight="700" fill="#475569">④ 外部 API</text>
+  <text x="866" y="438" font-size="16" fill="#475569">真实推理/向量/转写…</text>
+
+  <line x1="270" y1="422" x2="308" y2="422" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="540" y1="422" x2="578" y2="422" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="810" y1="422" x2="848" y2="422" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <text x="40" y="512" font-size="22" font-weight="700" fill="#0F172A">③ 代价与边界</text>
+
+  <rect x="40" y="528" width="510" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="60" y="560" font-size="16" font-weight="700" fill="#9A3412">「最小公倍数」代价</text>
+  <text x="60" y="590" font-size="16" fill="#475569">统一接口只暴露各厂商的公共参数，</text>
+  <text x="60" y="616" font-size="16" fill="#475569">特殊参数透传不了；深度定制只能写</text>
+  <text x="60" y="642" font-size="16" fill="#475569">自定义 provider，或在代码节点直连。</text>
+
+  <rect x="570" y="528" width="510" height="150" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="590" y="560" font-size="16" font-weight="700" fill="#065F46">workspace 凭据边界</text>
+  <text x="590" y="590" font-size="16" fill="#475569">模型凭据按 workspace/租户存储，换</text>
+  <text x="590" y="616" font-size="16" fill="#475569">workspace 部署要迁移或重配；泄露</text>
+  <text x="590" y="642" font-size="16" fill="#475569">影响整个 workspace，轮换按租户做。</text>
+
+  <rect x="40" y="706" width="1040" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="740" font-size="16" fill="#475569">统一抽象的两个好处：节点配置可跨供应商迁移；用量、错误、重试在一层内归一化。代价就是上面的「最小公倍数」与「凭据边界」两件事。</text>
+
+  <text x="40" y="802" font-size="16" fill="#475569">蓝 = LLM/向量 · 绿 = 重排 · 橙 = 语音与代价 · 灰 = 审核/通用</text>
+</svg>
