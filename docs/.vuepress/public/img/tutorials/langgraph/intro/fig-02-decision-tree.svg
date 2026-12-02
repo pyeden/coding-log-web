@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="判断树：根问题是流程是否需要暂停、恢复、人工介入或多角色共享状态；任一为是则选薄抽象 LangGraph；全部为否则按主要诉求选择普通函数或链、Dify、n8n">
+  <title>该不该上图：四问判断树</title>
+  <desc>从根问题出发：只要暂停、恢复、人工介入、多角色共享状态中任一为硬需求，就优先考虑 LangGraph；没有硬需求时，单轮问答选普通函数或链，业务可视化选 Dify，系统集成与定时事件选 n8n。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="760" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">该不该上图：四问判断树</text>
+  <text x="48" y="84" font-size="16" fill="#475569">从根问题开始，只回答是 / 否；任一硬需求成立，就优先薄抽象。</text>
+
+  <rect x="250" y="110" width="600" height="110" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="550" y="148" font-size="20" font-weight="700" fill="#1E3A8A" text-anchor="middle">根问题：流程是否需要</text>
+  <text x="550" y="180" font-size="20" font-weight="700" fill="#1E3A8A" text-anchor="middle">暂停 / 恢复 / 人工介入 / 多角色共享状态？</text>
+  <text x="550" y="208" font-size="16" fill="#475569" text-anchor="middle">（任一为「是」，就算硬需求）</text>
+
+  <line x1="450" y1="220" x2="300" y2="282" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <text x="312" y="252" font-size="16" fill="#1D4ED8">任一为是</text>
+  <line x1="650" y1="220" x2="800" y2="282" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+  <text x="700" y="252" font-size="16" fill="#475569">全部为否</text>
+
+  <rect x="80" y="290" width="430" height="160" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="104" y="325" font-size="22" font-weight="700" fill="#1D4ED8">→ 薄抽象 / 图：LangGraph</text>
+  <text x="104" y="357" font-size="16" fill="#1E3A8A">流程、状态、恢复方式都由你定义</text>
+  <text x="104" y="383" font-size="16" fill="#1E3A8A">典型：审批、长任务、多角色协作</text>
+  <text x="104" y="409" font-size="16" fill="#475569">阅读：02 状态 → 03 控制流 → 04 持久化</text>
+
+  <rect x="600" y="290" width="420" height="90" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="810" y="326" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">没有硬需求</text>
+  <text x="810" y="356" font-size="18" fill="#475569" text-anchor="middle">主要诉求是什么？（三选一）</text>
+
+  <line x1="810" y1="380" x2="210" y2="554" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <line x1="810" y1="380" x2="540" y2="554" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+  <line x1="810" y1="380" x2="870" y2="554" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+
+  <rect x="60" y="560" width="300" height="130" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="210" y="595" font-size="20" font-weight="700" fill="#065F46" text-anchor="middle">单轮问答 / 简单工具调用</text>
+  <text x="210" y="625" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">→ 普通函数 / 链</text>
+  <text x="210" y="655" font-size="16" fill="#065F46" text-anchor="middle">无状态、无审批，别上图</text>
+  <text x="210" y="678" font-size="16" fill="#065F46" text-anchor="middle">一次调用能做完就别加层</text>
+
+  <rect x="390" y="560" width="300" height="130" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="540" y="595" font-size="20" font-weight="700" fill="#9A3412" text-anchor="middle">业务人员要可视化搭流程</text>
+  <text x="540" y="625" font-size="20" font-weight="700" fill="#EA580C" text-anchor="middle">→ Dify</text>
+  <text x="540" y="655" font-size="16" fill="#9A3412" text-anchor="middle">平台化工作流与知识库</text>
+  <text x="540" y="678" font-size="16" fill="#9A3412" text-anchor="middle">标准流程上线快，深度定制绕路</text>
+
+  <rect x="720" y="560" width="320" height="130" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="880" y="595" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">系统集成 / 定时事件</text>
+  <text x="880" y="625" font-size="20" font-weight="700" fill="#475569" text-anchor="middle">→ n8n</text>
+  <text x="880" y="655" font-size="16" fill="#334155" text-anchor="middle">触发器 + 节点，模型只是节点</text>
+  <text x="880" y="678" font-size="16" fill="#334155" text-anchor="middle">失败重试、跨系统同步是主场</text>
+
+  <text x="48" y="730" font-size="16" fill="#475569">仍不确定：先按最小实现写；出现第二个硬需求，再上图。</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-label="四个痛点映射到四组原语：控制流散乱对应 graph 与 edge，失败重跑对应 checkpoint 与 thread，人工审批对应 interrupt 与 Command，多角色协作对应 subgraph 与 supervisor">
+  <title>四个痛点与四组原语的对应关系</title>
+  <desc>左列是四类真实痛点，右列是 LangGraph 提供的原语：graph/edge 画清控制流，checkpoint/thread 支持恢复，interrupt/Command 支持人在回路，subgraph/supervisor 支持多智能体协作。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="720" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">四个痛点 → 四组原语</text>
+  <text x="48" y="84" font-size="16" fill="#475569">LangGraph 不替你决策，只提供把流程装进可控骨架的零件。</text>
+
+  <text x="60" y="130" font-size="22" font-weight="700" fill="#0F172A">真实痛点</text>
+  <text x="650" y="130" font-size="22" font-weight="700" fill="#0F172A">对应原语</text>
+
+  <rect x="60" y="190" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="228" font-size="20" font-weight="700" fill="#0F172A">控制流散落在 if/else</text>
+  <text x="80" y="256" font-size="16" fill="#475569">分支一多，没人说得清有几条路径</text>
+  <line x1="430" y1="240" x2="638" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <text x="452" y="228" font-size="16" fill="#64748B">画出来</text>
+  <rect x="650" y="190" width="390" height="100" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="670" y="228" font-size="20" font-weight="700" fill="#1D4ED8">graph + edge</text>
+  <text x="670" y="256" font-size="16" fill="#1E3A8A">节点与条件边画出路径；循环要显式出口</text>
+  <text x="670" y="280" font-size="16" fill="#475569">第 02–03 章</text>
+
+  <rect x="60" y="310" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="348" font-size="20" font-weight="700" fill="#0F172A">失败只能从头再跑</text>
+  <text x="80" y="376" font-size="16" fill="#475569">前面的 token 和时间全部作废</text>
+  <line x1="430" y1="360" x2="638" y2="360" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <text x="452" y="348" font-size="16" fill="#64748B">存下来</text>
+  <rect x="650" y="310" width="390" height="100" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="670" y="348" font-size="20" font-weight="700" fill="#065F46">checkpoint + thread</text>
+  <text x="670" y="376" font-size="16" fill="#065F46">每个超步落盘；按 thread_id 读回继续</text>
+  <text x="670" y="400" font-size="16" fill="#475569">第 04 章</text>
+
+  <rect x="60" y="430" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="468" font-size="20" font-weight="700" fill="#0F172A">人工审批塞不进去</text>
+  <text x="80" y="496" font-size="16" fill="#475569">发邮件、下单、改生产数据不能全自动</text>
+  <line x1="430" y1="480" x2="638" y2="480" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+  <text x="452" y="468" font-size="16" fill="#64748B">停下来</text>
+  <rect x="650" y="430" width="390" height="100" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="670" y="468" font-size="20" font-weight="700" fill="#9A3412">interrupt + Command</text>
+  <text x="670" y="496" font-size="16" fill="#9A3412">节点内挂起，Command(resume=...) 恢复</text>
+  <text x="670" y="520" font-size="16" fill="#475569">第 05 章</text>
+
+  <rect x="60" y="550" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="588" font-size="20" font-weight="700" fill="#0F172A">多角色互相甩锅</text>
+  <text x="80" y="616" font-size="16" fill="#475569">一个大提示词塞四个人格，边界不清</text>
+  <line x1="430" y1="600" x2="638" y2="600" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+  <text x="452" y="588" font-size="16" fill="#64748B">拆开</text>
+  <rect x="650" y="550" width="390" height="100" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="670" y="588" font-size="20" font-weight="700" fill="#334155">subgraph + supervisor</text>
+  <text x="670" y="616" font-size="16" fill="#334155">角色拆成子图/节点，路由节点派活</text>
+  <text x="670" y="640" font-size="16" fill="#475569">第 06 章</text>
+
+  <text x="60" y="700" font-size="16" fill="#475569">原语是组合使用的：checkpoint 让 interrupt 可恢复，子图让多角色共享同一套状态。</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
