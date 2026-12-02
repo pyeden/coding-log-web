@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="Checkpoint 时间线：快照只写在各超步边界，节点执行中途没有快照，失败只能回到上一个边界重跑，副作用会重放；并行节点共用同一超步的一份快照">
+  <title>快照只落在超步边界</title>
+  <desc>横向时间线展示输入快照 step=-1、超步 1 的 ingest、边界 step 0、超步 2 的 polish、边界 step 1、超步 3 与边界 step 2。polish 中途失败没有快照，恢复要回到 step 0 边界重跑整个超步，因此节点副作用会再次执行。底部放大图展示并行节点 a、b 同属一个超步，中间没有快照。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+  </defs>
+  <rect width="1100" height="760" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="27" font-weight="700" fill="#0F172A">快照只落在超步边界，节点中途没有存档点</text>
+  <text x="48" y="82" font-size="16" fill="#475569">每个超步结束写一份快照；恢复只能回到边界，整个超步要重跑</text>
+
+  <circle cx="656" cy="106" r="7" fill="#059669"/>
+  <text x="672" y="112" font-size="16" fill="#475569">可恢复边界（快照）</text>
+  <rect x="828" y="97" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="850" y="110" font-size="16" fill="#475569">超步</text>
+  <rect x="914" y="97" width="14" height="14" rx="3" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="936" y="110" font-size="16" fill="#475569">重放 / 风险</text>
+
+  <!-- main timeline -->
+  <line x1="80" y1="330" x2="1040" y2="330" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="100" y1="252" x2="100" y2="372" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="100" y="238" font-size="16" fill="#475569" text-anchor="middle" class="mono">step=-1</text>
+  <text x="100" y="398" font-size="15" fill="#64748B" text-anchor="middle">输入</text>
+
+  <rect x="112" y="288" width="206" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="215" y="316" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">超步 1</text>
+  <text x="215" y="344" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">ingest</text>
+
+  <line x1="330" y1="238" x2="330" y2="378" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="330" cy="330" r="9" fill="#059669"/>
+  <text x="330" y="224" font-size="17" font-weight="700" fill="#047857" text-anchor="middle" class="mono">step 0</text>
+
+  <rect x="342" y="288" width="206" height="76" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="445" y="316" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">超步 2</text>
+  <text x="445" y="344" font-size="16" fill="#334155" text-anchor="middle" class="mono">polish</text>
+
+  <line x1="500" y1="322" x2="524" y2="346" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="524" y1="322" x2="500" y2="346" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+  <text x="512" y="392" font-size="15" fill="#B91C1C" text-anchor="middle">执行到一半失败</text>
+
+  <line x1="560" y1="238" x2="560" y2="378" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="560" cy="330" r="9" fill="#059669"/>
+  <text x="560" y="224" font-size="17" font-weight="700" fill="#047857" text-anchor="middle" class="mono">step 1</text>
+
+  <rect x="572" y="288" width="206" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="675" y="316" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">超步 3</text>
+  <text x="675" y="344" font-size="16" fill="#475569" text-anchor="middle">下一轮</text>
+
+  <line x1="790" y1="238" x2="790" y2="378" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="790" cy="330" r="9" fill="#059669"/>
+  <text x="790" y="224" font-size="17" font-weight="700" fill="#047857" text-anchor="middle" class="mono">step 2</text>
+
+  <line x1="810" y1="330" x2="900" y2="330" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+  <text x="922" y="336" font-size="16" fill="#94A3B8">…</text>
+  <text x="80" y="426" font-size="16" fill="#047857">绿色虚线 = 可恢复边界；失败时只能回退到最近的一条</text>
+
+  <!-- replay arrow -->
+  <path d="M560,470 C470,520 330,520 240,470 L204,440" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a-orange)"/>
+  <text x="380" y="540" font-size="16" font-weight="600" fill="#C2410C" text-anchor="middle">恢复 = 从上一个边界整段重跑</text>
+  <rect x="112" y="250" width="132" height="26" rx="6" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="178" y="268" font-size="15" fill="#C2410C" text-anchor="middle">副作用会重放</text>
+
+  <!-- parallel zoom -->
+  <line x1="48" y1="580" x2="1052" y2="580" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="48" y="616" font-size="20" font-weight="700" fill="#0F172A">同一个超步里的并行节点，共用一份快照</text>
+  <line x1="80" y1="690" x2="1020" y2="690" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="96" y="636" width="270" height="108" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="112" y="650" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="167" y="673" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">a</text>
+  <rect x="238" y="650" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="293" y="673" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">b</text>
+  <text x="231" y="716" font-size="15" fill="#475569" text-anchor="middle">并行执行，同一超步</text>
+
+  <line x1="400" y1="646" x2="400" y2="726" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="400" cy="690" r="9" fill="#059669"/>
+  <text x="400" y="632" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">step 0</text>
+
+  <rect x="416" y="646" width="220" height="88" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="526" y="682" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">超步 3</text>
+  <text x="526" y="708" font-size="16" fill="#334155" text-anchor="middle" class="mono">c（汇合）</text>
+
+  <line x1="676" y1="646" x2="676" y2="726" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="676" cy="690" r="9" fill="#059669"/>
+  <text x="676" y="632" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">step 1</text>
+
+  <text x="706" y="676" font-size="16" fill="#475569">中间没有「a 完成、b 未完成」的快照</text>
+  <text x="706" y="704" font-size="15" fill="#64748B">超步末才合并写入，所以恢复粒度是整个超步</text>
+  <text x="48" y="748" font-size="15" fill="#64748B">历史里的 step = 已完成的超步数；next 列出下一个超步要执行的节点</text>
+</svg>
