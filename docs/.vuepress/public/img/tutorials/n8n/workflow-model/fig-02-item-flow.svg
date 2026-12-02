@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="n8n item 流与分支图：Webhook 输出三个 item，IF 按条件把 item 分到输出槽 0 和 1，过滤后 item 数量变化；分支过滤的是 item 而不是连线">
+  <title>n8n item 数组与 IF 分支分流</title>
+  <desc>Webhook 输出三个 item，IF 逐个判断条件，两个 item 走槽 0（true），一个 item 走槽 1（false）；随后 Filter 把两个 item 过滤成一个，说明过滤改变的是 item 数量，不是连线。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="28" font-weight="700" fill="#0F172A">节点处理 item 数组；IF 按输出槽 0/1 分流</text>
+  <text x="48" y="88" font-size="16" fill="#475569">item = 一条数据记录　　槽 0 = true（条件成立）　　槽 1 = false（条件不成立）</text>
+
+  <!-- Webhook -->
+  <rect x="40" y="180" width="210" height="120" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="62" y="216" font-size="20" font-weight="700" fill="#1D4ED8">Webhook</text>
+  <text x="62" y="244" font-size="16" fill="#1E3A8A">收到订单请求</text>
+  <text x="62" y="272" font-size="16" fill="#1E3A8A">输出 3 个 item</text>
+
+  <!-- arrow webhook -> IF -->
+  <line x1="250" y1="240" x2="408" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <!-- item chips -->
+  <rect x="268" y="198" width="112" height="26" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="286" y="216" font-size="16" fill="#1E3A8A">item 1</text>
+  <rect x="268" y="230" width="112" height="26" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="286" y="248" font-size="16" fill="#1E3A8A">item 2</text>
+  <rect x="268" y="262" width="112" height="26" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="286" y="280" font-size="16" fill="#1E3A8A">item 3</text>
+
+  <!-- IF -->
+  <rect x="410" y="180" width="210" height="120" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="432" y="216" font-size="20" font-weight="700" fill="#065F46">IF</text>
+  <text x="432" y="244" font-size="16" fill="#065F46">条件：amount > 100</text>
+  <text x="432" y="272" font-size="16" fill="#065F46">逐个 item 判断</text>
+
+  <!-- branch arrows -->
+  <line x1="620" y1="205" x2="758" y2="172" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <line x1="620" y1="275" x2="758" y2="388" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+  <text x="624" y="200" font-size="16" font-weight="700" fill="#059669">槽 0</text>
+  <text x="624" y="296" font-size="16" font-weight="700" fill="#EA580C">槽 1</text>
+  <text x="660" y="176" font-size="16" fill="#059669">true · 2 个 item</text>
+  <text x="650" y="342" font-size="16" fill="#EA580C">false · 1 个 item</text>
+
+  <!-- paid branch -->
+  <rect x="760" y="120" width="220" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="782" y="156" font-size="20" font-weight="700" fill="#065F46">已支付分支</text>
+  <text x="782" y="184" font-size="16" fill="#065F46">槽 0 · true</text>
+  <text x="782" y="212" font-size="16" fill="#065F46">收到 2 个 item</text>
+
+  <!-- unpaid branch -->
+  <rect x="760" y="330" width="220" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="782" y="366" font-size="20" font-weight="700" fill="#9A3412">未支付分支</text>
+  <text x="782" y="394" font-size="16" fill="#9A3412">槽 1 · false</text>
+  <text x="782" y="422" font-size="16" fill="#9A3412">收到 1 个 item</text>
+
+  <!-- filter strip -->
+  <text x="48" y="548" font-size="20" font-weight="600" fill="#475569">节点可以改变 item 数量：过滤 / 拆分 / 聚合</text>
+
+  <rect x="60" y="580" width="170" height="70" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="82" y="622" font-size="17" font-weight="700" fill="#1D4ED8">2 个 item</text>
+  <line x1="230" y1="615" x2="318" y2="615" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <rect x="320" y="572" width="250" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="342" y="606" font-size="20" font-weight="700" fill="#065F46">Filter</text>
+  <text x="342" y="634" font-size="16" fill="#065F46">条件：paid == true</text>
+  <line x1="570" y1="615" x2="658" y2="615" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <rect x="660" y="580" width="170" height="70" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="682" y="622" font-size="17" font-weight="700" fill="#1D4ED8">1 个 item</text>
+  <text x="870" y="622" font-size="16" fill="#475569">数量 2 → 1</text>
+
+  <!-- key callout -->
+  <rect x="40" y="700" width="1040" height="86" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="736" font-size="18" font-weight="700" fill="#9A3412">⚠ 分支过滤的是 item，不是连线</text>
+  <text x="64" y="766" font-size="16" fill="#9A3412">连线只决定「数据去哪」；哪几条 item 走哪个分支，由节点按 item 数组决定。未连接的输出槽，其 item 会被丢弃且不报错。</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+</svg>

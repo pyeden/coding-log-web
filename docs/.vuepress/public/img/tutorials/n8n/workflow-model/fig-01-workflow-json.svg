@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="n8n 工作流 JSON 三部分结构图：nodes 数组列出节点字段，connections 是三层数组（源节点名、输出槽、目标列表），settings 定义执行语义；name 改名不同步 connections 会出现孤儿节点">
+  <title>n8n 工作流 JSON：节点、连接、设置</title>
+  <desc>三段结构：nodes[] 定义节点字段；connections 用节点名做键、main[i] 表示输出槽、内层数组是目标列表；settings 定义执行顺序、时区与错误工作流。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="28" font-weight="700" fill="#0F172A">n8n 工作流 JSON：节点、连接、设置</text>
+  <text x="48" y="88" font-size="16" fill="#475569">蓝色 = 节点 nodes[]　　绿色 = 连接 connections　　橙色 = 设置 settings 与警告</text>
+
+  <text x="48" y="132" font-size="20" font-weight="600" fill="#1D4ED8">① nodes[] — 节点数组（数组顺序 ≠ 执行顺序）</text>
+  <rect x="48" y="146" width="1024" height="236" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="70" y="180" font-size="17" font-weight="700" fill="#1D4ED8">nodes[i] 的一个节点实例包含这些字段</text>
+
+  <text x="70" y="214" font-size="16" font-weight="700" fill="#1D4ED8">id</text>
+  <text x="230" y="214" font-size="16" fill="#1E3A8A">内部标识，与执行顺序无关</text>
+
+  <text x="70" y="238" font-size="16" font-weight="700" fill="#1D4ED8">name</text>
+  <text x="230" y="238" font-size="16" font-weight="700" fill="#EA580C">图内唯一标识；connections 用它做键</text>
+
+  <text x="70" y="262" font-size="16" font-weight="700" fill="#1D4ED8">type</text>
+  <text x="230" y="262" font-size="16" fill="#1E3A8A">决定加载哪个实现，如 n8n-nodes-base.if</text>
+
+  <text x="70" y="286" font-size="16" font-weight="700" fill="#1D4ED8">typeVersion</text>
+  <text x="230" y="286" font-size="16" fill="#1E3A8A">参数语义的版本锚点</text>
+
+  <text x="70" y="310" font-size="16" font-weight="700" fill="#1D4ED8">parameters</text>
+  <text x="230" y="310" font-size="16" fill="#1E3A8A">节点配置，值可为固定值或表达式</text>
+
+  <text x="70" y="334" font-size="16" font-weight="700" fill="#1D4ED8">position</text>
+  <text x="230" y="334" font-size="16" fill="#1E3A8A">画布坐标 [x, y]，只影响可读性</text>
+
+  <text x="70" y="358" font-size="16" font-weight="700" fill="#1D4ED8">credentials</text>
+  <text x="230" y="358" font-size="16" fill="#1E3A8A">凭据引用，形如 { 类型: { id, name } }</text>
+
+  <rect x="48" y="394" width="1024" height="52" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="70" y="427" font-size="17" font-weight="700" fill="#9A3412">⚠ name 改名不同步 connections → 出现孤儿节点：节点还在画布，但没有入边。</text>
+
+  <text x="48" y="478" font-size="20" font-weight="600" fill="#065F46">② connections — 连接表：三层数组（源名 → 输出槽 → 目标列表）</text>
+
+  <rect x="48" y="500" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="538" font-size="17" font-weight="700" fill="#059669">第 1 层</text>
+  <text x="180" y="538" font-size="17" font-weight="700" fill="#065F46">connections["Webhook"]</text>
+  <text x="520" y="538" font-size="16" fill="#065F46">键 = 源节点名；改名必须同步</text>
+
+  <line x1="90" y1="564" x2="90" y2="576" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+
+  <rect x="48" y="580" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="618" font-size="17" font-weight="700" fill="#059669">第 2 层</text>
+  <text x="180" y="618" font-size="17" font-weight="700" fill="#065F46">"main": [ 0, 1 ]</text>
+  <text x="520" y="618" font-size="16" fill="#065F46">下标 = 源节点输出槽；IF 的 0 = true、1 = false</text>
+
+  <line x1="90" y1="644" x2="90" y2="656" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+
+  <rect x="48" y="660" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="698" font-size="17" font-weight="700" fill="#059669">第 3 层</text>
+  <text x="180" y="698" font-size="17" font-weight="700" fill="#065F46">[ { node:"IF", index:0 }, ... ]</text>
+  <text x="520" y="698" font-size="16" fill="#065F46">元素 = 目标列表；同槽接多个节点即扇出</text>
+
+  <text x="48" y="756" font-size="20" font-weight="600" fill="#9A3412">③ settings — 执行语义（不定义连线，只定义「怎么跑」）</text>
+  <rect x="48" y="772" width="1024" height="78" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="70" y="806" font-size="16" font-weight="700" fill="#9A3412">executionOrder</text>
+  <text x="230" y="806" font-size="16" fill="#9A3412">执行顺序语义</text>
+  <text x="420" y="806" font-size="16" font-weight="700" fill="#9A3412">timezone</text>
+  <text x="520" y="806" font-size="16" fill="#9A3412">时区</text>
+  <text x="620" y="806" font-size="16" font-weight="700" fill="#9A3412">errorWorkflow</text>
+  <text x="780" y="806" font-size="16" fill="#9A3412">出错时转到的流程</text>
+  <text x="70" y="832" font-size="16" fill="#9A3412">settings 定义「怎么跑」，与连线无关。</text>
+
+  <defs>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+</svg>

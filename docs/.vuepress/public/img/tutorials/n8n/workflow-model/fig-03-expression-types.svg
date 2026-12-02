@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="n8n 表达式类型图：纯表达式保留 JavaScript 原始类型，混合文本拼成字符串；列出内置变量；并标出 URL 拼接、数字比较、布尔开关三类坑">
+  <title>n8n 表达式的类型：纯表达式 vs 混合文本</title>
+  <desc>纯表达式整体只有花括号时保留类型（数字、布尔、数组）；参数里混有文字时整体拼成字符串；内置变量可直接访问；URL 拼接、数字比较、布尔开关是三类常见坑。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="28" font-weight="700" fill="#0F172A">表达式 {{ }} 的类型：纯表达式 vs 混合文本</text>
+  <text x="48" y="88" font-size="16" fill="#475569">{{ }} 里是 JavaScript 求值；返回类型取决于「是否混有文字」</text>
+
+  <!-- left panel: pure expression -->
+  <rect x="48" y="118" width="500" height="308" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="150" font-size="18" font-weight="700" fill="#065F46">① 纯表达式：整个参数只有 {{ expr }}</text>
+  <text x="70" y="184" font-size="16" fill="#065F46">{{ 1 + 1 }}　→　数字 2</text>
+  <text x="70" y="220" font-size="16" fill="#065F46">{{ $json.amount > 100 }}　→　布尔 true</text>
+  <text x="70" y="256" font-size="16" fill="#065F46">{{ $json.id }}　→　数字 42</text>
+  <text x="70" y="292" font-size="16" fill="#065F46">{{ $json.tags }}　→　数组 [ ... ]</text>
+  <text x="70" y="340" font-size="16" fill="#065F46">返回 JavaScript 原始类型，可直接参与运算与比较。</text>
+  <text x="70" y="376" font-size="16" fill="#065F46">示例：IF 里 {{ $json.amount > 100 }} 判断为布尔。</text>
+
+  <!-- right panel: mixed text -->
+  <rect x="580" y="118" width="492" height="308" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="602" y="150" font-size="18" font-weight="700" fill="#1D4ED8">② 混合文本：参数里混有文字</text>
+  <text x="602" y="184" font-size="16" fill="#1E3A8A">订单-{{ $json.id }}　→　字符串 "订单-42"</text>
+  <text x="602" y="220" font-size="16" fill="#1E3A8A">{{ $json.host }}/api　→　字符串 "https://x/api"</text>
+  <text x="602" y="256" font-size="16" fill="#1E3A8A">金额 {{ $json.amount }} 元　→　字符串</text>
+  <text x="602" y="340" font-size="16" fill="#1E3A8A">只要参数里有非表达式的文字，整体就是字符串。</text>
+  <text x="602" y="376" font-size="16" fill="#1E3A8A">示例：URL 拼接、日志文案、通知标题。</text>
+
+  <!-- built-in variables -->
+  <text x="48" y="470" font-size="18" font-weight="700" fill="#475569">内置变量：{{ }} 里能直接访问</text>
+  <rect x="48" y="486" width="1024" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="70" y="520" font-size="16" fill="#334155">$json · $node[名] · $items() · $now · $today · $workflow · $execution</text>
+  <text x="70" y="548" font-size="16" fill="#334155">$vars · $env · $parameter · $runIndex · $itemIndex</text>
+
+  <!-- three pitfalls -->
+  <text x="48" y="612" font-size="18" font-weight="700" fill="#9A3412">三类坑：URL 拼接 / 数字比较 / 布尔开关</text>
+
+  <rect x="48" y="628" width="320" height="176" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="68" y="662" font-size="17" font-weight="700" fill="#9A3412">① URL 拼接</text>
+  <text x="68" y="694" font-size="16" fill="#9A3412">{{ $json.host }}/api</text>
+  <text x="68" y="722" font-size="16" fill="#9A3412">host 正常 → "https://x/api"</text>
+  <text x="68" y="750" font-size="16" fill="#9A3412">host 为空 → 丢段或双斜杠</text>
+  <text x="68" y="782" font-size="16" fill="#9A3412">拼接前先做空值兜底</text>
+
+  <rect x="398" y="628" width="320" height="176" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="418" y="662" font-size="17" font-weight="700" fill="#9A3412">② 数字比较</text>
+  <text x="418" y="694" font-size="16" fill="#9A3412">{{ "1" + 1 }} → "11"</text>
+  <text x="418" y="722" font-size="16" fill="#9A3412">字符串 "5" 与数字 5</text>
+  <text x="418" y="750" font-size="16" fill="#9A3412">比较时会被隐式转换</text>
+  <text x="418" y="782" font-size="16" fill="#9A3412">比较前先 Number() 转数字</text>
+
+  <rect x="748" y="628" width="324" height="176" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="768" y="662" font-size="17" font-weight="700" fill="#9A3412">③ 布尔开关</text>
+  <text x="768" y="694" font-size="16" fill="#9A3412">true / false → 真布尔</text>
+  <text x="768" y="722" font-size="16" fill="#9A3412">"true" / "false" → 字符串</text>
+  <text x="768" y="750" font-size="16" fill="#9A3412">字符串 "false" 会被当真值</text>
+  <text x="768" y="782" font-size="16" fill="#9A3412">传开关时不要带引号</text>
+
+  <defs>
+  </defs>
+</svg>
