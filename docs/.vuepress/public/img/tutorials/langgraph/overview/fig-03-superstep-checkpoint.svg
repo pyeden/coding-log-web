@@ -61,7 +61,7 @@
   <text x="120" y="418" font-size="16" fill="#475569">虚线 = 超步边界，也是可恢复点</text>
 
   <text x="60" y="456" font-size="17" fill="#334155">恢复到 step 1：从 act 重跑；恢复到 step 0：plan 与 act 都会重跑。</text>
-  <text x="60" y="494" font-size="17" fill="#EA580C">× 不能恢复到 act 执行到一半：超步内部的进度不会落盘。</text>
+  <text x="60" y="494" font-size="17" fill="#C2410C">× 不能恢复到 act 执行到一半：超步内部的进度不会落盘。</text>
 
   <defs>
     <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

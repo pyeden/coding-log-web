@@ -107,3 +107,24 @@ body .vuepress-plugin-demo-block__wrapper
     display none
 
 @require './design-system'
+
+// 教程插图：宽图按原始尺寸展示，所在容器横向滚动，保证图内字号不被过度缩小
+.chapter-figure.lg-figure
+  .lg-figure-scroll
+    overflow-x auto
+    overflow-y hidden
+    -webkit-overflow-scrolling touch
+    padding 2px
+    border-radius 10px
+  img
+    width auto
+    max-width none
+    max-height none
+    margin 0 auto
+
+// 宽表格：移动端容器内横向滚动，避免被主题裁切
+.theme-vdoing-content table
+  display block
+  width 100%
+  overflow-x auto
+  -webkit-overflow-scrolling touch
