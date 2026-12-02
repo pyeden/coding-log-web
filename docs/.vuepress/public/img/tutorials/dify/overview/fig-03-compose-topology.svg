@@ -54,8 +54,8 @@
   <text x="518" y="346" font-size="22" font-weight="700" fill="#334155">worker_beat</text>
   <text x="518" y="374" font-size="16" fill="#334155">MODE=beat</text>
   <text x="518" y="396" font-size="16" fill="#334155">只做定时调度</text>
-  <rect x="600" y="300" width="120" height="28" rx="14" fill="#475569"/>
-  <text x="660" y="320" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">只能单实例</text>
+  <rect x="610" y="282" width="120" height="28" rx="14" fill="#475569"/>
+  <text x="670" y="302" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">只能单实例</text>
 
   <rect x="760" y="316" width="300" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="780" y="344" font-size="16" font-weight="700" fill="#334155">同镜像，不同启动角色</text>
