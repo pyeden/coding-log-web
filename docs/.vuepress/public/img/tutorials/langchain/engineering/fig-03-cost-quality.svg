@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="成本与质量的权衡以及上线闸门：左侧坐标系以成本为横轴、质量为纵轴，从基线出发画出缓存、模型路由、上下文裁剪三种移动及其质量代价；右侧是依赖锁定的三条硬性做法与四步升级流程；底部是上线前要打勾的八项检查">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="成本与质量的权衡以及上线闸门：左侧坐标系以成本为横轴、质量为纵轴，从基线出发画出缓存、模型路由、上下文裁剪三种移动及其质量代价；右侧是依赖锁定的三条硬性做法与四步升级流程；底部是上线前要打勾的八项检查">
   <title>成本-质量权衡与上线闸门</title>
   <desc>左图：基线位于中等成本与较高质量处；缓存向左平移，成本下降而质量不变；模型路由向左下方移动，成本明显下降、质量略降；上下文裁剪同样降成本但质量损失更明显，必须用评测集验证。右图：依赖锁定要求提交锁文件、CI 与生产使用同一份、升级按迁移说明、评测、灰度、观察四步走。底部八项上线检查覆盖延迟、流式兜底、并发与退避、幂等、缓存键、依赖锁定、追踪脱敏与成本告警。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
     .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
   </style>
-  <rect width="1100" height="760" fill="#FFFFFF"/>
+  <rect width="1100" height="780" fill="#FFFFFF"/>
   <defs>
     <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
@@ -28,8 +28,8 @@
   <text x="612" y="438" font-size="16" fill="#475569" text-anchor="end">成本 →</text>
   <line x1="120" y1="300" x2="612" y2="300" stroke="#E2E8F0" stroke-width="1.2"/>
   <line x1="120" y1="210" x2="612" y2="210" stroke="#E2E8F0" stroke-width="1.2"/>
-  <line x1="280" y1="170" x2="280" y2="410" stroke="#E2E8F0" stroke-width="1.2"/>
-  <line x1="440" y1="170" x2="440" y2="410" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="280" y1="170" x2="280" y2="320" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="440" y1="170" x2="440" y2="320" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- baseline -->
   <circle cx="390" cy="205" r="8" fill="#2563EB"/>
@@ -38,22 +38,28 @@
   <!-- cache -->
   <line x1="380" y1="205" x2="258" y2="205" stroke="#059669" stroke-width="2" marker-end="url(#a3)"/>
   <circle cx="250" cy="205" r="8" fill="#059669"/>
-  <text x="250" y="232" font-size="16" fill="#047857" text-anchor="middle">缓存：成本↓ 质量不变</text>
+  <text x="250" y="187" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">缓存</text>
 
   <!-- route -->
   <line x1="378" y1="212" x2="248" y2="242" stroke="#059669" stroke-width="2" marker-end="url(#a3)"/>
   <circle cx="240" cy="245" r="8" fill="#059669"/>
-  <text x="256" y="252" font-size="16" fill="#047857">路由：成本↓↓ 质量略降</text>
+  <text x="218" y="272" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">路由</text>
 
   <!-- trim -->
   <line x1="384" y1="216" x2="336" y2="264" stroke="#EA580C" stroke-width="2" marker-end="url(#a3o)"/>
   <circle cx="330" cy="268" r="8" fill="#EA580C"/>
-  <text x="330" y="296" font-size="16" fill="#C2410C" text-anchor="middle">裁剪：成本↓ 质量降</text>
-  <text x="330" y="318" font-size="16" fill="#475569" text-anchor="middle">要过评测集</text>
+  <text x="330" y="292" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">裁剪</text>
 
   <!-- pareto -->
   <path d="M250,205 C290,222 300,232 240,245" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="150" y="186" font-size="16" fill="#475569">不伤质量</text>
+
+  <!-- effect list -->
+  <rect x="136" y="324" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="158" y="336" font-size="16" fill="#047857">缓存：成本↓，质量不变</text>
+  <rect x="136" y="350" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="158" y="362" font-size="16" fill="#047857">路由：成本↓↓，质量略降</text>
+  <rect x="136" y="376" width="12" height="12" rx="3" fill="#EA580C"/>
+  <text x="158" y="388" font-size="16" fill="#C2410C">裁剪：成本↓，质量降，须过评测集</text>
 
   <!-- lock card -->
   <rect x="680" y="132" width="372" height="320" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
