@@ -55,7 +55,7 @@
 54,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/04.持久化：Checkpointer、线程与时间旅行.md,/note/langgraph/persistence/,持久化：Checkpointer、线程与时间旅行,0,2354,已上线,pm,57cf8f9,2026-12-02-tutorial-langgraph-persistence-4fe950b,2026-12-02,QA PASS 9/9；同线程累积/隔离、history 8 条、update_state、分叉、SQLite 跨进程读回、副作用重放均复现；线上 3 图 200
 55,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/05.人在回路：interrupt、审批与恢复.md,/note/langgraph/human-in-the-loop/,人在回路：interrupt、审批与恢复,0,2609,已上线,pm,467dd5d,2026-12-02-tutorial-langgraph-hitl-ae7cf78,2026-12-02,QA PASS 9/9；挂起/恢复/拒绝/节点重入/缺 checkpointer/多级审批均复现；fig-03 返工后无重叠；线上 3 图 200
 56,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/06.多智能体：Supervisor、Swarm与子图.md,/note/langgraph/multi-agent/,多智能体：Supervisor、Swarm 与子图,0,2362,已上线,pm,09a1c12,2026-12-02-tutorial-langgraph-multi-agent-59c4eac,2026-12-02,QA PASS；Supervisor trace/handoff 熔断/子图映射均复现；coder 只交图后由 PM 补正文；UI 穿字标签由 PM 修复；线上 3 图 200
-57,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/07.流式与可观测：stream、事件与追踪.md,/note/langgraph/streaming/,流式与可观测：stream、事件与追踪,0,2374,待改造,,,,,
+57,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/07.流式与可观测：stream、事件与追踪.md,/note/langgraph/streaming/,流式与可观测：stream、事件与追踪,0,2374,开发中,coder,,,,
 58,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/08.工程化：部署、测试与常见坑.md,/note/langgraph/engineering/,工程化：部署、测试与常见坑,0,2371,待改造,,,,,
 59,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/00.导读：为什么读-LangChain.md,/note/langchain/intro/,导读：为什么读 LangChain,0,2802,待改造,,,,,
 60,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/01.架构总览：包分层与运行时.md,/note/langchain/overview/,架构总览：包分层与运行时,0,2581,待改造,,,,,
