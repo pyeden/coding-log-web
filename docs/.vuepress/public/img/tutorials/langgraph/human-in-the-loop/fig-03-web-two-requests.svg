@@ -12,6 +12,8 @@
     <marker id="f3-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
   </defs>
   <rect width="1100" height="920" fill="#FFFFFF"/>
+  <rect x="28" y="186" width="1044" height="294" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="28" y="500" width="1044" height="348" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
 
   <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">Web 映射：一次挂起 = 两次 HTTP 请求</text>
   <text x="48" y="80" font-size="16" fill="#475569">第一次返回 pending，第二次带审批决定恢复同一条线程；鉴权与幂等都在第二次</text>
@@ -30,12 +32,14 @@
   <text x="870" y="156" font-size="16" fill="#475569" text-anchor="middle">checkpointer</text>
 
   <line x1="170" y1="168" x2="170" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
-  <line x1="520" y1="168" x2="520" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
-  <line x1="870" y1="168" x2="870" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="520" y1="168" x2="520" y2="582" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="520" y1="654" x2="520" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="870" y1="168" x2="870" y2="330" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="870" y1="384" x2="870" y2="716" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="870" y1="770" x2="870" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
 
   <!-- phase 1 -->
-  <rect x="28" y="186" width="1044" height="294" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="44" y="212" font-size="16" font-weight="700" fill="#475569">第一次请求 · 创建线程并挂起</text>
+  <text x="190" y="206" font-size="16" font-weight="700" fill="#475569">第一次请求 · 创建线程并挂起</text>
 
   <text x="345" y="230" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">POST /chat</text>
   <text x="345" y="250" font-size="16" fill="#475569" text-anchor="middle">message + session</text>
@@ -55,12 +59,11 @@
   <line x1="520" y1="465" x2="176" y2="465" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
 
   <!-- phase 2 -->
-  <rect x="28" y="500" width="1044" height="348" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
-  <text x="44" y="526" font-size="16" font-weight="700" fill="#C2410C">第二次请求 · 审批并恢复同一条线程</text>
+  <text x="190" y="520" font-size="16" font-weight="700" fill="#C2410C">第二次请求 · 审批并恢复同一条线程</text>
 
-  <text x="345" y="534" font-size="16" fill="#C2410C" text-anchor="middle" class="mono">POST /chat/approve</text>
-  <text x="345" y="554" font-size="16" fill="#475569" text-anchor="middle">interrupt_id + decision</text>
-  <line x1="170" y1="566" x2="514" y2="566" stroke="#EA580C" stroke-width="2" marker-end="url(#f3-orange)"/>
+  <text x="345" y="546" font-size="16" fill="#C2410C" text-anchor="middle" class="mono">POST /chat/approve</text>
+  <text x="345" y="566" font-size="16" fill="#475569" text-anchor="middle">interrupt_id + decision</text>
+  <line x1="170" y1="578" x2="514" y2="578" stroke="#EA580C" stroke-width="2" marker-end="url(#f3-orange)"/>
 
   <rect x="360" y="582" width="330" height="72" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
   <text x="376" y="606" font-size="16" font-weight="700" fill="#C2410C">鉴权 + thread 归属校验</text>
@@ -74,7 +77,7 @@
   <text x="756" y="740" font-size="16" font-weight="700" fill="#047857">节点从头重入</text>
   <text x="756" y="762" font-size="16" fill="#475569">继续 / 再次挂起 / 走到 END</text>
 
-  <text x="695" y="780" font-size="16" fill="#475569" text-anchor="middle">结果 / 新的 __interrupt__</text>
+  <text x="630" y="786" font-size="16" fill="#475569" text-anchor="middle">结果 / 新的 __interrupt__</text>
   <line x1="870" y1="795" x2="526" y2="795" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
 
   <text x="345" y="816" font-size="16" fill="#C2410C" text-anchor="middle">200 done / 新 pending</text>
