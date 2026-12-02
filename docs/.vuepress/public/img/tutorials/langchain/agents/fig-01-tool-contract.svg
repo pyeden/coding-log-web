@@ -16,7 +16,7 @@
   <rect x="48" y="140" width="500" height="336" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
   <text x="68" y="172" font-size="18" font-weight="700" fill="#1D4ED8">模型看到：tool schema</text>
   <rect x="374" y="152" width="154" height="26" rx="13" fill="#DBEAFE"/>
-  <text x="451" y="170" font-size="15" fill="#1D4ED8" text-anchor="middle">只读契约</text>
+  <text x="451" y="170" font-size="16" fill="#1D4ED8" text-anchor="middle">只读契约</text>
 
   <rect x="68" y="186" width="460" height="40" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
   <text x="84" y="212" font-size="16" fill="#1E3A8A" class="mono">name: query_order</text>
@@ -36,7 +36,7 @@
   <rect x="580" y="140" width="472" height="336" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
   <text x="600" y="172" font-size="18" font-weight="700" fill="#334155">函数体：模型永远看不到</text>
   <rect x="906" y="152" width="126" height="26" rx="13" fill="#E2E8F0"/>
-  <text x="969" y="170" font-size="15" fill="#475569" text-anchor="middle">进程内执行</text>
+  <text x="969" y="170" font-size="16" fill="#475569" text-anchor="middle">进程内执行</text>
 
   <text x="600" y="206" font-size="16" fill="#334155" class="mono">@tool("query_order", args_schema=...)</text>
   <text x="600" y="232" font-size="16" fill="#334155" class="mono">def query_order(order_id, detail="summary"):</text>

@@ -39,12 +39,12 @@
   <!-- diamond -->
   <polygon points="300,596 400,640 300,684 200,640" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
   <text x="300" y="636" font-size="16" font-weight="700" fill="#9A3412" text-anchor="middle">收敛？</text>
-  <text x="300" y="660" font-size="15" fill="#C2410C" text-anchor="middle">够 / 不够</text>
+  <text x="300" y="660" font-size="16" fill="#C2410C" text-anchor="middle">够 / 不够</text>
 
   <!-- answer -->
   <rect x="470" y="610" width="220" height="60" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-  <text x="580" y="636" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">④ 收敛：输出答案</text>
-  <text x="580" y="658" font-size="15" fill="#065F46" text-anchor="middle">并记录调用轨迹</text>
+  <text x="580" y="632" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">④ 收敛：输出答案</text>
+  <text x="580" y="658" font-size="16" fill="#065F46" text-anchor="middle">并记录调用轨迹</text>
 
   <!-- arrows -->
   <line x1="300" y1="246" x2="300" y2="296" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
@@ -54,7 +54,7 @@
   <text x="420" y="628" font-size="16" font-weight="700" fill="#059669">是</text>
 
   <polyline points="200,640 100,640 100,198 146,198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
-  <text x="112" y="520" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 112 520)">否，继续</text>
+  <text x="128" y="520" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 128 520)">否，继续</text>
 
   <!-- gate 1: max steps on channel -->
   <rect x="76" y="394" width="48" height="12" rx="3" fill="#EA580C"/>
