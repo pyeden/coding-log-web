@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-label="工具版图：横轴为抽象厚度，纵轴为控制流复杂度；LangChain 居中偏薄、LlamaIndex 偏检索、LangGraph 薄抽象高控制、Dify 厚抽象中高控制、n8n 厚抽象低控制">
+  <title>LangChain 与相邻工具的定位图</title>
+  <desc>二维定位图。横轴是抽象厚度，越往右框架替你做的决定越多；纵轴是控制流复杂度，越往上分支、循环与状态越多。五个工具落在不同象限，右侧图例给出各自擅长与不擅长。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="720" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">LangChain 与相邻工具的定位图</text>
+  <text x="48" y="84" font-size="16" fill="#475569">横轴：抽象厚度（框架替你决定多少）　纵轴：控制流复杂度（分支 / 循环 / 状态）</text>
+
+  <rect x="120" y="150" width="620" height="450" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="8"/>
+  <rect x="120" y="150" width="310" height="225" fill="#EFF6FF" opacity="0.6"/>
+  <rect x="430" y="150" width="310" height="225" fill="#ECFDF5" opacity="0.55"/>
+  <rect x="120" y="375" width="310" height="225" fill="#FFFFFF" opacity="0.5"/>
+  <rect x="430" y="375" width="310" height="225" fill="#FFF7ED" opacity="0.55"/>
+
+  <text x="136" y="176" font-size="16" fill="#64748B">薄抽象 · 强控制</text>
+  <text x="700" y="176" font-size="16" fill="#64748B" text-anchor="end">厚抽象 · 强控制</text>
+  <text x="136" y="590" font-size="16" fill="#64748B">薄抽象 · 简单流</text>
+  <text x="700" y="590" font-size="16" fill="#64748B" text-anchor="end">厚抽象 · 简单流</text>
+
+  <line x1="120" y1="600" x2="720" y2="600" stroke="#475569" stroke-width="2" marker-end="url(#arrow-axis)"/>
+  <line x1="120" y1="600" x2="120" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow-axis)"/>
+  <text x="420" y="634" font-size="18" fill="#475569">抽象厚度 →</text>
+  <text x="56" y="375" font-size="18" fill="#475569" transform="rotate(-90 56 375)">控制流复杂度 →</text>
+  <text x="132" y="624" font-size="16" fill="#64748B">薄</text>
+  <text x="706" y="624" font-size="16" fill="#64748B" text-anchor="end">厚</text>
+  <text x="100" y="583" font-size="16" fill="#64748B" text-anchor="end">低</text>
+  <text x="100" y="160" font-size="16" fill="#64748B" text-anchor="end">高</text>
+
+  <g>
+    <circle cx="186" cy="216" r="17" fill="#2563EB"/>
+    <text x="186" y="222" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="210" y="211" font-size="19" font-weight="700" fill="#1D4ED8">LangGraph</text>
+    <text x="210" y="236" font-size="16" fill="#475569">循环 / 暂停 / 恢复</text>
+  </g>
+
+  <g>
+    <circle cx="280" cy="322" r="17" fill="#EA580C"/>
+    <text x="280" y="328" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="304" y="317" font-size="19" font-weight="700" fill="#9A3412">LangChain</text>
+    <text x="304" y="342" font-size="16" fill="#475569">零件库 + 胶水层</text>
+  </g>
+
+  <g>
+    <circle cx="252" cy="470" r="17" fill="#059669"/>
+    <text x="252" y="476" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="276" y="465" font-size="19" font-weight="700" fill="#065F46">LlamaIndex</text>
+    <text x="276" y="490" font-size="16" fill="#475569">文档 → 索引 → 检索</text>
+  </g>
+
+  <g>
+    <circle cx="600" cy="286" r="17" fill="#475569"/>
+    <text x="600" y="292" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="600" y="236" font-size="19" font-weight="700" fill="#334155" text-anchor="middle">Dify</text>
+    <text x="600" y="258" font-size="16" fill="#475569" text-anchor="middle">可视化工作流</text>
+  </g>
+
+  <g>
+    <circle cx="640" cy="510" r="17" fill="#475569"/>
+    <text x="640" y="516" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="640" y="460" font-size="19" font-weight="700" fill="#334155" text-anchor="middle">n8n</text>
+    <text x="640" y="482" font-size="16" fill="#475569" text-anchor="middle">触发 + 节点自动化</text>
+  </g>
+
+  <rect x="770" y="150" width="282" height="450" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="792" y="184" font-size="22" font-weight="700" fill="#0F172A">擅长 / 不擅长</text>
+
+  <circle cx="798" cy="220" r="13" fill="#059669"/>
+  <text x="798" y="226" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="820" y="217" font-size="18" font-weight="700" fill="#065F46">LlamaIndex</text>
+  <text x="820" y="240" font-size="16" fill="#475569">擅长：数据接入与检索增强</text>
+  <text x="820" y="260" font-size="16" fill="#475569">不擅长：通用工具编排</text>
+
+  <circle cx="798" cy="300" r="13" fill="#EA580C"/>
+  <text x="798" y="306" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="820" y="297" font-size="18" font-weight="700" fill="#9A3412">LangChain</text>
+  <text x="820" y="320" font-size="16" fill="#475569">擅长：零件统一接入 + 组合</text>
+  <text x="820" y="340" font-size="16" fill="#475569">不擅长：复杂有状态流程</text>
+
+  <circle cx="798" cy="380" r="13" fill="#2563EB"/>
+  <text x="798" y="386" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="820" y="377" font-size="18" font-weight="700" fill="#1D4ED8">LangGraph</text>
+  <text x="820" y="400" font-size="16" fill="#475569">擅长：循环、审批、断点续跑</text>
+  <text x="820" y="420" font-size="16" fill="#475569">不擅长：简单线性调用</text>
+
+  <circle cx="798" cy="460" r="13" fill="#475569"/>
+  <text x="798" y="466" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="820" y="457" font-size="18" font-weight="700" fill="#334155">Dify</text>
+  <text x="820" y="480" font-size="16" fill="#475569">擅长：低代码搭建与运营发布</text>
+  <text x="820" y="500" font-size="16" fill="#475569">不擅长：深度定制运行时</text>
+
+  <circle cx="798" cy="540" r="13" fill="#475569"/>
+  <text x="798" y="546" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="820" y="537" font-size="18" font-weight="700" fill="#334155">n8n</text>
+  <text x="820" y="560" font-size="16" fill="#475569">擅长：系统集成与定时触发</text>
+  <text x="820" y="580" font-size="16" fill="#475569">不擅长：模型语义层抽象</text>
+
+  <text x="48" y="680" font-size="16" fill="#475569">读法是「找位置」不是「排名次」：越往上控制力越强、写代码越多；越往右上手越快、可定制空间越小。</text>
+  <text x="48" y="704" font-size="16" fill="#475569">常见组合是「LangChain 打底 + LangGraph 编排 + LangSmith 追踪」，三者并非互斥。</text>
+
+  <defs>
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

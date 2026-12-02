@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img" aria-label="三个问题图：抽象、编排、生态连接各自的收益与代价；下方一条 prompt 到 model 到 parser 的 Runnable 管道，共用 stream、batch、retry 等横切能力">
+  <title>三个问题与一条管道的横切能力</title>
+  <desc>上半部分三张卡片分别说明抽象、编排、生态连接解决的问题、带来的收益与新增的代价。下半部分画出 prompt、model、parser 三段管道，上方一条横切能力带表示 stream、batch、retry、fallback 与追踪对所有段同时生效。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">三个问题，一条管道</text>
+  <text x="48" y="84" font-size="16" fill="#475569">上半：LangChain 拆掉的三个重复劳动，以及每项收益背后的代价　下半：横切能力为什么能一次写好</text>
+
+  <rect x="48" y="110" width="322" height="320" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="48" y="110" width="322" height="6" rx="3" fill="#2563EB"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#1D4ED8">① 抽象</text>
+  <text x="68" y="176" font-size="16" fill="#64748B">让不同厂商的模型看起来一样</text>
+  <text x="68" y="212" font-size="16" font-weight="700" fill="#475569">没有框架时</text>
+  <text x="68" y="234" font-size="16" fill="#334155">每家 SDK 的请求体、消息格式、</text>
+  <text x="68" y="254" font-size="16" fill="#334155">流式协议，都要单独写一遍</text>
+  <text x="68" y="286" font-size="16" font-weight="700" fill="#1D4ED8">用框架后</text>
+  <text x="68" y="308" font-size="16" fill="#334155">统一消息类型与调用接口，换</text>
+  <text x="68" y="328" font-size="16" fill="#334155">模型只改配置，不改业务代码</text>
+  <text x="68" y="360" font-size="16" font-weight="700" fill="#9A3412">代价</text>
+  <text x="68" y="382" font-size="16" fill="#334155">厂商独有参数只能靠透传字段</text>
+  <text x="68" y="402" font-size="16" fill="#334155">表达，抽象边界要自己守住</text>
+
+  <rect x="389" y="110" width="322" height="320" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="389" y="110" width="322" height="6" rx="3" fill="#059669"/>
+  <text x="409" y="152" font-size="22" font-weight="700" fill="#065F46">② 编排</text>
+  <text x="409" y="176" font-size="16" fill="#64748B">把「一步调用」变成一条流水线</text>
+  <text x="409" y="212" font-size="16" font-weight="700" fill="#475569">没有框架时</text>
+  <text x="409" y="234" font-size="16" fill="#334155">检索、调用、解析、重试散落</text>
+  <text x="409" y="254" font-size="16" fill="#334155">在嵌套函数与 try/catch 里</text>
+  <text x="409" y="286" font-size="16" font-weight="700" fill="#065F46">用框架后</text>
+  <text x="409" y="308" font-size="16" fill="#334155">管道式声明，控制流与数据流</text>
+  <text x="409" y="328" font-size="16" fill="#334155">同屏可见，测试可逐段替换</text>
+  <text x="409" y="360" font-size="16" font-weight="700" fill="#9A3412">代价</text>
+  <text x="409" y="382" font-size="16" fill="#334155">多一层抽象，报错栈更长，调</text>
+  <text x="409" y="402" font-size="16" fill="#334155">试要顺着链一段段往下查</text>
+
+  <rect x="730" y="110" width="322" height="320" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="730" y="110" width="322" height="6" rx="3" fill="#EA580C"/>
+  <text x="750" y="152" font-size="22" font-weight="700" fill="#9A3412">③ 生态连接</text>
+  <text x="750" y="176" font-size="16" fill="#64748B">不必为每个集成重写一遍</text>
+  <text x="750" y="212" font-size="16" font-weight="700" fill="#475569">没有框架时</text>
+  <text x="750" y="234" font-size="16" fill="#334155">每个 Loader、向量库、工具都</text>
+  <text x="750" y="254" font-size="16" fill="#334155">要读一遍厂商文档再对接</text>
+  <text x="750" y="286" font-size="16" font-weight="700" fill="#9A3412">用框架后</text>
+  <text x="750" y="308" font-size="16" fill="#334155">接口统一，社区集成可直接插</text>
+  <text x="750" y="328" font-size="16" fill="#334155">拔，先用起来再替换</text>
+  <text x="750" y="360" font-size="16" font-weight="700" fill="#9A3412">代价</text>
+  <text x="750" y="382" font-size="16" fill="#334155">集成质量参差，维护者分散，</text>
+  <text x="750" y="402" font-size="16" fill="#334155">进生产前必须自己验证</text>
+
+  <line x1="48" y1="462" x2="1052" y2="462" stroke="#E2E8F0" stroke-width="2"/>
+
+  <text x="48" y="500" font-size="20" font-weight="700" fill="#0F172A">同一条管道，三种执行方式</text>
+  <text x="48" y="524" font-size="16" fill="#64748B">写法只有一份：prompt | model | parser；横切能力由协议统一提供，不写在业务代码里</text>
+
+  <rect x="120" y="546" width="820" height="46" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="530" y="574" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">Runnable 统一入口：invoke / batch / stream / retry / fallback / tracing</text>
+
+  <line x1="245" y1="592" x2="245" y2="612" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="550" y1="592" x2="550" y2="612" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="845" y1="592" x2="845" y2="612" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <rect x="140" y="614" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="245" y="646" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">Prompt 模板</text>
+  <text x="245" y="670" font-size="16" fill="#475569" text-anchor="middle">变量填充 → 消息</text>
+
+  <line x1="350" y1="650" x2="437" y2="650" stroke="#475569" stroke-width="2" marker-end="url(#arrow-f2)"/>
+
+  <rect x="445" y="614" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="550" y="646" font-size="18" font-weight="700" fill="#065F46" text-anchor="middle">Model 客户端</text>
+  <text x="550" y="670" font-size="16" fill="#475569" text-anchor="middle">厂商差异被吸收</text>
+
+  <line x1="655" y1="650" x2="732" y2="650" stroke="#475569" stroke-width="2" marker-end="url(#arrow-f2)"/>
+
+  <rect x="740" y="614" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="845" y="646" font-size="18" font-weight="700" fill="#9A3412" text-anchor="middle">Parser 解析</text>
+  <text x="845" y="670" font-size="16" fill="#475569" text-anchor="middle">文本 → 可用数据</text>
+
+  <text x="48" y="736" font-size="16" fill="#475569">同一份组合逻辑：换 invoke 拿完整结果，换 batch 并发跑一批，换 stream 逐段拿增量——不需要为流式另写一套代码。</text>
+  <text x="48" y="762" font-size="16" fill="#475569">代价也在这里：横切能力是黑盒，重试次数、并发上限、错误语义都要先读文档再调，别靠猜。</text>
+
+  <defs>
+    <marker id="arrow-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

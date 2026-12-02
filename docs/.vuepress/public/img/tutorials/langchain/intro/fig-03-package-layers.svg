@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img" aria-label="包分层与版本演进图：应用代码依赖 langchain 高层组装与 langchain-core 稳定契约，集成层分 provider 合作包与 community 社区包，langgraph 与 langsmith 为并列独立包；右侧是 0.1 到 1.0 的演进时间线与导入报错排查路径">
+  <title>包的物理分层与版本演进</title>
+  <desc>左侧按依赖方向自上而下排列：应用代码、langchain、langchain-core，以及并列的 provider 包、community 包、langgraph、langsmith。右侧上半是 0.1 到 1.0 的版本演进节点，下半是「导入报错先看类住在哪个包」的四步排查路径。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">包的物理分层与版本演进</text>
+  <text x="48" y="84" font-size="16" fill="#475569">左边：谁依赖谁　右边：为什么「教程跑不通」多半是版本与包拆分的问题</text>
+
+  <line x1="88" y1="530" x2="88" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#arrow-f3)"/>
+  <text x="64" y="340" font-size="16" fill="#475569" transform="rotate(-90 64 340)">依赖方向：上层依赖下层</text>
+
+  <rect x="110" y="120" width="490" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="130" y="155" font-size="18" font-weight="700" fill="#334155">你的应用代码</text>
+  <text x="580" y="155" font-size="16" fill="#64748B" text-anchor="end">只依赖 core 与 provider 包</text>
+
+  <rect x="110" y="186" width="490" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="130" y="214" font-size="18" font-weight="700" fill="#334155">langchain · 高层组装</text>
+  <text x="130" y="238" font-size="16" fill="#64748B">create_agent、组合函数、常用链式入口</text>
+
+  <rect x="110" y="264" width="490" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="130" y="294" font-size="18" font-weight="700" fill="#1D4ED8">langchain-core · 稳定契约</text>
+  <text x="130" y="320" font-size="16" fill="#334155">Runnable · 消息 · 提示词模板 · 工具接口 · 解析器</text>
+  <rect x="474" y="272" width="112" height="26" rx="13" fill="#2563EB"/>
+  <text x="530" y="291" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">最该锁版本</text>
+
+  <rect x="110" y="354" width="235" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="130" y="382" font-size="18" font-weight="700" fill="#334155">provider 合作包</text>
+  <text x="130" y="406" font-size="16" fill="#64748B">langchain-openai 等</text>
+
+  <rect x="365" y="354" width="235" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="385" y="382" font-size="18" font-weight="700" fill="#334155">community 包</text>
+  <text x="385" y="406" font-size="16" fill="#64748B">社区集成池，质量参差</text>
+
+  <rect x="110" y="452" width="235" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="130" y="480" font-size="18" font-weight="700" fill="#1D4ED8">langgraph</text>
+  <text x="130" y="504" font-size="16" fill="#64748B">有状态图运行时</text>
+
+  <rect x="365" y="452" width="235" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="385" y="480" font-size="18" font-weight="700" fill="#065F46">langsmith</text>
+  <text x="385" y="504" font-size="16" fill="#64748B">追踪与评测客户端</text>
+
+  <line x1="227" y1="342" x2="227" y2="354" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="482" y1="342" x2="482" y2="354" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <text x="110" y="556" font-size="16" fill="#475569">langgraph / langsmith 不是上下层，而是并列的独立包：</text>
+  <text x="110" y="580" font-size="16" fill="#475569">前者提供有状态运行时，后者提供追踪与评测。</text>
+
+  <text x="650" y="120" font-size="20" font-weight="700" fill="#0F172A">版本演进：每次拆包都会让旧教程失效</text>
+
+  <line x1="676" y1="150" x2="676" y2="470" stroke="#CBD5E1" stroke-width="2"/>
+
+  <circle cx="676" cy="176" r="7" fill="#475569"/>
+  <text x="698" y="171" font-size="17" font-weight="700" fill="#334155">0.1 前后</text>
+  <text x="698" y="196" font-size="16" fill="#475569">拆出 langchain-core 包，契约独立</text>
+
+  <circle cx="676" cy="256" r="7" fill="#475569"/>
+  <text x="698" y="251" font-size="17" font-weight="700" fill="#334155">0.2</text>
+  <text x="698" y="276" font-size="16" fill="#475569">清理早期链与旧式 Agent 写法</text>
+
+  <circle cx="676" cy="336" r="7" fill="#475569"/>
+  <text x="698" y="331" font-size="17" font-weight="700" fill="#334155">0.3</text>
+  <text x="698" y="356" font-size="16" fill="#475569">收敛依赖，只支持 Pydantic 2</text>
+
+  <circle cx="676" cy="416" r="7" fill="#2563EB"/>
+  <text x="698" y="411" font-size="17" font-weight="700" fill="#1D4ED8">1.0（2025-10）</text>
+  <text x="698" y="436" font-size="16" fill="#475569">GA：命名空间收窄，旧链迁往 classic</text>
+
+  <rect x="650" y="500" width="402" height="252" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="672" y="536" font-size="20" font-weight="700" fill="#0F172A">导入报错：先看类住在哪个包</text>
+
+  <text x="674" y="576" font-size="16" fill="#93C5FD">↓</text>
+  <text x="692" y="574" font-size="16" fill="#334155">① cannot import name 'X'</text>
+  <text x="674" y="612" font-size="16" fill="#93C5FD">↓</text>
+  <text x="692" y="610" font-size="16" fill="#334155">② 在官方 API 参考里搜 X</text>
+  <text x="674" y="648" font-size="16" fill="#93C5FD">↓</text>
+  <text x="692" y="646" font-size="16" fill="#334155">③ 排除 core → langchain → provider</text>
+  <text x="674" y="684" font-size="16" fill="#93C5FD">↓</text>
+  <text x="692" y="682" font-size="16" fill="#334155">④ 补装包或改路径，别改逻辑</text>
+
+  <text x="672" y="722" font-size="16" fill="#9A3412">多数情况不是代码写错，而是装错了包。</text>
+
+  <text x="48" y="640" font-size="16" fill="#475569">锁定版本、只从 core 与 provider 包导入，是让这套笔记</text>
+  <text x="48" y="664" font-size="16" fill="#475569">在半年后仍然跑得通的两个最省事的习惯。</text>
+
+  <defs>
+    <marker id="arrow-f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
