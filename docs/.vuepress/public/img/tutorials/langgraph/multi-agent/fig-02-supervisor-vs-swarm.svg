@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="Supervisor 与 Swarm 结构对比：左侧星型，所有 worker 向中心交回，每轮多一次路由决策；右侧网状，角色之间直接用 handoff 转交，没有中心，需要 handoff_count 熔断来防止 A 与 B 反复互交；底部对比可观测性、转交成本与收敛方式">
+  <title>Supervisor 星型 vs Swarm 网状</title>
+  <desc>左图 Supervisor 位于中心，planner、researcher、writer 三个 worker 都通过双向箭头与中心相连：中心派活，worker 完成后必须回中心，每一轮多一次路由决策。右图 Swarm 没有中心，A、B、C 三个角色之间直接 handoff，路径分散，需要自建 handoff_count 熔断，否则会出现 A 与 B 反复转交的路由抖动。底部表格对比两种结构的可观测性、转交成本与收敛方式。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f2-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="f2-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="f2-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">Supervisor 星型 vs Swarm 网状</text>
+  <text x="48" y="80" font-size="16" fill="#475569">一个把控制流收进中心，一个把控制流交给每一次转交</text>
+
+  <!-- left panel -->
+  <rect x="40" y="108" width="506" height="496" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="66" y="146" font-size="20" font-weight="700" fill="#0F172A">Supervisor：所有路径经过中心</text>
+
+  <circle cx="293" cy="352" r="60" fill="#2563EB"/>
+  <text x="293" y="346" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Supervisor</text>
+  <text x="293" y="372" font-size="16" fill="#DBEAFE" text-anchor="middle">中心路由</text>
+
+  <rect x="65" y="196" width="130" height="48" rx="9" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="130" y="226" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">planner</text>
+  <rect x="391" y="196" width="130" height="48" rx="9" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="456" y="226" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">researcher</text>
+  <rect x="228" y="474" width="130" height="48" rx="9" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="293" y="504" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">writer</text>
+
+  <line x1="250" y1="320" x2="186" y2="252" stroke="#2563EB" stroke-width="2" marker-start="url(#f2-blue)" marker-end="url(#f2-blue)"/>
+  <line x1="336" y1="320" x2="400" y2="252" stroke="#2563EB" stroke-width="2" marker-start="url(#f2-blue)" marker-end="url(#f2-blue)"/>
+  <line x1="293" y1="412" x2="293" y2="470" stroke="#2563EB" stroke-width="2" marker-start="url(#f2-blue)" marker-end="url(#f2-blue)"/>
+
+  <text x="148" y="300" font-size="16" fill="#475569">派活⇄交回</text>
+  <text x="404" y="300" font-size="16" fill="#475569">派活⇄交回</text>
+
+  <rect x="66" y="430" width="196" height="34" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="164" y="453" font-size="16" fill="#C2410C" text-anchor="middle">每轮多 1 次路由决策</text>
+
+  <text x="66" y="542" font-size="16" fill="#334155">中心视角完整，决策集中、可观测性高</text>
+  <text x="66" y="570" font-size="16" fill="#C2410C">worker 不直连：干完必须回中心</text>
+  <text x="66" y="594" font-size="16" fill="#475569">长任务下，路由开销不可忽视</text>
+
+  <!-- right panel -->
+  <rect x="554" y="108" width="506" height="496" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="580" y="146" font-size="20" font-weight="700" fill="#0F172A">Swarm：角色直接互相转交</text>
+
+  <!-- dashed mesh -->
+  <line x1="694" y1="222" x2="924" y2="222" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <line x1="964" y1="250" x2="861" y2="422" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <line x1="824" y1="422" x2="710" y2="250" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+  <rect x="654" y="198" width="80" height="48" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="694" y="228" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">A</text>
+  <rect x="924" y="198" width="80" height="48" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="964" y="228" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">B</text>
+  <rect x="809" y="430" width="80" height="48" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="849" y="460" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">C</text>
+
+  <line x1="738" y1="222" x2="920" y2="222" stroke="#059669" stroke-width="2" marker-start="url(#f2-orange)" marker-end="url(#f2-orange)"/>
+  <line x1="946" y1="250" x2="874" y2="422" stroke="#059669" stroke-width="2" marker-start="url(#f2-orange)" marker-end="url(#f2-orange)"/>
+  <line x1="824" y1="422" x2="710" y2="250" stroke="#059669" stroke-width="2" marker-start="url(#f2-orange)" marker-end="url(#f2-orange)"/>
+
+  <text x="820" y="204" font-size="16" fill="#C2410C" text-anchor="middle">handoff</text>
+  <text x="940" y="352" font-size="16" fill="#C2410C">handoff</text>
+  <text x="700" y="352" font-size="16" fill="#C2410C">handoff</text>
+
+  <text x="580" y="510" font-size="16" fill="#334155">无中心：谁都能把控制权直接交出去</text>
+  <text x="580" y="538" font-size="16" fill="#C2410C">必须自建 handoff_count 熔断</text>
+  <text x="580" y="566" font-size="16" fill="#C2410C">否则 A↔B 抖动，直到递归上限</text>
+  <text x="580" y="594" font-size="16" fill="#475569">路径分散，排障要按时间线拼接</text>
+
+  <!-- comparison table -->
+  <line x1="48" y1="622" x2="1052" y2="622" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="48" y="650" font-size="17" font-weight="700" fill="#475569">维度</text>
+  <text x="330" y="650" font-size="17" font-weight="700" fill="#1D4ED8">Supervisor</text>
+  <text x="720" y="650" font-size="17" font-weight="700" fill="#047857">Swarm / handoff</text>
+
+  <text x="48" y="684" font-size="16" fill="#334155">可观测性</text>
+  <text x="330" y="684" font-size="16" fill="#334155">高：决策集中在一处</text>
+  <text x="720" y="684" font-size="16" fill="#334155">低：路径分散在多次转交</text>
+
+  <text x="48" y="716" font-size="16" fill="#334155">转交成本</text>
+  <text x="330" y="716" font-size="16" fill="#334155">每轮一次路由决策</text>
+  <text x="720" y="716" font-size="16" fill="#334155">只在需要转交时决策</text>
+
+  <text x="48" y="748" font-size="16" fill="#334155">收敛方式</text>
+  <text x="330" y="748" font-size="16" fill="#334155">全局终止条件放在中心</text>
+  <text x="720" y="748" font-size="16" fill="#334155">转交计数 + 强制收口</text>
+</svg>

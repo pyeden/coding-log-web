@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img" aria-label="该不该拆的判断图：三个硬条件是上下文必须隔离、工具集冲突、独立演进或不同模型；满足零个时用单图多节点加字段裁剪，满足一个及以上才考虑子图固化角色；底部成本轴显示调用次数、上下文复制、排障碎片化随角色数上升；结论是能用状态字段表达的分工不要用角色表达">
+  <title>该不该拆：三个硬条件与一条成本轴</title>
+  <desc>左侧列出三个硬条件：上下文必须隔离、工具集冲突、独立演进或不同模型。右侧给出判断结果：零个满足时用单图多节点加字段裁剪，一个及以上满足时才考虑把角色固化成子图。底部用示意柱状图说明角色数增加时调用次数、上下文复制与排障碎片化三项成本同步上升。结论强调能用状态字段表达的分工不要用角色表达。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="f1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="27" font-weight="700" fill="#0F172A">该不该拆：三个硬条件，一条成本轴</text>
+  <text x="48" y="82" font-size="16" fill="#475569">判断标准不是「任务复不复杂」，而是下面三个条件有没有真的满足</text>
+
+  <!-- decision checklist -->
+  <rect x="48" y="110" width="610" height="390" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="72" y="146" font-size="20" font-weight="700" fill="#0F172A">三个硬条件：至少满足一个，才值得拆</text>
+  <text x="72" y="172" font-size="16" fill="#475569">只有「工具多」「提示词长」，不算理由</text>
+
+  <rect x="68" y="192" width="570" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="100" cy="236" r="16" fill="#059669"/>
+  <path d="M92,236 L98,242 L109,229" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="230" font-size="17" font-weight="700" fill="#0F172A">上下文必须隔离</text>
+  <text x="132" y="255" font-size="16" fill="#475569">不同阶段资料互相干扰，或要独立对话历史</text>
+  <text x="622" y="222" font-size="16" fill="#64748B" text-anchor="end">硬条件 1</text>
+
+  <rect x="68" y="294" width="570" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="100" cy="338" r="16" fill="#059669"/>
+  <path d="M92,338 L98,344 L109,331" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="332" font-size="17" font-weight="700" fill="#0F172A">工具集冲突</text>
+  <text x="132" y="357" font-size="16" fill="#475569">工具与权限差别大，混在一个提示词里互相污染</text>
+  <text x="622" y="324" font-size="16" fill="#64748B" text-anchor="end">硬条件 2</text>
+
+  <rect x="68" y="396" width="570" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="100" cy="440" r="16" fill="#059669"/>
+  <path d="M92,440 L98,446 L109,433" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="434" font-size="17" font-weight="700" fill="#0F172A">独立演进或不同模型</text>
+  <text x="132" y="459" font-size="16" fill="#475569">不同团队维护，或规划用强模型、执行用便宜模型</text>
+  <text x="622" y="426" font-size="16" fill="#64748B" text-anchor="end">硬条件 3</text>
+
+  <!-- outcomes -->
+  <rect x="690" y="110" width="362" height="390" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="714" y="146" font-size="20" font-weight="700" fill="#0F172A">判断结果</text>
+  <text x="714" y="172" font-size="16" fill="#475569">按满足的个数分流</text>
+
+  <rect x="712" y="196" width="318" height="122" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="732" y="228" font-size="18" font-weight="700" fill="#047857">0 个：不要拆</text>
+  <text x="732" y="256" font-size="16" fill="#334155">单图多节点 + 字段裁剪</text>
+  <text x="732" y="282" font-size="16" fill="#334155">分工用状态字段表达</text>
+
+  <rect x="712" y="340" width="318" height="122" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="732" y="372" font-size="18" font-weight="700" fill="#1D4ED8">≥1 个：考虑拆</text>
+  <text x="732" y="400" font-size="16" fill="#334155">把角色边界固化成子图</text>
+  <text x="732" y="426" font-size="16" fill="#334155">再选 Supervisor 或 Swarm</text>
+
+  <line x1="658" y1="305" x2="686" y2="305" stroke="#2563EB" stroke-width="2" marker-end="url(#f1-blue)"/>
+
+  <!-- cost axis -->
+  <rect x="48" y="520" width="1004" height="180" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="72" y="552" font-size="20" font-weight="700" fill="#0F172A">成本轴：每加一个角色，三项成本一起涨</text>
+  <text x="72" y="576" font-size="16" fill="#64748B">柱高为示意，不是实测值</text>
+
+  <rect x="700" y="537" width="14" height="14" rx="3" fill="#2563EB"/>
+  <text x="722" y="550" font-size="16" fill="#334155">调用次数</text>
+  <rect x="818" y="537" width="14" height="14" rx="3" fill="#059669"/>
+  <text x="840" y="550" font-size="16" fill="#334155">上下文复制</text>
+  <rect x="952" y="537" width="14" height="14" rx="3" fill="#EA580C"/>
+  <text x="974" y="550" font-size="16" fill="#334155">排障碎片</text>
+
+  <line x1="90" y1="670" x2="1012" y2="670" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-gray)"/>
+  <text x="1012" y="652" font-size="16" fill="#475569" text-anchor="end">角色数 →</text>
+
+  <!-- group 1 -->
+  <rect x="206" y="644" width="36" height="26" fill="#2563EB"/>
+  <rect x="252" y="650" width="36" height="20" fill="#059669"/>
+  <rect x="298" y="656" width="36" height="14" fill="#EA580C"/>
+  <text x="270" y="694" font-size="16" fill="#334155" text-anchor="middle">1 个角色</text>
+
+  <!-- group 2 -->
+  <rect x="496" y="618" width="36" height="52" fill="#2563EB"/>
+  <rect x="542" y="624" width="36" height="46" fill="#059669"/>
+  <rect x="588" y="628" width="36" height="42" fill="#EA580C"/>
+  <text x="560" y="694" font-size="16" fill="#334155" text-anchor="middle">3 个角色</text>
+
+  <!-- group 3 -->
+  <rect x="786" y="590" width="36" height="80" fill="#2563EB"/>
+  <rect x="832" y="596" width="36" height="74" fill="#059669"/>
+  <rect x="878" y="602" width="36" height="68" fill="#EA580C"/>
+  <text x="850" y="694" font-size="16" fill="#334155" text-anchor="middle">5 个角色</text>
+
+  <!-- conclusion -->
+  <rect x="48" y="716" width="1004" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="550" y="753" font-size="21" font-weight="700" fill="#1D4ED8" text-anchor="middle">能用状态字段表达的分工，不要用角色表达</text>
+</svg>

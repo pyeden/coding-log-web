@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="父子图状态映射对比：左侧把子图直接当节点时同名字段自动传入并自动回写，字段名对不上会静默丢数据；右侧用显式包装函数把父图 question 映射为子图 query，再把子图 hits 映射回父图 docs，换来上下文隔离、子图可独立测试、耦合点只在一处">
+  <title>父子图状态映射：同名字段 vs 显式包装</title>
+  <desc>左图展示同名字段自动映射：父图与子图都声明 question、docs、answer，父图调用子图时匹配字段自动传入，子图结束时匹配字段自动回写；字段名不一致时不会报错，只会静默不传。右图展示显式包装函数：父图有 question、docs、sources，子图只声明 query、hits，包装函数负责 query=state.question 与 docs=sub.hits 的转换。底部列出三个好处：上下文隔离、子图可独立测试、重构只改一处。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f3-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="f3-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1100" height="760" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">父子图状态映射：同名自动 vs 显式包装</text>
+  <text x="48" y="80" font-size="16" fill="#475569">子图当节点时，框架只认字段名；名字对不上，就要自己写一层映射</text>
+
+  <!-- left: implicit mapping -->
+  <rect x="40" y="108" width="505" height="460" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="66" y="144" font-size="20" font-weight="700" fill="#0F172A">同名字段：自动衔接</text>
+  <rect x="66" y="156" width="322" height="30" rx="6" fill="#EFF6FF"/>
+  <text x="80" y="177" font-size="16" fill="#1D4ED8" class="mono">add_node("research", child)</text>
+
+  <rect x="66" y="200" width="440" height="92" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="84" y="226" font-size="16" font-weight="700" fill="#475569">父图 ParentState</text>
+  <rect x="84" y="240" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="136" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">question</text>
+  <rect x="198" y="240" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="236" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">docs</text>
+  <rect x="284" y="240" width="86" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="327" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">answer</text>
+
+  <rect x="66" y="380" width="440" height="92" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="84" y="406" font-size="16" font-weight="700" fill="#475569">子图 ChildState</text>
+  <rect x="84" y="420" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="136" y="442" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">question</text>
+  <rect x="198" y="420" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="236" y="442" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">docs</text>
+  <rect x="284" y="420" width="86" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="327" y="442" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">answer</text>
+
+  <line x1="160" y1="292" x2="160" y2="376" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
+  <text x="174" y="330" font-size="16" fill="#1D4ED8">匹配字段传入</text>
+  <line x1="410" y1="380" x2="410" y2="296" stroke="#059669" stroke-width="2" marker-end="url(#f3-green)"/>
+  <text x="424" y="330" font-size="16" fill="#047857">匹配字段回写</text>
+
+  <text x="66" y="506" font-size="16" fill="#C2410C">字段名对不上：不传、不报错，静默丢数据</text>
+  <text x="66" y="534" font-size="16" fill="#475569">同名字段还会被同名回写，类型要对齐</text>
+  <text x="66" y="558" font-size="16" fill="#475569">好处：零样板代码，适合字段天然一致</text>
+
+  <!-- right: explicit wrapper -->
+  <rect x="555" y="108" width="505" height="460" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="581" y="144" font-size="20" font-weight="700" fill="#0F172A">显式包装：自己决定映射</text>
+  <rect x="581" y="156" width="250" height="30" rx="6" fill="#FFF7ED"/>
+  <text x="595" y="177" font-size="16" fill="#C2410C" class="mono">def research_node(state)</text>
+
+  <rect x="581" y="200" width="440" height="92" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="599" y="226" font-size="16" font-weight="700" fill="#475569">父图 ParentState</text>
+  <rect x="599" y="240" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="651" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">question</text>
+  <rect x="713" y="240" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="751" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">docs</text>
+  <rect x="799" y="240" width="86" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="842" y="262" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">sources</text>
+
+  <rect x="621" y="322" width="360" height="84" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="641" y="346" font-size="16" font-weight="700" fill="#C2410C">包装函数内部</text>
+  <text x="641" y="370" font-size="16" fill="#7C2D12" class="mono">in : query = state["question"]</text>
+  <text x="641" y="392" font-size="16" fill="#7C2D12" class="mono">out: docs  = sub["hits"]</text>
+
+  <rect x="581" y="436" width="440" height="86" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="599" y="462" font-size="16" font-weight="700" fill="#475569">子图 Child2State</text>
+  <rect x="599" y="476" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="651" y="498" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">query</text>
+  <rect x="713" y="476" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="751" y="498" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">hits</text>
+
+  <line x1="805" y1="292" x2="805" y2="318" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
+  <text x="819" y="311" font-size="16" fill="#1D4ED8">state</text>
+  <line x1="805" y1="406" x2="805" y2="432" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
+  <text x="819" y="426" font-size="16" fill="#1D4ED8">query / hits</text>
+  <line x1="1010" y1="440" x2="1010" y2="296" stroke="#059669" stroke-width="2" marker-end="url(#f3-green)"/>
+  <text x="1024" y="372" font-size="16" fill="#047857" text-anchor="end">docs</text>
+
+  <text x="581" y="552" font-size="16" fill="#475569">子图可独立测试；耦合点只有这个函数</text>
+
+  <!-- benefits -->
+  <rect x="48" y="588" width="320" height="110" rx="12" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="68" y="620" font-size="18" font-weight="700" fill="#047857">上下文隔离</text>
+  <text x="68" y="646" font-size="16" fill="#334155">子图只声明自己要的字段</text>
+  <text x="68" y="672" font-size="16" fill="#334155">不必迁就父图的全部状态</text>
+
+  <rect x="390" y="588" width="320" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="410" y="620" font-size="18" font-weight="700" fill="#1D4ED8">可独立测试</text>
+  <text x="410" y="646" font-size="16" fill="#334155">直接 invoke 子图断言输出</text>
+  <text x="410" y="672" font-size="16" fill="#334155">不用拉起整张父图</text>
+
+  <rect x="732" y="588" width="320" height="110" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="752" y="620" font-size="18" font-weight="700" fill="#C2410C">重构只改一处</text>
+  <text x="752" y="646" font-size="16" fill="#334155">字段改名只动包装函数</text>
+  <text x="752" y="672" font-size="16" fill="#334155">父子图各自演进</text>
+</svg>
