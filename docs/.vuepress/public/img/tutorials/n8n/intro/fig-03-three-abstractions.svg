@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="n8n 三个核心抽象：工作流定义、item 流、执行记录，周围挂 trigger、activation、credential、task runner、queue mode 五个术语，并标注改定义不影响已开始执行" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <title>图 3 n8n 三个核心抽象</title>
+  <rect x="0" y="0" width="1120" height="840" fill="#FFFFFF"/>
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#475569">三个核心抽象：工作流定义 · item 流 · 执行记录</text>
+  <text x="30" y="72" font-size="16" fill="#475569">其余都是围绕这三样东西的服务</text>
+
+  <rect x="50" y="96" width="320" height="300" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="50" y="96" width="320" height="56" rx="12" fill="#2563EB"/>
+  <rect x="50" y="128" width="320" height="24" fill="#2563EB"/>
+  <text x="210" y="132" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">工作流定义</text>
+  <text x="210" y="156" font-size="16" fill="#DBEAFE" text-anchor="middle">workflow</text>
+  <text x="74" y="196" font-size="16" fill="#475569">· 一份 JSON：节点 + 连接 + 设置</text>
+  <text x="74" y="228" font-size="16" fill="#475569">· 它是「定义」，不是「进程」</text>
+  <text x="74" y="260" font-size="16" fill="#475569">· 改它不影响已开始的执行</text>
+
+  <rect x="400" y="96" width="320" height="300" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="400" y="96" width="320" height="56" rx="12" fill="#059669"/>
+  <rect x="400" y="128" width="320" height="24" fill="#059669"/>
+  <text x="560" y="132" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">item 流</text>
+  <text x="560" y="156" font-size="16" fill="#D1FAE5" text-anchor="middle">item</text>
+  <text x="424" y="196" font-size="16" fill="#475569">· 节点间传递的最小数据单元</text>
+  <text x="424" y="228" font-size="16" fill="#475569">· 形如 { json, binary }</text>
+  <text x="424" y="260" font-size="16" fill="#475569">· 一个节点处理「一批 item」</text>
+
+  <rect x="750" y="96" width="320" height="300" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="750" y="96" width="320" height="56" rx="12" fill="#EA580C"/>
+  <rect x="750" y="128" width="320" height="24" fill="#EA580C"/>
+  <text x="910" y="132" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">执行记录</text>
+  <text x="910" y="156" font-size="16" fill="#FFEDD5" text-anchor="middle">execution</text>
+  <text x="774" y="196" font-size="16" fill="#475569">· 一次工作流运行实例</text>
+  <text x="774" y="228" font-size="16" fill="#475569">· 独立 id / 状态 / 日志</text>
+  <text x="774" y="260" font-size="16" fill="#475569">· 排障第一入口，决定数据库体积</text>
+
+  <text x="30" y="430" font-size="17" font-weight="700" fill="#475569">围绕三抽象的五个术语</text>
+  <rect x="19" y="444" width="210" height="104" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="19" y="444" width="210" height="6" rx="3" fill="#2563EB"/>
+  <text x="124" y="476" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">trigger 触发器</text>
+  <text x="124" y="502" font-size="16" fill="#475569" text-anchor="middle">让工作流自动开始</text>
+  <text x="124" y="528" font-size="16" fill="#475569" text-anchor="middle">的节点</text>
+  <rect x="237" y="444" width="210" height="104" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="237" y="444" width="210" height="6" rx="3" fill="#2563EB"/>
+  <text x="342" y="476" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">activation 激活</text>
+  <text x="342" y="502" font-size="16" fill="#475569" text-anchor="middle">把工作流登记到</text>
+  <text x="342" y="528" font-size="16" fill="#475569" text-anchor="middle">运行时</text>
+  <rect x="455" y="444" width="210" height="104" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="455" y="444" width="210" height="6" rx="3" fill="#EA580C"/>
+  <text x="560" y="476" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">credential 凭据</text>
+  <text x="560" y="502" font-size="16" fill="#475569" text-anchor="middle">加密存储的第三方</text>
+  <text x="560" y="528" font-size="16" fill="#475569" text-anchor="middle">认证</text>
+  <rect x="673" y="444" width="210" height="104" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="673" y="444" width="210" height="6" rx="3" fill="#EA580C"/>
+  <text x="778" y="476" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">task runner</text>
+  <text x="778" y="502" font-size="16" fill="#475569" text-anchor="middle">独立进程跑</text>
+  <text x="778" y="528" font-size="16" fill="#475569" text-anchor="middle">用户代码</text>
+  <rect x="891" y="444" width="210" height="104" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <rect x="891" y="444" width="210" height="6" rx="3" fill="#EA580C"/>
+  <text x="996" y="476" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">queue mode</text>
+  <text x="996" y="502" font-size="16" fill="#475569" text-anchor="middle">Redis 分发到</text>
+  <text x="996" y="528" font-size="16" fill="#475569" text-anchor="middle">多 worker</text>
+
+  <rect x="50" y="572" width="1020" height="96" rx="12" fill="#2563EB"/>
+  <text x="560" y="612" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">改定义不影响已开始执行</text>
+  <text x="560" y="646" font-size="16" fill="#DBEAFE" text-anchor="middle">定义是模板，执行是快照；改了工作流，历史执行不变</text>
+
+  <rect x="30" y="684" width="1060" height="142" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="50" y="716" font-size="17" font-weight="700" fill="#475569">五个术语挂在哪个抽象上</text>
+  <text x="50" y="746" font-size="16" fill="#475569">trigger + activation：决定「定义」何时变成「执行」；只有 active 的工作流才响应生产触发。</text>
+  <text x="50" y="776" font-size="16" fill="#475569">credential：被「执行」读取，与「定义」解耦；加密密钥丢失等于全部失效。</text>
+  <text x="50" y="806" font-size="16" fill="#475569">task runner / queue mode：决定「执行」跑在哪、能不能横向扩展。</text>
+</svg>
+

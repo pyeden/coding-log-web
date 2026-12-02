@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="n8n 四层结构：编辑器 UI 通过 REST 与 WebSocket 连接后端控制面，控制面把执行交给执行引擎 n8n-core，引擎读定义、写执行记录、读凭据访问持久化层" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <title>图 2 n8n 分层</title>
+  <rect x="0" y="0" width="1120" height="880" fill="#FFFFFF"/>
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#475569">n8n 分层：编辑器 → 控制面 → 执行引擎 → 持久化</text>
+  <rect x="30" y="64" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="54" y="77" font-size="16" fill="#475569">编辑器 UI</text>
+  <rect x="180" y="64" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="204" y="77" font-size="16" fill="#475569">后端控制面</text>
+  <rect x="340" y="64" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="364" y="77" font-size="16" fill="#475569">执行引擎</text>
+  <rect x="500" y="64" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="524" y="77" font-size="16" fill="#475569">持久化</text>
+
+  <rect x="120" y="100" width="880" height="110" rx="12" fill="#2563EB"/>
+  <text x="140" y="142" font-size="22" font-weight="700" fill="#FFFFFF">编辑器 UI（浏览器里的 Vue 应用）</text>
+  <text x="140" y="176" font-size="16" fill="#DBEAFE">画布 · 参数面板 · 执行预览 · 凭据管理</text>
+
+  <line x1="560" y1="210" x2="560" y2="242" stroke="#475569" stroke-width="2" marker-end="url(#arr02)"/>
+  <text x="576" y="231" font-size="16" fill="#475569">REST（CRUD、手动执行）＋ WebSocket（推送）</text>
+
+  <rect x="120" y="250" width="880" height="110" rx="12" fill="#059669"/>
+  <text x="140" y="292" font-size="22" font-weight="700" fill="#FFFFFF">后端控制面（Node.js 进程）</text>
+  <text x="140" y="326" font-size="16" fill="#D1FAE5">路由 · 鉴权 · 工作流与凭据存取 · 激活管理</text>
+
+  <line x1="560" y1="360" x2="560" y2="392" stroke="#475569" stroke-width="2" marker-end="url(#arr02)"/>
+  <text x="576" y="381" font-size="16" fill="#475569">交给执行引擎</text>
+
+  <rect x="120" y="400" width="880" height="110" rx="12" fill="#EA580C"/>
+  <text x="140" y="442" font-size="22" font-weight="700" fill="#FFFFFF">执行引擎（n8n-core）</text>
+  <text x="140" y="476" font-size="16" fill="#FFEDD5">拓扑遍历 · 节点执行 · item 传递 · 错误处理</text>
+
+  <line x1="300" y1="510" x2="300" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arr02)"/>
+  <text x="316" y="548" font-size="16" fill="#475569">读定义</text>
+  <line x1="560" y1="510" x2="560" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arr02)"/>
+  <text x="576" y="548" font-size="16" fill="#475569">写执行记录</text>
+  <line x1="820" y1="510" x2="820" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arr02)"/>
+  <text x="836" y="548" font-size="16" fill="#475569">读凭据</text>
+
+  <rect x="120" y="580" width="880" height="120" rx="12" fill="#475569"/>
+  <text x="140" y="622" font-size="22" font-weight="700" fill="#FFFFFF">持久化（SQLite / Postgres + 二进制存储）</text>
+  <text x="140" y="656" font-size="16" fill="#E2E8F0">可选：Redis（队列模式）· 文件系统 / S3</text>
+
+  <rect x="30" y="716" width="1060" height="150" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="50" y="748" font-size="17" font-weight="700" fill="#475569">三条关键结论</text>
+  <text x="50" y="780" font-size="16" fill="#475569">1. 编辑器只是客户端：不承载执行，关掉浏览器不影响正在跑的工作流。</text>
+  <text x="50" y="808" font-size="16" fill="#475569">2. 定义与运行分离：工作流 JSON 存数据库，执行记录是另一份快照与日志。</text>
+  <text x="50" y="836" font-size="16" fill="#475569">3. 单机模式控制面与数据面同进程：死循环 Code 节点能拖垮整个实例（第 07 章）。</text>
+</svg>
+
