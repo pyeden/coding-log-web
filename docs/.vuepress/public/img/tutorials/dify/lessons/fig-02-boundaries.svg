@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="四组边界图：控制面数据面的鉴权边界、插件进程边界、异步队列边界、沙箱与出站收口边界；每组右侧橙色框标注抄错会怎样">
+  <title>四组边界：抄错会怎样</title>
+  <desc>四组边界的画法：控制面与数据面的鉴权边界、插件进程与窄接口边界、异步队列与状态机边界、沙箱与出站收口边界。每组右侧橙色框说明省略该边界会带来的故障。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">四组边界：抄错会怎样</text>
+  <text x="40" y="82" font-size="16" fill="#475569">边界画在哪、两侧是什么、省略它会带来哪条故障路径</text>
+  <rect x="700" y="56" width="16" height="16" rx="3" fill="#475569"/><text x="724" y="70" font-size="16" fill="#475569">边界</text>
+  <rect x="786" y="56" width="16" height="16" rx="3" fill="#EA580C"/><text x="810" y="70" font-size="16" fill="#475569">抄错会怎样</text>
+
+  <rect x="40" y="100" width="1040" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="56" y="116" width="30" height="26" rx="6" fill="#2563EB"/><text x="71" y="135" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="96" y="134" font-size="22" font-weight="700" fill="#0F172A">控制面 / 数据面</text>
+  <text x="56" y="162" font-size="16" font-weight="700" fill="#475569">边界：入口与鉴权</text>
+  <text x="56" y="188" font-size="16" fill="#475569">构建者改配置走控制面；</text>
+  <text x="56" y="212" font-size="16" fill="#475569">调用方与用户用产品走数据面</text>
+  <rect x="316" y="130" width="160" height="108" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="330" y="156" font-size="16" font-weight="700" fill="#1D4ED8">控制面</text>
+  <text x="330" y="182" font-size="16" fill="#334155">/console/api</text>
+  <text x="330" y="204" font-size="16" fill="#334155">构建者 · 改配置</text>
+  <rect x="644" y="130" width="160" height="108" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="658" y="156" font-size="16" font-weight="700" fill="#065F46">数据面</text>
+  <text x="658" y="182" font-size="16" fill="#334155">/v1 · /api</text>
+  <text x="658" y="204" font-size="16" fill="#334155">调用方 · 用户</text>
+  <rect x="498" y="164" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="190" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">鉴权边界</text>
+  <line x1="476" y1="184" x2="496" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="624" y1="184" x2="644" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="816" y="116" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <rect x="832" y="130" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="148" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+  <text x="866" y="148" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
+  <text x="832" y="178" font-size="16" fill="#9A3412">工作台接口直接暴露给</text>
+  <text x="832" y="202" font-size="16" fill="#9A3412">终端用户</text>
+  <text x="832" y="226" font-size="16" fill="#9A3412">→ 抓包改配置、读会话</text>
+
+  <rect x="40" y="286" width="1040" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="56" y="302" width="30" height="26" rx="6" fill="#2563EB"/><text x="71" y="321" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="96" y="320" font-size="22" font-weight="700" fill="#0F172A">插件边界</text>
+  <text x="56" y="348" font-size="16" font-weight="700" fill="#475569">边界：进程 + 窄接口</text>
+  <text x="56" y="374" font-size="16" fill="#475569">主进程只编排与桥接，</text>
+  <text x="56" y="398" font-size="16" fill="#475569">能力以独立进程交付</text>
+  <rect x="316" y="316" width="160" height="108" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="330" y="342" font-size="16" font-weight="700" fill="#1D4ED8">主进程</text>
+  <text x="330" y="368" font-size="16" fill="#334155">编排 / 桥接</text>
+  <text x="330" y="390" font-size="16" fill="#334155">只管装配与调度</text>
+  <rect x="644" y="316" width="160" height="108" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="658" y="342" font-size="16" font-weight="700" fill="#065F46">插件进程</text>
+  <text x="658" y="368" font-size="16" fill="#334155">模型 / 工具 / 策略</text>
+  <text x="658" y="390" font-size="16" fill="#334155">数据源 / 触发器</text>
+  <rect x="498" y="350" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="376" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">窄接口</text>
+  <line x1="476" y1="370" x2="496" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="624" y1="370" x2="644" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="816" y="302" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <rect x="832" y="316" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="334" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+  <text x="866" y="334" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
+  <text x="832" y="364" font-size="16" fill="#9A3412">插件共享进程</text>
+  <text x="832" y="388" font-size="16" fill="#9A3412">一个插件崩溃</text>
+  <text x="832" y="412" font-size="16" fill="#9A3412">→ 带崩整个 API</text>
+
+  <rect x="40" y="472" width="1040" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="56" y="488" width="30" height="26" rx="6" fill="#2563EB"/><text x="71" y="507" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="96" y="506" font-size="22" font-weight="700" fill="#0F172A">异步状态机</text>
+  <text x="56" y="534" font-size="16" font-weight="700" fill="#475569">边界：队列 + 状态机</text>
+  <text x="56" y="560" font-size="16" fill="#475569">HTTP 只提交与查状态，</text>
+  <text x="56" y="584" font-size="16" fill="#475569">重活交给 worker 与状态机</text>
+  <rect x="316" y="502" width="160" height="108" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="330" y="528" font-size="16" font-weight="700" fill="#1D4ED8">HTTP 请求</text>
+  <text x="330" y="554" font-size="16" fill="#334155">提交任务 / 查状态</text>
+  <text x="330" y="576" font-size="16" fill="#334155">同步返回很快</text>
+  <rect x="644" y="502" width="160" height="108" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="658" y="528" font-size="16" font-weight="700" fill="#065F46">worker + 状态机</text>
+  <text x="658" y="554" font-size="16" fill="#334155">重试 / 补偿 / 幂等</text>
+  <text x="658" y="576" font-size="16" fill="#334155">状态可查询</text>
+  <rect x="498" y="536" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="562" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">队列</text>
+  <line x1="476" y1="556" x2="496" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="624" y1="556" x2="644" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="816" y="488" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <rect x="832" y="502" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="520" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+  <text x="866" y="520" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
+  <text x="832" y="550" font-size="16" fill="#9A3412">索引塞进上传接口同步跑</text>
+  <text x="832" y="574" font-size="16" fill="#9A3412">超时重试 / 无状态</text>
+  <text x="832" y="598" font-size="16" fill="#9A3412">→ 重复索引、永远「处理中」</text>
+
+  <rect x="40" y="658" width="1040" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="56" y="674" width="30" height="26" rx="6" fill="#2563EB"/><text x="71" y="693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="96" y="692" font-size="22" font-weight="700" fill="#0F172A">沙箱 + 出站收口</text>
+  <text x="56" y="720" font-size="16" font-weight="700" fill="#475569">边界：sandbox + proxy</text>
+  <text x="56" y="746" font-size="16" fill="#475569">不可信代码与外部请求</text>
+  <text x="56" y="770" font-size="16" fill="#475569">不直接触达内网与宿主</text>
+  <rect x="316" y="688" width="160" height="108" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="330" y="714" font-size="16" font-weight="700" fill="#1D4ED8">宿主 / 内网</text>
+  <text x="330" y="740" font-size="16" fill="#334155">数据库 / 对象存储</text>
+  <text x="330" y="762" font-size="16" fill="#334155">云元数据</text>
+  <rect x="644" y="688" width="160" height="108" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="658" y="714" font-size="16" font-weight="700" fill="#065F46">不可信代码</text>
+  <text x="658" y="740" font-size="16" fill="#334155">代码节点 / 插件</text>
+  <text x="658" y="762" font-size="16" fill="#334155">模型出站 URL</text>
+  <rect x="498" y="722" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="748" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">sandbox + proxy</text>
+  <line x1="476" y1="742" x2="496" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="624" y1="742" x2="644" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="816" y="674" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <rect x="832" y="688" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="706" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+  <text x="866" y="706" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
+  <text x="832" y="736" font-size="16" fill="#9A3412">放开网络 + 挂载宿主目录</text>
+  <text x="832" y="760" font-size="16" fill="#9A3412">任意代码执行</text>
+  <text x="832" y="784" font-size="16" fill="#9A3412">→ SSRF 读云元数据</text>
+
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="40" y="848" font-size="16" fill="#475569">读法：先补会丢数据串数据的控制面与沙箱边界，再补改不动查不到的插件与异步边界。墙的位置比墙的材质更重要。</text>
+</svg>

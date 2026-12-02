@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="八条可复用设计取舍的 4 乘 2 卡片墙：控制面数据面分离、能力插件化、长任务异步加状态机、变量池契约、多租户边界前置、可观测性内建、配置版本化、执行沙箱加出站收口；蓝色为原则，橙色为反例，绿色为适用条件">
+  <title>八条可复用的设计取舍</title>
+  <desc>八条原则的 4 乘 2 卡片墙。每条原则一张卡片：一句原则、一个反例关键词、一条适用条件。蓝色表示原则，橙色表示反例（别照抄），绿色表示适用条件。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">八条可复用的设计取舍</text>
+  <text x="40" y="82" font-size="16" fill="#475569">每条原则：一句原则 + 一个反例关键词 + 一条适用条件</text>
+  <rect x="660" y="56" width="16" height="16" rx="3" fill="#2563EB"/><text x="684" y="70" font-size="16" fill="#475569">原则</text>
+  <rect x="736" y="56" width="16" height="16" rx="3" fill="#EA580C"/><text x="760" y="70" font-size="16" fill="#475569">反例（别照抄）</text>
+  <rect x="886" y="56" width="16" height="16" rx="3" fill="#059669"/><text x="910" y="70" font-size="16" fill="#475569">适用条件</text>
+
+  <rect x="40" y="112" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="40" y="112" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="54" y="130" width="30" height="26" rx="6" fill="#2563EB"/><text x="69" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="94" y="148" font-size="17" font-weight="700" fill="#0F172A">控制面/数据面分离</text>
+  <line x1="54" y1="166" x2="271" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="186" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="56" y="208" font-size="16" fill="#334155">构建端与调用端</text>
+  <text x="56" y="232" font-size="16" fill="#334155">走不同入口与鉴权</text>
+  <text x="56" y="264" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="56" y="286" font-size="16" fill="#9A3412">把工作台接口直接</text>
+  <text x="56" y="310" font-size="16" fill="#9A3412">暴露给终端用户</text>
+  <text x="56" y="342" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="56" y="364" font-size="16" fill="#065F46">有「构建者」与</text>
+  <text x="56" y="388" font-size="16" fill="#065F46">「使用者」两类角色</text>
+
+  <rect x="305" y="112" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="305" y="112" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="319" y="130" width="30" height="26" rx="6" fill="#2563EB"/><text x="334" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="359" y="148" font-size="17" font-weight="700" fill="#0F172A">能力插件化</text>
+  <line x1="319" y1="166" x2="536" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="321" y="186" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="321" y="208" font-size="16" fill="#334155">模型/工具以插件</text>
+  <text x="321" y="232" font-size="16" fill="#334155">交付，主进程只编排</text>
+  <text x="321" y="264" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="321" y="286" font-size="16" fill="#9A3412">所有模型 SDK 全部</text>
+  <text x="321" y="310" font-size="16" fill="#9A3412">import 进主进程</text>
+  <text x="321" y="342" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="321" y="364" font-size="16" fill="#065F46">能力种类多、更新快、</text>
+  <text x="321" y="388" font-size="16" fill="#065F46">来源分散</text>
+
+  <rect x="570" y="112" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="570" y="112" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="584" y="130" width="30" height="26" rx="6" fill="#2563EB"/><text x="599" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="624" y="148" font-size="17" font-weight="700" fill="#0F172A">长任务异步+状态机</text>
+  <line x1="584" y1="166" x2="801" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="186" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="586" y="208" font-size="16" fill="#334155">HTTP 只提交与查状态，</text>
+  <text x="586" y="232" font-size="16" fill="#334155">重活走队列</text>
+  <text x="586" y="264" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="586" y="286" font-size="16" fill="#9A3412">索引塞在上传接口</text>
+  <text x="586" y="310" font-size="16" fill="#9A3412">里同步执行</text>
+  <text x="586" y="342" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="586" y="364" font-size="16" fill="#065F46">任务超几秒、可能失败、</text>
+  <text x="586" y="388" font-size="16" fill="#065F46">需要重试</text>
+
+  <rect x="835" y="112" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="835" y="112" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="849" y="130" width="30" height="26" rx="6" fill="#2563EB"/><text x="864" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="889" y="148" font-size="17" font-weight="700" fill="#0F172A">变量池契约</text>
+  <line x1="849" y1="166" x2="1066" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="851" y="186" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="851" y="208" font-size="16" fill="#334155">节点从变量池取输入，</text>
+  <text x="851" y="232" font-size="16" fill="#334155">把输出写回池</text>
+  <text x="851" y="264" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="851" y="286" font-size="16" fill="#9A3412">节点间用全局变量</text>
+  <text x="851" y="310" font-size="16" fill="#9A3412">隐式传值</text>
+  <text x="851" y="342" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="851" y="364" font-size="16" fill="#065F46">图编排、需要并行</text>
+  <text x="851" y="388" font-size="16" fill="#065F46">或恢复</text>
+
+  <rect x="40" y="466" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="40" y="466" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="54" y="484" width="30" height="26" rx="6" fill="#2563EB"/><text x="69" y="503" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="94" y="502" font-size="17" font-weight="700" fill="#0F172A">多租户边界前置</text>
+  <line x1="54" y1="520" x2="271" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="540" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="56" y="562" font-size="16" fill="#334155">每次数据访问</text>
+  <text x="56" y="586" font-size="16" fill="#334155">都带租户条件</text>
+  <text x="56" y="618" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="56" y="640" font-size="16" fill="#9A3412">先查全量再在</text>
+  <text x="56" y="664" font-size="16" fill="#9A3412">前端过滤</text>
+  <text x="56" y="696" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="56" y="718" font-size="16" fill="#065F46">SaaS、多团队、</text>
+  <text x="56" y="742" font-size="16" fill="#065F46">多客户</text>
+
+  <rect x="305" y="466" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="305" y="466" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="319" y="484" width="30" height="26" rx="6" fill="#2563EB"/><text x="334" y="503" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="359" y="502" font-size="17" font-weight="700" fill="#0F172A">可观测性内建</text>
+  <line x1="319" y1="520" x2="536" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="321" y="540" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="321" y="562" font-size="16" fill="#334155">请求钩子注入 trace，</text>
+  <text x="321" y="586" font-size="16" fill="#334155">串起请求/任务/插件</text>
+  <text x="321" y="618" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="321" y="640" font-size="16" fill="#9A3412">只打一行「出错了」</text>
+  <text x="321" y="664" font-size="16" fill="#9A3412">日志</text>
+  <text x="321" y="696" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="321" y="718" font-size="16" fill="#065F46">所有需要长期</text>
+  <text x="321" y="742" font-size="16" fill="#065F46">运行的系统</text>
+
+  <rect x="570" y="466" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="570" y="466" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="584" y="484" width="30" height="26" rx="6" fill="#2563EB"/><text x="599" y="503" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="624" y="502" font-size="17" font-weight="700" fill="#0F172A">配置版本化</text>
+  <line x1="584" y1="520" x2="801" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="540" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="586" y="562" font-size="16" fill="#334155">草稿调试不影响线上，</text>
+  <text x="586" y="586" font-size="16" fill="#334155">发布可回滚</text>
+  <text x="586" y="618" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="586" y="640" font-size="16" fill="#9A3412">保存即生效，改配置</text>
+  <text x="586" y="664" font-size="16" fill="#9A3412">直接打生产</text>
+  <text x="586" y="696" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="586" y="718" font-size="16" fill="#065F46">配置影响线上、</text>
+  <text x="586" y="742" font-size="16" fill="#065F46">多人协作</text>
+
+  <rect x="835" y="466" width="245" height="340" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="835" y="466" width="245" height="6" rx="3" fill="#2563EB"/>
+  <rect x="849" y="484" width="30" height="26" rx="6" fill="#2563EB"/><text x="864" y="503" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="889" y="502" font-size="17" font-weight="700" fill="#0F172A">执行沙箱+出站收口</text>
+  <line x1="849" y1="520" x2="1066" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="851" y="540" font-size="13" font-weight="700" fill="#2563EB">原则</text>
+  <text x="851" y="562" font-size="16" fill="#334155">不可信代码与外部请求</text>
+  <text x="851" y="586" font-size="16" fill="#334155">隔离，出站默认代理</text>
+  <text x="851" y="618" font-size="13" font-weight="700" fill="#EA580C">反例</text>
+  <text x="851" y="640" font-size="16" fill="#9A3412">为「能装包」放开</text>
+  <text x="851" y="664" font-size="16" fill="#9A3412">sandbox 网络</text>
+  <text x="851" y="696" font-size="13" font-weight="700" fill="#059669">适用</text>
+  <text x="851" y="718" font-size="16" fill="#065F46">允许写代码、访问</text>
+  <text x="851" y="742" font-size="16" fill="#065F46">外部 URL、装插件</text>
+  <text x="40" y="840" font-size="16" fill="#475569">读法：先看反例，再看适用条件，最后决定要不要引入对应复杂度。</text>
+</svg>
