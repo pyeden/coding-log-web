@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="执行路径图：同一份 chain 组合向下分出 invoke、stream、ainvoke、astream 四个入口；下方是同步与异步、一次性与流式交叉的矩阵，底部给出 Web 服务与脚本离线批处理两种选型建议">
+  <title>四条执行路径与选型矩阵</title>
+  <desc>顶部是一份 chain = prompt | model | parser，四个入口都由它派生。四个入口分别标注返回类型与适用场景；矩阵把同步/异步与一次性/流式两两交叉；底部两张卡片给出 Web 服务与脚本批处理的默认选择。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1100" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">四条执行路径与选型矩阵</text>
+  <text x="48" y="84" font-size="16" fill="#475569">写一次组合，同步 / 异步 × 一次性 / 流式 全部具备</text>
+
+  <rect x="250" y="116" width="600" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="550" y="150" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">chain = prompt | model | parser</text>
+  <text x="550" y="176" font-size="16" fill="#334155" text-anchor="middle">同一份组合逻辑，四个入口都从它派生</text>
+
+  <!-- 分叉箭头 -->
+  <path d="M400 194 C370 220 240 222 180 242" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <path d="M500 194 C480 220 455 222 435 242" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <path d="M600 194 C620 220 655 222 690 242" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <path d="M700 194 C730 220 860 222 945 242" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ar3)"/>
+
+  <!-- invoke -->
+  <rect x="60" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="180" y="280" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">invoke()</text>
+  <text x="180" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ str</text>
+  <text x="180" y="330" font-size="16" fill="#475569" text-anchor="middle">阻塞到完整结果</text>
+  <text x="180" y="350" font-size="16" fill="#475569" text-anchor="middle">脚本 / 离线任务</text>
+
+  <!-- stream -->
+  <rect x="315" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="435" y="280" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">stream()</text>
+  <text x="435" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ Iterator[str]</text>
+  <text x="435" y="330" font-size="16" fill="#475569" text-anchor="middle">逐块 yield</text>
+  <text x="435" y="350" font-size="16" fill="#475569" text-anchor="middle">聊天界面首字快</text>
+
+  <!-- ainvoke -->
+  <rect x="570" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="690" y="280" font-size="20" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">ainvoke()</text>
+  <text x="690" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ await 后得 str</text>
+  <text x="690" y="330" font-size="16" fill="#475569" text-anchor="middle">返回协程，可并发</text>
+  <text x="690" y="350" font-size="16" fill="#475569" text-anchor="middle">Web 单请求</text>
+
+  <!-- astream -->
+  <rect x="825" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="945" y="280" font-size="20" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">astream()</text>
+  <text x="945" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ AsyncIterator</text>
+  <text x="945" y="330" font-size="16" fill="#475569" text-anchor="middle">异步逐块</text>
+  <text x="945" y="350" font-size="16" fill="#475569" text-anchor="middle">Web 流式默认</text>
+
+  <!-- 矩阵 -->
+  <text x="345" y="418" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">一次性（完整结果）</text>
+  <text x="655" y="418" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">流式（逐块返回）</text>
+  <text x="150" y="470" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">同步</text>
+  <text x="150" y="542" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">异步</text>
+
+  <rect x="190" y="432" width="620" height="132" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="190" y1="498" x2="810" y2="498" stroke="#E2E8F0"/>
+  <line x1="500" y1="432" x2="500" y2="564" stroke="#E2E8F0"/>
+
+  <text x="345" y="466" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">invoke</text>
+  <text x="345" y="488" font-size="16" fill="#475569" text-anchor="middle">阻塞</text>
+  <text x="655" y="466" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">stream</text>
+  <text x="655" y="488" font-size="16" fill="#475569" text-anchor="middle">逐块</text>
+  <text x="345" y="532" font-size="18" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">ainvoke</text>
+  <text x="345" y="554" font-size="16" fill="#475569" text-anchor="middle">协程</text>
+  <text x="655" y="532" font-size="18" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">astream</text>
+  <text x="655" y="554" font-size="16" fill="#475569" text-anchor="middle">异步流</text>
+
+  <text x="550" y="590" font-size="16" fill="#64748B" text-anchor="middle">行 = 是否阻塞事件循环　列 = 是否逐块返回</text>
+
+  <!-- 选型 -->
+  <rect x="60" y="606" width="480" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="82" y="634" font-size="18" font-weight="700" fill="#0F172A">Web 服务 / FastAPI</text>
+  <text x="82" y="660" font-size="16" fill="#475569">默认 astream，首字延迟最低</text>
+  <text x="82" y="684" font-size="16" fill="#475569">只要结果用 ainvoke；async 里别调 invoke</text>
+
+  <rect x="560" y="606" width="480" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="582" y="634" font-size="18" font-weight="700" fill="#0F172A">脚本 / 离线批处理</text>
+  <text x="582" y="660" font-size="16" fill="#475569">invoke 拿完整结果，stream 边跑边打印</text>
+  <text x="582" y="684" font-size="16" fill="#475569">批量用 batch(max_concurrency=N)</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="736" width="18" height="18" rx="4" fill="#2563EB"/>
+  <text x="86" y="751" font-size="16" fill="#475569">同步入口</text>
+  <rect x="180" y="736" width="18" height="18" rx="4" fill="#059669"/>
+  <text x="206" y="751" font-size="16" fill="#475569">异步入口</text>
+  <line x1="300" y1="745" x2="340" y2="745" stroke="#475569" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <text x="350" y="751" font-size="16" fill="#475569">派生关系</text>
+  <text x="470" y="751" font-size="16" fill="#64748B">四条路径输出语义一致，差别只在返回方式</text>
+
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

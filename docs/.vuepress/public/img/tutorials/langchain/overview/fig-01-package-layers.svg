@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-label="包分层与依赖方向图：应用代码位于顶部，向下依赖 langchain 高层组装包、provider 合作包与 community 社区包，这三者都依赖底部的 langchain-core 契约层；langgraph 与 langsmith 是主依赖链之外的旁路包，右侧是稳定性阶梯与读图方法">
+  <title>包分层：依赖方向与稳定性</title>
+  <desc>左侧按「上层依赖下层」排列：你的应用代码在最上，向下依赖 langchain、provider 合作包、community 社区包，三者共同依赖最底部的 langchain-core。箭头指向被依赖的一方。右侧从下到上给出稳定性阶梯，以及 langgraph、langsmith 两个不参与主链的旁路包。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1100" height="760" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">包分层：依赖方向与稳定性</text>
+  <text x="48" y="84" font-size="16" fill="#475569">箭头指向被依赖的一方　越靠下越稳定　上层可以换，下层不能乱</text>
+
+  <!-- 应用 -->
+  <rect x="80" y="126" width="560" height="62" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="104" y="152" font-size="20" font-weight="700" fill="#334155">你的应用代码</text>
+  <text x="104" y="176" font-size="16" fill="#475569">业务逻辑、路由、提示词、调用参数</text>
+  <text x="616" y="158" font-size="16" fill="#64748B" text-anchor="end">只该 import core 与具体 provider</text>
+
+  <!-- langchain -->
+  <rect x="80" y="212" width="266" height="92" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="100" y="242" font-size="19" font-weight="700" fill="#9A3412">langchain</text>
+  <text x="100" y="266" font-size="16" fill="#475569">高层组装 · 组合函数</text>
+  <text x="100" y="288" font-size="16" fill="#475569">变化最快的一层</text>
+  <rect x="252" y="226" width="82" height="24" rx="12" fill="#EA580C"/>
+  <text x="293" y="243" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 中</text>
+
+  <!-- provider -->
+  <rect x="374" y="212" width="266" height="92" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="394" y="242" font-size="19" font-weight="700" fill="#065F46">langchain-&lt;provider&gt;</text>
+  <text x="394" y="266" font-size="16" fill="#475569">官方合作包，单一厂商精修</text>
+  <text x="394" y="288" font-size="16" fill="#475569">如 langchain-openai</text>
+  <rect x="548" y="226" width="82" height="24" rx="12" fill="#059669"/>
+  <text x="589" y="243" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">中高</text>
+
+  <!-- community -->
+  <rect x="80" y="328" width="266" height="92" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="100" y="358" font-size="19" font-weight="700" fill="#334155">langchain-community</text>
+  <text x="100" y="382" font-size="16" fill="#475569">社区贡献的集成池</text>
+  <text x="100" y="404" font-size="16" fill="#475569">收录门槛低、维护不齐</text>
+  <rect x="252" y="342" width="82" height="24" rx="12" fill="#64748B"/>
+  <text x="293" y="359" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 低</text>
+
+  <!-- 选型提示 -->
+  <text x="374" y="352" font-size="16" font-weight="700" fill="#0F172A">选型顺序</text>
+  <text x="374" y="376" font-size="16" fill="#475569">先找独立合作包，</text>
+  <text x="374" y="398" font-size="16" fill="#475569">没有再退回 community。</text>
+
+  <!-- core -->
+  <rect x="80" y="444" width="560" height="100" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4"/>
+  <text x="104" y="476" font-size="22" font-weight="700" fill="#1D4ED8">langchain-core · 契约层</text>
+  <text x="104" y="502" font-size="16" fill="#334155">Runnable · 消息 · 提示词模板 · 工具接口 · 解析器</text>
+  <text x="104" y="526" font-size="16" fill="#475569">不 import 任何厂商 SDK，也不认识任何应用</text>
+  <rect x="486" y="460" width="134" height="26" rx="13" fill="#2563EB"/>
+  <text x="553" y="478" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">稳定性 高 · 锁版本</text>
+
+  <!-- 依赖箭头：上 -> 下 -->
+  <path d="M213 188 V208" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <path d="M507 188 V208" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <path d="M213 304 V324" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <path d="M213 420 V440" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <path d="M507 304 V440" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <text x="224" y="206" font-size="15" fill="#64748B">依赖</text>
+  <text x="518" y="206" font-size="15" fill="#64748B">依赖</text>
+  <text x="224" y="322" font-size="15" fill="#64748B">依赖</text>
+  <text x="224" y="438" font-size="15" fill="#64748B">依赖</text>
+
+  <!-- 规则 -->
+  <rect x="80" y="566" width="560" height="72" rx="8" fill="#EFF6FF"/>
+  <rect x="80" y="566" width="6" height="72" rx="3" fill="#2563EB"/>
+  <text x="106" y="594" font-size="18" font-weight="700" fill="#1E3A8A">上层依赖下层，下层不知道上层</text>
+  <text x="106" y="620" font-size="16" fill="#334155">core 里没有一行 import openai——这正是它可以被信任的原因。</text>
+
+  <!-- 右侧：稳定性阶梯 -->
+  <text x="700" y="132" font-size="19" font-weight="700" fill="#0F172A">稳定性阶梯（升级冲击由小到大）</text>
+  <rect x="700" y="150" width="360" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="718" y="181" font-size="17" font-weight="700" fill="#1D4ED8">langchain-core</text>
+  <text x="1042" y="181" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="end">高</text>
+
+  <rect x="700" y="208" width="360" height="50" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="718" y="239" font-size="17" font-weight="700" fill="#065F46">provider 合作包</text>
+  <text x="1042" y="239" font-size="17" font-weight="700" fill="#065F46" text-anchor="end">中高</text>
+
+  <rect x="700" y="266" width="360" height="50" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="718" y="297" font-size="17" font-weight="700" fill="#9A3412">langchain</text>
+  <text x="1042" y="297" font-size="17" font-weight="700" fill="#9A3412" text-anchor="end">中</text>
+
+  <rect x="700" y="324" width="360" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="718" y="355" font-size="17" font-weight="700" fill="#334155">langchain-community</text>
+  <text x="1042" y="355" font-size="17" font-weight="700" fill="#475569" text-anchor="end">低</text>
+
+  <!-- 旁路包 -->
+  <text x="700" y="414" font-size="19" font-weight="700" fill="#0F172A">旁路包：不在这条主依赖链上</text>
+  <rect x="700" y="430" width="360" height="62" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="718" y="456" font-size="18" font-weight="700" fill="#1D4ED8">langgraph</text>
+  <text x="718" y="480" font-size="16" fill="#475569">有状态图运行时，独立演进</text>
+  <rect x="700" y="504" width="360" height="62" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="718" y="530" font-size="18" font-weight="700" fill="#065F46">langsmith</text>
+  <text x="718" y="554" font-size="16" fill="#475569">追踪与评测客户端，按需接入</text>
+
+  <text x="700" y="596" font-size="16" fill="#475569">应用可以单独接入这两个包，</text>
+  <text x="700" y="618" font-size="16" fill="#475569">它们不改变 core 的契约。</text>
+
+  <rect x="700" y="636" width="360" height="86" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="718" y="660" font-size="17" font-weight="700" fill="#0F172A">读图方法</text>
+  <text x="718" y="684" font-size="16" fill="#475569">① 顺箭头往下找被依赖方</text>
+  <text x="718" y="706" font-size="16" fill="#475569">② 越靠下越稳定，越该锁版本</text>
+
+  <!-- 图例 -->
+  <line x1="80" y1="728" x2="120" y2="728" stroke="#475569" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <text x="130" y="734" font-size="16" fill="#475569">依赖方向</text>
+  <line x1="260" y1="728" x2="300" y2="728" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="310" y="734" font-size="16" fill="#475569">旁路 / 非核心路径</text>
+  <rect x="470" y="716" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="496" y="734" font-size="16" fill="#475569">色标 = 稳定性等级</text>
+
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
