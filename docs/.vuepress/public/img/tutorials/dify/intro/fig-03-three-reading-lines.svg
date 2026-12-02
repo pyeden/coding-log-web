@@ -19,7 +19,7 @@
     <text x="114" y="232" font-size="16" fill="#475569">先回答「它是怎么跑起来的」</text>
     <rect x="700" y="144" width="130" height="34" rx="17" fill="#EFF6FF"/>
     <text x="765" y="166" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">章节 02 · 03</text>
-    <line x1="836" y1="161" x2="848" y2="161" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue-small)"/>
+    <line x1="836" y1="161" x2="854" y2="161" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue-small)"/>
     <rect x="856" y="144" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#BFDBFE"/>
     <text x="966" y="166" font-size="16" fill="#1D4ED8" text-anchor="middle">api/controllers/</text>
   </g>
@@ -34,7 +34,7 @@
     <text x="114" y="382" font-size="16" fill="#475569">再回答「重启之后还剩下什么」</text>
     <rect x="700" y="294" width="130" height="34" rx="17" fill="#ECFDF5"/>
     <text x="765" y="316" font-size="16" font-weight="700" fill="#065F46" text-anchor="middle">02·03·04·06</text>
-    <line x1="836" y1="311" x2="848" y2="311" stroke="#059669" stroke-width="2" marker-end="url(#arr-green-small)"/>
+    <line x1="836" y1="311" x2="854" y2="311" stroke="#059669" stroke-width="2" marker-end="url(#arr-green-small)"/>
     <rect x="856" y="294" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#A7F3D0"/>
     <text x="966" y="316" font-size="16" fill="#065F46" text-anchor="middle">models + repositories</text>
   </g>
@@ -49,7 +49,7 @@
     <text x="114" y="532" font-size="16" fill="#475569">最后回答「我能不能改、改在哪里」</text>
     <rect x="700" y="444" width="130" height="34" rx="17" fill="#FFF7ED"/>
     <text x="765" y="466" font-size="16" font-weight="700" fill="#9A3412" text-anchor="middle">章节 05 · 06</text>
-    <line x1="836" y1="461" x2="848" y2="461" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange-small)"/>
+    <line x1="836" y1="461" x2="854" y2="461" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange-small)"/>
     <rect x="856" y="444" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#FDBA74"/>
     <text x="966" y="466" font-size="16" fill="#9A3412" text-anchor="middle">extensions + core/plugin</text>
   </g>
