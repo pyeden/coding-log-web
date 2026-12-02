@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 950" width="1100" height="950" role="img" aria-label="RAG 全链路图：加载、切分、嵌入、存储、检索、组装、生成七个环节串联；每个环节标注做什么、会坏在哪与可调参数；前四环为离线索引构建，后三环为在线查询与生成">
+  <title>RAG 全链路：七个环节，七处会坏</title>
+  <desc>文档从加载器读成 Document，经切分器切成片段，由嵌入模型转成向量写入向量库，这是离线的索引构建。在线阶段，检索器按查询取回 top-k 片段，组装成带来源标注的上下文，最后交给模型生成答案。每一环都标出典型失效模式与可调参数：加载丢元数据、切分跨主题、嵌入不匹配、索引不更新、检索只走向量、组装重复超窗、生成不用资料。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="950" fill="#FFFFFF"/>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">RAG 全链路：七个环节，七处会坏</text>
+  <text x="48" y="80" font-size="16" fill="#475569">文档不是「喂给模型」就完了：先离线建索引，再在线取上下文</text>
+
+  <circle cx="846" cy="36" r="6" fill="#2563EB"/>
+  <text x="860" y="41" font-size="16" fill="#475569">索引构建（离线）</text>
+  <circle cx="846" cy="62" r="6" fill="#059669"/>
+  <text x="860" y="67" font-size="16" fill="#475569">查询与生成（在线）</text>
+  <circle cx="846" cy="88" r="6" fill="#EA580C"/>
+  <text x="860" y="93" font-size="16" fill="#475569">每一环的失效点</text>
+
+  <!-- pipeline strip -->
+  <g>
+    <rect x="48" y="122" width="128" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="66" cy="140" r="12" fill="#2563EB"/>
+    <text x="66" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="112" y="166" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">加载</text>
+    <text x="112" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">Loader</text>
+  </g>
+  <line x1="178" y1="161" x2="192" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="194" y="122" width="128" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="212" cy="140" r="12" fill="#2563EB"/>
+    <text x="212" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="258" y="166" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">切分</text>
+    <text x="258" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">Splitter</text>
+  </g>
+  <line x1="324" y1="161" x2="338" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="340" y="122" width="128" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="358" cy="140" r="12" fill="#2563EB"/>
+    <text x="358" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="404" y="166" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">嵌入</text>
+    <text x="404" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">Embeddings</text>
+  </g>
+  <line x1="470" y1="161" x2="484" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="486" y="122" width="128" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="504" cy="140" r="12" fill="#2563EB"/>
+    <text x="504" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="550" y="166" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">存储</text>
+    <text x="550" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">VectorStore</text>
+  </g>
+  <line x1="616" y1="161" x2="630" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="632" y="122" width="128" height="78" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="650" cy="140" r="12" fill="#059669"/>
+    <text x="650" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="696" y="166" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">检索</text>
+    <text x="696" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">Retriever</text>
+  </g>
+  <line x1="762" y1="161" x2="776" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="778" y="122" width="128" height="78" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="796" cy="140" r="12" fill="#059669"/>
+    <text x="796" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="842" y="166" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">组装</text>
+    <text x="842" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">Prompt</text>
+  </g>
+  <line x1="908" y1="161" x2="922" y2="161" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="924" y="122" width="128" height="78" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="942" cy="140" r="12" fill="#059669"/>
+    <text x="942" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="988" y="166" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">生成</text>
+    <text x="988" y="190" font-size="16" fill="#475569" text-anchor="middle" class="mono">LLM</text>
+  </g>
+  <text x="48" y="216" font-size="16" fill="#475569">离线：1–4 可以批处理、慢慢跑；在线：5–7 每次请求都要付延迟</text>
+
+  <!-- table -->
+  <rect x="48" y="234" width="1004" height="44" rx="8" fill="#F1F5F9"/>
+  <rect x="48" y="256" width="1004" height="22" fill="#F1F5F9"/>
+  <text x="70" y="262" font-size="16" font-weight="700" fill="#334155">环节</text>
+  <text x="218" y="262" font-size="16" font-weight="700" fill="#334155">这一步做什么</text>
+  <text x="468" y="262" font-size="16" font-weight="700" fill="#334155">会坏在哪（失效模式）</text>
+  <text x="798" y="262" font-size="16" font-weight="700" fill="#334155">可调参数 / 选择</text>
+  <line x1="48" y1="278" x2="1052" y2="278" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="204" y1="234" x2="204" y2="872" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="454" y1="234" x2="454" y2="872" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="784" y1="234" x2="784" y2="872" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 1 -->
+  <rect x="48" y="278" width="1004" height="86" fill="#FFFFFF"/>
+  <rect x="48" y="278" width="4" height="86" fill="#2563EB"/>
+  <circle cx="78" cy="310" r="13" fill="#DBEAFE"/>
+  <text x="78" y="316" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">1</text>
+  <text x="102" y="316" font-size="18" font-weight="700" fill="#0F172A">加载</text>
+  <text x="102" y="342" font-size="16" fill="#64748B" class="mono">Loader</text>
+  <text x="218" y="316" font-size="16" fill="#334155">读成 Document；保留</text>
+  <text x="218" y="342" font-size="16" fill="#334155">来源、页码等元数据</text>
+  <text x="468" y="316" font-size="16" fill="#EA580C">扫描件无 OCR、表格丢结构；</text>
+  <text x="468" y="342" font-size="16" fill="#EA580C">元数据缺失，无法引用与过滤</text>
+  <text x="798" y="316" font-size="16" fill="#334155">loader 类型 / OCR / 元数据</text>
+  <text x="798" y="342" font-size="16" fill="#334155">解析器与编码</text>
+  <line x1="48" y1="364" x2="1052" y2="364" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 2 -->
+  <rect x="48" y="364" width="1004" height="86" fill="#F8FAFC"/>
+  <rect x="48" y="364" width="4" height="86" fill="#2563EB"/>
+  <circle cx="78" cy="396" r="13" fill="#DBEAFE"/>
+  <text x="78" y="402" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">2</text>
+  <text x="102" y="402" font-size="18" font-weight="700" fill="#0F172A">切分</text>
+  <text x="102" y="428" font-size="16" fill="#64748B" class="mono">Splitter</text>
+  <text x="218" y="402" font-size="16" fill="#334155">把长文切成可检索片段，</text>
+  <text x="218" y="428" font-size="16" fill="#334155">控制单片段的信息量</text>
+  <text x="468" y="402" font-size="16" fill="#EA580C">切断句子与表格；片段跨主题；</text>
+  <text x="468" y="428" font-size="16" fill="#EA580C">短小节被合并，语义被稀释</text>
+  <text x="798" y="402" font-size="16" fill="#334155">chunk_size / overlap</text>
+  <text x="798" y="428" font-size="16" fill="#334155">separators 顺序</text>
+  <line x1="48" y1="450" x2="1052" y2="450" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 3 -->
+  <rect x="48" y="450" width="1004" height="86" fill="#FFFFFF"/>
+  <rect x="48" y="450" width="4" height="86" fill="#2563EB"/>
+  <circle cx="78" cy="482" r="13" fill="#DBEAFE"/>
+  <text x="78" y="488" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">3</text>
+  <text x="102" y="488" font-size="18" font-weight="700" fill="#0F172A">嵌入</text>
+  <text x="102" y="514" font-size="16" fill="#64748B" class="mono">Embeddings</text>
+  <text x="218" y="488" font-size="16" fill="#334155">文本映射为向量，写入</text>
+  <text x="218" y="514" font-size="16" fill="#334155">统一的语义空间</text>
+  <text x="468" y="488" font-size="16" fill="#EA580C">模型与语种不匹配；维度或</text>
+  <text x="468" y="514" font-size="16" fill="#EA580C">归一化不一致；超长被截断</text>
+  <text x="798" y="488" font-size="16" fill="#334155">模型 / 维度 / 归一化</text>
+  <text x="798" y="514" font-size="16" fill="#334155">批大小 / 最大输入长度</text>
+  <line x1="48" y1="536" x2="1052" y2="536" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 4 -->
+  <rect x="48" y="536" width="1004" height="86" fill="#F8FAFC"/>
+  <rect x="48" y="536" width="4" height="86" fill="#2563EB"/>
+  <circle cx="78" cy="568" r="13" fill="#DBEAFE"/>
+  <text x="78" y="574" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">4</text>
+  <text x="102" y="574" font-size="18" font-weight="700" fill="#0F172A">存储</text>
+  <text x="102" y="600" font-size="16" fill="#64748B" class="mono">VectorStore</text>
+  <text x="218" y="574" font-size="16" fill="#334155">存向量、建索引，支持</text>
+  <text x="218" y="600" font-size="16" fill="#334155">相似度查询与过滤</text>
+  <text x="468" y="574" font-size="16" fill="#EA580C">过滤能力弱；索引未更新；</text>
+  <text x="468" y="600" font-size="16" fill="#EA580C">删除不彻底，旧版反复命中</text>
+  <text x="798" y="574" font-size="16" fill="#334155">索引 / metric / filter</text>
+  <text x="798" y="600" font-size="16" fill="#334155">持久化与更新策略</text>
+  <line x1="48" y1="622" x2="1052" y2="622" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 5 -->
+  <rect x="48" y="622" width="1004" height="86" fill="#FFFFFF"/>
+  <rect x="48" y="622" width="4" height="86" fill="#059669"/>
+  <circle cx="78" cy="654" r="13" fill="#D1FAE5"/>
+  <text x="78" y="660" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="102" y="660" font-size="18" font-weight="700" fill="#0F172A">检索</text>
+  <text x="102" y="686" font-size="16" fill="#64748B" class="mono">Retriever</text>
+  <text x="218" y="660" font-size="16" fill="#334155">按查询返回 top-k 文档，</text>
+  <text x="218" y="686" font-size="16" fill="#334155">是检索策略的抽象点</text>
+  <text x="468" y="660" font-size="16" fill="#EA580C">只走向量，编号与专名失效；</text>
+  <text x="468" y="686" font-size="16" fill="#EA580C">k 太小漏召回，太大引入噪声</text>
+  <text x="798" y="660" font-size="16" fill="#334155">search_type / k / fetch_k</text>
+  <text x="798" y="686" font-size="16" fill="#334155">score 阈值 / filter</text>
+  <line x1="48" y1="708" x2="1052" y2="708" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 6 -->
+  <rect x="48" y="708" width="1004" height="86" fill="#F8FAFC"/>
+  <rect x="48" y="708" width="4" height="86" fill="#059669"/>
+  <circle cx="78" cy="740" r="13" fill="#D1FAE5"/>
+  <text x="78" y="746" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">6</text>
+  <text x="102" y="746" font-size="18" font-weight="700" fill="#0F172A">组装</text>
+  <text x="102" y="772" font-size="16" fill="#64748B" class="mono">Prompt</text>
+  <text x="218" y="746" font-size="16" fill="#334155">排序、去重、标注来源，</text>
+  <text x="218" y="772" font-size="16" fill="#334155">并控制 token 预算</text>
+  <text x="468" y="746" font-size="16" fill="#EA580C">重复片段占满预算；无来源；</text>
+  <text x="468" y="772" font-size="16" fill="#EA580C">超窗报错或被无关内容淹没</text>
+  <text x="798" y="746" font-size="16" fill="#334155">顺序 / 去重 / token 预算</text>
+  <text x="798" y="772" font-size="16" fill="#334155">模板与来源标注</text>
+  <line x1="48" y1="794" x2="1052" y2="794" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 7 -->
+  <rect x="48" y="794" width="1004" height="78" fill="#FFFFFF"/>
+  <rect x="48" y="794" width="4" height="78" fill="#059669"/>
+  <circle cx="78" cy="826" r="13" fill="#D1FAE5"/>
+  <text x="78" y="832" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">7</text>
+  <text x="102" y="832" font-size="18" font-weight="700" fill="#0F172A">生成</text>
+  <text x="102" y="858" font-size="16" fill="#64748B" class="mono">LLM</text>
+  <text x="218" y="832" font-size="16" fill="#334155">依据上下文生成答案，</text>
+  <text x="218" y="858" font-size="16" fill="#334155">约束「资料不足就说」</text>
+  <text x="468" y="832" font-size="16" fill="#EA580C">不用资料自由发挥；被无关</text>
+  <text x="468" y="858" font-size="16" fill="#EA580C">片段干扰；引用与答案对不上</text>
+  <text x="798" y="832" font-size="16" fill="#334155">提示约束 / temperature</text>
+  <text x="798" y="858" font-size="16" fill="#334155">max_tokens / 引用格式</text>
+  <rect x="48" y="794" width="1004" height="78" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <rect x="48" y="890" width="1004" height="36" rx="6" fill="#FFF7ED"/>
+  <text x="66" y="914" font-size="16" fill="#9A3412">链路是串联的：上游切坏，下游再强的模型也补不回来。先定位坏在哪一环，再动参数。</text>
+</svg>

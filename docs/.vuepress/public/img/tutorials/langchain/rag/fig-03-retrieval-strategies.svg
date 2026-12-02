@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 910" width="1100" height="910" role="img" aria-label="检索策略矩阵：相似度、MMR、多查询、混合检索、重排五种策略，按做法、专有名词与编号能力、过滤能力、top-k 精度、代价五个维度对比；底部说明编号要靠关键词通道、过滤在检索前收窄、精度先扩 fetch_k 再重排">
+  <title>五种检索策略：能力矩阵与组合顺序</title>
+  <desc>相似度检索是最常用的基线，语义泛化好但字面与编号弱。MMR 在相关性与多样性之间折中，适合结果重复。多查询让模型改写多个查询再合并，适合口语化表达。混合检索同时用向量与 BM25，是编号与专有名词最有效的补丁。重排对初筛候选逐条精排，能显著提升 top-k 精度，但增加延迟。底部给出顺序建议：先相似度基线，再混合补字面，再重排提精度，最后用多查询补表达。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="910" fill="#FFFFFF"/>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">五种检索策略：能力矩阵与组合顺序</text>
+  <text x="48" y="80" font-size="16" fill="#475569">没有一种策略全赢：先看你的查询长什么样，再选补哪一块短板</text>
+  <text x="760" y="80" font-size="16" fill="#059669">●●● 强</text>
+  <text x="848" y="80" font-size="16" fill="#2563EB">●●○ 中</text>
+  <text x="936" y="80" font-size="16" fill="#EA580C">●○○ 弱</text>
+
+  <!-- header -->
+  <rect x="48" y="112" width="1004" height="56" rx="8" fill="#F1F5F9"/>
+  <rect x="48" y="136" width="1004" height="32" fill="#F1F5F9"/>
+  <text x="66" y="146" font-size="16" font-weight="700" fill="#334155">策略</text>
+  <text x="198" y="146" font-size="16" font-weight="700" fill="#334155">做法</text>
+  <text x="428" y="146" font-size="16" font-weight="700" fill="#334155">专名 · 编号</text>
+  <text x="578" y="146" font-size="16" font-weight="700" fill="#334155">过滤能力</text>
+  <text x="718" y="146" font-size="16" font-weight="700" fill="#334155">top-k 精度</text>
+  <text x="868" y="146" font-size="16" font-weight="700" fill="#334155">代价与注意</text>
+  <line x1="48" y1="168" x2="1052" y2="168" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="188" y1="112" x2="188" y2="702" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="418" y1="112" x2="418" y2="702" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="568" y1="112" x2="568" y2="702" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="708" y1="112" x2="708" y2="702" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="858" y1="112" x2="858" y2="702" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 1 -->
+  <rect x="48" y="168" width="1004" height="106" fill="#FFFFFF"/>
+  <text x="66" y="204" font-size="18" font-weight="700" fill="#0F172A">相似度检索</text>
+  <text x="66" y="230" font-size="16" fill="#64748B">向量近邻基线</text>
+  <text x="198" y="204" font-size="16" fill="#334155">查询向量取最近 k 条</text>
+  <text x="198" y="230" font-size="16" fill="#334155">最常用、最容易解释</text>
+  <text x="428" y="210" font-size="16" fill="#EA580C">●○○ 弱</text>
+  <text x="578" y="210" font-size="16" fill="#2563EB">取决于库</text>
+  <text x="718" y="210" font-size="16" fill="#2563EB">●●○ 中</text>
+  <text x="868" y="204" font-size="16" fill="#334155">低延迟；语义泛化好</text>
+  <text x="868" y="230" font-size="16" fill="#334155">字面与编号弱</text>
+  <line x1="48" y1="274" x2="1052" y2="274" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 2 -->
+  <rect x="48" y="274" width="1004" height="106" fill="#F8FAFC"/>
+  <text x="66" y="310" font-size="18" font-weight="700" fill="#0F172A">MMR</text>
+  <text x="66" y="336" font-size="16" fill="#64748B">相关性 + 多样性</text>
+  <text x="198" y="310" font-size="16" fill="#334155">先取 fetch_k，再按多样性</text>
+  <text x="198" y="336" font-size="16" fill="#334155">挑出 k 条</text>
+  <text x="428" y="316" font-size="16" fill="#EA580C">●○○ 弱</text>
+  <text x="578" y="316" font-size="16" fill="#2563EB">取决于库</text>
+  <text x="718" y="316" font-size="16" fill="#2563EB">●●○ 中</text>
+  <text x="868" y="310" font-size="16" fill="#334155">结果重复时很有效</text>
+  <text x="868" y="336" font-size="16" fill="#334155">覆盖面换相关性</text>
+  <line x1="48" y1="380" x2="1052" y2="380" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 3 -->
+  <rect x="48" y="380" width="1004" height="106" fill="#FFFFFF"/>
+  <text x="66" y="416" font-size="18" font-weight="700" fill="#0F172A">多查询</text>
+  <text x="66" y="442" font-size="16" fill="#64748B">LLM 改写</text>
+  <text x="198" y="416" font-size="16" fill="#334155">改写 3–5 个查询，</text>
+  <text x="198" y="442" font-size="16" fill="#334155">合并结果再去重</text>
+  <text x="428" y="422" font-size="16" fill="#2563EB">●●○ 中</text>
+  <text x="578" y="422" font-size="16" fill="#2563EB">取决于库</text>
+  <text x="718" y="422" font-size="16" fill="#2563EB">●●○ 中高</text>
+  <text x="868" y="416" font-size="16" fill="#334155">多一次模型调用</text>
+  <text x="868" y="442" font-size="16" fill="#334155">适合口语化提问</text>
+  <line x1="48" y1="486" x2="1052" y2="486" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 4 -->
+  <rect x="48" y="486" width="1004" height="106" fill="#F8FAFC"/>
+  <text x="66" y="522" font-size="18" font-weight="700" fill="#0F172A">混合检索</text>
+  <text x="66" y="548" font-size="16" fill="#64748B">向量 + 关键词</text>
+  <text x="198" y="522" font-size="16" fill="#334155">向量与 BM25 各取候选，</text>
+  <text x="198" y="548" font-size="16" fill="#334155">按权重融合分数</text>
+  <text x="428" y="528" font-size="16" fill="#059669">●●● 强</text>
+  <text x="578" y="528" font-size="16" fill="#2563EB">取决于实现</text>
+  <text x="718" y="528" font-size="16" fill="#059669">●●● 高</text>
+  <text x="868" y="522" font-size="16" fill="#334155">两套索引与融合权重</text>
+  <text x="868" y="548" font-size="16" fill="#334155">工程收益通常最大</text>
+  <line x1="48" y1="592" x2="1052" y2="592" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- row 5 -->
+  <rect x="48" y="592" width="1004" height="110" fill="#FFFFFF"/>
+  <text x="66" y="628" font-size="18" font-weight="700" fill="#0F172A">重排</text>
+  <text x="66" y="654" font-size="16" fill="#64748B">cross-encoder</text>
+  <text x="198" y="628" font-size="16" fill="#334155">初筛 20–50 条，</text>
+  <text x="198" y="654" font-size="16" fill="#334155">再逐条精排</text>
+  <text x="428" y="634" font-size="16" fill="#2563EB">●●○ 中</text>
+  <text x="578" y="634" font-size="16" fill="#2563EB">初筛之后</text>
+  <text x="718" y="634" font-size="16" fill="#059669">●●● 最高</text>
+  <text x="868" y="628" font-size="16" fill="#334155">延迟与成本增加</text>
+  <text x="868" y="654" font-size="16" fill="#334155">是最后一步，不是第一步</text>
+  <rect x="48" y="592" width="1004" height="110" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- bottom cards -->
+  <rect x="48" y="722" width="320" height="140" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="68" y="754" font-size="18" font-weight="700" fill="#9A3412">编号 / 专有名词</text>
+  <text x="68" y="784" font-size="16" fill="#7C2D12">先补关键词通道：BM25 或混合检索。</text>
+  <text x="68" y="810" font-size="16" fill="#7C2D12">换更大的嵌入模型通常更贵且不稳定。</text>
+  <text x="68" y="840" font-size="16" fill="#EA580C">→ 让「ERR_2041」能被精确匹配</text>
+
+  <rect x="390" y="722" width="320" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="410" y="754" font-size="18" font-weight="700" fill="#1D4ED8">过滤（filter）</text>
+  <text x="410" y="784" font-size="16" fill="#1E3A8A">在检索前收窄候选，而不是在</text>
+  <text x="410" y="810" font-size="16" fill="#1E3A8A">提示词里求模型「忽略」。</text>
+  <text x="410" y="840" font-size="16" fill="#2563EB">→ 选库先看过滤与更新能力</text>
+
+  <rect x="732" y="722" width="320" height="140" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="752" y="754" font-size="18" font-weight="700" fill="#047857">top-k 精度</text>
+  <text x="752" y="784" font-size="16" fill="#065F46">先放大 fetch_k，再上重排。</text>
+  <text x="752" y="810" font-size="16" fill="#065F46">重排解决排序，不解决召回不到。</text>
+  <text x="752" y="840" font-size="16" fill="#059669">→ 先宽后精，别一步到位</text>
+
+  <text x="48" y="892" font-size="16" fill="#475569">推荐顺序：相似度基线 → 混合补字面 → 重排提精度 → 多查询补表达；MMR 只在结果重复时用。</text>
+</svg>

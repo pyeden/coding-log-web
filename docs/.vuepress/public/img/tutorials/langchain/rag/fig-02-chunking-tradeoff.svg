@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 950" width="1100" height="950" role="img" aria-label="切分权衡图：片段过小、合适、过大三档的后果对比；固定长度切分与递归分隔切分的差异；chunk_size 500 到 1000 字符、overlap 50 到 150 字符的经验起点，以及四步对比实验方法">
+  <title>切分的两难：片段大小、切法与对比实验</title>
+  <desc>片段过小会把一句话切断，指代与条件丢失；过大则多个主题挤在一起，相似度被平均。固定长度切分实现简单但会切在句子中间；递归分隔按段落、句子、字符逐级退化，尽量保住语义边界。经验起点是 chunk_size 500 到 1000 字符、overlap 50 到 150 字符，但正确做法是固定一组真实问题，一次只改一个参数，用 recall@k 与答案质量做对比。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="950" fill="#FFFFFF"/>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">切分的两难：片段大小、切法与对比实验</text>
+  <text x="48" y="80" font-size="16" fill="#475569">切分是 RAG 最常见的质量瓶颈：一刀切在哪，决定了片段能不能独立表达</text>
+
+  <text x="48" y="122" font-size="22" font-weight="700" fill="#0F172A">① 片段大小：两端都会坏</text>
+
+  <!-- panel 1 -->
+  <rect x="48" y="138" width="320" height="224" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="68" y="172" font-size="18" font-weight="700" fill="#9A3412">过小 · 少于 300 字符</text>
+  <rect x="68" y="188" width="280" height="34" rx="4" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <line x1="104" y1="188" x2="104" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="140" y1="188" x2="140" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="176" y1="188" x2="176" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="212" y1="188" x2="212" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="248" y1="188" x2="248" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="284" y1="188" x2="284" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="320" y1="188" x2="320" y2="222" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="68" y="250" font-size="16" font-weight="700" fill="#9A3412">一句话被切成两半</text>
+  <text x="68" y="280" font-size="16" fill="#7C2D12">指代、条件、单位被切走</text>
+  <text x="68" y="306" font-size="16" fill="#7C2D12">召回多，但答案缺前提</text>
+  <text x="68" y="338" font-size="16" fill="#EA580C">症状：答一半、靠猜</text>
+
+  <!-- panel 2 -->
+  <rect x="390" y="138" width="320" height="224" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="410" y="172" font-size="18" font-weight="700" fill="#047857">合适 · 500–1000 字符</text>
+  <rect x="410" y="188" width="280" height="34" rx="4" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4"/>
+  <line x1="480" y1="188" x2="480" y2="222" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="566" y1="188" x2="566" y2="222" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="640" y1="188" x2="640" y2="222" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="410" y="250" font-size="16" font-weight="700" fill="#047857">一个片段说完整一件事</text>
+  <text x="410" y="280" font-size="16" fill="#065F46">标题、条件、结论同框</text>
+  <text x="410" y="306" font-size="16" fill="#065F46">召回与噪声比较平衡</text>
+  <text x="410" y="338" font-size="16" fill="#059669">起点，不是标准答案</text>
+
+  <!-- panel 3 -->
+  <rect x="732" y="138" width="320" height="224" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="752" y="172" font-size="18" font-weight="700" fill="#9A3412">过大 · 超过 1500 字符</text>
+  <rect x="752" y="188" width="93" height="34" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.2"/>
+  <rect x="845" y="188" width="93" height="34" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="938" y="188" width="94" height="34" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.2"/>
+  <text x="798" y="211" font-size="16" fill="#1D4ED8" text-anchor="middle">会员</text>
+  <text x="891" y="211" font-size="16" fill="#047857" text-anchor="middle">退款</text>
+  <text x="985" y="211" font-size="16" fill="#9A3412" text-anchor="middle">发票</text>
+  <text x="752" y="250" font-size="16" font-weight="700" fill="#9A3412">多个主题挤在一起</text>
+  <text x="752" y="280" font-size="16" fill="#7C2D12">相似度被平均，命中却答偏</text>
+  <text x="752" y="306" font-size="16" fill="#7C2D12">token 成本与延迟上升</text>
+  <text x="752" y="338" font-size="16" fill="#EA580C">症状：答非所问</text>
+
+  <!-- section B -->
+  <text x="48" y="398" font-size="22" font-weight="700" fill="#0F172A">② 切法：固定长度 vs 递归分隔</text>
+
+  <!-- left: fixed -->
+  <rect x="48" y="414" width="490" height="218" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="68" y="446" font-size="18" font-weight="700" fill="#334155">固定长度切分</text>
+  <rect x="68" y="460" width="70" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="142" y="460" width="70" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="216" y="460" width="70" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="290" y="460" width="70" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="364" y="460" width="70" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="438" y="460" width="80" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="216" y1="452" x2="216" y2="512" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5 4"/>
+  <text x="200" y="536" font-size="16" fill="#EA580C">橙色：切在句子中间</text>
+  <text x="68" y="570" font-size="16" fill="#475569">实现最简单，任何文本都能切</text>
+  <text x="68" y="596" font-size="16" fill="#475569">不认段落与句子，跨语言标点要自己补</text>
+  <text x="68" y="622" font-size="16" fill="#475569">适合日志、代码等结构弱的长文本</text>
+
+  <!-- right: recursive -->
+  <rect x="562" y="414" width="490" height="218" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="582" y="446" font-size="18" font-weight="700" fill="#1D4ED8">递归分隔切分</text>
+  <text x="582" y="478" font-size="16" fill="#334155">① 段落</text>
+  <rect x="660" y="460" width="178" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="840" y="460" width="180" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="582" y="512" font-size="16" fill="#334155">② 句子</text>
+  <rect x="660" y="494" width="86" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="748" y="494" width="86" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="836" y="494" width="86" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="924" y="494" width="96" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="582" y="546" font-size="16" fill="#334155">③ 字符</text>
+  <rect x="660" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="704" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="748" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="792" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="836" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="880" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="924" y="528" width="42" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <rect x="968" y="528" width="52" height="24" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="582" y="576" font-size="16" fill="#475569">先段落 → 句子 → 字符，逐级退化</text>
+  <text x="582" y="602" font-size="16" fill="#475569">尽量不切断语义；中文要补「。；，」</text>
+  <text x="582" y="628" font-size="16" fill="#475569">依赖文档结构质量，扫描件收益有限</text>
+
+  <!-- section C -->
+  <text x="48" y="670" font-size="22" font-weight="700" fill="#0F172A">③ 参数起点与对比实验</text>
+
+  <rect x="48" y="686" width="470" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="68" y="718" font-size="16" font-weight="700" fill="#475569" class="mono">chunk_size</text>
+  <text x="220" y="718" font-size="16" font-weight="700" fill="#0F172A">500–1000 字符</text>
+  <text x="68" y="742" font-size="16" fill="#64748B">短问答偏小，长文档偏大</text>
+  <line x1="68" y1="758" x2="498" y2="758" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="68" y="786" font-size="16" font-weight="700" fill="#475569" class="mono">chunk_overlap</text>
+  <text x="220" y="786" font-size="16" font-weight="700" fill="#0F172A">50–150 字符</text>
+  <text x="68" y="810" font-size="16" fill="#64748B">约 chunk_size 的 10%–15%</text>
+  <line x1="68" y1="826" x2="498" y2="826" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="68" y="854" font-size="16" font-weight="700" fill="#475569">分隔符顺序</text>
+  <text x="220" y="854" font-size="16" font-weight="700" fill="#0F172A">段落 → 句子 → 标点</text>
+  <text x="68" y="878" font-size="16" fill="#64748B">中文要显式补「。；，」</text>
+
+  <rect x="542" y="686" width="510" height="218" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  <circle cx="566" cy="712" r="12" fill="#2563EB"/>
+  <text x="566" y="718" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="588" y="718" font-size="16" fill="#334155">固定 20–50 条真实问题，标注应命中片段</text>
+  <circle cx="566" cy="752" r="12" fill="#2563EB"/>
+  <text x="566" y="758" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="588" y="758" font-size="16" fill="#334155">一次只改一个参数，跑两档（如 300 / 800）</text>
+  <circle cx="566" cy="792" r="12" fill="#2563EB"/>
+  <text x="566" y="798" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="588" y="798" font-size="16" fill="#334155">记录 recall@k、答案要点覆盖与 P95 延迟</text>
+  <circle cx="566" cy="832" r="12" fill="#059669"/>
+  <text x="566" y="838" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="588" y="838" font-size="16" fill="#334155">选更稳的一档，再动下一刀；改动可回滚</text>
+  <text x="588" y="876" font-size="16" fill="#64748B">没有评估集，调参只是换一种猜法</text>
+
+  <rect x="48" y="918" width="1004" height="24" rx="4" fill="#FFF7ED"/>
+  <text x="66" y="935" font-size="16" fill="#9A3412">先做预处理（去重、清洗、补标题路径），再调 chunk_size：前者减噪声，后者只改排序。</text>
+</svg>
