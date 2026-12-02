@@ -27,7 +27,7 @@
   <rect x="60" y="120" width="310" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="84" y="152" font-size="18" font-weight="700" fill="#1D4ED8">① 会跑多副本吗？</text>
   <text x="84" y="180" font-size="16" fill="#334155">K8s、多机、自动扩缩都算</text>
-  <text x="84" y="204" font-size="16" fill="#64748B">单机本地开发不算</text>
+  <text x="84" y="204" font-size="16" fill="#5B6B85">单机本地开发不算</text>
   <line x1="370" y1="168" x2="462" y2="168" stroke="#2563EB" stroke-width="2" marker-end="url(#f1-arrow-blue)"/>
 
   <!-- checkpointer band -->
@@ -44,7 +44,7 @@
   <rect x="60" y="292" width="340" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="84" y="324" font-size="18" font-weight="700" fill="#1D4ED8">② 需要标准线程 / 流式接口吗？</text>
   <text x="84" y="352" font-size="16" fill="#334155">前端要 run / thread / stream 的标准协议</text>
-  <text x="84" y="376" font-size="16" fill="#64748B">没有就继续问下一个</text>
+  <text x="84" y="376" font-size="16" fill="#5B6B85">没有就继续问下一个</text>
   <line x1="400" y1="340" x2="592" y2="340" stroke="#2563EB" stroke-width="2" marker-end="url(#f1-arrow-blue)"/>
   <text x="470" y="330" font-size="16" font-weight="700" fill="#1D4ED8">是</text>
   <line x1="230" y1="388" x2="230" y2="464" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow-slate)"/>
@@ -62,7 +62,7 @@
   <rect x="60" y="470" width="340" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="84" y="502" font-size="18" font-weight="700" fill="#1D4ED8">③ 有合规或深度定制要求吗？</text>
   <text x="84" y="530" font-size="16" fill="#334155">数据不出网、嵌进现有服务、改运行时</text>
-  <text x="84" y="554" font-size="16" fill="#64748B">都没有就走最小形态</text>
+  <text x="84" y="554" font-size="16" fill="#5B6B85">都没有就走最小形态</text>
   <line x1="400" y1="518" x2="592" y2="518" stroke="#2563EB" stroke-width="2" marker-end="url(#f1-arrow-blue)"/>
   <text x="470" y="508" font-size="16" font-weight="700" fill="#1D4ED8">是</text>
   <path d="M230,566 V636 H592" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow-slate)"/>
