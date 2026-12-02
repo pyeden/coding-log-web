@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="一次聊天请求的完整链路与三条边界">
+  <title>一次聊天请求的完整链路</title>
+  <desc>从客户端 POST /v1/chat-messages 进入 Flask app_factory、ChatApi、ChatAppGenerator、MessageBasedAppQueueManager、worker 线程、model_manager 与 provider 插件、generate_response_converter，最后以 SSE 回到客户端；右侧标注三条边界：controller 不生成、生成异步、模型不在 controller 线程。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="980" fill="#FFFFFF"/>
+
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">一次聊天请求的完整链路</text>
+  <text x="40" y="80" font-size="16" fill="#475569">client → app_factory → ChatApi → ChatAppGenerator → QueueManager → worker → model_manager/插件 → converter → client</text>
+
+  <!-- n0 client -->
+  <rect x="60" y="110" width="520" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="76" y="132" font-size="16" font-weight="700" fill="#065F46">① 客户端</text>
+  <text x="76" y="152" font-size="15" fill="#475569">POST /v1/chat-messages · Authorization: Bearer app-xxx</text>
+  <line x1="320" y1="162" x2="320" y2="186" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n1 app_factory -->
+  <rect x="60" y="188" width="520" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="76" y="210" font-size="16" font-weight="700" fill="#1D4ED8">② Flask app_factory</text>
+  <text x="76" y="230" font-size="15" fill="#475569">before_request：请求上下文 / 日志 / License 校验</text>
+  <line x1="320" y1="240" x2="320" y2="264" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n2 ChatApi -->
+  <rect x="60" y="266" width="520" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="76" y="288" font-size="16" font-weight="700" fill="#1D4ED8">③ ChatApi（controller）</text>
+  <text x="76" y="308" font-size="15" fill="#475569">completion.py · 鉴权 / 参数校验 / 取已发布配置</text>
+  <line x1="320" y1="318" x2="320" y2="342" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n3 generator -->
+  <rect x="60" y="344" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="366" font-size="16" font-weight="700" fill="#0F172A">④ ChatAppGenerator</text>
+  <text x="76" y="386" font-size="15" fill="#475569">app_generator.py · generate → 组装输入 · _init_generate_records</text>
+  <line x1="320" y1="396" x2="320" y2="420" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n4 queue manager -->
+  <rect x="60" y="422" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="444" font-size="16" font-weight="700" fill="#0F172A">⑤ MessageBasedAppQueueManager</text>
+  <text x="76" y="464" font-size="15" fill="#475569">生成 task_id，把生成任务交给 worker</text>
+  <line x1="320" y1="474" x2="320" y2="498" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n5 worker -->
+  <rect x="60" y="500" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="522" font-size="16" font-weight="700" fill="#0F172A">⑥ worker 线程</text>
+  <text x="76" y="542" font-size="15" fill="#475569">消费任务，生命周期绑定响应流</text>
+  <line x1="320" y1="552" x2="320" y2="576" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n6 model_manager -->
+  <rect x="60" y="578" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="600" font-size="16" font-weight="700" fill="#0F172A">⑦ model_manager → provider 插件</text>
+  <text x="76" y="620" font-size="15" fill="#475569">插件进程执行模型服务，流式 chunk 回队列</text>
+  <line x1="320" y1="630" x2="320" y2="654" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n7 converter -->
+  <rect x="60" y="656" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="678" font-size="16" font-weight="700" fill="#0F172A">⑧ generate_response_converter</text>
+  <text x="76" y="698" font-size="15" fill="#475569">内部事件 → SSE</text>
+  <line x1="320" y1="708" x2="320" y2="732" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <!-- n8 client back -->
+  <rect x="60" y="734" width="520" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="76" y="756" font-size="16" font-weight="700" fill="#065F46">⑨ 客户端逐事件消费</text>
+  <text x="76" y="776" font-size="15" fill="#475569">text/event-stream · message / message_end / error / ping</text>
+
+  <!-- boundary card A -->
+  <rect x="640" y="250" width="440" height="108" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="656" y="280" font-size="16" font-weight="700" fill="#1D4ED8">边界① controller 不生成</text>
+  <text x="656" y="306" font-size="16" fill="#334155">ChatApi 只做鉴权、参数校验、取已发布配置；</text>
+  <text x="656" y="330" font-size="16" fill="#334155">不拼 prompt、不调模型、不生成文本。</text>
+
+  <!-- boundary card B -->
+  <rect x="640" y="420" width="440" height="108" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="656" y="450" font-size="16" font-weight="700" fill="#065F46">边界② 生成异步</text>
+  <text x="656" y="476" font-size="16" fill="#334155">HTTP 连接只是事件流载体；任务由队列管理器</text>
+  <text x="656" y="500" font-size="16" fill="#334155">持有、worker 执行。断线 ≠ 取消（set_stop_flag）。</text>
+
+  <!-- boundary card C -->
+  <rect x="640" y="590" width="440" height="108" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="656" y="620" font-size="16" font-weight="700" fill="#C2410C">边界③ 模型不在 controller 线程</text>
+  <text x="656" y="646" font-size="16" fill="#334155">经 model_manager 拿 provider 实例，由插件进程</text>
+  <text x="656" y="670" font-size="16" fill="#334155">执行模型服务；不在 controller 线程里。</text>
+
+  <!-- bottom note -->
+  <rect x="40" y="810" width="1040" height="140" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="844" font-size="22" font-weight="700" fill="#0F172A">三条边界连起来看</text>
+  <text x="60" y="876" font-size="16" fill="#334155">请求是「同步入口、异步执行」：controller 快速建立连接，生成发生在 worker，模型在插件进程，最后经 converter 变成 SSE 推回客户端。</text>
+  <text x="60" y="904" font-size="16" fill="#C2410C">断线 ≠ 取消：客户端断开后任务不一定立刻停止；停止靠 set_stop_flag（Redis setex 600），worker 线程生命周期绑定响应流。</text>
+  <text x="60" y="930" font-size="16" fill="#475569">排错顺序：先定位边界（哪一层断了），再看日志与状态，不要先怀疑模型。</text>
+
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+</svg>
+
