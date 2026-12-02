@@ -19,88 +19,88 @@
   <!-- trust boundary -->
   <rect x="48" y="112" width="310" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
   <text x="68" y="140" font-size="17" font-weight="700" fill="#334155">前端（不可信）</text>
-  <text x="68" y="166" font-size="15" fill="#475569">只传会话序号</text>
+  <text x="68" y="166" font-size="16" fill="#475569">只传会话序号</text>
   <text x="68" y="192" font-size="16" fill="#0F172A" class="mono">session_seq = 7</text>
 
   <line x1="358" y1="164" x2="426" y2="164" stroke="#475569" stroke-width="2" marker-end="url(#c-gray)"/>
-  <text x="392" y="154" font-size="14" fill="#475569" text-anchor="middle" class="mono">seq</text>
+  <text x="392" y="154" font-size="16" fill="#475569" text-anchor="middle" class="mono">seq</text>
   <line x1="400" y1="96" x2="400" y2="232" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 5"/>
-  <text x="408" y="228" font-size="14" fill="#B91C1C">信任边界</text>
+  <text x="392" y="228" font-size="16" fill="#B91C1C" text-anchor="end">信任边界</text>
 
   <rect x="430" y="112" width="622" height="104" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="450" y="140" font-size="17" font-weight="700" fill="#1D4ED8">服务端（可信）</text>
   <text x="450" y="168" font-size="16" fill="#0F172A" class="mono">thread_id = tenant:user:session</text>
-  <text x="450" y="194" font-size="15" fill="#475569">由登录身份派生；前端传什么都不能直接当 key</text>
+  <text x="450" y="194" font-size="16" fill="#475569">由登录身份派生；前端传什么都不能直接当 key</text>
 
   <!-- lane A -->
   <text x="48" y="282" font-size="17" font-weight="700" fill="#1D4ED8" class="mono">thread A = user-42:session-01</text>
   <line x1="80" y1="330" x2="980" y2="330" stroke="#BFDBFE" stroke-width="2"/>
   <rect x="80" y="302" width="126" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="143" y="326" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">step -1</text>
-  <text x="143" y="346" font-size="13" fill="#64748B" text-anchor="middle">输入</text>
+  <text x="143" y="326" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">step -1</text>
+  <text x="143" y="346" font-size="16" fill="#64748B" text-anchor="middle">输入</text>
   <rect x="246" y="302" width="126" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="309" y="326" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">step 0</text>
-  <text x="309" y="346" font-size="13" fill="#64748B" text-anchor="middle">ingest</text>
+  <text x="309" y="326" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">step 0</text>
+  <text x="309" y="346" font-size="16" fill="#64748B" text-anchor="middle">ingest</text>
   <rect x="412" y="302" width="126" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="475" y="326" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">step 1</text>
-  <text x="475" y="346" font-size="13" fill="#64748B" text-anchor="middle">polish</text>
+  <text x="475" y="326" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">step 1</text>
+  <text x="475" y="346" font-size="16" fill="#64748B" text-anchor="middle">polish</text>
   <rect x="578" y="302" width="126" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="641" y="326" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">step 2</text>
-  <text x="641" y="346" font-size="13" fill="#64748B" text-anchor="middle">完成</text>
+  <text x="641" y="326" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">step 2</text>
+  <text x="641" y="346" font-size="16" fill="#64748B" text-anchor="middle">完成</text>
   <rect x="744" y="302" width="126" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="807" y="326" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">step 3</text>
-  <text x="807" y="346" font-size="13" fill="#64748B" text-anchor="middle">新输入</text>
+  <text x="807" y="326" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">step 3</text>
+  <text x="807" y="346" font-size="16" fill="#64748B" text-anchor="middle">新输入</text>
   <path d="M206,330 L240,330" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
   <path d="M372,330 L406,330" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
   <path d="M538,330 L572,330" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
   <path d="M704,330 L738,330" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
-  <text x="143" y="382" font-size="14" fill="#475569">第 1 次 invoke</text>
-  <text x="641" y="382" font-size="14" fill="#475569">第 2 次 invoke：同一 thread，接着写</text>
+  <text x="143" y="382" font-size="16" fill="#475569">第 1 次 invoke</text>
+  <text x="641" y="382" font-size="16" fill="#475569">第 2 次 invoke：同一 thread 继续</text>
 
   <!-- lane B -->
   <text x="48" y="432" font-size="17" font-weight="700" fill="#047857" class="mono">thread B = user-99:session-01</text>
   <line x1="80" y1="480" x2="980" y2="480" stroke="#A7F3D0" stroke-width="2"/>
   <rect x="80" y="452" width="126" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="143" y="476" font-size="15" fill="#047857" text-anchor="middle" class="mono">step -1</text>
-  <text x="143" y="496" font-size="13" fill="#64748B" text-anchor="middle">输入</text>
+  <text x="143" y="476" font-size="16" fill="#047857" text-anchor="middle" class="mono">step -1</text>
+  <text x="143" y="496" font-size="16" fill="#64748B" text-anchor="middle">输入</text>
   <rect x="246" y="452" width="126" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="309" y="476" font-size="15" fill="#047857" text-anchor="middle" class="mono">step 0</text>
-  <text x="309" y="496" font-size="13" fill="#64748B" text-anchor="middle">ingest</text>
+  <text x="309" y="476" font-size="16" fill="#047857" text-anchor="middle" class="mono">step 0</text>
+  <text x="309" y="496" font-size="16" fill="#64748B" text-anchor="middle">ingest</text>
   <rect x="412" y="452" width="126" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="475" y="476" font-size="15" fill="#047857" text-anchor="middle" class="mono">step 1</text>
-  <text x="475" y="496" font-size="13" fill="#64748B" text-anchor="middle">完成</text>
+  <text x="475" y="476" font-size="16" fill="#047857" text-anchor="middle" class="mono">step 1</text>
+  <text x="475" y="496" font-size="16" fill="#64748B" text-anchor="middle">完成</text>
   <path d="M206,480 L240,480" stroke="#059669" stroke-width="2" marker-end="url(#c-green)"/>
   <path d="M372,480 L406,480" stroke="#059669" stroke-width="2" marker-end="url(#c-green)"/>
-  <text x="568" y="476" font-size="15" fill="#047857">从零开始：看不到 A 的任何消息</text>
-  <text x="568" y="500" font-size="14" fill="#64748B">换 thread_id = 换一条完全独立的链</text>
+  <text x="568" y="476" font-size="16" fill="#047857">从零开始：看不到 A 的任何消息</text>
+  <text x="568" y="500" font-size="16" fill="#64748B">换 thread_id = 换一条完全独立的链</text>
 
   <!-- collision -->
   <line x1="900" y1="330" x2="900" y2="480" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 5"/>
   <text x="900" y="410" font-size="20" font-weight="700" fill="#DC2626" text-anchor="middle">✕</text>
   <rect x="760" y="540" width="292" height="86" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
   <text x="778" y="568" font-size="16" font-weight="700" fill="#B91C1C">串话：两条链被合成一条</text>
-  <text x="778" y="592" font-size="14" fill="#7F1D1D">固定 "demo"、只用 user_id、前端直传</text>
-  <text x="778" y="612" font-size="14" fill="#7F1D1D">→ 别人的上下文出现在你的会话里</text>
+  <text x="778" y="592" font-size="16" fill="#7F1D1D">固定 demo / 只用 user_id</text>
+  <text x="778" y="612" font-size="16" fill="#7F1D1D">前端直传 → 上下文串台</text>
   <path d="M900,480 L900,536" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c-red)"/>
 
   <!-- fork -->
   <text x="48" y="540" font-size="17" font-weight="700" fill="#0F172A">从旧快照分叉：update_state / 时间旅行</text>
   <rect x="80" y="596" width="210" height="62" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="185" y="622" font-size="15" fill="#1D4ED8" text-anchor="middle" class="mono">checkpoint_id（step 1）</text>
-  <text x="185" y="644" font-size="14" fill="#64748B" text-anchor="middle">选一个历史快照</text>
+  <text x="185" y="622" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">checkpoint_id（step 1）</text>
+  <text x="185" y="644" font-size="16" fill="#64748B" text-anchor="middle">选一个历史快照</text>
   <rect x="340" y="590" width="200" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="440" y="618" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">fork（source=fork）</text>
-  <text x="440" y="642" font-size="14" fill="#475569" text-anchor="middle">新分支成为 head</text>
+  <text x="440" y="618" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">fork（source=fork）</text>
+  <text x="440" y="642" font-size="16" fill="#475569" text-anchor="middle">新分支成为 head</text>
   <path d="M290,627 L334,627" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
   <path d="M475,348 C475,470 185,470 185,590" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c-blue)"/>
   <rect x="590" y="590" width="150" height="74" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>
-  <text x="665" y="618" font-size="14" fill="#475569" text-anchor="middle">原分支 step 2</text>
-  <text x="665" y="642" font-size="14" fill="#64748B" text-anchor="middle">仍保留</text>
+  <text x="665" y="618" font-size="16" fill="#475569" text-anchor="middle">原分支 step 2</text>
+  <text x="665" y="642" font-size="16" fill="#64748B" text-anchor="middle">仍保留</text>
   <path d="M641,358 C641,500 665,520 665,586" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#c-gray)"/>
-  <text x="760" y="640" font-size="14" fill="#64748B">拿原分支的 checkpoint_id 再 invoke，可以回去</text>
+  <text x="760" y="640" font-size="16" fill="#64748B">用原分支 checkpoint_id 可回去</text>
 
   <!-- security strip -->
-  <rect x="48" y="690" width="1004" height="62" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="68" y="716" font-size="16" font-weight="700" fill="#C2410C">安全边界只有一句话</text>
-  <text x="68" y="740" font-size="15" fill="#9A3412">thread_id 必须由服务端从鉴权身份派生（租户 + 用户 + 会话），前端只传会话序号；直接采用前端值等于把历史状态的读权限交给调用方。</text>
+  <rect x="48" y="682" width="1004" height="78" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="68" y="710" font-size="16" font-weight="700" fill="#C2410C">安全边界只有一句话</text>
+  <text x="68" y="740" font-size="16" fill="#9A3412">thread_id 必须由服务端从鉴权身份派生（租户 + 用户 + 会话），前端只传会话序号；直接采用前端值等于把历史状态的读权限交给调用方。</text>
 </svg>

@@ -17,21 +17,21 @@
   <!-- decision path -->
   <rect x="60" y="118" width="250" height="62" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
   <text x="185" y="145" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">① 重启后要保留吗？</text>
-  <text x="185" y="168" font-size="15" fill="#64748B" text-anchor="middle">跨进程、跨部署</text>
+  <text x="185" y="168" font-size="16" fill="#64748B" text-anchor="middle">跨进程、跨部署</text>
 
   <line x1="310" y1="149" x2="366" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
-  <text x="338" y="139" font-size="15" fill="#475569" text-anchor="middle">是</text>
+  <text x="338" y="139" font-size="16" fill="#475569" text-anchor="middle">是</text>
   <path d="M185,180 L185,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
-  <text x="196" y="212" font-size="15" fill="#475569">否</text>
+  <text x="196" y="212" font-size="16" fill="#475569">否</text>
 
   <rect x="366" y="118" width="250" height="62" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
   <text x="491" y="145" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">② 会多副本部署吗？</text>
-  <text x="491" y="168" font-size="15" fill="#64748B" text-anchor="middle">多实例 / 水平扩容</text>
+  <text x="491" y="168" font-size="16" fill="#64748B" text-anchor="middle">多实例 / 水平扩容</text>
 
   <line x1="616" y1="149" x2="672" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
-  <text x="644" y="139" font-size="15" fill="#475569" text-anchor="middle">是</text>
+  <text x="644" y="139" font-size="16" fill="#475569" text-anchor="middle">是</text>
   <path d="M491,180 L491,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
-  <text x="502" y="212" font-size="15" fill="#475569">否</text>
+  <text x="502" y="212" font-size="16" fill="#475569">否</text>
 
   <rect x="60" y="232" width="250" height="52" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
   <text x="185" y="264" font-size="17" font-weight="700" fill="#334155" text-anchor="middle" class="mono">InMemorySaver</text>
@@ -39,60 +39,60 @@
   <text x="491" y="264" font-size="17" font-weight="700" fill="#047857" text-anchor="middle" class="mono">SqliteSaver</text>
   <rect x="672" y="118" width="290" height="62" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="817" y="145" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">PostgresSaver</text>
-  <text x="817" y="168" font-size="15" fill="#475569" text-anchor="middle">多副本 / 生产环境</text>
+  <text x="817" y="168" font-size="16" fill="#475569" text-anchor="middle">多副本 / 生产环境</text>
 
   <!-- cards -->
   <rect x="60" y="320" width="300" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <rect x="60" y="320" width="300" height="54" rx="12" fill="#F1F5F9"/>
-  <text x="80" y="354" font-size="20" font-weight="700" fill="#334155" class="mono">InMemorySaver</text>
-  <text x="80" y="402" font-size="15" fill="#64748B">进程重启</text>
+  <text x="80" y="354" font-size="22" font-weight="700" fill="#334155" class="mono">InMemorySaver</text>
+  <text x="80" y="402" font-size="16" fill="#64748B">进程重启</text>
   <text x="340" y="402" font-size="16" font-weight="600" fill="#B91C1C" text-anchor="end">丢失</text>
   <line x1="80" y1="416" x2="340" y2="416" stroke="#E2E8F0"/>
-  <text x="80" y="444" font-size="15" fill="#64748B">并发 / 多副本</text>
+  <text x="80" y="444" font-size="16" fill="#64748B">并发 / 多副本</text>
   <text x="340" y="444" font-size="16" fill="#0F172A" text-anchor="end">仅单进程</text>
   <line x1="80" y1="458" x2="340" y2="458" stroke="#E2E8F0"/>
-  <text x="80" y="486" font-size="15" fill="#64748B">适用场景</text>
+  <text x="80" y="486" font-size="16" fill="#64748B">适用场景</text>
   <text x="340" y="486" font-size="16" fill="#0F172A" text-anchor="end">单测 / 演示</text>
   <line x1="80" y1="500" x2="340" y2="500" stroke="#E2E8F0"/>
-  <text x="80" y="528" font-size="15" fill="#64748B">主要代价</text>
-  <text x="80" y="556" font-size="15" fill="#475569">无外部依赖，但历史</text>
-  <text x="80" y="578" font-size="15" fill="#475569">随进程一起消失</text>
+  <text x="80" y="528" font-size="16" fill="#64748B">主要代价</text>
+  <text x="80" y="556" font-size="16" fill="#475569">无外部依赖，但历史</text>
+  <text x="80" y="578" font-size="16" fill="#475569">随进程一起消失</text>
 
   <rect x="390" y="320" width="300" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <rect x="390" y="320" width="300" height="54" rx="12" fill="#ECFDF5"/>
-  <text x="410" y="354" font-size="20" font-weight="700" fill="#047857" class="mono">SqliteSaver</text>
-  <text x="410" y="402" font-size="15" fill="#64748B">进程重启</text>
+  <text x="410" y="354" font-size="22" font-weight="700" fill="#047857" class="mono">SqliteSaver</text>
+  <text x="410" y="402" font-size="16" fill="#64748B">进程重启</text>
   <text x="670" y="402" font-size="16" font-weight="600" fill="#047857" text-anchor="end">保留（本地文件）</text>
   <line x1="410" y1="416" x2="670" y2="416" stroke="#E2E8F0"/>
-  <text x="410" y="444" font-size="15" fill="#64748B">并发 / 多副本</text>
+  <text x="410" y="444" font-size="16" fill="#64748B">并发 / 多副本</text>
   <text x="670" y="444" font-size="16" fill="#0F172A" text-anchor="end">单机，写锁受限</text>
   <line x1="410" y1="458" x2="670" y2="458" stroke="#E2E8F0"/>
-  <text x="410" y="486" font-size="15" fill="#64748B">适用场景</text>
+  <text x="410" y="486" font-size="16" fill="#64748B">适用场景</text>
   <text x="670" y="486" font-size="16" fill="#0F172A" text-anchor="end">桌面 / 单机服务</text>
   <line x1="410" y1="500" x2="670" y2="500" stroke="#E2E8F0"/>
-  <text x="410" y="528" font-size="15" fill="#64748B">主要代价</text>
-  <text x="410" y="556" font-size="15" fill="#475569">文件不共享，不能做</text>
-  <text x="410" y="578" font-size="15" fill="#475569">多副本；写并发有限</text>
+  <text x="410" y="528" font-size="16" fill="#64748B">主要代价</text>
+  <text x="410" y="556" font-size="16" fill="#475569">文件不共享，不能做</text>
+  <text x="410" y="578" font-size="16" fill="#475569">多副本；写并发有限</text>
 
   <rect x="720" y="320" width="320" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <rect x="720" y="320" width="320" height="54" rx="12" fill="#EFF6FF"/>
-  <text x="740" y="354" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">PostgresSaver</text>
-  <text x="740" y="402" font-size="15" fill="#64748B">进程重启</text>
+  <text x="740" y="354" font-size="22" font-weight="700" fill="#1D4ED8" class="mono">PostgresSaver</text>
+  <text x="740" y="402" font-size="16" fill="#64748B">进程重启</text>
   <text x="1020" y="402" font-size="16" font-weight="600" fill="#1D4ED8" text-anchor="end">保留（共享库）</text>
   <line x1="740" y1="416" x2="1020" y2="416" stroke="#E2E8F0"/>
-  <text x="740" y="444" font-size="15" fill="#64748B">并发 / 多副本</text>
+  <text x="740" y="444" font-size="16" fill="#64748B">并发 / 多副本</text>
   <text x="1020" y="444" font-size="16" fill="#0F172A" text-anchor="end">多实例共享</text>
   <line x1="740" y1="458" x2="1020" y2="458" stroke="#E2E8F0"/>
-  <text x="740" y="486" font-size="15" fill="#64748B">适用场景</text>
+  <text x="740" y="486" font-size="16" fill="#64748B">适用场景</text>
   <text x="1020" y="486" font-size="16" fill="#0F172A" text-anchor="end">生产 / 多副本</text>
   <line x1="740" y1="500" x2="1020" y2="500" stroke="#E2E8F0"/>
-  <text x="740" y="528" font-size="15" fill="#64748B">主要代价</text>
-  <text x="740" y="556" font-size="15" fill="#475569">需建表与运维；连接</text>
-  <text x="740" y="578" font-size="15" fill="#475569">串是密钥，走环境变量</text>
+  <text x="740" y="528" font-size="16" fill="#64748B">主要代价</text>
+  <text x="740" y="556" font-size="16" fill="#475569">需建表与运维；连接</text>
+  <text x="740" y="578" font-size="16" fill="#475569">串是密钥，走环境变量</text>
 
   <!-- warning -->
   <rect x="60" y="650" width="980" height="58" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="80" y="675" font-size="16" font-weight="700" fill="#C2410C">多副本 + SQLite = 经典事故</text>
-  <text x="80" y="697" font-size="15" fill="#9A3412">文件不共享：同一个 thread_id 在 A 实例能读到、飘到 B 实例就报「线程不存在」，随负载均衡概率复现。</text>
-  <text x="48" y="732" font-size="15" fill="#64748B">测试里不要跨用例复用同一个 saver：历史快照会互相干扰，断言随执行顺序变化。</text>
+  <text x="80" y="697" font-size="16" fill="#9A3412">文件不共享：A 实例读得到，飘到 B 实例就报「线程不存在」，随负载均衡概率复现。</text>
+  <text x="48" y="732" font-size="16" fill="#64748B">测试里不要跨用例复用同一个 saver：历史快照会互相干扰，断言随执行顺序变化。</text>
 </svg>
