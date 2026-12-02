@@ -8,7 +8,7 @@
   <rect width="1100" height="780" fill="#FFFFFF"/>
 
   <text x="48" y="54" font-size="27" font-weight="700" fill="#0F172A">同一超步内两个节点写 docs：合并发生在超步末</text>
-  <text x="48" y="84" font-size="16" fill="#475569">left 与 right 并行执行，读取同一份快照；节点内部不会合并，返回值只是补丁</text>
+  <text x="48" y="84" font-size="16" fill="#475569">left 与 right 并行执行，读同一份快照且互不知晓对方写入；节点内部不合并，返回值只是补丁</text>
 
   <!-- START -->
   <rect x="490" y="112" width="120" height="44" rx="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
@@ -34,7 +34,6 @@
   <path d="M520,156 L360,216" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
   <path d="M580,156 L740,216" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
 
-  <text x="430" y="384" font-size="16" fill="#475569">同一超步：两个节点都基于旧快照计算，谁也不知道对方写了什么</text>
 
   <!-- merge box -->
   <rect x="370" y="430" width="360" height="92" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
