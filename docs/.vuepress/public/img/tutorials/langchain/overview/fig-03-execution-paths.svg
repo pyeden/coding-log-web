@@ -22,28 +22,28 @@
 
   <!-- invoke -->
   <rect x="60" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-  <text x="180" y="280" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">invoke()</text>
+  <text x="180" y="280" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">invoke()</text>
   <text x="180" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ str</text>
   <text x="180" y="330" font-size="16" fill="#475569" text-anchor="middle">阻塞到完整结果</text>
   <text x="180" y="350" font-size="16" fill="#475569" text-anchor="middle">脚本 / 离线任务</text>
 
   <!-- stream -->
   <rect x="315" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-  <text x="435" y="280" font-size="20" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">stream()</text>
+  <text x="435" y="280" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">stream()</text>
   <text x="435" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ Iterator[str]</text>
   <text x="435" y="330" font-size="16" fill="#475569" text-anchor="middle">逐块 yield</text>
   <text x="435" y="350" font-size="16" fill="#475569" text-anchor="middle">聊天界面首字快</text>
 
   <!-- ainvoke -->
   <rect x="570" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-  <text x="690" y="280" font-size="20" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">ainvoke()</text>
+  <text x="690" y="280" font-size="22" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">ainvoke()</text>
   <text x="690" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ await 后得 str</text>
   <text x="690" y="330" font-size="16" fill="#475569" text-anchor="middle">返回协程，可并发</text>
   <text x="690" y="350" font-size="16" fill="#475569" text-anchor="middle">Web 单请求</text>
 
   <!-- astream -->
   <rect x="825" y="246" width="240" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-  <text x="945" y="280" font-size="20" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">astream()</text>
+  <text x="945" y="280" font-size="22" font-weight="700" fill="#065F46" text-anchor="middle" class="mono">astream()</text>
   <text x="945" y="306" font-size="16" fill="#334155" text-anchor="middle" class="mono">→ AsyncIterator</text>
   <text x="945" y="330" font-size="16" fill="#475569" text-anchor="middle">异步逐块</text>
   <text x="945" y="350" font-size="16" fill="#475569" text-anchor="middle">Web 流式默认</text>
