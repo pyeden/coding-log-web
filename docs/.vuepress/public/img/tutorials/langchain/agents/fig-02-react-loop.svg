@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" role="img" aria-label="ReAct 循环图：思考、调用、观察、收敛四步循环；回路上有三道程序闸门，分别是最大步数、单次超时与成本上限；模型没有可靠的停止直觉，收敛条件必须写在代码里">
+  <title>ReAct 循环：三步一转，三道闸门</title>
+  <desc>模型在思考节点决定调用哪个工具或结束，程序在调用节点校验参数并执行工具，模型在观察节点读取结果后判断是否收敛。未收敛则沿左侧通道回到思考，通道上依次经过最大步数、单次超时与成本上限三道闸门。收敛后输出答案。模型本身没有可靠的停止直觉，停止条件必须由条件边、步数上限与预算上限在程序里保证。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="840" fill="#FFFFFF"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">ReAct 循环：三步一转，三道闸门</text>
+  <text x="48" y="80" font-size="16" fill="#475569">把一次不可控的长推理，拆成若干次可控的小步骤；每一步只做一个决定</text>
+
+  <!-- main panel -->
+  <rect x="48" y="116" width="670" height="600" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+
+  <rect x="150" y="150" width="300" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="170" y="182" font-size="18" font-weight="700" fill="#1D4ED8">① 思考（模型）</text>
+  <text x="170" y="210" font-size="16" fill="#334155">决定：调哪个工具、传什么参数，</text>
+  <text x="170" y="234" font-size="16" fill="#334155">或者判断可以结束。</text>
+
+  <rect x="150" y="300" width="300" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="170" y="332" font-size="18" font-weight="700" fill="#047857">② 调用（程序）</text>
+  <text x="170" y="360" font-size="16" fill="#334155">校验参数 → 执行 → 兜底，</text>
+  <text x="170" y="384" font-size="16" fill="#334155">结果转成模型能读的观察。</text>
+
+  <rect x="150" y="450" width="300" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="170" y="482" font-size="18" font-weight="700" fill="#1D4ED8">③ 观察（模型）</text>
+  <text x="170" y="510" font-size="16" fill="#334155">读取结果：够了吗？要换工具，</text>
+  <text x="170" y="534" font-size="16" fill="#334155">还是继续查同一件事？</text>
+
+  <!-- diamond -->
+  <polygon points="300,596 400,640 300,684 200,640" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="300" y="636" font-size="16" font-weight="700" fill="#9A3412" text-anchor="middle">收敛？</text>
+  <text x="300" y="660" font-size="15" fill="#C2410C" text-anchor="middle">够 / 不够</text>
+
+  <!-- answer -->
+  <rect x="470" y="610" width="220" height="60" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="580" y="636" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">④ 收敛：输出答案</text>
+  <text x="580" y="658" font-size="15" fill="#065F46" text-anchor="middle">并记录调用轨迹</text>
+
+  <!-- arrows -->
+  <line x1="300" y1="246" x2="300" y2="296" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="300" y1="396" x2="300" y2="446" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="300" y1="546" x2="300" y2="592" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="400" y1="640" x2="466" y2="640" stroke="#059669" stroke-width="2" marker-end="url(#arG)"/>
+  <text x="420" y="628" font-size="16" font-weight="700" fill="#059669">是</text>
+
+  <polyline points="200,640 100,640 100,198 146,198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="112" y="520" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 112 520)">否，继续</text>
+
+  <!-- gate 1: max steps on channel -->
+  <rect x="76" y="394" width="48" height="12" rx="3" fill="#EA580C"/>
+  <circle cx="60" cy="400" r="14" fill="#EA580C"/>
+  <text x="60" y="406" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+
+  <!-- gate 2: timeout on call->observe -->
+  <rect x="276" y="417" width="48" height="12" rx="3" fill="#EA580C"/>
+  <circle cx="340" cy="423" r="14" fill="#EA580C"/>
+  <text x="340" y="429" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+
+  <!-- gate 3: cost on think->call -->
+  <rect x="276" y="267" width="48" height="12" rx="3" fill="#EA580C"/>
+  <circle cx="340" cy="273" r="14" fill="#EA580C"/>
+  <text x="340" y="279" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+
+  <text x="190" y="706" font-size="16" font-weight="700" fill="#EA580C">模型没有可靠的「该停了」直觉</text>
+
+  <!-- right legend -->
+  <rect x="742" y="116" width="310" height="600" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="764" y="152" font-size="22" font-weight="700" fill="#9A3412">三道程序闸门</text>
+  <text x="764" y="180" font-size="16" fill="#7C2D12">模型负责决定，程序负责叫停</text>
+
+  <circle cx="780" cy="224" r="18" fill="#EA580C"/>
+  <text x="780" y="230" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="812" y="220" font-size="18" font-weight="700" fill="#9A3412">最大步数</text>
+  <text x="812" y="248" font-size="16" fill="#7C2D12">每轮 +1；超过 N 抛错</text>
+  <text x="812" y="274" font-size="16" fill="#7C2D12">或转人工，防无限循环</text>
+
+  <circle cx="780" cy="356" r="18" fill="#EA580C"/>
+  <text x="780" y="362" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="812" y="352" font-size="18" font-weight="700" fill="#9A3412">单次超时</text>
+  <text x="812" y="380" font-size="16" fill="#7C2D12">包住每次工具调用，</text>
+  <text x="812" y="406" font-size="16" fill="#7C2D12">超时即失败，防卡死</text>
+
+  <circle cx="780" cy="488" r="18" fill="#EA580C"/>
+  <text x="780" y="494" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="812" y="484" font-size="18" font-weight="700" fill="#9A3412">成本上限</text>
+  <text x="812" y="512" font-size="16" fill="#7C2D12">累计 token 与金额封顶，</text>
+  <text x="812" y="538" font-size="16" fill="#7C2D12">防反复观察烧钱</text>
+
+  <rect x="764" y="590" width="266" height="96" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="780" y="620" font-size="16" font-weight="700" fill="#9A3412">闸门写在代码里，</text>
+  <text x="780" y="646" font-size="16" font-weight="700" fill="#9A3412">不写在提示词里。</text>
+  <text x="780" y="672" font-size="16" fill="#7C2D12">「请尽快结束」不算边界。</text>
+
+  <rect x="48" y="738" width="1004" height="62" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="68" y="766" font-size="18" font-weight="700" fill="#9A3412">停止条件必须是可执行的事实，不是模型的自觉</text>
+  <text x="68" y="790" font-size="16" fill="#7C2D12">条件边判断「是否还有 tool_calls」，再加最大步数、超时与预算；三者缺一，循环就可能变成事故。</text>
+</svg>

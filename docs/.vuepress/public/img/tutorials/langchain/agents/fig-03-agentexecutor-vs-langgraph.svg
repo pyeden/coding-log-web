@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" role="img" aria-label="AgentExecutor 与 LangGraph 对比图：左侧 AgentExecutor 把循环藏在框架黑盒里，控制流隐式、状态不可查、中断与断点续跑受限；右侧 LangGraph 把循环画成显式图，agent 与 tools 节点由条件边连接，checkpointer 保存状态，interrupt 支持人工审批；底部按控制流、状态、中断、断点续跑四个维度对比并给出迁移判断">
+  <title>AgentExecutor vs LangGraph：隐式循环与显式图</title>
+  <desc>AgentExecutor 把模型与工具的循环封装在框架内部，上手快，但控制流不可插入、中间状态不可查询、中断后难以续跑。LangGraph 用节点、条件边与 State 把同一段循环画出来，配合 checkpointer 与 interrupt，让第几步、停在哪、从哪继续都成为可查询的事实。底部表格对比四个维度，并给出三类迁移判断。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="840" fill="#FFFFFF"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">AgentExecutor vs LangGraph：隐式循环与显式图</text>
+  <text x="48" y="80" font-size="16" fill="#475569">同样的「模型 → 工具 → 模型」，一个藏在框架里，一个画在图上</text>
+
+  <!-- left -->
+  <rect x="48" y="120" width="480" height="360" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="68" y="154" font-size="18" font-weight="700" fill="#334155">AgentExecutor：循环藏在框架里</text>
+
+  <rect x="128" y="190" width="320" height="150" rx="16" fill="#334155"/>
+  <text x="288" y="222" font-size="16" fill="#E2E8F0" text-anchor="middle">你只看到输入与输出</text>
+  <text x="288" y="272" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">模型 → 工具 → 模型 → …</text>
+  <text x="288" y="304" font-size="16" fill="#CBD5E1" text-anchor="middle">循环次数与中间状态都在内部</text>
+
+  <text x="68" y="382" font-size="16" fill="#B91C1C">✗ 控制流内置，插不进人工审批</text>
+  <text x="68" y="410" font-size="16" fill="#B91C1C">✗ 中间状态不可查询</text>
+  <text x="68" y="438" font-size="16" fill="#B91C1C">✗ 中断后无法从断点续跑</text>
+  <text x="68" y="466" font-size="16" fill="#047857">✓ 单轮工具调用上手最快</text>
+
+  <!-- right -->
+  <rect x="572" y="120" width="480" height="360" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="592" y="154" font-size="18" font-weight="700" fill="#1D4ED8">LangGraph：循环画在图上</text>
+
+  <text x="592" y="220" font-size="16" font-weight="700" fill="#334155">START</text>
+  <rect x="660" y="188" width="130" height="54" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="725" y="221" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">agent</text>
+  <text x="880" y="220" font-size="16" font-weight="700" fill="#334155">END</text>
+
+  <rect x="660" y="292" width="130" height="54" rx="9" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+  <text x="725" y="325" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">tools</text>
+
+  <rect x="832" y="292" width="190" height="54" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+  <text x="927" y="325" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">checkpointer 存档</text>
+
+  <!-- edges -->
+  <line x1="620" y1="214" x2="654" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="790" y1="214" x2="872" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="828" y="202" font-size="16" fill="#475569" text-anchor="middle">无调用</text>
+  <line x1="725" y1="242" x2="725" y2="286" stroke="#2563EB" stroke-width="2" marker-end="url(#a3b)"/>
+  <text x="742" y="270" font-size="16" fill="#1D4ED8">有 tool_calls</text>
+  <polyline points="660,319 620,319 620,242 654,242" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#a3)"/>
+  <text x="608" y="286" font-size="16" fill="#047857" text-anchor="middle" transform="rotate(-90 608 286)">观察回填</text>
+  <line x1="790" y1="319" x2="826" y2="319" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a3)"/>
+
+  <text x="660" y="382" font-size="16" font-weight="700" fill="#EA580C">interrupt：暂停等人工审批</text>
+  <text x="592" y="432" font-size="16" fill="#475569">第几步、停在哪、从哪继续，都成了可查询的事实。</text>
+  <text x="592" y="458" font-size="16" fill="#475569">条件边自己写，循环就不再是黑盒。</text>
+
+  <!-- table -->
+  <text x="48" y="532" font-size="22" font-weight="700" fill="#0F172A">四个维度，一次看清</text>
+  <rect x="48" y="548" width="1004" height="36" fill="#0F172A"/>
+  <text x="68" y="572" font-size="16" font-weight="700" fill="#FFFFFF">维度</text>
+  <text x="268" y="572" font-size="16" font-weight="700" fill="#FFFFFF">AgentExecutor 风格</text>
+  <text x="648" y="572" font-size="16" font-weight="700" fill="#FFFFFF">LangGraph 风格</text>
+
+  <rect x="48" y="584" width="1004" height="36" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="608" font-size="16" font-weight="700" fill="#334155">控制流</text>
+  <text x="268" y="608" font-size="16" fill="#475569">框架内置的隐式循环</text>
+  <text x="648" y="608" font-size="16" fill="#1D4ED8">显式节点与条件边，可读可改</text>
+
+  <rect x="48" y="620" width="1004" height="36" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="644" font-size="16" font-weight="700" fill="#334155">状态</text>
+  <text x="268" y="644" font-size="16" fill="#475569">藏在循环内部</text>
+  <text x="648" y="644" font-size="16" fill="#1D4ED8">显式 State，可检查点</text>
+
+  <rect x="48" y="656" width="1004" height="36" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="680" font-size="16" font-weight="700" fill="#334155">中断与审批</text>
+  <text x="268" y="680" font-size="16" fill="#475569">支持有限，需绕路实现</text>
+  <text x="648" y="680" font-size="16" fill="#1D4ED8">原生 interrupt，暂停后可恢复</text>
+
+  <rect x="48" y="692" width="1004" height="36" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="716" font-size="16" font-weight="700" fill="#334155">断点续跑</text>
+  <text x="268" y="716" font-size="16" fill="#475569">需自行设计</text>
+  <text x="648" y="716" font-size="16" fill="#1D4ED8">checkpointer 负责持久化</text>
+
+  <!-- verdicts -->
+  <rect x="48" y="744" width="330" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="66" y="770" font-size="16" font-weight="700" fill="#1D4ED8">单轮工具调用</text>
+  <text x="66" y="794" font-size="16" fill="#334155">预置 Agent 够用，别先造框架</text>
+
+  <rect x="394" y="744" width="340" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="412" y="770" font-size="16" font-weight="700" fill="#047857">多步 + 审批 + 长任务</text>
+  <text x="412" y="794" font-size="16" fill="#334155">用 LangGraph，把循环画出来</text>
+
+  <rect x="750" y="744" width="302" height="64" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="768" y="770" font-size="16" font-weight="700" fill="#334155">画得出固定流程</text>
+  <text x="768" y="794" font-size="16" fill="#334155">先别用 Agent，写死更可靠</text>
+</svg>

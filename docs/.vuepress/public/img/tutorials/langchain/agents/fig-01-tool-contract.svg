@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="工具契约图：模型只看到工具名、描述与参数 JSON Schema，看不到函数体；好工具由动宾名称、含反面场景的描述、窄参数 schema 与克制返回四部分组成">
+  <title>工具契约：模型只看说明书，不看函数体</title>
+  <desc>左侧是模型上下文里真正的工具协议：name 为 query_order，description 写明何时用以及问政策时不要用，args_schema 只有 order_id 与 detail 两个字段，detail 是枚举。右侧是进程内的函数体，包含数据库查询、异常与返回组装，模型永远看不到。底部四个卡片给出好工具的四个部件：动宾名称、描述含反面场景、窄参数 schema、克制返回。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1100" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="48" font-size="30" font-weight="700" fill="#0F172A">工具契约：模型只看「说明书」，不看函数体</text>
+  <text x="48" y="80" font-size="16" fill="#475569">工具选错的根因，多半是说明书没写清，而不是函数实现有 bug</text>
+
+  <text x="48" y="124" font-size="22" font-weight="700" fill="#0F172A">① 同一条工具，两个视角</text>
+
+  <!-- left: model sees -->
+  <rect x="48" y="140" width="500" height="336" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="68" y="172" font-size="18" font-weight="700" fill="#1D4ED8">模型看到：tool schema</text>
+  <rect x="374" y="152" width="154" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="451" y="170" font-size="15" fill="#1D4ED8" text-anchor="middle">只读契约</text>
+
+  <rect x="68" y="186" width="460" height="40" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="84" y="212" font-size="16" fill="#1E3A8A" class="mono">name: query_order</text>
+
+  <rect x="68" y="238" width="460" height="120" rx="6" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="84" y="262" font-size="16" font-weight="700" fill="#9A3412">description（写清何时不要用）</text>
+  <text x="84" y="288" font-size="16" fill="#7C2D12">按订单号查询订单状态。</text>
+  <text x="84" y="314" font-size="16" fill="#7C2D12">仅在用户给出订单号时调用；问配送政策，</text>
+  <text x="84" y="340" font-size="16" fill="#7C2D12">请改用知识库检索，不要调用本工具。</text>
+
+  <rect x="68" y="370" width="460" height="88" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="84" y="394" font-size="16" font-weight="700" fill="#1E3A8A">args_schema（只留必要字段）</text>
+  <text x="84" y="420" font-size="16" fill="#334155" class="mono">order_id: string · required</text>
+  <text x="84" y="446" font-size="16" fill="#334155" class="mono">detail: enum[summary|full] = summary</text>
+
+  <!-- right: hidden body -->
+  <rect x="580" y="140" width="472" height="336" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="600" y="172" font-size="18" font-weight="700" fill="#334155">函数体：模型永远看不到</text>
+  <rect x="906" y="152" width="126" height="26" rx="13" fill="#E2E8F0"/>
+  <text x="969" y="170" font-size="15" fill="#475569" text-anchor="middle">进程内执行</text>
+
+  <text x="600" y="206" font-size="16" fill="#334155" class="mono">@tool("query_order", args_schema=...)</text>
+  <text x="600" y="232" font-size="16" fill="#334155" class="mono">def query_order(order_id, detail="summary"):</text>
+  <rect x="596" y="244" width="444" height="28" rx="4" fill="#ECFDF5"/>
+  <text x="600" y="264" font-size="16" fill="#047857" class="mono">    """按订单号查询状态（会被抽走）"""</text>
+  <text x="600" y="294" font-size="16" fill="#334155" class="mono">    row = db.orders.find(order_id)</text>
+  <text x="600" y="320" font-size="16" fill="#334155" class="mono">    if row is None: raise OrderNotFound</text>
+  <text x="600" y="346" font-size="16" fill="#334155" class="mono">    return {"status": row.status, "eta_days": 2}</text>
+  <rect x="596" y="364" width="444" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="612" y="390" font-size="16" fill="#475569">连接、鉴权、SQL、重试、异常处理都在这里，</text>
+  <text x="612" y="416" font-size="16" fill="#475569">它们不进入模型上下文，也不该进入。</text>
+  <text x="612" y="442" font-size="16" fill="#475569">模型只按 schema 提参数，运行时负责校验。</text>
+
+  <text x="48" y="510" font-size="16" fill="#475569">注册时只抽取 name / description / args_schema 组成协议；实现留在进程内。模型按描述选工具，运行时按 schema 校验参数。</text>
+
+  <text x="48" y="552" font-size="22" font-weight="700" fill="#0F172A">② 好工具的四个部件</text>
+
+  <!-- card 1 -->
+  <rect x="48" y="568" width="230" height="156" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="66" y="598" font-size="18" font-weight="700" fill="#1D4ED8">① 动宾名称</text>
+  <text x="66" y="626" font-size="16" fill="#334155" class="mono">query_order</text>
+  <text x="66" y="652" font-size="16" fill="#334155" class="mono">get_weather</text>
+  <text x="66" y="678" font-size="16" fill="#475569">动词 + 对象，一眼认出</text>
+  <text x="66" y="704" font-size="16" fill="#2563EB">别用 helper 这类名字</text>
+
+  <!-- card 2 -->
+  <rect x="306" y="568" width="230" height="156" rx="9" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="324" y="598" font-size="18" font-weight="700" fill="#9A3412">② 描述含反面场景</text>
+  <text x="324" y="626" font-size="16" fill="#334155">先写何时用</text>
+  <text x="324" y="652" font-size="16" fill="#334155">再写何时别用</text>
+  <text x="324" y="678" font-size="16" fill="#475569">「问政策请用知识库」</text>
+  <text x="324" y="704" font-size="16" fill="#EA580C">反面场景最有效</text>
+
+  <!-- card 3 -->
+  <rect x="564" y="568" width="230" height="156" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="582" y="598" font-size="18" font-weight="700" fill="#047857">③ 窄参数 schema</text>
+  <text x="582" y="626" font-size="16" fill="#334155">枚举替代自由字符串</text>
+  <text x="582" y="652" font-size="16" fill="#475569">必填项少而明确</text>
+  <text x="582" y="678" font-size="16" fill="#475569">类型约束减少解析失败</text>
+  <text x="582" y="704" font-size="16" fill="#059669">参数越窄，幻觉越少</text>
+
+  <!-- card 4 -->
+  <rect x="822" y="568" width="230" height="156" rx="9" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="840" y="598" font-size="18" font-weight="700" fill="#334155">④ 克制返回</text>
+  <text x="840" y="626" font-size="16" fill="#334155">结构化摘要 + 标识</text>
+  <text x="840" y="652" font-size="16" fill="#475569">别把原始大 JSON 回填</text>
+  <text x="840" y="678" font-size="16" fill="#475569">错误要写「怎么改」</text>
+  <text x="840" y="704" font-size="16" fill="#475569">返回也是上下文预算</text>
+
+  <rect x="48" y="738" width="1004" height="34" rx="6" fill="#0F172A"/>
+  <text x="68" y="760" font-size="16" fill="#FFFFFF">模型按描述选工具，运行时按 schema 校验参数；两者之间没有魔法，只有契约。</text>
+</svg>
