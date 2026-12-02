@@ -65,7 +65,7 @@
 64,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/05.工具与Agent：从ReAct到LangGraph.md,/note/langchain/agents/,工具与 Agent：从 ReAct 到 LangGraph,0,2460,已上线,pm,ad4c3bf,2026-12-02-tutorial-langchain-agents-ceb1e9c,2026-12-02,QA PASS 9/9；@tool 契约/两轮循环/步数截断均复现；UI 子任务超时，PM 补提交字号修复 ad4c3bf；线上 3 图 200
 65,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/06.记忆与状态：会话、Checkpointer与存储.md,/note/langchain/memory/,记忆与状态：会话、Checkpointer 与存储,0,2348,已上线,pm,3747183,2026-12-03-tutorial-langchain-memory-a589e1d,2026-12-03,QA PASS 9/9；trim/Store/MemorySaver/工具配对/重启均复现；P2 代码块 build/cfg 已补 a589e1d，并修复 11 处坏围栏；线上读图 3、坏围栏 0
 66,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/07.可观测与评测：Tracing与数据集评估.md,/note/langchain/observability/,可观测与评测：Tracing 与数据集评估,0,2370,已上线,pm,e31a25e,2026-12-03-tutorial-langchain-observability-875c3b2,2026-12-03,QA 9/9（首轮内联评测 contains 与输出不符 FAIL，改 coverage 875c3b2 后 PASS）；coder 两轮未落盘，PM 补正文；UI 修 fig-01 字号；线上 3 图 200
-67,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/08.工程化：流式、并发、成本与常见坑.md,/note/langchain/engineering/,工程化：流式、并发、成本与常见坑,0,2408,开发中,coder,,,,
+67,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/08.工程化：流式、并发、成本与常见坑.md,/note/langchain/engineering/,工程化：流式、并发、成本与常见坑,0,2408,视觉复核中,ui,599a333,,,
 68,P1,AI技术/13.AI大模型应用开发总结,docs/07.AI技术/13.AI大模型应用开发总结/00.AI大模型应用开发总结.md,/note/ai-app-dev-summary/guide/,AI大模型应用开发总结,0,4145,待改造,,,,,
 69,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/01.环境与工具链.md,/pages/a515c478dc50e430/,环境与工具链,0,1167,待改造,,,,,
 70,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/02.语言基础与字符串.md,/pages/74ee81ce0d352962/,语言基础与字符串,0,1067,待改造,,,,,
