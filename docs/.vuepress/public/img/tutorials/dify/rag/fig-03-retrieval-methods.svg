@@ -81,14 +81,14 @@
   <text x="671" y="619" font-size="16" fill="#475569">截断候选</text>
 
   <!-- 重排 -->
-  <rect x="800" y="560" width="130" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="800" y="560" width="144" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="816" y="593" font-size="16" font-weight="700" fill="#1D4ED8">⑤ 重排</text>
   <text x="816" y="619" font-size="16" fill="#475569">交叉编码器打分</text>
 
   <!-- 结果 -->
   <rect x="965" y="560" width="115" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
   <text x="981" y="593" font-size="16" font-weight="700" fill="#065F46">⑥ 结果</text>
-  <text x="981" y="619" font-size="16" fill="#475569">上下文给 LLM</text>
+  <text x="981" y="619" font-size="16" fill="#475569">送入 LLM</text>
 
   <!-- 过滤 -> 语义 -->
   <line x1="210" y1="585" x2="253" y2="535" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
@@ -103,7 +103,7 @@
   <!-- top_k -> 重排 -->
   <line x1="765" y1="600" x2="798" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
   <!-- 重排 -> 结果 -->
-  <line x1="930" y1="600" x2="963" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="944" y1="600" x2="963" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
 
   <text x="40" y="728" font-size="16" fill="#475569">融合要点：语义与关键词的分数尺度不一致，不能直接相加；常见做法是分别归一化后加权，或按排名融合。</text>
 
