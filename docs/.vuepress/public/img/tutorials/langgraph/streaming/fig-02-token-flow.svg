@@ -31,10 +31,10 @@
   <text x="194" y="329" font-size="16" fill="#475569" text-anchor="middle">每产生一个 chunk</text>
   <text x="194" y="349" font-size="16" fill="#475569" text-anchor="middle">就触发一次回调</text>
 
-  <text x="68" y="400" font-size="16" fill="#64748B">不是等整段生成完才返回，</text>
-  <text x="68" y="422" font-size="16" fill="#64748B">所以前端能边生成边显示。</text>
-  <text x="68" y="450" font-size="16" fill="#64748B">真实模型的 chunk 大小不固定；</text>
-  <text x="68" y="468" font-size="16" font-weight="700" fill="#C2410C">文本与工具调用可能交替。</text>
+  <text x="68" y="394" font-size="16" fill="#64748B">不是等整段生成完才返回，</text>
+  <text x="68" y="416" font-size="16" fill="#64748B">所以前端能边生成边显示。</text>
+  <text x="68" y="444" font-size="16" fill="#64748B">真实模型的 chunk 大小不固定；</text>
+  <text x="68" y="462" font-size="16" font-weight="700" fill="#C2410C">文本与工具调用可能交替。</text>
 
   <!-- arrow A to B -->
   <line x1="348" y1="280" x2="364" y2="280" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f2-blue)"/>
@@ -79,8 +79,8 @@
   <text x="786" y="382" font-size="16" class="mono" fill="#1D4ED8">(reviewer, …cd34)</text>
   <text x="786" y="408" font-size="16" fill="#1E3A8A">"评审意见第二段。"</text>
 
-  <rect x="772" y="436" width="304" height="34" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
-  <text x="786" y="459" font-size="16" fill="#C2410C">✗ 覆盖赋值只会剩下最后一个片段</text>
+  <rect x="772" y="432" width="304" height="34" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="786" y="455" font-size="16" fill="#C2410C">✗ 覆盖赋值只会剩下最后一个片段</text>
 
   <!-- bottom left -->
   <rect x="44" y="490" width="620" height="290" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
