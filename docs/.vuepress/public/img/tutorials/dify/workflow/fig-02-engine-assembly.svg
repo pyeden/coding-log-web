@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" role="img" aria-label="图 2 引擎组装顺序：从 VariablePool 到注入系统变量、GraphRuntimeState、DifyNodeFactory、GraphEngine；下方四个关键点说明变量注入顺序、执行上下文、并发 worker 与子图复用" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 2 引擎组装顺序：从 VariablePool 到注入系统变量、GraphRuntimeState、DifyNodeFactory、GraphEngine；下方四个关键点说明变量注入顺序、执行上下文、并发 worker 与子图复用" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
   <title>图 2　引擎组装：从配置到可执行图</title>
   <desc>workflow_entry.py 的五步组装顺序，以及四个决定运行时行为的关键点。</desc>
   <rect width="1120" height="900" fill="#ffffff"/>
@@ -47,11 +47,11 @@
   <rect x="892" y="120" width="200" height="210" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="910" y="152" font-size="18" font-weight="600" fill="#2563EB">⑤ GraphEngine</text>
   <text x="910" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">GraphEngine(</text>
-  <text x="910" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">config=</text>
-  <text x="910" y="228" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">GraphEngineConfig</text>
-  <text x="910" y="250" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">(min/max workers,</text>
-  <text x="910" y="272" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">scale thresholds)</text>
-  <text x="910" y="294" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">child_engine_builder</text>
+  <text x="910" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">GraphEngineConfig(</text>
+  <text x="910" y="228" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">min/max workers,</text>
+  <text x="910" y="250" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">scale thresholds)</text>
+  <text x="910" y="272" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">child_engine_</text>
+  <text x="910" y="294" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">builder</text>
   <text x="910" y="318" font-size="16" fill="#475569">并发 + 子图复用</text>
 
   <!-- arrows -->
@@ -106,5 +106,5 @@
   <text x="847" y="554" font-size="16" fill="#475569">复用同一套运行时，</text>
   <text x="847" y="578" font-size="16" fill="#475569">不另起一套。</text>
 
-  <text x="40" y="770" font-size="16" fill="#94A3B8">入口：api/core/workflow/workflow_entry.py · 图内核：graphon</text>
+  <text x="40" y="770" font-size="16" fill="#64748B">入口：api/core/workflow/workflow_entry.py · 图内核：graphon</text>
 </svg>
