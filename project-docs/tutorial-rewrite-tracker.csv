@@ -57,7 +57,7 @@
 56,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/06.多智能体：Supervisor、Swarm与子图.md,/note/langgraph/multi-agent/,多智能体：Supervisor、Swarm 与子图,0,2362,已上线,pm,09a1c12,2026-12-02-tutorial-langgraph-multi-agent-59c4eac,2026-12-02,QA PASS；Supervisor trace/handoff 熔断/子图映射均复现；coder 只交图后由 PM 补正文；UI 穿字标签由 PM 修复；线上 3 图 200
 57,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/07.流式与可观测：stream、事件与追踪.md,/note/langgraph/streaming/,流式与可观测：stream、事件与追踪,0,2374,已上线,pm,da9b814,2026-12-02-tutorial-langgraph-streaming-a1e2d86,2026-12-02,QA PASS 9/9；updates/custom/messages/astream_events 均实跑；视觉修复 507c502/da9b814；线上 3 图 200
 58,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/08.工程化：部署、测试与常见坑.md,/note/langgraph/engineering/,工程化：部署、测试与常见坑,0,2371,已上线,pm,94d9d51,2026-12-02-tutorial-langgraph-engineering-a954fdc,2026-12-02,QA PASS 9/9；三层测试 7 passed；FastAPI 仅 py_compile 已如实标注；线上 LangGraph 9 篇全 200
-59,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/00.导读：为什么读-LangChain.md,/note/langchain/intro/,导读：为什么读 LangChain,0,2802,开发中,coder,,,,
+59,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/00.导读：为什么读-LangChain.md,/note/langchain/intro/,导读：为什么读 LangChain,0,2802,视觉复核中,ui,b868ec0,,,
 60,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/01.架构总览：包分层与运行时.md,/note/langchain/overview/,架构总览：包分层与运行时,0,2581,待改造,,,,,
 61,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/02.核心抽象：Runnable与LCEL.md,/note/langchain/runnable-lcel/,核心抽象：Runnable 与 LCEL,0,2401,待改造,,,,,
 62,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/03.模型层：ChatModel、消息与结构化输出.md,/note/langchain/models/,模型层：ChatModel、消息与结构化输出,0,2384,待改造,,,,,
