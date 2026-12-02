@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-label="工具版图：横轴为抽象厚度，纵轴为控制流复杂度；LangChain 居中偏薄、LlamaIndex 偏检索、LangGraph 薄抽象高控制、Dify 厚抽象中高控制、n8n 厚抽象低控制">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 736" width="1100" height="736" role="img" aria-label="工具版图：横轴为抽象厚度，纵轴为控制流复杂度；LangChain 居中偏薄、LlamaIndex 偏检索、LangGraph 薄抽象高控制、Dify 厚抽象中高控制、n8n 厚抽象低控制">
   <title>LangChain 与相邻工具的定位图</title>
   <desc>二维定位图。横轴是抽象厚度，越往右框架替你做的决定越多；纵轴是控制流复杂度，越往上分支、循环与状态越多。五个工具落在不同象限，右侧图例给出各自擅长与不擅长。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
   </style>
-  <rect width="1100" height="720" fill="#FFFFFF"/>
+  <rect width="1100" height="736" fill="#FFFFFF"/>
 
   <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">LangChain 与相邻工具的定位图</text>
   <text x="48" y="84" font-size="16" fill="#475569">横轴：抽象厚度（框架替你决定多少）　纵轴：控制流复杂度（分支 / 循环 / 状态）</text>

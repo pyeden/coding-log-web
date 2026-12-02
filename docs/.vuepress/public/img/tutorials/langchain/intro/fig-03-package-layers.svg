@@ -71,13 +71,13 @@
   <rect x="650" y="500" width="402" height="252" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
   <text x="672" y="536" font-size="20" font-weight="700" fill="#0F172A">导入报错：先看类住在哪个包</text>
 
-  <text x="674" y="576" font-size="16" fill="#93C5FD">↓</text>
+  <text x="674" y="576" font-size="16" fill="#2563EB">↓</text>
   <text x="692" y="574" font-size="16" fill="#334155">① cannot import name 'X'</text>
-  <text x="674" y="612" font-size="16" fill="#93C5FD">↓</text>
+  <text x="674" y="612" font-size="16" fill="#2563EB">↓</text>
   <text x="692" y="610" font-size="16" fill="#334155">② 在官方 API 参考里搜 X</text>
-  <text x="674" y="648" font-size="16" fill="#93C5FD">↓</text>
+  <text x="674" y="648" font-size="16" fill="#2563EB">↓</text>
   <text x="692" y="646" font-size="16" fill="#334155">③ 排除 core → langchain → provider</text>
-  <text x="674" y="684" font-size="16" fill="#93C5FD">↓</text>
+  <text x="674" y="684" font-size="16" fill="#2563EB">↓</text>
   <text x="692" y="682" font-size="16" fill="#334155">④ 补装包或改路径，别改逻辑</text>
 
   <text x="672" y="722" font-size="16" fill="#9A3412">多数情况不是代码写错，而是装错了包。</text>
