@@ -17,7 +17,7 @@
   <text x="230" y="214" font-size="16" fill="#1E3A8A">内部标识，与执行顺序无关</text>
 
   <text x="70" y="238" font-size="16" font-weight="700" fill="#1D4ED8">name</text>
-  <text x="230" y="238" font-size="16" font-weight="700" fill="#EA580C">图内唯一标识；connections 用它做键</text>
+  <text x="230" y="238" font-size="16" font-weight="700" fill="#C2410C">图内唯一标识；connections 用它做键</text>
 
   <text x="70" y="262" font-size="16" font-weight="700" fill="#1D4ED8">type</text>
   <text x="230" y="262" font-size="16" fill="#1E3A8A">决定加载哪个实现，如 n8n-nodes-base.if</text>
@@ -40,21 +40,21 @@
   <text x="48" y="478" font-size="20" font-weight="600" fill="#065F46">② connections — 连接表：三层数组（源名 → 输出槽 → 目标列表）</text>
 
   <rect x="48" y="500" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="70" y="538" font-size="17" font-weight="700" fill="#059669">第 1 层</text>
+  <text x="70" y="538" font-size="17" font-weight="700" fill="#047857">第 1 层</text>
   <text x="180" y="538" font-size="17" font-weight="700" fill="#065F46">connections["Webhook"]</text>
   <text x="520" y="538" font-size="16" fill="#065F46">键 = 源节点名；改名必须同步</text>
 
   <line x1="90" y1="564" x2="90" y2="576" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
 
   <rect x="48" y="580" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="70" y="618" font-size="17" font-weight="700" fill="#059669">第 2 层</text>
+  <text x="70" y="618" font-size="17" font-weight="700" fill="#047857">第 2 层</text>
   <text x="180" y="618" font-size="17" font-weight="700" fill="#065F46">"main": [ 0, 1 ]</text>
   <text x="520" y="618" font-size="16" fill="#065F46">下标 = 源节点输出槽；IF 的 0 = true、1 = false</text>
 
   <line x1="90" y1="644" x2="90" y2="656" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
 
   <rect x="48" y="660" width="1024" height="64" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="70" y="698" font-size="17" font-weight="700" fill="#059669">第 3 层</text>
+  <text x="70" y="698" font-size="17" font-weight="700" fill="#047857">第 3 层</text>
   <text x="180" y="698" font-size="17" font-weight="700" fill="#065F46">[ { node:"IF", index:0 }, ... ]</text>
   <text x="520" y="698" font-size="16" fill="#065F46">元素 = 目标列表；同槽接多个节点即扇出</text>
 

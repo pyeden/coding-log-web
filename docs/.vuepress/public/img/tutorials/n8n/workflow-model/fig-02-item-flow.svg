@@ -32,25 +32,25 @@
   <text x="432" y="244" font-size="16" fill="#065F46">条件：amount > 100</text>
   <text x="432" y="272" font-size="16" fill="#065F46">逐个 item 判断</text>
 
-  <!-- branch arrows -->
-  <line x1="620" y1="205" x2="758" y2="172" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
-  <line x1="620" y1="275" x2="758" y2="388" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
-  <text x="624" y="200" font-size="16" font-weight="700" fill="#059669">槽 0</text>
-  <text x="624" y="296" font-size="16" font-weight="700" fill="#EA580C">槽 1</text>
-  <text x="660" y="176" font-size="16" fill="#059669">true · 2 个 item</text>
-  <text x="650" y="342" font-size="16" fill="#EA580C">false · 1 个 item</text>
+  <!-- branch arrows：水平引出，标签放线上方留白，避免线穿字 -->
+  <line x1="620" y1="205" x2="800" y2="205" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <line x1="620" y1="275" x2="800" y2="275" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+  <text x="626" y="194" font-size="16" font-weight="700" fill="#047857">槽 0</text>
+  <text x="668" y="194" font-size="16" fill="#047857">true · 2 个 item</text>
+  <text x="626" y="264" font-size="16" font-weight="700" fill="#C2410C">槽 1</text>
+  <text x="668" y="264" font-size="16" fill="#C2410C">false · 1 个 item</text>
 
   <!-- paid branch -->
-  <rect x="760" y="120" width="220" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="782" y="156" font-size="20" font-weight="700" fill="#065F46">已支付分支</text>
-  <text x="782" y="184" font-size="16" fill="#065F46">槽 0 · true</text>
-  <text x="782" y="212" font-size="16" fill="#065F46">收到 2 个 item</text>
+  <rect x="800" y="120" width="220" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="822" y="156" font-size="20" font-weight="700" fill="#065F46">已支付分支</text>
+  <text x="822" y="184" font-size="16" fill="#065F46">槽 0 · true</text>
+  <text x="822" y="212" font-size="16" fill="#065F46">收到 2 个 item</text>
 
   <!-- unpaid branch -->
-  <rect x="760" y="330" width="220" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="782" y="366" font-size="20" font-weight="700" fill="#9A3412">未支付分支</text>
-  <text x="782" y="394" font-size="16" fill="#9A3412">槽 1 · false</text>
-  <text x="782" y="422" font-size="16" fill="#9A3412">收到 1 个 item</text>
+  <rect x="800" y="260" width="220" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="822" y="296" font-size="20" font-weight="700" fill="#9A3412">未支付分支</text>
+  <text x="822" y="324" font-size="16" fill="#9A3412">槽 1 · false</text>
+  <text x="822" y="352" font-size="16" fill="#9A3412">收到 1 个 item</text>
 
   <!-- filter strip -->
   <text x="48" y="548" font-size="20" font-weight="600" fill="#475569">节点可以改变 item 数量：过滤 / 拆分 / 聚合</text>
