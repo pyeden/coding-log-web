@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 580" width="1150" height="580" role="img" aria-label="StateGraph 编译流水线：构造声明 State 节点与边，compile 校验入口可达性与 checkpointer，产出结构冻结的 CompiledStateGraph，支持 invoke 与 get_state">
+  <title>StateGraph 从构造、编译到可执行产物的流水线</title>
+  <desc>三段式：构造阶段只声明 State、节点与边；compile 校验入口、边指向的节点与可达性并绑定 checkpointer；产物 CompiledStateGraph 可 invoke、stream、get_state，但结构已冻结，改结构必须重新 compile。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1150" height="580" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="27" font-weight="700" fill="#0F172A">compile()：把声明校验并冻结成可执行图</text>
+  <text x="48" y="84" font-size="16" fill="#475569">构造只收集声明，编译才校验与打包；产物能 invoke，但不能再改结构</text>
+
+  <!-- stage 1 -->
+  <rect x="48" y="130" width="300" height="260" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="48" y="130" width="300" height="48" rx="14" fill="#2563EB"/>
+  <text x="198" y="162" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">① 构造 StateGraph</text>
+  <text x="72" y="212" font-size="17" fill="#1E3A8A" class="mono">StateGraph(State)</text>
+  <text x="72" y="246" font-size="16" fill="#1E3A8A">• 定义 State schema</text>
+  <text x="72" y="278" font-size="16" fill="#1E3A8A">• add_node 注册节点</text>
+  <text x="72" y="310" font-size="16" fill="#1E3A8A">• add_edge 连边</text>
+  <text x="72" y="342" font-size="16" fill="#1E3A8A">• 只收集声明，不执行</text>
+  <text x="72" y="374" font-size="16" fill="#475569">此时 builder 仍可修改</text>
+
+  <!-- arrow 1 -->
+  <path d="M356,260 L376,260" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <text x="336" y="244" font-size="16" fill="#475569">声明</text>
+
+  <!-- stage 2 -->
+  <rect x="384" y="130" width="380" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="384" y="130" width="380" height="48" rx="14" fill="#EA580C"/>
+  <text x="574" y="162" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">② compile() 校验与打包</text>
+  <text x="408" y="210" font-size="16" fill="#7C2D12">✓ 入口：START 至少一条出边</text>
+  <text x="408" y="242" font-size="16" fill="#7C2D12">✓ 边指向的节点必须存在</text>
+  <text x="408" y="274" font-size="16" fill="#7C2D12">✓ 可达性检查（以官方文档为准）</text>
+  <text x="408" y="306" font-size="16" fill="#7C2D12">✓ 绑定 checkpointer / interrupt</text>
+  <text x="408" y="338" font-size="16" fill="#7C2D12">✓ 打包成运行时计划</text>
+  <text x="408" y="372" font-size="16" fill="#475569">失败时抛 ValueError</text>
+
+  <!-- arrow 2 -->
+  <path d="M772,260 L792,260" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+
+  <!-- stage 3 -->
+  <rect x="800" y="130" width="302" height="260" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <rect x="800" y="130" width="302" height="48" rx="14" fill="#059669"/>
+  <text x="951" y="162" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">③ 可执行产物</text>
+  <text x="824" y="210" font-size="17" font-weight="700" fill="#065F46" class="mono">CompiledStateGraph</text>
+  <text x="824" y="246" font-size="16" fill="#064E3B">• invoke / stream</text>
+  <text x="824" y="278" font-size="16" fill="#064E3B">• get_state / get_state_history</text>
+  <text x="824" y="310" font-size="16" fill="#064E3B">• 带 checkpointer 才能读状态</text>
+  <text x="824" y="342" font-size="16" fill="#064E3B">• 结构已冻结</text>
+  <text x="824" y="374" font-size="16" fill="#475569">直接投喂给运行时</text>
+
+  <!-- warning -->
+  <rect x="48" y="424" width="1054" height="104" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="456" font-size="20" font-weight="700" fill="#9A3412">编译后不能再改结构</text>
+  <text x="72" y="486" font-size="16" fill="#7C2D12" class="mono">graph.add_node(...) → AttributeError: &#39;CompiledStateGraph&#39; object has no attribute &#39;add_node&#39;</text>
+  <text x="72" y="514" font-size="16" fill="#7C2D12">要改结构：回到 builder 增删节点与边，然后重新 compile() 得到一个新产品。</text>
+
+  <!-- legend -->
+  <rect x="48" y="552" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="567" font-size="16" fill="#475569">蓝色 = 声明 / 核心 API</text>
+  <rect x="300" y="552" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="328" y="567" font-size="16" fill="#475569">橙色 = 编译期校验</text>
+  <rect x="540" y="552" width="18" height="18" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="568" y="567" font-size="16" fill="#475569">绿色 = 运行时产物</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+</svg>

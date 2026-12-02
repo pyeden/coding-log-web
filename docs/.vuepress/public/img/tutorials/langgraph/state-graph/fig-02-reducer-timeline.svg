@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img" aria-label="超步内并行写入的时间线：left 与 right 读同一快照，超步末由 reducer 合并；无 reducer 会报错，后写覆盖会丢更新，追加 reducer 保留两条">
+  <title>超步内并行写 docs：合并时机与 lost update</title>
+  <desc>START 在同一超步分发到 left 与 right 两个节点，两者读取同一份 docs 快照并在超步末合并。三种结果：无 reducer 抛 InvalidUpdateError；last-write-wins 只剩 R；追加 reducer 保留 L 与 R。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1100" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="27" font-weight="700" fill="#0F172A">同一超步内两个节点写 docs：合并发生在超步末</text>
+  <text x="48" y="84" font-size="16" fill="#475569">left 与 right 并行执行，读取同一份快照；节点内部不会合并，返回值只是补丁</text>
+
+  <!-- START -->
+  <rect x="490" y="112" width="120" height="44" rx="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="550" y="140" font-size="18" font-weight="700" text-anchor="middle" fill="#1D4ED8">START</text>
+
+  <!-- superstep -->
+  <rect x="120" y="170" width="860" height="230" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="144" y="198" font-size="17" font-weight="600" fill="#475569">超步 N（并行执行）</text>
+
+  <!-- left node -->
+  <rect x="190" y="220" width="310" height="110" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="214" y="254" font-size="19" font-weight="700" fill="#1D4ED8" class="mono">left(state)</text>
+  <text x="214" y="286" font-size="16" fill="#1E3A8A" class="mono">return {"docs": ["L"]}</text>
+  <text x="214" y="312" font-size="16" fill="#475569">读取快照 docs = []</text>
+
+  <!-- right node -->
+  <rect x="600" y="220" width="310" height="110" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="624" y="254" font-size="19" font-weight="700" fill="#1D4ED8" class="mono">right(state)</text>
+  <text x="624" y="286" font-size="16" fill="#1E3A8A" class="mono">return {"docs": ["R"]}</text>
+  <text x="624" y="312" font-size="16" fill="#475569">读取快照 docs = []</text>
+
+  <!-- arrows start to nodes -->
+  <path d="M520,156 L360,216" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <path d="M580,156 L740,216" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <text x="430" y="384" font-size="16" fill="#475569">同一超步：两个节点都基于旧快照计算，谁也不知道对方写了什么</text>
+
+  <!-- merge box -->
+  <rect x="370" y="430" width="360" height="92" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="550" y="462" font-size="18" font-weight="700" text-anchor="middle" fill="#1D4ED8">超步末：按字段 reducer 合并</text>
+  <text x="550" y="490" font-size="16" text-anchor="middle" fill="#1E3A8A">发生在所有节点返回之后</text>
+  <text x="550" y="512" font-size="16" text-anchor="middle" fill="#475569">顺序：先收到的写入先合并</text>
+  <path d="M360,334 L470,424" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+  <path d="M740,334 L630,424" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <!-- outcome panels -->
+  <rect x="48" y="550" width="320" height="190" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="70" y="584" font-size="19" font-weight="700" fill="#9A3412">① 无 reducer</text>
+  <text x="70" y="614" font-size="16" fill="#7C2D12">并行写同一字段 → 报错：</text>
+  <text x="70" y="642" font-size="16" fill="#7C2D12" class="mono">InvalidUpdateError</text>
+  <text x="70" y="668" font-size="16" fill="#7C2D12">Can receive only one value</text>
+  <text x="70" y="694" font-size="16" fill="#7C2D12">per step. Use an Annotated key.</text>
+  <text x="70" y="722" font-size="16" font-weight="600" fill="#9A3412">→ 直接拒绝，而不是静默丢</text>
+
+  <rect x="390" y="550" width="320" height="190" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="412" y="584" font-size="19" font-weight="700" fill="#9A3412">② 后写覆盖 reducer</text>
+  <text x="412" y="612" font-size="16" fill="#7C2D12" class="mono">lambda old, new: new</text>
+  <text x="412" y="642" font-size="16" fill="#7C2D12">合并结果 docs = [&#39;R&#39;]</text>
+  <text x="412" y="668" font-size="16" fill="#7C2D12">left 的 L 被覆盖 → lost update</text>
+  <rect x="412" y="686" width="96" height="26" rx="13" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="460" y="704" font-size="16" text-anchor="middle" fill="#9A3412">静默丢数据</text>
+  <text x="412" y="730" font-size="16" fill="#475569">最难排查：不报错，结果偏少</text>
+
+  <rect x="732" y="550" width="320" height="190" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="754" y="584" font-size="19" font-weight="700" fill="#065F46">③ 追加 reducer</text>
+  <text x="754" y="612" font-size="16" fill="#064E3B" class="mono">lambda old, new: old + new</text>
+  <text x="754" y="642" font-size="16" fill="#064E3B">合并结果 docs = [&#39;L&#39;, &#39;R&#39;]</text>
+  <text x="754" y="668" font-size="16" fill="#064E3B">两条都保留</text>
+  <text x="754" y="702" font-size="16" font-weight="600" fill="#065F46">并行累加的正确写法</text>
+  <text x="754" y="730" font-size="16" fill="#475569">去重需求换成 merge_unique</text>
+
+  <text x="48" y="768" font-size="16" fill="#475569">实测日志显示：left、right 都返回后，reducer 才开始依次收到 (&#39;L&#39;,) 与 (&#39;R&#39;)——合并点确实在超步末。</text>
+
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+</svg>

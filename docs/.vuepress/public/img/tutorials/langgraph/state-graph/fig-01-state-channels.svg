@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-label="状态 schema 与 channel 语义图：question 和 attempts 使用默认覆盖通道，messages 使用 add_messages 追加并按 id 替换，docs 使用 merge_unique 追加去重">
+  <title>状态 schema 的字段与 channel / reducer 语义</title>
+  <desc>左侧是 ResearchState 的四个字段，右侧分别说明覆盖语义、add_messages 专用 reducer、merge_unique 自定义 reducer 的合并行为。橙色表示覆盖，蓝色表示专用 reducer，绿色表示自定义追加去重。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1100" height="660" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="27" font-weight="700" fill="#0F172A">状态 schema = 一组带合并规则的通道</text>
+  <text x="48" y="84" font-size="16" fill="#475569">字段类型决定数据结构，Annotated 的 reducer 决定多次写入如何合并</text>
+
+  <!-- left schema card -->
+  <rect x="48" y="116" width="400" height="460" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="152" font-size="20" font-weight="700" fill="#0F172A">ResearchState（TypedDict）</text>
+  <line x1="48" y1="168" x2="448" y2="168" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- row 1 -->
+  <rect x="64" y="182" width="368" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="208" font-size="17" fill="#0F172A" class="mono">question: str</text>
+  <rect x="350" y="190" width="66" height="26" rx="13" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="383" y="208" font-size="16" text-anchor="middle" fill="#9A3412">覆盖</text>
+  <text x="80" y="234" font-size="16" fill="#475569">当前问题：新值替换旧值</text>
+
+  <!-- row 2 -->
+  <rect x="64" y="254" width="368" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="280" font-size="17" fill="#0F172A" class="mono">attempts: int</text>
+  <rect x="350" y="262" width="66" height="26" rx="13" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="383" y="280" font-size="16" text-anchor="middle" fill="#9A3412">覆盖</text>
+  <text x="80" y="306" font-size="16" fill="#475569">计数器：并行 +1 会互相覆盖</text>
+
+  <!-- row 3 -->
+  <rect x="64" y="326" width="368" height="100" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="352" font-size="17" fill="#0F172A" class="mono">messages:</text>
+  <text x="80" y="376" font-size="16" fill="#0F172A" class="mono">  Annotated[list, add_messages]</text>
+  <rect x="310" y="336" width="108" height="26" rx="13" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="364" y="354" font-size="16" text-anchor="middle" fill="#1D4ED8">专用 reducer</text>
+  <text x="80" y="408" font-size="16" fill="#475569">消息：追加新消息，同 id 替换旧消息</text>
+
+  <!-- row 4 -->
+  <rect x="64" y="434" width="368" height="118" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="80" y="460" font-size="17" fill="#0F172A" class="mono">docs:</text>
+  <text x="80" y="484" font-size="16" fill="#0F172A" class="mono">  Annotated[list[str], merge_unique]</text>
+  <rect x="326" y="444" width="92" height="26" rx="13" fill="#ECFDF5" stroke="#059669"/>
+  <text x="372" y="462" font-size="16" text-anchor="middle" fill="#065F46">自定义 reducer</text>
+  <text x="80" y="516" font-size="16" fill="#475569">检索结果：追加，并按内容去重</text>
+  <text x="80" y="538" font-size="16" fill="#475569">返回值必须是新列表</text>
+
+  <!-- card A -->
+  <rect x="500" y="116" width="552" height="132" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="522" y="150" font-size="21" font-weight="700" fill="#9A3412">覆盖语义（LastValue）</text>
+  <text x="522" y="184" font-size="16" fill="#7C2D12">question / attempts：新值直接替换旧值</text>
+  <text x="522" y="212" font-size="16" fill="#7C2D12">同一超步多个写入 → InvalidUpdateError</text>
+  <line x1="450" y1="214" x2="494" y2="184" stroke="#EA580C" stroke-width="2" marker-end="url(#m-orange)"/>
+
+  <!-- card B -->
+  <rect x="500" y="270" width="552" height="150" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="522" y="304" font-size="21" font-weight="700" fill="#1D4ED8">add_messages（消息专用）</text>
+  <text x="522" y="336" font-size="16" fill="#1E3A8A">新消息 → 追加到末尾</text>
+  <text x="522" y="362" font-size="16" fill="#1E3A8A">同 id 的消息 → 原位置替换，而不是再追加</text>
+  <text x="522" y="394" font-size="16" fill="#1E3A8A" class="mono">旧 [h1, a1] + a1&#39; → [h1, a1&#39;]</text>
+  <line x1="450" y1="378" x2="494" y2="350" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
+
+  <!-- card C -->
+  <rect x="500" y="442" width="552" height="134" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="522" y="476" font-size="21" font-weight="700" fill="#065F46">merge_unique（自定义）</text>
+  <text x="522" y="508" font-size="16" fill="#064E3B">old + new 顺序合并，已存在的元素跳过</text>
+  <text x="522" y="534" font-size="16" fill="#064E3B">纯函数：返回新列表，不原地修改入参</text>
+  <text x="522" y="562" font-size="16" fill="#064E3B" class="mono">['a','b'] + ['b','c'] → ['a','b','c']</text>
+  <line x1="450" y1="494" x2="494" y2="476" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+
+  <!-- legend -->
+  <rect x="48" y="602" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="76" y="617" font-size="16" fill="#475569">橙色 = 默认覆盖通道</text>
+  <rect x="290" y="602" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="318" y="617" font-size="16" fill="#475569">蓝色 = 专用 reducer</text>
+  <rect x="520" y="602" width="18" height="18" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="548" y="617" font-size="16" fill="#475569">绿色 = 自定义追加 / 去重 reducer</text>
+  <text x="48" y="644" font-size="16" fill="#475569">一个字段只有一种语义：单值用覆盖，累积用追加，需要替换或去重才上专用 reducer。</text>
+
+  <defs>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+</svg>
