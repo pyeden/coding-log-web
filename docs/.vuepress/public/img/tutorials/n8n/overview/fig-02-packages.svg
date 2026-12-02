@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="n8n 仓库的五个包：n8n-workflow 在最底层被所有包依赖，n8n-core 依赖它，n8n-nodes-base 与 n8n CLI 依赖 core，n8n-editor-ui 仅依赖 workflow 的类型，每个包标出职责与什么时候碰它，箭头指向被依赖的包" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <title>图 2 n8n 五个包与依赖方向</title>
+  <rect x="0" y="0" width="1120" height="840" fill="#FFFFFF"/>
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#475569">五个包：职责 · 依赖方向 · 「什么时候碰它」</text>
+  <line x1="30" y1="70" x2="70" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="78" y="75" font-size="16" fill="#475569">依赖方向（指向被依赖的包）</text>
+  <rect x="470" y="58" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="494" y="73" font-size="16" fill="#475569">前端</text>
+  <rect x="560" y="58" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="584" y="73" font-size="16" fill="#475569">引擎</text>
+  <rect x="650" y="58" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="674" y="73" font-size="16" fill="#475569">库 / 节点</text>
+  <rect x="780" y="58" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="804" y="73" font-size="16" fill="#475569">入口</text>
+
+  <rect x="380" y="110" width="280" height="150" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="380" y="110" width="280" height="56" rx="12" fill="#2563EB"/>
+  <rect x="380" y="142" width="280" height="24" fill="#2563EB"/>
+  <text x="400" y="148" font-size="18" font-weight="700" fill="#FFFFFF">n8n-editor-ui</text>
+  <text x="400" y="196" font-size="16" font-weight="700" fill="#2563EB">前端编辑器（Vue）</text>
+  <text x="400" y="224" font-size="16" fill="#475569">职责：画布 · 参数面板 · 预览</text>
+  <text x="400" y="252" font-size="16" fill="#475569">碰它：改界面 · 排查前端</text>
+
+  <rect x="720" y="110" width="360" height="150" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="720" y="110" width="360" height="56" rx="12" fill="#059669"/>
+  <rect x="720" y="142" width="360" height="24" fill="#059669"/>
+  <text x="740" y="148" font-size="18" font-weight="700" fill="#FFFFFF">n8n-nodes-base</text>
+  <text x="740" y="196" font-size="16" font-weight="700" fill="#059669">内置节点</text>
+  <text x="740" y="224" font-size="16" fill="#475569">职责：HTTP · Webhook · Code · 集成</text>
+  <text x="740" y="252" font-size="16" fill="#475569">碰它：查内置节点发了什么请求</text>
+
+  <rect x="40" y="360" width="280" height="180" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="360" width="280" height="56" rx="12" fill="#059669"/>
+  <rect x="40" y="392" width="280" height="24" fill="#059669"/>
+  <text x="60" y="398" font-size="18" font-weight="700" fill="#FFFFFF">n8n-workflow</text>
+  <text x="60" y="446" font-size="16" font-weight="700" fill="#059669">类型 · 表达式</text>
+  <text x="60" y="474" font-size="16" fill="#475569">职责：数据结构 · 节点接口</text>
+  <text x="60" y="502" font-size="16" fill="#475569">碰它：写自定义节点 import 接口</text>
+  <text x="60" y="530" font-size="16" font-weight="700" fill="#EA580C">最底层：被所有包依赖</text>
+
+  <rect x="380" y="360" width="280" height="180" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="380" y="360" width="280" height="56" rx="12" fill="#EA580C"/>
+  <rect x="380" y="392" width="280" height="24" fill="#EA580C"/>
+  <text x="400" y="398" font-size="18" font-weight="700" fill="#FFFFFF">n8n-core</text>
+  <text x="400" y="446" font-size="16" font-weight="700" fill="#EA580C">引擎 · 节点加载</text>
+  <text x="400" y="474" font-size="16" fill="#475569">职责：凭据解密 · 二进制数据</text>
+  <text x="400" y="502" font-size="16" fill="#475569">碰它：执行停住 · 凭据解不开</text>
+
+  <rect x="720" y="380" width="360" height="150" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <rect x="720" y="380" width="360" height="56" rx="12" fill="#475569"/>
+  <rect x="720" y="412" width="360" height="24" fill="#475569"/>
+  <text x="740" y="418" font-size="18" font-weight="700" fill="#FFFFFF">n8n（CLI）</text>
+  <text x="740" y="466" font-size="16" font-weight="700" fill="#475569">启动 · 配置 · 迁移</text>
+  <text x="740" y="494" font-size="16" fill="#475569">职责：启动入口 · 命令 · 配置装载</text>
+  <text x="740" y="522" font-size="16" fill="#475569">碰它：部署 · 导出导入 · 跑迁移</text>
+
+  <line x1="380" y1="450" x2="322" y2="450" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="348" y="443" font-size="16" fill="#475569" text-anchor="middle">依赖</text>
+
+  <line x1="380" y1="260" x2="322" y2="400" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="351" y="318" font-size="16" fill="#475569" text-anchor="middle">仅依赖类型</text>
+
+  <line x1="720" y1="252" x2="682" y2="356" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="720" y="300" font-size="16" fill="#475569">依赖</text>
+
+  <line x1="720" y1="455" x2="662" y2="455" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="690" y="447" font-size="16" fill="#475569" text-anchor="middle">依赖</text>
+
+  <rect x="40" y="580" width="1040" height="150" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="60" y="614" font-size="17" font-weight="700" fill="#475569">依赖方向与排障口诀</text>
+  <text x="60" y="646" font-size="16" fill="#475569">所有箭头最终指向 n8n-workflow（最底层）；n8n-nodes-base、n8n（CLI）经 n8n-core 间接依赖它。</text>
+  <text x="60" y="676" font-size="16" fill="#475569">n8n-editor-ui 是唯一前端包，只通过共享类型（n8n-workflow）与后端发生关系，不依赖引擎。</text>
+  <text x="60" y="706" font-size="16" fill="#475569">排障：界面 → editor-ui；执行 → core；节点行为 → nodes-base；启动/迁移 → CLI；类型/接口 → workflow。</text>
+</svg>

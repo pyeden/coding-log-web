@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="工作流定义（workflow JSON，含节点、连接、typeVersion、凭据引用、settings、static data）与执行运行时（execution，装载进内存的快照、状态机、item 流、错误重试）对比，中间标注执行时装载为快照、改定义不影响已开始执行，底部三个注记 typeVersion 语义迁移、credential 换密钥即失效、static data 适合游标与去重键" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <title>图 3 定义 vs 运行时</title>
+  <rect x="0" y="0" width="1120" height="860" fill="#FFFFFF"/>
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#475569">定义 vs 运行时：为什么改画布救不了正在跑的那次</text>
+  <text x="30" y="74" font-size="16" fill="#475569">左边是「图纸」，右边是「施工记录」，两者存在不同的地方。</text>
+
+  <rect x="50" y="110" width="380" height="320" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="50" y="110" width="380" height="56" rx="12" fill="#2563EB"/>
+  <rect x="50" y="142" width="380" height="24" fill="#2563EB"/>
+  <text x="70" y="148" font-size="20" font-weight="700" fill="#FFFFFF">工作流定义</text>
+  <text x="70" y="196" font-size="16" fill="#475569">· 节点：type + typeVersion + 参数</text>
+  <text x="70" y="224" font-size="16" fill="#475569">· 连接表 connections（分支 / 并行）</text>
+  <text x="70" y="252" font-size="16" fill="#475569">· settings（执行顺序等）</text>
+  <text x="70" y="280" font-size="16" fill="#475569">· 凭据引用：类型 + id + 名称</text>
+  <text x="70" y="308" font-size="16" fill="#475569">· static data（小状态）</text>
+  <text x="70" y="336" font-size="16" fill="#475569">· 存在数据库，可导出 / 导入</text>
+
+  <rect x="690" y="110" width="380" height="320" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="690" y="110" width="380" height="56" rx="12" fill="#EA580C"/>
+  <rect x="690" y="142" width="380" height="24" fill="#EA580C"/>
+  <text x="710" y="148" font-size="20" font-weight="700" fill="#FFFFFF">执行运行时</text>
+  <text x="710" y="196" font-size="16" fill="#475569">· 开始执行时把定义装载进内存</text>
+  <text x="710" y="224" font-size="16" fill="#475569">· 状态机：新建 → 运行中 → 成功/失败…</text>
+  <text x="710" y="252" font-size="16" fill="#475569">· item 流在节点间传递</text>
+  <text x="710" y="280" font-size="16" fill="#475569">· 错误与重试在此发生</text>
+  <text x="710" y="308" font-size="16" fill="#475569">· 写执行记录到数据库</text>
+  <text x="710" y="336" font-size="16" fill="#475569">· 可单独查询 / 裁剪 / 重跑</text>
+
+  <line x1="430" y1="200" x2="690" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="560" y="190" font-size="16" fill="#475569" text-anchor="middle">执行时装载为快照</text>
+
+  <rect x="440" y="290" width="240" height="80" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="560" y="322" font-size="17" font-weight="700" fill="#EA580C" text-anchor="middle">改定义不影响</text>
+  <text x="560" y="348" font-size="17" font-weight="700" fill="#EA580C" text-anchor="middle">已开始的执行</text>
+
+  <rect x="50" y="470" width="320" height="220" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="50" y="470" width="320" height="56" rx="12" fill="#2563EB"/>
+  <rect x="50" y="502" width="320" height="24" fill="#2563EB"/>
+  <text x="70" y="508" font-size="18" font-weight="700" fill="#FFFFFF">typeVersion</text>
+  <text x="70" y="566" font-size="16" font-weight="700" fill="#2563EB">节点参数定义的版本号</text>
+  <text x="70" y="596" font-size="16" fill="#475569">升级节点版本 = 语义迁移，</text>
+  <text x="70" y="624" font-size="16" fill="#475569">参数结构可能变，需重核参数。</text>
+  <text x="70" y="652" font-size="16" fill="#475569">小版本升级后最常见故障源。</text>
+
+  <rect x="400" y="470" width="320" height="220" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="400" y="470" width="320" height="56" rx="12" fill="#EA580C"/>
+  <rect x="400" y="502" width="320" height="24" fill="#EA580C"/>
+  <text x="420" y="508" font-size="18" font-weight="700" fill="#FFFFFF">credential</text>
+  <text x="420" y="566" font-size="16" font-weight="700" fill="#EA580C">按类型加密存储</text>
+  <text x="420" y="596" font-size="16" fill="#475569">与工作流解耦，</text>
+  <text x="420" y="624" font-size="16" fill="#475569">换加密密钥即全部失效。</text>
+  <text x="420" y="652" font-size="16" fill="#475569">密文永不进导出文件。</text>
+
+  <rect x="750" y="470" width="320" height="220" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="750" y="470" width="320" height="56" rx="12" fill="#059669"/>
+  <rect x="750" y="502" width="320" height="24" fill="#059669"/>
+  <text x="770" y="508" font-size="18" font-weight="700" fill="#FFFFFF">static data</text>
+  <text x="770" y="566" font-size="16" font-weight="700" fill="#059669">工作流级的小型状态</text>
+  <text x="770" y="596" font-size="16" fill="#475569">适合存游标 / 去重键，</text>
+  <text x="770" y="624" font-size="16" fill="#475569">跨执行保留，写在数据库里。</text>
+  <text x="770" y="652" font-size="16" fill="#475569">不适合存大对象。</text>
+
+  <rect x="50" y="720" width="1020" height="120" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="70" y="754" font-size="17" font-weight="700" fill="#475569">一句话：定义是「图纸」，执行是「施工记录」</text>
+  <text x="70" y="786" font-size="16" fill="#475569">执行开始时把定义装载进内存，之后改画布只影响下一次运行；线上出问题改参数，救不回正在跑的那次。</text>
+  <text x="70" y="816" font-size="16" fill="#475569">三个注记都是「状态在定义之外」的例子：版本号、密钥、小状态各有自己的迁移规则。</text>
+</svg>
