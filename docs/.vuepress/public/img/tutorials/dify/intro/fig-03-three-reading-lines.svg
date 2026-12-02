@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 870" width="1120" height="870" role="img" aria-label="三条阅读线：请求流、状态、扩展边界，各自关注的问题、对应章节与代码目录；下方用昨天答得好今天变差和工具偶发超时两个故障，映射到三条线各自的核对假设">
+  <title>三条阅读线与两个故障的映射</title>
+  <desc>请求流看一条消息从哪个入口进来、经过哪些层、怎么流式返回，对应第 02、03 章与 api/controllers；状态看会话、消息、变量、索引、任务状态存在哪里，对应第 02、03、04、06 章与 api/models、api/repositories；扩展边界看模型、工具、插件怎么挂进来、失败如何隔离，对应第 05、06 章与 api/extensions、core/plugin。底部把「昨天答得好今天变差」和「工具偶发超时」拆成三条线各自可验证的假设。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="870" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">三条阅读线：请求流、状态、扩展边界</text>
+  <text x="40" y="82" font-size="16" fill="#475569">同一个故障，三条线各给一个可验证假设；三条线的交汇处，就是最容易出问题的地方</text>
+
+  <g>
+    <rect x="40" y="120" width="1040" height="130" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="40" y="120" width="9" height="130" rx="4" fill="#2563EB"/>
+    <circle cx="82" cy="162" r="18" fill="#2563EB"/>
+    <text x="82" y="168" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="114" y="170" font-size="22" font-weight="700" fill="#1D4ED8">请求流</text>
+    <text x="114" y="204" font-size="16" fill="#334155">从哪个入口进来、经过哪些层、怎么流式返回</text>
+    <text x="114" y="232" font-size="16" fill="#475569">先回答「它是怎么跑起来的」</text>
+    <rect x="700" y="144" width="130" height="34" rx="17" fill="#EFF6FF"/>
+    <text x="765" y="166" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">章节 02 · 03</text>
+    <line x1="836" y1="161" x2="848" y2="161" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue-small)"/>
+    <rect x="856" y="144" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="966" y="166" font-size="16" fill="#1D4ED8" text-anchor="middle">api/controllers/</text>
+  </g>
+
+  <g>
+    <rect x="40" y="270" width="1040" height="130" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="40" y="270" width="9" height="130" rx="4" fill="#059669"/>
+    <circle cx="82" cy="312" r="18" fill="#059669"/>
+    <text x="82" y="318" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="114" y="320" font-size="22" font-weight="700" fill="#065F46">状态</text>
+    <text x="114" y="354" font-size="16" fill="#334155">会话、消息、变量、索引、任务状态存在哪，重启后剩什么</text>
+    <text x="114" y="382" font-size="16" fill="#475569">再回答「重启之后还剩下什么」</text>
+    <rect x="700" y="294" width="130" height="34" rx="17" fill="#ECFDF5"/>
+    <text x="765" y="316" font-size="16" font-weight="700" fill="#065F46" text-anchor="middle">02·03·04·06</text>
+    <line x1="836" y1="311" x2="848" y2="311" stroke="#059669" stroke-width="2" marker-end="url(#arr-green-small)"/>
+    <rect x="856" y="294" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="966" y="316" font-size="16" fill="#065F46" text-anchor="middle">models + repositories</text>
+  </g>
+
+  <g>
+    <rect x="40" y="420" width="1040" height="130" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="40" y="420" width="9" height="130" rx="4" fill="#EA580C"/>
+    <circle cx="82" cy="462" r="18" fill="#EA580C"/>
+    <text x="82" y="468" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="114" y="470" font-size="22" font-weight="700" fill="#9A3412">扩展边界</text>
+    <text x="114" y="504" font-size="16" fill="#334155">模型、工具、插件怎么挂进来，失败如何隔离</text>
+    <text x="114" y="532" font-size="16" fill="#475569">最后回答「我能不能改、改在哪里」</text>
+    <rect x="700" y="444" width="130" height="34" rx="17" fill="#FFF7ED"/>
+    <text x="765" y="466" font-size="16" font-weight="700" fill="#9A3412" text-anchor="middle">章节 05 · 06</text>
+    <line x1="836" y1="461" x2="848" y2="461" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange-small)"/>
+    <rect x="856" y="444" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#FDBA74"/>
+    <text x="966" y="466" font-size="16" fill="#9A3412" text-anchor="middle">extensions + core/plugin</text>
+  </g>
+
+  <text x="40" y="590" font-size="22" font-weight="700" fill="#0F172A">两个模糊故障，怎么被三条线拆开</text>
+
+  <rect x="40" y="612" width="502" height="212" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="62" y="646" font-size="22" font-weight="700" fill="#0F172A">「昨天答得好，今天变差」</text>
+  <circle cx="68" cy="686" r="6" fill="#2563EB"/>
+  <text x="84" y="692" font-size="16" font-weight="700" fill="#1D4ED8">请求流</text>
+  <text x="152" y="692" font-size="16" fill="#334155">是否命中不同应用版本或草稿？</text>
+  <circle cx="68" cy="726" r="6" fill="#059669"/>
+  <text x="84" y="732" font-size="16" font-weight="700" fill="#065F46">状态</text>
+  <text x="152" y="732" font-size="16" fill="#334155">索引是否还在构建、召回旧分段？</text>
+  <circle cx="68" cy="766" r="6" fill="#EA580C"/>
+  <text x="84" y="772" font-size="16" font-weight="700" fill="#9A3412">扩展</text>
+  <text x="152" y="772" font-size="16" fill="#334155">embedding 插件升级，向量维度变了吗？</text>
+  <text x="62" y="806" font-size="16" fill="#64748B">别先改 prompt：三个假设都能用日志或状态核对。</text>
+
+  <rect x="578" y="612" width="502" height="212" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600" y="646" font-size="22" font-weight="700" fill="#0F172A">「工具调用偶发超时」</text>
+  <circle cx="606" cy="686" r="6" fill="#2563EB"/>
+  <text x="622" y="692" font-size="16" font-weight="700" fill="#1D4ED8">请求流</text>
+  <text x="690" y="692" font-size="16" fill="#334155">同步等待还是流式？超时落在哪一跳？</text>
+  <circle cx="606" cy="726" r="6" fill="#059669"/>
+  <text x="622" y="732" font-size="16" font-weight="700" fill="#065F46">状态</text>
+  <text x="690" y="732" font-size="16" fill="#334155">任务能否恢复，状态是否卡在运行中？</text>
+  <circle cx="606" cy="766" r="6" fill="#EA580C"/>
+  <text x="622" y="772" font-size="16" font-weight="700" fill="#9A3412">扩展</text>
+  <text x="690" y="772" font-size="16" fill="#334155">plugin_daemon、sandbox、外部 HTTP 谁超时？</text>
+  <text x="600" y="806" font-size="16" fill="#64748B">超时不是「模型慢」，先定位是哪一跳、能不能重试。</text>
+
+  <text x="40" y="855" font-size="16" fill="#475569">顺序建议：先请求流定位「哪一跳」，再状态确认「留下什么」，最后扩展边界确认「谁挂进来」。</text>
+
+  <defs>
+    <marker id="arr-blue-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-orange-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 970" width="1120" height="970" role="img" aria-label="Dify 后端分层：/console/api、/v1、/api 三个入口进入 controllers，再到 services 与共享 core，向下是 models 与 repositories，最后是 Celery、sandbox、plugin_daemon、nginx 执行组件；蓝色为控制面，绿色为执行面">
+  <title>Dify 后端分层：控制面与执行面</title>
+  <desc>三个入口按信任域分开：/console/api 面向构建者，/v1 面向外部系统，/api 面向终端用户。它们各自进入对应的 controllers，随后共用 services 与 core 能力层，状态落在 models 与 repositories，异步与隔离由 Celery、sandbox、plugin_daemon、nginx 承担。控制面与执行面在入口和部署上分开，在共享层汇合。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="970" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">Dify 后端分层：控制面与执行面</text>
+  <text x="40" y="82" font-size="16" fill="#475569">三个入口按信任域分开，向下共用 services 与 core；部署时控制面与执行面分开</text>
+
+  <rect x="700" y="64" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="724" y="78" font-size="16" fill="#475569">控制面</text>
+  <rect x="800" y="64" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="824" y="78" font-size="16" fill="#475569">执行面</text>
+  <rect x="900" y="64" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="924" y="78" font-size="16" fill="#475569">共享层</text>
+  <rect x="998" y="64" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="1022" y="78" font-size="16" fill="#475569">执行组件</text>
+
+  <rect x="60" y="120" width="300" height="104" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="154" font-size="22" font-weight="700" fill="#1D4ED8">/console/api</text>
+  <rect x="246" y="128" width="96" height="30" rx="15" fill="#2563EB"/>
+  <text x="294" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">控制面</text>
+  <text x="76" y="184" font-size="16" fill="#334155">工作台：构建 / 调试 / 配置</text>
+  <text x="76" y="210" font-size="16" fill="#334155">登录态 + 租户边界</text>
+
+  <rect x="400" y="120" width="300" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="416" y="154" font-size="22" font-weight="700" fill="#065F46">/v1</text>
+  <rect x="586" y="128" width="96" height="30" rx="15" fill="#059669"/>
+  <text x="634" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">执行面</text>
+  <text x="416" y="184" font-size="16" fill="#334155">Service API：外部系统</text>
+  <text x="416" y="210" font-size="16" fill="#334155">应用 API Key</text>
+
+  <rect x="740" y="120" width="300" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="756" y="154" font-size="22" font-weight="700" fill="#065F46">/api</text>
+  <rect x="926" y="128" width="96" height="30" rx="15" fill="#059669"/>
+  <text x="974" y="149" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">执行面</text>
+  <text x="756" y="184" font-size="16" fill="#334155">WebApp：终端用户</text>
+  <text x="756" y="210" font-size="16" fill="#334155">会话 / 可匿名访问</text>
+
+  <line x1="210" y1="224" x2="210" y2="250" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="550" y1="224" x2="550" y2="250" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="890" y1="224" x2="890" y2="250" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="60" y="252" width="980" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="284" font-size="22" font-weight="700" fill="#0F172A">controllers：Flask Blueprint，按信任域拆分</text>
+  <text x="210" y="318" font-size="17" fill="#1D4ED8" text-anchor="middle">console 控制器</text>
+  <text x="550" y="318" font-size="17" fill="#065F46" text-anchor="middle">service_api 控制器</text>
+  <text x="890" y="318" font-size="17" fill="#065F46" text-anchor="middle">web 控制器</text>
+  <text x="550" y="346" font-size="16" fill="#475569" text-anchor="middle">只做参数校验、鉴权、调用编排；不写生成逻辑</text>
+
+  <line x1="550" y1="364" x2="550" y2="392" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <rect x="60" y="394" width="980" height="80" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="426" font-size="22" font-weight="700" fill="#0F172A">services：应用 / 会话 / 数据集 / 模型 / 插件 / 账号 / 工作流</text>
+  <text x="80" y="456" font-size="16" fill="#475569">把控制器参数变成领域动作；事务边界通常落在这一层</text>
+
+  <line x1="550" y1="474" x2="550" y2="502" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <rect x="60" y="504" width="980" height="202" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="80" y="536" font-size="22" font-weight="700" fill="#0F172A">core：运行时与能力层（所有入口共享）</text>
+  <rect x="80" y="554" width="215" height="58" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="187" y="589" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">app 运行时</text>
+  <rect x="310" y="554" width="215" height="58" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="417" y="589" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">workflow</text>
+  <rect x="540" y="554" width="215" height="58" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="647" y="589" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">rag</text>
+  <rect x="770" y="554" width="215" height="58" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="877" y="589" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">model_manager</text>
+  <rect x="80" y="626" width="215" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="187" y="661" font-size="17" font-weight="700" fill="#065F46" text-anchor="middle">plugin 桥接</text>
+  <rect x="310" y="626" width="215" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="417" y="661" font-size="17" font-weight="700" fill="#065F46" text-anchor="middle">tools</text>
+  <rect x="540" y="626" width="215" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="647" y="661" font-size="17" font-weight="700" fill="#065F46" text-anchor="middle">agent</text>
+  <rect x="770" y="626" width="215" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="877" y="661" font-size="17" font-weight="700" fill="#065F46" text-anchor="middle">memory</text>
+
+  <line x1="550" y1="706" x2="550" y2="734" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <rect x="60" y="736" width="980" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="768" font-size="22" font-weight="700" fill="#0F172A">models + repositories：状态与持久化</text>
+  <text x="80" y="800" font-size="16" fill="#475569">PostgreSQL/MySQL · Redis · 向量库 · 对象存储 · 插件库</text>
+
+  <line x1="550" y1="822" x2="550" y2="850" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <rect x="60" y="852" width="230" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="175" y="890" font-size="17" font-weight="700" fill="#9A3412" text-anchor="middle">Celery worker / beat</text>
+  <rect x="310" y="852" width="230" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="425" y="890" font-size="17" font-weight="700" fill="#9A3412" text-anchor="middle">sandbox 代码执行</text>
+  <rect x="560" y="852" width="230" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="675" y="890" font-size="17" font-weight="700" fill="#9A3412" text-anchor="middle">plugin_daemon</text>
+  <rect x="810" y="852" width="230" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="925" y="890" font-size="17" font-weight="700" fill="#9A3412" text-anchor="middle">nginx 入口与静态</text>
+
+  <text x="40" y="950" font-size="16" fill="#475569">读法：先按入口分信任域，再按层定位。共享层故障影响所有入口；执行组件故障只影响某类任务。</text>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+</svg>

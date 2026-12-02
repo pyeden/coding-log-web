@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="从 demo 到可运营应用的四段缺口，以及直接调 API、编排框架、Dify 三类做法的覆盖对比与 Dify 的取舍">
+  <title>demo 到生产缺的四段，以及三类做法的覆盖对比</title>
+  <desc>上半部分从 demo 走向生产，中间四段缺口分别是入口、编排、知识能力与运营；下半部分用表格对比直接调模型 API、纯编排框架与 Dify 谁承担这四段；底部标出 Dify 用平台承担公共设施的收益与代价。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">从 demo 到可运营应用：缺的四段</text>
+  <text x="40" y="82" font-size="16" fill="#475569">模型只负责生成；入口、编排、知识能力、运营是模型外面的工程结构</text>
+
+  <rect x="40" y="104" width="190" height="44" rx="22" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="135" y="132" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">demo：单脚本 + 单调用方</text>
+
+  <line x1="238" y1="126" x2="880" y2="126" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arr-gray)"/>
+  <rect x="505" y="110" width="96" height="28" rx="14" fill="#FFFFFF"/>
+  <text x="553" y="130" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">缺的四段</text>
+
+  <rect x="892" y="104" width="190" height="44" rx="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="987" y="132" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">生产：多入口 + 可运营</text>
+
+  <g>
+    <rect x="40" y="170" width="242" height="196" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="40" y="170" width="242" height="40" rx="12" fill="#2563EB"/>
+    <rect x="40" y="198" width="242" height="12" fill="#2563EB"/>
+    <circle cx="66" cy="190" r="12" fill="#FFFFFF"/>
+    <text x="66" y="196" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">1</text>
+    <text x="90" y="197" font-size="22" font-weight="700" fill="#FFFFFF">入口</text>
+    <text x="58" y="244" font-size="16" fill="#334155">单脚本、单调用方</text>
+    <text x="58" y="276" font-size="16" fill="#334155">真实产品有三类人</text>
+    <text x="58" y="308" font-size="16" fill="#334155">草稿 / 线上两版本</text>
+    <text x="58" y="340" font-size="16" fill="#1D4ED8">三套入口与鉴权</text>
+  </g>
+
+  <g>
+    <rect x="306" y="170" width="242" height="196" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="306" y="170" width="242" height="40" rx="12" fill="#059669"/>
+    <rect x="306" y="198" width="242" height="12" fill="#059669"/>
+    <circle cx="332" cy="190" r="12" fill="#FFFFFF"/>
+    <text x="332" y="196" font-size="16" font-weight="700" fill="#065F46" text-anchor="middle">2</text>
+    <text x="356" y="197" font-size="22" font-weight="700" fill="#FFFFFF">编排</text>
+    <text x="324" y="244" font-size="16" fill="#334155">单轮问答够用</text>
+    <text x="324" y="276" font-size="16" fill="#334155">分支、循环、重试</text>
+    <text x="324" y="308" font-size="16" fill="#334155">需要图 / 变量 / 状态</text>
+    <text x="324" y="340" font-size="16" fill="#065F46">工作流 + 变量池</text>
+  </g>
+
+  <g>
+    <rect x="572" y="170" width="242" height="196" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="572" y="170" width="242" height="40" rx="12" fill="#EA580C"/>
+    <rect x="572" y="198" width="242" height="12" fill="#EA580C"/>
+    <circle cx="598" cy="190" r="12" fill="#FFFFFF"/>
+    <text x="598" y="196" font-size="16" font-weight="700" fill="#9A3412" text-anchor="middle">3</text>
+    <text x="622" y="197" font-size="22" font-weight="700" fill="#FFFFFF">知识与能力</text>
+    <text x="590" y="244" font-size="16" fill="#334155">文档解析到召回</text>
+    <text x="590" y="276" font-size="16" fill="#334155">十几家模型供应商</text>
+    <text x="590" y="308" font-size="16" fill="#334155">工具 / 插件 / MCP</text>
+    <text x="590" y="340" font-size="16" fill="#9A3412">RAG + 插件协议</text>
+  </g>
+
+  <g>
+    <rect x="838" y="170" width="242" height="196" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="838" y="170" width="242" height="40" rx="12" fill="#475569"/>
+    <rect x="838" y="198" width="242" height="12" fill="#475569"/>
+    <circle cx="864" cy="190" r="12" fill="#FFFFFF"/>
+    <text x="864" y="196" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">4</text>
+    <text x="888" y="197" font-size="22" font-weight="700" fill="#FFFFFF">运营</text>
+    <text x="856" y="244" font-size="16" fill="#334155">索引异步、发布版本</text>
+    <text x="856" y="276" font-size="16" fill="#334155">计量、追踪、隔离</text>
+    <text x="856" y="308" font-size="16" fill="#334155">故障能定位</text>
+    <text x="856" y="340" font-size="16" fill="#334155">缺了只能演示</text>
+  </g>
+
+  <text x="40" y="412" font-size="22" font-weight="700" fill="#0F172A">三类做法的覆盖对比：谁替你承担这四段</text>
+
+  <rect x="792" y="394" width="18" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="818" y="410" font-size="16" fill="#475569">自建</text>
+  <rect x="884" y="394" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="910" y="410" font-size="16" fill="#C2410C">框架</text>
+  <rect x="976" y="394" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="1002" y="410" font-size="16" fill="#1D4ED8">平台</text>
+
+  <rect x="40" y="428" width="1030" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="125" y="456" font-size="22" font-weight="700" fill="#475569" text-anchor="middle">做法</text>
+  <text x="317" y="456" font-size="22" font-weight="700" fill="#475569" text-anchor="middle">入口与鉴权</text>
+  <text x="532" y="456" font-size="22" font-weight="700" fill="#475569" text-anchor="middle">编排</text>
+  <text x="747" y="456" font-size="22" font-weight="700" fill="#475569" text-anchor="middle">知识与工具</text>
+  <text x="962" y="456" font-size="22" font-weight="700" fill="#475569" text-anchor="middle">运营</text>
+
+  <rect x="40" y="470" width="1030" height="62" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="125" y="508" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">直接调模型 API</text>
+  <rect x="222" y="484" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="317" y="507" font-size="16" fill="#475569" text-anchor="middle">自己写</text>
+  <rect x="437" y="484" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="532" y="507" font-size="16" fill="#475569" text-anchor="middle">自己写</text>
+  <rect x="652" y="484" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="747" y="507" font-size="16" fill="#475569" text-anchor="middle">每个能力都改代码</text>
+  <rect x="867" y="484" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="962" y="507" font-size="16" fill="#475569" text-anchor="middle">自己写</text>
+
+  <rect x="40" y="532" width="1030" height="62" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="125" y="570" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">纯编排框架 / 库</text>
+  <rect x="222" y="546" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="317" y="569" font-size="16" fill="#475569" text-anchor="middle">自己写</text>
+  <rect x="437" y="546" width="190" height="34" rx="17" fill="#FFF7ED"/>
+  <text x="532" y="569" font-size="16" fill="#C2410C" text-anchor="middle">框架负责</text>
+  <rect x="652" y="546" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="747" y="569" font-size="16" fill="#475569" text-anchor="middle">自己接</text>
+  <rect x="867" y="546" width="190" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="962" y="569" font-size="16" fill="#475569" text-anchor="middle">基本没有</text>
+
+  <rect x="40" y="594" width="1030" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="125" y="633" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">Dify 这类平台</text>
+  <rect x="222" y="609" width="190" height="34" rx="17" fill="#DBEAFE"/>
+  <text x="317" y="632" font-size="16" fill="#1D4ED8" text-anchor="middle">平台</text>
+  <rect x="437" y="609" width="190" height="34" rx="17" fill="#DBEAFE"/>
+  <text x="532" y="632" font-size="16" fill="#1D4ED8" text-anchor="middle">平台</text>
+  <rect x="652" y="609" width="190" height="34" rx="17" fill="#ECFDF5"/>
+  <text x="747" y="632" font-size="16" fill="#065F46" text-anchor="middle">平台 + 插件</text>
+  <rect x="867" y="609" width="190" height="34" rx="17" fill="#DBEAFE"/>
+  <text x="962" y="632" font-size="16" fill="#1D4ED8" text-anchor="middle">平台</text>
+
+  <text x="40" y="690" font-size="16" fill="#475569">读法：不是谁更强，而是谁承担公共设施。空格越多，业务代码越重；平台格越多，边界约束越硬。</text>
+
+  <rect x="40" y="706" width="1030" height="140" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="60" y="738" font-size="22" font-weight="700" fill="#0F172A">Dify 的取舍：公共设施平台化，差异化留给配置与插件</text>
+  <text x="60" y="770" font-size="16" fill="#059669">收益：会话、流式、索引、发布、多租户不用从零写</text>
+  <text x="60" y="798" font-size="16" fill="#EA580C">代价：接受 AppMode、变量池、插件协议；深度定制要读源码</text>
+  <text x="60" y="826" font-size="16" fill="#475569">判断：流程可枚举、以 LLM 为中心 → 适合；强事务、强实时 → 放回业务服务</text>
+
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+</svg>
