@@ -50,7 +50,7 @@
 49,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/08.运维与安全：可观测性、备份与升级.md,/note/n8n-arch/ops/,运维与安全：可观测性、备份与升级,0,2757,待改造,,,,,
 50,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/00.导读：为什么读-LangGraph.md,/note/langgraph/intro/,导读：为什么读 LangGraph,0,2723,已上线,pm,4145e57,2026-12-02-tutorial-langgraph-intro-5a18846,2026-12-02,QA PASS 10/10；3 图；线上 375/1280 图内 16.03px、6 details 可展开、无横向溢出
 51,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/01.架构总览：包结构、运行时与定位.md,/note/langgraph/overview/,架构总览：包结构、运行时与定位,0,2504,已上线,pm,339d546,2026-12-02-tutorial-langgraph-overview-b500ca6,2026-12-02,QA PASS；3 图；线上 375/1280 图内 16.03px、表格可滚、无横向溢出
-52,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/02.状态与图：State、Reducer与编译.md,/note/langgraph/state-graph/,状态与图：State、Reducer 与编译,0,2446,待改造,,,,,
+52,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/02.状态与图：State、Reducer与编译.md,/note/langgraph/state-graph/,状态与图：State、Reducer 与编译,0,2446,开发中,coder,,,,
 53,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/03.控制流：条件边、循环与-Send.md,/note/langgraph/control-flow/,控制流：条件边、循环与 Send,0,2409,待改造,,,,,
 54,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/04.持久化：Checkpointer、线程与时间旅行.md,/note/langgraph/persistence/,持久化：Checkpointer、线程与时间旅行,0,2354,待改造,,,,,
 55,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/05.人在回路：interrupt、审批与恢复.md,/note/langgraph/human-in-the-loop/,人在回路：interrupt、审批与恢复,0,2609,待改造,,,,,
