@@ -42,7 +42,8 @@
   <text x="494" y="258" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">插件</text>
   <text x="494" y="282" font-size="16" fill="#475569" text-anchor="middle">plugin</text>
 
-  <text x="40" y="334" font-size="16" fill="#EA580C">越界风险：跨 workspace 读应用、低权限成员改配置、Key 泄露、伪造 user 读他人会话</text>
+  <text x="40" y="332" font-size="16" fill="#C2410C">越界风险：跨 workspace 读应用、低权限成员改配置、</text>
+  <text x="40" y="358" font-size="16" fill="#C2410C">Key 泄露、伪造 user 读他人会话</text>
 
   <!-- 三道入口 -->
   <text x="620" y="136" font-size="16" font-weight="700" fill="#0F172A">三道入口 · 信任域不同</text>
@@ -87,28 +88,29 @@
   <!-- 越界风险与加固点 cards -->
   <rect x="40" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="56" y="646" font-size="16" font-weight="700" fill="#9A3412">nginx 越界</text>
-  <text x="56" y="674" font-size="16" fill="#EA580C">请求体太小→413，太大→被滥用</text>
-  <text x="56" y="698" font-size="16" fill="#EA580C">SSE 缓冲→流式卡顿</text>
-  <text x="56" y="740" font-size="16" font-weight="700" fill="#059669">加固：请求体/超时/关 SSE 缓冲</text>
+  <text x="56" y="674" font-size="16" fill="#C2410C">请求体太小→413 / 太大→滥用</text>
+  <text x="56" y="698" font-size="16" fill="#C2410C">SSE 缓冲→流式卡顿</text>
+  <text x="56" y="740" font-size="16" font-weight="700" fill="#047857">加固：请求体/超时/关 SSE</text>
 
   <rect x="306" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="322" y="646" font-size="16" font-weight="700" fill="#9A3412">sandbox 越界</text>
-  <text x="322" y="674" font-size="16" fill="#EA580C">放开网络/共享文件系统</text>
-  <text x="322" y="698" font-size="16" fill="#EA580C">→任意 Python 逃逸</text>
-  <text x="322" y="740" font-size="16" font-weight="700" fill="#059669">加固：限网/超时内存/固定依赖源</text>
+  <text x="322" y="674" font-size="16" fill="#C2410C">放开网络/共享文件系统</text>
+  <text x="322" y="698" font-size="16" fill="#C2410C">→任意 Python 逃逸</text>
+  <text x="322" y="740" font-size="16" font-weight="700" fill="#047857">加固：限网/超时内存/依赖源</text>
 
   <rect x="572" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="588" y="646" font-size="16" font-weight="700" fill="#9A3412">ssrf_proxy 越界</text>
-  <text x="588" y="674" font-size="16" fill="#EA580C">不限制→读云元数据</text>
-  <text x="588" y="698" font-size="16" fill="#EA580C">/内网管理接口</text>
-  <text x="588" y="740" font-size="16" font-weight="700" fill="#059669">加固：允许列表 + DNS 解析校验</text>
+  <text x="588" y="674" font-size="16" fill="#C2410C">不限制→读云元数据</text>
+  <text x="588" y="698" font-size="16" fill="#C2410C">/内网管理接口</text>
+  <text x="588" y="740" font-size="16" font-weight="700" fill="#047857">加固：允许列表+DNS 校验</text>
 
   <rect x="838" y="616" width="240" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="854" y="646" font-size="16" font-weight="700" fill="#9A3412">plugin_daemon 越界</text>
-  <text x="854" y="674" font-size="16" fill="#EA580C">公网 5003</text>
-  <text x="854" y="698" font-size="16" fill="#EA580C">→任意装插件</text>
-  <text x="854" y="740" font-size="16" font-weight="700" fill="#059669">加固：关调试端口/固定来源/签名</text>
+  <text x="854" y="674" font-size="16" fill="#C2410C">公网 5003</text>
+  <text x="854" y="698" font-size="16" fill="#C2410C">→任意装插件</text>
+  <text x="854" y="740" font-size="16" font-weight="700" fill="#047857">加固：关调试端口/来源/签名</text>
 
-  <text x="40" y="806" font-size="16" fill="#475569">SSRF 是 LLM 应用高频风险：模型代访问 URL，服务端不限制就会读云厂商元数据 / 内网管理接口；后台任务要显式带 tenant_id，并在数据访问层二次校验。</text>
-  <text x="40" y="838" font-size="16" fill="#475569">蓝 = 多租户/入口 · 橙 = 越界风险 · 绿 = 加固点 · 灰 = 通用</text>
+  <text x="40" y="800" font-size="16" fill="#475569">SSRF 是 LLM 应用高频风险：模型代访问 URL，服务端不限制就会读云厂商元数据 / 内网管理接口；</text>
+  <text x="40" y="826" font-size="16" fill="#475569">后台任务要显式带 tenant_id，并在数据访问层二次校验。</text>
+  <text x="40" y="858" font-size="16" fill="#475569">蓝 = 多租户/入口 · 橙 = 越界风险 · 绿 = 加固点 · 灰 = 通用</text>
 </svg>

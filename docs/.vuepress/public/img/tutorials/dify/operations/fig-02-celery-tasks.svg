@@ -33,7 +33,7 @@
 
   <rect x="340" y="224" width="260" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
   <text x="356" y="254" font-size="16" font-weight="700" fill="#065F46">worker_beat · 定时调度</text>
-  <text x="356" y="280" font-size="16" font-weight="700" fill="#EA580C">只能 1 实例（多副本会重复触发）</text>
+  <text x="356" y="280" font-size="16" font-weight="700" fill="#C2410C">只能 1 实例（多副本会重复触发）</text>
 
   <line x1="470" y1="224" x2="470" y2="206" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
   <text x="482" y="218" font-size="16" fill="#475569">定时</text>
@@ -45,49 +45,49 @@
   <text x="56" y="382" font-size="16" font-weight="700" fill="#1D4ED8">文档索引</text>
   <text x="56" y="410" font-size="16" fill="#475569">document_indexing_task</text>
   <text x="56" y="438" font-size="16" fill="#475569">触发：上传/更新文档</text>
-  <text x="56" y="466" font-size="16" fill="#EA580C">失败：知识库不完整</text>
+  <text x="56" y="466" font-size="16" fill="#C2410C">失败：知识库不完整</text>
 
   <!-- Card 2 分段索引 -->
   <rect x="305" y="352" width="245" height="158" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="321" y="382" font-size="16" font-weight="700" fill="#1D4ED8">分段索引</text>
   <text x="321" y="410" font-size="16" fill="#475569">add_document_to_index</text>
   <text x="321" y="438" font-size="16" fill="#475569">触发：新增/批量分段</text>
-  <text x="321" y="466" font-size="16" fill="#EA580C">失败：检索缺失</text>
+  <text x="321" y="466" font-size="16" fill="#C2410C">失败：检索缺失</text>
 
   <!-- Card 3 清理 -->
   <rect x="570" y="352" width="245" height="158" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
   <text x="586" y="382" font-size="16" font-weight="700" fill="#065F46">清理</text>
   <text x="586" y="410" font-size="16" fill="#475569">clean_dataset_task</text>
   <text x="586" y="438" font-size="16" fill="#475569">触发：删除知识库/文档</text>
-  <text x="586" y="466" font-size="16" fill="#EA580C">失败：残留数据占空间</text>
+  <text x="586" y="466" font-size="16" fill="#C2410C">失败：残留数据占空间</text>
 
   <!-- Card 4 摘要 -->
   <rect x="835" y="352" width="245" height="158" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
   <text x="851" y="382" font-size="16" font-weight="700" fill="#065F46">摘要</text>
   <text x="851" y="410" font-size="16" fill="#475569">generate_summary_index</text>
   <text x="851" y="438" font-size="16" fill="#475569">触发：摘要索引</text>
-  <text x="851" y="466" font-size="16" fill="#EA580C">失败：概览检索缺失</text>
+  <text x="851" y="466" font-size="16" fill="#C2410C">失败：概览检索缺失</text>
 
   <!-- Card 5 异步工作流 -->
   <rect x="40" y="522" width="245" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="56" y="552" font-size="16" font-weight="700" fill="#9A3412">异步工作流</text>
   <text x="56" y="580" font-size="16" fill="#475569">async_workflow_tasks</text>
   <text x="56" y="608" font-size="16" fill="#475569">触发：长流程/触发器</text>
-  <text x="56" y="636" font-size="16" fill="#EA580C">失败：运行中断需补偿</text>
+  <text x="56" y="636" font-size="16" fill="#C2410C">失败：运行中断需补偿</text>
 
   <!-- Card 6 账号与邮件 -->
   <rect x="305" y="522" width="245" height="158" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
   <text x="321" y="552" font-size="16" font-weight="700" fill="#475569">账号与邮件</text>
   <text x="321" y="580" font-size="16" fill="#475569">delete_account_task</text>
   <text x="321" y="608" font-size="16" fill="#475569">触发：账号操作</text>
-  <text x="321" y="636" font-size="16" fill="#EA580C">失败：通知延迟</text>
+  <text x="321" y="636" font-size="16" fill="#C2410C">失败：通知延迟</text>
 
   <!-- Card 7 人工输入超时 -->
   <rect x="570" y="522" width="245" height="158" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="586" y="552" font-size="16" font-weight="700" fill="#9A3412">人工输入超时</text>
   <text x="586" y="580" font-size="16" fill="#475569">human_input_timeout</text>
   <text x="586" y="608" font-size="16" fill="#475569">触发：定时扫描（beat）</text>
-  <text x="586" y="636" font-size="16" fill="#EA580C">失败：流程长期挂起</text>
+  <text x="586" y="636" font-size="16" fill="#C2410C">失败：流程长期挂起</text>
 
   <text x="40" y="712" font-size="22" font-weight="700" fill="#0F172A">③ 监控指标：按任务类型看，而不是只看 worker 是否活着</text>
 
