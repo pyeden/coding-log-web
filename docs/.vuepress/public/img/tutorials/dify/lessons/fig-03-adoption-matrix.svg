@@ -13,17 +13,17 @@
 <rect x="190" y="146" width="330" height="66" fill="#F8FAFC"/>
 <rect x="520" y="146" width="330" height="66" fill="#F8FAFC"/>
 <rect x="850" y="146" width="230" height="66" fill="#F8FAFC"/>
-<rect x="54" y="166" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="180" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="54" y="166" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="180" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
 <text x="82" y="180" font-size="16" font-weight="700" fill="#0F172A">控制面/数据面</text>
 <text x="82" y="201" font-size="16" font-weight="700" fill="#0F172A">分离</text>
 <text x="206" y="174" font-size="16" fill="#334155">有「构建者」与「使用者」</text>
 <text x="206" y="198" font-size="16" fill="#334155">两类角色</text>
 <text x="536" y="174" font-size="16" fill="#9A3412">多套鉴权与限流，</text>
 <text x="536" y="198" font-size="16" fill="#9A3412">内部工具徒增复杂度</text>
-<text x="866" y="170" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="178" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="193" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="178" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="193" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="178" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="193" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="170" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="178" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="193" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="178" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="193" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="178" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="193" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="146" x2="190" y2="212" stroke="#E2E8F0"/>
 <line x1="520" y1="146" x2="520" y2="212" stroke="#E2E8F0"/>
 <line x1="850" y1="146" x2="850" y2="212" stroke="#E2E8F0"/>
@@ -31,16 +31,16 @@
 <rect x="190" y="212" width="330" height="66" fill="#FFFFFF"/>
 <rect x="520" y="212" width="330" height="66" fill="#FFFFFF"/>
 <rect x="850" y="212" width="230" height="66" fill="#FFFFFF"/>
-<rect x="54" y="232" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="246" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="54" y="232" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="246" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
 <text x="82" y="252" font-size="16" font-weight="700" fill="#0F172A">能力插件化</text>
 <text x="206" y="240" font-size="16" fill="#334155">能力种类多、更新快、</text>
 <text x="206" y="264" font-size="16" fill="#334155">来源分散</text>
 <text x="536" y="240" font-size="16" fill="#9A3412">供应链治理：签名/</text>
 <text x="536" y="264" font-size="16" fill="#9A3412">版本/权限/依赖</text>
-<text x="866" y="236" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="244" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="259" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="244" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="259" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="244" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="259" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="236" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="244" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="259" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="244" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="259" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="244" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="259" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="212" x2="190" y2="278" stroke="#E2E8F0"/>
 <line x1="520" y1="212" x2="520" y2="278" stroke="#E2E8F0"/>
 <line x1="850" y1="212" x2="850" y2="278" stroke="#E2E8F0"/>
@@ -48,17 +48,17 @@
 <rect x="190" y="278" width="330" height="66" fill="#F8FAFC"/>
 <rect x="520" y="278" width="330" height="66" fill="#F8FAFC"/>
 <rect x="850" y="278" width="230" height="66" fill="#F8FAFC"/>
-<rect x="54" y="298" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="312" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="54" y="298" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="312" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="82" y="312" font-size="16" font-weight="700" fill="#0F172A">长任务异步</text>
 <text x="82" y="333" font-size="16" font-weight="700" fill="#0F172A">+状态机</text>
 <text x="206" y="306" font-size="16" fill="#334155">任务超几秒、可能失败、</text>
 <text x="206" y="330" font-size="16" fill="#334155">需要重试</text>
 <text x="536" y="306" font-size="16" fill="#9A3412">队列 + worker + 状态表</text>
 <text x="536" y="330" font-size="16" fill="#9A3412">+ 补偿逻辑</text>
-<text x="866" y="302" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="310" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="325" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="310" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="325" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="310" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="325" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="302" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="310" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="325" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="310" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="325" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="310" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="325" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="278" x2="190" y2="344" stroke="#E2E8F0"/>
 <line x1="520" y1="278" x2="520" y2="344" stroke="#E2E8F0"/>
 <line x1="850" y1="278" x2="850" y2="344" stroke="#E2E8F0"/>
@@ -66,16 +66,16 @@
 <rect x="190" y="344" width="330" height="66" fill="#FFFFFF"/>
 <rect x="520" y="344" width="330" height="66" fill="#FFFFFF"/>
 <rect x="850" y="344" width="230" height="66" fill="#FFFFFF"/>
-<rect x="54" y="364" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="378" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="54" y="364" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="378" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
 <text x="82" y="384" font-size="16" font-weight="700" fill="#0F172A">变量池契约</text>
 <text x="206" y="372" font-size="16" fill="#334155">图编排、需要并行</text>
 <text x="206" y="396" font-size="16" fill="#334155">或恢复</text>
 <text x="536" y="372" font-size="16" fill="#9A3412">命名/类型/版本</text>
 <text x="536" y="396" font-size="16" fill="#9A3412">兼容治理</text>
-<text x="866" y="368" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="376" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="391" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="376" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="391" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="376" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="391" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="368" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="376" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="391" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="376" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="391" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="376" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="391" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="344" x2="190" y2="410" stroke="#E2E8F0"/>
 <line x1="520" y1="344" x2="520" y2="410" stroke="#E2E8F0"/>
 <line x1="850" y1="344" x2="850" y2="410" stroke="#E2E8F0"/>
@@ -83,17 +83,17 @@
 <rect x="190" y="410" width="330" height="66" fill="#F8FAFC"/>
 <rect x="520" y="410" width="330" height="66" fill="#F8FAFC"/>
 <rect x="850" y="410" width="230" height="66" fill="#F8FAFC"/>
-<rect x="54" y="430" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="444" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="54" y="430" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="444" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
 <text x="82" y="444" font-size="16" font-weight="700" fill="#0F172A">多租户边界</text>
 <text x="82" y="465" font-size="16" font-weight="700" fill="#0F172A">前置</text>
 <text x="206" y="438" font-size="16" fill="#334155">SaaS、多团队、</text>
 <text x="206" y="462" font-size="16" fill="#334155">多客户</text>
 <text x="536" y="438" font-size="16" fill="#9A3412">每个查询/任务/缓存键</text>
 <text x="536" y="462" font-size="16" fill="#9A3412">都带租户维度</text>
-<text x="866" y="434" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="442" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="457" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="442" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="457" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="442" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="457" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="434" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="442" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="457" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="442" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="457" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="442" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="457" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="410" x2="190" y2="476" stroke="#E2E8F0"/>
 <line x1="520" y1="410" x2="520" y2="476" stroke="#E2E8F0"/>
 <line x1="850" y1="410" x2="850" y2="476" stroke="#E2E8F0"/>
@@ -101,16 +101,15 @@
 <rect x="190" y="476" width="330" height="66" fill="#FFFFFF"/>
 <rect x="520" y="476" width="330" height="66" fill="#FFFFFF"/>
 <rect x="850" y="476" width="230" height="66" fill="#FFFFFF"/>
-<rect x="54" y="496" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="510" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="54" y="496" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="510" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
 <text x="82" y="516" font-size="16" font-weight="700" fill="#0F172A">可观测性内建</text>
 <text x="206" y="504" font-size="16" fill="#334155">长期运行、需要</text>
 <text x="206" y="528" font-size="16" fill="#334155">定位慢与错</text>
 <text x="536" y="504" font-size="16" fill="#9A3412">埋点与存储成本</text>
-<text x="536" y="528" font-size="16" fill="#9A3412">undefined</text>
-<text x="866" y="500" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="508" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="523" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="508" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="523" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="508" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="523" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="500" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="508" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="523" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="508" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="523" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="508" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="523" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="476" x2="190" y2="542" stroke="#E2E8F0"/>
 <line x1="520" y1="476" x2="520" y2="542" stroke="#E2E8F0"/>
 <line x1="850" y1="476" x2="850" y2="542" stroke="#E2E8F0"/>
@@ -118,16 +117,16 @@
 <rect x="190" y="542" width="330" height="66" fill="#F8FAFC"/>
 <rect x="520" y="542" width="330" height="66" fill="#F8FAFC"/>
 <rect x="850" y="542" width="230" height="66" fill="#F8FAFC"/>
-<rect x="54" y="562" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="576" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="54" y="562" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="576" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
 <text x="82" y="582" font-size="16" font-weight="700" fill="#0F172A">配置版本化</text>
 <text x="206" y="570" font-size="16" fill="#334155">配置影响线上、</text>
 <text x="206" y="594" font-size="16" fill="#334155">多人协作</text>
 <text x="536" y="570" font-size="16" fill="#9A3412">发布流程与</text>
 <text x="536" y="594" font-size="16" fill="#9A3412">版本存储</text>
-<text x="866" y="566" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="574" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="589" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="574" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="589" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="574" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="589" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="566" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="574" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="589" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="574" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="589" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="574" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="589" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="542" x2="190" y2="608" stroke="#E2E8F0"/>
 <line x1="520" y1="542" x2="520" y2="608" stroke="#E2E8F0"/>
 <line x1="850" y1="542" x2="850" y2="608" stroke="#E2E8F0"/>
@@ -135,26 +134,26 @@
 <rect x="190" y="608" width="330" height="66" fill="#FFFFFF"/>
 <rect x="520" y="608" width="330" height="66" fill="#FFFFFF"/>
 <rect x="850" y="608" width="230" height="66" fill="#FFFFFF"/>
-<rect x="54" y="628" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="642" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<rect x="54" y="628" width="20" height="20" rx="5" fill="#2563EB"/><text x="64" y="642" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
 <text x="82" y="642" font-size="16" font-weight="700" fill="#0F172A">执行沙箱</text>
 <text x="82" y="663" font-size="16" font-weight="700" fill="#0F172A">+出站收口</text>
 <text x="206" y="636" font-size="16" fill="#334155">允许写代码、访问</text>
 <text x="206" y="660" font-size="16" fill="#334155">外部 URL、装插件</text>
 <text x="536" y="636" font-size="16" fill="#9A3412">性能与兼容性受限，</text>
 <text x="536" y="660" font-size="16" fill="#9A3412">沙箱有超时/依赖限制</text>
-<text x="866" y="632" font-size="13" fill="#475569">自评</text>
-<rect x="866" y="640" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="655" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">是</text>
-<rect x="924" y="640" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="655" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
-<rect x="992" y="640" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="655" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+<text x="866" y="632" font-size="16" fill="#475569">自评</text>
+<rect x="866" y="640" width="46" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="889" y="655" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+<rect x="924" y="640" width="56" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="952" y="655" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">部分</text>
+<rect x="992" y="640" width="44" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/><text x="1014" y="655" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">否</text>
 <line x1="190" y1="608" x2="190" y2="674" stroke="#E2E8F0"/>
 <line x1="520" y1="608" x2="520" y2="674" stroke="#E2E8F0"/>
 <line x1="850" y1="608" x2="850" y2="674" stroke="#E2E8F0"/>
 <text x="40" y="700" font-size="16" font-weight="700" fill="#0F172A">读完矩阵，先回答三个决策问题</text>
-<rect x="40" y="718" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="736" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="40" y="718" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="736" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
 <text x="76" y="736" font-size="16" fill="#334155">当前最痛的失败是什么？（丢数据 / 串数据 / 改不动 / 查不到）</text>
-<rect x="40" y="758" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="776" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="40" y="758" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="776" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
 <text x="76" y="776" font-size="16" fill="#334155">这条原则换掉的那个失败，在你的系统里真的会发生吗？</text>
-<rect x="40" y="798" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="816" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="40" y="798" width="24" height="24" rx="12" fill="#2563EB"/><text x="52" y="816" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="76" y="816" font-size="16" fill="#334155">引入它的复杂度，是否小于它换掉的失败成本？</text>
 <text x="40" y="860" font-size="16" fill="#475569">结论：先解决「会丢数据/串数据」，再解决「改不动/查不到」，最后才追求「扩得快」——顺序反了，通常在最贵的地方返工。</text>
 </svg>

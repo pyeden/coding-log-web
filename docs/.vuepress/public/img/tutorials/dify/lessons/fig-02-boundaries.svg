@@ -22,10 +22,10 @@
   <text x="658" y="156" font-size="16" font-weight="700" fill="#065F46">数据面</text>
   <text x="658" y="182" font-size="16" fill="#334155">/v1 · /api</text>
   <text x="658" y="204" font-size="16" fill="#334155">调用方 · 用户</text>
-  <rect x="498" y="164" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
-  <text x="560" y="190" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">鉴权边界</text>
-  <line x1="476" y1="184" x2="496" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
-  <line x1="624" y1="184" x2="644" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="490" y="164" width="140" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="190" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">鉴权边界</text>
+  <line x1="476" y1="184" x2="488" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="632" y1="184" x2="644" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
   <rect x="816" y="116" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
   <rect x="832" y="130" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="148" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
   <text x="866" y="148" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
@@ -47,10 +47,10 @@
   <text x="658" y="342" font-size="16" font-weight="700" fill="#065F46">插件进程</text>
   <text x="658" y="368" font-size="16" fill="#334155">模型 / 工具 / 策略</text>
   <text x="658" y="390" font-size="16" fill="#334155">数据源 / 触发器</text>
-  <rect x="498" y="350" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
-  <text x="560" y="376" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">窄接口</text>
-  <line x1="476" y1="370" x2="496" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
-  <line x1="624" y1="370" x2="644" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="490" y="350" width="140" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="376" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">窄接口</text>
+  <line x1="476" y1="370" x2="488" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="632" y1="370" x2="644" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
   <rect x="816" y="302" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
   <rect x="832" y="316" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="334" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
   <text x="866" y="334" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
@@ -72,10 +72,10 @@
   <text x="658" y="528" font-size="16" font-weight="700" fill="#065F46">worker + 状态机</text>
   <text x="658" y="554" font-size="16" fill="#334155">重试 / 补偿 / 幂等</text>
   <text x="658" y="576" font-size="16" fill="#334155">状态可查询</text>
-  <rect x="498" y="536" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
-  <text x="560" y="562" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">队列</text>
-  <line x1="476" y1="556" x2="496" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
-  <line x1="624" y1="556" x2="644" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="490" y="536" width="140" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="562" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">队列</text>
+  <line x1="476" y1="556" x2="488" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="632" y1="556" x2="644" y2="556" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
   <rect x="816" y="488" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
   <rect x="832" y="502" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="520" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
   <text x="866" y="520" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
@@ -97,10 +97,10 @@
   <text x="658" y="714" font-size="16" font-weight="700" fill="#065F46">不可信代码</text>
   <text x="658" y="740" font-size="16" fill="#334155">代码节点 / 插件</text>
   <text x="658" y="762" font-size="16" fill="#334155">模型出站 URL</text>
-  <rect x="498" y="722" width="124" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
-  <text x="560" y="748" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">sandbox + proxy</text>
-  <line x1="476" y1="742" x2="496" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
-  <line x1="624" y1="742" x2="644" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <rect x="490" y="722" width="140" height="40" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="560" y="748" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">sandbox + proxy</text>
+  <line x1="476" y1="742" x2="488" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="632" y1="742" x2="644" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
   <rect x="816" y="674" width="248" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
   <rect x="832" y="688" width="24" height="24" rx="12" fill="#EA580C"/><text x="844" y="706" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
   <text x="866" y="706" font-size="16" font-weight="700" fill="#9A3412">抄错会怎样</text>
