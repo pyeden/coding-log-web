@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" role="img" aria-label="LLM 与 ChatModel 对比图：左侧 LLM 接收一段字符串返回一段字符串，没有角色与历史概念；右侧 ChatModel 接收 System、Human、AI 消息列表并返回一条 AIMessage；下方表格从输入输出、角色控制、多轮历史、工具调用、多模态五个维度对比；底部说明迁移时提示词模板与历史注入要一起改">
+  <title>LLM 与 ChatModel：接口变了，什么跟着变</title>
+  <desc>LLM 是字符串进字符串出的补全接口，角色、历史、工具、多模态都没有原生表达，只能拼进同一段文本。ChatModel 以消息列表为输入、以一条 AIMessage 为输出，角色由消息对象保证，历史用 MessagesPlaceholder 注入，工具用 bind_tools 表达，多模态用内容块表达。底部提醒：迁移不是换类名，PromptTemplate 要改成 ChatPromptTemplate，历史注入前要过滤 SystemMessage。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="30" font-weight="700" fill="#0F172A">LLM 与 ChatModel：接口变了，什么跟着变</text>
+  <text x="48" y="84" font-size="16" fill="#475569">同一个任务，两种接口：提示词从「一段话」变成「一组带角色的消息」</text>
+
+  <circle cx="812" cy="40" r="6" fill="#2563EB"/>
+  <text x="826" y="45" font-size="16" fill="#475569">结构 / 契约</text>
+  <circle cx="812" cy="66" r="6" fill="#059669"/>
+  <text x="826" y="71" font-size="16" fill="#475569">可用的结果</text>
+  <circle cx="812" cy="92" r="6" fill="#EA580C"/>
+  <text x="826" y="97" font-size="16" fill="#475569">边界 / 错误</text>
+
+  <!-- LLM card -->
+  <rect x="48" y="112" width="484" height="252" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="72" y="144" font-size="18" font-weight="700" fill="#475569">LLM · 补全接口</text>
+  <rect x="72" y="166" width="104" height="56" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="124" y="203" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" class="mono">str</text>
+  <line x1="178" y1="194" x2="222" y2="194" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="228" y="166" width="110" height="56" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="283" y="203" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle" class="mono">LLM</text>
+  <line x1="340" y1="194" x2="384" y2="194" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="390" y="166" width="112" height="56" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="446" y="203" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" class="mono">str</text>
+  <text x="72" y="256" font-size="17" font-weight="700" fill="#334155">没有角色，也没有历史概念</text>
+  <text x="72" y="282" font-size="16" fill="#475569">system、历史、用户输入被拼成同一段字符串</text>
+  <text x="72" y="308" font-size="16" fill="#475569">多轮只能手工拼接，分隔符与顺序全靠约定</text>
+  <text x="72" y="334" font-size="16" fill="#EA580C">输出仍是字符串，结构只能事后解析</text>
+
+  <!-- ChatModel card -->
+  <rect x="568" y="112" width="484" height="252" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="592" y="144" font-size="18" font-weight="700" fill="#1D4ED8">ChatModel · 消息进，AI 消息出</text>
+  <rect x="592" y="164" width="118" height="42" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="651" y="190" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">System</text>
+  <rect x="592" y="212" width="118" height="42" rx="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <text x="651" y="238" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">Human</text>
+  <rect x="592" y="260" width="118" height="42" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+  <text x="651" y="286" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" class="mono">AI</text>
+  <line x1="716" y1="215" x2="748" y2="215" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="754" y="176" width="104" height="68" rx="8" fill="#2563EB"/>
+  <text x="806" y="215" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">ChatModel</text>
+  <line x1="862" y1="215" x2="894" y2="215" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="894" y="176" width="140" height="68" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="964" y="204" font-size="17" font-weight="700" fill="#047857" text-anchor="middle" class="mono">AIMessage</text>
+  <text x="964" y="228" font-size="16" fill="#475569" text-anchor="middle">文本 / 工具调用</text>
+  <text x="592" y="330" font-size="16" fill="#1D4ED8">角色由消息对象保证，不靠文本约定</text>
+
+  <!-- comparison table -->
+  <rect x="48" y="386" width="1004" height="274" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="48" y="386" width="1004" height="44" rx="8" fill="#F1F5F9"/>
+  <rect x="48" y="412" width="1004" height="18" fill="#F1F5F9"/>
+  <line x1="300" y1="386" x2="300" y2="660" stroke="#E2E8F0" stroke-width="1.4"/>
+  <line x1="676" y1="386" x2="676" y2="660" stroke="#E2E8F0" stroke-width="1.4"/>
+  <text x="72" y="415" font-size="17" font-weight="700" fill="#334155">维度</text>
+  <text x="320" y="415" font-size="17" font-weight="700" fill="#475569">LLM（字符串接口）</text>
+  <text x="696" y="415" font-size="17" font-weight="700" fill="#1D4ED8">ChatModel（聊天接口）</text>
+
+  <rect x="48" y="430" width="1004" height="46" fill="#FFFFFF"/>
+  <rect x="48" y="476" width="1004" height="46" fill="#F8FAFC"/>
+  <rect x="48" y="522" width="1004" height="46" fill="#FFFFFF"/>
+  <rect x="48" y="568" width="1004" height="46" fill="#F8FAFC"/>
+  <rect x="48" y="614" width="1004" height="46" fill="#FFFFFF"/>
+  <line x1="48" y1="430" x2="1052" y2="430" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="48" y1="476" x2="1052" y2="476" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="48" y1="522" x2="1052" y2="522" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="48" y1="568" x2="1052" y2="568" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="48" y1="614" x2="1052" y2="614" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <text x="72" y="458" font-size="16" font-weight="700" fill="#334155">输入 / 输出</text>
+  <text x="320" y="458" font-size="16" fill="#475569">一段字符串 → 一段字符串</text>
+  <text x="696" y="458" font-size="16" fill="#334155">消息列表 → 一条 AIMessage</text>
+
+  <text x="72" y="504" font-size="16" font-weight="700" fill="#334155">角色控制</text>
+  <text x="320" y="504" font-size="16" fill="#475569">没有角色，只能写进正文</text>
+  <text x="696" y="504" font-size="16" fill="#334155">System / Human / AI / Tool</text>
+
+  <text x="72" y="550" font-size="16" font-weight="700" fill="#334155">多轮历史</text>
+  <text x="320" y="550" font-size="16" fill="#475569">手工拼接，边界容易丢</text>
+  <text x="696" y="550" font-size="16" fill="#334155">MessagesPlaceholder 注入</text>
+
+  <text x="72" y="596" font-size="16" font-weight="700" fill="#334155">工具调用</text>
+  <text x="320" y="596" font-size="16" fill="#EA580C">不支持</text>
+  <text x="696" y="596" font-size="16" fill="#334155">bind_tools → tool_calls</text>
+
+  <text x="72" y="642" font-size="16" font-weight="700" fill="#334155">多模态</text>
+  <text x="320" y="642" font-size="16" fill="#EA580C">不支持</text>
+  <text x="696" y="642" font-size="16" fill="#334155">内容块：文本 / 图片</text>
+
+  <!-- note -->
+  <rect x="48" y="690" width="1004" height="118" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="72" y="722" font-size="18" font-weight="700" fill="#1D4ED8">迁移不是把 LLM 换成 ChatModel 就完了</text>
+  <text x="72" y="750" font-size="16" fill="#334155">原来的 PromptTemplate 要改成 ChatPromptTemplate；拼字符串的地方改成消息对象或 MessagesPlaceholder。</text>
+  <text x="72" y="778" font-size="16" fill="#EA580C">历史里若混进 SystemMessage，会变成第二条系统消息（实测会重复），注入前先过滤。</text>
+</svg>

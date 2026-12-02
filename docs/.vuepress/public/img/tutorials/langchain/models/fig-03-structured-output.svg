@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 860" width="1100" height="860" role="img" aria-label="结构化输出三条路径对比图：路径 A with_structured_output 可靠性最高、可移植性中等，是默认选择；路径 B bind_tools 与函数调用生态一致但需处理未调用的情况；路径 C prompt 加解析器可移植性最高但最脆弱；下方失败分支流程为模型原始输出、解析与 schema 校验失败、记录原始输出、更严格重生成一次、仍失败则降级为人工或默认值">
+  <title>三条结构化输出路径与失败分支</title>
+  <desc>结构化输出的三条路径在可靠性与可移植性之间取舍：with_structured_output 由框架代劳提示与解析，代码最干净但依赖模型能力；bind_tools 与函数调用生态一致，需要处理模型没有发起调用的情况；提示词加 PydanticOutputParser 兼容性最好，但中文引号、解释文字与截断都会导致解析失败。失败应当作为正常分支：记录原始输出，做一次更严格的重生成，仍失败则降级为人工处理或默认值。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="30" font-weight="700" fill="#0F172A">三条结构化输出路径：可靠性换可移植性</text>
+  <text x="48" y="84" font-size="16" fill="#475569">目标不是「让模型返回 JSON」，而是「保证下游拿到的对象能通过校验」</text>
+
+  <!-- path A -->
+  <rect x="48" y="118" width="322" height="330" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="16" font-weight="700" fill="#2563EB">路径 A · 首选</text>
+  <text x="72" y="182" font-size="18" font-weight="700" fill="#0F172A" class="mono">with_structured_output</text>
+  <text x="72" y="212" font-size="16" fill="#334155">传 Pydantic 模型或 schema</text>
+  <text x="72" y="236" font-size="16" fill="#334155">框架代劳提示词与解析</text>
+  <text x="72" y="272" font-size="16" font-weight="700" fill="#334155">可靠性</text>
+  <rect x="146" y="258" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="182" y="258" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="218" y="258" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="254" y="258" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="290" y="258" width="30" height="12" rx="3" fill="#2563EB"/>
+  <text x="72" y="308" font-size="16" font-weight="700" fill="#334155">可移植性</text>
+  <rect x="146" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="182" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="218" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="254" y="294" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="290" y="294" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <text x="72" y="344" font-size="16" font-weight="700" fill="#C2410C">限制</text>
+  <text x="72" y="368" font-size="16" fill="#334155">依赖模型的结构化能力</text>
+  <text x="72" y="390" font-size="16" fill="#334155">换模型后要回归成功率</text>
+  <text x="72" y="424" font-size="16" fill="#047857">代码最干净，默认走这条</text>
+
+  <!-- path B -->
+  <rect x="390" y="118" width="322" height="330" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="414" y="150" font-size="16" font-weight="700" fill="#059669">路径 B · 工具生态</text>
+  <text x="414" y="182" font-size="18" font-weight="700" fill="#0F172A" class="mono">bind_tools + tool_calls</text>
+  <text x="414" y="212" font-size="16" fill="#334155">把工具签名交给模型</text>
+  <text x="414" y="236" font-size="16" fill="#334155">模型只给意图，不执行</text>
+  <text x="414" y="272" font-size="16" font-weight="700" fill="#334155">可靠性</text>
+  <rect x="488" y="258" width="30" height="12" rx="3" fill="#059669"/>
+  <rect x="524" y="258" width="30" height="12" rx="3" fill="#059669"/>
+  <rect x="560" y="258" width="30" height="12" rx="3" fill="#059669"/>
+  <rect x="596" y="258" width="30" height="12" rx="3" fill="#059669"/>
+  <rect x="632" y="258" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <text x="414" y="308" font-size="16" font-weight="700" fill="#334155">可移植性</text>
+  <rect x="488" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="524" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="560" y="294" width="30" height="12" rx="3" fill="#94A3B8"/>
+  <rect x="596" y="294" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="632" y="294" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <text x="414" y="344" font-size="16" font-weight="700" fill="#C2410C">限制</text>
+  <text x="414" y="368" font-size="16" fill="#334155">要处理「没发起调用」</text>
+  <text x="414" y="390" font-size="16" fill="#334155">参数类型要自行校验</text>
+  <text x="414" y="424" font-size="16" fill="#334155">适合已有工具编排的场景</text>
+
+  <!-- path C -->
+  <rect x="732" y="118" width="320" height="330" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+  <text x="756" y="150" font-size="16" font-weight="700" fill="#475569">路径 C · 兜底</text>
+  <text x="756" y="182" font-size="18" font-weight="700" fill="#0F172A" class="mono">prompt + parser</text>
+  <text x="756" y="212" font-size="16" fill="#334155">提示词要求输出 JSON</text>
+  <text x="756" y="236" font-size="16" fill="#334155">PydanticOutputParser 校验</text>
+  <text x="756" y="272" font-size="16" font-weight="700" fill="#334155">可靠性</text>
+  <rect x="830" y="258" width="30" height="12" rx="3" fill="#EA580C"/>
+  <rect x="866" y="258" width="30" height="12" rx="3" fill="#EA580C"/>
+  <rect x="902" y="258" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="938" y="258" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="974" y="258" width="30" height="12" rx="3" fill="#E2E8F0"/>
+  <text x="756" y="308" font-size="16" font-weight="700" fill="#334155">可移植性</text>
+  <rect x="830" y="294" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="866" y="294" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="902" y="294" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="938" y="294" width="30" height="12" rx="3" fill="#2563EB"/>
+  <rect x="974" y="294" width="30" height="12" rx="3" fill="#2563EB"/>
+  <text x="756" y="344" font-size="16" font-weight="700" fill="#C2410C">限制</text>
+  <text x="756" y="368" font-size="16" fill="#334155">最脆弱，必须重试兜底</text>
+  <text x="756" y="390" font-size="16" fill="#334155">中文引号 / 截断都会失败</text>
+  <text x="756" y="424" font-size="16" fill="#334155">换模型时最不容易翻车</text>
+
+  <!-- divider -->
+  <line x1="48" y1="478" x2="1052" y2="478" stroke="#E2E8F0" stroke-width="1.6"/>
+  <text x="48" y="512" font-size="18" font-weight="700" fill="#0F172A">失败是正常分支：把它设计成路径，而不是异常</text>
+
+  <!-- failure flow -->
+  <rect x="48" y="532" width="186" height="112" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="68" y="562" font-size="16" font-weight="700" fill="#1D4ED8">模型原始输出</text>
+  <text x="68" y="588" font-size="16" fill="#334155">可能带解释文字</text>
+  <text x="68" y="610" font-size="16" fill="#334155">中文引号、被截断</text>
+
+  <line x1="238" y1="588" x2="248" y2="588" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="252" y="532" width="186" height="112" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="272" y="562" font-size="16" font-weight="700" fill="#C2410C">解析 + 校验</text>
+  <text x="272" y="588" font-size="16" fill="#334155">抛解析器异常</text>
+  <text x="272" y="610" font-size="16" fill="#334155">枚举 / 范围也会拒绝</text>
+
+  <line x1="442" y1="588" x2="452" y2="588" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="456" y="532" width="186" height="112" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="476" y="562" font-size="16" font-weight="700" fill="#334155">记录原始输出</text>
+  <text x="476" y="588" font-size="16" fill="#334155">日志或追踪留原文</text>
+  <text x="476" y="610" font-size="16" fill="#334155">否则无法复现</text>
+
+  <line x1="646" y1="588" x2="656" y2="588" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="660" y="532" width="186" height="112" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="680" y="562" font-size="16" font-weight="700" fill="#1D4ED8">更严格重生成</text>
+  <text x="680" y="588" font-size="16" fill="#334155">只输出 JSON，一次</text>
+  <text x="680" y="610" font-size="16" fill="#334155">成功则回到校验</text>
+
+  <line x1="850" y1="588" x2="860" y2="588" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="864" y="532" width="188" height="112" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="884" y="562" font-size="16" font-weight="700" fill="#047857">降级</text>
+  <text x="884" y="588" font-size="16" fill="#334155">转人工，或用默认值</text>
+  <text x="884" y="610" font-size="16" fill="#334155">并标记这次请求</text>
+
+  <text x="48" y="674" font-size="16" fill="#475569">箭头语义：第 2 步抛出的异常类型是 OutputParserException（实测），它不是崩溃，而是兜底路径的入口。</text>
+
+  <!-- note -->
+  <rect x="48" y="700" width="1004" height="120" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="72" y="732" font-size="18" font-weight="700" fill="#1D4ED8">一条实用规则</text>
+  <text x="72" y="760" font-size="16" fill="#334155">结构化输出 = schema 约束 + 解析校验 + 失败分支，三者缺一不可；只写「请返回 JSON」不算结构化输出。</text>
+  <text x="72" y="788" font-size="16" fill="#EA580C">重生成最多一次：第二次仍失败通常说明 schema 或提示词有问题，继续重试只是烧钱。</text>
+</svg>
