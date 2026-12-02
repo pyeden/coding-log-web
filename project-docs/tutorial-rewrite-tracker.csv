@@ -40,7 +40,7 @@
 39,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/06.数据、任务与部署：后台作业与运维边界.md,/note/dify/operations/,数据、任务与部署：后台作业与运维边界,0,2807,已上线,pm,0428241,2026-12-03-tutorial-dify-operations-c48c0b8,2026-12-03,QA PASS 9/9；四存储/七组任务/多租户/五边界自洽；UI 修 fig-01 1125.5/fig-03 1170.7 出界、15px 字号、4 处风险卡溢出 0428241；线上 3 图 200
 40,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/07.架构心得：可复用的设计取舍.md,/note/dify/lessons/,架构心得：可复用的设计取舍,0,2919,已上线,pm,df1a6da,2026-12-03-tutorial-dify-lessons-63d51c0,2026-12-03,QA PASS 9/9；八原则/四组边界/矩阵自洽；UI 修三图 13px→16、边界签条加宽、删除 fig-03 生成残留 undefined df1a6da；线上 Dify 8 篇全 200
 41,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/00.导读：为什么读-n8n-的架构.md,/note/n8n-arch/intro/,导读：为什么读 n8n 的架构,0,2693,已上线,pm,fdd051b,2026-12-03-tutorial-n8n-intro-74bb8d6,2026-12-03,QA PASS 9/9；三抽象/四层/active/定位边界自洽；fig-01 生成时 width=undefined/x=NaN 致 39 对交叠，UI 补真实坐标 fdd051b；线上 3 图 200
-42,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/01.架构总览：编辑器、后端与执行引擎.md,/note/n8n-arch/overview/,架构总览：编辑器、后端与执行引擎,0,2652,待验证,qa,01befd5,,,
+42,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/01.架构总览：编辑器、后端与执行引擎.md,/note/n8n-arch/overview/,架构总览：编辑器、后端与执行引擎,0,2652,已上线,pm,01befd5,2026-12-03-tutorial-n8n-overview-2ff6866,2026-12-03,QA 9/9（首轮缺版本免责声明 FAIL，补 2ff6866 后 PASS）；四层/五包/定义vs运行时自洽；UI 修斜线穿字/悬空箭头/橙线 01befd5；线上 3 图 200
 43,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/02.工作流模型：节点、连接与表达式.md,/note/n8n-arch/workflow-model/,工作流模型：节点、连接与表达式,0,2951,待改造,,,,,
 44,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/03.执行引擎：一次运行的生命周期.md,/note/n8n-arch/execution/,执行引擎：一次运行的生命周期,0,2741,待改造,,,,,
 45,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/04.触发器与入口：Webhook、定时与轮询.md,/note/n8n-arch/triggers/,触发器与入口：Webhook、定时与轮询,0,2850,待改造,,,,,
