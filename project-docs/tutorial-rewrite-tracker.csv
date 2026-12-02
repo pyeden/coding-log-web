@@ -48,7 +48,7 @@
 47,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/06.扩展机制：自定义节点、代码节点与凭据.md,/note/n8n-arch/extensions/,扩展机制：自定义节点、代码节点与凭据,0,2896,待改造,,,,,
 48,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/07.部署形态：单机、队列模式与横向扩展.md,/note/n8n-arch/deployment/,部署形态：单机、队列模式与横向扩展,0,2774,待改造,,,,,
 49,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/08.运维与安全：可观测性、备份与升级.md,/note/n8n-arch/ops/,运维与安全：可观测性、备份与升级,0,2757,待改造,,,,,
-50,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/00.导读：为什么读-LangGraph.md,/note/langgraph/intro/,导读：为什么读 LangGraph,0,2723,待验证,qa,4145e57,,,
+50,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/00.导读：为什么读-LangGraph.md,/note/langgraph/intro/,导读：为什么读 LangGraph,0,2723,已上线,pm,4145e57,2026-12-02-tutorial-langgraph-intro-5a18846,2026-12-02,QA PASS 10/10；3 图；线上 375/1280 图内 16.03px、6 details 可展开、无横向溢出
 51,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/01.架构总览：包结构、运行时与定位.md,/note/langgraph/overview/,架构总览：包结构、运行时与定位,0,2504,已上线,pm,339d546,2026-12-02-tutorial-langgraph-overview-b500ca6,2026-12-02,QA PASS；3 图；线上 375/1280 图内 16.03px、表格可滚、无横向溢出
 52,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/02.状态与图：State、Reducer与编译.md,/note/langgraph/state-graph/,状态与图：State、Reducer 与编译,0,2446,待改造,,,,,
 53,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/03.控制流：条件边、循环与-Send.md,/note/langgraph/control-flow/,控制流：条件边、循环与 Send,0,2409,待改造,,,,,
