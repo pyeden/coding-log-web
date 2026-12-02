@@ -11,74 +11,77 @@
 
   <!-- column 0 Generator -->
   <rect x="24" y="110" width="203" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <rect x="24" y="110" width="203" height="64" rx="12" fill="#2563EB"/>
-  <rect x="24" y="162" width="203" height="12" fill="#2563EB"/>
-  <text x="38" y="138" font-size="16" font-weight="700" fill="#FFFFFF">Generator</text>
-  <text x="38" y="163" font-size="12" fill="#DBEAFE">app_generator.py</text>
-  <text x="38" y="204" font-size="16" font-weight="700" fill="#2563EB">职责</text>
-  <text x="38" y="232" font-size="16" fill="#334155">组装 prompt / 历史</text>
-  <text x="38" y="258" font-size="16" fill="#334155">检索 / 模型参数</text>
-  <text x="38" y="284" font-size="16" fill="#334155">调用 runner</text>
-  <text x="38" y="310" font-size="16" fill="#334155">结果转成事件</text>
-  <text x="38" y="346" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
-  <text x="38" y="374" font-size="16" fill="#9A3412">不写数据库业务</text>
-  <text x="38" y="400" font-size="16" fill="#9A3412">不负责 HTTP 响应</text>
+  <rect x="24" y="110" width="203" height="76" rx="12" fill="#2563EB"/>
+  <rect x="24" y="174" width="203" height="12" fill="#2563EB"/>
+  <text x="38" y="132" font-size="16" font-weight="700" fill="#FFFFFF">Generator</text>
+  <text x="38" y="154" font-size="16" fill="#DBEAFE">app_generator.py</text>
+  <text x="38" y="216" font-size="16" font-weight="700" fill="#2563EB">职责</text>
+  <text x="38" y="244" font-size="16" fill="#334155">组装 prompt / 历史</text>
+  <text x="38" y="270" font-size="16" fill="#334155">检索 / 模型参数</text>
+  <text x="38" y="296" font-size="16" fill="#334155">调用 runner</text>
+  <text x="38" y="322" font-size="16" fill="#334155">结果转成事件</text>
+  <text x="38" y="358" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
+  <text x="38" y="386" font-size="16" fill="#9A3412">不写数据库业务</text>
+  <text x="38" y="412" font-size="16" fill="#9A3412">不负责 HTTP 响应</text>
 
   <!-- column 1 Runner -->
   <rect x="241" y="110" width="203" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <rect x="241" y="110" width="203" height="64" rx="12" fill="#059669"/>
-  <rect x="241" y="162" width="203" height="12" fill="#059669"/>
-  <text x="255" y="138" font-size="16" font-weight="700" fill="#FFFFFF">Runner</text>
-  <text x="255" y="163" font-size="12" fill="#D1FAE5">app_runner.py</text>
-  <text x="255" y="204" font-size="16" font-weight="700" fill="#059669">职责</text>
-  <text x="255" y="232" font-size="16" fill="#334155">执行一次应用逻辑</text>
-  <text x="255" y="258" font-size="16" fill="#334155">含工作流图执行</text>
-  <text x="255" y="284" font-size="16" fill="#334155">共享图执行内核</text>
-  <text x="255" y="346" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
-  <text x="255" y="374" font-size="16" fill="#9A3412">不负责 HTTP 响应</text>
-  <text x="255" y="400" font-size="16" fill="#9A3412">不持有跨请求任务</text>
+  <rect x="241" y="110" width="203" height="76" rx="12" fill="#059669"/>
+  <rect x="241" y="174" width="203" height="12" fill="#059669"/>
+  <text x="255" y="132" font-size="16" font-weight="700" fill="#FFFFFF">Runner</text>
+  <text x="255" y="154" font-size="16" fill="#D1FAE5">app_runner.py</text>
+  <text x="255" y="216" font-size="16" font-weight="700" fill="#059669">职责</text>
+  <text x="255" y="244" font-size="16" fill="#334155">执行一次应用逻辑</text>
+  <text x="255" y="270" font-size="16" fill="#334155">含工作流图执行</text>
+  <text x="255" y="296" font-size="16" fill="#334155">共享图执行内核</text>
+  <text x="255" y="358" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
+  <text x="255" y="386" font-size="16" fill="#9A3412">不负责 HTTP 响应</text>
+  <text x="255" y="412" font-size="16" fill="#9A3412">不持有跨请求任务</text>
 
   <!-- column 2 Queue Manager -->
   <rect x="458" y="110" width="203" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <rect x="458" y="110" width="203" height="64" rx="12" fill="#EA580C"/>
-  <rect x="458" y="162" width="203" height="12" fill="#EA580C"/>
-  <text x="472" y="138" font-size="16" font-weight="700" fill="#FFFFFF">Queue Manager</text>
-  <text x="472" y="163" font-size="12" fill="#FFE4D6">app_queue_manager.py</text>
-  <text x="472" y="204" font-size="16" font-weight="700" fill="#EA580C">职责</text>
-  <text x="472" y="232" font-size="16" fill="#334155">持有任务 · task_id</text>
-  <text x="472" y="258" font-size="16" fill="#334155">转发停止信号</text>
-  <text x="472" y="284" font-size="16" fill="#334155">set_stop_flag</text>
-  <text x="472" y="310" font-size="16" fill="#334155">管理事件队列</text>
-  <text x="472" y="346" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
-  <text x="472" y="374" font-size="16" fill="#9A3412">不组装 prompt</text>
-  <text x="472" y="400" font-size="16" fill="#9A3412">不调模型</text>
+  <rect x="458" y="110" width="203" height="76" rx="12" fill="#EA580C"/>
+  <rect x="458" y="174" width="203" height="12" fill="#EA580C"/>
+  <text x="472" y="132" font-size="16" font-weight="700" fill="#FFFFFF">Queue Manager</text>
+  <text x="472" y="154" font-size="16" fill="#FFE4D6">app_queue_manager.py</text>
+  <text x="472" y="216" font-size="16" font-weight="700" fill="#EA580C">职责</text>
+  <text x="472" y="244" font-size="16" fill="#334155">持有任务 · task_id</text>
+  <text x="472" y="270" font-size="16" fill="#334155">转发停止信号</text>
+  <text x="472" y="296" font-size="16" fill="#334155">set_stop_flag</text>
+  <text x="472" y="322" font-size="16" fill="#334155">管理事件队列</text>
+  <text x="472" y="358" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
+  <text x="472" y="386" font-size="16" fill="#9A3412">不组装 prompt</text>
+  <text x="472" y="412" font-size="16" fill="#9A3412">不调模型</text>
 
   <!-- column 3 Response Converter -->
   <rect x="675" y="110" width="203" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <rect x="675" y="110" width="203" height="64" rx="12" fill="#475569"/>
-  <rect x="675" y="162" width="203" height="12" fill="#475569"/>
-  <text x="689" y="138" font-size="16" font-weight="700" fill="#FFFFFF">Response Converter</text>
-  <text x="689" y="163" font-size="12" fill="#E2E8F0">generate_response_converter.py</text>
-  <text x="689" y="204" font-size="16" font-weight="700" fill="#475569">职责</text>
-  <text x="689" y="232" font-size="16" fill="#334155">内部事件 → SSE</text>
-  <text x="689" y="258" font-size="16" fill="#334155">message / message_end</text>
-  <text x="689" y="284" font-size="16" fill="#334155">error / ping</text>
-  <text x="689" y="346" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
-  <text x="689" y="374" font-size="16" fill="#9A3412">不改业务状态</text>
+  <rect x="675" y="110" width="203" height="76" rx="12" fill="#475569"/>
+  <rect x="675" y="174" width="203" height="12" fill="#475569"/>
+  <text x="689" y="132" font-size="16" font-weight="700" fill="#FFFFFF">Response Converter</text>
+  <text x="689" y="154" font-size="16" fill="#E2E8F0">generate_response_</text>
+  <text x="689" y="176" font-size="16" fill="#E2E8F0">converter.py</text>
+  <text x="689" y="216" font-size="16" font-weight="700" fill="#475569">职责</text>
+  <text x="689" y="244" font-size="16" fill="#334155">内部事件 → SSE</text>
+  <text x="689" y="270" font-size="16" fill="#334155">message /</text>
+  <text x="689" y="296" font-size="16" fill="#334155">message_end</text>
+  <text x="689" y="322" font-size="16" fill="#334155">error / ping</text>
+  <text x="689" y="358" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
+  <text x="689" y="386" font-size="16" fill="#9A3412">不改业务状态</text>
 
   <!-- column 4 Task Pipeline -->
   <rect x="892" y="110" width="203" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <rect x="892" y="110" width="203" height="64" rx="12" fill="#2563EB"/>
-  <rect x="892" y="162" width="203" height="12" fill="#2563EB"/>
-  <text x="906" y="138" font-size="16" font-weight="700" fill="#FFFFFF">Task Pipeline</text>
-  <text x="906" y="163" font-size="12" fill="#DBEAFE">generate_task_pipeline.py</text>
-  <text x="906" y="204" font-size="16" font-weight="700" fill="#2563EB">职责</text>
-  <text x="906" y="232" font-size="16" fill="#334155">串联工作流事件</text>
-  <text x="906" y="258" font-size="16" fill="#334155">消息保存</text>
-  <text x="906" y="284" font-size="16" fill="#334155">流式输出</text>
-  <text x="906" y="310" font-size="16" fill="#334155">advanced-chat 专属</text>
-  <text x="906" y="346" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
-  <text x="906" y="374" font-size="16" fill="#9A3412">不重复鉴权</text>
+  <rect x="892" y="110" width="203" height="76" rx="12" fill="#2563EB"/>
+  <rect x="892" y="174" width="203" height="12" fill="#2563EB"/>
+  <text x="906" y="132" font-size="16" font-weight="700" fill="#FFFFFF">Task Pipeline</text>
+  <text x="906" y="154" font-size="16" fill="#DBEAFE">generate_task_</text>
+  <text x="906" y="176" font-size="16" fill="#DBEAFE">pipeline.py</text>
+  <text x="906" y="216" font-size="16" font-weight="700" fill="#2563EB">职责</text>
+  <text x="906" y="244" font-size="16" fill="#334155">串联工作流事件</text>
+  <text x="906" y="270" font-size="16" fill="#334155">消息保存</text>
+  <text x="906" y="296" font-size="16" fill="#334155">流式输出</text>
+  <text x="906" y="322" font-size="16" fill="#334155">advanced-chat 专属</text>
+  <text x="906" y="358" font-size="16" font-weight="700" fill="#EA580C">不该做什么</text>
+  <text x="906" y="386" font-size="16" fill="#9A3412">不重复鉴权</text>
 
   <!-- bottom panel -->
   <rect x="40" y="500" width="1040" height="300" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>

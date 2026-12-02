@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="应用运行时的六种形态矩阵，以及新增 agent 与 channel 的补充说明">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="应用运行时的六种形态矩阵，以及新增 agent 与 channel 的补充说明">
   <title>应用运行时的六种形态（AppMode 矩阵）</title>
   <desc>矩阵对比 completion、chat、advanced-chat、agent-chat、workflow、rag-pipeline 六种形态在会话、图执行、流式、端点与典型场景上的差异；右侧小卡说明新增 agent 与 channel；底部给出三个定位问题。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
   </style>
-  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
 
   <text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">应用运行时的六种形态：AppMode 矩阵</text>
   <text x="40" y="80" font-size="16" fill="#475569">经典六种面向构建者；另有新增 agent（新 Agent App）与 channel 渠道两个补充（右侧小卡）。以官方仓库当前版本为准。</text>
@@ -100,23 +100,24 @@
   <text x="888" y="222" font-size="16" fill="#334155">区别于 legacy</text>
   <text x="888" y="248" font-size="16" fill="#334155">agent-chat</text>
   <text x="888" y="278" font-size="16" fill="#334155">同走端点：</text>
-  <text x="888" y="302" font-size="15" fill="#2563EB">/v1/chat-messages</text>
+  <text x="888" y="302" font-size="16" fill="#2563EB">/v1/chat-messages</text>
   <text x="888" y="334" font-size="16" fill="#334155">守卫接受：</text>
-  <text x="888" y="358" font-size="15" fill="#334155">CHAT / AGENT_CHAT</text>
-  <text x="888" y="382" font-size="15" fill="#334155">/ ADVANCED_CHAT</text>
-  <text x="888" y="406" font-size="15" fill="#334155">/ AGENT</text>
+  <text x="888" y="358" font-size="16" fill="#334155">CHAT / AGENT_CHAT</text>
+  <text x="888" y="382" font-size="16" fill="#334155">/ ADVANCED_CHAT</text>
+  <text x="888" y="406" font-size="16" fill="#334155">/ AGENT</text>
   <text x="888" y="438" font-size="16" font-weight="700" fill="#EA580C">用错端点 → 报错</text>
   <text x="888" y="470" font-size="16" font-weight="700" fill="#C2410C">channel —— 渠道</text>
   <text x="888" y="494" font-size="16" fill="#334155">绑定微信 / 网页等</text>
   <text x="888" y="518" font-size="16" fill="#334155">不直接面向构建者</text>
 
   <!-- bottom box -->
-  <rect x="40" y="640" width="1040" height="216" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="40" y="640" width="1040" height="244" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
   <text x="60" y="676" font-size="22" font-weight="700" fill="#0F172A">怎么选：三个问题定位形态</text>
   <text x="60" y="708" font-size="16" fill="#334155">① 是否需要多轮上下文？　② 是否需要把流程画成图？　③ 输出给终端用户还是下游系统？</text>
   <text x="60" y="736" font-size="16" fill="#065F46">advanced-chat 与 workflow 共享图执行内核，差别在会话与交互；agent-chat 把「下一步」交给模型。</text>
   <text x="60" y="764" font-size="16" fill="#C2410C">常见错误：用 chat 硬扛复杂流程（把 if-else 写进 prompt）；或用 workflow 做多轮对话（没有会话记忆）。</text>
-  <text x="60" y="794" font-size="16" fill="#1D4ED8">端点规则：completion → /v1/completion-messages；chat / advanced-chat / agent-chat / agent → /v1/chat-messages；workflow → /v1/workflows/run。</text>
-  <text x="60" y="822" font-size="16" fill="#475569">用错端点不会「差不多能跑」，而是参数校验直接失败；对接前先确认形态。</text>
+  <text x="60" y="792" font-size="16" fill="#1D4ED8">端点规则：completion → /v1/completion-messages；chat / advanced-chat /</text>
+  <text x="60" y="818" font-size="16" fill="#1D4ED8">agent-chat / agent → /v1/chat-messages；workflow → /v1/workflows/run。</text>
+  <text x="60" y="846" font-size="16" fill="#475569">用错端点不会「差不多能跑」，而是参数校验直接失败；对接前先确认形态。</text>
 </svg>
 

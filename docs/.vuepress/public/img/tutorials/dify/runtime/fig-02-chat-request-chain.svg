@@ -11,56 +11,56 @@
 
   <!-- n0 client -->
   <rect x="60" y="110" width="520" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
-  <text x="76" y="132" font-size="16" font-weight="700" fill="#065F46">① 客户端</text>
-  <text x="76" y="152" font-size="15" fill="#475569">POST /v1/chat-messages · Authorization: Bearer app-xxx</text>
+  <text x="76" y="131" font-size="16" font-weight="700" fill="#065F46">① 客户端</text>
+  <text x="76" y="153" font-size="16" fill="#475569">POST /v1/chat-messages · Authorization: Bearer app-xxx</text>
   <line x1="320" y1="162" x2="320" y2="186" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n1 app_factory -->
   <rect x="60" y="188" width="520" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-  <text x="76" y="210" font-size="16" font-weight="700" fill="#1D4ED8">② Flask app_factory</text>
-  <text x="76" y="230" font-size="15" fill="#475569">before_request：请求上下文 / 日志 / License 校验</text>
+  <text x="76" y="209" font-size="16" font-weight="700" fill="#1D4ED8">② Flask app_factory</text>
+  <text x="76" y="231" font-size="16" fill="#475569">before_request：请求上下文 / 日志 / License 校验</text>
   <line x1="320" y1="240" x2="320" y2="264" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n2 ChatApi -->
   <rect x="60" y="266" width="520" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-  <text x="76" y="288" font-size="16" font-weight="700" fill="#1D4ED8">③ ChatApi（controller）</text>
-  <text x="76" y="308" font-size="15" fill="#475569">completion.py · 鉴权 / 参数校验 / 取已发布配置</text>
+  <text x="76" y="287" font-size="16" font-weight="700" fill="#1D4ED8">③ ChatApi（controller）</text>
+  <text x="76" y="309" font-size="16" fill="#475569">completion.py · 鉴权 / 参数校验 / 取已发布配置</text>
   <line x1="320" y1="318" x2="320" y2="342" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n3 generator -->
   <rect x="60" y="344" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="76" y="366" font-size="16" font-weight="700" fill="#0F172A">④ ChatAppGenerator</text>
-  <text x="76" y="386" font-size="15" fill="#475569">app_generator.py · generate → 组装输入 · _init_generate_records</text>
+  <text x="76" y="365" font-size="16" font-weight="700" fill="#0F172A">④ ChatAppGenerator</text>
+  <text x="76" y="387" font-size="16" fill="#475569">app_generator.py · generate → 组装输入 · _init_generate_records</text>
   <line x1="320" y1="396" x2="320" y2="420" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n4 queue manager -->
   <rect x="60" y="422" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="76" y="444" font-size="16" font-weight="700" fill="#0F172A">⑤ MessageBasedAppQueueManager</text>
-  <text x="76" y="464" font-size="15" fill="#475569">生成 task_id，把生成任务交给 worker</text>
+  <text x="76" y="443" font-size="16" font-weight="700" fill="#0F172A">⑤ MessageBasedAppQueueManager</text>
+  <text x="76" y="465" font-size="16" fill="#475569">生成 task_id，把生成任务交给 worker</text>
   <line x1="320" y1="474" x2="320" y2="498" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n5 worker -->
   <rect x="60" y="500" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="76" y="522" font-size="16" font-weight="700" fill="#0F172A">⑥ worker 线程</text>
-  <text x="76" y="542" font-size="15" fill="#475569">消费任务，生命周期绑定响应流</text>
+  <text x="76" y="521" font-size="16" font-weight="700" fill="#0F172A">⑥ worker 线程</text>
+  <text x="76" y="543" font-size="16" fill="#475569">消费任务，生命周期绑定响应流</text>
   <line x1="320" y1="552" x2="320" y2="576" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n6 model_manager -->
   <rect x="60" y="578" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="76" y="600" font-size="16" font-weight="700" fill="#0F172A">⑦ model_manager → provider 插件</text>
-  <text x="76" y="620" font-size="15" fill="#475569">插件进程执行模型服务，流式 chunk 回队列</text>
+  <text x="76" y="599" font-size="16" font-weight="700" fill="#0F172A">⑦ model_manager → provider 插件</text>
+  <text x="76" y="621" font-size="16" fill="#475569">插件进程执行模型服务，流式 chunk 回队列</text>
   <line x1="320" y1="630" x2="320" y2="654" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n7 converter -->
   <rect x="60" y="656" width="520" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="76" y="678" font-size="16" font-weight="700" fill="#0F172A">⑧ generate_response_converter</text>
-  <text x="76" y="698" font-size="15" fill="#475569">内部事件 → SSE</text>
+  <text x="76" y="677" font-size="16" font-weight="700" fill="#0F172A">⑧ generate_response_converter</text>
+  <text x="76" y="699" font-size="16" fill="#475569">内部事件 → SSE</text>
   <line x1="320" y1="708" x2="320" y2="732" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-gray)"/>
 
   <!-- n8 client back -->
   <rect x="60" y="734" width="520" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
-  <text x="76" y="756" font-size="16" font-weight="700" fill="#065F46">⑨ 客户端逐事件消费</text>
-  <text x="76" y="776" font-size="15" fill="#475569">text/event-stream · message / message_end / error / ping</text>
+  <text x="76" y="755" font-size="16" font-weight="700" fill="#065F46">⑨ 客户端逐事件消费</text>
+  <text x="76" y="777" font-size="16" fill="#475569">text/event-stream · message / message_end / error / ping</text>
 
   <!-- boundary card A -->
   <rect x="640" y="250" width="440" height="108" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
