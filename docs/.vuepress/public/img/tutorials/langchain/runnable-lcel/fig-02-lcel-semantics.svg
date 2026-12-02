@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="LCEL 组合语义图：上方展示 a 竖线 b 竖线 c 如何把字典依次变成消息、AI 消息与结构化输出；中间三条规则分别是数据结构决定链形状、只有 RunnableParallel 才并发、横切能力挂在链上；底部对比 with_retry 挂在链尾与挂在模型上的作用域差异">
+  <title>LCEL 组合语义：a | b 到底传了什么</title>
+  <desc>竖线只做原样传递，没有隐式类型转换。字典输出要让下游取键，否则容易 KeyError；顺序书写的调用是串行，只有 RunnableParallel 才并发；with_retry 与 with_fallbacks 的生效范围取决于挂载位置，挂链尾保护整条链，挂模型只保护模型。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="30" font-weight="700" fill="#0F172A">LCEL 组合语义：a | b 到底传了什么</text>
+  <text x="48" y="84" font-size="16" fill="#475569">竖线只做一件事：把左边输出原样交给右边输入；没有隐式转换，也没有自动并行</text>
+
+  <!-- legend -->
+  <circle cx="866" cy="46" r="6" fill="#2563EB"/>
+  <text x="880" y="51" font-size="16" fill="#475569">数据流</text>
+  <circle cx="956" cy="46" r="6" fill="#059669"/>
+  <text x="970" y="51" font-size="16" fill="#475569">正确做法</text>
+  <circle cx="866" cy="74" r="6" fill="#EA580C"/>
+  <text x="880" y="79" font-size="16" fill="#475569">常见误用</text>
+
+  <!-- flow -->
+  <text x="48" y="120" font-size="16" font-weight="700" fill="#0F172A">一次 a | b | c 的数据流</text>
+  <rect x="48" y="136" width="170" height="88" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="64" y="166" font-size="17" font-weight="700" fill="#1D4ED8" class="mono">input</text>
+  <text x="64" y="190" font-size="16" fill="#334155" class="mono">{'text': '...'}</text>
+  <text x="64" y="212" font-size="16" fill="#64748B">业务字典</text>
+
+  <rect x="250" y="136" width="170" height="88" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="266" y="166" font-size="17" font-weight="700" fill="#1D4ED8">a · Prompt</text>
+  <text x="266" y="190" font-size="16" fill="#334155">字典 → 消息序列</text>
+  <text x="266" y="212" font-size="16" fill="#64748B">填充变量</text>
+
+  <rect x="452" y="136" width="170" height="88" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="468" y="166" font-size="17" font-weight="700" fill="#1D4ED8">b · Model</text>
+  <text x="468" y="190" font-size="16" fill="#334155">消息 → AIMessage</text>
+  <text x="468" y="212" font-size="16" fill="#64748B">厂商差异被吸收</text>
+
+  <rect x="654" y="136" width="170" height="88" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="670" y="166" font-size="17" font-weight="700" fill="#1D4ED8">c · Parser</text>
+  <text x="670" y="190" font-size="16" fill="#334155">消息 → str / dict</text>
+  <text x="670" y="212" font-size="16" fill="#64748B">校验与结构化</text>
+
+  <rect x="856" y="136" width="200" height="88" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="872" y="166" font-size="17" font-weight="700" fill="#047857" class="mono">output</text>
+  <text x="872" y="190" font-size="16" fill="#334155">下游拿到的形状</text>
+  <text x="872" y="212" font-size="16" fill="#64748B">由 output_schema 决定</text>
+
+  <line x1="218" y1="180" x2="246" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="180" x2="448" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="622" y1="180" x2="650" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="824" y1="180" x2="852" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="48" y="252" font-size="16" fill="#64748B">竖线不会把 dict 自动摊平，也不会把 str 自动包成消息；每一步的输入必须匹配下一步的 input_schema。</text>
+
+  <text x="48" y="286" font-size="16" font-weight="700" fill="#0F172A">三条规则</text>
+  <line x1="48" y1="296" x2="1072" y2="296" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- rule 1 -->
+  <rect x="48" y="312" width="336" height="208" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="68" y="344" font-size="19" font-weight="700" fill="#0F172A">规则一 · 形状由数据结构决定</text>
+  <rect x="68" y="362" width="120" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="128" y="388" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">a 输出 dict</text>
+  <line x1="190" y1="374" x2="226" y2="362" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="190" y1="394" x2="226" y2="410" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="230" y="344" width="128" height="36" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="294" y="367" font-size="16" fill="#334155" text-anchor="middle">b 收整个 dict</text>
+  <rect x="230" y="392" width="128" height="44" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <text x="294" y="412" font-size="16" fill="#047857" text-anchor="middle">b 只取 ['text']</text>
+  <text x="294" y="426" font-size="12" fill="#047857" text-anchor="middle">lambda / assign</text>
+  <text x="68" y="462" font-size="16" fill="#334155">取键靠 lambda 或 assign</text>
+  <text x="68" y="488" font-size="16" font-weight="700" fill="#EA580C">KeyError 多半是忘了链上在传 dict</text>
+  <text x="68" y="510" font-size="16" fill="#64748B">先看 output_schema，再打印日志</text>
+
+  <!-- rule 2 -->
+  <rect x="400" y="312" width="336" height="208" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="420" y="344" font-size="19" font-weight="700" fill="#0F172A">规则二 · 并行不是自动的</text>
+  <rect x="420" y="360" width="84" height="32" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="462" y="381" font-size="16" fill="#334155" text-anchor="middle" class="mono">invoke A</text>
+  <rect x="540" y="360" width="84" height="32" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="582" y="381" font-size="16" fill="#334155" text-anchor="middle" class="mono">invoke B</text>
+  <line x1="506" y1="376" x2="536" y2="376" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+  <text x="522" y="352" font-size="12" fill="#EA580C" text-anchor="middle">串行</text>
+  <rect x="420" y="412" width="66" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="453" y="432" font-size="13" fill="#1D4ED8" text-anchor="middle" class="mono">input</text>
+  <line x1="488" y1="427" x2="536" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="488" y1="427" x2="536" y2="452" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="540" y="392" width="68" height="28" rx="5" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="574" y="411" font-size="13" fill="#334155" text-anchor="middle">A</text>
+  <rect x="540" y="438" width="68" height="28" rx="5" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="574" y="457" font-size="13" fill="#334155" text-anchor="middle">B</text>
+  <line x1="610" y1="406" x2="632" y2="420" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="610" y1="452" x2="632" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="634" y="410" width="84" height="38" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <text x="676" y="434" font-size="13" fill="#047857" text-anchor="middle" class="mono">{A, B}</text>
+  <text x="420" y="500" font-size="16" font-weight="700" fill="#059669">RunnableParallel 才并发</text>
+  <text x="420" y="524" font-size="16" fill="#64748B">顺序书写两行 invoke 仍然是串行</text>
+
+  <!-- rule 3 -->
+  <rect x="752" y="312" width="320" height="208" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="772" y="344" font-size="19" font-weight="700" fill="#0F172A">规则三 · 横切能力挂在链上</text>
+  <text x="772" y="378" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">a | b | c</text>
+  <path d="M 772 390 L 772 402 L 930 402 L 930 390" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="772" y="426" font-size="16" fill="#EA580C">with_retry 挂链尾 → 整条链</text>
+  <rect x="772" y="446" width="90" height="30" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="817" y="466" font-size="16" fill="#334155" text-anchor="middle" class="mono">model</text>
+  <rect x="870" y="446" width="132" height="30" rx="15" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="936" y="466" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">with_retry</text>
+  <text x="772" y="504" font-size="16" fill="#059669">挂在模型上 → 只保护模型调用</text>
+
+  <!-- scope comparison -->
+  <text x="48" y="566" font-size="20" font-weight="700" fill="#0F172A">作用域对比：挂在链尾 vs 挂在模型上</text>
+  <rect x="48" y="580" width="500" height="136" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="68" y="610" font-size="17" font-weight="700" fill="#9A3412" class="mono">chain.with_retry(...)</text>
+  <rect x="68" y="624" width="88" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="112" y="644" font-size="13" fill="#334155" text-anchor="middle">prompt</text>
+  <rect x="166" y="624" width="88" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="210" y="644" font-size="13" fill="#334155" text-anchor="middle">model</text>
+  <rect x="264" y="624" width="88" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="308" y="644" font-size="13" fill="#334155" text-anchor="middle">parser</text>
+  <path d="M 68 664 L 68 674 L 352 674 L 352 664" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="68" y="700" font-size="16" fill="#9A3412">提示词构造失败也会重试；整条链的异常都进入重试</text>
+  <rect x="572" y="580" width="500" height="136" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="592" y="610" font-size="17" font-weight="700" fill="#047857" class="mono">model.with_retry(...)</text>
+  <rect x="592" y="624" width="88" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="636" y="644" font-size="13" fill="#334155" text-anchor="middle">prompt</text>
+  <rect x="690" y="624" width="104" height="30" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+  <text x="742" y="644" font-size="13" fill="#047857" text-anchor="middle">model</text>
+  <rect x="804" y="624" width="88" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="848" y="644" font-size="13" fill="#334155" text-anchor="middle">parser</text>
+  <path d="M 690 664 L 690 674 L 794 674 L 794 664" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <text x="592" y="700" font-size="16" fill="#047857">只重试模型调用；提示词或解析器出错不会触发它</text>
+
+  <text x="48" y="760" font-size="16" font-weight="700" fill="#475569">with_fallbacks 同理：挂在哪一层，就只兜住那一层及其上游。</text>
+  <text x="1072" y="760" font-size="16" fill="#64748B" text-anchor="end">图 2 · LCEL 组合语义与作用域</text>
+</svg>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img" aria-label="Runnable 契约图：左侧输入 schema 经过 Runnable 契约进入输出 schema；下方三栏分别展示 invoke 单进单出、batch 并发调用、stream 片段聚合三种执行形态，底部列出自定义 Runnable 的四条约定">
+  <title>Runnable 契约：一份逻辑，多形态执行</title>
+  <desc>输入 schema 与输出 schema 夹住 Runnable 契约。同一份实现暴露 invoke、batch、stream 与异步方法：batch 是并发 invoke，结果保持输入顺序；stream 的片段拼接后等于 invoke 结果；底部四条约定要求四个入口共享 schema 与业务逻辑。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="30" font-weight="700" fill="#0F172A">Runnable 契约：一份逻辑，多形态执行</text>
+  <text x="48" y="84" font-size="16" fill="#475569">四种入口不是四套代码；输入输出 schema 不变，业务逻辑只写一次</text>
+
+  <!-- legend -->
+  <circle cx="846" cy="46" r="6" fill="#2563EB"/>
+  <text x="860" y="51" font-size="16" fill="#475569">契约 / schema</text>
+  <circle cx="966" cy="46" r="6" fill="#059669"/>
+  <text x="980" y="51" font-size="16" fill="#475569">执行结果</text>
+  <circle cx="846" cy="74" r="6" fill="#EA580C"/>
+  <text x="860" y="79" font-size="16" fill="#475569">注意 / 边界</text>
+
+  <!-- input schema -->
+  <rect x="64" y="126" width="230" height="88" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="84" y="155" font-size="18" font-weight="700" fill="#1D4ED8" class="mono">input_schema</text>
+  <text x="84" y="181" font-size="16" fill="#334155">业务字典 / 消息 / 字符串</text>
+  <text x="84" y="203" font-size="16" fill="#64748B">组合前先核对形状</text>
+
+  <!-- core -->
+  <text x="352" y="108" font-size="16" font-weight="700" fill="#2563EB">CONTRACT</text>
+  <rect x="352" y="118" width="390" height="112" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.4"/>
+  <text x="372" y="148" font-size="18" font-weight="700" fill="#0F172A">Runnable：同一份组合逻辑</text>
+  <rect x="372" y="164" width="76" height="30" rx="15" fill="#2563EB"/>
+  <text x="410" y="184" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">invoke</text>
+  <rect x="458" y="164" width="76" height="30" rx="15" fill="#2563EB"/>
+  <text x="496" y="184" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">batch</text>
+  <rect x="544" y="164" width="80" height="30" rx="15" fill="#2563EB"/>
+  <text x="584" y="184" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">stream</text>
+  <rect x="634" y="164" width="88" height="30" rx="15" fill="#1E40AF"/>
+  <text x="678" y="184" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" class="mono">async ×3</text>
+  <text x="372" y="216" font-size="16" fill="#475569">同步与异步成对出现，共享同一实现</text>
+
+  <!-- output schema -->
+  <rect x="770" y="126" width="266" height="88" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="790" y="155" font-size="18" font-weight="700" fill="#1D4ED8" class="mono">output_schema</text>
+  <text x="790" y="181" font-size="16" fill="#334155">结构化结果 / str / dict</text>
+  <text x="790" y="203" font-size="16" fill="#64748B">下游只认这个形状</text>
+
+  <line x1="296" y1="170" x2="346" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="744" y1="170" x2="764" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <text x="48" y="266" font-size="16" font-weight="700" fill="#0F172A">同一逻辑，多形态执行</text>
+  <line x1="48" y1="278" x2="1052" y2="278" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- panel 1 -->
+  <rect x="48" y="300" width="328" height="250" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="72" y="334" font-size="22" font-weight="700" fill="#0F172A">invoke：单进单出</text>
+  <rect x="72" y="356" width="120" height="38" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="132" y="380" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">input</text>
+  <rect x="226" y="356" width="120" height="38" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="286" y="380" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">output</text>
+  <line x1="194" y1="375" x2="222" y2="375" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="72" y="432" font-size="16" fill="#334155">阻塞式，返回完整结果</text>
+  <text x="72" y="458" font-size="16" fill="#64748B">脚本 / 离线任务 / 单次调用</text>
+  <text x="72" y="512" font-size="16" font-weight="700" fill="#EA580C">基础形态：另两条以它为准</text>
+
+  <!-- panel 2 -->
+  <rect x="392" y="300" width="316" height="250" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="416" y="334" font-size="22" font-weight="700" fill="#0F172A">batch：并发 invoke</text>
+  <rect x="416" y="358" width="62" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="447" y="377" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">i1</text>
+  <rect x="416" y="396" width="62" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="447" y="415" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">i2</text>
+  <rect x="416" y="434" width="62" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="447" y="453" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">i3</text>
+  <line x1="482" y1="372" x2="552" y2="372" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="482" y1="410" x2="552" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="482" y1="448" x2="552" y2="448" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="556" y="358" width="120" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <text x="616" y="377" font-size="16" fill="#047857" text-anchor="middle" class="mono">o1</text>
+  <rect x="556" y="396" width="120" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <text x="616" y="415" font-size="16" fill="#047857" text-anchor="middle" class="mono">o2</text>
+  <rect x="556" y="434" width="120" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <text x="616" y="453" font-size="16" fill="#047857" text-anchor="middle" class="mono">o3</text>
+  <text x="416" y="500" font-size="16" fill="#334155">结果顺序与输入列表一致</text>
+  <text x="416" y="526" font-size="16" fill="#64748B">max_concurrency 控并发上限</text>
+
+  <!-- panel 3 -->
+  <rect x="724" y="300" width="328" height="250" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="748" y="334" font-size="22" font-weight="700" fill="#0F172A">stream：片段 → 聚合</text>
+  <rect x="748" y="356" width="76" height="34" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="786" y="378" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">input</text>
+  <line x1="826" y1="373" x2="846" y2="373" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="850" y="356" width="24" height="34" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="862" y="378" font-size="16" fill="#334155" text-anchor="middle" class="mono">R</text>
+  <rect x="878" y="356" width="24" height="34" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="890" y="378" font-size="16" fill="#334155" text-anchor="middle" class="mono">u</text>
+  <rect x="906" y="356" width="24" height="34" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="918" y="378" font-size="16" fill="#334155" text-anchor="middle" class="mono">n</text>
+  <text x="940" y="380" font-size="16" fill="#64748B">…</text>
+  <path d="M 918 392 L 918 404 L 803 404 L 803 412" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="748" y="414" width="110" height="36" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="803" y="438" font-size="16" font-weight="700" fill="#334155" text-anchor="middle" class="mono">join(chunks)</text>
+  <line x1="860" y1="432" x2="878" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="882" y="414" width="132" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="948" y="438" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">== invoke 结果</text>
+  <text x="748" y="494" font-size="16" fill="#334155">片段粒度由实现决定</text>
+  <text x="748" y="520" font-size="16" fill="#64748B">以官方文档为准，先真机验证</text>
+
+  <!-- conventions -->
+  <text x="64" y="606" font-size="20" font-weight="700" fill="#0F172A">自定义 Runnable 的四条约定</text>
+  <rect x="64" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="82" y="650" font-size="16" font-weight="700" fill="#1D4ED8">契约一致</text>
+  <text x="82" y="676" font-size="16" fill="#475569">四个入口共享同一份</text>
+  <text x="82" y="696" font-size="16" fill="#475569">输入 / 输出 schema</text>
+  <rect x="316" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="334" y="650" font-size="16" font-weight="700" fill="#1D4ED8">batch 保序</text>
+  <text x="334" y="676" font-size="16" fill="#475569">输出顺序必须等于</text>
+  <text x="334" y="696" font-size="16" fill="#475569">输入列表顺序</text>
+  <rect x="568" y="622" width="236" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="586" y="650" font-size="16" font-weight="700" fill="#1D4ED8">stream 可聚合</text>
+  <text x="586" y="676" font-size="16" fill="#475569">片段拼接结果必须</text>
+  <text x="586" y="696" font-size="16" fill="#475569">等于 invoke</text>
+  <rect x="820" y="622" width="232" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="838" y="650" font-size="16" font-weight="700" fill="#1D4ED8">同步异步同源</text>
+  <text x="838" y="676" font-size="16" fill="#475569">异步版本不复制</text>
+  <text x="838" y="696" font-size="16" fill="#475569">业务逻辑</text>
+
+  <text x="48" y="760" font-size="16" fill="#64748B">图 1 · Runnable 契约四方法</text>
+  <text x="1052" y="760" font-size="16" fill="#64748B" text-anchor="end">契约只规定形状与入口</text>
+</svg>
