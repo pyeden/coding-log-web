@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 740" width="1100" height="740" role="img" aria-label="审批型与编辑型对比：审批型只回答发不发，恢复值是 approved 与拒绝原因；编辑型让人修改草稿，恢复值必须重新校验长度、格式、枚举并丢弃越权字段；选择型与澄清型是另外两种形态；底部强调副作用放在挂起之后的独立节点并做幂等">
+  <title>审批型与编辑型：问的问题不一样</title>
+  <desc>左右两张卡片对比审批型与编辑型：审批型挂起时给出动作、参数、风险，恢复时收 approved 与 reason，节点要把决策做窄；编辑型挂起时给出草稿与可编辑字段，恢复时收修改内容，节点必须把人工输入当不可信数据重新校验。下方补充选择型与澄清型，底部强调副作用放在挂起后的独立节点并用 thread_id 与 interrupt_id 做幂等。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f2-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="f2-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+  </defs>
+  <rect width="1100" height="740" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">审批型 vs 编辑型：同一个 interrupt，两种责任边界</text>
+  <text x="48" y="80" font-size="16" fill="#475569">审批只回答「发不发」；编辑把人工内容当外部输入，必须重新校验</text>
+
+  <!-- approval card -->
+  <rect x="48" y="108" width="492" height="318" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="48" y="108" width="492" height="52" rx="12" fill="#EFF6FF"/>
+  <rect x="48" y="148" width="492" height="12" fill="#EFF6FF"/>
+  <text x="68" y="142" font-size="22" font-weight="700" fill="#1D4ED8">审批型：只回答发不发</text>
+
+  <text x="68" y="190" font-size="16" font-weight="700" fill="#475569">挂起时给出</text>
+  <rect x="68" y="200" width="138" height="38" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="137" y="225" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">action</text>
+  <rect x="218" y="200" width="138" height="38" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="287" y="225" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">params</text>
+  <rect x="368" y="200" width="152" height="38" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="444" y="225" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">risk</text>
+
+  <text x="68" y="276" font-size="16" font-weight="700" fill="#475569">恢复时收到</text>
+  <rect x="68" y="286" width="452" height="38" rx="7" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="84" y="311" font-size="16" fill="#1D4ED8" class="mono">{approved: bool, reason?: str}</text>
+
+  <text x="68" y="362" font-size="16" font-weight="700" fill="#475569">节点必须做</text>
+  <text x="68" y="388" font-size="16" fill="#334155">决策做窄；拒绝把 reason 写回状态</text>
+  <text x="68" y="412" font-size="16" fill="#334155">不抛异常结束，留给后续节点重试</text>
+
+  <!-- edit card -->
+  <rect x="560" y="108" width="492" height="318" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="560" y="108" width="492" height="52" rx="12" fill="#FFF7ED"/>
+  <rect x="560" y="148" width="492" height="12" fill="#FFF7ED"/>
+  <text x="580" y="142" font-size="22" font-weight="700" fill="#C2410C">编辑型：人改内容再继续</text>
+
+  <text x="580" y="190" font-size="16" font-weight="700" fill="#475569">挂起时给出</text>
+  <rect x="580" y="200" width="200" height="38" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="680" y="225" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">draft</text>
+  <rect x="792" y="200" width="240" height="38" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="912" y="225" font-size="16" fill="#0F172A" text-anchor="middle" class="mono">editable[]</text>
+
+  <text x="580" y="276" font-size="16" font-weight="700" fill="#475569">恢复时收到</text>
+  <rect x="580" y="286" width="452" height="38" rx="7" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="596" y="311" font-size="16" fill="#C2410C" class="mono">edited content / patch</text>
+
+  <text x="580" y="362" font-size="16" font-weight="700" fill="#475569">节点必须做</text>
+  <text x="580" y="388" font-size="16" fill="#334155">白名单字段 + 长度/格式/枚举校验</text>
+  <text x="580" y="412" font-size="16" fill="#334155">人工编辑是不可信输入，越权字段丢弃</text>
+
+  <!-- choice / clarify -->
+  <rect x="48" y="452" width="492" height="132" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="68" y="482" font-size="20" font-weight="700" fill="#334155">选择型：从候选里挑一个</text>
+  <text x="68" y="512" font-size="16" fill="#475569">挂起：候选项与各自代价</text>
+  <text x="68" y="538" font-size="16" fill="#475569">恢复：选中的标识；节点校验它在候选集合内</text>
+  <text x="68" y="564" font-size="16" fill="#334155">典型：多方案二选一、模型路由</text>
+
+  <rect x="560" y="452" width="492" height="132" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="580" y="482" font-size="20" font-weight="700" fill="#334155">澄清型：缺什么问什么</text>
+  <text x="580" y="512" font-size="16" fill="#475569">挂起：缺失参数 + 追问文案</text>
+  <text x="580" y="538" font-size="16" fill="#475569">恢复：用户补充值；仍缺就再次挂起追问</text>
+  <text x="580" y="564" font-size="16" fill="#334155">典型：表单补全、意图不明</text>
+
+  <!-- bottom rule -->
+  <rect x="48" y="612" width="1004" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="68" y="644" font-size="18" font-weight="700" fill="#C2410C">副作用放在挂起之后的独立节点</text>
+  <text x="68" y="672" font-size="16" fill="#334155">send_email 只在 approved 后执行；用 (thread_id, interrupt_id) 做幂等键</text>
+  <text x="68" y="696" font-size="16" fill="#475569">重复恢复最坏是状态重写，不是邮件发两遍</text>
+</svg>

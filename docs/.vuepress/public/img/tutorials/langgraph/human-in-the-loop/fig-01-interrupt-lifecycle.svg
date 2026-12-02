@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" width="1100" height="690" role="img" aria-label="一次挂起的生命周期：节点内 interrupt 抛出待决值，状态按 thread_id 写入 checkpoint，第一次调用返回 pending；外部审批后用 Command(resume) 恢复，节点从函数第一行重入，而不是从 interrupt 那一行继续，之后继续执行、再次挂起或走到 END">
+  <title>一次挂起的生命周期</title>
+  <desc>顶部六步链路：interrupt 调用、抛出待决值、状态落盘、第一次返回 pending、外部审批、Command 恢复。下方展示节点函数从头重入，interrupt 之前的日志会再次执行，interrupt 这一行只负责返回恢复值。底部三个出口：继续执行、再次挂起、走到 END。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="f1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="f1-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="f1-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1100" height="690" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">一次挂起的一生：抛值 → 落盘 → 审批 → 重入</text>
+  <text x="48" y="80" font-size="16" fill="#475569">恢复不是从 interrupt 那一行继续，而是从节点函数第一行重新执行</text>
+
+  <circle cx="607" cy="106" r="7" fill="#2563EB"/>
+  <text x="621" y="112" font-size="16" fill="#475569">第一次执行</text>
+  <circle cx="731" cy="106" r="7" fill="#059669"/>
+  <text x="745" y="112" font-size="16" fill="#475569">checkpoint / 审批</text>
+  <circle cx="940" cy="106" r="7" fill="#EA580C"/>
+  <text x="954" y="112" font-size="16" fill="#475569">恢复 / 重入</text>
+
+  <!-- six steps -->
+  <rect x="44" y="130" width="155" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="64" cy="150" r="12" fill="#2563EB"/>
+  <text x="64" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="121" y="180" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">interrupt()</text>
+  <text x="121" y="204" font-size="16" fill="#475569" text-anchor="middle">节点内调用</text>
+
+  <line x1="199" y1="178" x2="213" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+
+  <rect x="217" y="130" width="155" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="237" cy="150" r="12" fill="#2563EB"/>
+  <text x="237" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="294" y="180" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">抛出待决值</text>
+  <text x="294" y="204" font-size="16" fill="#475569" text-anchor="middle" class="mono">Interrupt</text>
+
+  <line x1="372" y1="178" x2="386" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+
+  <rect x="390" y="130" width="155" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="410" cy="150" r="12" fill="#059669"/>
+  <text x="410" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="467" y="180" font-size="16" font-weight="700" fill="#047857" text-anchor="middle" class="mono">checkpoint</text>
+  <text x="467" y="204" font-size="16" fill="#475569" text-anchor="middle" class="mono">thread_id 键</text>
+
+  <line x1="545" y1="178" x2="559" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+
+  <rect x="563" y="130" width="155" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="583" cy="150" r="12" fill="#2563EB"/>
+  <text x="583" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="640" y="180" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">第一次返回</text>
+  <text x="640" y="204" font-size="16" fill="#475569" text-anchor="middle" class="mono">pending</text>
+
+  <line x1="718" y1="178" x2="732" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+
+  <rect x="736" y="130" width="155" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="756" cy="150" r="12" fill="#059669"/>
+  <text x="756" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="813" y="180" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">外部审批</text>
+  <text x="813" y="204" font-size="16" fill="#475569" text-anchor="middle">人做决定</text>
+
+  <line x1="891" y1="178" x2="905" y2="178" stroke="#EA580C" stroke-width="2" marker-end="url(#f1-orange)"/>
+
+  <rect x="909" y="130" width="155" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <circle cx="929" cy="150" r="12" fill="#EA580C"/>
+  <text x="929" y="155" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="986" y="180" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle" class="mono">Command</text>
+  <text x="986" y="204" font-size="16" fill="#475569" text-anchor="middle" class="mono">resume=value</text>
+
+  <!-- down to panel -->
+  <path d="M986,226 L986,282" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#f1-orange)"/>
+  <text x="974" y="258" font-size="16" fill="#C2410C" text-anchor="end">同一 thread 恢复</text>
+
+  <!-- re-entry panel -->
+  <rect x="60" y="292" width="980" height="270" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="84" y="324" font-size="22" font-weight="700" fill="#0F172A">恢复时：节点从函数第一行重入</text>
+
+  <rect x="76" y="342" width="610" height="192" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <line x1="64" y1="358" x2="64" y2="386" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+  <text x="90" y="380" font-size="16" fill="#0F172A" class="mono" xml:space="preserve">def approve_send(state):</text>
+  <text x="90" y="410" font-size="16" fill="#334155" class="mono" xml:space="preserve">    log("enter")        # 恢复时再执行一次</text>
+  <rect x="84" y="422" width="592" height="30" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-dasharray="5 4"/>
+  <text x="90" y="442" font-size="16" fill="#C2410C" class="mono" xml:space="preserve">    decision = interrupt(payload)</text>
+  <text x="90" y="472" font-size="16" fill="#334155" class="mono" xml:space="preserve">    if decision.get("approved"):</text>
+  <text x="90" y="502" font-size="16" fill="#334155" class="mono" xml:space="preserve">        ...</text>
+  <text x="90" y="524" font-size="16" fill="#64748B">↑ 绿色重入点：这次从函数入口开始，不是从橙色行开始</text>
+
+  <rect x="710" y="342" width="310" height="70" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="726" y="370" font-size="16" font-weight="700" fill="#047857">重入点 = 函数第一行</text>
+  <text x="726" y="396" font-size="16" fill="#475569">interrupt 之前的代码会重跑</text>
+
+  <rect x="710" y="424" width="310" height="70" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="726" y="452" font-size="16" font-weight="700" fill="#C2410C">interrupt 只返回恢复值</text>
+  <text x="726" y="478" font-size="16" fill="#475569">它不是恢复的起点</text>
+
+  <text x="710" y="534" font-size="16" fill="#334155">副作用 → 幂等或独立节点</text>
+
+  <!-- outcomes -->
+  <line x1="210" y1="562" x2="210" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+  <line x1="550" y1="562" x2="550" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+  <line x1="890" y1="562" x2="890" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+
+  <rect x="60" y="600" width="300" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="210" y="626" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">继续执行</text>
+  <text x="210" y="650" font-size="16" fill="#475569" text-anchor="middle">沿边进入下一个节点</text>
+
+  <rect x="400" y="600" width="300" height="64" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="550" y="626" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">再次挂起</text>
+  <text x="550" y="650" font-size="16" fill="#475569" text-anchor="middle">后面还有 interrupt（多级审批）</text>
+
+  <rect x="740" y="600" width="300" height="64" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="890" y="626" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">走到 END</text>
+  <text x="890" y="650" font-size="16" fill="#475569" text-anchor="middle">next 变成空元组</text>
+</svg>

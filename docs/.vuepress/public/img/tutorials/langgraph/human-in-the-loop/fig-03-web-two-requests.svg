@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 920" width="1100" height="920" role="img" aria-label="Web 两次请求时序：POST /chat 调用 invoke 遇到 interrupt，checkpoint 落盘并返回 200 pending 与 thread_id；POST /chat/approve 先做鉴权、线程归属与幂等校验，再 invoke Command(resume)，返回最终结果或新的 pending；多级审批重复第二次请求；线程不属于当前用户时返回 403">
+  <title>Web 映射：一次挂起等于两次请求</title>
+  <desc>时序图包含前端、服务端、LangGraph 图三个角色。第一次请求 POST /chat 派生 thread_id、调用 invoke，遇到 interrupt 后 checkpoint 落盘，返回 200 pending 与待决项。第二次请求 POST /chat/approve 先做鉴权、线程归属和幂等校验，校验失败返回 403，通过后调用 invoke(Command(resume))，返回 done 或新的 pending。底部说明多级审批继续复用同一个 approve 接口。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="f3-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="f3-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="f3-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="f3-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1100" height="920" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="27" font-weight="700" fill="#0F172A">Web 映射：一次挂起 = 两次 HTTP 请求</text>
+  <text x="48" y="80" font-size="16" fill="#475569">第一次返回 pending，第二次带审批决定恢复同一条线程；鉴权与幂等都在第二次</text>
+
+  <!-- actors -->
+  <rect x="60" y="104" width="220" height="64" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="132" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">前端</text>
+  <text x="170" y="156" font-size="16" fill="#475569" text-anchor="middle">浏览器 / App</text>
+
+  <rect x="410" y="104" width="220" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="520" y="132" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">服务端</text>
+  <text x="520" y="156" font-size="16" fill="#475569" text-anchor="middle">接口与鉴权</text>
+
+  <rect x="755" y="104" width="230" height="64" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="870" y="132" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">LangGraph 图</text>
+  <text x="870" y="156" font-size="16" fill="#475569" text-anchor="middle">checkpointer</text>
+
+  <line x1="170" y1="168" x2="170" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="520" y1="168" x2="520" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="870" y1="168" x2="870" y2="845" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- phase 1 -->
+  <rect x="28" y="186" width="1044" height="294" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="44" y="212" font-size="16" font-weight="700" fill="#475569">第一次请求 · 创建线程并挂起</text>
+
+  <text x="345" y="230" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">POST /chat</text>
+  <text x="345" y="250" font-size="16" fill="#475569" text-anchor="middle">message + session</text>
+  <line x1="170" y1="262" x2="514" y2="262" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
+
+  <text x="695" y="296" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">invoke(state, thread_id)</text>
+  <line x1="520" y1="312" x2="864" y2="312" stroke="#2563EB" stroke-width="2" marker-end="url(#f3-blue)"/>
+
+  <rect x="740" y="330" width="340" height="54" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="756" y="354" font-size="16" font-weight="700" fill="#047857">interrupt 挂起</text>
+  <text x="756" y="376" font-size="16" fill="#475569">按 thread_id 写入 checkpoint</text>
+
+  <text x="695" y="404" font-size="16" fill="#475569" text-anchor="middle" class="mono">__interrupt__ + next</text>
+  <line x1="870" y1="420" x2="526" y2="420" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
+
+  <text x="345" y="449" font-size="16" fill="#1D4ED8" text-anchor="middle">200 pending + thread_id</text>
+  <line x1="520" y1="465" x2="176" y2="465" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
+
+  <!-- phase 2 -->
+  <rect x="28" y="500" width="1044" height="348" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="44" y="526" font-size="16" font-weight="700" fill="#C2410C">第二次请求 · 审批并恢复同一条线程</text>
+
+  <text x="345" y="534" font-size="16" fill="#C2410C" text-anchor="middle" class="mono">POST /chat/approve</text>
+  <text x="345" y="554" font-size="16" fill="#475569" text-anchor="middle">interrupt_id + decision</text>
+  <line x1="170" y1="566" x2="514" y2="566" stroke="#EA580C" stroke-width="2" marker-end="url(#f3-orange)"/>
+
+  <rect x="360" y="582" width="330" height="72" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="376" y="606" font-size="16" font-weight="700" fill="#C2410C">鉴权 + thread 归属校验</text>
+  <text x="376" y="628" font-size="16" fill="#475569" class="mono">幂等：(thread_id, interrupt_id)</text>
+  <text x="376" y="648" font-size="16" fill="#DC2626">不通过 → 403，不调用 invoke</text>
+
+  <text x="695" y="684" font-size="16" fill="#C2410C" text-anchor="middle" class="mono">invoke(Command(resume))</text>
+  <line x1="520" y1="700" x2="864" y2="700" stroke="#EA580C" stroke-width="2" marker-end="url(#f3-orange)"/>
+
+  <rect x="740" y="716" width="340" height="54" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="756" y="740" font-size="16" font-weight="700" fill="#047857">节点从头重入</text>
+  <text x="756" y="762" font-size="16" fill="#475569">继续 / 再次挂起 / 走到 END</text>
+
+  <text x="695" y="780" font-size="16" fill="#475569" text-anchor="middle">结果 / 新的 __interrupt__</text>
+  <line x1="870" y1="795" x2="526" y2="795" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
+
+  <text x="345" y="816" font-size="16" fill="#C2410C" text-anchor="middle">200 done / 新 pending</text>
+  <line x1="520" y1="832" x2="176" y2="832" stroke="#475569" stroke-width="2" marker-end="url(#f3-gray)"/>
+
+  <!-- multi-level note -->
+  <rect x="48" y="862" width="1004" height="46" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="66" y="891" font-size="16" fill="#047857">多级审批：响应仍是 pending 时，用新的 interrupt_id 再走一次 /chat/approve，不需要新接口</text>
+</svg>
