@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="Send fan-out 图：plan 节点按 items 生成三个 Send，每个 worker 拿到私有输入，结果写入带追加 reducer 的 results，最后由 merge 归并">
+  <title>Send 动态 fan-out 与 reducer 收口</title>
+  <desc>plan 返回三个 Send，分别把 item A、B、C 作为私有载荷发给 worker。三个 worker 并行执行、互不可见；结果写入 results 字段，该字段用 operator.add 做追加 reducer，超步末合并成三条，merge 只读归并成 summary。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="s-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="s-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="s-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="s-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="740" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="27" font-weight="700" fill="#0F172A">Send：按运行时数量 fan-out，再靠 reducer 收口</text>
+  <text x="48" y="84" font-size="16" fill="#475569">plan 返回一组 Send；每个 worker 只拿私有输入；结果写进带 reducer 的 results，merge 只读归并</text>
+
+  <!-- legend -->
+  <rect x="48" y="99" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="70" y="112" font-size="16" fill="#475569">节点</text>
+  <rect x="130" y="99" width="14" height="14" rx="3" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="152" y="112" font-size="16" fill="#475569">Send 分发</text>
+  <rect x="272" y="99" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#059669"/>
+  <text x="294" y="112" font-size="16" fill="#475569">归并 / 收口</text>
+
+  <!-- plan -->
+  <rect x="430" y="140" width="260" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="456" y="176" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">plan</text>
+  <text x="456" y="202" font-size="16" fill="#1E40AF">按 items 生成 Send</text>
+
+  <!-- send chips -->
+  <rect x="110" y="250" width="250" height="56" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="235" y="272" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">Send("worker",</text>
+  <text x="235" y="292" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">{"item": "A"})</text>
+
+  <rect x="435" y="250" width="250" height="56" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="560" y="272" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">Send("worker",</text>
+  <text x="560" y="292" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">{"item": "B"})</text>
+
+  <rect x="760" y="250" width="250" height="56" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="885" y="272" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">Send("worker",</text>
+  <text x="885" y="292" font-size="15" text-anchor="middle" fill="#9A3412" class="mono">{"item": "C"})</text>
+
+  <!-- plan -> sends -->
+  <path d="M520,220 C420,228 300,236 235,250" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#s-orange)"/>
+  <line x1="560" y1="220" x2="560" y2="250" stroke="#EA580C" stroke-width="2" marker-end="url(#s-orange)"/>
+  <path d="M600,220 C700,228 820,236 885,250" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#s-orange)"/>
+
+  <!-- workers -->
+  <rect x="110" y="330" width="250" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="134" y="366" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">worker</text>
+  <text x="134" y="392" font-size="15" fill="#1E40AF" class="mono">输入 {item: "A"}</text>
+  <text x="134" y="418" font-size="15" fill="#475569">只读本分支输入</text>
+
+  <rect x="435" y="330" width="250" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="459" y="366" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">worker</text>
+  <text x="459" y="392" font-size="15" fill="#1E40AF" class="mono">输入 {item: "B"}</text>
+  <text x="459" y="418" font-size="15" fill="#475569">只读本分支输入</text>
+
+  <rect x="760" y="330" width="250" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="784" y="366" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">worker</text>
+  <text x="784" y="392" font-size="15" fill="#1E40AF" class="mono">输入 {item: "C"}</text>
+  <text x="784" y="418" font-size="15" fill="#475569">只读本分支输入</text>
+
+  <line x1="235" y1="306" x2="235" y2="330" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+  <line x1="560" y1="306" x2="560" y2="330" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+  <line x1="885" y1="306" x2="885" y2="330" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+
+  <!-- reducer band -->
+  <rect x="110" y="500" width="900" height="76" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="134" y="532" font-size="17" font-weight="700" fill="#1D4ED8" class="mono">results: Annotated[list, operator.add]</text>
+  <text x="134" y="558" font-size="15" fill="#1E40AF">3 个分支各写 1 条 → 超步末 reducer 合并成 3 条</text>
+
+  <line x1="235" y1="440" x2="235" y2="500" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+  <line x1="560" y1="440" x2="560" y2="500" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+  <line x1="885" y1="440" x2="885" y2="500" stroke="#2563EB" stroke-width="2" marker-end="url(#s-blue)"/>
+
+  <!-- merge -->
+  <rect x="390" y="610" width="340" height="86" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="416" y="646" font-size="20" font-weight="700" fill="#065F46" class="mono">merge</text>
+  <text x="416" y="672" font-size="15" fill="#065F46">读 results → summary</text>
+  <line x1="560" y1="576" x2="560" y2="610" stroke="#059669" stroke-width="2" marker-end="url(#s-green)"/>
+
+  <!-- notes -->
+  <rect x="60" y="598" width="290" height="100" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="76" y="626" font-size="16" font-weight="700" fill="#0F172A">分支隔离</text>
+  <text x="76" y="652" font-size="15" fill="#475569">Send 传的是私有输入，</text>
+  <text x="76" y="674" font-size="15" fill="#475569">不是父状态引用</text>
+
+  <rect x="760" y="598" width="300" height="100" rx="10" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="776" y="626" font-size="16" font-weight="700" fill="#9A3412">reducer 成对出现</text>
+  <text x="776" y="652" font-size="15" fill="#7C2D12">目标字段没有追加 reducer，</text>
+  <text x="776" y="674" font-size="15" fill="#7C2D12">并行写会抛 InvalidUpdateError</text>
+</svg>
