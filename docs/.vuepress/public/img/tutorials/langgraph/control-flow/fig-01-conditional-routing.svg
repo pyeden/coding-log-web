@@ -37,50 +37,50 @@
   <text x="68" y="196" font-size="20" font-weight="700" fill="#0F172A" class="mono">check</text>
   <text x="68" y="224" font-size="16" fill="#475569">评估草稿质量</text>
   <line x1="48" y1="240" x2="258" y2="240" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="68" y="266" font-size="15" fill="#0F172A" class="mono">score: float</text>
-  <text x="68" y="292" font-size="15" fill="#0F172A" class="mono">attempts: int</text>
+  <text x="68" y="266" font-size="16" fill="#0F172A" class="mono">score: float</text>
+  <text x="68" y="292" font-size="16" fill="#0F172A" class="mono">attempts: int</text>
 
   <!-- arrow check -> router -->
   <line x1="258" y1="235" x2="310" y2="235" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
-  <text x="262" y="222" font-size="14" fill="#475569">state</text>
+  <text x="262" y="222" font-size="16" fill="#475569">state</text>
 
   <!-- router card -->
   <rect x="310" y="140" width="360" height="300" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
   <text x="330" y="172" font-size="18" font-weight="700" fill="#0F172A">路由函数 route_after_check</text>
-  <text x="330" y="198" font-size="15" fill="#475569">纯函数：只读 state，返回一个 key</text>
+  <text x="330" y="198" font-size="16" fill="#475569">纯函数：只读 state，返回一个 key</text>
 
   <rect x="326" y="214" width="328" height="56" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
   <text x="342" y="248" font-size="16" fill="#0F172A" class="mono">score &gt;= 0.8</text>
   <rect x="470" y="228" width="64" height="28" rx="14" fill="#EFF6FF" stroke="#2563EB"/>
-  <text x="502" y="248" font-size="14" text-anchor="middle" fill="#1D4ED8" class="mono">done</text>
+  <text x="502" y="248" font-size="16" text-anchor="middle" fill="#1D4ED8" class="mono">done</text>
   <text x="552" y="248" font-size="16" fill="#475569">→ final</text>
 
   <rect x="326" y="282" width="328" height="56" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
   <text x="342" y="316" font-size="16" fill="#0F172A" class="mono">attempts &gt;= max</text>
   <rect x="500" y="296" width="86" height="28" rx="14" fill="#FFF7ED" stroke="#EA580C"/>
-  <text x="543" y="316" font-size="14" text-anchor="middle" fill="#9A3412" class="mono">give_up</text>
+  <text x="543" y="316" font-size="16" text-anchor="middle" fill="#9A3412" class="mono">give_up</text>
   <text x="596" y="316" font-size="16" fill="#475569">→ END</text>
 
   <rect x="326" y="350" width="328" height="56" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
   <text x="342" y="384" font-size="16" fill="#0F172A">其他情况（兜底）</text>
-  <rect x="486" y="364" width="70" height="28" rx="14" fill="#EFF6FF" stroke="#2563EB"/>
-  <text x="521" y="384" font-size="14" text-anchor="middle" fill="#1D4ED8" class="mono">revise</text>
+  <rect x="480" y="364" width="80" height="28" rx="14" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="520" y="384" font-size="16" text-anchor="middle" fill="#1D4ED8" class="mono">revise</text>
   <text x="566" y="384" font-size="16" fill="#475569">→ revise</text>
-  <text x="330" y="428" font-size="13" fill="#64748B">返回值只有三个取值：可枚举、可测试、可画图</text>
+  <text x="330" y="428" font-size="16" fill="#64748B">取值只有三个：可枚举、可测试、可画图</text>
 
   <!-- targets -->
   <rect x="740" y="204" width="300" height="76" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="760" y="238" font-size="20" font-weight="700" fill="#065F46" class="mono">final</text>
-  <text x="760" y="264" font-size="15" fill="#065F46">达标后整理答案</text>
-  <text x="990" y="264" font-size="14" fill="#047857" class="mono">→ END</text>
+  <text x="760" y="264" font-size="16" fill="#065F46">达标后整理答案</text>
+  <text x="1014" y="264" font-size="16" text-anchor="end" fill="#047857" class="mono">→ END</text>
 
   <rect x="740" y="272" width="300" height="76" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="760" y="306" font-size="20" font-weight="700" fill="#1D4ED8" class="mono">revise</text>
-  <text x="760" y="332" font-size="15" fill="#1E40AF">回到重写节点</text>
+  <text x="760" y="332" font-size="16" fill="#1E40AF">回到重写节点</text>
 
   <rect x="740" y="340" width="300" height="76" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="760" y="374" font-size="20" font-weight="700" fill="#9A3412" class="mono">give_up</text>
-  <text x="760" y="400" font-size="15" fill="#9A3412">兜底退出，也连 END</text>
+  <text x="760" y="400" font-size="16" fill="#9A3412">兜底退出，也连 END</text>
 
   <!-- table arrows -->
   <line x1="654" y1="242" x2="740" y2="242" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
@@ -90,8 +90,8 @@
   <!-- warning band -->
   <rect x="48" y="480" width="992" height="170" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="72" y="514" font-size="19" font-weight="700" fill="#9A3412">返回未注册节点名，会在哪一步暴露？</text>
-  <text x="72" y="546" font-size="15" fill="#7C2D12">① 路由表写了未注册节点 → compile() 直接 ValueError（实测：At 'step' node, 'condition' branch found unknown target 'final'）</text>
-  <text x="72" y="574" font-size="15" fill="#7C2D12">② 返回值不在路由表里 → 运行时 KeyError（实测：KeyError: 'giveup'）</text>
-  <text x="72" y="602" font-size="15" fill="#7C2D12">③ 没有路由表、返回值又未注册 → 编译通过、分支被静默忽略，只留一条 warning（实测：wrote to unknown channel branch）</text>
-  <text x="72" y="632" font-size="15" font-weight="700" fill="#9A3412">结论：映射表 + 兜底分支，是让错误尽早暴露的最低成本做法；③ 最危险，因为流程只是“安静地断了”。</text>
+  <text x="72" y="546" font-size="16" fill="#7C2D12">① 路由表写了未注册节点 → compile() 直接 ValueError（实测：At 'step' node, 'condition' branch found unknown target 'final'）</text>
+  <text x="72" y="574" font-size="16" fill="#7C2D12">② 返回值不在路由表里 → 运行时 KeyError（实测：KeyError: 'giveup'）</text>
+  <text x="72" y="602" font-size="16" fill="#7C2D12">③ 没有路由表、返回值又未注册 → 编译通过、分支被静默忽略，只留一条 warning（实测：wrote to unknown channel branch）</text>
+  <text x="72" y="632" font-size="16" font-weight="700" fill="#9A3412">结论：映射表 + 兜底分支，是让错误尽早暴露的最低成本做法；③ 最危险，因为流程只是“安静地断了”。</text>
 </svg>
