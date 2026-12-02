@@ -31,7 +31,7 @@
 30,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/02.上下文工程与规格驱动.md,/note/vibe-coding/context/,上下文工程与规格驱动,0,3175,待改造,,,,,
 31,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/03.从需求到合并的工作流.md,/note/vibe-coding/workflow/,从需求到合并的工作流,0,3153,待改造,,,,,
 32,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/04.质量、安全与团队落地.md,/note/vibe-coding/quality/,质量、安全与团队落地,0,3148,待改造,,,,,
-33,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/00.导读：为什么要读-Dify-的架构.md,/note/dify/intro/,导读：为什么要读 Dify 的架构,0,2869,待改造,,,,,
+33,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/00.导读：为什么要读-Dify-的架构.md,/note/dify/intro/,导读：为什么要读 Dify 的架构,0,2869,开发中,coder,,,,
 34,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/01.全景：从应用到-LLMOps-平台.md,/note/dify/overview/,全景：从应用到 LLMOps 平台,0,2894,待改造,,,,,
 35,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/02.应用运行时：六种形态与一次请求.md,/note/dify/runtime/,应用运行时：六种形态与一次请求,0,2879,待改造,,,,,
 36,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/03.Workflow-引擎：图、变量池与执行.md,/note/dify/workflow/,Workflow 引擎：图、变量池与执行,0,2864,待改造,,,,,
