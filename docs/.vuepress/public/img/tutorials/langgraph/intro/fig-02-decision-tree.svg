@@ -15,9 +15,9 @@
   <text x="550" y="208" font-size="16" fill="#475569" text-anchor="middle">（任一为「是」，就算硬需求）</text>
 
   <line x1="450" y1="220" x2="300" y2="282" stroke="#2563EB" stroke-width="2" marker-end="url(#m-blue)"/>
-  <text x="312" y="252" font-size="16" fill="#1D4ED8">任一为是</text>
+  <text x="312" y="242" font-size="16" fill="#1D4ED8">任一为是</text>
   <line x1="650" y1="220" x2="800" y2="282" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
-  <text x="700" y="252" font-size="16" fill="#475569">全部为否</text>
+  <text x="680" y="278" font-size="16" fill="#475569">全部为否</text>
 
   <rect x="80" y="290" width="430" height="160" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="104" y="325" font-size="22" font-weight="700" fill="#1D4ED8">→ 薄抽象 / 图：LangGraph</text>

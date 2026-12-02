@@ -15,7 +15,7 @@
 
   <line x1="120" y1="600" x2="730" y2="600" stroke="#475569" stroke-width="2" marker-end="url(#m-axis)"/>
   <line x1="120" y1="600" x2="120" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#m-axis)"/>
-  <text x="620" y="635" font-size="18" fill="#475569">抽象厚度 →</text>
+  <text x="570" y="635" font-size="18" fill="#475569">抽象厚度 →</text>
   <text x="56" y="360" font-size="18" fill="#475569" transform="rotate(-90 56 360)">控制力 / 可定制性 →</text>
   <text x="132" y="625" font-size="16" fill="#64748B">薄</text>
   <text x="695" y="625" font-size="16" fill="#64748B">厚</text>
@@ -26,12 +26,12 @@
   <text x="520" y="580" font-size="16" fill="#64748B">厚抽象 · 低控制</text>
 
   <line x1="170" y1="190" x2="690" y2="560" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="392" y="392" font-size="16" fill="#94A3B8" transform="rotate(36 392 392)">抽象越厚，可定制空间越小</text>
+  <text x="392" y="392" font-size="16" fill="#64748B" transform="rotate(36 392 392)">抽象越厚，可定制空间越小</text>
 
   <g>
     <circle cx="200" cy="230" r="16" fill="#475569"/>
     <text x="200" y="236" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-    <text x="222" y="225" font-size="17" font-weight="700" fill="#334155">手写 while</text>
+    <text x="222" y="225" font-size="17" font-weight="700" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">手写 while</text>
   </g>
   <g>
     <circle cx="330" cy="300" r="16" fill="#2563EB"/>
@@ -58,31 +58,31 @@
   <text x="784" y="168" font-size="22" font-weight="700" fill="#0F172A">图例：五个选项</text>
 
   <circle cx="790" cy="212" r="14" fill="#475569"/>
-  <text x="790" y="218" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="790" y="218" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
   <text x="816" y="209" font-size="22" font-weight="700" fill="#334155">手写 while</text>
   <text x="816" y="235" font-size="16" fill="#475569">极简原型、教学；</text>
   <text x="816" y="256" font-size="16" fill="#475569">路径一多就失控</text>
 
   <circle cx="790" cy="296" r="14" fill="#2563EB"/>
-  <text x="790" y="302" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="790" y="302" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
   <text x="816" y="293" font-size="22" font-weight="700" fill="#1D4ED8">LangGraph</text>
   <text x="816" y="319" font-size="16" fill="#475569">长流程、审批、恢复；</text>
   <text x="816" y="340" font-size="16" fill="#475569">状态与流程自己定义</text>
 
   <circle cx="790" cy="380" r="14" fill="#EA580C"/>
-  <text x="790" y="386" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="790" y="386" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
   <text x="816" y="377" font-size="22" font-weight="700" fill="#9A3412">AgentExecutor</text>
   <text x="816" y="403" font-size="16" fill="#475569">快速验证工具调用；</text>
   <text x="816" y="424" font-size="16" fill="#475569">分支与恢复能力弱</text>
 
   <circle cx="790" cy="464" r="14" fill="#059669"/>
-  <text x="790" y="470" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="790" y="470" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
   <text x="816" y="461" font-size="22" font-weight="700" fill="#065F46">Dify</text>
   <text x="816" y="487" font-size="16" fill="#475569">业务人员可视化搭流程；</text>
   <text x="816" y="508" font-size="16" fill="#475569">深度定制要绕路</text>
 
   <circle cx="790" cy="548" r="14" fill="#475569"/>
-  <text x="790" y="554" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="790" y="554" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
   <text x="816" y="545" font-size="22" font-weight="700" fill="#334155">n8n</text>
   <text x="816" y="571" font-size="16" fill="#475569">系统集成、定时事件；</text>
   <text x="816" y="592" font-size="16" fill="#475569">不以模型推理为核心</text>
