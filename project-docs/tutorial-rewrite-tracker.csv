@@ -53,7 +53,7 @@
 52,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/02.状态与图：State、Reducer与编译.md,/note/langgraph/state-graph/,状态与图：State、Reducer 与编译,0,2446,已上线,pm,a8a43d6,2026-12-02-tutorial-langgraph-state-graph-d9ce057,2026-12-02,QA PASS 10/10；3 图；默认并行写报错与显式覆盖丢更新已实测区分；线上 3 图 200
 53,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/03.控制流：条件边、循环与-Send.md,/note/langgraph/control-flow/,控制流：条件边、循环与 Send,0,2409,已上线,pm,2325db2,2026-12-02-tutorial-langgraph-control-flow-add2d38,2026-12-02,QA PASS 9/9；3 图；循环/路由三形态/Send/Command 实验均复现；线上 3 图 200
 54,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/04.持久化：Checkpointer、线程与时间旅行.md,/note/langgraph/persistence/,持久化：Checkpointer、线程与时间旅行,0,2354,已上线,pm,57cf8f9,2026-12-02-tutorial-langgraph-persistence-4fe950b,2026-12-02,QA PASS 9/9；同线程累积/隔离、history 8 条、update_state、分叉、SQLite 跨进程读回、副作用重放均复现；线上 3 图 200
-55,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/05.人在回路：interrupt、审批与恢复.md,/note/langgraph/human-in-the-loop/,人在回路：interrupt、审批与恢复,0,2609,待验证,qa,467dd5d,,,
+55,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/05.人在回路：interrupt、审批与恢复.md,/note/langgraph/human-in-the-loop/,人在回路：interrupt、审批与恢复,0,2609,已上线,pm,467dd5d,2026-12-02-tutorial-langgraph-hitl-ae7cf78,2026-12-02,QA PASS 9/9；挂起/恢复/拒绝/节点重入/缺 checkpointer/多级审批均复现；fig-03 返工后无重叠；线上 3 图 200
 56,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/06.多智能体：Supervisor、Swarm与子图.md,/note/langgraph/multi-agent/,多智能体：Supervisor、Swarm 与子图,0,2362,待改造,,,,,
 57,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/07.流式与可观测：stream、事件与追踪.md,/note/langgraph/streaming/,流式与可观测：stream、事件与追踪,0,2374,待改造,,,,,
 58,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/08.工程化：部署、测试与常见坑.md,/note/langgraph/engineering/,工程化：部署、测试与常见坑,0,2371,待改造,,,,,
