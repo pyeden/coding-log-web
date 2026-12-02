@@ -36,7 +36,7 @@
 35,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/02.应用运行时：六种形态与一次请求.md,/note/dify/runtime/,应用运行时：六种形态与一次请求,0,2879,已上线,pm,6356554,2026-12-03-tutorial-dify-runtime-281d9f6,2026-12-03,QA PASS 9/9；AppMode 含新增 agent、端点映射、ChatApi 守卫、worker 链路、断线≠取消均自洽；UI 修 fig-01 出界/fig-02-03 字号 6356554；线上 3 图 200
 36,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/03.Workflow-引擎：图、变量池与执行.md,/note/dify/workflow/,Workflow 引擎：图、变量池与执行,0,2864,已上线,pm,add400c,2026-12-03-tutorial-dify-workflow-6f3205c,2026-12-03,QA PASS 9/9；graphon/组装链/变量四类自洽；UI 修 SVG 根缺 width/height 致 naturalWidth 195/187/205→1120、fig-03 12px→16 add400c；线上 3 图 200
 37,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/04.RAG-与知识库：从文档到召回.md,/note/dify/rag/,RAG 与知识库：从文档到召回,0,2858,已上线,pm,ff2f697,2026-12-03-tutorial-dify-rag-294abb2,2026-12-03,QA PASS 9/9；八段链路/三 processor/四切分/索引异步/检索矩阵自洽；UI 修 fig-03 越界 3.3px 与重排卡右距 ff2f697；线上 3 图 200
-38,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/05.模型、插件与工具：能力如何外挂.md,/note/dify/plugins/,模型、插件与工具：能力如何外挂,0,2801,待验证,qa,d96b697,,,
+38,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/05.模型、插件与工具：能力如何外挂.md,/note/dify/plugins/,模型、插件与工具：能力如何外挂,0,2801,已上线,pm,d96b697,2026-12-03-tutorial-dify-plugins-3b7b0c2,2026-12-03,QA PASS 9/9；六类模型/provider 分层/plugin_daemon/工具五来源自洽；UI 修 fig-02 1461.9、fig-03 1268 出界与 3 处超卡 d96b697；线上 3 图 200
 39,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/06.数据、任务与部署：后台作业与运维边界.md,/note/dify/operations/,数据、任务与部署：后台作业与运维边界,0,2807,待改造,,,,,
 40,P1,AI技术/07.Dify架构学习笔记,docs/07.AI技术/07.Dify架构学习笔记/07.架构心得：可复用的设计取舍.md,/note/dify/lessons/,架构心得：可复用的设计取舍,0,2919,待改造,,,,,
 41,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/00.导读：为什么读-n8n-的架构.md,/note/n8n-arch/intro/,导读：为什么读 n8n 的架构,0,2693,待改造,,,,,
