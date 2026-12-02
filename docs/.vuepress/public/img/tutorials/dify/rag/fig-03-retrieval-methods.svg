@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="三种索引处理器与三种检索方式，以及元数据过滤、top_k、重排的检索顺序">
+  <title>三种索引处理器与三种检索方式</title>
+  <desc>左上三种索引处理器（段落、父子、QA），右上三种检索方式（语义、关键词、混合），底部是一次检索请求的顺序：元数据过滤、语义与关键词并行召回、融合、top_k、重排、结果。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#0F172A">三种索引处理器与三种检索方式</text>
+  <text x="40" y="78" font-size="16" fill="#475569">索引处理器决定「怎么写」，检索方式决定「怎么查」；底部是元数据过滤 → 召回 → 融合 → top_k → 重排的顺序</text>
+
+  <text x="40" y="118" font-size="22" font-weight="700" fill="#0F172A">三种索引处理器（写）</text>
+  <text x="600" y="118" font-size="22" font-weight="700" fill="#0F172A">三种检索方式（查）</text>
+
+  <!-- 段落索引 -->
+  <rect x="40" y="140" width="500" height="90" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="60" y="170" font-size="16" font-weight="700" fill="#1D4ED8">段落索引 · paragraph</text>
+  <text x="60" y="194" font-size="16" fill="#475569">普通文档，整段切片直接入库</text>
+  <text x="60" y="216" font-size="16" fill="#475569">写入：向量 + 关键词 + 摘要</text>
+
+  <!-- 父子索引 -->
+  <rect x="40" y="244" width="500" height="90" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="60" y="274" font-size="16" font-weight="700" fill="#065F46">父子索引 · parent-child</text>
+  <text x="60" y="298" font-size="16" fill="#475569">小块召回、大块生成，父子块关联</text>
+  <text x="60" y="320" font-size="16" fill="#475569">写入：子块向量 + 父块上下文</text>
+
+  <!-- QA 索引 -->
+  <rect x="40" y="348" width="500" height="90" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="60" y="378" font-size="16" font-weight="700" fill="#9A3412">QA 索引 · qa</text>
+  <text x="60" y="402" font-size="16" fill="#475569">问答对语料，命中精度高</text>
+  <text x="60" y="424" font-size="16" fill="#475569">写入：问题向量 + 答案原文</text>
+
+  <!-- 语义检索 -->
+  <rect x="600" y="140" width="480" height="90" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="170" font-size="16" font-weight="700" fill="#1D4ED8">语义检索 · semantic_search</text>
+  <text x="620" y="194" font-size="16" fill="#475569">向量相似度，覆盖同义表达</text>
+  <text x="620" y="216" font-size="16" fill="#475569">不擅长：精确编号、专有名词</text>
+
+  <!-- 关键词检索 -->
+  <rect x="600" y="244" width="480" height="90" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="620" y="274" font-size="16" font-weight="700" fill="#9A3412">关键词检索 · keyword_search</text>
+  <text x="620" y="298" font-size="16" fill="#475569">词项匹配，型号 / 条款号 / 人名</text>
+  <text x="620" y="320" font-size="16" fill="#475569">不擅长：口语化改写</text>
+
+  <!-- 混合检索 -->
+  <rect x="600" y="348" width="480" height="90" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="620" y="378" font-size="16" font-weight="700" fill="#065F46">混合检索 · hybrid_search</text>
+  <text x="620" y="402" font-size="16" fill="#475569">两路召回后融合，生产默认起点</text>
+  <text x="620" y="424" font-size="16" fill="#475569">需调权重与去重</text>
+
+  <text x="40" y="480" font-size="22" font-weight="700" fill="#0F172A">一次检索请求的顺序</text>
+
+  <!-- 元数据过滤 -->
+  <rect x="40" y="560" width="170" height="80" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="56" y="593" font-size="16" font-weight="700" fill="#475569">① 元数据过滤</text>
+  <text x="56" y="619" font-size="16" fill="#475569">先过滤再算相似度</text>
+
+  <!-- 语义召回 -->
+  <rect x="255" y="505" width="170" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="271" y="528" font-size="16" font-weight="700" fill="#1D4ED8">② 语义召回</text>
+  <text x="271" y="550" font-size="16" fill="#475569">向量相似度</text>
+
+  <!-- 关键词召回 -->
+  <rect x="255" y="630" width="170" height="56" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="271" y="653" font-size="16" font-weight="700" fill="#9A3412">② 关键词召回</text>
+  <text x="271" y="675" font-size="16" fill="#475569">词项匹配</text>
+
+  <!-- 融合 -->
+  <rect x="470" y="560" width="150" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="486" y="593" font-size="16" font-weight="700" fill="#065F46">③ 融合</text>
+  <text x="486" y="619" font-size="16" fill="#475569">归一化加权/排名</text>
+
+  <!-- top_k -->
+  <rect x="655" y="560" width="110" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="671" y="593" font-size="16" font-weight="700" fill="#1D4ED8">④ top_k</text>
+  <text x="671" y="619" font-size="16" fill="#475569">截断候选</text>
+
+  <!-- 重排 -->
+  <rect x="800" y="560" width="130" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="816" y="593" font-size="16" font-weight="700" fill="#1D4ED8">⑤ 重排</text>
+  <text x="816" y="619" font-size="16" fill="#475569">交叉编码器打分</text>
+
+  <!-- 结果 -->
+  <rect x="965" y="560" width="115" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="981" y="593" font-size="16" font-weight="700" fill="#065F46">⑥ 结果</text>
+  <text x="981" y="619" font-size="16" fill="#475569">上下文给 LLM</text>
+
+  <!-- 过滤 -> 语义 -->
+  <line x1="210" y1="585" x2="253" y2="535" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- 过滤 -> 关键词 -->
+  <line x1="210" y1="615" x2="253" y2="656" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- 语义 -> 融合 -->
+  <line x1="425" y1="535" x2="468" y2="596" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- 关键词 -> 融合 -->
+  <line x1="425" y1="656" x2="468" y2="604" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- 融合 -> top_k -->
+  <line x1="620" y1="600" x2="653" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- top_k -> 重排 -->
+  <line x1="765" y1="600" x2="798" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- 重排 -> 结果 -->
+  <line x1="930" y1="600" x2="963" y2="600" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <text x="40" y="728" font-size="16" fill="#475569">融合要点：语义与关键词的分数尺度不一致，不能直接相加；常见做法是分别归一化后加权，或按排名融合。</text>
+
+  <rect x="40" y="768" width="1040" height="56" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="802" font-size="16" fill="#475569">索引处理器决定「怎么写」，检索方式决定「怎么查」；元数据过滤必须在召回阶段生效，不能等召回后再隐藏。</text>
+</svg>
