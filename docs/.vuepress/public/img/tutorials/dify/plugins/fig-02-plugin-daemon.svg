@@ -81,6 +81,7 @@
 
   <text x="40" y="710" font-size="16" fill="#475569">蓝 = 主进程/插件 · 绿 = 守护进程/安全 · 橙 = 风险/仅开发 · 灰 = 外部 · 绿虚线 = /inner/api 回调</text>
 
-  <rect x="40" y="736" width="1040" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="60" y="772" font-size="16" fill="#475569">关键配置：SERVER_KEY / 内部 API Key 强随机；FORCE_VERIFYING_SIGNATURE=true；PLUGIN_REMOTE_INSTALLING_PORT=5003 仅开发；PLUGIN_STORAGE_TYPE=local 目录要备份。</text>
+  <rect x="40" y="736" width="1040" height="86" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="766" font-size="16" fill="#475569">关键配置：SERVER_KEY / 内部 API Key 强随机；FORCE_VERIFYING_SIGNATURE=true；</text>
+  <text x="60" y="792" font-size="16" fill="#475569">PLUGIN_REMOTE_INSTALLING_PORT=5003 仅开发；PLUGIN_STORAGE_TYPE=local 目录要备份。</text>
 </svg>

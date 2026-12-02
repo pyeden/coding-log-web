@@ -28,7 +28,7 @@
   <text x="266" y="182" font-size="16" fill="#475569">自定义工具 · 接内部</text>
   <text x="266" y="208" font-size="16" fill="#475569">REST API，落地最快</text>
   <text x="266" y="234" font-size="16" fill="#475569">一份 schema + 鉴权</text>
-  <text x="266" y="258" font-size="16" fill="#EA580C">约束：要写 OpenAPI schema</text>
+  <text x="266" y="258" font-size="16" fill="#EA580C">约束：OpenAPI schema</text>
 
   <rect x="460" y="128" width="200" height="140" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="476" y="156" font-size="16" font-weight="700" fill="#9A3412">plugin_tool</text>
@@ -42,7 +42,7 @@
   <text x="686" y="182" font-size="16" fill="#475569">MCP 工具 · 接生态</text>
   <text x="686" y="208" font-size="16" fill="#475569">协议统一、可复用</text>
   <text x="686" y="234" font-size="16" fill="#475569">多一层网络依赖</text>
-  <text x="686" y="258" font-size="16" fill="#EA580C">约束：依赖 MCP 服务可用性</text>
+  <text x="686" y="258" font-size="16" fill="#EA580C">约束：MCP 服务可用性</text>
 
   <rect x="880" y="128" width="200" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
   <text x="896" y="156" font-size="16" font-weight="700" fill="#1D4ED8">workflow_as_tool</text>
@@ -81,8 +81,9 @@
   <text x="590" y="614" font-size="16" fill="#475569">正确做法：把错误转成明确状态，让工作流</text>
   <text x="590" y="640" font-size="16" fill="#475569">走失败分支或重试，而不是让模型猜</text>
 
-  <rect x="40" y="744" width="1040" height="54" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="60" y="778" font-size="16" fill="#475569">核心原则「可判定」：工作流里要有明确条件分支——主模型失败是否切备用、工具失败是否用缓存、检索失败是否退化为纯生成；没有分支，所谓降级只是把错误往后传。</text>
+  <rect x="40" y="744" width="1040" height="72" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="768" font-size="16" fill="#475569">核心原则「可判定」：工作流里要有明确条件分支——主模型失败是否切备用、工具失败是否用缓存、检索失败是否退化为纯生成；</text>
+  <text x="60" y="792" font-size="16" fill="#475569">没有分支，所谓降级只是把错误往后传。</text>
 
-  <text x="40" y="826" font-size="16" fill="#475569">蓝 = builtin/workflow_as_tool · 绿 = custom · 橙 = plugin/风险 · 灰 = MCP</text>
+  <text x="40" y="840" font-size="16" fill="#475569">蓝 = builtin/workflow_as_tool · 绿 = custom · 橙 = plugin/风险 · 灰 = MCP</text>
 </svg>

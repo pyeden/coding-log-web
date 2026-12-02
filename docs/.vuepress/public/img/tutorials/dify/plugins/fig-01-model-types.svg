@@ -58,7 +58,7 @@
 
   <rect x="580" y="380" width="230" height="84" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
   <text x="596" y="412" font-size="16" font-weight="700" fill="#065F46">③ provider 插件</text>
-  <text x="596" y="438" font-size="16" fill="#475569">凭据 schema / 模型列表 / 能力</text>
+  <text x="596" y="438" font-size="16" fill="#475569">凭据 schema / 模型列表</text>
 
   <rect x="850" y="380" width="230" height="84" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
   <text x="866" y="412" font-size="16" font-weight="700" fill="#475569">④ 外部 API</text>
