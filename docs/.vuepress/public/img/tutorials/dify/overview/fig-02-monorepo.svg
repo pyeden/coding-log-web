@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="Dify monorepo 的六个读点：api、web、packages/dify-ui、docker、sdks、e2e；下方是 api 内部 controllers 到 services 到 core 到 models 与 repositories 的单向依赖，以及 core 下 app、workflow、rag、model_manager、plugin、tools、agent、memory 能力目录">
+  <title>一个 monorepo，六个读点，以及 api 的单向依赖</title>
+  <desc>上半部分列出 monorepo 的六个读点：api 是绝大多数架构问题所在，web 是工作台与 WebApp 前端，packages/dify-ui 是共享组件库，docker 是部署拓扑，sdks 是对外客户端，e2e 是回归安全网。下半部分展示 api 内部 controllers、services、core、models/repositories 的依赖只能向下，core 下再分 app、workflow、rag、model_manager、plugin、tools、agent、memory。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr-blue2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-red2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">一个 monorepo，六个读点</text>
+  <text x="40" y="80" font-size="16" fill="#475569">先判断问题落在哪个目录，再决定读哪一层；api 内部依赖只能向下</text>
+
+  <!-- 六个读点：第一行 -->
+  <rect x="40" y="110" width="320" height="148" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="40" y="110" width="320" height="40" rx="12" fill="#2563EB"/>
+  <rect x="40" y="138" width="320" height="12" fill="#2563EB"/>
+  <text x="60" y="139" font-size="22" font-weight="700" fill="#FFFFFF">api</text>
+  <text x="60" y="172" font-size="16" fill="#475569">Python · Flask</text>
+  <text x="60" y="200" font-size="16" fill="#334155">controllers / services / core</text>
+  <text x="60" y="226" font-size="16" fill="#334155">Celery / migrations / enterprise</text>
+  <text x="60" y="252" font-size="16" fill="#1D4ED8">绝大多数架构问题在这里</text>
+
+  <rect x="400" y="110" width="320" height="148" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="400" y="110" width="320" height="40" rx="12" fill="#059669"/>
+  <rect x="400" y="138" width="320" height="12" fill="#059669"/>
+  <text x="420" y="139" font-size="22" font-weight="700" fill="#FFFFFF">web</text>
+  <text x="420" y="172" font-size="16" fill="#475569">Next.js</text>
+  <text x="420" y="200" font-size="16" fill="#334155">工作台与 WebApp 前端</text>
+  <text x="420" y="226" font-size="16" fill="#334155">草稿、发布、SSE 消费</text>
+  <text x="420" y="252" font-size="16" fill="#065F46">改交互与流式先看这里</text>
+
+  <rect x="760" y="110" width="320" height="148" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="760" y="110" width="320" height="40" rx="12" fill="#475569"/>
+  <rect x="760" y="138" width="320" height="12" fill="#475569"/>
+  <text x="780" y="139" font-size="22" font-weight="700" fill="#FFFFFF">packages/dify-ui</text>
+  <text x="780" y="172" font-size="16" fill="#475569">前端组件库</text>
+  <text x="780" y="200" font-size="16" fill="#334155">共享 UI 组件</text>
+  <text x="780" y="226" font-size="16" fill="#334155">被 web 与插件前端复用</text>
+  <text x="780" y="252" font-size="16" fill="#475569">一般不需要改</text>
+
+  <!-- 六个读点：第二行 -->
+  <rect x="40" y="278" width="320" height="148" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="40" y="278" width="320" height="40" rx="12" fill="#2563EB"/>
+  <rect x="40" y="306" width="320" height="12" fill="#2563EB"/>
+  <text x="60" y="307" font-size="22" font-weight="700" fill="#FFFFFF">docker</text>
+  <text x="60" y="340" font-size="16" fill="#475569">Compose · nginx</text>
+  <text x="60" y="368" font-size="16" fill="#334155">服务拓扑、环境变量模板</text>
+  <text x="60" y="394" font-size="16" fill="#334155">升级与排障必读</text>
+  <text x="60" y="420" font-size="16" fill="#1D4ED8">上线前逐项核对</text>
+
+  <rect x="400" y="278" width="320" height="148" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="400" y="278" width="320" height="40" rx="12" fill="#059669"/>
+  <rect x="400" y="306" width="320" height="12" fill="#059669"/>
+  <text x="420" y="307" font-size="22" font-weight="700" fill="#FFFFFF">sdks</text>
+  <text x="420" y="340" font-size="16" fill="#475569">多语言</text>
+  <text x="420" y="368" font-size="16" fill="#334155">对外 API 客户端</text>
+  <text x="420" y="394" font-size="16" fill="#334155">对接方视角</text>
+  <text x="420" y="420" font-size="16" fill="#065F46">用来验证 API 契约</text>
+
+  <rect x="760" y="278" width="320" height="148" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="760" y="278" width="320" height="40" rx="12" fill="#D97706"/>
+  <rect x="760" y="306" width="320" height="12" fill="#D97706"/>
+  <text x="780" y="307" font-size="22" font-weight="700" fill="#FFFFFF">e2e</text>
+  <text x="780" y="340" font-size="16" fill="#475569">端到端测试</text>
+  <text x="780" y="368" font-size="16" fill="#334155">关键流程回归</text>
+  <text x="780" y="394" font-size="16" fill="#334155">改核心逻辑的安全网</text>
+  <text x="780" y="420" font-size="16" fill="#B45309">先跑它，再发布</text>
+
+  <!-- api 内部分层 -->
+  <text x="40" y="490" font-size="22" font-weight="700" fill="#0F172A">api 内部：依赖只能向下</text>
+  <text x="330" y="490" font-size="16" fill="#475569">controller 调 service，service 调 core，core 调 models / repositories；反向 import 是坏味道</text>
+
+  <rect x="40" y="515" width="210" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="60" y="550" font-size="22" font-weight="700" fill="#1D4ED8">controllers</text>
+  <text x="60" y="580" font-size="16" fill="#334155">参数校验 / 响应组装</text>
+
+  <rect x="290" y="515" width="210" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="310" y="550" font-size="22" font-weight="700" fill="#1D4ED8">services</text>
+  <text x="310" y="580" font-size="16" fill="#334155">用例编排 / 事务边界</text>
+
+  <rect x="540" y="515" width="230" height="88" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="560" y="550" font-size="22" font-weight="700" fill="#065F46">core</text>
+  <text x="560" y="580" font-size="16" fill="#334155">运行时与能力目录</text>
+
+  <rect x="810" y="515" width="270" height="88" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="830" y="550" font-size="22" font-weight="700" fill="#9A3412">models / repositories</text>
+  <text x="830" y="580" font-size="16" fill="#334155">持久化 / 查询 / 仓储</text>
+
+  <line x1="250" y1="559" x2="284" y2="559" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue2)"/>
+  <line x1="500" y1="559" x2="534" y2="559" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue2)"/>
+  <line x1="770" y1="559" x2="804" y2="559" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue2)"/>
+
+  <!-- core 能力目录 -->
+  <text x="540" y="648" font-size="16" font-weight="700" fill="#065F46">core 下的能力目录（不是微服务）</text>
+  <rect x="540" y="662" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="604" y="687" font-size="16" fill="#065F46" text-anchor="middle">app</text>
+  <rect x="676" y="662" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="740" y="687" font-size="16" fill="#065F46" text-anchor="middle">workflow</text>
+  <rect x="812" y="662" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="876" y="687" font-size="16" fill="#065F46" text-anchor="middle">rag</text>
+  <rect x="948" y="662" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="1012" y="687" font-size="16" fill="#065F46" text-anchor="middle">model_manager</text>
+  <rect x="540" y="708" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="604" y="733" font-size="16" fill="#065F46" text-anchor="middle">plugin</text>
+  <rect x="676" y="708" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="740" y="733" font-size="16" fill="#065F46" text-anchor="middle">tools</text>
+  <rect x="812" y="708" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="876" y="733" font-size="16" fill="#065F46" text-anchor="middle">agent</text>
+  <rect x="948" y="708" width="132" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="1012" y="733" font-size="16" fill="#065F46" text-anchor="middle">memory</text>
+
+  <!-- 反向依赖警告 -->
+  <line x1="810" y1="792" x2="566" y2="792" stroke="#DC2626" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arr-red2)"/>
+  <text x="688" y="780" font-size="16" font-weight="700" fill="#DC2626" text-anchor="middle">反向 import = 历史遗留或临时补丁</text>
+
+  <text x="40" y="842" font-size="16" fill="#64748B">当前主线根目录还有 dify-agent、dify-agent-runtime、connectors、cli 等；六个读点是入口，不是全部。</text>
+</svg>

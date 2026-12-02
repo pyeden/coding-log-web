@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="Dify 单机 compose 拓扑：客户端经 nginx 进入 web 与 api；应用进程 api、worker、worker_beat 使用同一 dify-api 镜像以 MODE 区分；外挂执行有 sandbox、plugin_daemon、ssrf_proxy；状态与存储包括元数据库、Redis、向量库与持久卷；橙色标记必须持久化，灰色标记只能单实例">
+  <title>单机 compose 拓扑：谁有状态，谁能多副本</title>
+  <desc>入口层是客户端、nginx、web 与 api；应用进程层是同一 dify-api 镜像的 api、worker、worker_beat 三种 MODE，其中 worker_beat 只能单实例；外挂执行层是 sandbox、plugin_daemon 与 ssrf_proxy；状态层是元数据库、Redis、向量库与持久卷，其中元数据库、向量库、持久卷必须持久化。底部说明哪些服务可以同机但不可同容器，以及 init_permissions 只跑一次。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">单机 compose 拓扑：谁有状态，谁能多副本</text>
+  <text x="40" y="80" font-size="16" fill="#475569">默认 profile 为 weaviate、postgresql、collaboration；服务名与镜像版本以仓库当前版本为准</text>
+
+  <!-- ① 入口 -->
+  <text x="40" y="108" font-size="16" font-weight="700" fill="#1D4ED8">① 入口</text>
+  <rect x="40" y="118" width="190" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="58" y="148" font-size="22" font-weight="700" fill="#1D4ED8">客户端</text>
+  <text x="58" y="176" font-size="16" fill="#334155">浏览器 / WebApp</text>
+  <text x="58" y="198" font-size="16" fill="#334155">外部系统 / webhook</text>
+
+  <rect x="270" y="118" width="180" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="288" y="148" font-size="22" font-weight="700" fill="#1D4ED8">nginx</text>
+  <text x="288" y="176" font-size="16" fill="#334155">80 / 443</text>
+  <text x="288" y="198" font-size="16" fill="#334155">反代 + TLS</text>
+
+  <rect x="490" y="112" width="170" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="508" y="138" font-size="22" font-weight="700" fill="#1D4ED8">web</text>
+  <text x="508" y="164" font-size="16" fill="#334155">Next.js</text>
+
+  <rect x="490" y="196" width="170" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="508" y="222" font-size="22" font-weight="700" fill="#1D4ED8">api</text>
+  <text x="508" y="248" font-size="16" fill="#334155">MODE=api</text>
+
+  <line x1="230" y1="162" x2="264" y2="162" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
+  <polyline points="450,162 470,162 470,148 484,148" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
+  <polyline points="450,162 470,162 470,232 484,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
+
+  <!-- ② 应用进程 -->
+  <text x="40" y="296" font-size="16" font-weight="700" fill="#334155">② 应用进程：同一个 dify-api 镜像，MODE 决定角色</text>
+  <rect x="40" y="316" width="200" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="58" y="346" font-size="22" font-weight="700" fill="#334155">api</text>
+  <text x="58" y="374" font-size="16" fill="#334155">MODE=api</text>
+  <text x="58" y="396" font-size="16" fill="#334155">同步请求入口</text>
+
+  <rect x="260" y="316" width="220" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="278" y="346" font-size="22" font-weight="700" fill="#334155">worker</text>
+  <text x="278" y="374" font-size="16" fill="#334155">MODE=worker</text>
+  <text x="278" y="396" font-size="16" fill="#334155">索引 / 邮件 / 异步流</text>
+
+  <rect x="500" y="316" width="230" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="518" y="346" font-size="22" font-weight="700" fill="#334155">worker_beat</text>
+  <text x="518" y="374" font-size="16" fill="#334155">MODE=beat</text>
+  <text x="518" y="396" font-size="16" fill="#334155">只做定时调度</text>
+  <rect x="600" y="300" width="120" height="28" rx="14" fill="#475569"/>
+  <text x="660" y="320" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">只能单实例</text>
+
+  <rect x="760" y="316" width="300" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="780" y="344" font-size="16" font-weight="700" fill="#334155">同镜像，不同启动角色</text>
+  <text x="780" y="370" font-size="16" fill="#475569">worker 可按队列拆</text>
+  <text x="780" y="394" font-size="16" fill="#475569">beat 多副本会重复触发</text>
+
+  <!-- ③ 外挂执行 -->
+  <text x="40" y="440" font-size="16" font-weight="700" fill="#334155">③ 外挂执行：隔离与出站</text>
+  <rect x="40" y="460" width="220" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="58" y="490" font-size="22" font-weight="700" fill="#065F46">sandbox</text>
+  <text x="58" y="518" font-size="16" fill="#334155">代码节点执行</text>
+  <text x="58" y="540" font-size="16" fill="#334155">独立镜像 + 依赖卷</text>
+
+  <rect x="280" y="460" width="250" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="298" y="490" font-size="22" font-weight="700" fill="#065F46">plugin_daemon</text>
+  <text x="298" y="518" font-size="16" fill="#334155">插件安装 / 签名 / 运行</text>
+  <text x="298" y="540" font-size="16" fill="#334155">独立插件存储卷</text>
+
+  <rect x="550" y="460" width="210" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="568" y="490" font-size="22" font-weight="700" fill="#065F46">ssrf_proxy</text>
+  <text x="568" y="518" font-size="16" fill="#334155">Squid 出站代理</text>
+  <text x="568" y="540" font-size="16" fill="#334155">收敛外部请求</text>
+
+  <rect x="780" y="460" width="280" height="92" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="800" y="488" font-size="16" font-weight="700" fill="#B91C1C">不能并入 api 容器</text>
+  <text x="800" y="514" font-size="16" fill="#475569">sandbox 是执行隔离边界</text>
+  <text x="800" y="538" font-size="16" fill="#475569">插件守护进程挂了会连带失败</text>
+
+  <!-- 异步链路 -->
+  <rect x="40" y="572" width="1020" height="42" rx="21" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="60" y="600" font-size="16" fill="#334155">异步链路：api 入队 Redis → worker / beat 消费 → 写 DB、向量库与持久卷</text>
+
+  <!-- ④ 状态 -->
+  <text x="40" y="648" font-size="16" font-weight="700" fill="#9A3412">④ 状态与存储：重启后要留下什么</text>
+  <rect x="40" y="666" width="250" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="58" y="696" font-size="22" font-weight="700" fill="#9A3412">元数据库</text>
+  <text x="58" y="724" font-size="16" fill="#334155">db_postgres / db_mysql</text>
+  <text x="58" y="746" font-size="16" fill="#334155">应用 / 会话 / 配置</text>
+  <rect x="170" y="674" width="108" height="24" rx="12" fill="#EA580C"/>
+  <text x="224" y="692" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">必须持久化</text>
+
+  <rect x="310" y="666" width="220" height="96" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="328" y="696" font-size="22" font-weight="700" fill="#334155">redis</text>
+  <text x="328" y="724" font-size="16" fill="#334155">队列 / 缓存 / 限流</text>
+  <text x="328" y="746" font-size="16" fill="#475569">挂卷；生产建议托管</text>
+
+  <rect x="550" y="666" width="250" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="568" y="696" font-size="22" font-weight="700" fill="#9A3412">向量库</text>
+  <text x="568" y="724" font-size="16" fill="#334155">weaviate / qdrant / milvus</text>
+  <text x="568" y="746" font-size="16" fill="#334155">按 profile 启用其一</text>
+  <rect x="680" y="674" width="108" height="24" rx="12" fill="#EA580C"/>
+  <text x="734" y="692" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">必须持久化</text>
+
+  <rect x="820" y="666" width="240" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="838" y="696" font-size="22" font-weight="700" fill="#9A3412">持久卷</text>
+  <text x="838" y="724" font-size="16" fill="#334155">app/storage · 插件目录</text>
+  <text x="838" y="746" font-size="16" fill="#334155">sandbox/dependencies</text>
+  <rect x="940" y="674" width="108" height="24" rx="12" fill="#EA580C"/>
+  <text x="994" y="692" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">必须持久化</text>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="790" width="520" height="124" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="822" font-size="22" font-weight="700" fill="#334155">可以同机，不可同容器</text>
+  <text x="60" y="850" font-size="16" fill="#475569">api / worker / beat 同镜像，可同机部署</text>
+  <text x="60" y="874" font-size="16" fill="#475569">web + nginx 可同机，生命周期不同</text>
+  <text x="60" y="898" font-size="16" fill="#475569">sandbox、plugin_daemon 必须独立进程与资源边界</text>
+
+  <rect x="580" y="790" width="500" height="124" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="822" font-size="22" font-weight="700" fill="#334155">初始化只跑一次</text>
+  <text x="600" y="850" font-size="16" fill="#475569">init_permissions 是 one-shot</text>
+  <text x="600" y="874" font-size="16" fill="#475569">restart 为 no，只给存储卷改权限</text>
+  <text x="600" y="898" font-size="16" fill="#475569">不要把它当常驻服务扩容</text>
+
+  <!-- 图例 -->
+  <rect x="40" y="948" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="64" y="962" font-size="16" fill="#475569">必须持久化</text>
+  <rect x="200" y="948" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="224" y="962" font-size="16" fill="#475569">只能单实例</text>
+  <rect x="360" y="948" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="384" y="962" font-size="16" fill="#475569">入口与 HTTP</text>
+  <rect x="520" y="948" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="544" y="962" font-size="16" fill="#475569">隔离执行</text>
+  <text x="700" y="962" font-size="16" fill="#64748B">默认 profile 见 docker/.env.example</text>
+</svg>
