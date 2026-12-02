@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" role="img" aria-label="图 3 变量四类：系统变量、环境变量、会话变量、节点输出的来源、生命周期与常见误用；右侧提示变量命名当接口设计" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <title>图 3　变量四类：来源、生命周期与常见误用</title>
+  <desc>系统变量、环境变量、会话变量、节点输出四类变量的来源与生命周期，各自最常见的误用，以及右侧「变量命名当接口设计」的口诀。</desc>
+  <rect width="1120" height="820" fill="#ffffff"/>
+
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#1E293B">图 3　变量四类：来源、生命周期与常见误用</text>
+  <text x="40" y="78" font-size="16" fill="#475569">四类变量各有来源与生命周期；右侧口诀：变量命名当接口设计</text>
+
+  <text x="60" y="104" font-size="16" font-weight="700" fill="#475569">类型</text>
+  <text x="300" y="104" font-size="16" font-weight="700" fill="#475569">来源 · 生命周期</text>
+  <text x="600" y="104" font-size="16" font-weight="700" fill="#EA580C">常见误用</text>
+
+  <!-- Card 1: 系统变量 -->
+  <rect x="40" y="116" width="760" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="40" y="116" width="6" height="150" rx="3" fill="#2563EB"/>
+  <text x="66" y="156" font-size="20" font-weight="700" fill="#2563EB">系统变量</text>
+  <text x="66" y="182" font-size="16" fill="#94A3B8">引擎注入</text>
+  <text x="66" y="216" font-size="16" fill="#475569">引用：sys.xxx</text>
+  <text x="300" y="150" font-size="16" fill="#475569">来源：引擎 / 系统注入</text>
+  <text x="300" y="174" font-size="16" fill="#475569">（会话、应用、用户标识等）</text>
+  <text x="300" y="208" font-size="16" font-weight="600" fill="#334155">生命周期：单次运行</text>
+  <text x="600" y="150" font-size="16" fill="#EA580C">⚠ 与业务字段重名</text>
+  <text x="600" y="174" font-size="16" fill="#EA580C">→ 被覆盖</text>
+
+  <!-- Card 2: 环境变量 -->
+  <rect x="40" y="282" width="760" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="40" y="282" width="6" height="150" rx="3" fill="#059669"/>
+  <text x="66" y="322" font-size="20" font-weight="700" fill="#059669">环境变量</text>
+  <text x="66" y="348" font-size="16" fill="#94A3B8">配置</text>
+  <text x="66" y="382" font-size="16" fill="#475569">引用：env.xxx</text>
+  <text x="300" y="316" font-size="16" fill="#475569">来源：应用 / 环境配置</text>
+  <text x="300" y="374" font-size="16" font-weight="600" fill="#334155">生命周期：跨运行</text>
+  <text x="600" y="316" font-size="16" fill="#EA580C">⚠ 把密钥写进普通变量</text>
+  <text x="600" y="340" font-size="16" fill="#EA580C">→ 泄漏风险</text>
+
+  <!-- Card 3: 会话变量 -->
+  <rect x="40" y="448" width="760" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="40" y="448" width="6" height="150" rx="3" fill="#475569"/>
+  <text x="66" y="488" font-size="20" font-weight="700" fill="#475569">会话变量</text>
+  <text x="66" y="514" font-size="16" fill="#94A3B8">多轮</text>
+  <text x="66" y="548" font-size="16" fill="#475569">引用：conversation.xxx</text>
+  <text x="300" y="482" font-size="16" fill="#475569">来源：会话读写（多轮对话）</text>
+  <text x="300" y="540" font-size="16" font-weight="600" fill="#334155">生命周期：跨多轮</text>
+  <text x="600" y="482" font-size="16" fill="#EA580C">⚠ 在无会话的 workflow</text>
+  <text x="600" y="506" font-size="16" fill="#EA580C">里引用 → 运行时为空</text>
+
+  <!-- Card 4: 节点输出 -->
+  <rect x="40" y="614" width="760" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="40" y="614" width="6" height="150" rx="3" fill="#EA580C"/>
+  <text x="66" y="654" font-size="20" font-weight="700" fill="#EA580C">节点输出</text>
+  <text x="66" y="680" font-size="16" fill="#94A3B8">运行时</text>
+  <text x="66" y="714" font-size="16" fill="#475569">引用：{{#node_id.var#}}</text>
+  <text x="300" y="648" font-size="16" fill="#475569">来源：节点执行结果</text>
+  <text x="300" y="706" font-size="16" font-weight="600" fill="#334155">生命周期：单次运行</text>
+  <text x="600" y="648" font-size="16" fill="#EA580C">⚠ 引用不存在的字段</text>
+  <text x="600" y="672" font-size="16" fill="#475569">→ 运行时才报错</text>
+  <text x="600" y="706" font-size="16" fill="#475569">（保存时不报）</text>
+
+  <!-- Right panel -->
+  <rect x="820" y="116" width="260" height="648" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="840" y="156" font-size="20" font-weight="700" fill="#059669">变量命名</text>
+  <text x="840" y="182" font-size="20" font-weight="700" fill="#059669">当接口设计</text>
+  <line x1="840" y1="198" x2="1060" y2="198" stroke="#059669" stroke-width="1.5" opacity="0.4"/>
+
+  <circle cx="850" cy="238" r="9" fill="#059669"/>
+  <text x="852" y="243" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="868" y="244" font-size="16" fill="#334155">节点 ID 用语义化命名</text>
+  <text x="868" y="266" font-size="15" fill="#475569">如 llm_summarize</text>
+
+  <circle cx="850" cy="308" r="9" fill="#059669"/>
+  <text x="852" y="313" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="868" y="314" font-size="16" fill="#334155">输出字段保持稳定</text>
+  <text x="868" y="336" font-size="15" fill="#475569">变更时保留旧字段</text>
+
+  <circle cx="850" cy="378" r="9" fill="#059669"/>
+  <text x="852" y="383" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="868" y="384" font-size="16" fill="#334155">代码节点入口显式校验</text>
+  <text x="868" y="406" font-size="15" fill="#475569">不把 None 传给下游</text>
+
+  <circle cx="850" cy="448" r="9" fill="#059669"/>
+  <text x="852" y="453" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="868" y="454" font-size="16" fill="#334155">变量聚合节点合并分支</text>
+  <text x="868" y="476" font-size="15" fill="#475569">各分支字段结构一致</text>
+
+  <line x1="840" y1="520" x2="1060" y2="520" stroke="#059669" stroke-width="1.5" opacity="0.4"/>
+  <text x="840" y="556" font-size="16" font-weight="600" fill="#EA580C">引用写错：</text>
+  <text x="840" y="580" font-size="16" fill="#475569">保存时不报错，</text>
+  <text x="840" y="604" font-size="16" fill="#475569">运行时才解析失败。</text>
+</svg>

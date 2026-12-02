@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" role="img" aria-label="图 2 引擎组装顺序：从 VariablePool 到注入系统变量、GraphRuntimeState、DifyNodeFactory、GraphEngine；下方四个关键点说明变量注入顺序、执行上下文、并发 worker 与子图复用" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <title>图 2　引擎组装：从配置到可执行图</title>
+  <desc>workflow_entry.py 的五步组装顺序，以及四个决定运行时行为的关键点。</desc>
+  <rect width="1120" height="900" fill="#ffffff"/>
+  <defs>
+    <marker id="b-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3 L0,6 z" fill="#475569"/></marker>
+  </defs>
+
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#1E293B">图 2　引擎组装：从配置到可执行图</text>
+  <text x="40" y="78" font-size="16" fill="#475569">workflow_entry.py 的组装顺序；四个关键点决定变量、上下文、并发与子图复用</text>
+
+  <text x="40" y="108" font-size="16" font-weight="700" fill="#2563EB">组装顺序（workflow_entry.py）</text>
+
+  <!-- ① VariablePool -->
+  <rect x="28" y="120" width="200" height="210" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="46" y="152" font-size="18" font-weight="600" fill="#059669">① VariablePool</text>
+  <text x="46" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">variable_pool =</text>
+  <text x="46" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">VariablePool()</text>
+  <text x="46" y="316" font-size="16" fill="#475569">空的全局内存</text>
+
+  <!-- ② 注入系统变量 -->
+  <rect x="244" y="120" width="200" height="210" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="262" y="152" font-size="18" font-weight="600" fill="#059669">② 注入系统变量</text>
+  <text x="262" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">add_variables_</text>
+  <text x="262" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">to_pool(...)</text>
+  <text x="262" y="228" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">default_system_</text>
+  <text x="262" y="250" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">variables()</text>
+  <text x="262" y="316" font-size="16" fill="#475569">系统变量最先入池</text>
+
+  <!-- ③ GraphRuntimeState -->
+  <rect x="460" y="120" width="200" height="210" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="478" y="152" font-size="18" font-weight="600" fill="#EA580C">③ GraphRuntimeState</text>
+  <text x="478" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">variable_pool</text>
+  <text x="478" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">start_at</text>
+  <text x="478" y="228" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">execution_</text>
+  <text x="478" y="250" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">context</text>
+  <text x="478" y="316" font-size="16" fill="#475569">变量池 + 入口 + 上下文</text>
+
+  <!-- ④ DifyNodeFactory -->
+  <rect x="676" y="120" width="200" height="210" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="694" y="152" font-size="18" font-weight="600" fill="#EA580C">④ DifyNodeFactory</text>
+  <text x="694" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">DifyNodeFactory()</text>
+  <text x="694" y="206" font-size="16" fill="#475569">（按类型解析节点）</text>
+  <text x="694" y="316" font-size="16" fill="#475569">配置 → 节点实例</text>
+
+  <!-- ⑤ GraphEngine -->
+  <rect x="892" y="120" width="200" height="210" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="910" y="152" font-size="18" font-weight="600" fill="#2563EB">⑤ GraphEngine</text>
+  <text x="910" y="184" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">GraphEngine(</text>
+  <text x="910" y="206" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">config=</text>
+  <text x="910" y="228" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">GraphEngineConfig</text>
+  <text x="910" y="250" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">(min/max workers,</text>
+  <text x="910" y="272" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">scale thresholds)</text>
+  <text x="910" y="294" font-size="16" fill="#334155" font-family="SF Mono, Menlo, Consolas, monospace">child_engine_builder</text>
+  <text x="910" y="318" font-size="16" fill="#475569">并发 + 子图复用</text>
+
+  <!-- arrows -->
+  <line x1="228" y1="225" x2="243" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
+  <line x1="444" y1="225" x2="459" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
+  <line x1="660" y1="225" x2="675" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
+  <line x1="876" y1="225" x2="891" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#b-gray)"/>
+
+  <text x="40" y="392" font-size="16" font-weight="700" fill="#EA580C">四个关键点（决定运行时行为）</text>
+
+  <!-- KP1 -->
+  <rect x="40" y="410" width="250" height="300" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.5"/>
+  <rect x="40" y="410" width="250" height="40" rx="10" fill="#059669"/>
+  <rect x="40" y="436" width="250" height="14" fill="#059669"/>
+  <text x="58" y="436" font-size="16" font-weight="700" fill="#ffffff">要点 1 · 对应 ②</text>
+  <text x="58" y="476" font-size="17" font-weight="600" fill="#1E293B">变量注入顺序</text>
+  <text x="58" y="506" font-size="16" fill="#475569">系统变量最先入池，</text>
+  <text x="58" y="530" font-size="16" fill="#475569">再注入用户输入与</text>
+  <text x="58" y="554" font-size="16" fill="#475569">环境变量；顺序决定</text>
+  <text x="58" y="578" font-size="16" fill="#475569">同名变量谁覆盖谁。</text>
+
+  <!-- KP2 -->
+  <rect x="303" y="410" width="250" height="300" rx="10" fill="#F8FAFC" stroke="#EA580C" stroke-width="1.5"/>
+  <rect x="303" y="410" width="250" height="40" rx="10" fill="#EA580C"/>
+  <rect x="303" y="436" width="250" height="14" fill="#EA580C"/>
+  <text x="321" y="436" font-size="16" font-weight="700" fill="#ffffff">要点 2 · 对应 ③</text>
+  <text x="321" y="476" font-size="17" font-weight="600" fill="#1E293B">执行上下文</text>
+  <text x="321" y="506" font-size="16" fill="#475569">start_at 记录启动</text>
+  <text x="321" y="530" font-size="16" fill="#475569">时刻；execution_</text>
+  <text x="321" y="554" font-size="16" fill="#475569">context 用于追踪</text>
+  <text x="321" y="578" font-size="16" fill="#475569">与取消。</text>
+
+  <!-- KP3 -->
+  <rect x="566" y="410" width="250" height="300" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="566" y="410" width="250" height="40" rx="10" fill="#2563EB"/>
+  <rect x="566" y="436" width="250" height="14" fill="#2563EB"/>
+  <text x="584" y="436" font-size="16" font-weight="700" fill="#ffffff">要点 3 · 对应 ⑤</text>
+  <text x="584" y="476" font-size="17" font-weight="600" fill="#1E293B">并发 worker</text>
+  <text x="584" y="506" font-size="16" fill="#475569">min/max workers 与</text>
+  <text x="584" y="530" font-size="16" fill="#475569">scale 扩缩容阈值</text>
+  <text x="584" y="554" font-size="16" fill="#475569">控制并发度与自动</text>
+  <text x="584" y="578" font-size="16" fill="#475569">扩缩容。</text>
+
+  <!-- KP4 -->
+  <rect x="829" y="410" width="250" height="300" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="829" y="410" width="250" height="40" rx="10" fill="#2563EB"/>
+  <rect x="829" y="436" width="250" height="14" fill="#2563EB"/>
+  <text x="847" y="436" font-size="16" font-weight="700" fill="#ffffff">要点 4 · 对应 ⑤</text>
+  <text x="847" y="476" font-size="17" font-weight="600" fill="#1E293B">子图复用</text>
+  <text x="847" y="506" font-size="16" fill="#475569">child_engine_builder</text>
+  <text x="847" y="530" font-size="16" fill="#475569">让迭代 / 循环 / 子图</text>
+  <text x="847" y="554" font-size="16" fill="#475569">复用同一套运行时，</text>
+  <text x="847" y="578" font-size="16" fill="#475569">不另起一套。</text>
+
+  <text x="40" y="770" font-size="16" fill="#94A3B8">入口：api/core/workflow/workflow_entry.py · 图内核：graphon</text>
+</svg>
