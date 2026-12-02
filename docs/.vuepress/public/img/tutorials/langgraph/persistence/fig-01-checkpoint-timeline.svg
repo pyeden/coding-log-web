@@ -58,10 +58,10 @@
 
   <line x1="810" y1="330" x2="900" y2="330" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
   <text x="922" y="336" font-size="16" fill="#94A3B8">…</text>
-  <text x="80" y="426" font-size="16" fill="#047857">绿色虚线 = 可恢复边界；失败时只能回退到最近的一条</text>
+  <text x="520" y="426" font-size="16" fill="#047857">绿色虚线 = 可恢复边界；失败时只能回退到最近的一条</text>
 
   <!-- replay arrow -->
-  <path d="M560,470 C470,520 330,520 240,470 L204,440" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a-orange)"/>
+  <path d="M560,470 C470,520 330,520 240,470 C220,450 208,404 204,372" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a-orange)"/>
   <text x="380" y="540" font-size="16" font-weight="600" fill="#C2410C" text-anchor="middle">恢复 = 从上一个边界整段重跑</text>
   <rect x="112" y="250" width="132" height="26" rx="6" fill="#FFF7ED" stroke="#EA580C"/>
   <text x="178" y="268" font-size="16" fill="#C2410C" text-anchor="middle">副作用会重放</text>

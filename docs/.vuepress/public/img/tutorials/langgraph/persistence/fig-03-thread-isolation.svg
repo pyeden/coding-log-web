@@ -23,7 +23,7 @@
   <text x="68" y="192" font-size="16" fill="#0F172A" class="mono">session_seq = 7</text>
 
   <line x1="358" y1="164" x2="426" y2="164" stroke="#475569" stroke-width="2" marker-end="url(#c-gray)"/>
-  <text x="392" y="154" font-size="16" fill="#475569" text-anchor="middle" class="mono">seq</text>
+  <text x="376" y="154" font-size="16" fill="#475569" text-anchor="middle" class="mono">seq</text>
   <line x1="400" y1="96" x2="400" y2="232" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 5"/>
   <text x="392" y="228" font-size="16" fill="#B91C1C" text-anchor="end">信任边界</text>
 
@@ -87,16 +87,17 @@
   <text x="48" y="540" font-size="17" font-weight="700" fill="#0F172A">从旧快照分叉：update_state / 时间旅行</text>
   <rect x="80" y="596" width="210" height="62" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5"/>
   <text x="185" y="622" font-size="16" fill="#1D4ED8" text-anchor="middle" class="mono">checkpoint_id（step 1）</text>
-  <text x="185" y="644" font-size="16" fill="#64748B" text-anchor="middle">选一个历史快照</text>
+  <text x="185" y="644" font-size="16" fill="#64748B" text-anchor="middle">取自 thread A · step 1</text>
   <rect x="340" y="590" width="200" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="440" y="618" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle" class="mono">fork（source=fork）</text>
   <text x="440" y="642" font-size="16" fill="#475569" text-anchor="middle">新分支成为 head</text>
   <path d="M290,627 L334,627" stroke="#2563EB" stroke-width="2" marker-end="url(#c-blue)"/>
-  <path d="M475,348 C475,470 185,470 185,590" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c-blue)"/>
+  <path d="M475,358 C490,405 553,410 553,452 L553,572 L250,572 L250,592" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c-blue)"/>
   <rect x="590" y="590" width="150" height="74" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>
   <text x="665" y="618" font-size="16" fill="#475569" text-anchor="middle">原分支 step 2</text>
   <text x="665" y="642" font-size="16" fill="#64748B" text-anchor="middle">仍保留</text>
-  <path d="M641,358 C641,500 665,520 665,586" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#c-gray)"/>
+  <path d="M540,627 L590,627" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="565" y="615" font-size="16" fill="#64748B" text-anchor="middle">并存</text>
   <text x="760" y="640" font-size="16" fill="#64748B">用原分支 checkpoint_id 可回去</text>
 
   <!-- security strip -->
