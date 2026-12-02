@@ -49,7 +49,7 @@
 48,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/07.部署形态：单机、队列模式与横向扩展.md,/note/n8n-arch/deployment/,部署形态：单机、队列模式与横向扩展,0,2774,待改造,,,,,
 49,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/08.运维与安全：可观测性、备份与升级.md,/note/n8n-arch/ops/,运维与安全：可观测性、备份与升级,0,2757,待改造,,,,,
 50,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/00.导读：为什么读-LangGraph.md,/note/langgraph/intro/,导读：为什么读 LangGraph,0,2723,待改造,,,,,
-51,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/01.架构总览：包结构、运行时与定位.md,/note/langgraph/overview/,架构总览：包结构、运行时与定位,0,2504,视觉复核中,ui,b695514,,,
+51,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/01.架构总览：包结构、运行时与定位.md,/note/langgraph/overview/,架构总览：包结构、运行时与定位,0,2504,待验证,qa,339d546,,,
 52,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/02.状态与图：State、Reducer与编译.md,/note/langgraph/state-graph/,状态与图：State、Reducer 与编译,0,2446,待改造,,,,,
 53,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/03.控制流：条件边、循环与-Send.md,/note/langgraph/control-flow/,控制流：条件边、循环与 Send,0,2409,待改造,,,,,
 54,P1,AI技术/09.LangGraph学习笔记,docs/07.AI技术/09.LangGraph学习笔记/04.持久化：Checkpointer、线程与时间旅行.md,/note/langgraph/persistence/,持久化：Checkpointer、线程与时间旅行,0,2354,待改造,,,,,
