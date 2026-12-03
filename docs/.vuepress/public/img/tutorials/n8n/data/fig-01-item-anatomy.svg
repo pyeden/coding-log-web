@@ -16,8 +16,6 @@
 <text x="814" y="86" font-size="16" fill="#334155">逐条 / 文件</text>
 <rect x="930" y="72" width="16" height="16" rx="4" fill="#EA580C"/>
 <text x="954" y="86" font-size="16" fill="#334155">风险</text>
-<rect x="1018" y="72" width="16" height="16" rx="4" fill="#475569"/>
-<text x="1042" y="86" font-size="16" fill="#334155">元信息</text>
 
 <rect x="40" y="112" width="470" height="288" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
 <text x="62" y="150" font-size="22" font-weight="700" fill="#0F172A">item 的解剖：两个顶层字段</text>
@@ -29,7 +27,7 @@
 <text x="76" y="290" font-size="16" fill="#334155">订单号、金额、状态</text>
 <text x="76" y="318" font-size="16" fill="#334155">表达式与节点参数读它</text>
 <text x="76" y="346" font-size="16" fill="#334155">$json 指向这一层</text>
-<text x="76" y="374" font-size="16" fill="#334155">下游拿到的也是它</text>
+<text x="76" y="373" font-size="16" fill="#334155">下游拿到的也是它</text>
 
 <rect x="290" y="200" width="200" height="184" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
 <text x="306" y="230" font-size="18" font-weight="700" fill="#047857">binary（可选）</text>
@@ -37,19 +35,18 @@
 <text x="306" y="290" font-size="16" fill="#334155">invoice、data 等</text>
 <text x="306" y="318" font-size="16" fill="#334155">值是文件元信息</text>
 <text x="306" y="346" font-size="16" fill="#334155">字节不在这里</text>
-<text x="306" y="374" font-size="16" fill="#334155">一条可挂多个文件</text>
+<text x="306" y="373" font-size="16" fill="#334155">一条可挂多个文件</text>
 
-<text x="550" y="150" font-size="22" font-weight="700" fill="#0F172A">节点之间流动的是 item 数组</text>
+<text x="550" y="150" font-size="22" font-weight="700" fill="#0F172A">节点之间流动的是 item 数组（3 条）</text>
 <rect x="550" y="176" width="140" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
 <text x="566" y="208" font-size="18" font-weight="700" fill="#1D4ED8">上游节点</text>
 <text x="566" y="236" font-size="16" fill="#334155">outputs[0]</text>
 <line x1="694" y1="218" x2="742" y2="218" stroke="#2563EB" stroke-width="2.5" marker-end="url(#f1Blue)"/>
 
-<text x="752" y="164" font-size="16" font-weight="600" fill="#475569">3 条 item</text>
 <rect x="752" y="176" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
-<text x="766" y="202" font-size="16" fill="#1E3A8A">item 0：json + binary</text>
+<text x="766" y="202" font-size="16" fill="#1E3A8A">item 0：json+binary</text>
 <rect x="752" y="222" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
-<text x="766" y="248" font-size="16" fill="#1E3A8A">item 1：json + binary</text>
+<text x="766" y="248" font-size="16" fill="#1E3A8A">item 1：json+binary</text>
 <rect x="752" y="268" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
 <text x="766" y="294" font-size="16" fill="#1E3A8A">item 2：json only</text>
 

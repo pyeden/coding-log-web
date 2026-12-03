@@ -73,13 +73,13 @@
 <text x="420" y="704" font-size="16" font-weight="700" fill="#C2410C">打开 → 找不到字节</text>
 
 <rect x="760" y="546" width="320" height="190" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
-<text x="780" y="578" font-size="19" font-weight="700" fill="#9A3412">成因 C：卷没挂上 / 路径变</text>
+<text x="780" y="578" font-size="19" font-weight="700" fill="#9A3412">成因 C：卷没挂上 / 路径变了</text>
 <text x="780" y="610" font-size="16" fill="#7C2D12">新容器指向空目录</text>
 <text x="780" y="638" font-size="16" fill="#7C2D12">配置路径与旧数据不一致</text>
 <text x="780" y="666" font-size="16" fill="#7C2D12">多副本各自本地存储</text>
 <text x="780" y="704" font-size="16" font-weight="700" fill="#C2410C">打开 → 只有元信息</text>
 
-<rect x="40" y="758" width="1040" height="56" rx="10" fill="#FEF2F2" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="40" y="756" width="1040" height="58" rx="10" fill="#FEF2F2" stroke="#EA580C" stroke-width="1.5"/>
 <text x="62" y="784" font-size="17" font-weight="700" fill="#B91C1C">判断方法：先去配置的存储位置确认文件是否存在</text>
 <text x="62" y="806" font-size="16" fill="#7F1D1D">存在 → 查权限与路径拼接；不存在 → 就是悬空，不是 JSON 解析问题</text>
 </svg>

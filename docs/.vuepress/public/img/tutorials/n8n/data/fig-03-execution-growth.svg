@@ -19,11 +19,15 @@
 
 <text x="40" y="126" font-size="22" font-weight="700" fill="#0F172A">磁盘增长的三块构成</text>
 
-<rect x="40" y="152" width="600" height="66" rx="8" fill="#2563EB"/>
-<text x="60" y="191" font-size="18" font-weight="700" fill="#FFFFFF">执行记录（通常最大）</text>
+<clipPath id="f3Bar"><rect x="40" y="152" width="1040" height="66" rx="8"/></clipPath>
+<g clip-path="url(#f3Bar)">
+<rect x="40" y="152" width="600" height="66" fill="#2563EB"/>
 <rect x="640" y="152" width="250" height="66" fill="#059669"/>
+<rect x="890" y="152" width="190" height="66" fill="#FED7AA"/>
+</g>
+<rect x="40" y="152" width="1040" height="66" rx="8" fill="none" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="191" font-size="18" font-weight="700" fill="#FFFFFF">执行记录（通常最大）</text>
 <text x="660" y="191" font-size="18" font-weight="700" fill="#FFFFFF">二进制文件</text>
-<rect x="890" y="152" width="190" height="66" rx="8" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5"/>
 <text x="908" y="191" font-size="16" font-weight="700" fill="#9A3412">大字段 / 大 JSON</text>
 
 <rect x="40" y="236" width="1040" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
@@ -32,7 +36,7 @@
 
 <text x="40" y="344" font-size="22" font-weight="700" fill="#0F172A">保留策略：四个开关分开控制</text>
 
-<rect x="40" y="366" width="1040" height="46" rx="6" fill="#0F172A"/>
+<rect x="40" y="366" width="1040" height="46" rx="6" fill="#475569"/>
 <text x="60" y="396" font-size="17" font-weight="700" fill="#FFFFFF">开关</text>
 <text x="360" y="396" font-size="17" font-weight="700" fill="#FFFFFF">控制什么</text>
 <text x="760" y="396" font-size="17" font-weight="700" fill="#FFFFFF">收紧后的代价</text>
@@ -61,13 +65,13 @@
 
 <text x="40" y="732" font-size="22" font-weight="700" fill="#0F172A">裁剪组合：按时间 + 按数量 + 定期清理</text>
 
-<rect x="40" y="750" width="330" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-<text x="56" y="780" font-size="17" fill="#334155">按时间保留：超过 N 天删除</text>
-<rect x="390" y="750" width="330" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-<text x="406" y="780" font-size="17" fill="#334155">按数量上限：只留最近 N 条</text>
-<rect x="740" y="750" width="340" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-<text x="756" y="780" font-size="17" fill="#334155">定期清理：低峰期跑，别等磁盘满</text>
+<rect x="40" y="748" width="330" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="56" y="776" font-size="17" fill="#334155">按时间保留：超过 N 天删除</text>
+<rect x="390" y="748" width="330" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="406" y="776" font-size="17" fill="#334155">按数量上限：只留最近 N 条</text>
+<rect x="740" y="748" width="340" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="756" y="776" font-size="17" fill="#334155">定期清理：低峰期跑，别等磁盘满</text>
 
-<rect x="40" y="810" width="1040" height="32" rx="6" fill="#ECFDF5" stroke="#059669"/>
-<text x="58" y="833" font-size="16" font-weight="700" fill="#065F46">先量化再动手：按状态统计执行条数与数据体积，再定保留天数</text>
+<rect x="40" y="802" width="1040" height="34" rx="6" fill="#ECFDF5" stroke="#059669"/>
+<text x="58" y="826" font-size="16" font-weight="700" fill="#065F46">先量化再动手：按状态统计执行条数与数据体积，再定保留天数</text>
 </svg>
