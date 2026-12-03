@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 五类入口对比：Webhook、定时、轮询、手动、表单，在数据形状、失败感知、重复风险与选型建议四个维度的差异" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>n8n 五类入口横向对比</title>
+<defs>
+<marker id="f3Blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+</defs>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="28" font-weight="700" fill="#0F172A">五类入口对比：数据、失败、重复、选型</text>
+<text x="40" y="88" font-size="17" fill="#475569">入口选错，后面要用十倍工作量补救</text>
+
+<rect x="40" y="118" width="92" height="76" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="52" y="150" font-size="17" font-weight="600" fill="#334155">对比</text>
+<text x="52" y="174" font-size="17" font-weight="600" fill="#334155">维度</text>
+
+<rect x="144" y="118" width="178" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="160" y="150" font-size="20" font-weight="700" fill="#1D4ED8">① Webhook</text>
+<text x="160" y="174" font-size="16" fill="#475569">HTTP 回调</text>
+
+<rect x="330" y="118" width="178" height="76" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="346" y="150" font-size="20" font-weight="700" fill="#047857">② 定时</text>
+<text x="346" y="174" font-size="16" fill="#475569">cron / 间隔</text>
+
+<rect x="516" y="118" width="178" height="76" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="532" y="150" font-size="20" font-weight="700" fill="#C2410C">③ 轮询</text>
+<text x="532" y="174" font-size="16" fill="#7C2D12">按间隔拉取</text>
+
+<rect x="702" y="118" width="178" height="76" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+<text x="718" y="150" font-size="20" font-weight="700" fill="#334155">④ 手动</text>
+<text x="718" y="174" font-size="16" fill="#475569">编辑器点击</text>
+
+<rect x="888" y="118" width="178" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="904" y="150" font-size="20" font-weight="700" fill="#1D4ED8">⑤ 表单</text>
+<text x="904" y="174" font-size="16" fill="#475569">内置表单页</text>
+
+
+<rect x="40" y="206" width="92" height="108" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="52" y="250" font-size="17" font-weight="600" fill="#334155">数据</text>
+<text x="52" y="274" font-size="17" font-weight="600" fill="#334155">形状</text>
+
+<rect x="144" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="158" y="234" font-size="16" fill="#0F172A">1 个 item</text>
+<text x="158" y="258" font-size="16" fill="#475569">body / headers</text>
+<text x="158" y="282" font-size="16" fill="#475569">query 各自成字段</text>
+
+<rect x="330" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="344" y="234" font-size="16" fill="#0F172A">1 个 item</text>
+<text x="344" y="258" font-size="16" fill="#475569">只有触发时间</text>
+<text x="344" y="282" font-size="16" fill="#475569">无业务负载</text>
+
+<rect x="516" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="530" y="234" font-size="16" fill="#0F172A">按次拉取</text>
+<text x="530" y="258" font-size="16" fill="#475569">数组用 Split Out</text>
+<text x="530" y="282" font-size="16" fill="#475569">每条一个 item</text>
+
+<rect x="702" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="716" y="234" font-size="16" fill="#0F172A">编辑器内数据</text>
+<text x="716" y="258" font-size="16" fill="#475569">可手工造 item</text>
+<text x="716" y="282" font-size="16" fill="#475569">不产生产语义</text>
+
+<rect x="888" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="902" y="234" font-size="16" fill="#0F172A">1 个 item</text>
+<text x="902" y="258" font-size="16" fill="#475569">字段在 body</text>
+<text x="902" y="282" font-size="16" fill="#475569">结构由表单定</text>
+
+<rect x="40" y="322" width="92" height="108" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="52" y="366" font-size="17" font-weight="600" fill="#334155">失败</text>
+<text x="52" y="390" font-size="17" font-weight="600" fill="#334155">谁感知</text>
+
+<rect x="144" y="322" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="158" y="350" font-size="16" fill="#0F172A">调用方看响应</text>
+<text x="158" y="374" font-size="16" fill="#475569">异步时无人等</text>
+<text x="158" y="398" font-size="16" fill="#475569">只能靠告警</text>
+
+<rect x="330" y="322" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="344" y="350" font-size="16" fill="#0F172A">没人等结果</text>
+<text x="344" y="374" font-size="16" fill="#475569">失败只留记录</text>
+<text x="344" y="398" font-size="16" fill="#475569">靠错误工作流</text>
+
+<rect x="516" y="322" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="530" y="350" font-size="16" fill="#0F172A">外部 API 报错</text>
+<text x="530" y="374" font-size="16" fill="#475569">自己记断点</text>
+<text x="530" y="398" font-size="16" fill="#475569">靠告警补拉</text>
+
+<rect x="702" y="322" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="716" y="350" font-size="16" fill="#0F172A">你当场看到</text>
+<text x="716" y="374" font-size="16" fill="#475569">画布节点红框</text>
+<text x="716" y="398" font-size="16" fill="#475569">仅调试有效</text>
+
+<rect x="888" y="322" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="902" y="350" font-size="16" fill="#0F172A">提交人看页面</text>
+<text x="902" y="374" font-size="16" fill="#475569">失败易被忽略</text>
+<text x="902" y="398" font-size="16" fill="#475569">要自己加提示</text>
+
+<rect x="40" y="438" width="92" height="108" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="52" y="482" font-size="17" font-weight="600" fill="#334155">重复</text>
+<text x="52" y="506" font-size="17" font-weight="600" fill="#334155">风险</text>
+
+<rect x="144" y="438" width="178" height="108" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="158" y="466" font-size="16" fill="#7C2D12">重发 / 双击</text>
+<text x="158" y="490" font-size="16" fill="#7C2D12">至少一次投递</text>
+<text x="158" y="514" font-size="16" fill="#7C2D12">靠业务主键去重</text>
+
+<rect x="330" y="438" width="178" height="108" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="344" y="466" font-size="16" fill="#7C2D12">多实例重复调度</text>
+<text x="344" y="490" font-size="16" fill="#7C2D12">时区漂移</text>
+<text x="344" y="514" font-size="16" fill="#7C2D12">靠单实例 / 锁</text>
+
+<rect x="516" y="438" width="178" height="108" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="530" y="466" font-size="16" fill="#7C2D12">游标丢失</text>
+<text x="530" y="490" font-size="16" fill="#7C2D12">重复或漏读</text>
+<text x="530" y="514" font-size="16" fill="#7C2D12">游标要持久化</text>
+
+<rect x="702" y="438" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="716" y="466" font-size="16" fill="#0F172A">基本无</text>
+<text x="716" y="490" font-size="16" fill="#475569">人点一次算一次</text>
+<text x="716" y="514" font-size="16" fill="#475569">重复点也会重跑</text>
+
+<rect x="888" y="438" width="178" height="108" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="902" y="466" font-size="16" fill="#7C2D12">重复提交</text>
+<text x="902" y="490" font-size="16" fill="#7C2D12">双击 / 刷新</text>
+<text x="902" y="514" font-size="16" fill="#7C2D12">入口先查重</text>
+
+<rect x="40" y="554" width="92" height="108" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="52" y="598" font-size="17" font-weight="600" fill="#334155">选型</text>
+<text x="52" y="622" font-size="17" font-weight="600" fill="#334155">建议</text>
+
+<rect x="144" y="554" width="178" height="108" rx="10" fill="#ECFDF5" stroke="#059669"/>
+<text x="158" y="582" font-size="16" fill="#065F46">首选：实时</text>
+<text x="158" y="606" font-size="16" fill="#065F46">对方有回调能力</text>
+<text x="158" y="630" font-size="16" fill="#065F46">注意地址与激活</text>
+
+<rect x="330" y="554" width="178" height="108" rx="10" fill="#ECFDF5" stroke="#059669"/>
+<text x="344" y="582" font-size="16" fill="#065F46">报表 / 对账</text>
+<text x="344" y="606" font-size="16" fill="#065F46">清理 / 巡检</text>
+<text x="344" y="630" font-size="16" fill="#065F46">到点就跑</text>
+
+<rect x="516" y="554" width="178" height="108" rx="10" fill="#ECFDF5" stroke="#059669"/>
+<text x="530" y="582" font-size="16" fill="#065F46">对方没有</text>
+<text x="530" y="606" font-size="16" fill="#065F46">Webhook 时</text>
+<text x="530" y="630" font-size="16" fill="#065F46">必须维护游标</text>
+
+<rect x="702" y="554" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="716" y="582" font-size="16" fill="#334155">一次性任务</text>
+<text x="716" y="606" font-size="16" fill="#334155">调试 / 补数</text>
+<text x="716" y="630" font-size="16" fill="#334155">别当生产入口</text>
+
+<rect x="888" y="554" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="902" y="582" font-size="16" fill="#334155">内部收集</text>
+<text x="902" y="606" font-size="16" fill="#334155">轻量审批</text>
+<text x="902" y="630" font-size="16" fill="#334155">别当客户界面</text>
+
+<rect x="40" y="686" width="1040" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="62" y="714" font-size="18" font-weight="600" fill="#1E3A8A">判断顺序：先问「对方能不能主动回调」→ 能，选 ① Webhook；只能按时间发生 → ② 定时。</text>
+<text x="62" y="742" font-size="18" font-weight="600" fill="#1E3A8A">只能自己去问 → ③ 轮询；内部收集与调试 → ⑤ 表单 / ④ 手动，不要拿来对接外部系统。</text>
+
+<rect x="40" y="782" width="18" height="18" rx="4" fill="#2563EB"/>
+<text x="66" y="797" font-size="16" fill="#334155">实时 / 请求型</text>
+<rect x="212" y="782" width="18" height="18" rx="4" fill="#059669"/>
+<text x="238" y="797" font-size="16" fill="#334155">周期型 / 推荐</text>
+<rect x="390" y="782" width="18" height="18" rx="4" fill="#EA580C"/>
+<text x="416" y="797" font-size="16" fill="#334155">重复风险高</text>
+<rect x="556" y="782" width="18" height="18" rx="4" fill="#475569"/>
+<text x="582" y="797" font-size="16" fill="#334155">辅助 / 调试</text>
+
+<text x="40" y="828" font-size="16" fill="#64748B">编号 ①-⑤ 只代表入口类型，不代表优先级；同一行内从左到右阅读。</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n Webhook 测试地址与生产地址两套注册机制对比，含测试地址配到第三方导致 404 的事故路径" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>n8n Webhook：测试地址与生产地址的两套注册机制</title>
+<defs>
+<marker id="f1Blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="f1Orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+</defs>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="28" font-weight="700" fill="#0F172A">两套地址：测试地址 vs 生产地址</text>
+<text x="40" y="88" font-size="17" fill="#475569">同一份工作流、两条注册路径；第三方回调只能填生产地址</text>
+
+<rect x="40" y="112" width="500" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="58" y="152" font-size="20" font-weight="700" fill="#1D4ED8">测试地址 /webhook-test/&lt;path&gt;</text>
+<rect x="580" y="112" width="500" height="64" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="598" y="152" font-size="20" font-weight="700" fill="#047857">生产地址 /webhook/&lt;path&gt;</text>
+
+<rect x="40" y="196" width="500" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="58" y="222" font-size="19" font-weight="600" fill="#0F172A">① 编辑器点「监听测试事件」</text>
+<text x="58" y="248" font-size="16" fill="#475569">前端通知后端，为这个工作流临时挂载路由</text>
+
+<rect x="40" y="274" width="500" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="58" y="300" font-size="19" font-weight="600" fill="#0F172A">② 此时用测试地址发请求</text>
+<text x="58" y="326" font-size="16" fill="#475569">请求体回显到画布，方便调字段与表达式</text>
+
+<rect x="40" y="352" width="500" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="58" y="378" font-size="19" font-weight="600" fill="#0F172A">③ 停止监听 → 挂载撤销</text>
+<text x="58" y="404" font-size="16" fill="#475569">路由不再存在，第三方再调用就是 404</text>
+
+<rect x="40" y="430" width="500" height="66" rx="10" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="58" y="456" font-size="19" font-weight="700" fill="#B45309">只在监听期间有效</text>
+<text x="58" y="482" font-size="16" fill="#7C2D12">不激活、不注册、进程重启也不保留</text>
+
+<text x="40" y="530" font-size="16" fill="#475569">不激活也能用 → 但只活在这次监听里</text>
+
+<rect x="580" y="196" width="500" height="66" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="598" y="222" font-size="19" font-weight="600" fill="#0F172A">① 工作流激活 active=true</text>
+<text x="598" y="248" font-size="16" fill="#475569">激活是运行态开关，与「保存」是两件事</text>
+
+<rect x="580" y="274" width="500" height="66" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="598" y="300" font-size="19" font-weight="600" fill="#0F172A">② 启动 / 激活时注册 /webhook/&lt;path&gt;</text>
+<text x="598" y="326" font-size="16" fill="#475569">由运行时的 webhook 注册表维护这条路由</text>
+
+<rect x="580" y="352" width="500" height="66" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="598" y="378" font-size="19" font-weight="600" fill="#0F172A">③ 请求到达 → 创建一次 execution</text>
+<text x="598" y="404" font-size="16" fill="#475569">每个到达的请求都算一次，n8n 不做去重</text>
+
+<rect x="580" y="430" width="500" height="66" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="598" y="456" font-size="19" font-weight="600" fill="#0F172A">④ 重启后按激活状态重新注册</text>
+<text x="598" y="482" font-size="16" fill="#475569">取消激活 → 路由撤销，生产地址立即 404</text>
+
+<text x="580" y="530" font-size="16" fill="#475569">必须激活才存在 → 重启后仍然在</text>
+
+<text x="40" y="556" font-size="21" font-weight="700" fill="#EA580C">事故路径：把测试地址填进第三方后台</text>
+
+<rect x="40" y="572" width="310" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="58" y="602" font-size="17" font-weight="600" fill="#9A3412">① 第三方后台填测试地址</text>
+<text x="58" y="630" font-size="16" fill="#7C2D12">/webhook-test/order</text>
+
+<line x1="352" y1="614" x2="398" y2="614" stroke="#EA580C" stroke-width="2.5" marker-end="url(#f1Orange)"/>
+
+<rect x="405" y="572" width="310" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="423" y="602" font-size="17" font-weight="600" fill="#9A3412">② 停止监听或换实例</text>
+<text x="423" y="630" font-size="16" fill="#7C2D12">临时路由已撤销</text>
+
+<line x1="717" y1="614" x2="763" y2="614" stroke="#EA580C" stroke-width="2.5" marker-end="url(#f1Orange)"/>
+
+<rect x="770" y="572" width="310" height="84" rx="10" fill="#FEF2F2" stroke="#EA580C" stroke-width="1.5"/>
+<text x="788" y="602" font-size="17" font-weight="700" fill="#B91C1C">③ 回调 404</text>
+<text x="788" y="630" font-size="16" fill="#7F1D1D">事件静默丢失，日志里只有一行报错</text>
+
+<rect x="40" y="674" width="1040" height="74" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="62" y="702" font-size="19" font-weight="700" fill="#065F46">正确做法</text>
+<text x="62" y="730" font-size="17" fill="#334155">第三方一律填 /webhook/&lt;path&gt;；上线前确认工作流已激活；测试地址只用于本地联调</text>
+
+<rect x="40" y="766" width="18" height="18" rx="4" fill="#2563EB"/>
+<text x="66" y="781" font-size="16" fill="#334155">测试机制</text>
+<rect x="196" y="766" width="18" height="18" rx="4" fill="#059669"/>
+<text x="222" y="781" font-size="16" fill="#334155">生产机制</text>
+<rect x="352" y="766" width="18" height="18" rx="4" fill="#EA580C"/>
+<text x="378" y="781" font-size="16" fill="#334155">事故 / 风险</text>
+<rect x="516" y="766" width="18" height="18" rx="4" fill="#475569"/>
+<text x="542" y="781" font-size="16" fill="#334155">说明</text>
+
+<text x="40" y="806" font-size="16" fill="#64748B">两套前缀只差一个后缀：/webhook-test/ 与 /webhook/ —— 行为完全不同。</text>
+</svg>
