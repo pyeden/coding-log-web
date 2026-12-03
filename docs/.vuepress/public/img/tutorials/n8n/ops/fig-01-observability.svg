@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="880" viewBox="0 0 1120 880" role="img" aria-label="n8n 三个观测面：进程与依赖健康用 healthz 探活，执行成功率看 metrics 的失败数与时长，队列深度看积压与消费速率；下方是告警链路，执行失败默认只留在执行记录的红色状态，需要错误工作流主动推送，并由外部监控轮询兜底错误工作流自身挂掉的情况" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="880" viewBox="0 0 1120 880" role="img" aria-label="n8n 三个观测面：第一面分两步，healthz 返回 200 只表示实例可达、不指示数据库状态，healthz/readiness 返回 200 才表示数据库已连接并完成迁移；执行成功率看 metrics 的失败数与时长，队列深度看积压与消费速率；下方是告警链路，执行失败默认只留在执行记录的红色状态，需要错误工作流主动推送，并由外部监控轮询兜底错误工作流自身挂掉的情况" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <title>三个观测面与告警链路</title>
 <defs>
   <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -14,7 +14,7 @@
 <rect width="1120" height="880" fill="#FFFFFF"/>
 
 <text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">三个观测面：活着、跑对、不积压</text>
-<text x="40" y="80" font-size="17" fill="#475569">探活只回答第一个问题；三个面各有一个盲区，缺一个就会出现「HTTP 200 但业务全废」</text>
+<text x="40" y="80" font-size="17" fill="#475569">探活只回答「实例可达」，就绪还要看 readiness；三个面各有一个盲区，缺一个就会「200 但业务全废」</text>
 
 <rect x="40" y="96" width="14" height="14" rx="3" fill="#2563EB"/>
 <text x="62" y="110" font-size="16" fill="#334155">探活 / 指标</text>
@@ -29,39 +29,42 @@
 
 <rect x="40" y="138" width="326" height="292" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
 <rect x="40" y="138" width="6" height="292" fill="#2563EB"/>
-<text x="66" y="172" font-size="18" font-weight="700" fill="#1D4ED8">① 进程 / 依赖：还活着吗</text>
-<text x="66" y="206" font-size="16" fill="#0F172A">GET /healthz → 200</text>
-<text x="66" y="234" font-size="16" fill="#334155">数据库可连接</text>
-<text x="66" y="260" font-size="16" fill="#334155">Redis 可连接（queue mode）</text>
-<text x="66" y="286" font-size="16" fill="#475569">容器编排据此重启实例</text>
-<path d="M66 304 H340" stroke="#E2E8F0" stroke-width="2" fill="none"/>
-<text x="66" y="332" font-size="16" fill="#059669">能回答：进程在、依赖通</text>
-<text x="66" y="366" font-size="16" fill="#C2410C">盲区：不检查业务</text>
-<text x="66" y="394" font-size="16" fill="#475569">worker 全挂也可能是 200</text>
+<text x="66" y="172" font-size="18" font-weight="700" fill="#1D4ED8">① 可达与就绪：还活着吗</text>
+<text x="66" y="204" font-size="16" fill="#0F172A">GET /healthz → 200</text>
+<text x="66" y="230" font-size="16" fill="#475569">仅表示实例可达，不指示 DB</text>
+<text x="66" y="256" font-size="16" fill="#0F172A">GET /healthz/readiness</text>
+<text x="66" y="282" font-size="16" fill="#475569">DB 已连接（含迁移完成）</text>
+<text x="66" y="308" font-size="16" fill="#334155">容器编排据此重启或摘流</text>
+<path d="M66 324 H340" stroke="#E2E8F0" stroke-width="2" fill="none"/>
+<text x="66" y="352" font-size="16" fill="#059669">能回答：可达 + DB 就绪</text>
+<text x="66" y="386" font-size="16" fill="#C2410C">盲区：不检查业务</text>
+<text x="66" y="414" font-size="16" fill="#475569">两个探针全绿也可能全废</text>
 
 <rect x="390" y="138" width="326" height="292" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
 <rect x="390" y="138" width="6" height="292" fill="#059669"/>
 <text x="416" y="172" font-size="18" font-weight="700" fill="#047857">② 执行成功率：跑对了吗</text>
-<text x="416" y="206" font-size="16" fill="#0F172A">GET /metrics（Prometheus 文本）</text>
-<text x="416" y="234" font-size="16" fill="#334155">执行总数 / 失败数</text>
-<text x="416" y="260" font-size="16" fill="#334155">执行时长 P95</text>
-<text x="416" y="286" font-size="16" fill="#475569">按工作流、按时间聚合</text>
-<path d="M416 304 H690" stroke="#E2E8F0" stroke-width="2" fill="none"/>
-<text x="416" y="332" font-size="16" fill="#059669">能回答：整体失败率与变慢</text>
-<text x="416" y="366" font-size="16" fill="#C2410C">盲区：不知道单条为什么失败</text>
-<text x="416" y="394" font-size="16" fill="#475569">要回执行记录和日志里翻</text>
+<text x="416" y="204" font-size="16" fill="#0F172A">GET /metrics（Prometheus 文本）</text>
+<text x="416" y="230" font-size="16" fill="#334155">执行总数 / 失败数</text>
+<text x="416" y="256" font-size="16" fill="#334155">执行时长 P95</text>
+<text x="416" y="282" font-size="16" fill="#334155">Webhook 5xx 也算入口异常</text>
+<text x="416" y="308" font-size="16" fill="#475569">按工作流、按时间聚合</text>
+<path d="M416 324 H690" stroke="#E2E8F0" stroke-width="2" fill="none"/>
+<text x="416" y="352" font-size="16" fill="#059669">能回答：整体失败率与变慢</text>
+<text x="416" y="386" font-size="16" fill="#C2410C">盲区：不知道单条为什么失败</text>
+<text x="416" y="414" font-size="16" fill="#475569">要回执行记录和日志里翻</text>
 
 <rect x="740" y="138" width="326" height="292" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
 <rect x="740" y="138" width="6" height="292" fill="#7C3AED"/>
 <text x="766" y="172" font-size="18" font-weight="700" fill="#6D28D9">③ 队列深度：积压了吗</text>
-<text x="766" y="206" font-size="16" fill="#0F172A">队列积压条数</text>
-<text x="766" y="234" font-size="16" fill="#334155">消费速率与进程内存</text>
-<text x="766" y="260" font-size="16" fill="#334155">数据库连接数</text>
-<text x="766" y="286" font-size="16" fill="#475569">只有 queue mode 才有这一面</text>
-<path d="M766 304 H1040" stroke="#E2E8F0" stroke-width="2" fill="none"/>
-<text x="766" y="332" font-size="16" fill="#059669">能回答：消费能力跟得上吗</text>
-<text x="766" y="366" font-size="16" fill="#C2410C">盲区：不知道哪条卡在哪</text>
-<text x="766" y="394" font-size="16" fill="#475569">要结合单条执行时长定位</text>
+<text x="766" y="204" font-size="16" fill="#0F172A">队列积压条数</text>
+<text x="766" y="230" font-size="16" fill="#334155">消费速率与进程内存</text>
+<text x="766" y="256" font-size="16" fill="#334155">数据库连接数</text>
+<text x="766" y="282" font-size="16" fill="#334155">队列不回落 = 消费不够</text>
+<text x="766" y="308" font-size="16" fill="#475569">只有 queue mode 才有这一面</text>
+<path d="M766 324 H1040" stroke="#E2E8F0" stroke-width="2" fill="none"/>
+<text x="766" y="352" font-size="16" fill="#059669">能回答：消费能力跟得上吗</text>
+<text x="766" y="386" font-size="16" fill="#C2410C">盲区：不知道哪条卡在哪</text>
+<text x="766" y="414" font-size="16" fill="#475569">要结合单条执行时长定位</text>
 
 <rect x="40" y="452" width="1040" height="412" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
 <text x="64" y="488" font-size="22" font-weight="700" fill="#0F172A">告警链路：默认出口没人看，必须主动推</text>
