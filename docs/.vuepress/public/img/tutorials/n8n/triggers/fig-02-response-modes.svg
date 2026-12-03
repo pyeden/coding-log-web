@@ -19,17 +19,17 @@
 <line x1="26" y1="180" x2="26" y2="640" stroke="#475569" stroke-width="2" marker-end="url(#f2Gray)"/>
 <text x="8" y="170" font-size="16" fill="#475569">时间</text>
 
-<rect x="40" y="132" width="320" height="60" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="40" y="132" width="320" height="68" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
 <text x="58" y="160" font-size="21" font-weight="700" fill="#1D4ED8">① 立即返回</text>
-<text x="58" y="182" font-size="16" fill="#475569">Response: Immediately</text>
+<text x="58" y="186" font-size="16" fill="#475569">Response: Immediately</text>
 
-<rect x="400" y="132" width="320" height="60" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="400" y="132" width="320" height="68" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
 <text x="418" y="160" font-size="21" font-weight="700" fill="#1D4ED8">② 等最后节点</text>
-<text x="418" y="182" font-size="16" fill="#475569">When Last Node Finishes</text>
+<text x="418" y="186" font-size="16" fill="#475569">When Last Node Finishes</text>
 
-<rect x="760" y="132" width="320" height="60" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<rect x="760" y="132" width="320" height="68" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
 <text x="778" y="160" font-size="21" font-weight="700" fill="#047857">③ Respond to Webhook</text>
-<text x="778" y="182" font-size="16" fill="#475569">自定义状态码 / 响应体</text>
+<text x="778" y="186" font-size="16" fill="#475569">自定义状态码 / 响应体</text>
 
 <line x1="56" y1="238" x2="56" y2="480" stroke="#CBD5E1" stroke-width="2"/>
 <text x="84" y="256" font-size="17" fill="#0F172A">① POST 请求到达</text>
@@ -81,7 +81,7 @@
 <rect x="768" y="500" width="304" height="126" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
 <text x="784" y="528" font-size="16" font-weight="600" fill="#0F172A">适合：自定义码 / 响应体</text>
 <text x="784" y="552" font-size="16" fill="#475569">适合：先回 202 再慢慢做</text>
-<text x="784" y="576" font-size="16" fill="#EA580C">约束：每条路径都有响应</text>
+<text x="784" y="576" font-size="16" fill="#C2410C">约束：每条路径都有响应</text>
 <text x="784" y="604" font-size="16" fill="#334155">错误分支也要能到达节点</text>
 
 <rect x="40" y="676" width="1040" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>

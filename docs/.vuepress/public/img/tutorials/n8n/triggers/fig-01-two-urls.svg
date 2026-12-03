@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n Webhook 测试地址与生产地址两套注册机制对比，含测试地址配到第三方导致 404 的事故路径" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="832" viewBox="0 0 1120 832" role="img" aria-label="n8n Webhook 测试地址与生产地址两套注册机制对比，含测试地址配到第三方导致 404 的事故路径" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <title>n8n Webhook：测试地址与生产地址的两套注册机制</title>
 <defs>
 <marker id="f1Blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
 <marker id="f1Orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
 </defs>
-<rect width="1120" height="820" fill="#FFFFFF"/>
+<rect width="1120" height="832" fill="#FFFFFF"/>
 <text x="40" y="54" font-size="28" font-weight="700" fill="#0F172A">两套地址：测试地址 vs 生产地址</text>
 <text x="40" y="88" font-size="17" fill="#475569">同一份工作流、两条注册路径；第三方回调只能填生产地址</text>
 
@@ -29,7 +29,7 @@
 <text x="58" y="456" font-size="19" font-weight="700" fill="#B45309">只在监听期间有效</text>
 <text x="58" y="482" font-size="16" fill="#7C2D12">不激活、不注册、进程重启也不保留</text>
 
-<text x="40" y="530" font-size="16" fill="#475569">不激活也能用 → 但只活在这次监听里</text>
+<text x="40" y="524" font-size="16" fill="#475569">不激活也能用 → 但只活在这次监听里</text>
 
 <rect x="580" y="196" width="500" height="66" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
 <text x="598" y="222" font-size="19" font-weight="600" fill="#0F172A">① 工作流激活 active=true</text>
@@ -47,7 +47,7 @@
 <text x="598" y="456" font-size="19" font-weight="600" fill="#0F172A">④ 重启后按激活状态重新注册</text>
 <text x="598" y="482" font-size="16" fill="#475569">取消激活 → 路由撤销，生产地址立即 404</text>
 
-<text x="580" y="530" font-size="16" fill="#475569">必须激活才存在 → 重启后仍然在</text>
+<text x="580" y="524" font-size="16" fill="#475569">必须激活才存在 → 重启后仍然在</text>
 
 <text x="40" y="556" font-size="21" font-weight="700" fill="#EA580C">事故路径：把测试地址填进第三方后台</text>
 
