@@ -42,7 +42,7 @@
 41,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/00.导读：为什么读-n8n-的架构.md,/note/n8n-arch/intro/,导读：为什么读 n8n 的架构,0,2693,已上线,pm,fdd051b,2026-12-03-tutorial-n8n-intro-74bb8d6,2026-12-03,QA PASS 9/9；三抽象/四层/active/定位边界自洽；fig-01 生成时 width=undefined/x=NaN 致 39 对交叠，UI 补真实坐标 fdd051b；线上 3 图 200
 42,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/01.架构总览：编辑器、后端与执行引擎.md,/note/n8n-arch/overview/,架构总览：编辑器、后端与执行引擎,0,2652,已上线,pm,01befd5,2026-12-03-tutorial-n8n-overview-2ff6866,2026-12-03,QA 9/9（首轮缺版本免责声明 FAIL，补 2ff6866 后 PASS）；四层/五包/定义vs运行时自洽；UI 修斜线穿字/悬空箭头/橙线 01befd5；线上 3 图 200
 43,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/02.工作流模型：节点、连接与表达式.md,/note/n8n-arch/workflow-model/,工作流模型：节点、连接与表达式,0,2951,已上线,pm,82ad519,2026-12-03-tutorial-n8n-workflow-model-4746277,2026-12-03,QA 9/9（首轮改名方向错误 FAIL，afdfa97 修正后 PASS）；JSON 三段/item/表达式自洽；补 5 题自检+免责 9879f37；UI 修分支线穿字/对比度 82ad519；线上 details 5
-44,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/03.执行引擎：一次运行的生命周期.md,/note/n8n-arch/execution/,执行引擎：一次运行的生命周期,0,2741,待验证,qa,cd7a753,,,返工后复验：重试语义/实验2/Q4/术语表 已修 490546e，fig-03 cd7a753
+44,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/03.执行引擎：一次运行的生命周期.md,/note/n8n-arch/execution/,执行引擎：一次运行的生命周期,0,2741,已上线,pm,126d3bb,2026-12-03-tutorial-n8n-execution-126d3bb,2026-12-03,QA 两轮 FAIL：重试语义(整条重跑→失败节点续跑) 490546e、实验2 Webhook只出1item需Split Out c502850；fig-03 重校 cd7a753；端点澄清 126d3bb；终审 PASS
 45,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/04.触发器与入口：Webhook、定时与轮询.md,/note/n8n-arch/triggers/,触发器与入口：Webhook、定时与轮询,0,2850,待改造,,,,,
 46,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/05.数据模型：item-流、二进制与持久化.md,/note/n8n-arch/data/,数据模型：item 流、二进制与持久化,0,2791,待改造,,,,,
 47,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/06.扩展机制：自定义节点、代码节点与凭据.md,/note/n8n-arch/extensions/,扩展机制：自定义节点、代码节点与凭据,0,2896,待改造,,,,,
