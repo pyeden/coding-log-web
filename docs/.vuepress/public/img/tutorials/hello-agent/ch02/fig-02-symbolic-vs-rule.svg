@@ -42,7 +42,7 @@
   <text x="634" y="344" font-size="16" fill="#334155">3 代词转换：my → your，I → you</text>
   <line x1="832" y1="362" x2="832" y2="372" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
   <rect x="616" y="374" width="432" height="44" rx="8" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
-  <text x="634" y="402" font-size="16" font-weight="700" fill="#C2410C">4 重组：从模板里随机挑一条</text>
+  <text x="634" y="402" font-size="16" font-weight="700" fill="#9A3412">4 重组：从模板里随机挑一条</text>
   <text x="616" y="440" font-size="16" fill="#475569">模板决定说什么，输入只决定“填空填什么”。</text>
 
   <rect x="48" y="480" width="1024" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
