@@ -20,7 +20,7 @@
   <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">智能体循环：感知 → 决策 → 行动 → 观察</text>
   <text x="48" y="88" font-size="16" fill="#475569">四要素各就各位：环境给观察，记忆给上下文，工具给手段，决策把三者拼成下一步。</text>
 
-  <rect x="392" y="196" width="216" height="88" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="392" y="196" width="216" height="92" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <circle cx="418" cy="228" r="14" fill="#2563EB"/>
   <text x="418" y="234" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
   <text x="444" y="234" font-size="20" font-weight="700" fill="#1D4ED8">感知</text>
@@ -55,7 +55,7 @@
 
   <path d="M246 350 C 246 292, 300 264, 386 254" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
   <text x="298" y="322" font-size="16" fill="#334155">观察</text>
-  <path d="M608 284 C 660 300, 690 322, 698 348" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
+  <path d="M608 288 C 660 302, 690 322, 698 348" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
   <path d="M700 486 C 700 520, 660 546, 610 560" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
   <path d="M392 606 C 320 606, 318 512, 348 478" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f1-gray)"/>
   <text x="246" y="586" font-size="16" fill="#334155">状态变化</text>

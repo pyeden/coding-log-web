@@ -68,7 +68,7 @@
   <path d="M810 284 L810 300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
   <path d="M810 404 L810 434" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
   <path d="M962 468 C 1036 468, 1036 256, 958 256" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#f2-green)"/>
-  <text x="1004" y="368" font-size="16" fill="#047857">下一圈</text>
+  <text x="1036" y="368" font-size="16" fill="#047857">下一圈</text>
 
   <text x="612" y="546" font-size="16" fill="#C2410C">同一句话跑两次，可能选不同工具；</text>
   <text x="612" y="572" font-size="16" fill="#C2410C">这不是 bug，是把决策权让出去的代价。</text>
