@@ -62,7 +62,7 @@
 
 <rect x="740" y="458" width="330" height="100" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
 <text x="758" y="486" font-size="17" font-weight="700" fill="#0F172A">S3 / Azure Blob</text>
-<text x="758" y="514" font-size="16" fill="#334155">仅自托管企业版</text>
+<text x="758" y="514" font-size="16" fill="#334155">Business / Enterprise 版</text>
 <text x="758" y="540" font-size="16" fill="#334155">Cloud 不可用</text>
 
 <text x="40" y="594" font-size="22" font-weight="700" fill="#0F172A">悬空引用：引用还在，字节已经没了</text>
@@ -81,7 +81,7 @@
 <text x="408" y="744" font-size="16" font-weight="700" fill="#C2410C">打开 → 找不到字节</text>
 
 <rect x="740" y="640" width="330" height="120" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
-<text x="758" y="668" font-size="19" font-weight="700" fill="#9A3412">成因 C：卷没挂上 / 路径变</text>
+<text x="758" y="668" font-size="19" font-weight="700" fill="#9A3412">成因 C：卷没挂上 / 路径变了</text>
 <text x="758" y="696" font-size="16" fill="#7C2D12">新容器指向空目录</text>
 <text x="758" y="720" font-size="16" fill="#7C2D12">多副本各自本地盘</text>
 <text x="758" y="744" font-size="16" font-weight="700" fill="#C2410C">打开 → 只有元信息</text>
