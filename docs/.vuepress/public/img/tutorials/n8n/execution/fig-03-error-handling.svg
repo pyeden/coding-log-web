@@ -24,7 +24,7 @@
 <rect x="862" y="198" width="48" height="48" rx="8" fill="#2563EB"/><text x="886" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
 <rect x="924" y="198" width="48" height="48" rx="8" fill="#EA580C"/><text x="948" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
 <path d="M 948 246 L 948 290 L 700 290 L 700 250" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#eOrange)"/>
-<text x="700" y="310" font-size="14" fill="#EA580C">重试 → 从 ① 再来一遍</text>
+<text x="700" y="312" font-size="16" fill="#EA580C">重试 → 从 ① 再来一遍</text>
 <text x="676" y="344" font-size="16" fill="#9A3412">副作用会重复：通知 / 写库再来一次 → 需幂等</text>
 <text x="676" y="384" font-size="16" font-weight="700" fill="#0F172A">n8n 不做：从失败节点继续</text>
 <rect x="676" y="400" width="48" height="48" rx="8" fill="#2563EB"/><text x="700" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>

@@ -19,21 +19,21 @@
 <rect x="415" y="595" width="110" height="50" rx="8" fill="#FFF7ED" stroke="#EA580C"/><text x="470" y="626" font-size="16" font-weight="700" fill="#EA580C" text-anchor="middle">崩溃</text>
 <rect x="40" y="315" width="110" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB"/><text x="95" y="346" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">等待中</text>
 <line x1="250" y1="225" x2="250" y2="306" stroke="#475569" stroke-width="2" marker-end="url(#mGray)"/>
-<text x="262" y="270" font-size="13" fill="#475569">触发 / 创建</text>
+<text x="238" y="270" font-size="16" fill="#475569" text-anchor="end">触发 / 创建</text>
 <line x1="305" y1="315" x2="460" y2="232" stroke="#059669" stroke-width="2" marker-end="url(#mGreen)"/>
-<text x="320" y="268" font-size="13" fill="#059669">全部完成</text>
+<text x="330" y="258" font-size="16" fill="#059669">全部完成</text>
 <line x1="315" y1="340" x2="413" y2="340" stroke="#EA580C" stroke-width="2" marker-end="url(#mOrange)"/>
-<text x="360" y="330" font-size="13" fill="#EA580C">未捕获错误</text>
+<text x="330" y="330" font-size="16" fill="#EA580C">未捕获错误</text>
 <line x1="310" y1="368" x2="450" y2="458" stroke="#475569" stroke-width="2" marker-end="url(#mGray)"/>
-<text x="305" y="422" font-size="13" fill="#475569">手动 / 超时</text>
+<text x="430" y="426" font-size="16" fill="#475569">手动 / 超时</text>
 <line x1="315" y1="372" x2="455" y2="598" stroke="#EA580C" stroke-width="2" marker-end="url(#mOrange)"/>
-<text x="305" y="500" font-size="13" fill="#EA580C">进程 / 资源</text>
+<text x="430" y="542" font-size="16" fill="#EA580C">进程 / 资源</text>
 <line x1="185" y1="330" x2="153" y2="330" stroke="#2563EB" stroke-width="2" marker-end="url(#mBlue)"/>
 <line x1="150" y1="352" x2="182" y2="352" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mBlue)"/>
-<text x="95" y="296" font-size="13" fill="#2563EB" text-anchor="middle">等待 / 审批</text>
-<text x="95" y="384" font-size="13" fill="#2563EB" text-anchor="middle">恢复（续跑）</text>
+<text x="95" y="296" font-size="16" fill="#2563EB" text-anchor="middle">等待 / 审批</text>
+<text x="95" y="384" font-size="16" fill="#2563EB" text-anchor="middle">恢复（续跑）</text>
 <line x1="415" y1="362" x2="320" y2="362" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mOrange)"/>
-<text x="362" y="384" font-size="13" fill="#EA580C">重试（整条重跑）</text>
+<text x="362" y="384" font-size="16" fill="#EA580C">重试（整条重跑）</text>
 <rect x="56" y="665" width="508" height="80" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
 <text x="68" y="696" font-size="17" font-weight="700" fill="#1D4ED8">等待中 ≠ 卡死</text>
 <text x="68" y="722" font-size="16" fill="#334155">等待 / 审批会释放上下文，等待外部恢复（续跑）。</text>
@@ -41,18 +41,18 @@
 <text x="616" y="140" font-size="20" font-weight="700" fill="#0F172A">空输入不下传</text>
 <rect x="740" y="180" width="200" height="64" rx="10" fill="#2563EB"/>
 <text x="840" y="208" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">节点 A：查询 / Webhook</text>
-<text x="840" y="230" font-size="15" fill="#FFFFFF" fill-opacity="0.92" text-anchor="middle">输出 3 条 item</text>
+<text x="840" y="230" font-size="16" fill="#FFFFFF" fill-opacity="0.92" text-anchor="middle">输出 3 条 item</text>
 <line x1="840" y1="244" x2="840" y2="290" stroke="#2563EB" stroke-width="2" marker-end="url(#mBlue)"/>
-<text x="852" y="270" font-size="14" fill="#059669">3 条</text>
+<text x="852" y="270" font-size="16" fill="#059669">3 条</text>
 <rect x="740" y="294" width="200" height="64" rx="10" fill="#2563EB"/>
 <text x="840" y="322" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">节点 B：Filter 过滤</text>
-<text x="840" y="344" font-size="15" fill="#FFFFFF" fill-opacity="0.92" text-anchor="middle">输出 0 条 item</text>
+<text x="840" y="344" font-size="16" fill="#FFFFFF" fill-opacity="0.92" text-anchor="middle">输出 0 条 item</text>
 <line x1="840" y1="358" x2="840" y2="404" stroke="#EA580C" stroke-width="2" marker-end="url(#mOrange)"/>
-<text x="852" y="386" font-size="14" fill="#EA580C">0 条</text>
+<text x="852" y="386" font-size="16" fill="#EA580C">0 条</text>
 <rect x="740" y="408" width="200" height="64" rx="10" fill="#F1F5F9" stroke="#475569" stroke-dasharray="6 4"/>
 <text x="840" y="436" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">节点 C：写数据库</text>
-<text x="840" y="458" font-size="15" fill="#64748B" text-anchor="middle">未执行（无输入）</text>
-<circle cx="924" cy="418" r="10" fill="#EA580C"/><text x="924" y="423" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
+<text x="840" y="458" font-size="16" fill="#64748B" text-anchor="middle">未执行（无输入）</text>
+<circle cx="924" cy="418" r="11" fill="#EA580C"/><text x="924" y="423" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
 <rect x="640" y="520" width="440" height="150" rx="10" fill="#FFF7ED" stroke="#EA580C"/>
 <text x="656" y="552" font-size="16" font-weight="700" fill="#9A3412">0 条 item 是合法结果，不是错误</text>
 <text x="656" y="580" font-size="16" fill="#334155">下游节点通常不执行、也不产生输出；</text>
