@@ -6,14 +6,14 @@
 <rect width="1120" height="860" fill="#FFFFFF"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">n8n 错误处理三件套与重试语义</text>
 <text x="40" y="86" font-size="16" fill="#64748B">onError / retryOnFail / 错误工作流各管一件事；重试从失败节点续跑，失败节点重跑全部 item</text>
-<rect x="40" y="150" width="170" height="58" rx="8" fill="#EA580C"/><text x="125" y="185" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">① 节点 onError</text>
+<rect x="40" y="150" width="170" height="58" rx="8" fill="#EA580C"/><text x="125" y="185" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1 节点 onError</text>
 <rect x="232" y="150" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="173" font-size="16" fill="#9A3412">中断：整个工作流停止（默认）</text>
 <rect x="232" y="194" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="217" font-size="16" fill="#9A3412">继续：沿用最后一次有效数据往下</text>
 <rect x="232" y="238" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="261" font-size="16" fill="#9A3412">错误分支：continueErrorOutput 做降级</text>
-<rect x="40" y="310" width="170" height="58" rx="8" fill="#2563EB"/><text x="125" y="345" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">② retryOnFail</text>
+<rect x="40" y="310" width="170" height="58" rx="8" fill="#2563EB"/><text x="125" y="345" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2 retryOnFail</text>
 <rect x="232" y="310" width="372" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="244" y="335" font-size="16" fill="#1D4ED8">maxTries=3（含首次）· waitBetweenTries(ms)</text>
 <rect x="232" y="358" width="372" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="244" y="383" font-size="16" fill="#1D4ED8">只解决抖动 / 限流，不解决逻辑错误</text>
-<rect x="40" y="440" width="170" height="58" rx="8" fill="#059669"/><text x="125" y="475" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 错误工作流</text>
+<rect x="40" y="440" width="170" height="58" rx="8" fill="#059669"/><text x="125" y="475" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3 错误工作流</text>
 <rect x="232" y="440" width="372" height="40" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="244" y="465" font-size="16" fill="#065F46">settings.errorWorkflow 指定兜底工作流</text>
 <rect x="232" y="488" width="372" height="40" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="244" y="513" font-size="16" fill="#065F46">Error Trigger 开头，告警 / 清理 / 工单</text>
 <text x="676" y="150" font-size="20" font-weight="700" fill="#0F172A">重试语义：从失败节点续跑</text>
