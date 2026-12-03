@@ -44,7 +44,7 @@
 43,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/02.工作流模型：节点、连接与表达式.md,/note/n8n-arch/workflow-model/,工作流模型：节点、连接与表达式,0,2951,已上线,pm,82ad519,2026-12-03-tutorial-n8n-workflow-model-4746277,2026-12-03,QA 9/9（首轮改名方向错误 FAIL，afdfa97 修正后 PASS）；JSON 三段/item/表达式自洽；补 5 题自检+免责 9879f37；UI 修分支线穿字/对比度 82ad519；线上 details 5
 44,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/03.执行引擎：一次运行的生命周期.md,/note/n8n-arch/execution/,执行引擎：一次运行的生命周期,0,2741,已上线,pm,126d3bb,2026-12-03-tutorial-n8n-execution-126d3bb,2026-12-03,QA 两轮 FAIL：重试语义(整条重跑→失败节点续跑) 490546e、实验2 Webhook只出1item需Split Out c502850；fig-03 重校 cd7a753；端点澄清 126d3bb；终审 PASS
 45,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/04.触发器与入口：Webhook、定时与轮询.md,/note/n8n-arch/triggers/,触发器与入口：Webhook、定时与轮询,0,2850,已上线,pm,471ca9e,2026-12-03-tutorial-n8n-triggers-471ca9e,2026-12-03,QA FAIL 4项：Respond漏走写成挂超时(官方200空体)、表单输出无body、RemoveDuplicates跨执行参数、SplitOut body.hits；471ca9e修后复验PASS
-46,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/05.数据模型：item-流、二进制与持久化.md,/note/n8n-arch/data/,数据模型：item 流、二进制与持久化,0,2791,开发中,coder,,,,
+46,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/05.数据模型：item-流、二进制与持久化.md,/note/n8n-arch/data/,数据模型：item 流、二进制与持久化,0,2791,视觉复核中,ui,4dac7e1,,,
 47,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/06.扩展机制：自定义节点、代码节点与凭据.md,/note/n8n-arch/extensions/,扩展机制：自定义节点、代码节点与凭据,0,2896,待改造,,,,,
 48,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/07.部署形态：单机、队列模式与横向扩展.md,/note/n8n-arch/deployment/,部署形态：单机、队列模式与横向扩展,0,2774,待改造,,,,,
 49,P1,AI技术/08.n8n架构学习笔记,docs/07.AI技术/08.n8n架构学习笔记/08.运维与安全：可观测性、备份与升级.md,/note/n8n-arch/ops/,运维与安全：可观测性、备份与升级,0,2757,待改造,,,,,
