@@ -57,9 +57,10 @@
 <text x="716" y="282" font-size="16" fill="#475569">不产生产语义</text>
 
 <rect x="888" y="206" width="178" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="902" y="234" font-size="16" fill="#0F172A">1 个 item</text>
-<text x="902" y="258" font-size="16" fill="#475569">字段在 body</text>
-<text x="902" y="282" font-size="16" fill="#475569">结构由表单定</text>
+<text x="902" y="228" font-size="16" fill="#0F172A">1 个 item</text>
+<text x="902" y="252" font-size="16" fill="#475569">字段在顶层</text>
+<text x="902" y="276" font-size="16" fill="#475569">submittedAt</text>
+<text x="902" y="300" font-size="16" fill="#475569">formMode</text>
 
 <rect x="40" y="322" width="92" height="108" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
 <text x="52" y="366" font-size="17" font-weight="600" fill="#334155">失败</text>
