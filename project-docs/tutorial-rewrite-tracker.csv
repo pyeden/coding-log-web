@@ -1,6 +1,6 @@
 序号,批次,笔记集,路径,permalink,标题,现有图数,现有字数,状态,owner,commit,release,验收时间,备注
 1,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/00.导读.md,/pages/hello-agents/,Hello-Agents 学习笔记,0,1108,已上线,pm,be26321,2026-12-03-tutorial-hello-agent-intro-be26321,2026-12-03,QA FAIL #2：章节速览06写LangChain/LlamaIndex，实际第六章为AutoGen/AgentScope/CAMEL/LangGraph；be26321修后PASS；16链接完整
-2,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/01.第一章_初识智能体.md,/pages/799d9c/,第一章 初识智能体,8,13947,开发中,coder,,,,
+2,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/01.第一章_初识智能体.md,/pages/799d9c/,第一章 初识智能体,8,13947,视觉复核中,ui,d45a0db,,,
 3,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/02.第二章_智能体发展史.md,/pages/f76590/,第二章 智能体发展史,12,14137,已图文,,,,,
 4,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/03.第三章_大语言模型基础.md,/pages/4f7015/,第三章 大语言模型基础,6,18219,已图文,,,,,
 5,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/04.第四章_智能体经典范式构建.md,/pages/7e2924/,第四章 智能体经典范式构建,4,16742,已图文,,,,,
