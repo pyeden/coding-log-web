@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="智能体发展史主线程时间轴：从上到下依次为符号主义、规则系统 ELIZA、心智社会、学习范式、LLM 智能体五个阶段，每个阶段标注原文出现的时间与代表工作，底部给出主线结论与图例">
-  <title>智能体发展史主线程：符号主义 → 规则系统 → 心智社会 → 学习范式 → LLM 智能体</title>
-  <desc>五个阶段沿一条竖直时间轴排列。符号主义（20 世纪 50 年代起）以物理符号系统假说、专家系统 MYCIN、SHRDLU 为代表；规则系统以 1966 年的 ELIZA 为代表，用关键词匹配与模板替换生成回复；心智社会来自 1986 年明斯基的同名著作，主张智能从简单智能体的协作中涌现；学习范式自 20 世纪 80 年代起，经联结主义、强化学习走到大规模预训练；2020 年代的 LLM 智能体把推理骨架与学到的知识合流。底部结论：人写的规则越来越少，能从数据里学到的越来越多。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="智能体发展史时间轴：按年代自上而下依次为 1950s 符号主义、1966 规则系统 ELIZA、1980s 起学习范式、1986 心智社会、2020s LLM 智能体；每个节点右侧括号内标注对应小节">
+  <title>智能体发展史时间轴：按年代排序的五个阶段</title>
+  <desc>竖轴按年代自上而下。1950s 起的符号主义以物理符号系统假说、专家系统 MYCIN、SHRDLU 为代表（2.1）；1966 年的 ELIZA 用关键词匹配与模板替换生成回复（2.2）；1980s 起的学习范式经联结主义、强化学习走到大规模预训练（2.4.1–2.4.3）；1986 年明斯基的《心智社会》主张智能从简单智能体的协作中涌现（2.3）；2020s 的 LLM 智能体把推理骨架与学到的知识合流（2.4.4）。底部结论：人写的规则越来越少，能从数据里学到的越来越多。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
   </style>
@@ -12,7 +12,7 @@
   <rect width="1120" height="860" fill="#FFFFFF"/>
 
   <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">智能体发展史：一条主线程，五次换引擎</text>
-  <text x="48" y="88" font-size="16" fill="#475569">按原文小节顺序自上而下；五个阶段都出现在本章原文里；主线是同一件事——人写的规则越来越少，数据教的东西越来越多。</text>
+  <text x="48" y="88" font-size="16" fill="#475569">按年代自上而下排列，括号内为对应小节；主线是同一件事——人写的规则越来越少，数据教的东西越来越多。</text>
 
   <line x1="180" y1="150" x2="180" y2="724" stroke="#CBD5E1" stroke-width="4"/>
   <line x1="180" y1="230" x2="180" y2="282" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
@@ -25,7 +25,7 @@
   <circle cx="180" cy="196" r="26" fill="#2563EB"/>
   <text x="180" y="203" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
   <text x="272" y="176" font-size="22" font-weight="700" fill="#1D4ED8">符号主义 Symbolicism</text>
-  <text x="1032" y="176" font-size="16" fill="#475569" text-anchor="end">2.1</text>
+  <text x="1032" y="176" font-size="16" fill="#475569" text-anchor="end">（2.1）</text>
   <text x="272" y="206" font-size="16" fill="#334155">智能 = 对符号的操作与逻辑推理，知识由设计者预先编码。</text>
   <text x="272" y="230" font-size="16" fill="#334155">代表：物理符号系统假说、专家系统 MYCIN、SHRDLU 积木世界。</text>
 
@@ -34,34 +34,34 @@
   <circle cx="180" cy="316" r="26" fill="#2563EB"/>
   <text x="180" y="323" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
   <text x="272" y="296" font-size="22" font-weight="700" fill="#1D4ED8">规则系统 ELIZA</text>
-  <text x="1032" y="296" font-size="16" fill="#475569" text-anchor="end">2.2</text>
+  <text x="1032" y="296" font-size="16" fill="#475569" text-anchor="end">（2.2）</text>
   <text x="272" y="326" font-size="16" fill="#334155">关键词匹配 → 分解 → 代词转换 → 重组模板；不推理，也不学习。</text>
   <text x="272" y="350" font-size="16" fill="#334155">本节代码：7 条正则加 12 条代词映射，撑起一场“心理治疗”对话。</text>
 
-  <text x="48" y="443" font-size="20" font-weight="700" fill="#475569">1986</text>
-  <rect x="248" y="384" width="800" height="104" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
-  <circle cx="180" cy="436" r="26" fill="#475569"/>
+  <text x="48" y="443" font-size="20" font-weight="700" fill="#475569">1980s 起</text>
+  <rect x="248" y="384" width="800" height="104" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <circle cx="180" cy="436" r="26" fill="#059669"/>
   <text x="180" y="443" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-  <text x="272" y="416" font-size="22" font-weight="700" fill="#334155">心智社会 Society of Mind</text>
-  <text x="1032" y="416" font-size="16" fill="#475569" text-anchor="end">2.3</text>
-  <text x="272" y="446" font-size="16" fill="#334155">没有中央控制器：简单智能体互相激活、抑制，智能从协作中涌现。</text>
-  <text x="272" y="470" font-size="16" fill="#334155">启发：去中心化控制、涌现式计算、多智能体系统（MAS）。</text>
+  <text x="272" y="416" font-size="22" font-weight="700" fill="#047857">学习范式 Learning</text>
+  <text x="1032" y="416" font-size="16" fill="#475569" text-anchor="end">（2.4.1–2.4.3）</text>
+  <text x="272" y="446" font-size="16" fill="#334155">联结主义：知识存进连接权重；强化学习：从交互试错中学策略。</text>
+  <text x="272" y="470" font-size="16" fill="#334155">预训练：海量文本自监督，预测下一个词，换来压缩的世界知识。</text>
 
-  <text x="48" y="563" font-size="20" font-weight="700" fill="#475569">1980s 起</text>
-  <rect x="248" y="504" width="800" height="104" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <circle cx="180" cy="556" r="26" fill="#059669"/>
+  <text x="48" y="563" font-size="20" font-weight="700" fill="#475569">1986</text>
+  <rect x="248" y="504" width="800" height="104" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <circle cx="180" cy="556" r="26" fill="#475569"/>
   <text x="180" y="563" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-  <text x="272" y="536" font-size="22" font-weight="700" fill="#047857">学习范式 Learning</text>
-  <text x="1032" y="536" font-size="16" fill="#475569" text-anchor="end">2.4.1–2.4.3</text>
-  <text x="272" y="566" font-size="16" fill="#334155">联结主义：知识存进连接权重；强化学习：从交互试错中学策略。</text>
-  <text x="272" y="590" font-size="16" fill="#334155">预训练：海量文本自监督，预测下一个词，换来压缩的世界知识。</text>
+  <text x="272" y="536" font-size="22" font-weight="700" fill="#334155">心智社会 Society of Mind</text>
+  <text x="1032" y="536" font-size="16" fill="#475569" text-anchor="end">（2.3）</text>
+  <text x="272" y="566" font-size="16" fill="#334155">没有中央控制器：简单智能体互相激活、抑制，智能从协作中涌现。</text>
+  <text x="272" y="590" font-size="16" fill="#334155">启发：去中心化控制、涌现式计算、多智能体系统（MAS）。</text>
 
   <text x="48" y="683" font-size="20" font-weight="700" fill="#475569">2020s</text>
   <rect x="248" y="624" width="800" height="104" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <circle cx="180" cy="676" r="26" fill="#EA580C"/>
   <text x="180" y="683" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
   <text x="272" y="656" font-size="22" font-weight="700" fill="#C2410C">LLM 智能体 LLM Agent</text>
-  <text x="1032" y="656" font-size="16" fill="#475569" text-anchor="end">2.4.4</text>
+  <text x="1032" y="656" font-size="16" fill="#475569" text-anchor="end">（2.4.4）</text>
   <text x="272" y="686" font-size="16" fill="#334155">感知 → 思考（规划 + LLM）→ 行动（工具调用）→ 新观察，循环。</text>
   <text x="272" y="710" font-size="16" fill="#334155">符号的推理骨架加学习的知识底座，在这里第一次合流。</text>
 
