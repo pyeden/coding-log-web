@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="n8n Code 节点能力边界：可做纯计算、签名、解析与逐条处理，不可 require 任意 npm 包、网络受配置约束、可能运行在独立进程，以及内置变量可用性对照" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="n8n Code 节点能力边界：可做纯计算、签名、解析与逐条处理，不可 require 任意 npm 包、网络受配置约束、可能运行在独立进程、文件系统访问受限，以及内置变量可用性对照" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <title>Code 节点的能做与不能做</title>
 <defs>
 <marker id="f2Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
@@ -44,25 +44,21 @@
 <text x="600" y="156" font-size="22" font-weight="700" fill="#C2410C">不能做：把它当运行时</text>
 <text x="600" y="180" font-size="16" fill="#475569">这些假设会在迁移或升级时集中爆雷</text>
 
-<circle cx="608" cy="208" r="8" fill="#EA580C"/>
-<text x="628" y="214" font-size="17" font-weight="700" fill="#0F172A">不能 require 任意 npm 包</text>
-<text x="628" y="236" font-size="16" fill="#334155">只有内置模块，缺包直接报错</text>
+<circle cx="608" cy="214" r="8" fill="#EA580C"/>
+<text x="628" y="220" font-size="17" font-weight="700" fill="#0F172A">不能 require 任意 npm 包</text>
+<text x="628" y="242" font-size="16" fill="#334155">常见报错 require is not defined</text>
 
-<circle cx="608" cy="260" r="8" fill="#EA580C"/>
-<text x="628" y="266" font-size="17" font-weight="700" fill="#0F172A">网络访问受配置约束</text>
-<text x="628" y="288" font-size="16" fill="#334155">能不能出网看实例策略</text>
+<circle cx="608" cy="278" r="8" fill="#EA580C"/>
+<text x="628" y="284" font-size="17" font-weight="700" fill="#0F172A">网络访问受配置约束</text>
+<text x="628" y="306" font-size="16" fill="#334155">默认无外网直连，看配置与版本</text>
 
-<circle cx="608" cy="312" r="8" fill="#EA580C"/>
-<text x="628" y="318" font-size="17" font-weight="700" fill="#0F172A">可能跑在独立进程</text>
-<text x="628" y="340" font-size="16" fill="#334155">拿不到主进程内存与全局状态</text>
+<circle cx="608" cy="342" r="8" fill="#EA580C"/>
+<text x="628" y="348" font-size="17" font-weight="700" fill="#0F172A">可能跑在独立进程</text>
+<text x="628" y="370" font-size="16" fill="#334155">拿不到主进程内存与全局状态</text>
 
-<circle cx="608" cy="364" r="8" fill="#EA580C"/>
-<text x="628" y="370" font-size="17" font-weight="700" fill="#0F172A">不能依赖文件系统</text>
-<text x="628" y="392" font-size="16" fill="#334155">临时目录可能被清理</text>
-
-<circle cx="608" cy="416" r="8" fill="#EA580C"/>
-<text x="628" y="422" font-size="17" font-weight="700" fill="#0F172A">不适合长耗时重计算</text>
-<text x="628" y="444" font-size="16" fill="#334155">会占住执行槽位</text>
+<circle cx="608" cy="406" r="8" fill="#EA580C"/>
+<text x="628" y="412" font-size="17" font-weight="700" fill="#0F172A">文件系统访问受限</text>
+<text x="628" y="434" font-size="16" fill="#334155">临时目录可能被清理</text>
 
 <rect x="40" y="496" width="1040" height="208" rx="12" fill="#EFF6FF" stroke="#93C5FD"/>
 <text x="64" y="530" font-size="20" font-weight="700" fill="#1D4ED8">内置变量：Code 节点里哪些能用</text>
@@ -74,7 +70,7 @@
 
 <text x="64" y="606" font-size="17" font-weight="700" fill="#1D4ED8">$json</text>
 <text x="210" y="606" font-size="16" font-weight="700" fill="#047857">可用</text>
-<text x="300" y="606" font-size="16" fill="#334155">当前 item 的 json 字段</text>
+<text x="300" y="606" font-size="16" fill="#334155">仅逐条模式指当前 item；全量勿依赖</text>
 
 <rect x="52" y="614" width="1016" height="30" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
 <rect x="52" y="614" width="4" height="30" rx="2" fill="#EA580C"/>
