@@ -26,7 +26,7 @@
 <rect x="40" y="132" width="6" height="190" fill="#2563EB"/>
 <text x="64" y="166" font-size="22" font-weight="700" fill="#0F172A">A · 单机：入口、调度、执行挤在一个进程</text>
 <rect x="760" y="150" width="296" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74"/>
-<text x="776" y="172" font-size="16" fill="#C2410C">瓶颈：执行槽位被长任务占满</text>
+<text x="772" y="172" font-size="16" fill="#C2410C">瓶颈：长任务拖住入口，设上限才排队</text>
 
 <rect x="64" y="186" width="110" height="60" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
 <text x="119" y="222" font-size="16" fill="#0F172A" text-anchor="middle">浏览器</text>
