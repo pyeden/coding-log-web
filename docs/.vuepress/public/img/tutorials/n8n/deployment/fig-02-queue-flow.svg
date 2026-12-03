@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="n8n 队列模式数据流：触发到达、main 生成执行并入队 Redis、worker 领取执行并运行、结果写回数据库；二进制默认随执行写库，也可迁到共享卷；下半部分对比统一入口与多 main 各自注册导致的 404 风险" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>队列模式数据流与 Webhook 注册风险</title>
+<defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="arwB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+  </marker>
+</defs>
+<rect width="1120" height="840" fill="#FFFFFF"/>
+
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">队列模式：一次执行要走的四步</text>
+<text x="40" y="82" font-size="17" fill="#475569">main 生成执行 → Redis 排队 → worker 运行 → 数据库落结果</text>
+
+<rect x="60" y="170" width="200" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="84" cy="194" r="15" fill="#2563EB"/>
+<text x="84" y="200" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="116" y="198" font-size="18" font-weight="700" fill="#1D4ED8">触发到达</text>
+<text x="80" y="232" font-size="16" fill="#1E3A8A">Webhook / 定时 / 轮询</text>
+<text x="80" y="258" font-size="16" fill="#1E3A8A">请求进入某个实例</text>
+
+<path d="M260 225 H320" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<text x="290" y="213" font-size="16" fill="#475569" text-anchor="middle">触发</text>
+
+<rect x="320" y="170" width="200" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="344" cy="194" r="15" fill="#2563EB"/>
+<text x="344" y="200" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="376" y="198" font-size="18" font-weight="700" fill="#1D4ED8">main 进程</text>
+<text x="340" y="232" font-size="16" fill="#1E3A8A">校验参数、生成执行</text>
+<text x="340" y="258" font-size="16" fill="#1E3A8A">自己不跑节点</text>
+
+<path d="M520 225 H580" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<text x="550" y="213" font-size="16" fill="#475569" text-anchor="middle">入队</text>
+
+<rect x="580" y="170" width="200" height="110" rx="12" fill="#F8FAFC" stroke="#475569"/>
+<circle cx="604" cy="194" r="15" fill="#475569"/>
+<text x="604" y="200" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="636" y="198" font-size="18" font-weight="700" fill="#0F172A">Redis</text>
+<text x="600" y="232" font-size="16" fill="#334155">执行 ID 排队</text>
+<text x="600" y="258" font-size="16" fill="#334155">worker 按序领取</text>
+
+<path d="M780 225 H840" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<text x="810" y="213" font-size="16" fill="#475569" text-anchor="middle">领取</text>
+
+<rect x="840" y="170" width="200" height="110" rx="12" fill="#ECFDF5" stroke="#059669"/>
+<circle cx="864" cy="194" r="15" fill="#059669"/>
+<text x="864" y="200" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="896" y="198" font-size="18" font-weight="700" fill="#047857">worker</text>
+<text x="860" y="232" font-size="16" fill="#065F46">取执行、加载工作流</text>
+<text x="860" y="258" font-size="16" fill="#065F46">跑节点、回写结果</text>
+
+<path d="M940 280 V340" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arwB)"/>
+<text x="952" y="316" font-size="16" fill="#1D4ED8">写回</text>
+
+<rect x="840" y="340" width="200" height="96" rx="12" fill="#F8FAFC" stroke="#475569"/>
+<text x="860" y="372" font-size="18" font-weight="700" fill="#0F172A">数据库</text>
+<text x="860" y="402" font-size="16" fill="#334155">执行记录 / 状态</text>
+<text x="860" y="428" font-size="16" fill="#334155">二进制默认也在这</text>
+
+<rect x="580" y="340" width="200" height="96" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="6 5"/>
+<text x="600" y="372" font-size="18" font-weight="700" fill="#334155">共享卷 / 对象存储</text>
+<text x="600" y="402" font-size="16" fill="#475569">仅当二进制</text>
+<text x="600" y="428" font-size="16" fill="#475569">改存文件系统</text>
+<path d="M780 388 H840" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<text x="810" y="378" font-size="16" fill="#475569" text-anchor="middle">可迁出</text>
+
+<text x="64" y="496" font-size="20" font-weight="700" fill="#0F172A">Webhook 注册：扩容之后为什么时好时坏</text>
+
+<rect x="60" y="512" width="490" height="178" rx="12" fill="#F0FDF4" stroke="#A7F3D0"/>
+<text x="80" y="540" font-size="18" font-weight="700" fill="#047857">路径 A：统一入口 + webhook 进程（稳）</text>
+<rect x="80" y="556" width="110" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="135" y="588" font-size="16" fill="#0F172A" text-anchor="middle">外部请求</text>
+<path d="M190 582 H220" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="220" y="556" width="120" height="52" rx="8" fill="#FFFFFF" stroke="#2563EB"/>
+<text x="280" y="580" font-size="16" fill="#1D4ED8" text-anchor="middle">统一入口</text>
+<text x="280" y="602" font-size="16" fill="#1D4ED8" text-anchor="middle">按路径分流</text>
+<path d="M340 582 H370" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="370" y="556" width="150" height="52" rx="8" fill="#ECFDF5" stroke="#059669"/>
+<text x="445" y="588" font-size="16" fill="#047857" text-anchor="middle">webhook × M</text>
+<text x="80" y="646" font-size="16" fill="#065F46">每个进程都注册同一路径，命中谁都能处理</text>
+<text x="80" y="672" font-size="16" fill="#C2410C">代价：多一层入口，要单独限流与探活</text>
+
+<rect x="590" y="512" width="470" height="178" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+<text x="610" y="540" font-size="18" font-weight="700" fill="#C2410C">路径 B：多 main 各自注册（时好时坏）</text>
+<rect x="610" y="556" width="110" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="665" y="588" font-size="16" fill="#0F172A" text-anchor="middle">外部请求</text>
+<path d="M720 582 H750" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="750" y="556" width="100" height="52" rx="8" fill="#F8FAFC" stroke="#475569"/>
+<text x="800" y="588" font-size="16" fill="#0F172A" text-anchor="middle">轮询</text>
+<path d="M850 570 H890" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<path d="M850 614 H890" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="890" y="548" width="120" height="44" rx="8" fill="#ECFDF5" stroke="#059669"/>
+<text x="950" y="576" font-size="16" fill="#047857" text-anchor="middle">main-1 ✓</text>
+<rect x="890" y="600" width="120" height="44" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+<text x="950" y="628" font-size="16" fill="#C2410C" text-anchor="middle">main-2 ✗</text>
+<text x="610" y="660" font-size="16" fill="#334155">同一 URL 打到未注册的实例</text>
+<text x="610" y="684" font-size="16" fill="#C2410C">结果：200 与 404 随机出现</text>
+
+<rect x="60" y="712" width="300" height="76" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="76" y="740" font-size="18" font-weight="700" fill="#1D4ED8">main 只生成执行</text>
+<text x="76" y="766" font-size="16" fill="#475569">重活不在入口进程</text>
+<rect x="395" y="712" width="300" height="76" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="411" y="740" font-size="18" font-weight="700" fill="#047857">worker 可加减</text>
+<text x="411" y="766" font-size="16" fill="#475569">并发受实例配置约束</text>
+<rect x="730" y="712" width="300" height="76" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="746" y="740" font-size="18" font-weight="700" fill="#0F172A">数据库是事实来源</text>
+<text x="746" y="766" font-size="16" fill="#475569">所有角色读写同一个库</text>
+
+<text x="64" y="816" font-size="16" fill="#475569">404 不是网络故障，是「这个实例的路由表里没有这条路径」</text>
+</svg>

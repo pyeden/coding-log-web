@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n 三种部署形态拓扑：单机把入口、调度、执行挤在一个进程；队列模式由 main 生成执行、Redis 排队、worker 运行；多 main 加 webhook 进程需要先分流入一入口，并标出各自瓶颈位置" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>三种部署形态与瓶颈位置</title>
+<defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="arwO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+  </marker>
+</defs>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">三种部署形态：控制面与数据面怎么分家</text>
+<text x="40" y="82" font-size="17" fill="#475569">从左往右是演进方向；橙色标出每种形态最先撑不住的位置</text>
+
+<rect x="40" y="98" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="62" y="112" font-size="16" fill="#334155">控制面 / 入口</text>
+<rect x="210" y="98" width="14" height="14" rx="3" fill="#059669"/>
+<text x="232" y="112" font-size="16" fill="#334155">执行面（worker）</text>
+<rect x="400" y="98" width="14" height="14" rx="3" fill="#475569"/>
+<text x="422" y="112" font-size="16" fill="#334155">存储</text>
+<rect x="510" y="98" width="14" height="14" rx="3" fill="#EA580C"/>
+<text x="532" y="112" font-size="16" fill="#334155">瓶颈 / 风险</text>
+
+<rect x="40" y="132" width="1040" height="190" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="132" width="6" height="190" fill="#2563EB"/>
+<text x="64" y="166" font-size="22" font-weight="700" fill="#0F172A">A · 单机：入口、调度、执行挤在一个进程</text>
+<rect x="760" y="150" width="296" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="776" y="172" font-size="16" fill="#C2410C">瓶颈：执行槽位被长任务占满</text>
+
+<rect x="64" y="186" width="110" height="60" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="119" y="222" font-size="16" fill="#0F172A" text-anchor="middle">浏览器</text>
+<path d="M174 216 H214" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="214" y="180" width="250" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="238" y="208" font-size="18" font-weight="700" fill="#1D4ED8">main 进程</text>
+<text x="238" y="234" font-size="16" fill="#1E3A8A">API + 调度 + 执行</text>
+<path d="M464 216 H504" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="504" y="186" width="124" height="60" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="566" y="222" font-size="16" fill="#0F172A" text-anchor="middle">数据库</text>
+<path d="M339 252 V262" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="259" y="262" width="160" height="44" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="339" y="290" font-size="16" fill="#0F172A" text-anchor="middle">本地二进制卷</text>
+
+<rect x="40" y="342" width="1040" height="220" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="342" width="6" height="220" fill="#059669"/>
+<text x="64" y="376" font-size="22" font-weight="700" fill="#0F172A">B · 队列模式：main 只接触发，worker 干活</text>
+<rect x="700" y="356" width="356" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="716" y="378" font-size="16" fill="#C2410C">瓶颈：队列深度与 worker 并发</text>
+
+<rect x="64" y="398" width="110" height="56" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="119" y="432" font-size="16" fill="#0F172A" text-anchor="middle">浏览器</text>
+<path d="M174 426 H204" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="204" y="392" width="176" height="68" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="220" y="420" font-size="18" font-weight="700" fill="#1D4ED8">main 进程</text>
+<text x="220" y="444" font-size="16" fill="#1E3A8A">触发生成执行</text>
+<path d="M380 426 H414" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="414" y="392" width="104" height="68" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="466" y="420" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">Redis</text>
+<text x="466" y="444" font-size="16" fill="#334155" text-anchor="middle">排队</text>
+<path d="M518 426 H554" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="554" y="392" width="168" height="68" rx="10" fill="#ECFDF5" stroke="#059669"/>
+<text x="570" y="420" font-size="18" font-weight="700" fill="#047857">worker × N</text>
+<text x="570" y="444" font-size="16" fill="#065F46">取执行并运行</text>
+<path d="M722 426 H760" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="760" y="392" width="130" height="68" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="825" y="420" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">数据库</text>
+<text x="825" y="444" font-size="16" fill="#334155" text-anchor="middle">执行结果</text>
+<path d="M638 460 V480" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="554" y="480" width="168" height="56" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="638" y="506" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">共享存储</text>
+<text x="638" y="528" font-size="16" fill="#334155" text-anchor="middle">二进制文件</text>
+<rect x="64" y="480" width="110" height="56" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="119" y="514" font-size="16" fill="#0F172A" text-anchor="middle">外部请求</text>
+<path d="M174 508 H204" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="204" y="480" width="176" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="220" y="504" font-size="18" font-weight="700" fill="#1D4ED8">webhook × M</text>
+<text x="220" y="528" font-size="16" fill="#1E3A8A">只接收入口</text>
+<path d="M380 508 L436 462" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arwO)"/>
+<text x="440" y="500" font-size="16" fill="#C2410C">投递</text>
+<text x="64" y="548" font-size="16" fill="#475569">入口只负责接收与生成执行；worker 数量决定吞吐，但受数据库连接与实例配额约束</text>
+
+<rect x="40" y="582" width="1040" height="220" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="582" width="6" height="220" fill="#EA580C"/>
+<text x="64" y="616" font-size="22" font-weight="700" fill="#0F172A">C · 多 main + webhook 进程：入口必须先分家</text>
+<rect x="660" y="596" width="396" height="34" rx="17" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="676" y="618" font-size="16" fill="#C2410C">风险：路径没注册 → 404（时好时坏）</text>
+
+<rect x="64" y="632" width="110" height="56" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="119" y="666" font-size="16" fill="#0F172A" text-anchor="middle">浏览器</text>
+<path d="M174 660 H200" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="64" y="712" width="110" height="56" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="119" y="746" font-size="16" fill="#0F172A" text-anchor="middle">外部请求</text>
+<path d="M174 740 H200" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="200" y="632" width="130" height="136" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="265" y="676" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">负载均衡</text>
+<text x="265" y="704" font-size="16" fill="#334155" text-anchor="middle">编辑器：粘性</text>
+<text x="265" y="726" font-size="16" fill="#334155" text-anchor="middle">入口分流</text>
+<path d="M330 660 H370" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<path d="M330 740 H370" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="370" y="632" width="180" height="136" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="386" y="664" font-size="18" font-weight="700" fill="#1D4ED8">main × N</text>
+<text x="386" y="692" font-size="16" fill="#1E3A8A">编辑器需粘性</text>
+<text x="386" y="716" font-size="16" fill="#1E3A8A">Webhook 各自注册</text>
+<text x="386" y="744" font-size="16" fill="#C2410C">未注册路径 → 404</text>
+<path d="M550 660 H590" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<path d="M550 740 H590" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<rect x="590" y="632" width="130" height="56" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="655" y="666" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">数据库</text>
+<rect x="590" y="712" width="130" height="56" rx="10" fill="#F8FAFC" stroke="#475569"/>
+<text x="655" y="746" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">共享存储</text>
+<text x="64" y="786" font-size="16" fill="#475569">编辑器要粘性、Webhook 要无状态；两类流量共用一种负载策略，就会出现「时好时坏」</text>
+</svg>

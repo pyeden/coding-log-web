@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 横向扩展必须共享的四项硬约束：同一个数据库、同一个加密密钥、同一路径的二进制存储、Redis 队列；以及时区、WEBHOOK_URL、镜像版本、调度归属、并发上限五项软约束；底部是上线前五项自检清单" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>横向扩展必须共享的硬约束与软约束</title>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">扩展要共享的四项硬约束</text>
+<text x="40" y="82" font-size="17" fill="#475569">硬约束漏一个就出错；下面这排软约束漏一个，只在凌晨三点出怪事</text>
+
+<rect x="40" y="120" width="248" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="60" y="158" font-size="20" font-weight="700" fill="#1D4ED8">① 数据库</text>
+<text x="60" y="188" font-size="16" fill="#475569">硬约束：只能有一个</text>
+<text x="60" y="226" font-size="16" fill="#1E3A8A">所有角色连同一个库</text>
+<text x="60" y="254" font-size="16" fill="#1E3A8A">工作流与执行记录</text>
+<text x="60" y="282" font-size="16" fill="#1E3A8A">只存在一份</text>
+<text x="60" y="330" font-size="16" fill="#C2410C">各自一份 → 编辑器</text>
+<text x="60" y="358" font-size="16" fill="#C2410C">看不到别人改的东西</text>
+
+<rect x="304" y="120" width="248" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="324" y="158" font-size="20" font-weight="700" fill="#1D4ED8">② 加密密钥</text>
+<text x="324" y="188" font-size="16" fill="#475569">N8N_ENCRYPTION_KEY</text>
+<text x="324" y="226" font-size="16" fill="#1E3A8A">main / worker / webhook</text>
+<text x="324" y="254" font-size="16" fill="#1E3A8A">必须完全一致</text>
+<text x="324" y="282" font-size="16" fill="#1E3A8A">否则凭据解不开</text>
+<text x="324" y="330" font-size="16" fill="#C2410C">≥1.25 会直接</text>
+<text x="324" y="358" font-size="16" fill="#C2410C">拒绝启动</text>
+
+<rect x="568" y="120" width="248" height="280" rx="14" fill="#FFF7ED" stroke="#EA580C"/>
+<text x="588" y="158" font-size="20" font-weight="700" fill="#C2410C">③ 二进制存储</text>
+<text x="588" y="188" font-size="16" fill="#475569">默认就在数据库里</text>
+<text x="588" y="226" font-size="16" fill="#7C2D12">队列模式默认存 DB</text>
+<text x="588" y="254" font-size="16" fill="#7C2D12">改 filesystem 时</text>
+<text x="588" y="282" font-size="16" fill="#7C2D12">要挂同路径共享卷</text>
+<text x="588" y="330" font-size="16" fill="#C2410C">S3 / Azure 仅</text>
+<text x="588" y="358" font-size="16" fill="#C2410C">Business/Enterprise</text>
+
+<rect x="832" y="120" width="248" height="280" rx="14" fill="#F8FAFC" stroke="#475569"/>
+<text x="852" y="158" font-size="20" font-weight="700" fill="#0F172A">④ Redis</text>
+<text x="852" y="188" font-size="16" fill="#475569">队列模式的必需件</text>
+<text x="852" y="226" font-size="16" fill="#334155">worker 从这里领取</text>
+<text x="852" y="254" font-size="16" fill="#334155">执行任务</text>
+<text x="852" y="282" font-size="16" fill="#334155">开 AOF 持久化</text>
+<text x="852" y="330" font-size="16" fill="#C2410C">重启丢队列</text>
+<text x="852" y="358" font-size="16" fill="#C2410C">等于丢任务</text>
+
+<rect x="40" y="424" width="1040" height="150" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="7 6"/>
+<text x="64" y="458" font-size="20" font-weight="700" fill="#0F172A">软约束：不一致不会立刻报错，只会「像 bug」</text>
+<rect x="64" y="478" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="80" y="506" font-size="18" font-weight="700" fill="#334155">时区</text>
+<text x="80" y="534" font-size="16" fill="#475569">定时任务偏移</text>
+<rect x="260" y="478" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="276" y="506" font-size="18" font-weight="700" fill="#334155">WEBHOOK_URL</text>
+<text x="276" y="534" font-size="16" fill="#475569">回调地址错</text>
+<rect x="456" y="478" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="472" y="506" font-size="18" font-weight="700" fill="#334155">镜像 tag</text>
+<text x="472" y="534" font-size="16" fill="#475569">参数语义不一致</text>
+<rect x="652" y="478" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="668" y="506" font-size="18" font-weight="700" fill="#334155">调度归属</text>
+<text x="668" y="534" font-size="16" fill="#475569">定时触发多次</text>
+<rect x="848" y="478" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="864" y="506" font-size="18" font-weight="700" fill="#334155">并发上限</text>
+<text x="864" y="534" font-size="16" fill="#475569">排队或内存暴涨</text>
+
+<rect x="40" y="594" width="1040" height="244" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="64" y="626" font-size="20" font-weight="700" fill="#0F172A">上线前自检：按顺序过一遍</text>
+<rect x="64" y="650" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="92" y="664" font-size="16" fill="#0F172A">四个角色连同一个数据库</text>
+<text x="470" y="664" font-size="16" fill="#475569">执行列表里能看到同一批记录</text>
+<rect x="64" y="688" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="92" y="702" font-size="16" fill="#0F172A">N8N_ENCRYPTION_KEY 完全一致</text>
+<text x="470" y="702" font-size="16" fill="#475569">用凭据跑一条，worker 不报解密错</text>
+<rect x="64" y="726" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="92" y="740" font-size="16" fill="#0F172A">二进制目录挂同一路径共享卷</text>
+<text x="470" y="740" font-size="16" fill="#475569">worker 产出的附件在 main 能下载</text>
+<rect x="64" y="764" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="92" y="778" font-size="16" fill="#0F172A">只有 main 角色跑调度器</text>
+<text x="470" y="778" font-size="16" fill="#475569">定时流程一天只触发一次</text>
+<rect x="64" y="802" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="92" y="816" font-size="16" fill="#0F172A">所有角色同一镜像 tag</text>
+<text x="470" y="816" font-size="16" fill="#475569">升级时先停投递，再排空队列</text>
+</svg>
