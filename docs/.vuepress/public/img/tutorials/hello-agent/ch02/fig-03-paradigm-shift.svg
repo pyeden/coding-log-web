@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="学习范式演进阶梯图：顶部对比符号主义把知识写进规则库与学习范式把知识学进权重；中间三级台阶依次是联结主义、强化学习、预训练，逐级向上并接入 LLM 智能体；底部总结知识来源的转换与图例">
+  <title>学习范式演进：把“规则自己写”换成“从数据里学”</title>
+  <desc>顶部对比条说明换掉的是知识来源：符号主义由人把规则写进知识库，学习范式让数据把知识学进权重。中间三级台阶自左向右升高：联结主义用反向传播调整连接权重；强化学习靠状态、行动、奖励在试错中优化策略；预训练用海量文本做自监督的下一词预测，获得压缩的世界知识。台阶顶端接入 LLM 智能体，它把学到的知识接上推理、工具与记忆。底部总结：可读性下降，换来了写不完的知识。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f3-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#059669"/>
+    </marker>
+    <marker id="f3-arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">学习范式：把“规则自己写”换成“从数据里学”</text>
+  <text x="48" y="88" font-size="16" fill="#475569">三级台阶对应原文 2.4.1–2.4.3；每一步都在减少人手写的东西，增加数据出手的比重。</text>
+
+  <rect x="48" y="112" width="1024" height="68" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="72" y="144" font-size="18" font-weight="700" fill="#1D4ED8">符号主义：知识写进规则库（人写）</text>
+  <text x="1048" y="144" font-size="18" font-weight="700" fill="#047857" text-anchor="end">学习范式：知识学进权重（数据写）</text>
+  <text x="560" y="170" font-size="16" fill="#475569" text-anchor="middle">换掉的是知识来源，不是知识本身</text>
+
+  <rect x="752" y="190" width="304" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="784" y="218" font-size="22" font-weight="700" fill="#C2410C">LLM 智能体</text>
+  <text x="784" y="246" font-size="16" fill="#334155">接上工具与记忆，开始行动</text>
+  <text x="784" y="270" font-size="16" fill="#334155">推理仍按符号式的步骤展开</text>
+  <line x1="904" y1="312" x2="904" y2="290" stroke="#EA580C" stroke-width="2" marker-end="url(#f3-arrow-orange)"/>
+
+  <rect x="752" y="312" width="304" height="160" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="776" y="348" font-size="22" font-weight="700" fill="#047857">预训练</text>
+  <text x="776" y="372" font-size="16" fill="#64748B">Pre-training</text>
+  <text x="776" y="402" font-size="16" fill="#334155">自监督：预测下一个词</text>
+  <text x="776" y="426" font-size="16" fill="#334155">海量文本，不用人工标注</text>
+  <text x="776" y="450" font-size="16" fill="#334155">涌现：上下文学习、思维链</text>
+
+  <rect x="408" y="406" width="304" height="160" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="432" y="442" font-size="22" font-weight="700" fill="#047857">强化学习</text>
+  <text x="432" y="466" font-size="16" fill="#64748B">Reinforcement Learning</text>
+  <text x="432" y="496" font-size="16" fill="#334155">状态 → 行动 → 奖励</text>
+  <text x="432" y="520" font-size="16" fill="#334155">在试错里优化策略</text>
+  <text x="432" y="544" font-size="16" fill="#334155">AlphaGo 的自我对弈</text>
+
+  <rect x="64" y="506" width="304" height="160" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="88" y="542" font-size="22" font-weight="700" fill="#047857">联结主义</text>
+  <text x="88" y="566" font-size="16" fill="#64748B">Connectionism</text>
+  <text x="88" y="596" font-size="16" fill="#334155">知识 = 连接权重</text>
+  <text x="88" y="620" font-size="16" fill="#334155">反向传播调参数</text>
+  <text x="88" y="644" font-size="16" fill="#334155">从样本里自己学</text>
+
+  <path d="M368,586 L388,586 L388,486 L404,486" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <path d="M712,486 L732,486 L732,392 L748,392" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#f3-arrow)"/>
+
+  <rect x="64" y="686" width="992" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="88" y="716" font-size="18" font-weight="700" fill="#0F172A">一句话记住这条演进</text>
+  <text x="88" y="742" font-size="16" fill="#334155">符号主义把知识写给人看：可读、可审，但永远写不完；学习范式把知识写进参数：写不完的问题解决了，可读性没了。</text>
+  <text x="88" y="766" font-size="16" fill="#334155">所以现代智能体两头都要：权重里装知识，外层用提示词、工具与循环把行为约束回可读、可审的轨道。</text>
+
+  <circle cx="64" cy="806" r="7" fill="#2563EB"/>
+  <text x="82" y="812" font-size="16" fill="#475569">符号与规则</text>
+  <circle cx="212" cy="806" r="7" fill="#059669"/>
+  <text x="230" y="812" font-size="16" fill="#475569">学习范式</text>
+  <circle cx="356" cy="806" r="7" fill="#EA580C"/>
+  <text x="374" y="812" font-size="16" fill="#475569">LLM 智能体</text>
+  <text x="1048" y="812" font-size="16" fill="#64748B" text-anchor="end">阶段划分取自原文；具体年份以史料为准。</text>
+</svg>

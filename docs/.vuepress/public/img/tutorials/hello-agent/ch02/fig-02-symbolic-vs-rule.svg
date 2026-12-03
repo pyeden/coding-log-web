@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="符号推理与规则匹配对比图：左侧符号主义用知识库加推理机正向链反向链推导结论，右侧 ELIZA 用关键词分解代词转换重组模板生成回复；中间给出同一句输入的两种处理，底部三行对比谁决定下一句、遇到新说法怎么办、知识从哪来">
+  <title>符号推理与规则匹配：谁决定下一句说什么</title>
+  <desc>左栏符号主义：知识库存 IF-THEN 规则，推理机用正向链或反向链把事实推到结论，每一步都能追溯到规则。右栏 ELIZA：按优先级找关键词，用带通配符的分解规则截出片段，做代词转换，再从重组模板里随机挑一条。底部三行对比说明：一个在符号空间里推理，一个在字符串上做替换，两者都不学习。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f2-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">符号推理与规则匹配：到底谁知道下一句说什么</text>
+  <text x="48" y="88" font-size="16" fill="#475569">左边在“证明”，右边在“替换字符串”；两者都不理解语义，但不懂的方式完全不同。</text>
+
+  <rect x="48" y="120" width="488" height="340" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#1D4ED8">符号主义：推理出来的下一句</text>
+  <text x="72" y="184" font-size="16" fill="#475569">知识库加推理机，结论要能追溯到规则</text>
+
+  <rect x="72" y="200" width="440" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="234" font-size="16" fill="#334155">知识库：几百条 IF-THEN 规则</text>
+  <line x1="292" y1="258" x2="292" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <rect x="72" y="272" width="440" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="306" font-size="16" fill="#334155">推理机：正向链（数据驱动）/ 反向链（目标驱动）</text>
+  <line x1="292" y1="330" x2="292" y2="342" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <rect x="72" y="344" width="440" height="56" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="92" y="378" font-size="16" font-weight="700" fill="#1D4ED8">结论：从规则推出“可能是肺炎”</text>
+  <text x="72" y="432" font-size="16" fill="#475569">每一步都能回答：依据是哪条规则？</text>
+
+  <rect x="592" y="120" width="480" height="340" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="616" y="158" font-size="22" font-weight="700" fill="#C2410C">ELIZA：匹配出来的下一句</text>
+  <text x="616" y="184" font-size="16" fill="#475569">关键词 → 分解 → 代词转换 → 重组</text>
+
+  <rect x="616" y="200" width="432" height="44" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="634" y="228" font-size="16" fill="#334155">1 关键词识别，按优先级排序</text>
+  <line x1="832" y1="246" x2="832" y2="256" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <rect x="616" y="258" width="432" height="44" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="634" y="286" font-size="16" fill="#334155">2 分解：用 * my * 截出后半句</text>
+  <line x1="832" y1="304" x2="832" y2="314" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <rect x="616" y="316" width="432" height="44" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="634" y="344" font-size="16" fill="#334155">3 代词转换：my → your，I → you</text>
+  <line x1="832" y1="362" x2="832" y2="372" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <rect x="616" y="374" width="432" height="44" rx="8" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+  <text x="634" y="402" font-size="16" font-weight="700" fill="#C2410C">4 重组：从模板里随机挑一条</text>
+  <text x="616" y="440" font-size="16" fill="#475569">模板决定说什么，输入只决定“填空填什么”。</text>
+
+  <rect x="48" y="480" width="1024" height="104" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="72" y="512" font-size="18" font-weight="700" fill="#0F172A">同一句输入：My mother is afraid of me</text>
+  <text x="72" y="540" font-size="16" fill="#475569">左边要去查“家人关系”类规则并追问依据；右边只做一件事——把 my 换成 your，套进模板。</text>
+  <text x="72" y="568" font-size="16" fill="#C2410C">输出：Tell me more about your mother. —— 语气对了，但它完全不知道母亲是谁。</text>
+
+  <rect x="48" y="604" width="1024" height="40" fill="#F1F5F9"/>
+  <text x="72" y="630" font-size="18" font-weight="700" fill="#0F172A">对比项</text>
+  <text x="316" y="630" font-size="18" font-weight="700" fill="#1D4ED8">符号主义 / 专家系统</text>
+  <text x="676" y="630" font-size="18" font-weight="700" fill="#C2410C">规则聊天机器人 / ELIZA</text>
+  <line x1="48" y1="644" x2="1072" y2="644" stroke="#E2E8F0"/>
+
+  <text x="72" y="674" font-size="16" fill="#475569">谁决定下一句</text>
+  <text x="316" y="674" font-size="16" fill="#334155">推理机按规则链推导</text>
+  <text x="676" y="674" font-size="16" fill="#334155">模板按关键词挑一句</text>
+  <line x1="48" y1="684" x2="1072" y2="684" stroke="#F1F5F9"/>
+
+  <text x="72" y="714" font-size="16" fill="#475569">遇到没编码的说法</text>
+  <text x="316" y="714" font-size="16" fill="#334155">推不出来，或给出脆弱结论</text>
+  <text x="676" y="714" font-size="16" fill="#334155">落到通配符：Please tell me more.</text>
+  <line x1="48" y1="724" x2="1072" y2="724" stroke="#F1F5F9"/>
+
+  <text x="72" y="754" font-size="16" fill="#475569">知识从哪来</text>
+  <text x="316" y="754" font-size="16" fill="#334155">专家访谈，知识工程师编码</text>
+  <text x="676" y="754" font-size="16" fill="#334155">设计者手写正则与模板</text>
+
+  <text x="48" y="794" font-size="16" fill="#64748B">共同点：都不学习。差别：一个在符号空间里推理，一个在字符串上做替换。</text>
+</svg>
