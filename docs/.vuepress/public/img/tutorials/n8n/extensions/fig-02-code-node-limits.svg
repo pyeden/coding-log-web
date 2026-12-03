@@ -76,6 +76,8 @@
 <text x="210" y="606" font-size="16" font-weight="700" fill="#047857">可用</text>
 <text x="300" y="606" font-size="16" fill="#334155">当前 item 的 json 字段</text>
 
+<rect x="52" y="614" width="1016" height="30" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+<rect x="52" y="614" width="4" height="30" rx="2" fill="#EA580C"/>
 <text x="64" y="634" font-size="17" font-weight="700" fill="#C2410C">$binary</text>
 <text x="210" y="634" font-size="16" font-weight="700" fill="#C2410C">不存在</text>
 <text x="300" y="634" font-size="16" fill="#334155">改用 $input.item.binary 或 $input.all()</text>

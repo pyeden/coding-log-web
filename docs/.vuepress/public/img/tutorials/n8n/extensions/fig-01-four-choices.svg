@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n 四种扩展方式选型矩阵：HTTP 节点硬拼、Code 节点、自定义节点与外部服务，按开发成本、复用性、可治理性与适用场景对比" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <title>四种扩展方式选型矩阵</title>
-<defs>
-<marker id="f1Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
-</defs>
 <rect width="1120" height="820" fill="#FFFFFF"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">四种扩展方式怎么选：三问定路</text>
 <text x="40" y="82" font-size="17" fill="#475569">先判断复用频率与治理需求，再决定写多少代码</text>
@@ -40,10 +37,9 @@
 <text x="770" y="216" font-size="16" fill="#334155">可视化配置——产品化投资</text>
 <text x="770" y="242" font-size="16" fill="#334155">重计算与强事务交给外部服务</text>
 
-<line x1="205" y1="262" x2="205" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
-<line x1="560" y1="262" x2="560" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
-<line x1="915" y1="262" x2="915" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
-<text x="40" y="320" font-size="17" fill="#475569">三问的答案落到矩阵：复用频率 × 治理需求，成本不是唯一维度</text>
+<path d="M378 182 L386 188 L378 194" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M733 182 L741 188 L733 194" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="320" font-size="17" fill="#475569">三问串成判断链：复用频率 × 治理需求，答案落到矩阵</text>
 
 <rect x="40" y="336" width="210" height="42" rx="6" fill="#E2E8F0"/>
 <text x="56" y="363" font-size="18" font-weight="700" fill="#334155">扩展方式</text>
@@ -72,38 +68,38 @@
 <text x="646" y="455" font-size="17" fill="#334155">中</text>
 <text x="831" y="455" font-size="16" fill="#334155">复杂转换、签名、解析、批处理</text>
 
-<rect x="40" y="474" width="1030" height="44" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-<rect x="40" y="474" width="210" height="44" rx="6" fill="#EFF6FF"/>
-<text x="56" y="501" font-size="17" font-weight="700" fill="#1D4ED8">自定义节点</text>
-<text x="276" y="501" font-size="17" fill="#334155">高</text>
-<text x="461" y="501" font-size="17" fill="#334155">高</text>
-<text x="646" y="501" font-size="17" fill="#334155">高</text>
-<text x="831" y="496" font-size="16" fill="#334155">内部平台标准接入、参数校验</text>
+<rect x="40" y="474" width="1030" height="50" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="40" y="474" width="210" height="50" rx="6" fill="#EFF6FF"/>
+<text x="56" y="505" font-size="17" font-weight="700" fill="#1D4ED8">自定义节点</text>
+<text x="276" y="505" font-size="17" fill="#334155">高</text>
+<text x="461" y="505" font-size="17" fill="#334155">高</text>
+<text x="646" y="505" font-size="17" fill="#334155">高</text>
+<text x="831" y="494" font-size="16" fill="#334155">内部平台标准接入、参数校验</text>
 <text x="831" y="516" font-size="16" fill="#334155">凭据类型与可视化配置</text>
 
-<rect x="40" y="520" width="1030" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<rect x="40" y="520" width="210" height="44" rx="6" fill="#FFF7ED"/>
-<text x="56" y="545" font-size="17" font-weight="700" fill="#C2410C">外部服务</text>
-<text x="276" y="545" font-size="17" fill="#334155">中高</text>
-<text x="461" y="545" font-size="17" fill="#334155">高</text>
-<text x="646" y="545" font-size="17" fill="#334155">高</text>
-<text x="831" y="545" font-size="16" fill="#334155">重计算、强事务、独立扩缩容</text>
+<rect x="40" y="526" width="1030" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="526" width="210" height="44" rx="6" fill="#FFF7ED"/>
+<text x="56" y="551" font-size="17" font-weight="700" fill="#C2410C">外部服务</text>
+<text x="276" y="551" font-size="17" fill="#334155">中高</text>
+<text x="461" y="551" font-size="17" fill="#334155">高</text>
+<text x="646" y="551" font-size="17" fill="#334155">高</text>
+<text x="831" y="551" font-size="16" fill="#334155">重计算、强事务、独立扩缩容</text>
 
-<rect x="40" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
-<text x="60" y="606" font-size="18" font-weight="700" fill="#C2410C">一次性需求写成节点</text>
-<text x="60" y="636" font-size="16" fill="#334155">两天开发、一次使用</text>
-<text x="60" y="662" font-size="16" fill="#334155">之后无人维护</text>
+<rect x="40" y="584" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="60" y="612" font-size="18" font-weight="700" fill="#C2410C">一次性需求写成节点</text>
+<text x="60" y="642" font-size="16" fill="#334155">两天开发、一次使用</text>
+<text x="60" y="668" font-size="16" fill="#334155">之后无人维护</text>
 
-<rect x="395" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
-<text x="415" y="606" font-size="18" font-weight="700" fill="#C2410C">Code 承担长耗时计算</text>
-<text x="415" y="636" font-size="16" fill="#334155">占住执行槽位</text>
-<text x="415" y="662" font-size="16" fill="#334155">拖慢同实例其它流程</text>
+<rect x="395" y="584" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="415" y="612" font-size="18" font-weight="700" fill="#C2410C">Code 承担长耗时计算</text>
+<text x="415" y="642" font-size="16" fill="#334155">占住执行槽位</text>
+<text x="415" y="668" font-size="16" fill="#334155">拖慢同实例其它流程</text>
 
-<rect x="750" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
-<text x="770" y="606" font-size="18" font-weight="700" fill="#C2410C">只搬数据库不搬密钥</text>
-<text x="770" y="636" font-size="16" fill="#334155">凭据表还在</text>
-<text x="770" y="662" font-size="16" fill="#334155">但全是无法解密的废数据</text>
+<rect x="750" y="584" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="770" y="612" font-size="18" font-weight="700" fill="#C2410C">只搬数据库不搬密钥</text>
+<text x="770" y="642" font-size="16" fill="#334155">凭据表还在</text>
+<text x="770" y="668" font-size="16" fill="#334155">但全是无法解密的废数据</text>
 
-<rect x="40" y="722" width="1036" height="58" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
-<text x="60" y="757" font-size="17" fill="#C2410C">选错的代价通常不是报错，而是半年后的维护负担：先问复用，再问治理。</text>
+<rect x="40" y="728" width="1036" height="58" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="60" y="763" font-size="17" fill="#C2410C">选错的代价通常不是报错，而是半年后的维护负担：先问复用，再问治理。</text>
 </svg>
