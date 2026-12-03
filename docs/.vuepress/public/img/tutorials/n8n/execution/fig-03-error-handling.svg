@@ -1,41 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 错误处理三件套与重试语义" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 错误处理三件套与重试语义：从失败节点续跑" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <title>n8n 错误处理三件套与重试语义</title>
 <defs>
 <marker id="eOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
 </defs>
 <rect width="1120" height="860" fill="#FFFFFF"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">n8n 错误处理三件套与重试语义</text>
-<text x="40" y="86" font-size="16" fill="#64748B">onError / retryOnFail / 错误工作流各管一件事；重试是整条重跑，副作用必须幂等</text>
+<text x="40" y="86" font-size="16" fill="#64748B">onError / retryOnFail / 错误工作流各管一件事；重试从失败节点续跑，失败节点重跑全部 item</text>
 <rect x="40" y="150" width="170" height="58" rx="8" fill="#EA580C"/><text x="125" y="185" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">① 节点 onError</text>
 <rect x="232" y="150" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="173" font-size="16" fill="#9A3412">中断：整个工作流停止（默认）</text>
-<rect x="232" y="194" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="217" font-size="16" fill="#9A3412">继续：输出空 / 常规结果，往下走</text>
+<rect x="232" y="194" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="217" font-size="16" fill="#9A3412">继续：沿用已产出数据继续往下</text>
 <rect x="232" y="238" width="372" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C"/><text x="244" y="261" font-size="16" fill="#9A3412">错误分支：continueErrorOutput 做降级</text>
 <rect x="40" y="310" width="170" height="58" rx="8" fill="#2563EB"/><text x="125" y="345" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">② retryOnFail</text>
-<rect x="232" y="310" width="372" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="244" y="335" font-size="16" fill="#1D4ED8">maxTries=3 · waitBetweenTries 固定(ms)</text>
+<rect x="232" y="310" width="372" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="244" y="335" font-size="16" fill="#1D4ED8">maxTries=3（含首次）· waitBetweenTries 固定(ms)</text>
 <rect x="232" y="358" width="372" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="244" y="383" font-size="16" fill="#1D4ED8">只解决抖动 / 限流，不解决逻辑错误</text>
 <rect x="40" y="440" width="170" height="58" rx="8" fill="#059669"/><text x="125" y="475" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 错误工作流</text>
 <rect x="232" y="440" width="372" height="40" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="244" y="465" font-size="16" fill="#065F46">settings.errorWorkflow 指定兜底工作流</text>
 <rect x="232" y="488" width="372" height="40" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="244" y="513" font-size="16" fill="#065F46">Error Trigger 开头，告警 / 清理 / 工单</text>
-<text x="676" y="150" font-size="20" font-weight="700" fill="#0F172A">重试语义：整条重跑，不是续跑</text>
-<text x="676" y="182" font-size="16" font-weight="700" fill="#0F172A">n8n 实际：整条重跑</text>
-<rect x="676" y="198" width="48" height="48" rx="8" fill="#2563EB"/><text x="700" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-<rect x="738" y="198" width="48" height="48" rx="8" fill="#2563EB"/><text x="762" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-<rect x="800" y="198" width="48" height="48" rx="8" fill="#2563EB"/><text x="824" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-<rect x="862" y="198" width="48" height="48" rx="8" fill="#2563EB"/><text x="886" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="676" y="150" font-size="20" font-weight="700" fill="#0F172A">重试语义：从失败节点续跑</text>
+<text x="676" y="182" font-size="16" font-weight="700" fill="#0F172A">n8n 实际：从失败节点续跑</text>
+<rect x="676" y="198" width="48" height="48" rx="8" fill="#059669"/><text x="700" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+<rect x="738" y="198" width="48" height="48" rx="8" fill="#059669"/><text x="762" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+<rect x="800" y="198" width="48" height="48" rx="8" fill="#059669"/><text x="824" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+<rect x="862" y="198" width="48" height="48" rx="8" fill="#059669"/><text x="886" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
 <rect x="924" y="198" width="48" height="48" rx="8" fill="#EA580C"/><text x="948" y="229" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
-<path d="M 948 246 L 948 290 L 700 290 L 700 250" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#eOrange)"/>
-<text x="700" y="312" font-size="16" fill="#EA580C">重试 → 从 ① 再来一遍</text>
-<text x="676" y="344" font-size="16" fill="#9A3412">副作用会重复：通知 / 写库再来一次 → 需幂等</text>
-<text x="676" y="384" font-size="16" font-weight="700" fill="#0F172A">n8n 不做：从失败节点继续</text>
-<rect x="676" y="400" width="48" height="48" rx="8" fill="#2563EB"/><text x="700" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-<rect x="738" y="400" width="48" height="48" rx="8" fill="#2563EB"/><text x="762" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-<rect x="800" y="400" width="48" height="48" rx="8" fill="#2563EB"/><text x="824" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-<rect x="862" y="400" width="48" height="48" rx="8" fill="#2563EB"/><text x="886" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-<rect x="924" y="400" width="48" height="48" rx="8" fill="#EA580C"/><text x="948" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
-<text x="676" y="474" font-size="16" fill="#475569">引擎级没有「从失败节点续跑」的能力</text>
+<line x1="948" y1="246" x2="948" y2="270" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#eOrange)"/>
+<text x="962" y="264" font-size="14" fill="#EA580C">重跑全部 item</text>
+<text x="676" y="292" font-size="16" fill="#334155">已完成节点（①-④）保留结果、不重跑，触发器不触发。</text>
+<text x="676" y="316" font-size="16" fill="#9A3412">失败节点 ⑤ 用保存的输入重跑全部 item → 其副作用重复。</text>
+<circle cx="688" cy="348" r="10" fill="#EA580C"/><text x="688" y="353" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
+<text x="706" y="353" font-size="16" font-weight="700" fill="#0F172A">n8n 不做：从头重跑（触发器不触发）</text>
 <rect x="40" y="540" width="1040" height="122" rx="10" fill="#FFF7ED" stroke="#EA580C"/>
 <text x="56" y="572" font-size="18" font-weight="700" fill="#9A3412">幂等 / 去重键</text>
 <text x="56" y="602" font-size="16" fill="#334155">带外部副作用的步骤（发通知、写库、下单）必须幂等：请求体带唯一去重键（订单号 / 事件 id）。</text>
-<text x="56" y="630" font-size="16" fill="#334155">重试安全 = 同一次业务操作无论跑几遍，结果只生效一次；接口不支持幂等键时，把重试交给下游幂等设计。</text>
+<text x="56" y="630" font-size="16" fill="#334155">失败节点会重跑它全部 item，所以节点内的外部副作用会重复；手动 Copy to editor 重跑才会重复后续所有节点。</text>
 <text x="40" y="700" font-size="16" fill="#64748B">错误三件套解决不同问题；重试靠幂等才安全。配置字段与示例见正文。</text>
 </svg>
