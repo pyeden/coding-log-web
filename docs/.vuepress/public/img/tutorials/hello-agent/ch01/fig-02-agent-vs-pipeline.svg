@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="传统流程与智能体对比图：左侧五步固定流程，分支条件由代码写死，同样的输入永远走同一条路；右侧观察、思考、行动三步循环，下一步由模型看完观察后决定，可重试也可换路；底部三行对比谁决定下一步、出错谁兜底、适合什么">
+  <title>传统流程与智能体：谁决定下一步</title>
+  <desc>左栏是一条预先编排的流程：输入、规则判断、两个写死的分支、输出，箭头单向。右栏是带回路的三步：观察、思考、行动，行动产生的新观察回到观察节点，直到模型给出结论或轮数用完。底部对比两者的决策权、容错方式和适用场景。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f2-gray" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+    <marker id="f2-blue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#2563EB"/>
+    </marker>
+    <marker id="f2-green" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">流程 vs 智能体：谁决定下一步</text>
+  <text x="48" y="88" font-size="16" fill="#475569">同样是自动化，一个把路线写死在代码里，一个把选路权交给模型。</text>
+
+  <line x1="560" y1="132" x2="560" y2="620" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <text x="72" y="176" font-size="24" font-weight="700" fill="#1D4ED8">传统流程 Workflow</text>
+  <text x="72" y="202" font-size="16" fill="#475569">步骤与分支由人预先写死</text>
+
+  <rect x="72" y="228" width="340" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="72" y="228" width="4" height="52" rx="2" fill="#2563EB"/>
+  <text x="92" y="261" font-size="16" fill="#0F172A">输入：用户提交退款申请</text>
+
+  <rect x="72" y="304" width="340" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="72" y="304" width="4" height="52" rx="2" fill="#2563EB"/>
+  <text x="92" y="337" font-size="16" fill="#0F172A">规则判断：金额 &lt; 500 ？</text>
+
+  <rect x="72" y="380" width="340" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="72" y="380" width="4" height="52" rx="2" fill="#2563EB"/>
+  <text x="92" y="413" font-size="16" fill="#0F172A">分支 A：金额小，自动通过</text>
+
+  <rect x="72" y="456" width="340" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="72" y="456" width="4" height="52" rx="2" fill="#2563EB"/>
+  <text x="92" y="489" font-size="16" fill="#0F172A">分支 B：金额大，主管审批</text>
+
+  <rect x="72" y="532" width="340" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="72" y="532" width="4" height="52" rx="2" fill="#059669"/>
+  <text x="92" y="565" font-size="16" fill="#0F172A">输出：打款或驳回</text>
+
+  <path d="M242 280 L242 300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <path d="M242 356 L242 376" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <path d="M242 432 L242 452" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <path d="M242 508 L242 528" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <text x="72" y="608" font-size="16" fill="#334155">同样的输入，永远走同一条路。</text>
+
+  <text x="612" y="176" font-size="24" font-weight="700" fill="#047857">智能体循环 Agent</text>
+  <text x="612" y="202" font-size="16" fill="#475569">下一步由模型看完观察再决定</text>
+
+  <rect x="660" y="228" width="300" height="56" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="682" y="262" font-size="16" fill="#0F172A">观察：用户的话 + 工具返回</text>
+
+  <rect x="660" y="308" width="300" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="682" y="344" font-size="18" font-weight="700" fill="#1D4ED8">思考</text>
+  <text x="682" y="370" font-size="16" fill="#334155">拆目标、选工具、填参数</text>
+  <text x="682" y="392" font-size="16" fill="#475569">这一步可能改主意</text>
+
+  <rect x="660" y="440" width="300" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="682" y="474" font-size="16" fill="#0F172A">行动：调工具，拿回新观察</text>
+
+  <path d="M810 284 L810 300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <path d="M810 404 L810 434" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-gray)"/>
+  <path d="M962 468 C 1036 468, 1036 256, 958 256" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#f2-green)"/>
+  <text x="1004" y="368" font-size="16" fill="#047857">下一圈</text>
+
+  <text x="612" y="546" font-size="16" fill="#C2410C">同一句话跑两次，可能选不同工具；</text>
+  <text x="612" y="572" font-size="16" fill="#C2410C">这不是 bug，是把决策权让出去的代价。</text>
+  <text x="612" y="604" font-size="16" fill="#334155">终止：Finish[...] 或最大轮数</text>
+
+  <text x="72" y="664" font-size="16" font-weight="700" fill="#475569">对比</text>
+  <text x="300" y="664" font-size="16" font-weight="700" fill="#1D4ED8">传统流程</text>
+  <text x="660" y="664" font-size="16" font-weight="700" fill="#047857">智能体</text>
+  <line x1="72" y1="676" x2="1048" y2="676" stroke="#E2E8F0" stroke-width="2"/>
+
+  <text x="72" y="706" font-size="17" font-weight="700" fill="#0F172A">谁决定下一步</text>
+  <text x="300" y="706" font-size="16" fill="#334155">人写的 if/else</text>
+  <text x="660" y="706" font-size="16" fill="#334155">模型看观察后现场判断</text>
+
+  <text x="72" y="740" font-size="17" font-weight="700" fill="#0F172A">出错谁兜底</text>
+  <text x="300" y="740" font-size="16" fill="#334155">人补分支</text>
+  <text x="660" y="740" font-size="16" fill="#334155">模型重试或换路，也可能越走越偏</text>
+
+  <text x="72" y="774" font-size="17" font-weight="700" fill="#0F172A">适合什么</text>
+  <text x="300" y="774" font-size="16" fill="#334155">稳定、可审计</text>
+  <text x="660" y="774" font-size="16" fill="#334155">开放、步骤说不清</text>
+</svg>
