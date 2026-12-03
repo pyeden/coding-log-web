@@ -19,8 +19,12 @@
 <text x="222" y="110" font-size="16" fill="#334155">风险</text>
 <rect x="320" y="96" width="14" height="14" rx="3" fill="#475569"/>
 <text x="342" y="110" font-size="16" fill="#334155">常规做法</text>
-<rect x="470" y="96" width="14" height="14" rx="3" fill="#059669"/>
-<text x="492" y="110" font-size="16" fill="#334155">升级顺序</text>
+<rect x="450" y="96" width="14" height="14" rx="3" fill="#059669"/>
+<text x="472" y="110" font-size="16" fill="#334155">A 备份</text>
+<rect x="580" y="96" width="14" height="14" rx="3" fill="#EA580C"/>
+<text x="602" y="110" font-size="16" fill="#334155">B 变更</text>
+<rect x="710" y="96" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="732" y="110" font-size="16" fill="#334155">C 验证</text>
 
 <text x="40" y="146" font-size="20" font-weight="700" fill="#0F172A">暴露面清单</text>
 
