@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 磁盘增长的三块构成与执行记录保留策略开关矩阵" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>n8n 磁盘增长构成与执行记录保留开关</title>
+<defs>
+<marker id="f3Blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="f3Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="28" font-weight="700" fill="#0F172A">磁盘被什么吃掉：构成与保留开关</text>
+<text x="40" y="86" font-size="17" fill="#475569">先看增长来自哪三块，再决定裁剪哪一块</text>
+
+<rect x="676" y="72" width="16" height="16" rx="4" fill="#2563EB"/>
+<text x="700" y="86" font-size="16" fill="#334155">执行记录</text>
+<rect x="800" y="72" width="16" height="16" rx="4" fill="#059669"/>
+<text x="824" y="86" font-size="16" fill="#334155">二进制</text>
+<rect x="914" y="72" width="16" height="16" rx="4" fill="#EA580C"/>
+<text x="938" y="86" font-size="16" fill="#334155">大字段</text>
+<rect x="1020" y="72" width="16" height="16" rx="4" fill="#475569"/>
+<text x="1044" y="86" font-size="16" fill="#334155">开关</text>
+
+<text x="40" y="126" font-size="22" font-weight="700" fill="#0F172A">磁盘增长的三块构成</text>
+
+<rect x="40" y="152" width="600" height="66" rx="8" fill="#2563EB"/>
+<text x="60" y="191" font-size="18" font-weight="700" fill="#FFFFFF">执行记录（通常最大）</text>
+<rect x="640" y="152" width="250" height="66" fill="#059669"/>
+<text x="660" y="191" font-size="18" font-weight="700" fill="#FFFFFF">二进制文件</text>
+<rect x="890" y="152" width="190" height="66" rx="8" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5"/>
+<text x="908" y="191" font-size="16" font-weight="700" fill="#9A3412">大字段 / 大 JSON</text>
+
+<rect x="40" y="236" width="1040" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="62" y="264" font-size="17" font-weight="700" fill="#1D4ED8">主因是执行记录：每个节点、每次运行都留一份输入输出快照</text>
+<text x="62" y="288" font-size="16" fill="#334155">运行越频繁、单次数据越大，增长越快；半年几十 GB 多半来自这里</text>
+
+<text x="40" y="344" font-size="22" font-weight="700" fill="#0F172A">保留策略：四个开关分开控制</text>
+
+<rect x="40" y="366" width="1040" height="46" rx="6" fill="#0F172A"/>
+<text x="60" y="396" font-size="17" font-weight="700" fill="#FFFFFF">开关</text>
+<text x="360" y="396" font-size="17" font-weight="700" fill="#FFFFFF">控制什么</text>
+<text x="760" y="396" font-size="17" font-weight="700" fill="#FFFFFF">收紧后的代价</text>
+
+<rect x="40" y="412" width="1040" height="64" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="60" y="450" font-size="17" font-weight="700" fill="#0F172A">保存执行进度</text>
+<text x="360" y="450" font-size="16" fill="#334155">长流程的中间状态，崩溃后可续跑</text>
+<text x="760" y="450" font-size="16" fill="#334155">失败后只能从头重跑</text>
+
+<rect x="40" y="476" width="1040" height="64" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="60" y="514" font-size="17" font-weight="700" fill="#0F172A">保存成功执行</text>
+<text x="360" y="514" font-size="16" fill="#334155">成功运行的完整节点数据</text>
+<text x="760" y="514" font-size="16" fill="#334155">省空间，但无法回放成功链路</text>
+
+<rect x="40" y="540" width="1040" height="64" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="60" y="578" font-size="17" font-weight="700" fill="#0F172A">保存失败执行</text>
+<text x="360" y="578" font-size="16" fill="#334155">出错时的现场与堆栈</text>
+<text x="760" y="578" font-size="16" fill="#334155">排障只能靠复现</text>
+
+<rect x="40" y="604" width="1040" height="64" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="60" y="642" font-size="17" font-weight="700" fill="#0F172A">保存手动执行</text>
+<text x="360" y="642" font-size="16" fill="#334155">编辑器里点运行的记录</text>
+<text x="760" y="642" font-size="16" fill="#334155">调试不留痕，压测时更干净</text>
+
+<text x="40" y="696" font-size="16" fill="#C2410C">各开关的默认值与设置项名称随版本变化，以你使用的版本为准</text>
+
+<text x="40" y="732" font-size="22" font-weight="700" fill="#0F172A">裁剪组合：按时间 + 按数量 + 定期清理</text>
+
+<rect x="40" y="750" width="330" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="56" y="780" font-size="17" fill="#334155">按时间保留：超过 N 天删除</text>
+<rect x="390" y="750" width="330" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="406" y="780" font-size="17" fill="#334155">按数量上限：只留最近 N 条</text>
+<rect x="740" y="750" width="340" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="756" y="780" font-size="17" fill="#334155">定期清理：低峰期跑，别等磁盘满</text>
+
+<rect x="40" y="810" width="1040" height="32" rx="6" fill="#ECFDF5" stroke="#059669"/>
+<text x="58" y="833" font-size="16" font-weight="700" fill="#065F46">先量化再动手：按状态统计执行条数与数据体积，再定保留天数</text>
+</svg>

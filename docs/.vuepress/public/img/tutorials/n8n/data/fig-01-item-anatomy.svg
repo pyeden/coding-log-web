@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n item 解剖与 item 数组流动示意，对比全量与逐条两种处理模式" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>n8n item 解剖：json 与 binary，以及两种处理模式</title>
+<defs>
+<marker id="f1Blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="f1Green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="f1Orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="f1Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="28" font-weight="700" fill="#0F172A">item 的解剖：一条数据，两种字段</text>
+<text x="40" y="86" font-size="17" fill="#475569">从一条 item 到一批 item，再到一次执行</text>
+
+<rect x="676" y="72" width="16" height="16" rx="4" fill="#2563EB"/>
+<text x="700" y="86" font-size="16" fill="#334155">数据流</text>
+<rect x="790" y="72" width="16" height="16" rx="4" fill="#059669"/>
+<text x="814" y="86" font-size="16" fill="#334155">逐条 / 文件</text>
+<rect x="930" y="72" width="16" height="16" rx="4" fill="#EA580C"/>
+<text x="954" y="86" font-size="16" fill="#334155">风险</text>
+<rect x="1018" y="72" width="16" height="16" rx="4" fill="#475569"/>
+<text x="1042" y="86" font-size="16" fill="#334155">元信息</text>
+
+<rect x="40" y="112" width="470" height="288" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="62" y="150" font-size="22" font-weight="700" fill="#0F172A">item 的解剖：两个顶层字段</text>
+<text x="62" y="182" font-size="18" fill="#0F172A">{ json: {...}, binary?: {...} }</text>
+
+<rect x="60" y="200" width="212" height="184" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="76" y="230" font-size="18" font-weight="700" fill="#1D4ED8">json（必有）</text>
+<text x="76" y="262" font-size="16" fill="#334155">业务字段都在这里</text>
+<text x="76" y="290" font-size="16" fill="#334155">订单号、金额、状态</text>
+<text x="76" y="318" font-size="16" fill="#334155">表达式与节点参数读它</text>
+<text x="76" y="346" font-size="16" fill="#334155">$json 指向这一层</text>
+<text x="76" y="374" font-size="16" fill="#334155">下游拿到的也是它</text>
+
+<rect x="290" y="200" width="200" height="184" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+<text x="306" y="230" font-size="18" font-weight="700" fill="#047857">binary（可选）</text>
+<text x="306" y="262" font-size="16" fill="#334155">按字段名分组</text>
+<text x="306" y="290" font-size="16" fill="#334155">invoice、data 等</text>
+<text x="306" y="318" font-size="16" fill="#334155">值是文件元信息</text>
+<text x="306" y="346" font-size="16" fill="#334155">字节不在这里</text>
+<text x="306" y="374" font-size="16" fill="#334155">一条可挂多个文件</text>
+
+<text x="550" y="150" font-size="22" font-weight="700" fill="#0F172A">节点之间流动的是 item 数组</text>
+<rect x="550" y="176" width="140" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="566" y="208" font-size="18" font-weight="700" fill="#1D4ED8">上游节点</text>
+<text x="566" y="236" font-size="16" fill="#334155">outputs[0]</text>
+<line x1="694" y1="218" x2="742" y2="218" stroke="#2563EB" stroke-width="2.5" marker-end="url(#f1Blue)"/>
+
+<text x="752" y="164" font-size="16" font-weight="600" fill="#475569">3 条 item</text>
+<rect x="752" y="176" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="766" y="202" font-size="16" fill="#1E3A8A">item 0：json + binary</text>
+<rect x="752" y="222" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="766" y="248" font-size="16" fill="#1E3A8A">item 1：json + binary</text>
+<rect x="752" y="268" width="176" height="40" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="766" y="294" font-size="16" fill="#1E3A8A">item 2：json only</text>
+
+<line x1="932" y1="218" x2="962" y2="218" stroke="#2563EB" stroke-width="2.5" marker-end="url(#f1Blue)"/>
+<rect x="968" y="176" width="112" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="982" y="208" font-size="18" font-weight="700" fill="#1D4ED8">下游节点</text>
+<text x="982" y="236" font-size="16" fill="#334155">inputs[0]</text>
+
+<text x="550" y="344" font-size="17" font-weight="700" fill="#0F172A">二维结构：输出槽 → item 列表</text>
+<text x="550" y="372" font-size="16" fill="#475569">多输出（IF、Switch）与多输入（Merge）时才显形</text>
+<text x="550" y="400" font-size="16" fill="#C2410C">连错槽位不会报错，只是数据不过来</text>
+
+<line x1="40" y1="424" x2="1080" y2="424" stroke="#E2E8F0" stroke-width="2"/>
+
+<text x="40" y="458" font-size="22" font-weight="700" fill="#0F172A">两种处理模式：同一批数据，两种看法</text>
+<text x="40" y="488" font-size="17" fill="#475569">Code 节点让你显式选择；集成类节点通常逐条调用外部 API</text>
+
+<rect x="40" y="508" width="500" height="236" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+<text x="60" y="540" font-size="19" font-weight="700" fill="#1D4ED8">全量：Run Once for All Items</text>
+<rect x="60" y="556" width="84" height="36" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="70" y="580" font-size="16" fill="#1E3A8A">item 0</text>
+<rect x="152" y="556" width="84" height="36" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="162" y="580" font-size="16" fill="#1E3A8A">item 1</text>
+<rect x="244" y="556" width="84" height="36" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+<text x="254" y="580" font-size="16" fill="#1E3A8A">item 2</text>
+<line x1="332" y1="574" x2="362" y2="574" stroke="#2563EB" stroke-width="2.5" marker-end="url(#f1Blue)"/>
+<rect x="370" y="552" width="150" height="44" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="384" y="580" font-size="17" font-weight="700" fill="#1D4ED8">一次处理整批</text>
+<text x="60" y="628" font-size="16" fill="#334155">$input.all() 返回全部 item</text>
+<text x="60" y="656" font-size="16" fill="#334155">适合聚合、排序、跨条计算</text>
+<text x="60" y="684" font-size="16" fill="#334155">内存压力随条数上升</text>
+<text x="60" y="712" font-size="16" fill="#C2410C">十万条一次灌入会打满内存</text>
+
+<rect x="580" y="508" width="500" height="236" rx="12" fill="#F8FAFC" stroke="#059669" stroke-width="1.5"/>
+<text x="600" y="540" font-size="19" font-weight="700" fill="#047857">逐条：Run Once for Each Item</text>
+
+<rect x="600" y="552" width="80" height="32" rx="7" fill="#D1FAE5" stroke="#6EE7B7"/>
+<text x="610" y="574" font-size="16" fill="#065F46">item 0</text>
+<line x1="682" y1="568" x2="708" y2="568" stroke="#059669" stroke-width="2" marker-end="url(#f1Green)"/>
+<rect x="712" y="550" width="140" height="36" rx="8" fill="#D1FAE5" stroke="#059669"/>
+<text x="724" y="574" font-size="16" font-weight="600" fill="#065F46">逐条执行</text>
+
+<rect x="600" y="592" width="80" height="32" rx="7" fill="#D1FAE5" stroke="#6EE7B7"/>
+<text x="610" y="614" font-size="16" fill="#065F46">item 1</text>
+<line x1="682" y1="608" x2="708" y2="608" stroke="#059669" stroke-width="2" marker-end="url(#f1Green)"/>
+<rect x="712" y="590" width="140" height="36" rx="8" fill="#D1FAE5" stroke="#059669"/>
+<text x="724" y="614" font-size="16" font-weight="600" fill="#065F46">逐条执行</text>
+
+<rect x="600" y="632" width="80" height="32" rx="7" fill="#D1FAE5" stroke="#6EE7B7"/>
+<text x="610" y="654" font-size="16" fill="#065F46">item 2</text>
+<line x1="682" y1="648" x2="708" y2="648" stroke="#059669" stroke-width="2" marker-end="url(#f1Green)"/>
+<rect x="712" y="630" width="140" height="36" rx="8" fill="#D1FAE5" stroke="#059669"/>
+<text x="724" y="654" font-size="16" font-weight="600" fill="#065F46">逐条执行</text>
+
+<text x="600" y="700" font-size="16" fill="#334155">$json 只指当前这一条</text>
+<text x="600" y="728" font-size="16" fill="#334155">适合逐条转换、逐条调 API</text>
+
+<rect x="40" y="760" width="1040" height="40" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="62" y="786" font-size="17" font-weight="700" fill="#065F46">选择标准：需要跨条信息就用全量；只做单条转换就用逐条</text>
+</svg>
