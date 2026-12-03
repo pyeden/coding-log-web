@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="三条阅读路径：快速上手读第 1、4、7 章，工程落地读第 1、5、6、8 章，研究进阶读第 1、10、11、12 章；每条路径标注适用人群与章节顺序">
+  <title>三条阅读路径与适用人群</title>
+  <desc>三条横向路径分别面向快速理解机制、工程选型落地、研究协议训练与评估的读者；每条路径列出锚点章节与衔接逻辑，其余章节按需查阅。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="m-step" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">三条阅读路径：按目标选锚点章节</text>
+  <text x="48" y="88" font-size="16" fill="#475569">每条路径只列锚点章节，其余按需查阅；三条都从第 1 章起步，差别在第二站之后。</text>
+
+  <g>
+    <rect x="48" y="136" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="136" width="6" height="200" rx="3" fill="#2563EB"/>
+    <text x="80" y="190" font-size="26" font-weight="700" fill="#1D4ED8">快速上手</text>
+    <text x="80" y="224" font-size="16" font-weight="700" fill="#475569">适合人群</text>
+    <text x="80" y="250" font-size="16" fill="#334155">想尽快理解核心机制的开发者，</text>
+    <text x="80" y="274" font-size="16" fill="#334155">时间有限，先看骨架再决定</text>
+    <text x="80" y="298" font-size="16" fill="#334155">是否深入。</text>
+
+    <rect x="388" y="182" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="404" y="208" font-size="16" font-weight="700" fill="#1D4ED8">第 1 章</text>
+    <text x="404" y="232" font-size="16" fill="#0F172A">初识智能体</text>
+    <line x1="541" y1="214" x2="559" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="562" y="182" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="578" y="208" font-size="16" font-weight="700" fill="#1D4ED8">第 4 章</text>
+    <text x="578" y="232" font-size="16" fill="#0F172A">经典范式构建</text>
+    <line x1="715" y1="214" x2="733" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="736" y="182" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="752" y="208" font-size="16" font-weight="700" fill="#1D4ED8">第 7 章</text>
+    <text x="752" y="232" font-size="16" fill="#0F172A">构建你的框架</text>
+    <line x1="889" y1="214" x2="907" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="910" y="182" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="926" y="208" font-size="16" font-weight="700" fill="#64748B">其余章节</text>
+    <text x="926" y="232" font-size="16" fill="#64748B">按需查阅</text>
+    <text x="388" y="282" font-size="16" fill="#475569">三章连起来：概念 → 最小范式 → 最小框架。</text>
+  </g>
+
+  <g>
+    <rect x="48" y="360" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="360" width="6" height="200" rx="3" fill="#059669"/>
+    <text x="80" y="414" font-size="26" font-weight="700" fill="#047857">工程落地</text>
+    <text x="80" y="448" font-size="16" font-weight="700" fill="#475569">适合人群</text>
+    <text x="80" y="474" font-size="16" fill="#334155">要把 Agent 接进现有系统</text>
+    <text x="80" y="498" font-size="16" fill="#334155">的工程师，关心选型、框</text>
+    <text x="80" y="522" font-size="16" fill="#334155">架与检索落地。</text>
+
+    <rect x="388" y="406" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="404" y="432" font-size="16" font-weight="700" fill="#047857">第 1 章</text>
+    <text x="404" y="456" font-size="16" fill="#0F172A">初识智能体</text>
+    <line x1="541" y1="438" x2="559" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="562" y="406" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="432" font-size="16" font-weight="700" fill="#047857">第 5 章</text>
+    <text x="578" y="456" font-size="16" fill="#0F172A">低代码平台</text>
+    <line x1="715" y1="438" x2="733" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="736" y="406" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="752" y="432" font-size="16" font-weight="700" fill="#047857">第 6 章</text>
+    <text x="752" y="456" font-size="16" fill="#0F172A">框架开发实践</text>
+    <line x1="889" y1="438" x2="907" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="910" y="406" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="926" y="432" font-size="16" font-weight="700" fill="#047857">第 8 章</text>
+    <text x="926" y="456" font-size="16" fill="#0F172A">记忆与检索</text>
+    <text x="388" y="506" font-size="16" fill="#475569">四章连起来：概念 → 原型 → 选型 → 工程能力。</text>
+  </g>
+
+  <g>
+    <rect x="48" y="584" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="584" width="6" height="200" rx="3" fill="#EA580C"/>
+    <text x="80" y="638" font-size="26" font-weight="700" fill="#C2410C">研究进阶</text>
+    <text x="80" y="672" font-size="16" font-weight="700" fill="#475569">适合人群</text>
+    <text x="80" y="698" font-size="16" fill="#334155">关注协议、训练与评估的</text>
+    <text x="80" y="722" font-size="16" fill="#334155">研究者，或准备面试与分</text>
+    <text x="80" y="746" font-size="16" fill="#334155">享、需要快速检索的人。</text>
+
+    <rect x="388" y="630" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="404" y="656" font-size="16" font-weight="700" fill="#C2410C">第 1 章</text>
+    <text x="404" y="680" font-size="16" fill="#0F172A">初识智能体</text>
+    <line x1="541" y1="662" x2="559" y2="662" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="562" y="630" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="578" y="656" font-size="16" font-weight="700" fill="#C2410C">第 10 章</text>
+    <text x="578" y="680" font-size="16" fill="#0F172A">通信协议</text>
+    <line x1="715" y1="662" x2="733" y2="662" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="736" y="630" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="752" y="656" font-size="16" font-weight="700" fill="#C2410C">第 11 章</text>
+    <text x="752" y="680" font-size="16" fill="#0F172A">Agentic-RL</text>
+    <line x1="889" y1="662" x2="907" y2="662" stroke="#475569" stroke-width="2" marker-end="url(#m-step)"/>
+    <rect x="910" y="630" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="926" y="656" font-size="16" font-weight="700" fill="#C2410C">第 12 章</text>
+    <text x="926" y="680" font-size="16" fill="#0F172A">性能评估</text>
+    <text x="388" y="730" font-size="16" fill="#475569">四章连起来：概念 → 协议 → 训练 → 评估。</text>
+  </g>
+
+  <text x="48" y="820" font-size="16" fill="#475569">三条路径共 9 个锚点章节，其余 7 章按需查阅；目标变了就回到三问自测重选。</text>
+</svg>

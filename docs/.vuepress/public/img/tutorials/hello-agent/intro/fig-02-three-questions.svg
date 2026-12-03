@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="导读要回答的三个问题与章节分布：智能体是什么对应第 1 至 3 章，如何构建对应第 4 至 7 章，如何做得更好对应第 8 至 12 章，第 13 至 16 章用项目做落地验证">
+  <title>三个问题与对应章节</title>
+  <desc>三列分别回答智能体是什么、如何构建、如何做得更好；每列列出对应章节及一句话摘要，并给出读完能做到的事。第 13 至 16 章是三个问题的落地验证。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">三个问题，三组章节</text>
+  <text x="48" y="88" font-size="16" fill="#475569">十六个章节其实在回答三个问题；先找到自己卡住的那一问，再决定从哪一列读。</text>
+
+  <g>
+    <rect x="48" y="128" width="320" height="560" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="128" width="6" height="560" rx="3" fill="#2563EB"/>
+    <text x="76" y="186" font-size="28" font-weight="700" fill="#1D4ED8">是什么</text>
+    <text x="76" y="218" font-size="17" fill="#334155">智能体的定义、类型与运行原理</text>
+    <line x1="76" y1="262" x2="344" y2="262" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="76" y="290" font-size="16" font-weight="700" fill="#475569">对应章节</text>
+
+    <text x="76" y="318" font-size="16" font-weight="700" fill="#0F172A">第 1 章 · 初识智能体</text>
+    <text x="76" y="340" font-size="16" fill="#475569">定义、类型与范式转变</text>
+    <text x="76" y="372" font-size="16" font-weight="700" fill="#0F172A">第 2 章 · 智能体发展史</text>
+    <text x="76" y="394" font-size="16" fill="#475569">符号主义到深度学习</text>
+    <text x="76" y="426" font-size="16" font-weight="700" fill="#0F172A">第 3 章 · 大语言模型基础</text>
+    <text x="76" y="448" font-size="16" fill="#475569">能力边界与提示工程</text>
+
+    <line x1="76" y1="476" x2="344" y2="476" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="76" y="504" font-size="16" font-weight="700" fill="#475569">读完能做到</text>
+    <text x="76" y="530" font-size="16" fill="#334155">用自己的话解释智能体</text>
+    <text x="76" y="554" font-size="16" fill="#334155">是什么、LLM 边界在哪</text>
+  </g>
+
+  <g>
+    <rect x="392" y="128" width="320" height="560" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="392" y="128" width="6" height="560" rx="3" fill="#059669"/>
+    <text x="420" y="186" font-size="28" font-weight="700" fill="#047857">怎么建</text>
+    <text x="420" y="218" font-size="17" fill="#334155">经典范式、平台与框架</text>
+    <line x1="420" y1="262" x2="688" y2="262" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="420" y="290" font-size="16" font-weight="700" fill="#475569">对应章节</text>
+
+    <text x="420" y="318" font-size="16" font-weight="700" fill="#0F172A">第 4 章 · 经典范式构建</text>
+    <text x="420" y="340" font-size="16" fill="#475569">ReAct 等三种范式实现</text>
+    <text x="420" y="372" font-size="16" font-weight="700" fill="#0F172A">第 5 章 · 低代码平台</text>
+    <text x="420" y="394" font-size="16" fill="#475569">Coze、Dify、n8n</text>
+    <text x="420" y="426" font-size="16" font-weight="700" fill="#0F172A">第 6 章 · 框架开发实践</text>
+    <text x="420" y="448" font-size="16" fill="#475569">LangChain 等框架选型</text>
+    <text x="420" y="480" font-size="16" font-weight="700" fill="#0F172A">第 7 章 · 构建你的框架</text>
+    <text x="420" y="502" font-size="16" fill="#475569">从零实现 HelloAgents</text>
+
+    <line x1="420" y1="530" x2="688" y2="530" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="420" y="558" font-size="16" font-weight="700" fill="#475569">读完能做到</text>
+    <text x="420" y="584" font-size="16" fill="#334155">为需求选对范式与工具，</text>
+    <text x="420" y="608" font-size="16" fill="#334155">并搭出可运行的原型</text>
+  </g>
+
+  <g>
+    <rect x="736" y="128" width="320" height="560" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="736" y="128" width="6" height="560" rx="3" fill="#EA580C"/>
+    <text x="764" y="186" font-size="28" font-weight="700" fill="#C2410C">怎么做好</text>
+    <text x="764" y="218" font-size="17" fill="#334155">记忆、协议、训练与评估</text>
+    <line x1="764" y1="262" x2="1032" y2="262" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="764" y="290" font-size="16" font-weight="700" fill="#475569">对应章节</text>
+
+    <text x="764" y="318" font-size="16" font-weight="700" fill="#0F172A">第 8 章 · 记忆与检索</text>
+    <text x="764" y="340" font-size="16" fill="#475569">记忆机制与 RAG 检索</text>
+    <text x="764" y="372" font-size="16" font-weight="700" fill="#0F172A">第 9 章 · 上下文工程</text>
+    <text x="764" y="394" font-size="16" fill="#475569">提示、状态与长上下文</text>
+    <text x="764" y="426" font-size="16" font-weight="700" fill="#0F172A">第 10 章 · 通信协议</text>
+    <text x="764" y="448" font-size="16" fill="#475569">MCP、A2A、ANP 对比</text>
+    <text x="764" y="480" font-size="16" font-weight="700" fill="#0F172A">第 11 章 · Agentic-RL</text>
+    <text x="764" y="502" font-size="16" fill="#475569">智能体的强化学习训练</text>
+    <text x="764" y="534" font-size="16" font-weight="700" fill="#0F172A">第 12 章 · 性能评估</text>
+    <text x="764" y="556" font-size="16" fill="#475569">基准、指标与实验设计</text>
+
+    <line x1="764" y1="580" x2="1032" y2="580" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="764" y="608" font-size="16" font-weight="700" fill="#475569">读完能做到</text>
+    <text x="764" y="634" font-size="16" fill="#334155">定位系统瓶颈，知道</text>
+    <text x="764" y="658" font-size="16" fill="#334155">下一步该补哪块能力</text>
+  </g>
+
+  <rect x="48" y="704" width="1024" height="92" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="72" y="740" font-size="17" fill="#0F172A">第 13–16 章是这三问的落地验证：三个实战项目 + 一个毕业设计。</text>
+  <text x="72" y="772" font-size="16" fill="#475569">三列不是三条独立路线，后一列默认你已有前一列的基础；第 1 章是共同起点。</text>
+</svg>
