@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="n8n 四种扩展方式选型矩阵：HTTP 节点硬拼、Code 节点、自定义节点与外部服务，按开发成本、复用性、可治理性与适用场景对比" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>四种扩展方式选型矩阵</title>
+<defs>
+<marker id="f1Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">四种扩展方式怎么选：三问定路</text>
+<text x="40" y="82" font-size="17" fill="#475569">先判断复用频率与治理需求，再决定写多少代码</text>
+
+<rect x="548" y="90" width="16" height="16" rx="4" fill="#475569"/>
+<text x="570" y="104" font-size="16" fill="#334155">HTTP 硬拼</text>
+<rect x="690" y="90" width="16" height="16" rx="4" fill="#059669"/>
+<text x="712" y="104" font-size="16" fill="#334155">Code 节点</text>
+<rect x="828" y="90" width="16" height="16" rx="4" fill="#2563EB"/>
+<text x="850" y="104" font-size="16" fill="#334155">自定义节点</text>
+<rect x="980" y="90" width="16" height="16" rx="4" fill="#EA580C"/>
+<text x="1002" y="104" font-size="16" fill="#334155">外部服务</text>
+
+<rect x="40" y="120" width="330" height="136" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="60" y="136" width="30" height="30" rx="8" fill="#475569"/>
+<text x="75" y="157" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="102" y="158" font-size="20" font-weight="700" fill="#0F172A">只用这一次吗？</text>
+<text x="60" y="190" font-size="16" fill="#334155">调一个 REST、做字段映射</text>
+<text x="60" y="216" font-size="16" fill="#334155">直接用 HTTP 节点 + 表达式</text>
+<text x="60" y="242" font-size="16" fill="#334155">复制粘贴能解决，就别封装</text>
+
+<rect x="395" y="120" width="330" height="136" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="415" y="136" width="30" height="30" rx="8" fill="#059669"/>
+<text x="430" y="157" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="457" y="158" font-size="20" font-weight="700" fill="#0F172A">会被多个流程复用吗？</text>
+<text x="415" y="190" font-size="16" fill="#334155">复用 3 次以上、跨团队共用</text>
+<text x="415" y="216" font-size="16" fill="#334155">才值得封装成节点包</text>
+<text x="415" y="242" font-size="16" fill="#334155">一次性胶水留在 Code 里</text>
+
+<rect x="750" y="120" width="330" height="136" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="770" y="136" width="30" height="30" rx="8" fill="#2563EB"/>
+<text x="785" y="157" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="812" y="158" font-size="20" font-weight="700" fill="#0F172A">需要治理与可视化配置吗？</text>
+<text x="770" y="190" font-size="16" fill="#334155">版本管理、参数校验、凭据类型</text>
+<text x="770" y="216" font-size="16" fill="#334155">可视化配置——产品化投资</text>
+<text x="770" y="242" font-size="16" fill="#334155">重计算与强事务交给外部服务</text>
+
+<line x1="205" y1="262" x2="205" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
+<line x1="560" y1="262" x2="560" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
+<line x1="915" y1="262" x2="915" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#f1Gray)"/>
+<text x="40" y="320" font-size="17" fill="#475569">三问的答案落到矩阵：复用频率 × 治理需求，成本不是唯一维度</text>
+
+<rect x="40" y="336" width="210" height="42" rx="6" fill="#E2E8F0"/>
+<text x="56" y="363" font-size="18" font-weight="700" fill="#334155">扩展方式</text>
+<rect x="260" y="336" width="175" height="42" rx="6" fill="#E2E8F0"/>
+<text x="276" y="363" font-size="18" font-weight="700" fill="#334155">开发成本</text>
+<rect x="445" y="336" width="175" height="42" rx="6" fill="#E2E8F0"/>
+<text x="461" y="363" font-size="18" font-weight="700" fill="#334155">复用性</text>
+<rect x="630" y="336" width="175" height="42" rx="6" fill="#E2E8F0"/>
+<text x="646" y="363" font-size="18" font-weight="700" fill="#334155">可治理性</text>
+<rect x="815" y="336" width="255" height="42" rx="6" fill="#E2E8F0"/>
+<text x="831" y="363" font-size="18" font-weight="700" fill="#334155">适合场景</text>
+
+<rect x="40" y="382" width="1030" height="44" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="40" y="382" width="210" height="44" rx="6" fill="#F1F5F9"/>
+<text x="56" y="409" font-size="17" font-weight="700" fill="#334155">HTTP 节点硬拼</text>
+<text x="276" y="409" font-size="17" fill="#334155">极低</text>
+<text x="461" y="409" font-size="17" fill="#334155">中</text>
+<text x="646" y="409" font-size="17" fill="#334155">低</text>
+<text x="831" y="409" font-size="16" fill="#334155">调一个 REST 接口、字段映射</text>
+
+<rect x="40" y="428" width="1030" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="428" width="210" height="44" rx="6" fill="#ECFDF5"/>
+<text x="56" y="455" font-size="17" font-weight="700" fill="#047857">Code 节点</text>
+<text x="276" y="455" font-size="17" fill="#334155">低</text>
+<text x="461" y="455" font-size="17" fill="#334155">中</text>
+<text x="646" y="455" font-size="17" fill="#334155">中</text>
+<text x="831" y="455" font-size="16" fill="#334155">复杂转换、签名、解析、批处理</text>
+
+<rect x="40" y="474" width="1030" height="44" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="40" y="474" width="210" height="44" rx="6" fill="#EFF6FF"/>
+<text x="56" y="501" font-size="17" font-weight="700" fill="#1D4ED8">自定义节点</text>
+<text x="276" y="501" font-size="17" fill="#334155">高</text>
+<text x="461" y="501" font-size="17" fill="#334155">高</text>
+<text x="646" y="501" font-size="17" fill="#334155">高</text>
+<text x="831" y="496" font-size="16" fill="#334155">内部平台标准接入、参数校验</text>
+<text x="831" y="516" font-size="16" fill="#334155">凭据类型与可视化配置</text>
+
+<rect x="40" y="520" width="1030" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="520" width="210" height="44" rx="6" fill="#FFF7ED"/>
+<text x="56" y="545" font-size="17" font-weight="700" fill="#C2410C">外部服务</text>
+<text x="276" y="545" font-size="17" fill="#334155">中高</text>
+<text x="461" y="545" font-size="17" fill="#334155">高</text>
+<text x="646" y="545" font-size="17" fill="#334155">高</text>
+<text x="831" y="545" font-size="16" fill="#334155">重计算、强事务、独立扩缩容</text>
+
+<rect x="40" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="60" y="606" font-size="18" font-weight="700" fill="#C2410C">一次性需求写成节点</text>
+<text x="60" y="636" font-size="16" fill="#334155">两天开发、一次使用</text>
+<text x="60" y="662" font-size="16" fill="#334155">之后无人维护</text>
+
+<rect x="395" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="415" y="606" font-size="18" font-weight="700" fill="#C2410C">Code 承担长耗时计算</text>
+<text x="415" y="636" font-size="16" fill="#334155">占住执行槽位</text>
+<text x="415" y="662" font-size="16" fill="#334155">拖慢同实例其它流程</text>
+
+<rect x="750" y="578" width="330" height="124" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="770" y="606" font-size="18" font-weight="700" fill="#C2410C">只搬数据库不搬密钥</text>
+<text x="770" y="636" font-size="16" fill="#334155">凭据表还在</text>
+<text x="770" y="662" font-size="16" fill="#334155">但全是无法解密的废数据</text>
+
+<rect x="40" y="722" width="1036" height="58" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="60" y="757" font-size="17" fill="#C2410C">选错的代价通常不是报错，而是半年后的维护负担：先问复用，再问治理。</text>
+</svg>

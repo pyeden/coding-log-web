@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="n8n Code 节点能力边界：可做纯计算、签名、解析与逐条处理，不可 require 任意 npm 包、网络受配置约束、可能运行在独立进程，以及内置变量可用性对照" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>Code 节点的能做与不能做</title>
+<defs>
+<marker id="f2Gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect width="1120" height="840" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">Code 节点的边界：能做与不能做</text>
+<text x="40" y="82" font-size="17" fill="#475569">它是一段受限的转换代码，不是通用 Node.js 运行时</text>
+
+<rect x="680" y="88" width="16" height="16" rx="4" fill="#2563EB"/>
+<text x="702" y="102" font-size="16" fill="#334155">可用</text>
+<rect x="772" y="88" width="16" height="16" rx="4" fill="#EA580C"/>
+<text x="794" y="102" font-size="16" fill="#334155">不可用 / 受限</text>
+<rect x="948" y="88" width="16" height="16" rx="4" fill="#475569"/>
+<text x="970" y="102" font-size="16" fill="#334155">原因</text>
+
+<rect x="40" y="116" width="504" height="372" rx="12" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="64" y="156" font-size="22" font-weight="700" fill="#047857">能做：把它当转换器</text>
+<text x="64" y="180" font-size="16" fill="#475569">适合小而确定的逻辑，改一行就生效</text>
+
+<circle cx="72" cy="208" r="8" fill="#059669"/>
+<text x="92" y="214" font-size="17" font-weight="700" fill="#0F172A">纯计算与字段整形</text>
+<text x="92" y="236" font-size="16" fill="#334155">改结构、拼字符串、算金额</text>
+
+<circle cx="72" cy="260" r="8" fill="#059669"/>
+<text x="92" y="266" font-size="17" font-weight="700" fill="#0F172A">签名、哈希、编码解码</text>
+<text x="92" y="288" font-size="16" fill="#334155">Node 内置 crypto 等模块</text>
+
+<circle cx="72" cy="312" r="8" fill="#059669"/>
+<text x="92" y="318" font-size="17" font-weight="700" fill="#0F172A">解析文本</text>
+<text x="92" y="340" font-size="16" fill="#334155">CSV、XML、HTML、JSON 字符串</text>
+
+<circle cx="72" cy="364" r="8" fill="#059669"/>
+<text x="92" y="370" font-size="17" font-weight="700" fill="#0F172A">逐条或全量处理</text>
+<text x="92" y="392" font-size="16" fill="#334155">$input.item 或 $input.all()</text>
+
+<circle cx="72" cy="416" r="8" fill="#059669"/>
+<text x="92" y="422" font-size="17" font-weight="700" fill="#0F172A">读取当前上下文</text>
+<text x="92" y="444" font-size="16" fill="#334155">$json、$workflow、$vars（视配置）</text>
+
+<line x1="560" y1="132" x2="560" y2="472" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6"/>
+
+<rect x="576" y="116" width="504" height="372" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="600" y="156" font-size="22" font-weight="700" fill="#C2410C">不能做：把它当运行时</text>
+<text x="600" y="180" font-size="16" fill="#475569">这些假设会在迁移或升级时集中爆雷</text>
+
+<circle cx="608" cy="208" r="8" fill="#EA580C"/>
+<text x="628" y="214" font-size="17" font-weight="700" fill="#0F172A">不能 require 任意 npm 包</text>
+<text x="628" y="236" font-size="16" fill="#334155">只有内置模块，缺包直接报错</text>
+
+<circle cx="608" cy="260" r="8" fill="#EA580C"/>
+<text x="628" y="266" font-size="17" font-weight="700" fill="#0F172A">网络访问受配置约束</text>
+<text x="628" y="288" font-size="16" fill="#334155">能不能出网看实例策略</text>
+
+<circle cx="608" cy="312" r="8" fill="#EA580C"/>
+<text x="628" y="318" font-size="17" font-weight="700" fill="#0F172A">可能跑在独立进程</text>
+<text x="628" y="340" font-size="16" fill="#334155">拿不到主进程内存与全局状态</text>
+
+<circle cx="608" cy="364" r="8" fill="#EA580C"/>
+<text x="628" y="370" font-size="17" font-weight="700" fill="#0F172A">不能依赖文件系统</text>
+<text x="628" y="392" font-size="16" fill="#334155">临时目录可能被清理</text>
+
+<circle cx="608" cy="416" r="8" fill="#EA580C"/>
+<text x="628" y="422" font-size="17" font-weight="700" fill="#0F172A">不适合长耗时重计算</text>
+<text x="628" y="444" font-size="16" fill="#334155">会占住执行槽位</text>
+
+<rect x="40" y="496" width="1040" height="208" rx="12" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="64" y="530" font-size="20" font-weight="700" fill="#1D4ED8">内置变量：Code 节点里哪些能用</text>
+<text x="64" y="554" font-size="16" fill="#475569">不在列表里的，就是当前版本不保证可用；写之前先查官方文档</text>
+
+<text x="64" y="578" font-size="17" font-weight="700" fill="#1D4ED8">$input</text>
+<text x="210" y="578" font-size="16" font-weight="700" fill="#047857">可用</text>
+<text x="300" y="578" font-size="16" fill="#334155">当前 item，或 all() 取整批</text>
+
+<text x="64" y="606" font-size="17" font-weight="700" fill="#1D4ED8">$json</text>
+<text x="210" y="606" font-size="16" font-weight="700" fill="#047857">可用</text>
+<text x="300" y="606" font-size="16" fill="#334155">当前 item 的 json 字段</text>
+
+<text x="64" y="634" font-size="17" font-weight="700" fill="#C2410C">$binary</text>
+<text x="210" y="634" font-size="16" font-weight="700" fill="#C2410C">不存在</text>
+<text x="300" y="634" font-size="16" fill="#334155">改用 $input.item.binary 或 $input.all()</text>
+
+<text x="64" y="662" font-size="17" font-weight="700" fill="#C2410C">$items()</text>
+<text x="210" y="662" font-size="16" font-weight="700" fill="#C2410C">已移除</text>
+<text x="300" y="662" font-size="16" fill="#334155">旧写法，改用 $input.all()</text>
+
+<text x="64" y="690" font-size="17" font-weight="700" fill="#1D4ED8">$env / $vars</text>
+<text x="210" y="690" font-size="16" font-weight="700" fill="#C2410C">视配置</text>
+<text x="300" y="690" font-size="16" fill="#334155">权限与环境变量策略决定</text>
+
+<rect x="40" y="716" width="330" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="60" y="742" font-size="18" font-weight="700" fill="#0F172A">require 报错</text>
+<text x="60" y="766" font-size="16" fill="#334155">包不存在，或隔离环境禁用</text>
+<text x="60" y="788" font-size="16" fill="#475569">改用内置能力或自定义节点</text>
+
+<rect x="395" y="716" width="330" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="415" y="742" font-size="18" font-weight="700" fill="#0F172A">执行超时</text>
+<text x="415" y="766" font-size="16" fill="#334155">网络被拦、循环太久、数据太大</text>
+<text x="415" y="788" font-size="16" fill="#475569">拆批、限流、迁外部服务</text>
+
+<rect x="750" y="716" width="330" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="770" y="742" font-size="18" font-weight="700" fill="#0F172A">变量取不到</text>
+<text x="770" y="766" font-size="16" fill="#334155">把表达式变量当 Code 变量用</text>
+<text x="770" y="788" font-size="16" fill="#475569">先查当前版本可用列表</text>
+</svg>
