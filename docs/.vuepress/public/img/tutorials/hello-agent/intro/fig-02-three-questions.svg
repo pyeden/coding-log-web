@@ -43,7 +43,7 @@
     <text x="420" y="372" font-size="16" font-weight="700" fill="#0F172A">第 5 章 · 低代码平台</text>
     <text x="420" y="394" font-size="16" fill="#475569">Coze、Dify、n8n</text>
     <text x="420" y="426" font-size="16" font-weight="700" fill="#0F172A">第 6 章 · 框架开发实践</text>
-    <text x="420" y="448" font-size="16" fill="#475569">LangChain 等框架选型</text>
+    <text x="420" y="448" font-size="16" fill="#475569">AutoGen 等框架选型</text>
     <text x="420" y="480" font-size="16" font-weight="700" fill="#0F172A">第 7 章 · 构建你的框架</text>
     <text x="420" y="502" font-size="16" fill="#475569">从零实现 HelloAgents</text>
 
