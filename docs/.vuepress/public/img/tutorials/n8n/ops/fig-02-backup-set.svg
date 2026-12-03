@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="n8n 备份三件套：数据库保存工作流、执行记录、用户与凭据密文；加密密钥是解密凭据的根密钥，必须独立保管；二进制存储是附件与导出文件，用卷快照或对象存储版本化。下方对比两条路径：三件齐全可以恢复，只备份数据库则密文解不开、凭据全部失效" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>备份三件套与只备数据库的失败路径</title>
+<defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="arwG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+  </marker>
+  <marker id="arwO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+  </marker>
+</defs>
+<rect width="1120" height="840" fill="#FFFFFF"/>
+
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">备份三件套：数据库 + 加密密钥 + 二进制</text>
+<text x="40" y="80" font-size="17" fill="#475569">n8n 的状态分布在三个地方，备份必须当成一个整体；少一件，恢复出来就是半个系统</text>
+
+<rect x="40" y="96" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="62" y="110" font-size="16" fill="#334155">必须备份</text>
+<rect x="180" y="96" width="14" height="14" rx="3" fill="#059669"/>
+<text x="202" y="110" font-size="16" fill="#334155">可恢复</text>
+<rect x="310" y="96" width="14" height="14" rx="3" fill="#EA580C"/>
+<text x="332" y="110" font-size="16" fill="#334155">丢失后果</text>
+
+<rect x="40" y="138" width="326" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="138" width="6" height="196" fill="#2563EB"/>
+<text x="66" y="172" font-size="18" font-weight="700" fill="#1D4ED8">① 数据库</text>
+<text x="66" y="202" font-size="16" fill="#334155">工作流、执行记录、用户</text>
+<text x="66" y="228" font-size="16" fill="#334155">凭据的密文</text>
+<text x="66" y="262" font-size="16" fill="#475569">做法：定期 dump 整个数据库</text>
+<text x="66" y="292" font-size="16" fill="#C2410C">丢失：全部配置与历史都没了</text>
+
+<rect x="390" y="138" width="326" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="390" y="138" width="6" height="196" fill="#EA580C"/>
+<text x="416" y="172" font-size="18" font-weight="700" fill="#C2410C">② 加密密钥</text>
+<text x="416" y="202" font-size="16" fill="#334155">N8N_ENCRYPTION_KEY</text>
+<text x="416" y="228" font-size="16" fill="#334155">解密凭据的根密钥</text>
+<text x="416" y="262" font-size="16" fill="#475569">做法：密钥管理系统 / 离线保管</text>
+<text x="416" y="292" font-size="16" fill="#C2410C">丢失：密文在，但一把都解不开</text>
+
+<rect x="740" y="138" width="326" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="740" y="138" width="6" height="196" fill="#2563EB"/>
+<text x="766" y="172" font-size="18" font-weight="700" fill="#1D4ED8">③ 二进制存储</text>
+<text x="766" y="202" font-size="16" fill="#334155">附件、导出文件、执行详情</text>
+<text x="766" y="228" font-size="16" fill="#334155">filesystem 卷 或 S3 / Azure</text>
+<text x="766" y="262" font-size="16" fill="#475569">做法：卷快照 / 对象存储版本化</text>
+<text x="766" y="292" font-size="16" fill="#C2410C">丢失：历史和附件残缺</text>
+
+<rect x="40" y="352" width="1040" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB"/>
+<text x="64" y="384" font-size="18" font-weight="700" fill="#1D4ED8">恢复时三件必须同时到位：库导入 + 同一把密钥挂回去 + 存储指向同一份数据</text>
+
+<path d="M300 404 V418" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arwG)"/>
+<path d="M820 404 V418" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+
+<rect x="40" y="424" width="500" height="330" rx="14" fill="#FFFFFF" stroke="#059669"/>
+<rect x="40" y="424" width="6" height="330" fill="#059669"/>
+<text x="72" y="462" font-size="20" font-weight="700" fill="#047857">三件齐全：可以恢复</text>
+
+<rect x="72" y="486" width="436" height="52" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="92" y="518" font-size="16" fill="#065F46">其一　把数据库 dump 导入新实例</text>
+<path d="M290 538 V548" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arwG)"/>
+<rect x="72" y="548" width="436" height="52" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="92" y="580" font-size="16" fill="#065F46">其二　把同一把加密密钥挂回去</text>
+<path d="M290 600 V610" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arwG)"/>
+<rect x="72" y="610" width="436" height="52" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="92" y="642" font-size="16" fill="#065F46">其三　二进制存储指向同一份数据</text>
+<text x="72" y="700" font-size="16" fill="#334155">结果：工作流在、凭据能解密、附件能打开</text>
+<text x="72" y="730" font-size="16" fill="#475569">还要在预发做一次恢复演练，跑过三条关键工作流才算数</text>
+
+<rect x="580" y="424" width="500" height="330" rx="14" fill="#FFFFFF" stroke="#EA580C"/>
+<rect x="580" y="424" width="6" height="330" fill="#EA580C"/>
+<text x="612" y="462" font-size="20" font-weight="700" fill="#C2410C">只备数据库：恢复即报废</text>
+
+<rect x="612" y="486" width="436" height="52" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="632" y="518" font-size="16" fill="#9A3412">其一　工作流和执行记录都回来了</text>
+<path d="M830 538 V548" stroke="#EA580C" stroke-width="2" fill="none" marker-end="url(#arwO)"/>
+<rect x="612" y="548" width="436" height="52" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="632" y="580" font-size="16" fill="#9A3412">其二　密文在，但没有密钥解不开</text>
+<path d="M830 600 V610" stroke="#EA580C" stroke-width="2" fill="none" marker-end="url(#arwO)"/>
+<rect x="612" y="610" width="436" height="52" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="632" y="642" font-size="16" fill="#9A3412">其三　所有第三方授权要逐个重配</text>
+<text x="612" y="700" font-size="16" fill="#334155">日志里是成串的解密失败堆栈</text>
+<text x="612" y="730" font-size="16" fill="#475569">历史执行的附件同样是残缺的</text>
+
+<text x="40" y="796" font-size="16" fill="#475569">密钥不要写进同一份归档，也不要只存在某个人的电脑上；至少两人可见，且独立于数据库保管。</text>
+</svg>

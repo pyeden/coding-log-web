@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="n8n 暴露面清单四行：编辑器登录、Webhook 路径、公开 API、可访问任意 URL 的节点即 SSRF，各自列出风险与常规做法；下方是升级前检查单三步，先备份三件套，再读破坏性变更并注意数据库迁移不可逆，最后升级后观察执行成功率、失败分布、队列深度与内存，异常即回滚" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>暴露面清单与升级前检查单</title>
+<defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="arwO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+  </marker>
+</defs>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">暴露面与升级：先画清谁能到达哪里</text>
+<text x="40" y="80" font-size="17" fill="#475569">三个看得见的门，一个看不见的通道；升级则是一次单向操作，先备份再动手</text>
+
+<rect x="40" y="96" width="14" height="14" rx="3" fill="#2563EB"/>
+<text x="62" y="110" font-size="16" fill="#334155">入口 / 暴露面</text>
+<rect x="200" y="96" width="14" height="14" rx="3" fill="#EA580C"/>
+<text x="222" y="110" font-size="16" fill="#334155">风险</text>
+<rect x="320" y="96" width="14" height="14" rx="3" fill="#475569"/>
+<text x="342" y="110" font-size="16" fill="#334155">常规做法</text>
+<rect x="470" y="96" width="14" height="14" rx="3" fill="#059669"/>
+<text x="492" y="110" font-size="16" fill="#334155">升级顺序</text>
+
+<text x="40" y="146" font-size="20" font-weight="700" fill="#0F172A">暴露面清单</text>
+
+<rect x="40" y="160" width="1040" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="160" width="6" height="64" fill="#2563EB"/>
+<text x="66" y="200" font-size="17" font-weight="700" fill="#1D4ED8">门 1 · 编辑器登录</text>
+<text x="252" y="200" font-size="16" fill="#C2410C">弱口令、会话劫持</text>
+<text x="470" y="200" font-size="16" fill="#334155">HTTPS、强口令、限来源 IP、SSO</text>
+
+<rect x="40" y="236" width="1040" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="236" width="6" height="64" fill="#2563EB"/>
+<text x="66" y="276" font-size="17" font-weight="700" fill="#1D4ED8">门 2 · Webhook 路径</text>
+<text x="252" y="276" font-size="16" fill="#C2410C">伪造、重放、刷量</text>
+<text x="470" y="276" font-size="16" fill="#334155">鉴权头、签名（用原始请求体）、限流、去重</text>
+
+<rect x="40" y="312" width="1040" height="64" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="312" width="6" height="64" fill="#2563EB"/>
+<text x="66" y="352" font-size="17" font-weight="700" fill="#1D4ED8">门 3 · 公开 API</text>
+<text x="252" y="352" font-size="16" fill="#C2410C">Key 泄露、越权</text>
+<text x="470" y="352" font-size="16" fill="#334155">一用途一把 Key、最小权限、定期轮换</text>
+
+<rect x="40" y="388" width="1040" height="72" rx="10" fill="#FFF7ED" stroke="#EA580C"/>
+<rect x="40" y="388" width="6" height="72" fill="#EA580C"/>
+<text x="66" y="428" font-size="17" font-weight="700" fill="#C2410C">通道 4 · 任意 URL 节点</text>
+<text x="252" y="428" font-size="16" fill="#C2410C">SSRF：让服务端访问内网</text>
+<text x="470" y="428" font-size="16" fill="#334155">出站白名单、禁内网网段、审计出站域名</text>
+<text x="470" y="450" font-size="16" fill="#475569">HTTP / 集成节点默认能到达实例网络能到的任何地址</text>
+
+<text x="40" y="502" font-size="20" font-weight="700" fill="#0F172A">升级前检查单：备份 → 迁移不可逆 → 验证</text>
+
+<path d="M366 618 H390" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+<path d="M716 618 H740" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+
+<rect x="40" y="524" width="326" height="230" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="40" y="524" width="6" height="230" fill="#059669"/>
+<text x="66" y="558" font-size="18" font-weight="700" fill="#047857">步骤 A · 先备份</text>
+<text x="66" y="590" font-size="16" fill="#334155">数据库 dump</text>
+<text x="66" y="616" font-size="16" fill="#334155">加密密钥在手</text>
+<text x="66" y="642" font-size="16" fill="#334155">二进制存储快照</text>
+<text x="66" y="668" font-size="16" fill="#334155">记下当前镜像 tag</text>
+<text x="66" y="702" font-size="16" fill="#C2410C">没有备份就不要开始</text>
+<text x="66" y="730" font-size="16" fill="#475569">回滚要靠它</text>
+
+<rect x="390" y="524" width="326" height="230" rx="12" fill="#FFFFFF" stroke="#EA580C"/>
+<rect x="390" y="524" width="6" height="230" fill="#EA580C"/>
+<text x="416" y="558" font-size="18" font-weight="700" fill="#C2410C">步骤 B · 读变更</text>
+<text x="416" y="590" font-size="16" fill="#334155">发布说明里的破坏性变更</text>
+<text x="416" y="616" font-size="16" fill="#334155">节点 typeVersion 迁移</text>
+<text x="416" y="642" font-size="16" fill="#C2410C">数据库迁移单向不可逆</text>
+<text x="416" y="668" font-size="16" fill="#334155">预发跑三条关键工作流</text>
+<text x="416" y="702" font-size="16" fill="#475569">预发先升，别直接上生产</text>
+<text x="416" y="730" font-size="16" fill="#475569">确认节点参数没有静默失效</text>
+
+<rect x="740" y="524" width="326" height="230" rx="12" fill="#FFFFFF" stroke="#2563EB"/>
+<rect x="740" y="524" width="6" height="230" fill="#2563EB"/>
+<text x="766" y="558" font-size="18" font-weight="700" fill="#1D4ED8">步骤 C · 升级后验</text>
+<text x="766" y="590" font-size="16" fill="#334155">执行成功率</text>
+<text x="766" y="616" font-size="16" fill="#334155">失败类型分布</text>
+<text x="766" y="642" font-size="16" fill="#334155">队列深度</text>
+<text x="766" y="668" font-size="16" fill="#334155">进程内存曲线</text>
+<text x="766" y="702" font-size="16" fill="#C2410C">任一项异常就回滚</text>
+<text x="766" y="730" font-size="16" fill="#475569">不要在生产上边观察边修</text>
+
+<text x="40" y="806" font-size="16" fill="#475569">Mismatching encryption keys 只发生在同一实例内 config 与 env 冲突；跨容器 env 不同不会拒绝启动，只会在读凭据时失败。</text>
+<text x="40" y="832" font-size="16" fill="#C2410C">回滚方案提前定：镜像 tag + 数据库快照 + 二进制快照，三样缺一不可。</text>
+</svg>
