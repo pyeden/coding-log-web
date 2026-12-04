@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="下一个 token 预测与 bigram 概率链的关系：上半场用计数得到三个条件概率并连乘为 0.167，下半场 Transformer 经一次前向得到概率分布、采样出一个 token 并拼回输入，循环重复">
+  <title>下一个 token：bigram 的连乘与 Transformer 的生成循环</title>
+  <desc>上半场把句子概率拆成三个条件概率，分别用词频计数估出 0.333、1.000、0.500，连乘得到 0.167，体现马尔可夫假设只依赖前一个词。下半场给出自回归生成：输入 prompt，Transformer 一次前向输出下一个 token 的概率分布，采样得到 a，再拼回输入末尾，循环直到停止符或长度上限。底部对比两者：目标相同，看的历史长度与概率来源不同。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f2-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+    <marker id="f2-arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#C2410C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">下一个 token：bigram 的连乘，和 Transformer 的生成</text>
+  <text x="48" y="84" font-size="16" fill="#475569">同一个目标——给定前文，估计下一个词的概率；差别在“看多长”和“概率从哪来”。</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#1D4ED8">上半场：bigram 用计数估概率</text>
+
+  <rect x="48" y="140" width="300" height="116" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="170" font-size="18" font-weight="700" fill="#1D4ED8">P(datawhale)</text>
+  <text x="68" y="202" font-size="22" font-weight="700" fill="#0F172A">2 / 6 ≈ 0.333</text>
+  <text x="68" y="228" font-size="16" fill="#334155">datawhale 出现 2 次，</text>
+  <text x="68" y="248" font-size="16" fill="#334155">语料共 6 个词。</text>
+  <line x1="348" y1="198" x2="384" y2="198" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="388" y="140" width="300" height="116" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="408" y="170" font-size="18" font-weight="700" fill="#1D4ED8">P(agent | datawhale)</text>
+  <text x="408" y="202" font-size="22" font-weight="700" fill="#0F172A">2 / 2 = 1.000</text>
+  <text x="408" y="228" font-size="16" fill="#334155">词对出现 2 次，</text>
+  <text x="408" y="248" font-size="16" fill="#334155">前一个词出现 2 次。</text>
+  <line x1="688" y1="198" x2="724" y2="198" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="728" y="140" width="320" height="116" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="748" y="170" font-size="18" font-weight="700" fill="#1D4ED8">P(learns | agent)</text>
+  <text x="748" y="202" font-size="22" font-weight="700" fill="#0F172A">1 / 2 = 0.500</text>
+  <text x="748" y="228" font-size="16" fill="#334155">词对出现 1 次，</text>
+  <text x="748" y="248" font-size="16" fill="#334155">前一个词出现 2 次。</text>
+
+  <rect x="48" y="272" width="1000" height="48" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="304" font-size="20" font-weight="700" fill="#1D4ED8">P(句子) ≈ 0.333 × 1.000 × 0.500 = 0.167</text>
+  <text x="1032" y="304" font-size="16" fill="#475569" text-anchor="end">马尔可夫假设：每步只看前一个词</text>
+
+  <text x="48" y="364" font-size="20" font-weight="700" fill="#C2410C">下半场：Transformer 把“查表”换成“算”</text>
+  <text x="48" y="390" font-size="16" fill="#475569">条件概率不再数次数，而由注意力 + 前馈网络从上下文算出。</text>
+
+  <rect x="48" y="414" width="210" height="86" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="440" font-size="16" fill="#475569">输入（prompt）</text>
+  <text x="68" y="470" font-size="18" font-weight="700" fill="#1D4ED8">Datawhale Agent is</text>
+  <line x1="258" y1="457" x2="296" y2="457" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="300" y="414" width="180" height="86" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="444" font-size="18" font-weight="700" fill="#334155">Transformer</text>
+  <text x="320" y="470" font-size="16" fill="#475569">一次前向</text>
+  <line x1="480" y1="457" x2="518" y2="457" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="522" y="402" width="300" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="542" y="428" font-size="16" font-weight="700" fill="#334155">下一个 token 的概率（示意）</text>
+  <text x="542" y="458" font-size="16" fill="#334155">a</text>
+  <rect x="626" y="446" width="126" height="16" rx="3" fill="#EA580C"/>
+  <text x="760" y="458" font-size="16" fill="#334155">0.42</text>
+  <text x="542" y="486" font-size="16" fill="#334155">the</text>
+  <rect x="626" y="474" width="54" height="16" rx="3" fill="#2563EB"/>
+  <text x="688" y="486" font-size="16" fill="#334155">0.18</text>
+  <text x="542" y="514" font-size="16" fill="#334155">an</text>
+  <rect x="626" y="502" width="33" height="16" rx="3" fill="#2563EB"/>
+  <text x="667" y="514" font-size="16" fill="#334155">0.11</text>
+  <text x="542" y="542" font-size="16" fill="#334155">very</text>
+  <rect x="626" y="530" width="21" height="16" rx="3" fill="#2563EB"/>
+  <text x="655" y="542" font-size="16" fill="#334155">0.07</text>
+  <text x="542" y="566" font-size="16" fill="#C2410C">温度 / Top-k / Top-p</text>
+  <text x="542" y="586" font-size="16" fill="#C2410C">都在这一步改写分布</text>
+  <line x1="822" y1="490" x2="856" y2="490" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="860" y="414" width="188" height="86" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="880" y="444" font-size="18" font-weight="700" fill="#C2410C">采样</text>
+  <text x="880" y="470" font-size="16" fill="#7C2D12">抽一个：a</text>
+  <line x1="954" y1="500" x2="954" y2="530" stroke="#C2410C" stroke-width="2" marker-end="url(#f2-arrow-orange)"/>
+
+  <rect x="860" y="532" width="188" height="70" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="880" y="560" font-size="17" font-weight="700" fill="#047857">拼回输入末尾</text>
+  <text x="880" y="586" font-size="16" fill="#065F46">… Agent is a</text>
+
+  <path d="M954,602 V622 H153 V504" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <text x="560" y="612" font-size="16" fill="#475569" text-anchor="middle">重复：直到停止符或长度上限</text>
+
+  <rect x="48" y="656" width="1000" height="84" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="686" font-size="18" font-weight="700" fill="#0F172A">bigram 看 1 个词、查表估概率；Transformer 看整个上下文、用参数算概率。</text>
+  <text x="68" y="714" font-size="16" fill="#475569">两者都在做条件概率连乘：一个把历史截到 1 个词，一个把历史压进注意力。</text>
+
+  <rect x="48" y="760" width="12" height="12" fill="#2563EB"/>
+  <text x="68" y="772" font-size="16" fill="#475569">概率 / 分布</text>
+  <rect x="248" y="760" width="12" height="12" fill="#EA580C"/>
+  <text x="268" y="772" font-size="16" fill="#475569">采样 / 注意力</text>
+  <rect x="468" y="760" width="12" height="12" fill="#059669"/>
+  <text x="488" y="772" font-size="16" fill="#475569">生成结果</text>
+  <rect x="668" y="760" width="12" height="12" fill="#475569"/>
+  <text x="688" y="772" font-size="16" fill="#475569">模型计算</text>
+</svg>

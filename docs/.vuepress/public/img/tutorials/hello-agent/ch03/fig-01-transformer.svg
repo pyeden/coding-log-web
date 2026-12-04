@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="Transformer 结构示意图：输入文本经分词、词嵌入与位置编码进入编码器堆叠，编码器的多头自注意力与编码器输出送入解码器，解码器经掩码自注意力、交叉注意力和前馈网络后，由线性层与 Softmax 输出下一个 token 的概率分布">
+  <title>Transformer 结构：从文本到下一个 token 的概率分布</title>
+  <desc>中间主链自上而下：输入文本、分词 Tokenizer、词嵌入加位置编码、编码器层堆叠、解码器层堆叠、线性层、Softmax 概率分布。编码器层内是多头自注意力与前馈网络，解码器层内是掩码多头自注意力、交叉注意力与前馈网络。橙色标出三处注意力，绿色标出输出分布。左栏解释文本如何变成数字、编码器与解码器各自做什么；右栏解释注意力在哪一层、层数 N 的含义与图例。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f1-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+    <marker id="f1-arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#C2410C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">Transformer：一条从文本到概率分布的流水线</text>
+  <text x="48" y="84" font-size="16" fill="#475569">编码器负责理解整句，解码器负责逐 token 生成；橙色是注意力子层，绿色是输出。</text>
+
+  <rect x="380" y="112" width="400" height="58" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="142" font-size="18" font-weight="700" fill="#1D4ED8">输入文本</text>
+  <text x="400" y="164" font-size="16" fill="#334155">Datawhale Agent is</text>
+  <line x1="580" y1="170" x2="580" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="190" width="400" height="58" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="220" font-size="18" font-weight="700" fill="#1D4ED8">分词 Tokenizer</text>
+  <text x="400" y="242" font-size="16" fill="#334155">文本 → token 序列，每个 token 一个 ID</text>
+  <line x1="580" y1="248" x2="580" y2="266" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="268" width="400" height="66" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="400" y="296" font-size="18" font-weight="700" fill="#1D4ED8">词嵌入 + 位置编码</text>
+  <text x="400" y="320" font-size="16" fill="#334155">token ID → 向量，并加上位置信息</text>
+  <line x1="580" y1="334" x2="580" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="354" width="400" height="142" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="396" y="378" font-size="18" font-weight="700" fill="#334155">编码器层 ×N（每层都含注意力）</text>
+  <rect x="396" y="386" width="368" height="42" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+  <text x="412" y="412" font-size="17" font-weight="700" fill="#C2410C">① 多头自注意力（双向看整句）</text>
+  <text x="748" y="412" font-size="16" fill="#9A3412" text-anchor="end">Q K V</text>
+  <rect x="396" y="436" width="368" height="42" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="412" y="462" font-size="17" fill="#1D4ED8">前馈网络 FFN + 残差 / LayerNorm</text>
+  <line x1="580" y1="496" x2="580" y2="516" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="518" width="400" height="184" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="396" y="542" font-size="18" font-weight="700" fill="#334155">解码器层 ×N（掩码 + 交叉注意力）</text>
+  <rect x="396" y="550" width="368" height="40" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+  <text x="412" y="576" font-size="17" font-weight="700" fill="#C2410C">② 掩码多头自注意力（只看前文）</text>
+  <line x1="580" y1="590" x2="580" y2="598" stroke="#C2410C" stroke-width="2" marker-end="url(#f1-arrow-orange)"/>
+  <rect x="396" y="598" width="368" height="40" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+  <text x="412" y="624" font-size="17" font-weight="700" fill="#C2410C">③ 交叉注意力：解码器查编码器</text>
+  <line x1="580" y1="638" x2="580" y2="646" stroke="#C2410C" stroke-width="2" marker-end="url(#f1-arrow-orange)"/>
+  <rect x="396" y="646" width="368" height="40" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="412" y="672" font-size="17" fill="#1D4ED8">前馈网络 FFN + 残差 / LayerNorm</text>
+  <path d="M780,465 H790 V618 H768" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f1-arrow-orange)"/>
+  <line x1="580" y1="702" x2="580" y2="720" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="722" width="400" height="44" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="750" font-size="17" fill="#334155">线性层 Linear：映射到词表大小</text>
+  <line x1="580" y1="766" x2="580" y2="784" stroke="#475569" stroke-width="2" marker-end="url(#f1-arrow)"/>
+
+  <rect x="380" y="786" width="400" height="48" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="3"/>
+  <text x="400" y="815" font-size="17" font-weight="700" fill="#047857">Softmax → 下一个 token 的概率分布</text>
+
+  <rect x="48" y="112" width="300" height="160" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="140" font-size="18" font-weight="700" fill="#1D4ED8">文本先变成数字</text>
+  <text x="68" y="168" font-size="16" fill="#334155">分词：切成 token，并映射成 ID。</text>
+  <text x="68" y="192" font-size="16" fill="#334155">词嵌入：ID → 向量。</text>
+  <text x="68" y="216" font-size="16" fill="#334155">位置编码：补上先后顺序。</text>
+  <text x="68" y="244" font-size="16" fill="#475569">没有位置编码，词序对模型等价。</text>
+  <line x1="348" y1="219" x2="380" y2="219" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="348" y1="301" x2="380" y2="301" stroke="#CBD5E1" stroke-width="2"/>
+
+  <rect x="48" y="354" width="300" height="142" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="382" font-size="18" font-weight="700" fill="#1D4ED8">编码器：理解整句</text>
+  <text x="68" y="412" font-size="16" fill="#334155">每个位置都能看前后文，</text>
+  <text x="68" y="436" font-size="16" fill="#334155">把整句压成上下文向量。</text>
+  <text x="68" y="460" font-size="16" fill="#C2410C">注意力就在这里工作。</text>
+  <line x1="348" y1="420" x2="380" y2="420" stroke="#CBD5E1" stroke-width="2"/>
+
+  <rect x="48" y="518" width="300" height="184" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="546" font-size="18" font-weight="700" fill="#1D4ED8">解码器：逐 token 生成</text>
+  <text x="68" y="576" font-size="16" fill="#334155">只能看已经生成的前文，</text>
+  <text x="68" y="600" font-size="16" fill="#334155">所以要用掩码挡住右边。</text>
+  <text x="68" y="624" font-size="16" fill="#334155">每生成一个，就拼回输入，</text>
+  <text x="68" y="648" font-size="16" fill="#334155">再算下一个。</text>
+  <text x="68" y="672" font-size="16" fill="#C2410C">这就是自回归。</text>
+
+  <rect x="48" y="722" width="300" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="68" y="750" font-size="18" font-weight="700" fill="#047857">输出不是一句话</text>
+  <text x="68" y="780" font-size="16" fill="#334155">线性层把向量映射到词表大小，</text>
+  <text x="68" y="804" font-size="16" fill="#334155">Softmax 给出每个 token 的概率。</text>
+  <text x="68" y="828" font-size="16" fill="#475569">采样才决定具体是哪个词。</text>
+
+  <rect x="808" y="354" width="288" height="142" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="828" y="382" font-size="20" font-weight="700" fill="#C2410C">注意力在哪一层？</text>
+  <text x="828" y="412" font-size="16" fill="#7C2D12">① 编码器：自注意力（双向）</text>
+  <text x="828" y="438" font-size="16" fill="#7C2D12">② 解码器：掩码自注意力</text>
+  <text x="828" y="464" font-size="16" fill="#7C2D12">③ 解码器：交叉注意力</text>
+  <text x="828" y="488" font-size="16" fill="#9A3412">K/V 来自编码器（左侧虚线）</text>
+
+  <rect x="808" y="518" width="288" height="184" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="828" y="546" font-size="18" font-weight="700" fill="#334155">×N 是什么意思？</text>
+  <text x="828" y="576" font-size="16" fill="#334155">同一套层重复堆叠 N 次。</text>
+  <text x="828" y="602" font-size="16" fill="#334155">N 是层数，不是全部参数量。</text>
+  <text x="828" y="628" font-size="16" fill="#334155">堆得越深，抽象层级越高，</text>
+  <text x="828" y="654" font-size="16" fill="#334155">但训练也越难。</text>
+  <text x="828" y="680" font-size="16" fill="#475569">具体层数以你使用的模型为准。</text>
+
+  <rect x="808" y="752" width="288" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="828" y="778" font-size="17" font-weight="700" fill="#0F172A">图例</text>
+  <rect x="828" y="790" width="12" height="12" fill="#2563EB"/>
+  <text x="848" y="802" font-size="16" fill="#334155">蓝：表示与计算</text>
+  <rect x="968" y="790" width="12" height="12" fill="#EA580C"/>
+  <text x="988" y="802" font-size="16" fill="#334155">橙：注意力</text>
+  <rect x="828" y="814" width="12" height="12" fill="#059669"/>
+  <text x="848" y="826" font-size="16" fill="#334155">绿：输出分布</text>
+</svg>
