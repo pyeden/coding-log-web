@@ -56,7 +56,7 @@
 
   <text x="560" y="404" font-size="16" fill="#475569" text-anchor="middle">第 k 轮</text>
 
-  <text x="560" y="584" font-size="16" fill="#475569" text-anchor="middle">Memory 记录每轮 execution / reflection，get_trajectory() 把它们拼进反思提示词。</text>
+  <text x="560" y="588" font-size="16" fill="#475569" text-anchor="middle">Memory 记录每轮 execution / reflection，get_trajectory() 把它们拼进反思提示词。</text>
 
   <rect x="80" y="600" width="960" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="104" y="632" font-size="22" font-weight="700" fill="#C2410C">什么时候停？两个终止条件</text>

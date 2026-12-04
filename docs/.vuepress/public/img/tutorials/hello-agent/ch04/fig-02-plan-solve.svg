@@ -65,7 +65,7 @@
 
   <line x1="694" y1="509" x2="738" y2="509" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
 
-  <rect x="744" y="454" width="296" height="110" rx="8" fill="#059669" stroke="#047857" stroke-width="2"/>
+  <rect x="744" y="454" width="296" height="110" rx="8" fill="#047857" stroke="#065F46" stroke-width="2"/>
   <text x="760" y="480" font-size="16" fill="#D1FAE5">i = n 时</text>
   <text x="760" y="508" font-size="22" font-weight="700" fill="#FFFFFF">输出最终答案 s_n</text>
   <text x="760" y="536" font-size="18" fill="#FFFFFF">70 个苹果</text>
