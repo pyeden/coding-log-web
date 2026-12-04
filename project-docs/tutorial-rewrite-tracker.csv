@@ -5,7 +5,7 @@
 4,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/03.第三章_大语言模型基础.md,/pages/4f7015/,第三章 大语言模型基础,6,18219,已上线,pm,fb6835d,2026-12-04-tutorial-hello-agent-ch03-fb6835d,2026-12-04,QA FAIL #4：小结/习题/参考文献被排版规范化+2处措辞→逐字恢复 5272811；分隔线恢复 fb6835d；UI run失败由PM几何实测代替
 5,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/04.第四章_智能体经典范式构建.md,/pages/7e2924/,第四章 智能体经典范式构建,4,16742,已上线,pm,d39885f,2026-12-04-tutorial-hello-agent-ch04-d39885f,2026-12-04,QA 9/9 PASS；小结/习题/参考文献文字逐字；原书4-4.png加滚动包裹（已批准例外）；3处反引号改code d39885f
 6,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/05.第五章_基于低代码平台的智能体搭建.md,/pages/ff17bf/,第五章 基于低代码平台的智能体搭建,51,18631,已上线,pm,a7fd8d1,2026-12-04-tutorial-hello-agent-ch05-a7fd8d1,2026-12-04,QA FAIL：Coze Studio可自建、n8n可多触发器、图2智能体位置、Q5口径；91b5df5+66bb24c+a7fd8d1 修完；46张截图包lg-figure保原尺寸
-7,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/06.第六章_框架开发实践.md,/pages/c76af6/,第六章 框架开发实践,4,20547,视觉复核中,ui,92f74d1,,,三步分段写完（A/B1/B2）；三节字节True；表6.1/图6.1原截图由新图1/2承接（版本说明已记）
+7,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/06.第六章_框架开发实践.md,/pages/c76af6/,第六章 框架开发实践,4,20547,待验证,qa,92f74d1,,,三步分段写完（A/B1/B2）；三节字节True；表6.1/图6.1原截图由新图1/2承接（版本说明已记）
 8,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/07.第七章_构建你的Agent框架.md,/pages/cc56cb/,第七章 构建你的Agent框架,3,16909,已图文,,,,,
 9,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/08.第八章_记忆与检索.md,/pages/95b7a4/,第八章 记忆与检索,11,16708,已图文,,,,,
 10,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/09.第九章_上下文工程.md,/pages/590e41/,第九章 上下文工程,3,18328,已图文,,,,,
