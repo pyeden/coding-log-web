@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="AutoGen 团队群聊与 CAMEL 两角色对话的结构差别：左侧 AutoGen 由产品经理、工程师、代码审查员、用户代理四个角色按顺序轮流发言，共享同一份对话历史，用户代理最后发出 TERMINATE 结束；右侧 CAMEL 只设定 AI User 与 AI Assistant 两个角色和一个共同目标，由初始提示锁定角色与规则，两个角色多轮互相追问，不需要人逐步编排">
+  <title>AutoGen 团队群聊 vs CAMEL 两角色对话</title>
+  <desc>左侧是四人群聊：参与者顺序决定发言顺序，消息进入共享对话历史并对全员可见，UserProxy 不调用大模型，负责执行、验收并发出 TERMINATE。右侧是双人对话：任务目标与初始提示各设定一次，AI User 提要求给结构，AI Assistant 交内容并请求补充，轮次由模型自己推进。底部说明前者编排「谁说话」，后者编排「谁扮演谁」。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">团队群聊，还是两人对话</text>
+  <text x="48" y="88" font-size="16" fill="#475569">AutoGen 编排「一支队伍怎么轮流说」，CAMEL 编排「两个角色怎么互相追问」。</text>
+
+  <rect x="56" y="118" width="492" height="548" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-size="22" font-weight="700" fill="#1D4ED8">AutoGen：团队群聊</text>
+  <text x="80" y="184" font-size="16" fill="#2563EB">RoundRobinGroupChat 按顺序轮流发言</text>
+
+  <rect x="80" y="208" width="104" height="336" rx="10" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="132" y="330" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">共享</text>
+  <text x="132" y="358" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">对话</text>
+  <text x="132" y="386" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">历史</text>
+  <text x="132" y="432" font-size="16" fill="#2563EB" text-anchor="middle">全员</text>
+  <text x="132" y="458" font-size="16" fill="#2563EB" text-anchor="middle">可见</text>
+
+  <rect x="212" y="208" width="232" height="60" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="232" cy="238" r="12" fill="#2563EB"/>
+  <text x="232" y="243" font-size="16" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="252" y="234" font-size="17" font-weight="700" fill="#1D4ED8">ProductManager</text>
+  <text x="252" y="257" font-size="16" fill="#334155">产品经理</text>
+
+  <line x1="328" y1="268" x2="328" y2="296" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="212" y="304" width="232" height="60" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="232" cy="334" r="12" fill="#2563EB"/>
+  <text x="232" y="339" font-size="16" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="252" y="330" font-size="17" font-weight="700" fill="#1D4ED8">Engineer</text>
+  <text x="252" y="353" font-size="16" fill="#334155">工程师</text>
+
+  <line x1="328" y1="364" x2="328" y2="392" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="212" y="400" width="232" height="60" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="232" cy="430" r="12" fill="#2563EB"/>
+  <text x="232" y="435" font-size="16" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="252" y="426" font-size="17" font-weight="700" fill="#1D4ED8">CodeReviewer</text>
+  <text x="252" y="449" font-size="16" fill="#334155">代码审查员</text>
+
+  <line x1="328" y1="460" x2="328" y2="488" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="212" y="496" width="232" height="60" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="232" cy="526" r="12" fill="#2563EB"/>
+  <text x="232" y="531" font-size="16" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="252" y="522" font-size="17" font-weight="700" fill="#1D4ED8">UserProxy</text>
+  <text x="252" y="545" font-size="16" fill="#334155">用户代理</text>
+
+  <path d="M 444 526 H 508 V 238 H 450" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrBlue)"/>
+  <text x="212" y="584" font-size="16" fill="#1D4ED8">顺序：1 → 2 → 3 → 4 → 回到 1</text>
+
+  <text x="80" y="616" font-size="16" fill="#334155">UserProxy 不调用大模型：执行代码、验收结果，</text>
+  <text x="80" y="642" font-size="16" fill="#334155">最后由它发出 TERMINATE。</text>
+
+  <rect x="572" y="118" width="492" height="548" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="596" y="156" font-size="22" font-weight="700" fill="#C2410C">CAMEL：两角色对话</text>
+  <text x="596" y="184" font-size="16" fill="#EA580C">只定义两个角色和一个共同目标</text>
+
+  <rect x="596" y="204" width="444" height="60" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="616" y="228" font-size="17" font-weight="700" fill="#C2410C">共同目标（人设定一次）</text>
+  <text x="616" y="252" font-size="16" fill="#334155">例：合写一本 AI 科普电子书</text>
+
+  <rect x="596" y="280" width="444" height="76" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="616" y="306" font-size="17" font-weight="700" fill="#C2410C">初始提示 Inception Prompting</text>
+  <text x="616" y="332" font-size="16" fill="#334155">锁定角色、任务与规则，之后不再人工编排</text>
+
+  <path d="M 688 356 V 380" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+  <path d="M 944 356 V 380" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+
+  <rect x="596" y="384" width="184" height="104" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="688" y="416" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">AI User</text>
+  <text x="688" y="444" font-size="16" fill="#334155" text-anchor="middle">提要求、给结构</text>
+  <text x="688" y="470" font-size="16" fill="#334155" text-anchor="middle">任务发起者</text>
+
+  <rect x="852" y="384" width="184" height="104" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="944" y="416" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">AI Assistant</text>
+  <text x="944" y="444" font-size="16" fill="#334155" text-anchor="middle">交内容、求补充</text>
+  <text x="944" y="470" font-size="16" fill="#334155" text-anchor="middle">专业输出者</text>
+
+  <line x1="788" y1="420" x2="844" y2="420" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+  <text x="790" y="412" font-size="16" fill="#C2410C">提要求</text>
+  <line x1="844" y1="456" x2="792" y2="456" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+  <text x="790" y="478" font-size="16" fill="#C2410C">交内容</text>
+
+  <path d="M 944 490 C 944 544 688 544 688 490" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arrOrange)"/>
+  <text x="724" y="564" font-size="16" fill="#C2410C" text-anchor="middle">多轮自主对话，由模型自己推进</text>
+
+  <text x="596" y="616" font-size="16" fill="#334155">角色与目标定好后，轮次不写死在代码里；</text>
+  <text x="596" y="642" font-size="16" fill="#334155">需要停时靠对话约定或轮次上限。</text>
+
+  <rect x="56" y="672" width="1008" height="112" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="80" y="700" font-size="17" font-weight="700" fill="#0F172A">结构差别的一句话</text>
+  <text x="80" y="724" font-size="16" fill="#334155">AutoGen：参与者列表就是流程，发言顺序写在代码里，靠 TERMINATE 收尾。</text>
+  <text x="80" y="746" font-size="16" fill="#334155">CAMEL：只给两个角色一个目标，对话怎么走由模型在轮次中自己决定。</text>
+
+  <rect x="80" y="758" width="14" height="14" rx="3" fill="#2563EB"/>
+  <text x="102" y="771" font-size="16" fill="#334155">AutoGen 群聊结构</text>
+  <rect x="262" y="758" width="14" height="14" rx="3" fill="#EA580C"/>
+  <text x="284" y="771" font-size="16" fill="#334155">CAMEL 双角色结构</text>
+
+  <text x="80" y="802" font-size="16" fill="#475569">两者都不是工作流引擎：一个编排「谁说话」，一个编排「谁扮演谁」。</text>
+</svg>

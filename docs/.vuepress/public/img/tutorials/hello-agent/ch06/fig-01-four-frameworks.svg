@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="四个智能体框架的定位矩阵：AutoGen 是以对话驱动协作的多智能体框架，抽象为角色智能体加群聊，用 RoundRobinGroupChat 按顺序轮流发言，适合流程相对固定的团队协作；AgentScope 是面向多智能体应用的开发平台，强调易用与工程化，抽象为消息传递与分布式部署，适合大规模需运维的系统；CAMEL 用角色扮演驱动双智能体协作，抽象为两个角色加初始提示，适合低成本生成对话式内容；LangGraph 把执行流程建模为图，抽象为状态、节点与边，支持循环与条件分支，适合需要可控状态的工作流">
+  <title>四个框架：同一件事的四种抽象</title>
+  <desc>四行四列矩阵，行是 AutoGen、AgentScope、CAMEL、LangGraph，列是定位、抽象层级、典型用法、适合场景。AutoGen 把协作写成群聊发言顺序，AgentScope 把工程能力做成平台，CAMEL 只定义两个角色与一个目标，LangGraph 把流程画成可循环的图。底部说明四者不是替代关系，选型先看流程形状。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">四个框架，四种抽象</text>
+  <text x="48" y="88" font-size="16" fill="#475569">同样是多智能体：有人管「谁来说」，有人管「怎么通信」，有人管「流程怎么流转」。</text>
+
+  <rect x="80" y="132" width="960" height="52" fill="#F1F5F9"/>
+  <text x="98" y="164" font-size="17" font-weight="700" fill="#0F172A">框架</text>
+  <text x="268" y="164" font-size="17" font-weight="700" fill="#0F172A">定位</text>
+  <text x="478" y="164" font-size="17" font-weight="700" fill="#0F172A">抽象层级</text>
+  <text x="668" y="164" font-size="17" font-weight="700" fill="#0F172A">典型用法</text>
+  <text x="888" y="164" font-size="17" font-weight="700" fill="#0F172A">适合场景</text>
+
+  <rect x="80" y="184" width="170" height="148" fill="#EFF6FF"/>
+  <text x="98" y="222" font-size="20" font-weight="700" fill="#1D4ED8">AutoGen</text>
+  <text x="98" y="252" font-size="16" fill="#2563EB">微软</text>
+  <text x="98" y="278" font-size="16" fill="#2563EB">对话驱动协作</text>
+
+  <text x="268" y="218" font-size="16" fill="#334155">对话驱动的</text>
+  <text x="268" y="244" font-size="16" fill="#334155">多智能体协作</text>
+
+  <text x="478" y="218" font-size="16" fill="#334155">角色智能体 +</text>
+  <text x="478" y="244" font-size="16" fill="#334155">群聊（Team）</text>
+
+  <text x="668" y="218" font-size="16" fill="#334155">RoundRobinGroupChat</text>
+  <text x="668" y="244" font-size="16" fill="#334155">按顺序轮流发言</text>
+  <text x="668" y="270" font-size="16" fill="#334155">TERMINATE 终止</text>
+
+  <text x="888" y="218" font-size="16" fill="#334155">流程相对固定的</text>
+  <text x="888" y="244" font-size="16" fill="#334155">团队协作，如软件</text>
+  <text x="888" y="270" font-size="16" fill="#334155">开发流水线</text>
+
+  <line x1="80" y1="332" x2="1040" y2="332" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="80" y="332" width="170" height="148" fill="#ECFDF5"/>
+  <text x="98" y="370" font-size="20" font-weight="700" fill="#047857">AgentScope</text>
+  <text x="98" y="400" font-size="16" fill="#059669">阿里</text>
+  <text x="98" y="426" font-size="16" fill="#059669">工程化平台</text>
+
+  <text x="268" y="366" font-size="16" fill="#334155">面向多智能体的</text>
+  <text x="268" y="392" font-size="16" fill="#334155">开发平台</text>
+  <text x="268" y="418" font-size="16" fill="#334155">强调易用与工程化</text>
+
+  <text x="478" y="366" font-size="16" fill="#334155">消息传递 +</text>
+  <text x="478" y="392" font-size="16" fill="#334155">分布式部署</text>
+
+  <text x="668" y="366" font-size="16" fill="#334155">定义智能体与</text>
+  <text x="668" y="392" font-size="16" fill="#334155">通信网络，管理</text>
+  <text x="668" y="418" font-size="16" fill="#334155">应用生命周期</text>
+
+  <text x="888" y="366" font-size="16" fill="#334155">大规模、需运维</text>
+  <text x="888" y="392" font-size="16" fill="#334155">的多智能体系统</text>
+
+  <line x1="80" y1="480" x2="1040" y2="480" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="80" y="480" width="170" height="148" fill="#FFF7ED"/>
+  <text x="98" y="518" font-size="20" font-weight="700" fill="#C2410C">CAMEL</text>
+  <text x="98" y="548" font-size="16" fill="#EA580C">角色扮演</text>
+  <text x="98" y="574" font-size="16" fill="#EA580C">双人协作</text>
+
+  <text x="268" y="514" font-size="16" fill="#334155">角色扮演驱动的</text>
+  <text x="268" y="540" font-size="16" fill="#334155">双智能体协作</text>
+
+  <text x="478" y="514" font-size="16" fill="#334155">两个角色 +</text>
+  <text x="478" y="540" font-size="16" fill="#334155">初始提示</text>
+
+  <text x="668" y="514" font-size="16" fill="#334155">AI User 与</text>
+  <text x="668" y="540" font-size="16" fill="#334155">AI Assistant</text>
+  <text x="668" y="566" font-size="16" fill="#334155">自主多轮对话</text>
+
+  <text x="888" y="514" font-size="16" fill="#334155">低成本生成对话</text>
+  <text x="888" y="540" font-size="16" fill="#334155">式内容：写作、</text>
+  <text x="888" y="566" font-size="16" fill="#334155">科普电子书</text>
+
+  <line x1="80" y1="628" x2="1040" y2="628" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="80" y="628" width="170" height="148" fill="#F8FAFC"/>
+  <text x="98" y="666" font-size="20" font-weight="700" fill="#334155">LangGraph</text>
+  <text x="98" y="696" font-size="16" fill="#475569">LangChain 生态</text>
+  <text x="98" y="722" font-size="16" fill="#475569">图编排</text>
+
+  <text x="268" y="662" font-size="16" fill="#334155">把执行流程</text>
+  <text x="268" y="688" font-size="16" fill="#334155">建模为图</text>
+
+  <text x="478" y="662" font-size="16" fill="#334155">State + Node</text>
+  <text x="478" y="688" font-size="16" fill="#334155">+ Edge 条件边</text>
+
+  <text x="668" y="662" font-size="16" fill="#334155">建图、连边、编译</text>
+  <text x="668" y="688" font-size="16" fill="#334155">后运行，支持循环</text>
+  <text x="668" y="714" font-size="16" fill="#334155">与条件分支</text>
+
+  <text x="888" y="662" font-size="16" fill="#334155">需要分支、循环、</text>
+  <text x="888" y="688" font-size="16" fill="#334155">可控状态的工作流</text>
+
+  <line x1="80" y1="776" x2="1040" y2="776" stroke="#CBD5E1" stroke-width="2"/>
+
+  <rect x="80" y="794" width="16" height="16" rx="4" fill="#2563EB"/>
+  <text x="104" y="808" font-size="16" fill="#334155">对话协作</text>
+  <rect x="206" y="794" width="16" height="16" rx="4" fill="#059669"/>
+  <text x="230" y="808" font-size="16" fill="#334155">工程化</text>
+  <rect x="330" y="794" width="16" height="16" rx="4" fill="#EA580C"/>
+  <text x="354" y="808" font-size="16" fill="#334155">角色扮演</text>
+  <rect x="470" y="794" width="16" height="16" rx="4" fill="#475569"/>
+  <text x="494" y="808" font-size="16" fill="#334155">图编排</text>
+  <text x="590" y="808" font-size="16" fill="#475569">四者是不同抽象层，不是替代关系。</text>
+
+  <text x="80" y="838" font-size="16" fill="#475569">选型先看流程形状：顺序固定选 AutoGen，两角色共创选 CAMEL，要分支与循环选 LangGraph。</text>
+</svg>
