@@ -95,7 +95,7 @@
   <text x="582" y="718" font-size="16" fill="#1D4ED8" text-anchor="middle">扣子商店</text>
   <rect x="652" y="696" width="76" height="32" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="690" y="718" font-size="16" fill="#1D4ED8" text-anchor="middle">API</text>
-  <text x="748" y="718" font-size="16" fill="#475569">发布后仍可回到资源库改提示词</text>
+  <text x="748" y="718" font-size="16" fill="#475569">发布后回项目空间改提示词与配置</text>
 
   <rect x="80" y="776" width="18" height="18" rx="4" fill="#2563EB"/>
   <text x="106" y="791" font-size="16" fill="#334155">工作流节点</text>
