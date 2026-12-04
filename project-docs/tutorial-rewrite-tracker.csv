@@ -3,7 +3,7 @@
 2,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/01.第一章_初识智能体.md,/pages/799d9c/,第一章 初识智能体,8,13947,已上线,pm,292d1a0,2026-12-03-tutorial-hello-agent-ch01-cbdf6ee,2026-12-03,QA 9/9 PASS；闭环/对比/协作图；原代码逐字保留、习题与参考文献在
 3,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/02.第二章_智能体发展史.md,/pages/f76590/,第二章 智能体发展史,12,14137,已上线,pm,c6b0f19,2026-12-03-tutorial-hello-agent-ch02-c6b0f19,2026-12-03,QA FAIL #2/#3/#8：三堵墙vs四项、时间轴倒序、代码块含>>>；3fc6b5e修后PASS；小结编号恢复 c6b0f19
 4,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/03.第三章_大语言模型基础.md,/pages/4f7015/,第三章 大语言模型基础,6,18219,已上线,pm,fb6835d,2026-12-04-tutorial-hello-agent-ch03-fb6835d,2026-12-04,QA FAIL #4：小结/习题/参考文献被排版规范化+2处措辞→逐字恢复 5272811；分隔线恢复 fb6835d；UI run失败由PM几何实测代替
-5,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/04.第四章_智能体经典范式构建.md,/pages/7e2924/,第四章 智能体经典范式构建,4,16742,开发中,coder,,,,
+5,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/04.第四章_智能体经典范式构建.md,/pages/7e2924/,第四章 智能体经典范式构建,4,16742,视觉复核中,ui,1df6741,,,小结/习题/参考文献字节一致；原书 4-4.png 加 lg-figure-scroll+width/height 以保窄屏可读（已批准例外）
 6,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/05.第五章_基于低代码平台的智能体搭建.md,/pages/ff17bf/,第五章 基于低代码平台的智能体搭建,51,18631,已图文,,,,,
 7,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/06.第六章_框架开发实践.md,/pages/c76af6/,第六章 框架开发实践,4,20547,已图文,,,,,
 8,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/07.第七章_构建你的Agent框架.md,/pages/cc56cb/,第七章 构建你的Agent框架,3,16909,已图文,,,,,
