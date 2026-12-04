@@ -12,7 +12,7 @@
   <rect width="1120" height="820" fill="#FFFFFF"/>
 
   <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">Coze：工作流是零件，智能体是成品</text>
-  <text x="48" y="88" font-size="16" fill="#475569">工作流负责「怎么算」，智能体负责「怎么答」；两者都放在资源库里迭代，调通之后再发布。</text>
+  <text x="48" y="88" font-size="16" fill="#475569">工作流放在资源库，智能体放在项目空间；先单独调通工作流，再挂进智能体发布。</text>
 
   <rect x="80" y="116" width="620" height="520" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
   <text x="104" y="148" font-size="18" font-weight="700" fill="#0F172A">① 工作流画布（资源库 → 工作流）</text>
@@ -60,7 +60,7 @@
   <text x="126" y="586" font-size="18" font-weight="700" fill="#047857">结束节点：输出 Markdown 简报</text>
 
   <rect x="724" y="116" width="316" height="520" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="748" y="148" font-size="18" font-weight="700" fill="#C2410C">② 智能体配置（成品）</text>
+  <text x="748" y="148" font-size="18" font-weight="700" fill="#C2410C">② 智能体（项目空间）</text>
 
   <rect x="748" y="166" width="268" height="48" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
   <text x="768" y="196" font-size="16" fill="#334155">人设与回复逻辑（提示词）</text>
