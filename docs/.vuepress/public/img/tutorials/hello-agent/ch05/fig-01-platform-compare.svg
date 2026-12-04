@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="Coze、Dify、n8n 三平台定位对比：Coze 是零代码 Agent 构建平台，面向产品经理与入门创作者，画布式拖拽编排，付费版可导出 zip；Dify 是开源 LLM 应用开发与运营平台，面向开发者与企业团队，工作流加问题分类器编排，编排文件为 JSON；n8n 是通用工作流自动化工具，AI 只是其中一个节点，面向需要深度集成的团队，工作流导出为 JSON">
+  <title>Coze、Dify、n8n 的定位、编排方式与选择边界</title>
+  <desc>三列对比。Coze 强在零代码与多渠道分发，但配置只能在平台内导入导出，且原文指出其不支持 MCP。Dify 强在 LLM 应用的全栈能力，包括 RAG、多智能体路由与企业级权限，代价是学习曲线较陡。n8n 强在连接，把 AI 节点嵌进已有业务流程，代价是内置存储非持久、协作弱于代码。底部给出选型速查：快速验证与非技术用户选 Coze，企业级应用选 Dify，深度业务集成选 n8n。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">三个平台，三种抽象层次</text>
+  <text x="48" y="88" font-size="16" fill="#475569">同一句「搭个智能体」：Coze 强在分发，Dify 强在应用，n8n 强在连接。选错层次，返工比写代码更贵。</text>
+
+  <rect x="80" y="120" width="300" height="444" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="102" y="154" font-size="22" font-weight="700" fill="#1D4ED8">Coze（扣子）</text>
+  <text x="358" y="154" font-size="16" fill="#2563EB" text-anchor="end">字节跳动</text>
+  <text x="102" y="186" font-size="16" fill="#334155">零代码 / 低代码的</text>
+  <text x="102" y="210" font-size="16" fill="#334155">Agent 构建平台</text>
+
+  <text x="102" y="248" font-size="16" font-weight="700" fill="#1D4ED8">面向人群</text>
+  <text x="102" y="274" font-size="16" fill="#334155">产品经理、运营、</text>
+  <text x="102" y="298" font-size="16" fill="#334155">AI 应用入门创作者</text>
+
+  <text x="102" y="332" font-size="16" font-weight="700" fill="#1D4ED8">编排方式</text>
+  <text x="102" y="358" font-size="16" fill="#334155">拖拽插件与节点，</text>
+  <text x="102" y="382" font-size="16" fill="#334155">画布式工作流、对话流</text>
+
+  <text x="102" y="416" font-size="16" font-weight="700" fill="#1D4ED8">可导出性</text>
+  <text x="102" y="442" font-size="16" fill="#334155">付费版导出 zip，</text>
+  <text x="102" y="466" font-size="16" fill="#334155">仅 Coze 内可导入</text>
+
+  <text x="102" y="500" font-size="16" font-weight="700" fill="#1D4ED8">适合场景</text>
+  <text x="102" y="526" font-size="16" fill="#334155">快速验证、C 端分发、</text>
+  <text x="102" y="550" font-size="16" fill="#334155">一键发布到多平台</text>
+
+  <rect x="410" y="120" width="300" height="444" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="432" y="154" font-size="22" font-weight="700" fill="#047857">Dify</text>
+  <text x="688" y="154" font-size="16" fill="#059669" text-anchor="end">开源</text>
+  <text x="432" y="186" font-size="16" fill="#334155">开源 LLM 应用</text>
+  <text x="432" y="210" font-size="16" fill="#334155">开发与运营平台</text>
+
+  <text x="432" y="248" font-size="16" font-weight="700" fill="#047857">面向人群</text>
+  <text x="432" y="274" font-size="16" fill="#334155">有技术背景的开发者、</text>
+  <text x="432" y="298" font-size="16" fill="#334155">企业级应用团队</text>
+
+  <text x="432" y="332" font-size="16" font-weight="700" fill="#047857">编排方式</text>
+  <text x="432" y="358" font-size="16" fill="#334155">工作流 + 问题分类器</text>
+  <text x="432" y="382" font-size="16" fill="#334155">+ Agent 策略节点</text>
+
+  <text x="432" y="416" font-size="16" font-weight="700" fill="#047857">可导出性</text>
+  <text x="432" y="442" font-size="16" fill="#334155">开源可自建；编排</text>
+  <text x="432" y="466" font-size="16" fill="#334155">文件为 JSON 可迁移</text>
+
+  <text x="432" y="500" font-size="16" font-weight="700" fill="#047857">适合场景</text>
+  <text x="432" y="526" font-size="16" fill="#334155">企业应用、RAG、</text>
+  <text x="432" y="550" font-size="16" fill="#334155">多智能体路由、私有化</text>
+
+  <rect x="740" y="120" width="300" height="444" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="762" y="154" font-size="22" font-weight="700" fill="#C2410C">n8n</text>
+  <text x="1018" y="154" font-size="16" fill="#EA580C" text-anchor="end">开源</text>
+  <text x="762" y="186" font-size="16" fill="#334155">通用工作流自动化，</text>
+  <text x="762" y="210" font-size="16" fill="#334155">AI 只是其中一个节点</text>
+
+  <text x="762" y="248" font-size="16" font-weight="700" fill="#C2410C">面向人群</text>
+  <text x="762" y="274" font-size="16" fill="#334155">开发者、自动化运维、</text>
+  <text x="762" y="298" font-size="16" fill="#334155">需深度集成的团队</text>
+
+  <text x="762" y="332" font-size="16" font-weight="700" fill="#C2410C">编排方式</text>
+  <text x="762" y="358" font-size="16" fill="#334155">节点连线 + JSON 数据流</text>
+  <text x="762" y="382" font-size="16" fill="#334155">触发节点 + 常规节点</text>
+
+  <text x="762" y="416" font-size="16" font-weight="700" fill="#C2410C">可导出性</text>
+  <text x="762" y="442" font-size="16" fill="#334155">工作流导出为 JSON，</text>
+  <text x="762" y="466" font-size="16" fill="#334155">可纳入版本管理</text>
+
+  <text x="762" y="500" font-size="16" font-weight="700" fill="#C2410C">适合场景</text>
+  <text x="762" y="526" font-size="16" fill="#334155">连接 SaaS、数据库、</text>
+  <text x="762" y="550" font-size="16" fill="#334155">邮件、CRM、订单自动化</text>
+
+  <rect x="80" y="586" width="960" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="616" font-size="18" font-weight="600" fill="#0F172A">选型速查：先问「要交付什么」，再问「谁来维护」</text>
+  <text x="104" y="646" font-size="16" fill="#334155">要快速验证、给非技术用户用、还要一键分发到多个平台 → Coze。</text>
+  <text x="104" y="672" font-size="16" fill="#334155">要做企业级应用、RAG、多智能体路由与私有化部署 → Dify。</text>
+  <text x="104" y="698" font-size="16" fill="#334155">要把 AI 嵌进已有业务流程、连一堆系统按事件触发 → n8n。</text>
+
+  <rect x="80" y="740" width="18" height="18" rx="4" fill="#2563EB"/>
+  <text x="106" y="755" font-size="16" fill="#334155">零代码友好</text>
+  <rect x="226" y="740" width="18" height="18" rx="4" fill="#059669"/>
+  <text x="252" y="755" font-size="16" fill="#334155">LLM 应用平台</text>
+  <rect x="396" y="740" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="422" y="755" font-size="16" fill="#334155">通用自动化</text>
+  <text x="556" y="755" font-size="16" fill="#475569">三者不是互斥选项，可以按阶段组合使用。</text>
+
+  <text x="80" y="800" font-size="16" fill="#475569">依据 Hello-Agents 第五章原文整理；平台菜单与能力以你使用时的版本为准。</text>
+</svg>

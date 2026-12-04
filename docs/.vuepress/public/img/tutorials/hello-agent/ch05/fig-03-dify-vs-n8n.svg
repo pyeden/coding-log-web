@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="Dify 与 n8n 的差异对比：Dify 是 LLM 应用开发与运营平台，编排中心是提示词、模型、知识库与 Agent 策略，强项是 RAG、多智能体路由与企业权限；n8n 是通用工作流自动化工具，编排中心是节点、连线与 JSON 数据流，强项是连接数百个 SaaS、数据库与 API；底部给出选择边界">
+  <title>Dify 与 n8n：应用平台与自动化平台的分工</title>
+  <desc>六个维度逐行对比：平台身份、编排中心、数据形态、强项、短板、选择信号。Dify 交付的是一个 AI 应用，中心是提示词与模型，数据以对话和文本变量为主，短板是学习曲线与高并发性能。n8n 交付的是一条业务流程，中心是节点与 JSON 数据流，短板是内置存储非持久与协作能力。底部三个问题用于快速判定，并说明两者可以组合：n8n 负责触发与分发，把 Dify 的 API 当作一个 AI 步骤调用。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">Dify 与 n8n：应用平台 vs 自动化平台</text>
+  <text x="48" y="88" font-size="16" fill="#475569">两者都能画流程图，但中心不同：Dify 的中心是提示词与模型，n8n 的中心是节点与数据流。</text>
+
+  <rect x="80" y="112" width="200" height="44" rx="8" fill="#F1F5F9"/>
+  <text x="104" y="140" font-size="18" font-weight="700" fill="#334155">维度</text>
+  <rect x="296" y="112" width="360" height="44" rx="8" fill="#ECFDF5"/>
+  <text x="320" y="140" font-size="18" font-weight="700" fill="#047857">Dify</text>
+  <text x="632" y="140" font-size="16" fill="#059669" text-anchor="end">LLM 应用平台</text>
+  <rect x="672" y="112" width="368" height="44" rx="8" fill="#FFF7ED"/>
+  <text x="696" y="140" font-size="18" font-weight="700" fill="#C2410C">n8n</text>
+  <text x="1016" y="140" font-size="16" fill="#EA580C" text-anchor="end">自动化平台</text>
+
+  <rect x="80" y="166" width="960" height="88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="202" font-size="16" font-weight="700" fill="#475569">平台身份</text>
+  <text x="104" y="228" font-size="16" fill="#64748B">你把它当什么用</text>
+  <text x="320" y="202" font-size="16" fill="#334155">LLM 应用开发与运营平台</text>
+  <text x="320" y="228" font-size="16" fill="#475569">从原型到生产的一站式底座</text>
+  <text x="696" y="202" font-size="16" fill="#334155">通用工作流自动化工具</text>
+  <text x="696" y="228" font-size="16" fill="#475569">AI 只是流程里的一个节点</text>
+
+  <rect x="80" y="254" width="960" height="88" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="290" font-size="16" font-weight="700" fill="#475569">编排中心</text>
+  <text x="104" y="316" font-size="16" fill="#64748B">你主要在配什么</text>
+  <text x="320" y="290" font-size="16" fill="#334155">提示词、模型、知识库</text>
+  <text x="320" y="316" font-size="16" fill="#475569">外加问题分类器与 Agent 策略</text>
+  <text x="696" y="290" font-size="16" fill="#334155">节点、连线、节点参数</text>
+  <text x="696" y="316" font-size="16" fill="#475569">节点之间传的是 JSON 数据</text>
+
+  <rect x="80" y="342" width="960" height="88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="378" font-size="16" font-weight="700" fill="#475569">数据形态</text>
+  <text x="104" y="404" font-size="16" fill="#64748B">调试时看什么</text>
+  <text x="320" y="378" font-size="16" fill="#334155">对话、文本变量与引用片段</text>
+  <text x="320" y="404" font-size="16" fill="#475569">看回答、看召回、看分类结果</text>
+  <text x="696" y="378" font-size="16" fill="#334155">全程 JSON，每个节点都有输入输出</text>
+  <text x="696" y="404" font-size="16" fill="#475569">可以逐节点查看数据长什么样</text>
+
+  <rect x="80" y="430" width="960" height="88" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="466" font-size="16" font-weight="700" fill="#475569">强项</text>
+  <text x="104" y="492" font-size="16" fill="#64748B">什么时候非它不可</text>
+  <text x="320" y="466" font-size="16" fill="#334155">RAG、多智能体路由、企业权限</text>
+  <text x="320" y="492" font-size="16" fill="#475569">插件市场大，模型可自由接入</text>
+  <text x="696" y="466" font-size="16" fill="#334155">连接数百个 SaaS、数据库、API</text>
+  <text x="696" y="492" font-size="16" fill="#475569">按事件触发，把流程串成闭环</text>
+
+  <rect x="80" y="518" width="960" height="88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="554" font-size="16" font-weight="700" fill="#475569">短板</text>
+  <text x="104" y="580" font-size="16" fill="#64748B">上线前要提前处理</text>
+  <text x="320" y="554" font-size="16" fill="#334155">学习曲线较陡；高并发需优化</text>
+  <text x="320" y="580" font-size="16" fill="#475569">多模态支持有限；API 不兼容 OpenAI</text>
+  <text x="696" y="554" font-size="16" fill="#334155">内置存储非持久；协作弱于代码</text>
+  <text x="696" y="580" font-size="16" fill="#475569">LLM 专精度不如前两者</text>
+
+  <rect x="80" y="606" width="960" height="88" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="104" y="642" font-size="16" font-weight="700" fill="#475569">选择信号</text>
+  <text x="104" y="668" font-size="16" fill="#64748B">一句话判断</text>
+  <text x="320" y="642" font-size="16" fill="#334155">「我要做一个 AI 应用」</text>
+  <text x="320" y="668" font-size="16" fill="#475569">交付物有界面、有对话、有知识库</text>
+  <text x="696" y="642" font-size="16" fill="#334155">「我要把 AI 塞进一条流程」</text>
+  <text x="696" y="668" font-size="16" fill="#475569">交付物是一串自动发生的动作</text>
+
+  <rect x="80" y="710" width="960" height="106" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="104" y="740" font-size="18" font-weight="700" fill="#C2410C">选择边界：三个问题问完就能定</text>
+  <text x="104" y="768" font-size="16" fill="#334155">① 交付物是「应用」还是「流程」？应用 → Dify；流程 → n8n。</text>
+  <text x="104" y="794" font-size="16" fill="#334155">② 需要 RAG、多智能体路由、企业权限？→ Dify。③ 要连十个以上系统、按事件触发？→ n8n。</text>
+</svg>
