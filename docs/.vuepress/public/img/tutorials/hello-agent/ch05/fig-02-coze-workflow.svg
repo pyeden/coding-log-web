@@ -35,7 +35,7 @@
   <rect x="296" y="272" width="172" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
   <text x="316" y="300" font-size="18" font-weight="700" fill="#1D4ED8">GitHub 插件</text>
   <text x="316" y="326" font-size="16" fill="#334155">q=AI</text>
-  <text x="316" y="348" font-size="16" fill="#475569">per_page=10，按更新</text>
+  <text x="316" y="348" font-size="16" fill="#475569">per_page=10 按更新</text>
 
   <rect x="488" y="272" width="172" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
   <text x="508" y="300" font-size="18" font-weight="700" fill="#1D4ED8">arXiv 插件</text>
