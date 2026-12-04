@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="Plan-and-Solve 两阶段示意：阶段一由 Planner 一次生成计划列表，阶段二由 Executor 按步骤执行并维护 history，最后一步的输出作为最终答案；底部对比 ReAct 边走边想">
+  <title>Plan-and-Solve：先规划出完整计划，再按步骤执行</title>
+  <desc>阶段一只有一次 LLM 调用：原问题交给 Planner，输出 Python 列表形式的静态计划 P。阶段二按计划逐步执行：每一步把原问题、完整计划、历史结果和当前步骤交给 Executor，得到 s_i 并追加进 history，直到第 n 步输出最终答案。与 ReAct 的差别是思考的位置：ReAct 每走一步都想，Plan-and-Solve 先把整条路想完。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f2-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+    <marker id="f2-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">Plan-and-Solve：先出计划，再逐步执行</text>
+  <text x="48" y="88" font-size="16" fill="#475569">规划阶段一次 LLM 调用产出完整计划；执行阶段按步骤跑 n 次调用，history 负责把上一步结果传给下一步。</text>
+
+  <rect x="60" y="120" width="1000" height="240" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="84" y="152" font-size="22" font-weight="700" fill="#1D4ED8">阶段 1 · 规划 Plan（一次 LLM 调用）</text>
+
+  <rect x="84" y="170" width="270" height="88" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="100" y="196" font-size="16" fill="#475569">输入</text>
+  <text x="100" y="222" font-size="18" font-weight="600" fill="#0F172A">水果店三天共卖出多少苹果？</text>
+  <text x="100" y="246" font-size="16" fill="#475569">原问题 q，完整交给规划器</text>
+
+  <line x1="354" y1="214" x2="398" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="404" y="170" width="270" height="88" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="420" y="196" font-size="16" fill="#475569">Planner · 规划提示词</text>
+  <text x="420" y="222" font-size="18" font-weight="600" fill="#1D4ED8">拆成可执行的步骤</text>
+  <text x="420" y="246" font-size="16" fill="#475569">强制输出 Python 列表</text>
+
+  <line x1="674" y1="214" x2="718" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="724" y="150" width="316" height="190" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="740" y="176" font-size="16" fill="#475569">输出：计划 P（静态）</text>
+  <text x="740" y="202" font-size="16" font-weight="600" fill="#0F172A">["p1", "p2", "p3", "p4"]</text>
+  <text x="740" y="228" font-size="16" fill="#334155">p1 周一：15 个</text>
+  <text x="740" y="252" font-size="16" fill="#334155">p2 周二：15 × 2 = 30 个</text>
+  <text x="740" y="276" font-size="16" fill="#334155">p3 周三：30 − 5 = 25 个</text>
+  <text x="740" y="300" font-size="16" fill="#334155">p4 总计：15 + 30 + 25 = 70 个</text>
+  <text x="740" y="326" font-size="16" fill="#C2410C">计划一次生成，执行中不改</text>
+
+  <line x1="560" y1="360" x2="560" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+  <text x="574" y="384" font-size="16" fill="#475569">把 P 交给执行器</text>
+
+  <rect x="60" y="404" width="1000" height="250" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="84" y="436" font-size="22" font-weight="700" fill="#047857">阶段 2 · 执行 Solve（按计划逐步跑，n 次 LLM 调用）</text>
+
+  <rect x="84" y="454" width="280" height="110" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="100" y="480" font-size="16" fill="#475569">第 i 步 · Executor</text>
+  <text x="100" y="506" font-size="18" font-weight="600" fill="#047857">解决 p_i</text>
+  <text x="100" y="532" font-size="16" fill="#334155">输入 q + P + history</text>
+  <text x="100" y="556" font-size="16" fill="#334155">只输出 s_i，不加解释</text>
+
+  <line x1="364" y1="509" x2="408" y2="509" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="414" y="454" width="280" height="110" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="430" y="480" font-size="16" fill="#475569">状态管理</text>
+  <text x="430" y="506" font-size="18" font-weight="600" fill="#047857">history += s_i</text>
+  <text x="430" y="532" font-size="16" fill="#334155">下一步带着 s1…s_i</text>
+  <text x="430" y="556" font-size="16" fill="#334155">信息在链条里传递</text>
+
+  <line x1="694" y1="509" x2="738" y2="509" stroke="#475569" stroke-width="2" marker-end="url(#f2-arrow)"/>
+
+  <rect x="744" y="454" width="296" height="110" rx="8" fill="#059669" stroke="#047857" stroke-width="2"/>
+  <text x="760" y="480" font-size="16" fill="#D1FAE5">i = n 时</text>
+  <text x="760" y="508" font-size="22" font-weight="700" fill="#FFFFFF">输出最终答案 s_n</text>
+  <text x="760" y="536" font-size="18" fill="#FFFFFF">70 个苹果</text>
+  <text x="760" y="558" font-size="16" fill="#D1FAE5">最后一个步骤的结果</text>
+
+  <path d="M 554 564 L 554 598 L 224 598 L 224 570" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#f2-arrow-green)"/>
+  <text x="560" y="622" font-size="16" fill="#047857" text-anchor="middle">i = i + 1，直到 i = n；未到 n 就回到第 i 步</text>
+
+  <rect x="60" y="674" width="1000" height="120" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="84" y="704" font-size="22" font-weight="700" fill="#334155">和 ReAct 的差别：思考放在哪</text>
+  <text x="1040" y="704" font-size="16" fill="#475569" text-anchor="end"><tspan fill="#2563EB">蓝=规划</tspan>　<tspan fill="#059669">绿=执行</tspan>　<tspan fill="#475569">灰=对比</tspan></text>
+  <text x="84" y="734" font-size="16" fill="#334155">ReAct：边走边想，每步都看 Observation 再改下一步。</text>
+  <text x="84" y="758" font-size="16" fill="#475569">适合信息不全、需要边查边调整的任务。</text>
+  <text x="590" y="734" font-size="16" fill="#334155">Plan-and-Solve：先想完再走，计划一次生成。</text>
+  <text x="590" y="758" font-size="16" fill="#475569">适合路径清晰、可分解的多步任务；计划静态。</text>
+  <line x1="560" y1="718" x2="560" y2="770" stroke="#CBD5E1" stroke-width="2"/>
+</svg>

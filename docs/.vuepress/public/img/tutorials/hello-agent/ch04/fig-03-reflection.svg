@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="Reflection 循环示意：执行生成初稿，反思给出反馈，修正生成修订稿，重试再进入下一轮；终止条件是反馈包含无需改进或达到最大迭代次数">
+  <title>Reflection：执行、反思、修正、重试，以及两个停止条件</title>
+  <desc>任务先由执行阶段生成初稿并写入 Memory；反思阶段由评审员检查复杂度、边界与可读性，输出反馈；若反馈包含“无需改进”就直接结束，否则进入修正阶段，把初稿与反馈一起交给模型生成修订稿；修订稿再被重试与评审，形成下一轮。达到 max_iterations 也用最后一次执行结果收尾。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="f3-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">Reflection：做完再回头审一遍</text>
+  <text x="48" y="88" font-size="16" fill="#475569">执行 → 反思 → 修正 → 重试；Memory 记录每一轮轨迹，终止条件决定什么时候不再改。</text>
+
+  <rect x="80" y="112" width="960" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="104" y="138" font-size="16" fill="#475569">任务（来自用户）</text>
+  <text x="104" y="162" font-size="18" font-weight="600" fill="#0F172A">编写一个 Python 函数，找出 1 到 n 之间的所有素数。</text>
+
+  <line x1="280" y1="172" x2="280" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <text x="294" y="200" font-size="16" fill="#475569">开始</text>
+
+  <rect x="80" y="226" width="400" height="140" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="104" y="260" font-size="22" font-weight="700" fill="#1D4ED8">执行 Execution</text>
+  <text x="104" y="290" font-size="16" fill="#334155">用初始提示词生成第一版（初稿）。</text>
+  <text x="104" y="316" font-size="16" fill="#334155">例：试除法，复杂度 O(n·√n)。</text>
+  <text x="104" y="342" font-size="16" fill="#475569">结果写入 Memory：execution。</text>
+
+  <rect x="640" y="226" width="400" height="140" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="664" y="260" font-size="22" font-weight="700" fill="#C2410C">反思 Reflection</text>
+  <text x="664" y="290" font-size="16" fill="#334155">评审员找问题：复杂度、边界、可读性。</text>
+  <text x="664" y="316" font-size="16" fill="#334155">输出反馈 Feedback，写入 Memory。</text>
+  <text x="664" y="342" font-size="16" fill="#C2410C">命中“无需改进” → 直接结束。</text>
+
+  <rect x="640" y="430" width="400" height="140" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="664" y="464" font-size="22" font-weight="700" fill="#047857">修正 Refinement</text>
+  <text x="664" y="494" font-size="16" fill="#334155">把“初稿 + 反馈”一起交给模型。</text>
+  <text x="664" y="520" font-size="16" fill="#334155">生成修订稿，写入 Memory。</text>
+  <text x="664" y="546" font-size="16" fill="#475569">只改反馈指出的问题。</text>
+
+  <rect x="80" y="430" width="400" height="140" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="104" y="464" font-size="22" font-weight="700" fill="#1D4ED8">重试 Re-execute</text>
+  <text x="104" y="494" font-size="16" fill="#334155">对新版本再跑一轮执行与评审。</text>
+  <text x="104" y="520" font-size="16" fill="#334155">例：复杂度降到 O(n log log n)。</text>
+  <text x="104" y="546" font-size="16" fill="#475569">直到满足终止条件。</text>
+
+  <line x1="480" y1="296" x2="632" y2="296" stroke="#475569" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <text x="560" y="282" font-size="16" fill="#475569" text-anchor="middle">初稿</text>
+  <line x1="840" y1="366" x2="840" y2="422" stroke="#475569" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <text x="854" y="402" font-size="16" fill="#475569">反馈</text>
+  <line x1="632" y1="500" x2="488" y2="500" stroke="#475569" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <text x="560" y="486" font-size="16" fill="#475569" text-anchor="middle">修订稿</text>
+  <line x1="280" y1="430" x2="280" y2="374" stroke="#475569" stroke-width="2" marker-end="url(#f3-arrow)"/>
+  <text x="294" y="404" font-size="16" fill="#475569">下一轮</text>
+
+  <text x="560" y="404" font-size="16" fill="#475569" text-anchor="middle">第 k 轮</text>
+
+  <text x="560" y="584" font-size="16" fill="#475569" text-anchor="middle">Memory 记录每轮 execution / reflection，get_trajectory() 把它们拼进反思提示词。</text>
+
+  <rect x="80" y="600" width="960" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="104" y="632" font-size="22" font-weight="700" fill="#C2410C">什么时候停？两个终止条件</text>
+  <text x="104" y="662" font-size="16" fill="#334155">① 反思反馈包含“无需改进” → 采纳当前版本，结束（示例代码用字符串判断）。</text>
+  <text x="104" y="688" font-size="16" fill="#334155">② 达到 max_iterations（示例为 3）→ 用最后一次执行结果收尾，不再优化。</text>
+  <text x="104" y="716" font-size="16" fill="#475569">停止后返回 memory.get_last_execution()，而不是重新生成一版。</text>
+
+  <rect x="80" y="778" width="18" height="18" rx="4" fill="#2563EB"/>
+  <text x="106" y="793" font-size="16" fill="#334155">执行 / 重试</text>
+  <rect x="226" y="778" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="252" y="793" font-size="16" fill="#334155">反思</text>
+  <rect x="330" y="778" width="18" height="18" rx="4" fill="#059669"/>
+  <text x="356" y="793" font-size="16" fill="#334155">修正</text>
+  <text x="470" y="793" font-size="16" fill="#475569">实线 = 一轮内的数据流；回到执行即进入下一轮</text>
+</svg>
