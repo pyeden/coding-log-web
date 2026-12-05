@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="工具系统的三段：定义与注册、调用链、错误兜底。第一段是 Tool 基类定义 name、description 与 run 方法，ToolRegistry 用字典保存名字到实例的映射，并由 to_openai_schema 生成给模型看的工具清单。第二段是调用链：Agent 决定调用并解析参数，参数校验检查必填与类型，执行阶段可能慢也可能抛异常，最后把结果转成 observation 文本回填。第三段是三类失败的兜底：工具名没注册、参数缺失或类型错、执行抛异常，分别对应不执行直接报错、拒绝调用指明字段、捕获并包成文本。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="工具系统的三段：定义与注册、调用链、错误兜底。第一段是 Tool 基类定义 name、description 与 run 方法，ToolRegistry 用字典保存名字到实例的映射，并由 Tool 自己的 to_openai_schema() 生成给模型看的工具清单。第二段是调用链：Agent 决定调用并解析参数，参数校验检查必填与类型，执行阶段可能慢也可能抛异常，最后把结果转成 observation 文本回填。第三段是三类失败的兜底：工具名没注册、参数缺失或类型错、执行抛异常，分别对应不执行直接报错、拒绝调用指明字段、捕获并包成文本。">
   <title>工具系统：注册、校验、执行、兜底</title>
-  <desc>上方三块是接入顺序：先用 Tool 基类定义工具，再用 ToolRegistry 注册，最后由 to_openai_schema 把工具清单交给模型。中间是四个方框组成的调用链，箭头表示调用方向。下方是三行错误表，列出错误类型、发生位置、框架处理方式与模型最终看到的文本。底部图例说明实线是调用方向，编号 1–3 是上手顺序。</desc>
+  <desc>上方三块是接入顺序：先用 Tool 基类定义工具，再用 ToolRegistry 注册，最后由 Tool 自己的 to_openai_schema() 把工具清单交给模型。中间是四个方框组成的调用链，箭头表示调用方向。下方是三行错误表，列出错误类型、发生位置、框架处理方式与模型最终看到的文本。底部图例说明实线是调用方向，编号 1–3 是上手顺序。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
   </style>
@@ -20,7 +20,7 @@
   <text x="80" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
   <text x="104" y="147" font-size="17" font-weight="700" fill="#0F172A">Tool 基类</text>
   <text x="66" y="178" font-size="16" fill="#475569">name / description</text>
-  <text x="66" y="202" font-size="16" fill="#475569">run(**kwargs) -> str</text>
+  <text x="66" y="202" font-size="16" fill="#475569">run(parameters) -> str</text>
   <text x="66" y="226" font-size="16" fill="#475569">一个类就是一只工具</text>
 
   <rect x="397" y="112" width="325" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
@@ -35,8 +35,8 @@
   <rect x="764" y="126" width="28" height="28" rx="6" fill="#2563EB"/>
   <text x="778" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
   <text x="802" y="147" font-size="17" font-weight="700" fill="#0F172A">给模型看的清单</text>
-  <text x="764" y="178" font-size="16" fill="#475569">to_openai_schema()</text>
-  <text x="764" y="202" font-size="16" fill="#475569">参数类型与必填项</text>
+  <text x="764" y="178" font-size="16" fill="#475569">Tool.to_openai_schema()</text>
+  <text x="764" y="202" font-size="16" fill="#475569">读 name / 参数定义</text>
   <text x="764" y="226" font-size="16" fill="#475569">模型据此决定调谁</text>
 
   <text x="48" y="292" font-size="17" font-weight="700" fill="#0F172A">调用链：一次工具调用里发生的事</text>
