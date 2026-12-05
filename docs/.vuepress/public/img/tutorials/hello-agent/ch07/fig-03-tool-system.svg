@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="工具系统的三段：定义与注册、调用链、错误兜底。第一段是 Tool 基类定义 name、description 与 run 方法，ToolRegistry 用字典保存名字到实例的映射，并由 to_openai_schema 生成给模型看的工具清单。第二段是调用链：Agent 决定调用并解析参数，参数校验检查必填与类型，执行阶段可能慢也可能抛异常，最后把结果转成 observation 文本回填。第三段是三类失败的兜底：工具名没注册、参数缺失或类型错、执行抛异常，分别对应不执行直接报错、拒绝调用指明字段、捕获并包成文本。">
   <title>工具系统：注册、校验、执行、兜底</title>
-  <desc>上方三块是接入顺序：先用 Tool 基类定义工具，再用 ToolRegistry 注册，最后由 to_openai_schema 把工具清单交给模型。中间是四个方框组成的调用链，箭头表示调用方向。下方是三行错误表，列出错误类型、发生位置、框架处理方式与模型最终看到的文本。底部图例说明实线是调用、虚线是错误回传。</desc>
+  <desc>上方三块是接入顺序：先用 Tool 基类定义工具，再用 ToolRegistry 注册，最后由 to_openai_schema 把工具清单交给模型。中间是四个方框组成的调用链，箭头表示调用方向。下方是三行错误表，列出错误类型、发生位置、框架处理方式与模型最终看到的文本。底部图例说明实线是调用方向，编号 1–3 是上手顺序。</desc>
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
   </style>
@@ -97,7 +97,5 @@
 
   <line x1="48" y1="756" x2="84" y2="756" stroke="#475569" stroke-width="2" marker-end="url(#arrowRight)"/>
   <text x="92" y="762" font-size="16" fill="#475569">调用</text>
-  <line x1="152" y1="756" x2="188" y2="756" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="196" y="762" font-size="16" fill="#475569">错误转文本回灌</text>
-  <text x="340" y="762" font-size="16" fill="#334155">1 2 3 = 上手顺序：先定义、再注册、再让模型看见</text>
+  <text x="196" y="762" font-size="16" fill="#334155">1 2 3 = 上手顺序：先定义、再注册、再让模型看见</text>
 </svg>

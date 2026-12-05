@@ -72,8 +72,8 @@
   <text x="790" y="468" font-size="16" fill="#C2410C">工具结果回灌</text>
 
   <!-- 继承 -->
-  <text x="48" y="516" font-size="16" fill="#475569">三个实现：同一份骨架，三处不同的钩子</text>
-  <line x1="208" y1="530" x2="912" y2="530" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="48" y="516" font-size="16" fill="#475569">三个实现都继承 Agent：同一份骨架，只改不同钩子</text>
+  <path d="M1072 292 H1096 V530 H208" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
   <line x1="208" y1="530" x2="208" y2="546" stroke="#94A3B8" stroke-width="2"/>
   <line x1="560" y1="530" x2="560" y2="546" stroke="#94A3B8" stroke-width="2"/>
   <line x1="912" y1="530" x2="912" y2="546" stroke="#94A3B8" stroke-width="2"/>
