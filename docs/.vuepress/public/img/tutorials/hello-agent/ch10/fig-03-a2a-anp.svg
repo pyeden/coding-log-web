@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="A2A 与 ANP 的差别。左侧 A2A 走三步：先拿名片，名片内容是 A2AServer 的 name、description、capabilities 与 @skill 声明；再派任务，用 A2AClient.execute_skill 或 A2ATool(agent_url) 调对方的 skill；最后收结果，响应里带回 topic、findings、sources。右侧 ANP 先去中心问：ANPDiscovery 作为注册中心，register_service 写入服务，discover_service 按 service_type 过滤、按 metadata 的 load 选端点；ANPNetwork 再用 add_node 与 connect_nodes 把端点连成网络。底部说明 A2A 认识具体 Agent，ANP 只认识一类能力，两者可以叠加。">
+  <title>A2A 与 ANP：一个先读名片，一个先问网络</title>
+  <desc>左侧三步展示 A2A 的对等协作：拿 Agent Card、按 skill 派任务、收回结果。右侧展示 ANP 的服务发现：多个节点向 ANPDiscovery 注册，调用方按类型与负载选出端点，再由 ANPNetwork 组网。底部一行点明两者的分工与叠加方式。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arwA2A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arwANP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">A2A 与 ANP：一个先读名片，一个先问网络</text>
+  <text x="48" y="84" font-size="16" fill="#475569">都解决“找谁办事”，但一个认识具体的 Agent，一个只认识一类能力。</text>
+  <text x="1096" y="84" font-size="16" fill="#475569" text-anchor="end">绿＝点对点　橙＝网络级</text>
+
+  <!-- 左：A2A -->
+  <rect x="48" y="108" width="520" height="540" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="146" font-size="22" font-weight="700" fill="#047857">A2A：先看名片，再派任务</text>
+  <text x="72" y="172" font-size="16" fill="#475569">对等协作：谁都能发起，不需要中心调度器</text>
+
+  <rect x="72" y="192" width="472" height="100" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="96" cy="218" r="14" fill="#059669"/>
+  <text x="96" y="224" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="120" y="224" font-size="16" font-weight="700" fill="#047857">拿名片（Agent Card）</text>
+  <text x="92" y="258" font-size="16" fill="#334155">name / description / capabilities / skills</text>
+  <text x="92" y="282" font-size="16" fill="#475569">调用的端点也从名片里读</text>
+
+  <rect x="72" y="312" width="472" height="100" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="96" cy="338" r="14" fill="#059669"/>
+  <text x="96" y="344" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="120" y="344" font-size="16" font-weight="700" fill="#047857">按 skill 派任务</text>
+  <text x="92" y="378" font-size="16" fill="#334155">A2AClient.execute_skill("research", ...)</text>
+  <text x="92" y="402" font-size="16" fill="#475569">或 A2ATool(agent_url=...) 交给 Agent 调</text>
+
+  <rect x="72" y="432" width="472" height="100" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="96" cy="458" r="14" fill="#059669"/>
+  <text x="96" y="464" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="120" y="464" font-size="16" font-weight="700" fill="#047857">收结果</text>
+  <text x="92" y="498" font-size="16" fill="#334155">{topic, findings, sources}</text>
+  <text x="92" y="522" font-size="16" fill="#475569">结果随响应回填，任务状态一起带回</text>
+
+  <text x="72" y="580" font-size="16" fill="#334155">名片在本章代码里，由 A2AServer(name, description,</text>
+  <text x="72" y="606" font-size="16" fill="#334155">capabilities) 加 @skill 声明拼出来。</text>
+
+  <!-- 右：ANP -->
+  <rect x="592" y="108" width="504" height="540" rx="14" fill="#FFFBF5" stroke="#FED7AA" stroke-width="1"/>
+  <text x="616" y="146" font-size="22" font-weight="700" fill="#C2410C">ANP：先问网络，哪里有这个能力</text>
+  <text x="616" y="172" font-size="16" fill="#475569">去中心化：不认识具体 Agent，只认服务类型</text>
+
+  <rect x="616" y="196" width="160" height="76" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="636" y="224" font-size="16" font-weight="700" fill="#C2410C">nlp_agent_1</text>
+  <text x="636" y="250" font-size="16" fill="#334155">nlp · load 0.3</text>
+
+  <rect x="936" y="196" width="160" height="76" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="956" y="224" font-size="16" font-weight="700" fill="#C2410C">nlp_agent_2</text>
+  <text x="956" y="250" font-size="16" fill="#334155">nlp · load 0.7</text>
+
+  <rect x="760" y="300" width="200" height="92" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+  <text x="780" y="328" font-size="16" font-weight="700" fill="#C2410C">ANPDiscovery</text>
+  <text x="780" y="352" font-size="16" fill="#334155">register_service 写入</text>
+  <text x="780" y="376" font-size="16" fill="#334155">discover_service 读出</text>
+
+  <rect x="616" y="440" width="160" height="76" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="636" y="468" font-size="16" font-weight="700" fill="#C2410C">nlp_agent_3</text>
+  <text x="636" y="494" font-size="16" fill="#334155">nlp · load 0.5</text>
+
+  <rect x="936" y="440" width="160" height="76" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="956" y="468" font-size="16" font-weight="700" fill="#C2410C">writer_agent</text>
+  <text x="956" y="494" font-size="16" fill="#334155">type: writing</text>
+
+  <line x1="696" y1="272" x2="790" y2="296" stroke="#EA580C" stroke-width="2" marker-end="url(#arwANP)"/>
+  <line x1="1016" y1="272" x2="930" y2="296" stroke="#EA580C" stroke-width="2" marker-end="url(#arwANP)"/>
+  <line x1="696" y1="440" x2="790" y2="396" stroke="#EA580C" stroke-width="2" marker-end="url(#arwANP)"/>
+  <line x1="1016" y1="440" x2="930" y2="396" stroke="#EA580C" stroke-width="2" marker-end="url(#arwANP)"/>
+
+  <text x="616" y="556" font-size="16" fill="#334155">按 service_type 过滤，再按 metadata 的 load 选端点；</text>
+  <text x="616" y="582" font-size="16" fill="#334155">ANPNetwork 用 add_node、connect_nodes 组网。</text>
+
+  <!-- 底部对比 -->
+  <rect x="48" y="668" width="1048" height="144" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="700" font-size="18" font-weight="700" fill="#0F172A">差别不在传输，在“认识谁”</text>
+  <text x="72" y="732" font-size="16" fill="#334155">A2A 认识一个具体 Agent：先读名片，再按 skill 把任务交给它。</text>
+  <text x="72" y="760" font-size="16" fill="#334155">ANP 只认识一类能力：按 type 找到若干端点，再按 load 挑一个。</text>
+  <text x="72" y="788" font-size="16" fill="#475569">两者可以叠加：ANP 负责找到谁，A2A 负责把任务交给它。</text>
+</svg>

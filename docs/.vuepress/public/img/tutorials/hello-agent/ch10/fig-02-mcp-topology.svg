@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="MCP 三角色与能力发现。Host 是用户直接对话的界面，内部有 LLM 和多个 MCP Client；每个 Client 一对一连接一个 Server。Client 通过 list_tools 问出工具的名字、描述与参数 schema，转成工具描述注入上下文，模型选好工具后由 call_tool 执行并把结果回填。右侧三个 Server 分别是文件系统 Server（read_file、write_file、list_directory）、GitHub Server（search_repositories）和计算器 Server（add、multiply、divide、greet）。底部五步是连接、list_tools、注入、模型选工具、call_tool；最下方说明 Tools 主动执行、Resources 被动读取（read_resource）、Prompts 提供模板（get_prompt）。">
+  <title>MCP 的三个角色：Host 管体验，Client 管协议，Server 管能力</title>
+  <desc>左侧 Host 内含 LLM 与两个 MCP Client，右侧是文件系统、GitHub 与计算器三个 Server。中间的 list_tools 与 call_tool 两条箭头表示“先问能力，再按名字执行”。底部五步拆开一次完整调用，并说明 Tools、Resources、Prompts 三种能力的用法差异。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arwTopo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arwTopoGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">MCP 的三个角色：Host 管体验，Client 管协议，Server 管能力</text>
+  <text x="48" y="84" font-size="16" fill="#475569">能力不是提前写死的：连上 Server 先问有什么，再按名字调用。</text>
+  <text x="1094" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝请求　灰＝返回</text>
+
+  <!-- Host -->
+  <rect x="48" y="108" width="472" height="362" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="72" y="140" font-size="18" font-weight="700" fill="#0F172A">Host：Claude Desktop / 你的 Agent</text>
+  <text x="72" y="164" font-size="16" fill="#475569">管对话流程与工具编排，是用户看到的界面</text>
+
+  <rect x="76" y="182" width="416" height="64" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="96" y="208" font-size="16" font-weight="700" fill="#1D4ED8">LLM</text>
+  <text x="96" y="232" font-size="16" fill="#334155">决定要不要调工具、调哪一个</text>
+
+  <line x1="176" y1="246" x2="176" y2="280" stroke="#2563EB" stroke-width="2" marker-end="url(#arwTopo)"/>
+  <line x1="392" y1="246" x2="392" y2="280" stroke="#2563EB" stroke-width="2" marker-end="url(#arwTopo)"/>
+
+  <rect x="76" y="286" width="200" height="90" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="96" y="314" font-size="16" font-weight="700" fill="#1D4ED8">MCP Client A</text>
+  <text x="96" y="340" font-size="16" fill="#334155">一对一连接 Server</text>
+  <text x="96" y="364" font-size="16" fill="#475569">文件系统</text>
+
+  <rect x="292" y="286" width="200" height="90" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="312" y="314" font-size="16" font-weight="700" fill="#1D4ED8">MCP Client B</text>
+  <text x="312" y="340" font-size="16" fill="#334155">一对一连接 Server</text>
+  <text x="312" y="364" font-size="16" fill="#475569">GitHub</text>
+
+  <text x="76" y="410" font-size="16" fill="#334155">Client 只做协议转换与连接管理</text>
+  <text x="76" y="436" font-size="16" fill="#475569">Server 换一版，Host 和模型都不用改</text>
+
+  <!-- 中间通道 -->
+  <line x1="524" y1="296" x2="690" y2="296" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arwTopo)"/>
+  <text x="607" y="284" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">list_tools 问能力</text>
+  <line x1="690" y1="344" x2="524" y2="344" stroke="#475569" stroke-width="2.5" marker-end="url(#arwTopoGray)"/>
+  <text x="607" y="368" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">call_tool 按名执行</text>
+
+  <!-- 连接轨 -->
+  <line x1="704" y1="170" x2="704" y2="402" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="704" y1="170" x2="716" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arwTopoGray)"/>
+  <line x1="704" y1="286" x2="716" y2="286" stroke="#475569" stroke-width="2" marker-end="url(#arwTopoGray)"/>
+  <line x1="704" y1="402" x2="716" y2="402" stroke="#475569" stroke-width="2" marker-end="url(#arwTopoGray)"/>
+
+  <!-- Server 1 -->
+  <rect x="720" y="120" width="374" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="744" y="150" font-size="18" font-weight="700" fill="#0F172A">文件系统 Server</text>
+  <rect x="744" y="166" width="94" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="791" y="187" font-size="16" fill="#1D4ED8" text-anchor="middle">read_file</text>
+  <rect x="846" y="166" width="104" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="898" y="187" font-size="16" fill="#1D4ED8" text-anchor="middle">write_file</text>
+  <rect x="958" y="166" width="120" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1018" y="187" font-size="16" fill="#1D4ED8" text-anchor="middle">list_directory</text>
+
+  <!-- Server 2 -->
+  <rect x="720" y="236" width="374" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="744" y="266" font-size="18" font-weight="700" fill="#0F172A">GitHub Server</text>
+  <rect x="744" y="282" width="180" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="834" y="303" font-size="16" fill="#1D4ED8" text-anchor="middle">search_repositories</text>
+
+  <!-- Server 3 -->
+  <rect x="720" y="352" width="374" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="744" y="382" font-size="18" font-weight="700" fill="#0F172A">计算器 Server</text>
+  <rect x="744" y="398" width="64" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="776" y="419" font-size="16" fill="#1D4ED8" text-anchor="middle">add</text>
+  <text x="832" y="419" font-size="16" fill="#475569">展开后共 6 个工具</text>
+
+  <!-- 五步 -->
+  <text x="48" y="514" font-size="18" font-weight="700" fill="#0F172A">一次调用要走的五步</text>
+
+  <rect x="48" y="526" width="200" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="72" cy="552" r="14" fill="#2563EB"/>
+  <text x="72" y="558" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="96" y="558" font-size="16" font-weight="700" fill="#0F172A">连接</text>
+  <text x="68" y="596" font-size="16" fill="#334155">Stdio 起本地进程</text>
+  <text x="68" y="620" font-size="16" fill="#334155">或连 HTTP 地址</text>
+
+  <rect x="260" y="526" width="200" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="284" cy="552" r="14" fill="#2563EB"/>
+  <text x="284" y="558" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="308" y="558" font-size="16" font-weight="700" fill="#0F172A">list_tools</text>
+  <text x="280" y="596" font-size="16" fill="#334155">拿名字、描述</text>
+  <text x="280" y="620" font-size="16" fill="#334155">与参数 schema</text>
+
+  <rect x="472" y="526" width="200" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="496" cy="552" r="14" fill="#2563EB"/>
+  <text x="496" y="558" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="520" y="558" font-size="16" font-weight="700" fill="#0F172A">注入上下文</text>
+  <text x="492" y="596" font-size="16" fill="#334155">转成工具描述</text>
+  <text x="492" y="620" font-size="16" fill="#334155">写进系统提示</text>
+
+  <rect x="684" y="526" width="200" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="708" cy="552" r="14" fill="#059669"/>
+  <text x="708" y="558" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="732" y="558" font-size="16" font-weight="700" fill="#0F172A">模型选工具</text>
+  <text x="704" y="596" font-size="16" fill="#334155">给出工具名</text>
+  <text x="704" y="620" font-size="16" fill="#334155">和参数</text>
+
+  <rect x="896" y="526" width="200" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="920" cy="552" r="14" fill="#059669"/>
+  <text x="920" y="558" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="944" y="558" font-size="16" font-weight="700" fill="#0F172A">call_tool</text>
+  <text x="916" y="596" font-size="16" fill="#334155">Server 执行</text>
+  <text x="916" y="620" font-size="16" fill="#334155">结果回填</text>
+
+  <!-- 三种能力 -->
+  <text x="48" y="690" font-size="18" font-weight="700" fill="#0F172A">三种能力，三种用法</text>
+  <rect x="48" y="704" width="240" height="54" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="726" font-size="16" font-weight="700" fill="#1D4ED8">Tools：主动执行</text>
+  <text x="68" y="748" font-size="16" fill="#334155">会改变外部状态</text>
+
+  <rect x="304" y="704" width="300" height="54" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="324" y="726" font-size="16" font-weight="700" fill="#047857">Resources：被动读取</text>
+  <text x="324" y="748" font-size="16" fill="#334155">read_resource 拿数据</text>
+
+  <rect x="620" y="704" width="260" height="54" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="640" y="726" font-size="16" font-weight="700" fill="#C2410C">Prompts：模板</text>
+  <text x="640" y="748" font-size="16" fill="#334155">get_prompt 取提示</text>
+
+  <text x="48" y="788" font-size="16" fill="#475569">三者都由 Server 声明，Client 问出来；Tools 描述写得含糊，模型就会选错工具。</text>
+</svg>

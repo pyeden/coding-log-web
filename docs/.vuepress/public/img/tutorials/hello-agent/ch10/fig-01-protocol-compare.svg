@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="三种智能体通信协议对比。MCP 连接模型与工具资源，Host 里的 Client 连到 Server，传输用 JSON-RPC，本地走 Stdio，远程走 HTTP、SSE 或 StreamableHTTP，连上后用 list_tools、list_resources、list_prompts 发现能力，典型场景是给 Agent 接文件系统、GitHub 与数据库。A2A 连接 Agent 与 Agent，双方对等，消息跑在 HTTP 上，端点与能力写在 Agent Card 里，按 skill 找到能接活的 Agent，典型场景是研究员、写作、编辑之间的协作。ANP 连接网络与服务，用 register_service 注册、discover_service 按类型查找并按 load 选端点，典型场景是几十个同类 Agent 的动态路由。底部给出选型口诀与生态成熟度排序。">
+  <title>三种协议对比：连接对象不同，发现机制就不同</title>
+  <desc>三列分别展开 MCP、A2A、ANP 的连接对象、传输形态、发现机制与典型场景。MCP 是模型对工具，能力靠连上后 list_tools 问出来；A2A 是 Agent 对 Agent，先读名片再按 skill 派活；ANP 是网络级服务发现，按服务类型和负载挑端点。底部一行给出选型口诀。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arwCompare" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">三种协议：连接对象不同，发现机制就不同</text>
+  <text x="48" y="84" font-size="16" fill="#475569">MCP 接工具，A2A 接同伴，ANP 接网络。先看“谁和谁说话”，再谈选型。</text>
+  <text x="1096" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝工具　绿＝同伴　橙＝网络</text>
+
+  <!-- MCP -->
+  <rect x="48" y="112" width="338" height="86" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="112" width="6" height="86" rx="3" fill="#2563EB"/>
+  <text x="76" y="148" font-size="22" font-weight="700" fill="#1D4ED8">MCP</text>
+  <text x="366" y="148" font-size="16" fill="#475569" text-anchor="end">Anthropic</text>
+  <text x="76" y="176" font-size="16" fill="#334155">模型 ↔ 工具：把上下文标准化</text>
+
+  <rect x="48" y="214" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="240" font-size="16" font-weight="700" fill="#1D4ED8">连接对象</text>
+  <text x="72" y="270" font-size="16" fill="#334155">模型 ↔ 工具与资源</text>
+  <text x="72" y="296" font-size="16" fill="#334155">Host 里的 Client 连到 Server</text>
+
+  <rect x="48" y="364" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="390" font-size="16" font-weight="700" fill="#1D4ED8">传输形态</text>
+  <text x="72" y="420" font-size="16" fill="#334155">JSON-RPC；本地走 Stdio</text>
+  <text x="72" y="446" font-size="16" fill="#334155">HTTP / SSE / StreamableHTTP</text>
+
+  <rect x="48" y="514" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="540" font-size="16" font-weight="700" fill="#1D4ED8">发现机制</text>
+  <text x="72" y="570" font-size="16" fill="#334155">连上先 list_tools</text>
+  <text x="72" y="596" font-size="16" fill="#334155">还有 list_resources、list_prompts</text>
+
+  <rect x="48" y="664" width="338" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="690" font-size="16" font-weight="700" fill="#1D4ED8">典型场景</text>
+  <text x="72" y="720" font-size="16" fill="#334155">文件系统、GitHub、数据库</text>
+  <text x="72" y="746" font-size="16" fill="#334155">把现成能力接进 Agent</text>
+
+  <!-- A2A -->
+  <rect x="402" y="112" width="338" height="86" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="402" y="112" width="6" height="86" rx="3" fill="#059669"/>
+  <text x="430" y="148" font-size="22" font-weight="700" fill="#047857">A2A</text>
+  <text x="720" y="148" font-size="16" fill="#475569" text-anchor="end">Google</text>
+  <text x="430" y="176" font-size="16" fill="#334155">Agent ↔ Agent：对等协作</text>
+
+  <rect x="402" y="214" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="426" y="240" font-size="16" font-weight="700" fill="#047857">连接对象</text>
+  <text x="426" y="270" font-size="16" fill="#334155">Agent ↔ Agent，双方对等</text>
+  <text x="426" y="296" font-size="16" fill="#334155">谁都能发起，不需要中心调度</text>
+
+  <rect x="402" y="364" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="426" y="390" font-size="16" font-weight="700" fill="#047857">传输形态</text>
+  <text x="426" y="420" font-size="16" fill="#334155">HTTP 上跑 JSON 消息</text>
+  <text x="426" y="446" font-size="16" fill="#334155">端点与能力写在 Agent Card 里</text>
+
+  <rect x="402" y="514" width="338" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="426" y="540" font-size="16" font-weight="700" fill="#047857">发现机制</text>
+  <text x="426" y="570" font-size="16" fill="#334155">先读对方的名片</text>
+  <text x="426" y="596" font-size="16" fill="#334155">按 skill 找到能接活的那个</text>
+
+  <rect x="402" y="664" width="338" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="426" y="690" font-size="16" font-weight="700" fill="#047857">典型场景</text>
+  <text x="426" y="720" font-size="16" fill="#334155">研究员 → 写作 → 编辑</text>
+  <text x="426" y="746" font-size="16" fill="#334155">跨团队、跨厂商的 Agent 协作</text>
+
+  <!-- ANP -->
+  <rect x="756" y="112" width="340" height="86" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="756" y="112" width="6" height="86" rx="3" fill="#EA580C"/>
+  <text x="784" y="148" font-size="22" font-weight="700" fill="#C2410C">ANP</text>
+  <text x="1072" y="148" font-size="16" fill="#475569" text-anchor="end">开源社区</text>
+  <text x="784" y="176" font-size="16" fill="#334155">网络 ↔ 网络：去中心化发现</text>
+
+  <rect x="756" y="214" width="340" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="780" y="240" font-size="16" font-weight="700" fill="#C2410C">连接对象</text>
+  <text x="780" y="270" font-size="16" fill="#334155">网络 ↔ 网络，服务级</text>
+  <text x="780" y="296" font-size="16" fill="#334155">只关心“哪里有这个能力”</text>
+
+  <rect x="756" y="364" width="340" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="780" y="390" font-size="16" font-weight="700" fill="#C2410C">传输形态</text>
+  <text x="780" y="420" font-size="16" fill="#334155">注册中心 + 端点调用</text>
+  <text x="780" y="446" font-size="16" fill="#334155">本章是轻量概念模拟</text>
+
+  <rect x="756" y="514" width="340" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="780" y="540" font-size="16" font-weight="700" fill="#C2410C">发现机制</text>
+  <text x="780" y="570" font-size="16" fill="#334155">register_service 注册</text>
+  <text x="780" y="596" font-size="16" fill="#334155">discover_service 按类型查</text>
+
+  <rect x="756" y="664" width="340" height="110" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="780" y="690" font-size="16" font-weight="700" fill="#C2410C">典型场景</text>
+  <text x="780" y="720" font-size="16" fill="#334155">几十个同类 Agent 动态路由</text>
+  <text x="780" y="746" font-size="16" fill="#334155">按 metadata 的 load 选端点</text>
+
+  <!-- 底部口诀 -->
+  <rect x="48" y="786" width="1048" height="52" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="809" font-size="16" font-weight="700" fill="#0F172A">选型口诀：接外部能力用 MCP，找同伴协作用 A2A；只有要在网络里发现陌生服务，才轮到 ANP。</text>
+  <text x="72" y="830" font-size="16" fill="#475569">生态成熟度目前是 MCP &gt; A2A &gt; ANP；协议都还在早期，选之前先看维护者。</text>
+</svg>
