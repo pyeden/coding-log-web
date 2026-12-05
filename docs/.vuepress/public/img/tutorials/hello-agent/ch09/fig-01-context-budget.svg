@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="上下文预算图。一次调用按示例 128k 窗口分配：系统指令 8k 占 6%，工具 schema 24k 占 19%，对话历史 44k 占 34%，检索结果 30k 占 23%，笔记 10k 占 8%，预留余量 12k 占 9%。右侧给出溢出时的砍伐顺序：先砍检索结果的长尾，再折叠对话历史为最近 5 条加摘要，再把笔记压成标题与结论，最后才合并精简工具 schema；系统指令不参与评分，也不该先砍。底部三条硬规则：reserve_ratio 给指令留座、按 0.7 相关性加 0.3 新近性贪心填充、最后按分区截断并至少保留 50 tokens。">
+  <title>上下文预算：窗口是上限，不是仓库</title>
+  <desc>左侧是一条 128k 窗口的预算条，六段分别标注 token 数与占比，颜色区分必须保留、可压缩、可重建与外置存储。右侧四个编号卡片给出溢出时的砍伐顺序，并说明系统指令不能先砍。底部三张卡片给出预算守护的三条硬规则。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowBudget" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">上下文预算：窗口是上限，不是仓库</text>
+  <text x="48" y="84" font-size="16" fill="#475569">同样装 10 万 token，装什么决定了答得准不准；溢出时先砍谁，才是工程决策。</text>
+  <text x="1056" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝必留　绿＝可压　橙＝可重建　灰＝外置</text>
+
+  <!-- 左：预算构成 -->
+  <rect x="64" y="116" width="520" height="468" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="152" font-size="18" font-weight="700" fill="#0F172A">一次调用的窗口预算（示例 128k）</text>
+
+  <text x="88" y="200" font-size="16" fill="#334155">系统指令</text>
+  <rect x="196" y="176" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="176" width="17" height="32" rx="6" fill="#1D4ED8"/>
+  <text x="474" y="200" font-size="16" fill="#475569">8k · 6%</text>
+
+  <text x="88" y="254" font-size="16" fill="#334155">工具 schema</text>
+  <rect x="196" y="230" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="230" width="51" height="32" rx="6" fill="#60A5FA"/>
+  <text x="474" y="254" font-size="16" fill="#475569">24k · 19%</text>
+
+  <text x="88" y="308" font-size="16" fill="#334155">对话历史</text>
+  <rect x="196" y="284" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="284" width="94" height="32" rx="6" fill="#059669"/>
+  <text x="474" y="308" font-size="16" fill="#475569">44k · 34%</text>
+
+  <text x="88" y="362" font-size="16" fill="#334155">检索结果</text>
+  <rect x="196" y="338" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="338" width="64" height="32" rx="6" fill="#EA580C"/>
+  <text x="474" y="362" font-size="16" fill="#475569">30k · 23%</text>
+
+  <text x="88" y="416" font-size="16" fill="#334155">笔记</text>
+  <rect x="196" y="392" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="392" width="21" height="32" rx="6" fill="#475569"/>
+  <text x="474" y="416" font-size="16" fill="#475569">10k · 8%</text>
+
+  <text x="88" y="470" font-size="16" fill="#334155">预留余量</text>
+  <rect x="196" y="446" width="274" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="196" y="446" width="26" height="32" rx="6" fill="#CBD5E1"/>
+  <text x="474" y="470" font-size="16" fill="#475569">12k · 9%</text>
+
+  <text x="88" y="506" font-size="16" fill="#C2410C">占比取整，合计约 100%；数值只是示例，方法是通用的。</text>
+  <text x="88" y="536" font-size="16" fill="#475569">预算不是配额而是上限：先保指令与工具的最小可用集，</text>
+  <text x="88" y="562" font-size="16" fill="#475569">再用剩下的空间按分数填历史、检索与笔记。</text>
+
+  <line x1="588" y1="350" x2="610" y2="350" stroke="#475569" stroke-width="2" marker-end="url(#arrowBudget)"/>
+  <!-- 右：砍伐顺序 -->
+  <rect x="616" y="116" width="440" height="468" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640" y="152" font-size="18" font-weight="700" fill="#0F172A">溢出时，先砍谁</text>
+
+  <rect x="640" y="172" width="392" height="76" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="664" cy="202" r="14" fill="#EA580C"/>
+  <text x="664" y="208" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="688" y="198" font-size="17" font-weight="700" fill="#C2410C">检索结果</text>
+  <text x="688" y="224" font-size="16" fill="#475569">先留 top-k 前几条，重复段落去重</text>
+
+  <rect x="640" y="258" width="392" height="76" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="664" cy="288" r="14" fill="#059669"/>
+  <text x="664" y="294" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="688" y="284" font-size="17" font-weight="700" fill="#047857">对话历史</text>
+  <text x="688" y="310" font-size="16" fill="#475569">最近 5 条 + 一句摘要，更早的折叠</text>
+
+  <rect x="640" y="344" width="392" height="76" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="664" cy="374" r="14" fill="#475569"/>
+  <text x="664" y="380" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="688" y="370" font-size="17" font-weight="700" fill="#334155">笔记</text>
+  <text x="688" y="396" font-size="16" fill="#475569">只留标题与结论，正文留在文件里</text>
+
+  <rect x="640" y="430" width="392" height="76" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="664" cy="460" r="14" fill="#2563EB"/>
+  <text x="664" y="466" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="688" y="456" font-size="17" font-weight="700" fill="#1D4ED8">工具 schema</text>
+  <text x="688" y="482" font-size="16" fill="#475569">合并重叠工具、精简描述，最后才删</text>
+
+  <rect x="640" y="516" width="392" height="56" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="660" y="538" font-size="16" font-weight="700" fill="#B91C1C">系统指令不参与评分，也不该先砍</text>
+  <text x="660" y="560" font-size="16" fill="#7F1D1D">砍了它，行为边界就变了，等于换了个 Agent。</text>
+
+  <!-- 底：三条硬规则 -->
+  <rect x="64" y="604" width="992" height="208" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="640" font-size="18" font-weight="700" fill="#0F172A">三条硬规则</text>
+
+  <rect x="88" y="656" width="304" height="128" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="88" y="656" width="6" height="128" rx="3" fill="#2563EB"/>
+  <text x="112" y="688" font-size="17" font-weight="700" fill="#1D4ED8">先把指令留住</text>
+  <text x="112" y="718" font-size="16" fill="#334155">reserve_ratio 给它留座</text>
+  <text x="112" y="746" font-size="16" fill="#475569">不参与评分，直接入选。</text>
+
+  <rect x="408" y="656" width="304" height="128" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="408" y="656" width="6" height="128" rx="3" fill="#059669"/>
+  <text x="432" y="688" font-size="17" font-weight="700" fill="#047857">再按分数填满</text>
+  <text x="432" y="718" font-size="16" fill="#334155">0.7 × 相关性 + 0.3 × 新近性</text>
+  <text x="432" y="746" font-size="16" fill="#475569">降序取，装不下就停。</text>
+
+  <rect x="728" y="656" width="304" height="128" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="728" y="656" width="6" height="128" rx="3" fill="#EA580C"/>
+  <text x="752" y="688" font-size="17" font-weight="700" fill="#C2410C">最后才截断</text>
+  <text x="752" y="718" font-size="16" fill="#334155">按分区保留，至少 50 tokens</text>
+  <text x="752" y="746" font-size="16" fill="#475569">保住骨架，而不是整段丢。</text>
+</svg>

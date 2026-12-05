@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="ContextBuilder 的 GSSC 流水线图。build 依次调用四个方法：_gather 汇集系统指令、memory_tool 与 rag_tool 的检索结果、最近 5 条对话历史和 custom_packets，产出 List[ContextPacket]；_select 用 _calculate_relevance 算词重叠相关性、_calculate_recency 算指数衰减新近性，按 0.7 与 0.3 加权后过滤 min_relevance，再降序贪心填充预算，产出 selected_packets；_structure 按 metadata.type 分组，拼成 Role and Policies、Task、Evidence、Context、Output 五段固定骨架；_compress 用 _count_tokens 判断是否超限，超限就按分区逐段保留，剩余超过 50 tokens 时才用 _truncate_text 截断。最后整段作为 system 消息交给 llm.invoke。">
+  <title>ContextBuilder：四步把候选信息拼成一段上下文</title>
+  <desc>纵向四行流程图，每行左侧是阶段与方法名，中间说明该阶段做了什么，最后一行标出产出。四行依次为 _gather、_select、_structure、_compress，行间用箭头连接。底部展示 _structure 产出的五段骨架与 ContextConfig 的三个关键参数，以及注入方式。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowBuilder" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">ContextBuilder：四步把候选信息拼成一段上下文</text>
+  <text x="48" y="84" font-size="16" fill="#475569">build() 串起 GSSC：汇集 → 选择 → 结构化 → 压缩，最后注入 system 消息。</text>
+  <text x="1056" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝流水线阶段　橙＝产出</text>
+
+  <!-- ① Gather -->
+  <rect x="64" y="128" width="992" height="112" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="128" width="6" height="112" rx="3" fill="#2563EB"/>
+  <circle cx="108" cy="162" r="16" fill="#2563EB"/>
+  <text x="108" y="168" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="136" y="170" font-size="22" font-weight="700" fill="#1D4ED8">Gather</text>
+  <text x="136" y="196" font-size="16" fill="#475569">_gather</text>
+  <text x="136" y="222" font-size="16" fill="#334155">多源汇集</text>
+  <text x="320" y="166" font-size="16" fill="#334155">系统指令先入队（relevance_score=1.0）；memory_tool / rag_tool 各自检索</text>
+  <text x="320" y="194" font-size="16" fill="#334155">对话历史只取最近 5 条；custom_packets 原样并入</text>
+  <text x="320" y="222" font-size="16" font-weight="700" fill="#C2410C">产出：List[ContextPacket]</text>
+
+  <line x1="560" y1="240" x2="560" y2="258" stroke="#475569" stroke-width="2" marker-end="url(#arrowBuilder)"/>
+
+  <!-- ② Select -->
+  <rect x="64" y="262" width="992" height="112" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="262" width="6" height="112" rx="3" fill="#059669"/>
+  <circle cx="108" cy="296" r="16" fill="#059669"/>
+  <text x="108" y="302" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="136" y="304" font-size="22" font-weight="700" fill="#047857">Select</text>
+  <text x="136" y="330" font-size="16" fill="#475569">_select</text>
+  <text x="136" y="356" font-size="16" fill="#334155">评分与取舍</text>
+  <text x="320" y="300" font-size="16" fill="#334155">综合分 = 0.7 × 相关性 + 0.3 × 新近性；低于 min_relevance 丢弃</text>
+  <text x="320" y="328" font-size="16" fill="#334155">相关性走 _calculate_relevance（词重叠），新近性走 _calculate_recency</text>
+  <text x="320" y="356" font-size="16" font-weight="700" fill="#C2410C">产出：selected_packets（降序贪心填充预算）</text>
+
+  <line x1="560" y1="374" x2="560" y2="392" stroke="#475569" stroke-width="2" marker-end="url(#arrowBuilder)"/>
+
+  <!-- ③ Structure -->
+  <rect x="64" y="396" width="992" height="112" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="64" y="396" width="6" height="112" rx="3" fill="#475569"/>
+  <circle cx="108" cy="430" r="16" fill="#475569"/>
+  <text x="108" y="436" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="136" y="438" font-size="22" font-weight="700" fill="#334155">Structure</text>
+  <text x="136" y="464" font-size="16" fill="#475569">_structure</text>
+  <text x="136" y="490" font-size="16" fill="#334155">分区排版</text>
+  <text x="320" y="434" font-size="16" fill="#334155">按 metadata.type 分组：系统指令进 [Role &amp; Policies]</text>
+  <text x="320" y="462" font-size="16" fill="#334155">证据进 [Evidence]，其余进 [Context]；[Task] 与 [Output] 直接写</text>
+  <text x="320" y="490" font-size="16" font-weight="700" fill="#C2410C">产出：固定骨架的上下文字符串</text>
+
+  <line x1="560" y1="508" x2="560" y2="526" stroke="#475569" stroke-width="2" marker-end="url(#arrowBuilder)"/>
+
+  <!-- ④ Compress -->
+  <rect x="64" y="530" width="992" height="112" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="64" y="530" width="6" height="112" rx="3" fill="#EA580C"/>
+  <circle cx="108" cy="564" r="16" fill="#EA580C"/>
+  <text x="108" y="570" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="136" y="572" font-size="22" font-weight="700" fill="#C2410C">Compress</text>
+  <text x="136" y="598" font-size="16" fill="#475569">_compress</text>
+  <text x="136" y="624" font-size="16" fill="#334155">兜底压缩</text>
+  <text x="320" y="568" font-size="16" fill="#334155">_count_tokens 先量体积；未超 max_tokens 就原样返回</text>
+  <text x="320" y="596" font-size="16" fill="#334155">超限按分区逐段保留，剩余 &gt;50 tokens 才用 _truncate_text</text>
+  <text x="320" y="624" font-size="16" font-weight="700" fill="#C2410C">产出：压缩后仍保骨架的文本</text>
+
+  <!-- 底部：骨架与注入 -->
+  <rect x="64" y="660" width="992" height="138" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="690" font-size="18" font-weight="700" fill="#0F172A">注入：整段作为 system 消息交给 llm.invoke</text>
+
+  <rect x="88" y="700" width="176" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="176" y="723" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">[Role &amp; Policies]</text>
+  <rect x="274" y="700" width="88" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="318" y="723" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">[Task]</text>
+  <rect x="372" y="700" width="128" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="436" y="723" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">[Evidence]</text>
+  <rect x="510" y="700" width="124" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="572" y="723" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">[Context]</text>
+  <rect x="644" y="700" width="108" height="34" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="698" y="723" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">[Output]</text>
+
+  <text x="88" y="764" font-size="16" fill="#475569">ContextConfig：max_tokens 3000 · reserve_ratio 0.2 · relevance_weight 0.7 / recency_weight 0.3</text>
+  <text x="88" y="786" font-size="16" fill="#475569">预算够就五段齐全；预算不够就逐段保留，绝不整段丢弃。</text>
+</svg>

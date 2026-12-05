@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="NoteTool 与 TerminalTool 的分工对比图。左侧 NoteTool 是结构化笔记：把结论写进 Markdown，YAML 头记录 id、type、tags，正文记录状态、结论、阻塞与行动项；七个操作是 create、read、update、search、list、summary、delete；回注时用 _retrieve_relevant_notes 取三条，再经 _notes_to_packets 变成 ContextPacket；风险低，只碰自己 workspace 的 md 文件，真正的风险是过时与膨胀。右侧 TerminalTool 是即时文件访问：直接跑只读命令看现场，四层护栏是命令白名单 ALLOWED_COMMANDS、workspace 沙箱挡住点点逃逸、timeout 30 秒、max_output_size 10MB；回注只带命中片段，由 _execute_command 执行、_handle_cd 导航；风险中高，白名单挡不住路径逃逸与超大输出。底部三句口诀：要跨轮保留用 NoteTool，要此刻确认用 TerminalTool，两者都别把原文回灌上下文。">
+  <title>NoteTool 与 TerminalTool：一个记住，一个看清</title>
+  <desc>左右两栏对比。左栏绿色，讲 NoteTool 的写入格式、七个操作、回注路径与低风险来源；右栏橙色，讲 TerminalTool 的只读命令、四层护栏、回注路径与中高风险。中间圆标注明两者可以并用。底部三张卡片给出选择口诀。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">NoteTool 与 TerminalTool：一个记住，一个看清</text>
+  <text x="48" y="84" font-size="16" fill="#475569">一个把结论存到磁盘，一个把现场读进上下文；能力不同，风险差一个量级。</text>
+  <text x="1056" y="84" font-size="16" fill="#475569" text-anchor="end">绿＝写下来（持久）　橙＝看现场（即时）</text>
+
+  <!-- 左：NoteTool -->
+  <rect x="64" y="120" width="468" height="460" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="120" width="6" height="460" rx="3" fill="#059669"/>
+  <rect x="440" y="132" width="72" height="28" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="476" y="151" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">风险 低</text>
+  <text x="88" y="166" font-size="22" font-weight="700" fill="#047857">NoteTool · 结构化笔记</text>
+  <text x="88" y="192" font-size="16" fill="#475569">note_tool.py｜写下来，跨轮还在</text>
+  <line x1="88" y1="206" x2="508" y2="206" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="88" y="232" font-size="16" font-weight="700" fill="#C2410C">做什么</text>
+  <text x="88" y="256" font-size="16" fill="#334155">结论写进 Markdown，YAML 头记 id / type / tags</text>
+  <text x="88" y="280" font-size="16" fill="#334155">正文记状态、结论、阻塞与行动项。</text>
+
+  <text x="88" y="310" font-size="16" font-weight="700" fill="#C2410C">七个操作</text>
+  <rect x="88" y="318" width="84" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="130" y="338" font-size="16" fill="#047857" text-anchor="middle">create</text>
+  <rect x="180" y="318" width="70" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="215" y="338" font-size="16" fill="#047857" text-anchor="middle">read</text>
+  <rect x="258" y="318" width="84" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="300" y="338" font-size="16" fill="#047857" text-anchor="middle">update</text>
+  <rect x="350" y="318" width="84" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="392" y="338" font-size="16" fill="#047857" text-anchor="middle">search</text>
+  <rect x="88" y="354" width="70" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="123" y="374" font-size="16" fill="#047857" text-anchor="middle">list</text>
+  <rect x="166" y="354" width="100" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="216" y="374" font-size="16" fill="#047857" text-anchor="middle">summary</text>
+  <rect x="274" y="354" width="84" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="316" y="374" font-size="16" fill="#047857" text-anchor="middle">delete</text>
+
+  <text x="88" y="420" font-size="16" font-weight="700" fill="#C2410C">回注上下文</text>
+  <text x="88" y="444" font-size="16" fill="#334155">_retrieve_relevant_notes 取 3 条，</text>
+  <text x="88" y="468" font-size="16" fill="#334155">再 _notes_to_packets 变成 ContextPacket。</text>
+
+  <text x="88" y="496" font-size="16" font-weight="700" fill="#C2410C">风险</text>
+  <text x="88" y="520" font-size="16" fill="#334155">低：只碰自己 workspace 的 .md；</text>
+  <text x="88" y="544" font-size="16" fill="#334155">怕过时与膨胀 → summary 收口、delete 清理。</text>
+
+  <!-- 右：TerminalTool -->
+  <rect x="588" y="120" width="468" height="460" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="588" y="120" width="6" height="460" rx="3" fill="#EA580C"/>
+  <rect x="944" y="132" width="88" height="28" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="988" y="151" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">风险 中高</text>
+  <text x="612" y="166" font-size="22" font-weight="700" fill="#C2410C">TerminalTool · 即时访问</text>
+  <text x="612" y="192" font-size="16" fill="#475569">terminal_tool.py｜现在看一眼，看完即弃</text>
+  <line x1="612" y1="206" x2="1032" y2="206" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="612" y="232" font-size="16" font-weight="700" fill="#C2410C">做什么</text>
+  <text x="612" y="256" font-size="16" fill="#334155">直接跑只读命令看现场：</text>
+  <text x="612" y="280" font-size="16" fill="#334155">ls、head、tail、grep、find、wc。</text>
+
+  <text x="612" y="310" font-size="16" font-weight="700" fill="#C2410C">四层护栏</text>
+  <text x="612" y="328" font-size="16" fill="#334155">① 命令白名单 ALLOWED_COMMANDS</text>
+  <text x="612" y="352" font-size="16" fill="#334155">② workspace 沙箱，挡住 .. 逃逸</text>
+  <text x="612" y="376" font-size="16" fill="#334155">③ timeout=30 秒，超时即失败</text>
+  <text x="612" y="400" font-size="16" fill="#334155">④ max_output_size=10MB，超出截断</text>
+
+  <text x="612" y="420" font-size="16" font-weight="700" fill="#C2410C">回注上下文</text>
+  <text x="612" y="444" font-size="16" fill="#334155">只带命中片段回来，不搬整个文件；</text>
+  <text x="612" y="468" font-size="16" fill="#334155">_execute_command 执行，_handle_cd 导航。</text>
+
+  <text x="612" y="496" font-size="16" font-weight="700" fill="#C2410C">风险</text>
+  <text x="612" y="520" font-size="16" fill="#334155">中高：白名单挡不住路径逃逸与超大输出；</text>
+  <text x="612" y="544" font-size="16" fill="#334155">四层护栏按序生效，永不放开写命令。</text>
+
+  <!-- 中间：并用 -->
+  <circle cx="560" cy="350" r="26" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="560" y="356" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">并用</text>
+
+  <!-- 底：分工口诀 -->
+  <rect x="64" y="596" width="992" height="216" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="632" font-size="18" font-weight="700" fill="#0F172A">分工口诀：一个负责记住，一个负责看清</text>
+
+  <rect x="88" y="648" width="304" height="140" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="112" y="678" font-size="17" font-weight="700" fill="#047857">要跨轮保留 → NoteTool</text>
+  <text x="112" y="706" font-size="16" fill="#334155">写一次，之后 search 取回结论。</text>
+  <text x="112" y="732" font-size="16" fill="#475569">它是文件，不怕上下文被重置。</text>
+
+  <rect x="408" y="648" width="304" height="140" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="432" y="678" font-size="17" font-weight="700" fill="#C2410C">要此刻确认 → TerminalTool</text>
+  <text x="432" y="706" font-size="16" fill="#334155">看完即弃，值得留的再落成笔记。</text>
+  <text x="432" y="732" font-size="16" fill="#475569">它是命令，不负责替你记。</text>
+
+  <rect x="728" y="648" width="304" height="140" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="752" y="678" font-size="17" font-weight="700" fill="#1D4ED8">两者都别回灌原文</text>
+  <text x="752" y="706" font-size="16" fill="#334155">笔记给结论，终端给片段；</text>
+  <text x="752" y="732" font-size="16" fill="#475569">原文留在磁盘，按需再看。</text>
+</svg>
