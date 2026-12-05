@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="HelloAgents 的四层架构：最上层是 Agent 层，包含 Message、Config、Agent 基类与五个范式实现，对应 7.3 与 7.4；第二层是 LLM 层，HelloAgentsLLM 统一 think 与 invoke 两个入口，内部做 provider 解析与自动检测，对应 7.2；第三层是工具层，Tool 基类、ToolRegistry 注册表、参数校验与执行容错，对应 7.5；最下层是记忆与配置，对话历史、Config、异常体系与日志贯穿所有层。箭头自上而下表示调用方向。">
+  <title>HelloAgents 的四层：范式、模型、工具、配置</title>
+  <desc>四层堆叠图。Agent 层在最上，装着 Message、Config、Agent 基类，以及 SimpleAgent、ReActAgent、ReflectionAgent、PlanAndSolve、FunctionCall 五个实现；LLM 层提供统一调用入口与 provider 自动检测；工具层负责工具基类、注册表、参数校验与执行容错；记忆与配置层放对话历史、Config、异常与日志。顶部标注 7.1 先给蓝图，7.2 到 7.5 逐层落地；底部图例说明箭头是调用方向，颜色区分层族。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">HelloAgents 的四层：范式、模型、工具、配置</text>
+  <text x="48" y="88" font-size="16" fill="#475569">上层只认下层暴露的接口：换模型不动范式，加工具不动主循环。</text>
+
+  <rect x="48" y="108" width="1024" height="50" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="64" y="118" width="72" height="30" rx="6" fill="#2563EB"/>
+  <text x="100" y="139" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7.1</text>
+  <text x="152" y="139" font-size="16" fill="#334155">本章先在这里定分层，再用 7.2–7.5 逐层把蓝图写成代码。</text>
+
+  <!-- Agent 层 -->
+  <rect x="48" y="174" width="1024" height="156" rx="12" fill="#FFFBF5" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="174" width="150" height="156" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="66" y="214" font-size="22" font-weight="700" fill="#C2410C">Agent 层</text>
+  <text x="66" y="240" font-size="16" fill="#EA580C">范式与编排</text>
+  <text x="66" y="268" font-size="16" fill="#475569">§7.3 · §7.4</text>
+
+  <rect x="210" y="190" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="226" y="212" font-size="17" font-weight="700" fill="#0F172A">Message</text>
+  <text x="226" y="238" font-size="16" fill="#475569">role + content 的容器</text>
+
+  <rect x="503" y="190" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="519" y="212" font-size="17" font-weight="700" fill="#0F172A">Config</text>
+  <text x="519" y="238" font-size="16" fill="#475569">.env 读取与默认值</text>
+
+  <rect x="796" y="190" width="276" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="812" y="212" font-size="17" font-weight="700" fill="#0F172A">Agent 基类</text>
+  <text x="812" y="238" font-size="16" fill="#475569">add_message / run</text>
+
+  <rect x="210" y="264" width="161" height="54" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="290" y="297" font-size="16" fill="#9A3412" text-anchor="middle">SimpleAgent</text>
+  <rect x="385" y="264" width="161" height="54" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="465" y="297" font-size="16" fill="#9A3412" text-anchor="middle">ReActAgent</text>
+  <rect x="560" y="264" width="161" height="54" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="640" y="297" font-size="16" fill="#9A3412" text-anchor="middle">ReflectionAgent</text>
+  <rect x="735" y="264" width="161" height="54" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="815" y="297" font-size="16" fill="#9A3412" text-anchor="middle">PlanAndSolve</text>
+  <rect x="910" y="264" width="161" height="54" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="990" y="297" font-size="16" fill="#9A3412" text-anchor="middle">FunctionCall</text>
+
+  <line x1="560" y1="331" x2="560" y2="343" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="940" y1="331" x2="940" y2="343" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <!-- LLM 层 -->
+  <rect x="48" y="346" width="1024" height="138" rx="12" fill="#F8FAFF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="346" width="150" height="138" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="400" font-size="22" font-weight="700" fill="#1D4ED8">LLM 层</text>
+  <text x="66" y="426" font-size="16" fill="#2563EB">统一模型入口</text>
+  <text x="66" y="454" font-size="16" fill="#475569">§7.2</text>
+
+  <rect x="210" y="362" width="276" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="226" y="390" font-size="17" font-weight="700" fill="#0F172A">HelloAgentsLLM</text>
+  <text x="226" y="414" font-size="16" fill="#475569">think 流式 / invoke 一次性</text>
+  <text x="226" y="438" font-size="16" fill="#475569">继承它就能加 provider</text>
+
+  <rect x="503" y="362" width="276" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="519" y="390" font-size="17" font-weight="700" fill="#0F172A">自动检测 provider</text>
+  <text x="519" y="414" font-size="16" fill="#475569">先看专用环境变量</text>
+  <text x="519" y="438" font-size="16" fill="#475569">再看 base_url 的端口</text>
+
+  <rect x="796" y="362" width="276" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="812" y="390" font-size="17" font-weight="700" fill="#0F172A">云端与本地同一套</text>
+  <text x="812" y="414" font-size="16" fill="#475569">OpenAI 兼容即接入</text>
+  <text x="812" y="438" font-size="16" fill="#475569">vllm / ollama 只是 provider</text>
+
+  <line x1="560" y1="487" x2="560" y2="497" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="940" y1="487" x2="940" y2="497" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <!-- 工具层 -->
+  <rect x="48" y="500" width="1024" height="138" rx="12" fill="#F7FEFB" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="500" width="150" height="138" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="66" y="554" font-size="22" font-weight="700" fill="#047857">工具层</text>
+  <text x="66" y="580" font-size="16" fill="#059669">注册与执行</text>
+  <text x="66" y="608" font-size="16" fill="#475569">§7.5</text>
+
+  <rect x="210" y="516" width="202" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="226" y="544" font-size="17" font-weight="700" fill="#0F172A">Tool 基类</text>
+  <text x="226" y="568" font-size="16" fill="#475569">name / description</text>
+  <text x="226" y="592" font-size="16" fill="#475569">run(**kwargs)</text>
+
+  <rect x="430" y="516" width="202" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="446" y="544" font-size="17" font-weight="700" fill="#0F172A">ToolRegistry</text>
+  <text x="446" y="568" font-size="16" fill="#475569">register / get</text>
+  <text x="446" y="592" font-size="16" fill="#475569">按名字取实例</text>
+
+  <rect x="650" y="516" width="202" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666" y="544" font-size="17" font-weight="700" fill="#0F172A">参数校验</text>
+  <text x="666" y="568" font-size="16" fill="#475569">必填与类型</text>
+  <text x="666" y="592" font-size="16" fill="#475569">不合格就不执行</text>
+
+  <rect x="870" y="516" width="202" height="106" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="886" y="544" font-size="17" font-weight="700" fill="#0F172A">执行与容错</text>
+  <text x="886" y="568" font-size="16" fill="#475569">异常包成文本</text>
+  <text x="886" y="592" font-size="16" fill="#475569">回灌给模型</text>
+
+  <line x1="560" y1="639" x2="560" y2="651" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="940" y1="639" x2="940" y2="651" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <!-- 记忆与配置 -->
+  <rect x="48" y="654" width="1024" height="118" rx="12" fill="#FCFCFD" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="48" y="654" width="150" height="118" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="66" y="700" font-size="22" font-weight="700" fill="#334155">记忆与配置</text>
+  <text x="66" y="726" font-size="16" fill="#475569">贯穿所有层</text>
+  <text x="66" y="752" font-size="16" fill="#475569">§7.3.2 · §8</text>
+
+  <rect x="210" y="668" width="202" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="226" y="694" font-size="17" font-weight="700" fill="#0F172A">对话历史</text>
+  <text x="226" y="718" font-size="16" fill="#475569">add_message()</text>
+  <text x="226" y="740" font-size="16" fill="#475569">get_history()</text>
+
+  <rect x="430" y="668" width="202" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="446" y="694" font-size="17" font-weight="700" fill="#0F172A">Config</text>
+  <text x="446" y="718" font-size="16" fill="#475569">读 .env</text>
+  <text x="446" y="740" font-size="16" fill="#475569">缺省值兜底</text>
+
+  <rect x="650" y="668" width="202" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666" y="694" font-size="17" font-weight="700" fill="#0F172A">异常体系</text>
+  <text x="666" y="718" font-size="16" fill="#475569">HelloAgentsError</text>
+  <text x="666" y="740" font-size="16" fill="#475569">按层抛出</text>
+
+  <rect x="870" y="668" width="202" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="886" y="694" font-size="17" font-weight="700" fill="#0F172A">日志</text>
+  <text x="886" y="718" font-size="16" fill="#475569">provider 检测</text>
+  <text x="886" y="740" font-size="16" fill="#475569">调用轨迹</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="788" width="1024" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="64" y1="812" x2="96" y2="812" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <text x="108" y="818" font-size="16" fill="#475569">调用方向</text>
+  <rect x="216" y="804" width="14" height="14" rx="3" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="240" y="818" font-size="16" fill="#475569">范式</text>
+  <rect x="302" y="804" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="326" y="818" font-size="16" fill="#475569">模型</text>
+  <rect x="388" y="804" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="412" y="818" font-size="16" fill="#475569">工具</text>
+  <rect x="474" y="804" width="14" height="14" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="498" y="818" font-size="16" fill="#475569">配置</text>
+  <text x="580" y="818" font-size="16" fill="#334155">读法：从 Agent 层往下看，每一层只依赖下一层暴露的接口。</text>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="工具系统的三段：定义与注册、调用链、错误兜底。第一段是 Tool 基类定义 name、description 与 run 方法，ToolRegistry 用字典保存名字到实例的映射，并由 to_openai_schema 生成给模型看的工具清单。第二段是调用链：Agent 决定调用并解析参数，参数校验检查必填与类型，执行阶段可能慢也可能抛异常，最后把结果转成 observation 文本回填。第三段是三类失败的兜底：工具名没注册、参数缺失或类型错、执行抛异常，分别对应不执行直接报错、拒绝调用指明字段、捕获并包成文本。">
+  <title>工具系统：注册、校验、执行、兜底</title>
+  <desc>上方三块是接入顺序：先用 Tool 基类定义工具，再用 ToolRegistry 注册，最后由 to_openai_schema 把工具清单交给模型。中间是四个方框组成的调用链，箭头表示调用方向。下方是三行错误表，列出错误类型、发生位置、框架处理方式与模型最终看到的文本。底部图例说明实线是调用、虚线是错误回传。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowRight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="54" font-size="28" font-weight="700" fill="#0F172A">工具系统：注册、校验、执行、兜底</text>
+  <text x="48" y="88" font-size="16" fill="#475569">工具是 Agent 唯一伸向外部的手：注册表让它可被找到，校验与兜底让它不出脏数据。</text>
+
+  <!-- 接入顺序 -->
+  <rect x="48" y="112" width="325" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="66" y="126" width="28" height="28" rx="6" fill="#2563EB"/>
+  <text x="80" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="104" y="147" font-size="17" font-weight="700" fill="#0F172A">Tool 基类</text>
+  <text x="66" y="178" font-size="16" fill="#475569">name / description</text>
+  <text x="66" y="202" font-size="16" fill="#475569">run(**kwargs) -> str</text>
+  <text x="66" y="226" font-size="16" fill="#475569">一个类就是一只工具</text>
+
+  <rect x="397" y="112" width="325" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="415" y="126" width="28" height="28" rx="6" fill="#2563EB"/>
+  <text x="429" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="453" y="147" font-size="17" font-weight="700" fill="#0F172A">ToolRegistry</text>
+  <text x="415" y="178" font-size="16" fill="#475569">dict：名字 → 实例</text>
+  <text x="415" y="202" font-size="16" fill="#475569">register / get / list</text>
+  <text x="415" y="226" font-size="16" fill="#475569">重名即覆盖或报错</text>
+
+  <rect x="746" y="112" width="325" height="150" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="764" y="126" width="28" height="28" rx="6" fill="#2563EB"/>
+  <text x="778" y="146" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="802" y="147" font-size="17" font-weight="700" fill="#0F172A">给模型看的清单</text>
+  <text x="764" y="178" font-size="16" fill="#475569">to_openai_schema()</text>
+  <text x="764" y="202" font-size="16" fill="#475569">参数类型与必填项</text>
+  <text x="764" y="226" font-size="16" fill="#475569">模型据此决定调谁</text>
+
+  <text x="48" y="292" font-size="17" font-weight="700" fill="#0F172A">调用链：一次工具调用里发生的事</text>
+
+  <rect x="48" y="306" width="232" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="336" font-size="17" font-weight="700" fill="#0F172A">Agent 决定调用</text>
+  <text x="64" y="362" font-size="16" fill="#475569">参数从模型输出解析</text>
+  <text x="64" y="386" font-size="16" fill="#475569">名字必须命中注册表</text>
+
+  <rect x="312" y="306" width="232" height="110" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="328" y="336" font-size="17" font-weight="700" fill="#1D4ED8">参数校验</text>
+  <text x="328" y="362" font-size="16" fill="#475569">必填、类型、枚举</text>
+  <text x="328" y="386" font-size="16" fill="#475569">不合格直接拒绝</text>
+
+  <rect x="576" y="306" width="232" height="110" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="592" y="336" font-size="17" font-weight="700" fill="#047857">执行</text>
+  <text x="592" y="362" font-size="16" fill="#475569">可能慢、可能抛异常</text>
+  <text x="592" y="386" font-size="16" fill="#475569">有超时与捕获</text>
+
+  <rect x="840" y="306" width="232" height="110" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="856" y="336" font-size="17" font-weight="700" fill="#C2410C">结果回填</text>
+  <text x="856" y="362" font-size="16" fill="#475569">转成 observation 文本</text>
+  <text x="856" y="386" font-size="16" fill="#475569">拼回消息继续推理</text>
+
+  <line x1="283" y1="360" x2="308" y2="360" stroke="#475569" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <line x1="547" y1="360" x2="572" y2="360" stroke="#475569" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <line x1="811" y1="360" x2="836" y2="360" stroke="#475569" stroke-width="2" marker-end="url(#arrowRight)"/>
+
+  <text x="48" y="452" font-size="17" font-weight="700" fill="#0F172A">出错时：三类失败，三种兜底</text>
+
+  <rect x="48" y="466" width="1024" height="44" fill="#F1F5F9"/>
+  <text x="64" y="494" font-size="16" font-weight="700" fill="#0F172A">错误</text>
+  <text x="274" y="494" font-size="16" font-weight="700" fill="#0F172A">在哪发生</text>
+  <text x="514" y="494" font-size="16" font-weight="700" fill="#0F172A">框架怎么处理</text>
+  <text x="814" y="494" font-size="16" font-weight="700" fill="#0F172A">模型看到什么</text>
+
+  <text x="64" y="544" font-size="16" fill="#334155">工具名没注册</text>
+  <text x="274" y="544" font-size="16" fill="#334155">registry.get 没命中</text>
+  <text x="514" y="544" font-size="16" fill="#334155">不执行，直接报错</text>
+  <text x="814" y="544" font-size="16" fill="#334155">「没有这个工具」</text>
+
+  <text x="64" y="600" font-size="16" fill="#334155">参数缺失或类型错</text>
+  <text x="274" y="600" font-size="16" fill="#334155">校验层，进执行之前</text>
+  <text x="514" y="600" font-size="16" fill="#334155">拒绝调用，指明字段</text>
+  <text x="814" y="600" font-size="16" fill="#334155">「缺 query 参数」</text>
+
+  <text x="64" y="656" font-size="16" fill="#334155">执行时抛异常</text>
+  <text x="274" y="656" font-size="16" fill="#334155">tool.run 内部</text>
+  <text x="514" y="656" font-size="16" fill="#334155">捕获并包成文本</text>
+  <text x="814" y="656" font-size="16" fill="#334155">错误摘要，可重试</text>
+
+  <line x1="48" y1="510" x2="1072" y2="510" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="48" y1="566" x2="1072" y2="566" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="48" y1="622" x2="1072" y2="622" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="48" y1="678" x2="1072" y2="678" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="712" font-size="16" fill="#475569">注册表让工具能被按名找到，校验让错误停在模型那一侧，兜底让一次失败不至于毁掉整轮对话。</text>
+
+  <line x1="48" y1="756" x2="84" y2="756" stroke="#475569" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <text x="92" y="762" font-size="16" fill="#475569">调用</text>
+  <line x1="152" y1="756" x2="188" y2="756" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="196" y="762" font-size="16" fill="#475569">错误转文本回灌</text>
+  <text x="340" y="762" font-size="16" fill="#334155">1 2 3 = 上手顺序：先定义、再注册、再让模型看见</text>
+</svg>
