@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="四种记忆从人脑到智能体的落点：工作记忆是 15 到 30 秒、7±2 项的当前任务处理台，落到 WorkingMemory，纯内存、默认 50 条、TTL 60 分钟；情景记忆是一次带时间地点的经历，落到 EpisodicMemory，SQLite 存结构、Qdrant 存向量；语义记忆是概念事实与关系，落到 SemanticMemory，Qdrant 向量加 Neo4j 图谱；程序记忆是技能与步骤，框架没有单独的类，落在 system prompt、工具 schema 与固定流程里。">
+  <title>四种记忆：人脑怎么分，智能体放在哪</title>
+  <desc>左右对照图。左边是人脑记忆的四层：工作记忆、情景记忆、语义记忆、程序记忆，分别标注持续时间、容量与例子；右边是 HelloAgents 的落点：WorkingMemory、EpisodicMemory、SemanticMemory 三个类，以及程序记忆在提示词和工具中的工程实现。每条右侧卡片标出 8.2.5 的小节号、存储方案与评分公式。顶部说明感觉记忆只停留 0.5 到 3 秒，工程上就是刚到的消息与附件，通常不单独建库。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowMap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">四种记忆：人脑怎么分，智能体放在哪</text>
+  <text x="48" y="84" font-size="16" fill="#475569">感觉记忆只留 0.5–3 秒，工程上就是刚到的消息与附件；真正要建库的是后面四层。</text>
+
+  <text x="48" y="118" font-size="18" font-weight="700" fill="#475569">人脑记忆的分层（8.1.1）</text>
+  <text x="452" y="118" font-size="18" font-weight="700" fill="#475569">智能体里的落点（8.2）</text>
+
+  <!-- 工作记忆 -->
+  <rect x="48" y="134" width="352" height="148" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="152" width="44" height="28" rx="6" fill="#2563EB"/>
+  <text x="86" y="172" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+  <text x="120" y="174" font-size="22" font-weight="700" fill="#1D4ED8">工作记忆</text>
+  <text x="64" y="212" font-size="16" fill="#334155">15–30 秒 · 7±2 个项目</text>
+  <text x="64" y="240" font-size="16" fill="#475569">当前任务的处理台，容量小、易失</text>
+  <text x="64" y="268" font-size="16" fill="#475569">例：刚说的那句话、正在算的数</text>
+
+  <rect x="452" y="134" width="620" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="452" y="134" width="4" height="148" rx="2" fill="#2563EB"/>
+  <text x="476" y="168" font-size="20" font-weight="700" fill="#0F172A">WorkingMemory</text>
+  <rect x="986" y="146" width="68" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1020" y="165" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="middle">8.2.5</text>
+  <text x="476" y="206" font-size="16" fill="#334155">纯内存，默认 50 条，TTL 60 分钟，重启即丢</text>
+  <text x="476" y="234" font-size="16" fill="#475569">检索：TF-IDF 0.7 + 关键词 0.3，再乘时间衰减</text>
+  <text x="476" y="262" font-size="16" fill="#475569">只活在当前会话，过期先清、超容量先淘汰低分</text>
+
+  <line x1="406" y1="208" x2="444" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#arrowMap)"/>
+
+  <!-- 情景记忆 -->
+  <rect x="48" y="292" width="352" height="148" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="310" width="44" height="28" rx="6" fill="#059669"/>
+  <text x="86" y="330" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+  <text x="120" y="332" font-size="22" font-weight="700" fill="#047857">情景记忆</text>
+  <text x="64" y="370" font-size="16" fill="#334155">一次经历 · 带时间、地点、人物</text>
+  <text x="64" y="398" font-size="16" fill="#475569">“上周三那次部署失败”</text>
+  <text x="64" y="426" font-size="16" fill="#475569">可复盘、可回顾，按事件而不是概念存</text>
+
+  <rect x="452" y="292" width="620" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="452" y="292" width="4" height="148" rx="2" fill="#059669"/>
+  <text x="476" y="326" font-size="20" font-weight="700" fill="#0F172A">EpisodicMemory</text>
+  <rect x="986" y="304" width="68" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1020" y="323" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">8.2.5</text>
+  <text x="476" y="364" font-size="16" fill="#334155">SQLite 存结构与时间，Qdrant 存语义向量</text>
+  <text x="476" y="392" font-size="16" fill="#475569">评分：向量 0.8 + 时间近因 0.2，再乘重要性</text>
+  <text x="476" y="420" font-size="16" fill="#475569">先按会话/时间过滤，再做向量召回，避免串人</text>
+
+  <line x1="406" y1="366" x2="444" y2="366" stroke="#475569" stroke-width="2" marker-end="url(#arrowMap)"/>
+
+  <!-- 语义记忆 -->
+  <rect x="48" y="450" width="352" height="148" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <rect x="64" y="468" width="44" height="28" rx="6" fill="#EA580C"/>
+  <text x="86" y="488" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text>
+  <text x="120" y="490" font-size="22" font-weight="700" fill="#C2410C">语义记忆</text>
+  <text x="64" y="528" font-size="16" fill="#334155">概念、事实与关系，不依赖某次经历</text>
+  <text x="64" y="556" font-size="16" fill="#475569">“Qdrant 是向量数据库”</text>
+  <text x="64" y="584" font-size="16" fill="#475569">例：用户偏好、领域规则、实体关系</text>
+
+  <rect x="452" y="450" width="620" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="452" y="450" width="4" height="148" rx="2" fill="#EA580C"/>
+  <text x="476" y="484" font-size="20" font-weight="700" fill="#0F172A">SemanticMemory</text>
+  <rect x="986" y="462" width="68" height="26" rx="13" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="1020" y="481" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">8.2.5</text>
+  <text x="476" y="522" font-size="16" fill="#334155">Qdrant 向量 + Neo4j 知识图谱，双通道召回</text>
+  <text x="476" y="550" font-size="16" fill="#475569">评分：向量 0.7 + 图 0.3，再乘重要性</text>
+  <text x="476" y="578" font-size="16" fill="#475569">写入时抽实体与关系，检索时向量和图各取一半</text>
+
+  <line x1="406" y1="524" x2="444" y2="524" stroke="#475569" stroke-width="2" marker-end="url(#arrowMap)"/>
+
+  <!-- 程序记忆 -->
+  <rect x="48" y="608" width="352" height="148" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="64" y="626" width="44" height="28" rx="6" fill="#475569"/>
+  <text x="86" y="646" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+  <text x="120" y="648" font-size="22" font-weight="700" fill="#334155">程序记忆</text>
+  <text x="64" y="686" font-size="16" fill="#334155">技能、习惯、步骤：说不清但做得出</text>
+  <text x="64" y="714" font-size="16" fill="#475569">“遇到报错先看日志，再复现”</text>
+  <text x="64" y="742" font-size="16" fill="#475569">例：骑自行车、排查问题的固定套路</text>
+
+  <rect x="452" y="608" width="620" height="148" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1" stroke-dasharray="6 4"/>
+  <rect x="452" y="608" width="4" height="148" rx="2" fill="#475569"/>
+  <text x="476" y="642" font-size="20" font-weight="700" fill="#0F172A">框架没有单独的类</text>
+  <rect x="976" y="620" width="78" height="26" rx="13" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="1015" y="639" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">工程缺口</text>
+  <text x="476" y="680" font-size="16" fill="#334155">落在 system prompt、工具 schema 与固定流程里</text>
+  <text x="476" y="708" font-size="16" fill="#475569">8.2.5（4）是 PerceptualMemory，补图像/音频，不是程序记忆</text>
+  <text x="476" y="736" font-size="16" fill="#C2410C">程序性知识靠提示词与工具固化，通常不建向量库</text>
+
+  <line x1="406" y1="682" x2="444" y2="682" stroke="#475569" stroke-width="2" marker-end="url(#arrowMap)"/>
+
+  <!-- 图例 -->
+  <rect x="48" y="780" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="72" y="793" font-size="16" fill="#475569">工作</text>
+  <rect x="128" y="780" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="152" y="793" font-size="16" fill="#475569">情景</text>
+  <rect x="208" y="780" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="232" y="793" font-size="16" fill="#475569">语义</text>
+  <rect x="288" y="780" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="312" y="793" font-size="16" fill="#475569">程序</text>
+  <line x1="372" y1="788" x2="404" y2="788" stroke="#475569" stroke-width="2" marker-end="url(#arrowMap)"/>
+  <text x="416" y="793" font-size="16" fill="#475569">设计映射，不是继承关系</text>
+  <text x="620" y="793" font-size="16" fill="#475569">读法：左边问「人脑怎么分」，右边问「代码在哪、怎么算」。</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="记忆系统的闭环：存储、检索、注入上下文、更新与遗忘。存储的触发时机是用户给出稳定偏好、任务完成、工具返回关键结果或会话结束；检索发生在每轮回答前，先按类型路由再混合评分取 top-k；注入发生在调用大模型之前，做摘要、格式化和 token 预算截断；更新与遗忘发生在会话结束、定时任务或容量到上限时，consolidate 把工作记忆提升为情景记忆再提升为语义记忆，forget 支持重要性、时间、容量三种策略。中间的 MemoryManager 统一调度四类记忆。">
+  <title>记忆闭环：写进去、取出来、拼进上下文、再固化</title>
+  <desc>四阶段闭环图。左上存储，右上检索，右下注入上下文，左下更新与遗忘，箭头顺时针连接。每个阶段标出触发时机与关键动作；中间是 MemoryManager，所有操作都经过它调度。四条橙色小标签说明什么时候进入下一阶段。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">记忆闭环：写进去、取出来、拼进上下文、再固化</text>
+  <text x="48" y="84" font-size="16" fill="#475569">记忆不是「存了就有」：没有检索与注入，库再大也与这一轮回答无关。</text>
+
+  <!-- 存储 -->
+  <rect x="64" y="128" width="400" height="208" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="128" width="6" height="208" rx="3" fill="#2563EB"/>
+  <text x="88" y="168" font-size="22" font-weight="700" fill="#1D4ED8">① 存储 write</text>
+  <text x="88" y="198" font-size="16" font-weight="700" fill="#C2410C">何时写</text>
+  <text x="88" y="226" font-size="16" fill="#334155">用户给出稳定偏好、任务完成</text>
+  <text x="88" y="254" font-size="16" fill="#475569">工具返回关键结果、会话结束批量固化</text>
+  <text x="88" y="282" font-size="16" fill="#475569">add → MemoryManager → 对应类型模块</text>
+  <text x="88" y="310" font-size="16" fill="#475569">落库：SQLite / Qdrant / Neo4j</text>
+
+  <!-- 检索 -->
+  <rect x="656" y="128" width="400" height="208" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="656" y="128" width="6" height="208" rx="3" fill="#059669"/>
+  <text x="680" y="168" font-size="22" font-weight="700" fill="#047857">② 检索 retrieve</text>
+  <text x="680" y="198" font-size="16" font-weight="700" fill="#C2410C">何时读</text>
+  <text x="680" y="226" font-size="16" fill="#334155">每轮回答前；需要历史偏好或相似任务</text>
+  <text x="680" y="254" font-size="16" fill="#475569">先按类型路由，再做混合评分</text>
+  <text x="680" y="282" font-size="16" fill="#475569">工作记忆先清过期，再算时间衰减</text>
+  <text x="680" y="310" font-size="16" fill="#475569">返回 top-k，附类型、时间、重要性</text>
+
+  <!-- 注入 -->
+  <rect x="656" y="468" width="400" height="208" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <rect x="656" y="468" width="6" height="208" rx="3" fill="#EA580C"/>
+  <text x="680" y="508" font-size="22" font-weight="700" fill="#C2410C">③ 注入 context</text>
+  <text x="680" y="538" font-size="16" font-weight="700" fill="#C2410C">何时拼</text>
+  <text x="680" y="566" font-size="16" fill="#334155">调用 LLM 之前，把记忆变成消息</text>
+  <text x="680" y="594" font-size="16" fill="#475569">摘要 + 格式化 + token 预算截断</text>
+  <text x="680" y="622" font-size="16" fill="#475569">放进 system 或本轮 user 内容</text>
+  <text x="680" y="650" font-size="16" fill="#475569">标明来源，别让模型把记忆当事实</text>
+
+  <!-- 更新遗忘 -->
+  <rect x="64" y="468" width="400" height="208" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="64" y="468" width="6" height="208" rx="3" fill="#475569"/>
+  <text x="88" y="508" font-size="22" font-weight="700" fill="#334155">④ 更新 / 遗忘</text>
+  <text x="88" y="538" font-size="16" font-weight="700" fill="#C2410C">何时跑</text>
+  <text x="88" y="566" font-size="16" fill="#334155">会话结束、定时任务、容量到上限</text>
+  <text x="88" y="594" font-size="16" fill="#475569">consolidate：working→episodic→semantic</text>
+  <text x="88" y="622" font-size="16" fill="#475569">阈值 0.7；只提升真正重要的记忆</text>
+  <text x="88" y="650" font-size="16" fill="#475569">forget：importance / time / capacity</text>
+
+  <!-- 闭环箭头 -->
+  <line x1="464" y1="232" x2="648" y2="232" stroke="#475569" stroke-width="2" marker-end="url(#arrowLoop)"/>
+  <rect x="472" y="186" width="176" height="30" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="560" y="206" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">触发：新一轮提问</text>
+
+  <line x1="856" y1="336" x2="856" y2="460" stroke="#475569" stroke-width="2" marker-end="url(#arrowLoop)"/>
+  <rect x="872" y="382" width="180" height="30" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="962" y="402" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">触发：拼上下文前</text>
+
+  <line x1="656" y1="572" x2="472" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arrowLoop)"/>
+  <rect x="476" y="526" width="168" height="30" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="560" y="546" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">触发：本轮结束</text>
+
+  <line x1="264" y1="468" x2="264" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arrowLoop)"/>
+  <rect x="64" y="380" width="184" height="30" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="156" y="400" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">触发：固化后回写</text>
+
+  <!-- 中心 -->
+  <rect x="484" y="330" width="152" height="68" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="560" y="359" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">MemoryManager</text>
+  <text x="560" y="384" font-size="16" fill="#475569" text-anchor="middle">统一调度四类记忆</text>
+
+  <!-- 图例 -->
+  <rect x="64" y="726" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="88" y="739" font-size="16" fill="#475569">写</text>
+  <rect x="132" y="726" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="156" y="739" font-size="16" fill="#475569">读</text>
+  <rect x="200" y="726" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="224" y="739" font-size="16" fill="#475569">拼</text>
+  <rect x="268" y="726" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="292" y="739" font-size="16" fill="#475569">维护</text>
+  <line x1="360" y1="734" x2="392" y2="734" stroke="#475569" stroke-width="2" marker-end="url(#arrowLoop)"/>
+  <text x="404" y="739" font-size="16" fill="#475569">闭环方向</text>
+  <text x="64" y="786" font-size="16" fill="#334155">一次对话内走 ①→②→③；跨会话靠 ④ 固化——没有 ④，记忆永远只有这一轮。</text>
+</svg>

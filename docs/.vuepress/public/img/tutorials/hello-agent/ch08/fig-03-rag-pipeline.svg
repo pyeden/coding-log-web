@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="RAG 六段链路：切分、嵌入、入库、检索、重排、拼 Prompt。前三段离线建库，后三段在线问答。切分按标题段落、chunk 500 tokens、重叠 50；嵌入把文本转向量，模型与维度建库时定死；入库写 Qdrant 集合与命名空间并保留 source；检索用 query 向量取 top-k，可加 MQE 或 HyDE；重排去重、按相关性排序、合并相邻片段；最后按 token 预算拼上下文并标注来源。右侧逐段列出常见失败点。">
+  <title>RAG 六段链路与常见失败点</title>
+  <desc>纵向六段流程图。左侧是切分、嵌入、入库、检索、重排、拼 Prompt 六个阶段，蓝色为离线建库，绿色为在线问答；右侧与每一段对齐的是常见失败点，例如切得太碎、换嵌入模型不重建索引、集合或命名空间写错、top-k 太小、没有重排、上下文超预算。底部给出最小验收标准。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrowRag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">RAG 六段链路：任何一段坏掉，答案都像幻觉</text>
+  <text x="48" y="84" font-size="16" fill="#475569">前三段离线建库，后三段在线问答；右边失败点，对照自己的日志逐段排查。</text>
+
+  <text x="48" y="118" font-size="18" font-weight="700" fill="#475569">链路（8.3）</text>
+  <text x="736" y="118" font-size="18" font-weight="700" fill="#C2410C">常见失败点（逐段对照日志）</text>
+
+  <!-- 1 切分 -->
+  <rect x="48" y="132" width="660" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="148" width="30" height="30" rx="6" fill="#2563EB"/>
+  <text x="79" y="169" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="108" y="170" font-size="20" font-weight="700" fill="#1D4ED8">切分 Chunking</text>
+  <text x="108" y="198" font-size="16" fill="#334155">按标题/段落切，chunk 500 tokens</text>
+  <text x="108" y="218" font-size="16" fill="#475569">重叠 50；表格与代码不切断</text>
+
+  <rect x="736" y="132" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="158" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="164" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="164" font-size="16" fill="#C2410C">切太碎丢上下文；切太长语义被稀释</text>
+  <text x="780" y="192" font-size="16" fill="#475569">表格与代码被截断，检索时接不回</text>
+
+  <line x1="378" y1="224" x2="378" y2="234" stroke="#475569" stroke-width="2" marker-end="url(#arrowRag)"/>
+
+  <!-- 2 嵌入 -->
+  <rect x="48" y="238" width="660" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="254" width="30" height="30" rx="6" fill="#2563EB"/>
+  <text x="79" y="275" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="108" y="276" font-size="20" font-weight="700" fill="#1D4ED8">嵌入 Embedding</text>
+  <text x="108" y="304" font-size="16" fill="#334155">文本转向量，模型与维度建库时定死</text>
+  <text x="108" y="324" font-size="16" fill="#475569">换模型必须整库重建，不能混用</text>
+
+  <rect x="736" y="238" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="264" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="270" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="270" font-size="16" fill="#C2410C">换模型没重建索引；维度对不上</text>
+  <text x="780" y="298" font-size="16" fill="#475569">距离全失真，召回自然乱七八糟</text>
+
+  <line x1="378" y1="330" x2="378" y2="340" stroke="#475569" stroke-width="2" marker-end="url(#arrowRag)"/>
+
+  <!-- 3 入库 -->
+  <rect x="48" y="344" width="660" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="360" width="30" height="30" rx="6" fill="#2563EB"/>
+  <text x="79" y="381" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="108" y="382" font-size="20" font-weight="700" fill="#1D4ED8">入库 Upsert</text>
+  <text x="108" y="410" font-size="16" fill="#334155">写 Qdrant 集合与 namespace，按用户隔离</text>
+  <text x="108" y="430" font-size="16" fill="#475569">payload 带 source、page、chunk_id</text>
+
+  <rect x="736" y="344" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="370" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="376" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="376" font-size="16" fill="#C2410C">集合或命名空间写错；只写不落盘</text>
+  <text x="780" y="404" font-size="16" fill="#475569">缺 source，答错也追不回原文</text>
+
+  <line x1="378" y1="436" x2="378" y2="446" stroke="#475569" stroke-width="2" marker-end="url(#arrowRag)"/>
+
+  <!-- 4 检索 -->
+  <rect x="48" y="450" width="660" height="92" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="466" width="30" height="30" rx="6" fill="#059669"/>
+  <text x="79" y="487" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="108" y="488" font-size="20" font-weight="700" fill="#047857">检索 Retrieve</text>
+  <text x="108" y="516" font-size="16" fill="#334155">query 向量取 top-k；可加 MQE 改写</text>
+  <text x="108" y="536" font-size="16" fill="#475569">或 HyDE 先生成假设答案再检索</text>
+
+  <rect x="736" y="450" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="476" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="482" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="482" font-size="16" fill="#C2410C">top-k 太小、阈值太高，召回不够</text>
+  <text x="780" y="510" font-size="16" fill="#475569">口语 query 与书面文档对不上</text>
+
+  <line x1="378" y1="542" x2="378" y2="552" stroke="#475569" stroke-width="2" marker-end="url(#arrowRag)"/>
+
+  <!-- 5 重排 -->
+  <rect x="48" y="556" width="660" height="92" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="572" width="30" height="30" rx="6" fill="#059669"/>
+  <text x="79" y="593" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="108" y="594" font-size="20" font-weight="700" fill="#047857">重排 Rerank</text>
+  <text x="108" y="622" font-size="16" fill="#334155">去重、按相关性重排、合并相邻片段</text>
+  <text x="108" y="642" font-size="16" fill="#475569">把最该引用的三五段放到最前</text>
+
+  <rect x="736" y="556" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="582" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="588" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="588" font-size="16" fill="#C2410C">没有重排，相似但无用的片段占位</text>
+  <text x="780" y="616" font-size="16" fill="#475569">重复片段还会白占上下文预算</text>
+
+  <line x1="378" y1="648" x2="378" y2="658" stroke="#475569" stroke-width="2" marker-end="url(#arrowRag)"/>
+
+  <!-- 6 拼 prompt -->
+  <rect x="48" y="662" width="660" height="92" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="678" width="30" height="30" rx="6" fill="#059669"/>
+  <text x="79" y="699" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="108" y="700" font-size="20" font-weight="700" fill="#047857">拼 Prompt</text>
+  <text x="108" y="728" font-size="16" fill="#334155">按 token 预算拼上下文，标注来源</text>
+  <text x="108" y="748" font-size="16" fill="#475569">写清「没依据就说不知道」</text>
+
+  <rect x="736" y="662" width="336" height="92" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="758" cy="688" r="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+  <text x="758" y="694" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">!</text>
+  <text x="780" y="694" font-size="16" fill="#C2410C">上下文超预算被截断，答案缺一半</text>
+  <text x="780" y="722" font-size="16" fill="#475569">不给来源，模型就敢编</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="770" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="72" y="783" font-size="16" fill="#475569">离线建库（1–3）</text>
+  <rect x="216" y="770" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="240" y="783" font-size="16" fill="#475569">在线问答（4–6）</text>
+  <rect x="384" y="770" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="408" y="783" font-size="16" fill="#475569">失败点</text>
+  <text x="48" y="808" font-size="16" fill="#334155">最小验收：每个答案都能指回 source；把检索关掉，回答应明显变差。</text>
+</svg>
