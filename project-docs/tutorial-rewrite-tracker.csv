@@ -10,7 +10,7 @@
 9,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/08.第八章_记忆与检索.md,/pages/95b7a4/,第八章 记忆与检索,11,16708,已上线,pm,c12cd8f,2026-12-05-tutorial-hello-agent-ch08-48790eb,2026-12-05,四步分段；11张旧截图包裹；UI/QA 完整跑均卡死，改用PM几何自查+窄口径QA（6条PASS）
 10,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/09.第九章_上下文工程.md,/pages/590e41/,第九章 上下文工程,3,18328,已上线,pm,6416749,2026-12-05-tutorial-hello-agent-ch09-24bb77a,2026-12-05,四段写（A/B1a/B1b/B2）；窄口径QA 7/7 PASS；原文2处代码笔误最小修正并在版本说明注明
 11,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/10.第十章_智能体通信协议.md,/pages/ae94cd/,第十章 智能体通信协议,19,16421,已上线,pm,67a5a21,2026-12-05-tutorial-hello-agent-ch10-67a5a21,2026-12-05,五段写（A/B1/B2/B3/B4）；窄口径QA 7条功能项全过；10.1-10.2 12张旧截图由新图/表承接，版本说明已列明保留范围
-12,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/11.第十一章_Agentic-RL.md,/pages/02be47/,第十一章 Agentic-RL,18,20377,已图文,,,,,
+12,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/11.第十一章_Agentic-RL.md,/pages/02be47/,第十一章 Agentic-RL,18,20377,待验证,qa,837278a,,,六段写（A/B1-B5/B6）；14张旧图表保留、11-1/2/3与table-1由新图承接并写入说明；2处代码笔误修正已注明
 13,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/12.第十二章_智能体性能评估.md,/pages/ff84f2/,第十二章 智能体性能评估,12,19204,已图文,,,,,
 14,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/13.第十三章_智能旅行助手.md,/pages/bfe31c/,第十三章 智能旅行助手,10,14668,已图文,,,,,
 15,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/14.第十四章_自动化深度研究智能体.md,/pages/64523c/,第十四章 自动化深度研究智能体,12,12367,已图文,,,,,
