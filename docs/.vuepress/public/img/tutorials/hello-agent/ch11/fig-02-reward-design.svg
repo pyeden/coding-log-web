@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="奖励函数设计的三类零件。结果奖励只看最终答案对不对，正确加一、错误为零，信号稀疏但不容易被骗；过程奖励给中间步骤或工具调用成功加分，信号密集但会诱导模型凑步数、刷调用；惩罚项对超长输出、格式错误、重复内容扣分，用来压住钻空子。底部给出一个组合示例：结果奖励 1 加上过程奖励 0.3、再减去惩罚项 0.1，总奖励 1.2；最后一行是 reward hacking 的反例，只按长度扣分不要求答对，模型就会用最短的错误答案骗分。">
+  <title>奖励函数设计：结果、过程、惩罚，各诱导一种行为</title>
+  <desc>三列分别说明结果奖励、过程奖励、惩罚项的定义、信号密度、诱导的行为和典型失败；底部给出组合示例与奖励写歪后的作弊路径。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">奖励函数设计：结果、过程、惩罚，各诱导一种行为</text>
+  <text x="48" y="84" font-size="16" fill="#475569">奖励不是“打个分”这么简单：你奖励什么，模型就长成什么样。</text>
+  <text x="1096" y="84" font-size="16" fill="#475569" text-anchor="end">绿＝结果　蓝＝过程　橙＝惩罚</text>
+
+  <!-- column 1 -->
+  <rect x="48" y="112" width="328" height="76" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="112" width="6" height="76" rx="3" fill="#059669"/>
+  <text x="76" y="146" font-size="22" font-weight="700" fill="#047857">结果奖励</text>
+  <text x="76" y="172" font-size="16" fill="#334155">只看最后答案，对就加分</text>
+
+  <rect x="48" y="204" width="328" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="232" font-size="16" font-weight="700" fill="#047857">怎么写</text>
+  <text x="72" y="260" font-size="16" fill="#334155">答案 == 标准答案 → 1</text>
+  <text x="72" y="286" font-size="16" fill="#334155">否则 → 0</text>
+  <text x="72" y="318" font-size="16" font-weight="700" fill="#047857">信号特点</text>
+  <text x="72" y="346" font-size="16" fill="#334155">稀疏：只有终点有分</text>
+  <text x="72" y="372" font-size="16" fill="#334155">干净：很难被骗</text>
+
+  <rect x="48" y="416" width="328" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="444" font-size="16" font-weight="700" fill="#047857">诱导的行为</text>
+  <text x="72" y="472" font-size="16" fill="#334155">把答案算对，少废话</text>
+  <text x="72" y="498" font-size="16" fill="#334155">学会自己找一条能算通的路</text>
+  <text x="72" y="524" font-size="16" fill="#334155">适合有唯一答案的题</text>
+
+  <rect x="48" y="564" width="328" height="96" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="592" font-size="16" font-weight="700" fill="#475569">代价</text>
+  <text x="72" y="620" font-size="16" fill="#334155">训练初期几乎全是 0</text>
+  <text x="72" y="646" font-size="16" fill="#334155">分不清“差一点”和“全错”</text>
+
+  <!-- column 2 -->
+  <rect x="396" y="112" width="328" height="76" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="396" y="112" width="6" height="76" rx="3" fill="#2563EB"/>
+  <text x="424" y="146" font-size="22" font-weight="700" fill="#1D4ED8">过程奖励</text>
+  <text x="424" y="172" font-size="16" fill="#334155">中间步骤也算分</text>
+
+  <rect x="396" y="204" width="328" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="420" y="232" font-size="16" font-weight="700" fill="#1D4ED8">怎么写</text>
+  <text x="420" y="260" font-size="16" fill="#334155">答对 + 0.1 × 步骤数</text>
+  <text x="420" y="286" font-size="16" fill="#334155">工具调用成功 + 0.1</text>
+  <text x="420" y="318" font-size="16" font-weight="700" fill="#1D4ED8">信号特点</text>
+  <text x="420" y="346" font-size="16" fill="#334155">密集：每一步都有反馈</text>
+  <text x="420" y="372" font-size="16" fill="#334155">但分数是人定的，能被套</text>
+
+  <rect x="396" y="416" width="328" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="420" y="444" font-size="16" font-weight="700" fill="#1D4ED8">诱导的行为</text>
+  <text x="420" y="472" font-size="16" fill="#334155">写清推理步骤，便于检查</text>
+  <text x="420" y="498" font-size="16" fill="#334155">愿意先查资料再作答</text>
+  <text x="420" y="524" font-size="16" fill="#334155">适合多步任务、工具任务</text>
+
+  <rect x="396" y="564" width="328" height="96" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="420" y="592" font-size="16" font-weight="700" fill="#475569">代价</text>
+  <text x="420" y="620" font-size="16" fill="#334155">凑步数：拆碎、重复、灌水</text>
+  <text x="420" y="646" font-size="16" fill="#334155">刷工具：没用的调用也发</text>
+
+  <!-- column 3 -->
+  <rect x="744" y="112" width="328" height="76" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="744" y="112" width="6" height="76" rx="3" fill="#EA580C"/>
+  <text x="772" y="146" font-size="22" font-weight="700" fill="#C2410C">惩罚项</text>
+  <text x="772" y="172" font-size="16" fill="#334155">扣分，用来踩刹车</text>
+
+  <rect x="744" y="204" width="328" height="196" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="232" font-size="16" font-weight="700" fill="#C2410C">怎么写</text>
+  <text x="768" y="260" font-size="16" fill="#334155">超长：减 α × 超出字符数</text>
+  <text x="768" y="286" font-size="16" fill="#334155">格式错、重复段落：直接扣</text>
+  <text x="768" y="318" font-size="16" font-weight="700" fill="#C2410C">信号特点</text>
+  <text x="768" y="346" font-size="16" fill="#334155">负向：只压不推</text>
+  <text x="768" y="372" font-size="16" fill="#334155">系数过大就压死探索</text>
+
+  <rect x="744" y="416" width="328" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="444" font-size="16" font-weight="700" fill="#C2410C">诱导的行为</text>
+  <text x="768" y="472" font-size="16" fill="#334155">说重点，不啰嗦</text>
+  <text x="768" y="498" font-size="16" fill="#334155">按格式交差，便于自动判分</text>
+  <text x="768" y="524" font-size="16" fill="#334155">省 token，也省钱</text>
+
+  <rect x="744" y="564" width="328" height="96" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="592" font-size="16" font-weight="700" fill="#475569">代价</text>
+  <text x="768" y="620" font-size="16" fill="#334155">罚太狠：模型不敢推理</text>
+  <text x="768" y="646" font-size="16" fill="#334155">惩罚不解题：短而错的答案更划算</text>
+
+  <defs>
+    <marker id="arwRew02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <line x1="48" y1="672" x2="1096" y2="672" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="702" font-size="22" font-weight="700" fill="#0F172A">组合起来长什么样：加加减减，权重才是关键</text>
+
+  <rect x="48" y="722" width="184" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="62" y="745" font-size="16" font-weight="700" fill="#047857">结果奖励</text>
+  <text x="62" y="767" font-size="16" fill="#334155">答对 1，答错 0</text>
+
+  <text x="244" y="757" font-size="22" font-weight="700" fill="#475569">+</text>
+
+  <rect x="266" y="722" width="200" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="280" y="745" font-size="16" font-weight="700" fill="#1D4ED8">过程奖励</text>
+  <text x="280" y="767" font-size="16" fill="#334155">答对再加 0.1 × 步骤</text>
+
+  <text x="478" y="757" font-size="22" font-weight="700" fill="#475569">−</text>
+
+  <rect x="500" y="722" width="200" height="54" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="514" y="745" font-size="16" font-weight="700" fill="#C2410C">惩罚项</text>
+  <text x="514" y="767" font-size="16" fill="#334155">超长按字符数扣分</text>
+
+  <line x1="712" y1="749" x2="756" y2="749" stroke="#475569" stroke-width="2" marker-end="url(#arwRew02)"/>
+
+  <rect x="768" y="722" width="304" height="54" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="784" y="745" font-size="16" font-weight="700" fill="#0F172A">总奖励 = 1 + 0.3 − 0.1</text>
+  <text x="784" y="767" font-size="16" fill="#334155">= 1.2，三项目标都要顾</text>
+
+  <text x="48" y="800" font-size="16" fill="#C2410C">反例：只按长度扣分、不要求答对，模型就会用最短的错误答案骗分，这就是 reward hacking。</text>
+</svg>

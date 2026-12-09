@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="Agentic RL 的闭环。一次迭代分四步：当前策略对同一问题采样 N 条答案并跑成完整轨迹；奖励函数逐条打分，看对错、长度和步骤；再用组内相对优势决定每条轨迹被抬高还是压低，并用 KL 约束拉住参考模型；更新后的权重回到第一步重新采样，形成闭环。下方用四行对照 SFT 与 Agentic RL：学习信号是人工标注还是自己采样的轨迹加奖励，优化目标是最大化输出概率还是累积奖励，典型坏结果是模仿错误答案还是奖励写歪后钻空子。">
+  <title>Agentic RL 的闭环：采样、打分、更新，再采样</title>
+  <desc>四步闭环依次是采样轨迹、奖励打分、策略更新、再采样；底部四行对照 SFT 与 Agentic RL 在学习信号、数据来源、优化目标和典型失败上的差别。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arwFlow01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arwLoop01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">Agentic RL 的闭环：采样、打分、更新，再采样</text>
+  <text x="48" y="84" font-size="16" fill="#475569">和 SFT 最大的不同：训练数据不是人写的，是模型自己采样、再按奖励筛出来的。</text>
+  <text x="1096" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝采样　绿＝奖励　橙＝更新</text>
+
+  <text x="48" y="126" font-size="16" font-weight="700" fill="#475569">一次迭代：四步走完，再回到第一步</text>
+
+  <rect x="56" y="150" width="212" height="150" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="56" y="150" width="6" height="150" rx="3" fill="#2563EB"/>
+  <text x="74" y="186" font-size="22" font-weight="700" fill="#1D4ED8">① 采样轨迹</text>
+  <text x="74" y="218" font-size="16" fill="#334155">πθ 生成 N 条答案</text>
+  <text x="74" y="244" font-size="16" fill="#334155">每条跑成完整轨迹</text>
+  <text x="74" y="270" font-size="16" fill="#334155">同一问题算一组</text>
+
+  <rect x="330" y="150" width="212" height="150" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="330" y="150" width="6" height="150" rx="3" fill="#059669"/>
+  <text x="348" y="186" font-size="22" font-weight="700" fill="#047857">② 奖励打分</text>
+  <text x="348" y="218" font-size="16" fill="#334155">奖励函数逐条打分</text>
+  <text x="348" y="244" font-size="16" fill="#334155">看对错、长度、步骤</text>
+  <text x="348" y="270" font-size="16" fill="#334155">得到 r1 … rN</text>
+
+  <rect x="604" y="150" width="212" height="150" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="604" y="150" width="6" height="150" rx="3" fill="#EA580C"/>
+  <text x="622" y="186" font-size="22" font-weight="700" fill="#C2410C">③ 策略更新</text>
+  <text x="622" y="218" font-size="16" fill="#334155">组内相对优势</text>
+  <text x="622" y="244" font-size="16" fill="#334155">r 减去组内均值</text>
+  <text x="622" y="270" font-size="16" fill="#334155">KL 拉住参考模型</text>
+
+  <rect x="878" y="150" width="212" height="150" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="878" y="150" width="6" height="150" rx="3" fill="#2563EB"/>
+  <text x="896" y="186" font-size="22" font-weight="700" fill="#1D4ED8">④ 再采样</text>
+  <text x="896" y="218" font-size="16" fill="#334155">新权重回第 ① 步</text>
+  <text x="896" y="244" font-size="16" fill="#334155">下一轮重新出发</text>
+  <text x="896" y="270" font-size="16" fill="#334155">奖励不涨就收工</text>
+
+  <line x1="268" y1="225" x2="322" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#arwFlow01)"/>
+  <line x1="542" y1="225" x2="596" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#arwFlow01)"/>
+  <line x1="816" y1="225" x2="870" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#arwFlow01)"/>
+
+  <path d="M 984 304 L 984 344 L 162 344 L 162 306" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arwLoop01)"/>
+  <text x="573" y="332" font-size="16" fill="#475569" text-anchor="middle">更新后的模型，直接进入下一轮采样</text>
+
+  <line x1="48" y1="392" x2="1096" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="428" font-size="22" font-weight="700" fill="#0F172A">和 SFT 差在哪：四行就够</text>
+  <text x="48" y="456" font-size="16" fill="#475569">SFT 学“人怎么写”，Agentic RL 学“怎么写才拿得到分”。区别不在算法名，在信号从哪来。</text>
+
+  <text x="48" y="492" font-size="16" font-weight="700" fill="#475569">维度</text>
+  <text x="272" y="492" font-size="16" font-weight="700" fill="#1D4ED8">SFT（监督微调）</text>
+  <text x="656" y="492" font-size="16" font-weight="700" fill="#047857">Agentic RL</text>
+  <line x1="48" y1="504" x2="1072" y2="504" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="48" y="536" font-size="16" font-weight="700" fill="#475569">学习信号</text>
+  <text x="272" y="536" font-size="16" fill="#334155">人工标注的标准答案</text>
+  <text x="656" y="536" font-size="16" fill="#334155">自己采样出的轨迹 + 奖励分数</text>
+  <line x1="48" y1="556" x2="1072" y2="556" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="580" font-size="16" font-weight="700" fill="#475569">数据从哪来</text>
+  <text x="272" y="580" font-size="16" fill="#334155">人写好，越多越贵</text>
+  <text x="656" y="580" font-size="16" fill="#334155">同一问题采样 N 条，模型自己产</text>
+  <line x1="48" y1="600" x2="1072" y2="600" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="624" font-size="16" font-weight="700" fill="#475569">优化目标</text>
+  <text x="272" y="624" font-size="16" fill="#334155">最大化正确输出的概率</text>
+  <text x="656" y="624" font-size="16" fill="#334155">最大化累积奖励，组内比较出优势</text>
+  <line x1="48" y1="644" x2="1072" y2="644" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="668" font-size="16" font-weight="700" fill="#475569">典型坏结果</text>
+  <text x="272" y="668" font-size="16" fill="#334155">模仿了错误答案也改不了</text>
+  <text x="656" y="668" font-size="16" fill="#334155">奖励写歪 → 学会钻空子（reward hacking）</text>
+
+  <rect x="48" y="694" width="1024" height="130" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="48" y="694" width="6" height="130" rx="3" fill="#2563EB"/>
+  <text x="76" y="726" font-size="22" font-weight="700" fill="#1D4ED8">一句话记住这个闭环</text>
+  <text x="76" y="758" font-size="16" fill="#334155">采样解决“数据从哪来”：不用人写答案，模型自己生成，好坏交给奖励判。</text>
+  <text x="76" y="786" font-size="16" fill="#334155">奖励解决“往哪走”：分数高的轨迹被抬高，低的被压低，方向由奖励函数决定。</text>
+  <text x="76" y="814" font-size="16" fill="#334155">闭环解决“会不会停”：每轮从新权重重来，奖励不再上涨，就该停下来看数据了。</text>
+</svg>

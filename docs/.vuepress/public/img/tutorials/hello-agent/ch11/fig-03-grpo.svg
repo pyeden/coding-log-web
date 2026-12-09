@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="GRPO 与 PPO 的结构差别。左边 PPO 同时维护策略模型、价值模型、奖励模型和参考模型，优势函数要靠价值模型估计状态价值，工程和显存都重。右边 GRPO 只留策略模型和参考模型，对同一问题采样 num_generations 条答案，用一个组内均值减出相对优势，不需要训练价值模型，也不需要单独的奖励模型，奖励由规则函数直接给出。底部用四条答案演示组内优势的计算：奖励 1、1、0、0，均值 0.5，优势就是正 0.5、正 0.5、负 0.5、负 0.5，只比较同组内的相对好坏。">
+  <title>GRPO 与 PPO 的结构差别：省掉价值模型，用组内均值当基准</title>
+  <desc>左右两栏对比 PPO 的四个模型与 GRPO 的两个模型；底部用四条答案的奖励展示组内相对优势如何计算。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arwPpo03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arwGrpo03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">GRPO 与 PPO：少一个模型，多一次组内比较</text>
+  <text x="48" y="84" font-size="16" fill="#475569">PPO 靠价值模型估“这一步值多少”，GRPO 改成“比同组平均好多少”。</text>
+  <text x="1096" y="84" font-size="16" fill="#475569" text-anchor="end">蓝＝策略　绿＝奖励　灰＝参考　橙＝优势</text>
+
+  <!-- PPO panel -->
+  <rect x="48" y="112" width="496" height="392" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="48" y="112" width="496" height="64" rx="14" fill="#F1F5F9"/>
+  <rect x="48" y="160" width="496" height="16" fill="#F1F5F9"/>
+  <text x="76" y="146" font-size="22" font-weight="700" fill="#334155">PPO：四个模型同场</text>
+  <text x="76" y="170" font-size="16" fill="#475569">策略、价值、奖励、参考，各占一份显存</text>
+
+  <rect x="72" y="196" width="212" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="90" y="226" font-size="22" font-weight="700" fill="#1D4ED8">策略模型</text>
+  <text x="90" y="252" font-size="16" fill="#334155">采样，也是被更新的那个</text>
+  <text x="90" y="276" font-size="16" fill="#475569">πθ</text>
+
+  <rect x="300" y="196" width="212" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="318" y="226" font-size="22" font-weight="700" fill="#334155">价值模型</text>
+  <text x="318" y="252" font-size="16" fill="#334155">估计状态价值 V(s)</text>
+  <text x="318" y="276" font-size="16" fill="#475569">要单独训练，最费显存</text>
+
+  <rect x="72" y="300" width="212" height="92" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="90" y="330" font-size="22" font-weight="700" fill="#047857">奖励模型</text>
+  <text x="90" y="356" font-size="16" fill="#334155">先训练，再给回答打分</text>
+  <text x="90" y="380" font-size="16" fill="#475569">依赖偏好数据</text>
+
+  <rect x="300" y="300" width="212" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="318" y="330" font-size="22" font-weight="700" fill="#334155">参考模型</text>
+  <text x="318" y="356" font-size="16" fill="#334155">冻结，只用来算 KL</text>
+  <text x="318" y="380" font-size="16" fill="#475569">πref</text>
+
+  <line x1="284" y1="242" x2="292" y2="242" stroke="#475569" stroke-width="2" marker-end="url(#arwPpo03)"/>
+
+  <rect x="72" y="412" width="440" height="70" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="440" font-size="16" font-weight="700" fill="#C2410C">优势还得靠价值模型</text>
+  <text x="92" y="466" font-size="16" fill="#334155">A = r − V(s)，V 估不准，优势就歪，训练跟着抖</text>
+
+  <!-- GRPO panel -->
+  <rect x="572" y="112" width="500" height="392" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="572" y="112" width="500" height="64" rx="14" fill="#ECFDF5"/>
+  <rect x="572" y="160" width="500" height="16" fill="#ECFDF5"/>
+  <text x="600" y="146" font-size="22" font-weight="700" fill="#047857">GRPO：只留两个模型</text>
+  <text x="600" y="170" font-size="16" fill="#475569">同一问题采样一组，组内互相比</text>
+
+  <rect x="596" y="196" width="216" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="614" y="226" font-size="22" font-weight="700" fill="#1D4ED8">策略模型</text>
+  <text x="614" y="252" font-size="16" fill="#334155">同题采样 N 条答案</text>
+  <text x="614" y="276" font-size="16" fill="#475569">πθ，被更新的那个</text>
+
+  <rect x="832" y="196" width="216" height="92" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="850" y="226" font-size="22" font-weight="700" fill="#047857">奖励函数</text>
+  <text x="850" y="252" font-size="16" fill="#334155">规则直接判，逐条给分</text>
+  <text x="850" y="276" font-size="16" fill="#475569">不训练奖励模型</text>
+
+  <rect x="596" y="300" width="216" height="92" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="614" y="330" font-size="22" font-weight="700" fill="#C2410C">组内均值</text>
+  <text x="614" y="356" font-size="16" fill="#334155">把均值当基准线</text>
+  <text x="614" y="380" font-size="16" fill="#475569">不用 V(s) 也能量出好坏</text>
+
+  <rect x="832" y="300" width="216" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="850" y="330" font-size="22" font-weight="700" fill="#334155">参考模型</text>
+  <text x="850" y="356" font-size="16" fill="#334155">冻结，只用来算 KL</text>
+  <text x="850" y="380" font-size="16" fill="#475569">πref</text>
+
+  <line x1="812" y1="242" x2="824" y2="242" stroke="#059669" stroke-width="2" marker-end="url(#arwGrpo03)"/>
+  <line x1="704" y1="288" x2="704" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#arwPpo03)"/>
+
+  <rect x="596" y="412" width="452" height="70" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="616" y="440" font-size="16" font-weight="700" fill="#C2410C">优势来自组内比较</text>
+  <text x="616" y="466" font-size="16" fill="#334155">A_i = r_i − mean(r)，同一题的几条答案互为参照</text>
+
+  <line x1="48" y1="532" x2="1096" y2="532" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="48" y="566" font-size="22" font-weight="700" fill="#0F172A">同一题的四条答案：优势就是“比同组平均好多少”</text>
+  <text x="48" y="594" font-size="16" fill="#475569">不需要知道“这道题理论上有多难”，只要同组里有人更好，好的那条就被抬高。</text>
+
+  <!-- chart -->
+  <line x1="72" y1="740" x2="548" y2="740" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="72" y1="676" x2="548" y2="676" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="72" y1="708" x2="548" y2="708" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="540" y="700" font-size="16" fill="#C2410C" text-anchor="end">组内均值 0.5</text>
+  <text x="72" y="762" font-size="16" fill="#475569">奖励刻度 0 / 1</text>
+
+  <rect x="96" y="676" width="56" height="64" rx="4" fill="#059669"/>
+  <text x="124" y="668" font-size="16" fill="#047857" text-anchor="middle">1.0</text>
+  <text x="124" y="786" font-size="16" fill="#334155" text-anchor="middle">答案 1</text>
+  <text x="124" y="810" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">优势 +0.5</text>
+
+  <rect x="196" y="676" width="56" height="64" rx="4" fill="#059669"/>
+  <text x="224" y="668" font-size="16" fill="#047857" text-anchor="middle">1.0</text>
+  <text x="224" y="786" font-size="16" fill="#334155" text-anchor="middle">答案 2</text>
+  <text x="224" y="810" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">优势 +0.5</text>
+
+  <rect x="296" y="730" width="56" height="10" rx="4" fill="#475569" fill-opacity="0.45"/>
+  <text x="324" y="722" font-size="16" fill="#475569" text-anchor="middle">0.0</text>
+  <text x="324" y="786" font-size="16" fill="#334155" text-anchor="middle">答案 3</text>
+  <text x="324" y="810" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">优势 −0.5</text>
+
+  <rect x="396" y="730" width="56" height="10" rx="4" fill="#475569" fill-opacity="0.45"/>
+  <text x="424" y="722" font-size="16" fill="#475569" text-anchor="middle">0.0</text>
+  <text x="424" y="786" font-size="16" fill="#334155" text-anchor="middle">答案 4</text>
+  <text x="424" y="810" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">优势 −0.5</text>
+
+  <!-- right card -->
+  <rect x="584" y="620" width="488" height="200" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="584" y="620" width="6" height="200" rx="3" fill="#059669"/>
+  <text x="612" y="652" font-size="22" font-weight="700" fill="#047857">省掉的到底是什么</text>
+  <text x="612" y="684" font-size="16" fill="#334155">省价值模型：不用再训一个 V(s)，显存降一档。</text>
+  <text x="612" y="714" font-size="16" fill="#334155">省奖励模型：规则奖励能判对错时，不必训 RM。</text>
+  <text x="612" y="744" font-size="16" fill="#334155">换来一个前提：同组奖励要有差异，全对或全错都没信号。</text>
+  <text x="612" y="774" font-size="16" fill="#334155">所以 batch_size 要能被 num_generations 整除。</text>
+  <text x="612" y="802" font-size="16" fill="#C2410C">KL 仍然要算，否则模型会越跑越野。</text>
+</svg>
