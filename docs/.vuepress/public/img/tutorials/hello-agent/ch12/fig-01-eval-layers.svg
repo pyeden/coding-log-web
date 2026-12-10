@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="智能体评估的三层结构图。自下而上能力层、任务层、系统层：能力层看模型或单个组件具备什么本事，常用指标是函数选择正确率、参数准确率、格式合规率与拒答正确率；任务层看在一个标准基准上的得分，常用指标是准确率、精确匹配、准精确匹配与 AST 匹配通过率，代表基准是 BFCL 与 GAIA；系统层看整套智能体端到端能不能把事办完，常用指标是任务完成率、单任务成本、长尾时延与失败恢复率。底部结论：榜单分数只到任务层，上线前那句能不能用必须在系统层回答。">
+  <title>智能体评估的三层：能力层、任务层、系统层</title>
+  <desc>三层自下而上分别是能力层（零件体检）、任务层（单项考试）、系统层（整机验收）。每层给出考什么、常用指标和代表基准；底部说明榜单只覆盖任务层。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwLayer01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">智能体评估的三层：能力、任务、系统</text>
+  <text x="48" y="84" font-size="16" fill="#475569">同一句“效果不错”，在三个层上说的是完全不同的事——先确认你在评哪一层。</text>
+  <text x="1096" y="84" font-size="16" text-anchor="end" fill="#475569">蓝＝能力　绿＝任务　橙＝系统</text>
+  <rect x="48" y="120" width="1048" height="200" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="120" width="8" height="200" rx="4" fill="#EA580C"/>
+  <text x="76" y="160" font-size="22" font-weight="700" fill="#C2410C">系统层</text>
+  <text x="76" y="190" font-size="16" fill="#334155">整机验收：这套智能体端到端能不能把活干完？</text>
+  <text x="76" y="228" font-size="16" font-weight="700" fill="#475569">考什么</text>
+  <text x="400" y="228" font-size="16" font-weight="700" fill="#475569">常用指标</text>
+  <text x="800" y="228" font-size="16" font-weight="700" fill="#475569">代表基准</text>
+  <line x1="388" y1="204" x2="388" y2="306" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="788" y1="204" x2="788" y2="306" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="76" y="260" font-size="16" fill="#334155">多步任务、真实工具、真实网页</text>
+  <text x="76" y="290" font-size="16" fill="#334155">长流程里会不会中途跑偏</text>
+  <text x="400" y="260" font-size="16" fill="#334155">任务完成率、端到端成功率</text>
+  <text x="400" y="290" font-size="16" fill="#334155">单任务成本、长尾时延、失败恢复率</text>
+  <text x="800" y="260" font-size="16" fill="#334155">AgentBench、WebArena</text>
+  <text x="800" y="290" font-size="16" fill="#334155">（自建业务集更贴近上线）</text>
+  <rect x="48" y="334" width="1048" height="200" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="334" width="8" height="200" rx="4" fill="#059669"/>
+  <text x="76" y="374" font-size="22" font-weight="700" fill="#047857">任务层</text>
+  <text x="76" y="404" font-size="16" fill="#334155">单项考试：在一个标准基准上，分数够不够看？</text>
+  <text x="76" y="442" font-size="16" font-weight="700" fill="#475569">考什么</text>
+  <text x="400" y="442" font-size="16" font-weight="700" fill="#475569">常用指标</text>
+  <text x="800" y="442" font-size="16" font-weight="700" fill="#475569">代表基准</text>
+  <line x1="388" y1="418" x2="388" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="788" y1="418" x2="788" y2="520" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="76" y="474" font-size="16" fill="#334155">固定数据集、固定判分规则</text>
+  <text x="76" y="504" font-size="16" fill="#334155">同一套题横向比不同模型</text>
+  <text x="400" y="474" font-size="16" fill="#334155">准确率、精确匹配 / 准精确匹配</text>
+  <text x="400" y="504" font-size="16" fill="#334155">分类别得分、AST 匹配通过率</text>
+  <text x="800" y="474" font-size="16" fill="#334155">BFCL（工具调用）</text>
+  <text x="800" y="504" font-size="16" fill="#334155">GAIA（通用助手）</text>
+  <rect x="48" y="548" width="1048" height="200" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="548" width="8" height="200" rx="4" fill="#2563EB"/>
+  <text x="76" y="588" font-size="22" font-weight="700" fill="#1D4ED8">能力层</text>
+  <text x="76" y="618" font-size="16" fill="#334155">零件体检：模型或单个组件本身具备什么本事？</text>
+  <text x="76" y="656" font-size="16" font-weight="700" fill="#475569">考什么</text>
+  <text x="400" y="656" font-size="16" font-weight="700" fill="#475569">常用指标</text>
+  <text x="800" y="656" font-size="16" font-weight="700" fill="#475569">代表基准</text>
+  <line x1="388" y1="632" x2="388" y2="734" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="788" y1="632" x2="788" y2="734" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="76" y="688" font-size="16" fill="#334155">选对函数、填对参数、该拒答就拒答</text>
+  <text x="76" y="718" font-size="16" fill="#334155">单步推理、格式遵循、指令理解</text>
+  <text x="400" y="688" font-size="16" fill="#334155">函数选择正确率、参数准确率</text>
+  <text x="400" y="718" font-size="16" fill="#334155">格式合规率、幻觉率、拒答正确率</text>
+  <text x="800" y="688" font-size="16" fill="#334155">单点用例、提示词回归集</text>
+  <text x="800" y="718" font-size="16" fill="#334155">不追榜单，追可复现</text>
+  <text x="48" y="792" font-size="16" font-weight="700" fill="#475569">↑ 自下而上读：能力层是零件，任务层是单项考试，系统层是整机验收。</text>
+  <text x="48" y="822" font-size="16" fill="#475569">榜单分数只到任务层；上线前那句“能不能用”，必须在系统层回答。</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="准确率、成本、延迟、稳定性四维取舍图。左栏四行说明每个维度怎么量：准确率看答案对不对，成本看一次任务花多少钱，延迟看用户等多久，稳定性看重复跑结果抖不抖。右栏三块说明此消彼长：准确率与成本，多采样多反思换强模型都会推高 token 与调用；准确率与延迟，反思并行重试都会拉长等待；稳定性与成本和延迟，重试兜底人工复核都要花钱和时间。底部给出取舍顺序：先定硬约束，再在剩下的维度里找最优。">
+  <title>准确率、成本、延迟、稳定性：四个维度，三组此消彼长</title>
+  <desc>左侧逐条解释四个维度如何度量，右侧说明三组典型取舍关系，底部给出先定硬约束再优化的决策顺序。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwTrade03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">四个维度，三组此消彼长</text>
+  <text x="48" y="84" font-size="16" fill="#475569">没有四项全优的配置；能做的只是先定硬约束，再在剩下的维度里换。</text>
+  <text x="1096" y="84" font-size="16" text-anchor="end" fill="#475569">蓝＝准确率　绿＝稳定性　橙＝成本与延迟</text>
+  <text x="48" y="126" font-size="22" font-weight="700" fill="#0F172A">四个维度，各自怎么量</text>
+  <rect x="48" y="146" width="496" height="128" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="146" width="6" height="128" rx="3" fill="#2563EB"/>
+  <text x="72" y="182" font-size="22" font-weight="700" fill="#1D4ED8">准确率</text>
+  <text x="72" y="216" font-size="16" fill="#334155">答案对不对。按任务选指标：精确匹配、</text>
+  <text x="72" y="242" font-size="16" fill="#334155">AST 匹配、LLM 判分，各有各的适用面。</text>
+  <rect x="48" y="286" width="496" height="128" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="286" width="6" height="128" rx="3" fill="#EA580C"/>
+  <text x="72" y="322" font-size="22" font-weight="700" fill="#C2410C">成本</text>
+  <text x="72" y="356" font-size="16" fill="#334155">一次任务花多少钱：输入输出 token 乘单价，</text>
+  <text x="72" y="382" font-size="16" fill="#334155">再加上检索、工具调用和重试的开销。</text>
+  <rect x="48" y="426" width="496" height="128" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="426" width="6" height="128" rx="3" fill="#EA580C"/>
+  <text x="72" y="462" font-size="22" font-weight="700" fill="#C2410C">延迟</text>
+  <text x="72" y="496" font-size="16" fill="#334155">用户等多久：首字延迟、工具往返、</text>
+  <text x="72" y="522" font-size="16" fill="#334155">重试与排队，三段加起来才是体感。</text>
+  <rect x="48" y="566" width="496" height="128" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="566" width="6" height="128" rx="3" fill="#059669"/>
+  <text x="72" y="602" font-size="22" font-weight="700" fill="#047857">稳定性</text>
+  <text x="72" y="636" font-size="16" fill="#334155">同样输入跑十次，结果抖不抖：失败率、</text>
+  <text x="72" y="662" font-size="16" fill="#334155">方差、能不能复现，比单次高分更重要。</text>
+  <text x="584" y="126" font-size="22" font-weight="700" fill="#0F172A">三组取舍，先认清代价</text>
+  <rect x="584" y="146" width="512" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="178" font-size="16" font-weight="700" fill="#475569">准确率 ⇄ 成本</text>
+  <text x="608" y="212" font-size="22" font-weight="700" fill="#0F172A">分更高的每一步，几乎都要加钱</text>
+  <text x="608" y="246" font-size="16" fill="#334155">多采样、多反思、换更强模型，都会推高 token</text>
+  <text x="608" y="272" font-size="16" fill="#334155">与调用次数。先算一笔账：这点提升值不值这个价？</text>
+  <rect x="584" y="328" width="512" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="360" font-size="16" font-weight="700" fill="#475569">准确率 ⇄ 延迟</text>
+  <text x="608" y="394" font-size="22" font-weight="700" fill="#0F172A">更准的代价，常常是让用户多等</text>
+  <text x="608" y="428" font-size="16" fill="#334155">多轮反思、并行采样、工具重试，都会拉长等待。</text>
+  <text x="608" y="454" font-size="16" fill="#334155">交互场景里时延是硬约束：慢到用户走开，再准也没用。</text>
+  <rect x="584" y="510" width="512" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="542" font-size="16" font-weight="700" fill="#475569">稳定性 ⇄ 成本与延迟</text>
+  <text x="608" y="576" font-size="22" font-weight="700" fill="#0F172A">买稳定要花钱，不稳定更费钱</text>
+  <text x="608" y="610" font-size="16" fill="#334155">重试、兜底模型、人工复核，都是明码标价的稳定。</text>
+  <text x="608" y="636" font-size="16" fill="#334155">一次失败要整段重跑，平均成本反而更高。</text>
+  <rect x="48" y="700" width="1048" height="92" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="734" font-size="16" font-weight="700" fill="#334155">取舍顺序：先把一项定成硬约束（长尾时延、单任务预算），再在剩下的维度里找最优。</text>
+  <text x="72" y="764" font-size="16" fill="#334155">四项都想要，通常等于四项都不突出；说清哪项不能让，方案才选得下来。</text>
+</svg>
