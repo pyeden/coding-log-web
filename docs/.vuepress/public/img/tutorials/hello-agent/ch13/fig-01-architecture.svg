@@ -16,7 +16,7 @@
   <rect x="48" y="116" width="1024" height="112" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
   <rect x="48" y="116" width="6" height="112" rx="3" fill="#2563EB"/>
   <text x="76" y="152" font-size="22" font-weight="700" fill="#1D4ED8">前端层</text>
-  <text x="76" y="180" font-size="16" fill="#334155">Vue 3 + TypeScript：收集需求、展示结果、承载地图交互</text>
+  <text x="76" y="180" font-size="16" fill="#334155">Vue 3 + TypeScript 单页应用</text>
   <rect x="320" y="132" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
   <text x="338" y="162" font-size="18" font-weight="700" fill="#1E3A8A">首页表单</text>
   <text x="338" y="188" font-size="16" fill="#334155">城市 / 日期 / 偏好 / 预算</text>
@@ -34,7 +34,7 @@
   <rect x="48" y="250" width="1024" height="112" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
   <rect x="48" y="250" width="6" height="112" rx="3" fill="#2563EB"/>
   <text x="76" y="286" font-size="22" font-weight="700" fill="#1D4ED8">后端 API 层</text>
-  <text x="76" y="314" font-size="16" fill="#334155">FastAPI：路由、校验、序列化，核心接口只有一个</text>
+  <text x="76" y="314" font-size="16" fill="#334155">FastAPI：单入口校验序列化</text>
   <rect x="320" y="266" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
   <text x="338" y="296" font-size="18" font-weight="700" fill="#1E3A8A">POST /api/trip/plan</text>
   <text x="338" y="322" font-size="16" fill="#334155">请求进入的唯一入口</text>
@@ -52,7 +52,7 @@
   <rect x="48" y="384" width="1024" height="112" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <rect x="48" y="384" width="6" height="112" rx="3" fill="#059669"/>
   <text x="76" y="420" font-size="22" font-weight="700" fill="#047857">多智能体层</text>
-  <text x="76" y="448" font-size="16" fill="#334155">TripPlannerAgent 编排四个 SimpleAgent，按步骤串行执行</text>
+  <text x="76" y="448" font-size="16" fill="#334155">TripPlannerAgent 串行编排</text>
   <rect x="320" y="400" width="170" height="80" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
   <text x="336" y="430" font-size="18" font-weight="700" fill="#065F46">景点搜索</text>
   <text x="336" y="456" font-size="16" fill="#334155">步骤 1 · 按偏好搜</text>
@@ -73,7 +73,7 @@
   <rect x="48" y="518" width="1024" height="112" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
   <rect x="48" y="518" width="6" height="112" rx="3" fill="#EA580C"/>
   <text x="76" y="554" font-size="22" font-weight="700" fill="#C2410C">MCP 工具层</text>
-  <text x="76" y="582" font-size="16" fill="#334155">把外部能力包装成 Agent 认得的工具名与参数</text>
+  <text x="76" y="582" font-size="16" fill="#334155">把外部能力包成工具</text>
   <rect x="320" y="534" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
   <text x="338" y="564" font-size="18" font-weight="700" fill="#9A3412">amap_maps_text_search</text>
   <text x="338" y="590" font-size="16" fill="#334155">按关键词搜 POI</text>
@@ -91,7 +91,7 @@
   <rect x="48" y="652" width="1024" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
   <rect x="48" y="652" width="6" height="112" rx="3" fill="#475569"/>
   <text x="76" y="688" font-size="22" font-weight="700" fill="#334155">数据层</text>
-  <text x="76" y="716" font-size="16" fill="#334155">真实数据与模型能力都从这一层进入系统</text>
+  <text x="76" y="716" font-size="16" fill="#334155">数据与模型都从这里进入</text>
   <rect x="320" y="668" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="338" y="698" font-size="18" font-weight="700" fill="#334155">高德地图 Web 服务</text>
   <text x="338" y="724" font-size="16" fill="#475569">POI 与天气的原始数据</text>
