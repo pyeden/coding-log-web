@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="智能旅行助手的五层架构。自上而下：前端层是 Vue 3 加 TypeScript 单页应用，含首页表单、结果页与类型定义；后端 API 层是 FastAPI 的 POST /api/trip/plan，用 Pydantic 校验 TripPlanRequest 并返回 TripPlan；多智能体层由 TripPlannerAgent.plan_trip 串行调度景点搜索、天气查询、酒店推荐、行程规划四个 SimpleAgent；MCP 工具层提供 amap_maps_text_search、amap_maps_weather 与 UnsplashService.search_photos；数据层是高德地图 Web 服务、Unsplash API 与 LLM API。箭头向下表示请求，响应沿同一链路返回。">
+  <title>智能旅行助手的五层架构：前端、后端 API、多智能体、MCP 工具、数据层</title>
+  <desc>五层自上而下排列。前端层收集需求并渲染结果；后端 API 层用 FastAPI 与 Pydantic 做校验和序列化；多智能体层由 TripPlannerAgent 编排四个 SimpleAgent；MCP 工具层把高德与 Unsplash 能力包装成工具；数据层提供地图、图片与模型能力。底部图例说明颜色与箭头方向。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwArchDown01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">智能旅行助手的五层架构</text>
+  <text x="48" y="84" font-size="16" fill="#475569">一次规划请求：表单进来，经 API 校验、多智能体编排、MCP 取数，再回到页面。</text>
+
+  <rect x="48" y="116" width="1024" height="112" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="116" width="6" height="112" rx="3" fill="#2563EB"/>
+  <text x="76" y="152" font-size="22" font-weight="700" fill="#1D4ED8">前端层</text>
+  <text x="76" y="180" font-size="16" fill="#334155">Vue 3 + TypeScript：收集需求、展示结果、承载地图交互</text>
+  <rect x="320" y="132" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="338" y="162" font-size="18" font-weight="700" fill="#1E3A8A">首页表单</text>
+  <text x="338" y="188" font-size="16" fill="#334155">城市 / 日期 / 偏好 / 预算</text>
+  <rect x="570" y="132" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="588" y="162" font-size="18" font-weight="700" fill="#1E3A8A">结果页</text>
+  <text x="588" y="188" font-size="16" fill="#334155">预算 / 地图 / 每日行程</text>
+  <rect x="820" y="132" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="838" y="162" font-size="18" font-weight="700" fill="#1E3A8A">types 类型定义</text>
+  <text x="838" y="188" font-size="16" fill="#334155">与后端模型一一对应</text>
+
+  <line x1="400" y1="228" x2="400" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="584" y1="228" x2="584" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="768" y1="228" x2="768" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+
+  <rect x="48" y="250" width="1024" height="112" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="250" width="6" height="112" rx="3" fill="#2563EB"/>
+  <text x="76" y="286" font-size="22" font-weight="700" fill="#1D4ED8">后端 API 层</text>
+  <text x="76" y="314" font-size="16" fill="#334155">FastAPI：路由、校验、序列化，核心接口只有一个</text>
+  <rect x="320" y="266" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="338" y="296" font-size="18" font-weight="700" fill="#1E3A8A">POST /api/trip/plan</text>
+  <text x="338" y="322" font-size="16" fill="#334155">请求进入的唯一入口</text>
+  <rect x="570" y="266" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="588" y="296" font-size="18" font-weight="700" fill="#1E3A8A">TripPlanRequest</text>
+  <text x="588" y="322" font-size="16" fill="#334155">Pydantic 先校验再进业务</text>
+  <rect x="820" y="266" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="838" y="296" font-size="18" font-weight="700" fill="#1E3A8A">TripPlan 响应</text>
+  <text x="838" y="322" font-size="16" fill="#334155">response_model 定输出</text>
+
+  <line x1="400" y1="362" x2="400" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="584" y1="362" x2="584" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="768" y1="362" x2="768" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+
+  <rect x="48" y="384" width="1024" height="112" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="384" width="6" height="112" rx="3" fill="#059669"/>
+  <text x="76" y="420" font-size="22" font-weight="700" fill="#047857">多智能体层</text>
+  <text x="76" y="448" font-size="16" fill="#334155">TripPlannerAgent 编排四个 SimpleAgent，按步骤串行执行</text>
+  <rect x="320" y="400" width="170" height="80" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="336" y="430" font-size="18" font-weight="700" fill="#065F46">景点搜索</text>
+  <text x="336" y="456" font-size="16" fill="#334155">步骤 1 · 按偏好搜</text>
+  <rect x="506" y="400" width="170" height="80" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="522" y="430" font-size="18" font-weight="700" fill="#065F46">天气查询</text>
+  <text x="522" y="456" font-size="16" fill="#334155">步骤 2 · 查逐日天气</text>
+  <rect x="692" y="400" width="170" height="80" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="708" y="430" font-size="18" font-weight="700" fill="#065F46">酒店推荐</text>
+  <text x="708" y="456" font-size="16" fill="#334155">步骤 3 · 按住宿类型</text>
+  <rect x="878" y="400" width="170" height="80" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="894" y="430" font-size="18" font-weight="700" fill="#065F46">行程规划</text>
+  <text x="894" y="456" font-size="16" fill="#334155">步骤 4 · 只做整合</text>
+
+  <line x1="400" y1="496" x2="400" y2="518" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="584" y1="496" x2="584" y2="518" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="768" y1="496" x2="768" y2="518" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+
+  <rect x="48" y="518" width="1024" height="112" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="518" width="6" height="112" rx="3" fill="#EA580C"/>
+  <text x="76" y="554" font-size="22" font-weight="700" fill="#C2410C">MCP 工具层</text>
+  <text x="76" y="582" font-size="16" fill="#334155">把外部能力包装成 Agent 认得的工具名与参数</text>
+  <rect x="320" y="534" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="338" y="564" font-size="18" font-weight="700" fill="#9A3412">amap_maps_text_search</text>
+  <text x="338" y="590" font-size="16" fill="#334155">按关键词搜 POI</text>
+  <rect x="570" y="534" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="588" y="564" font-size="18" font-weight="700" fill="#9A3412">amap_maps_weather</text>
+  <text x="588" y="590" font-size="16" fill="#334155">按城市查天气</text>
+  <rect x="820" y="534" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="838" y="564" font-size="18" font-weight="700" fill="#9A3412">UnsplashService</text>
+  <text x="838" y="590" font-size="16" fill="#334155">search_photos 取配图</text>
+
+  <line x1="400" y1="630" x2="400" y2="652" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="584" y1="630" x2="584" y2="652" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+  <line x1="768" y1="630" x2="768" y2="652" stroke="#475569" stroke-width="2" marker-end="url(#arwArchDown01)"/>
+
+  <rect x="48" y="652" width="1024" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="652" width="6" height="112" rx="3" fill="#475569"/>
+  <text x="76" y="688" font-size="22" font-weight="700" fill="#334155">数据层</text>
+  <text x="76" y="716" font-size="16" fill="#334155">真实数据与模型能力都从这一层进入系统</text>
+  <rect x="320" y="668" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="338" y="698" font-size="18" font-weight="700" fill="#334155">高德地图 Web 服务</text>
+  <text x="338" y="724" font-size="16" fill="#475569">POI 与天气的原始数据</text>
+  <rect x="570" y="668" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="588" y="698" font-size="18" font-weight="700" fill="#334155">Unsplash API</text>
+  <text x="588" y="724" font-size="16" fill="#475569">景点配图</text>
+  <rect x="820" y="668" width="228" height="80" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="838" y="698" font-size="18" font-weight="700" fill="#334155">LLM API</text>
+  <text x="838" y="724" font-size="16" fill="#475569">OpenAI / DeepSeek</text>
+
+  <rect x="76" y="784" width="18" height="18" rx="4" fill="#2563EB"/>
+  <text x="104" y="799" font-size="16" fill="#334155">前端 / 后端链路</text>
+  <rect x="268" y="784" width="18" height="18" rx="4" fill="#059669"/>
+  <text x="296" y="799" font-size="16" fill="#334155">多智能体编排</text>
+  <rect x="460" y="784" width="18" height="18" rx="4" fill="#EA580C"/>
+  <text x="488" y="799" font-size="16" fill="#334155">MCP 工具</text>
+  <rect x="628" y="784" width="18" height="18" rx="4" fill="#475569"/>
+  <text x="656" y="799" font-size="16" fill="#334155">外部数据与模型</text>
+  <text x="48" y="832" font-size="16" fill="#475569">箭头向下是请求路径；响应沿同一链路逐层返回，前端只认最终的 TripPlan。</text>
+</svg>
