@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 3 性能分析手段与瓶颈定位：先用 timeit 测微基准，再用 cProfile 找热点，最后才优化；timeit 会自动多次运行以减少噪声，原文微基准 print(timeit(&apos;-&apos;.join(str(i) for i in range(1000)), number=1000))；cProfile 有开销，但足以判断时间花在哪个函数，用 pstats.Stats(profiler).sort_stats(&quot;cumtime&quot;).print_stats(5) 查看；内存问题用 tracemalloc 或 sys.getsizeof 排查，注意 getsizeof 不含引用对象；优化顺序是先用 timeit 测微基准，再用 cProfile 找热点，最后才优化。">
+  <title>图 3 性能分析手段与瓶颈定位</title>
+  <desc>按原文「性能分析」绘制：顶部三步是 timeit 测微基准、cProfile 找热点、最后才优化；中间展示原文 import cProfile / import pstats / from timeit import timeit 与 timeit、work、profiler 代码；底部是内存排查 tracemalloc / sys.getsizeof 与瓶颈定位顺序。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">性能分析：先测量，再优化</text>
+  <text x="48" y="90" font-size="16" fill="#475569">先用 timeit 测微基准，再用 cProfile 找热点，最后才优化</text>
+
+  <rect x="48" y="114" width="310" height="190" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="154" font-size="22" font-weight="700" fill="#2563EB">1  timeit</text>
+  <text x="76" y="190" font-size="16" fill="#475569">测微基准</text>
+  <text x="76" y="218" font-size="16" fill="#475569">自动多次运行以减少噪声</text>
+  <text x="76" y="246" font-size="16" fill="#475569">原文 number=1000</text>
+  <text x="76" y="274" font-size="16" fill="#475569">比较小段代码</text>
+
+  <line x1="366" y1="209" x2="396" y2="209" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="405" y="114" width="310" height="190" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="433" y="154" font-size="22" font-weight="700" fill="#EA580C">2  cProfile</text>
+  <text x="433" y="190" font-size="16" fill="#475569">找热点</text>
+  <text x="433" y="218" font-size="16" fill="#475569">有开销，但足以判断</text>
+  <text x="433" y="246" font-size="16" fill="#475569">「时间花在哪个函数」</text>
+  <text x="433" y="274" font-size="16" fill="#475569">sort_stats + print_stats(5)</text>
+
+  <line x1="723" y1="209" x2="753" y2="209" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="762" y="114" width="310" height="190" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="790" y="154" font-size="22" font-weight="700" fill="#059669">3  最后才优化</text>
+  <text x="790" y="190" font-size="16" fill="#475569">先用 timeit 测微基准</text>
+  <text x="790" y="218" font-size="16" fill="#475569">再用 cProfile 找热点</text>
+  <text x="790" y="246" font-size="16" fill="#475569">内存：tracemalloc</text>
+  <text x="790" y="274" font-size="16" fill="#475569">或 sys.getsizeof</text>
+
+  <rect x="48" y="340" width="1024" height="400" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="380" font-size="22" font-weight="700" fill="#2563EB">原文代码：timeit 与 cProfile</text>
+  <text x="76" y="416" class="code" font-size="16" fill="#475569">import cProfile</text>
+  <text x="76" y="442" class="code" font-size="16" fill="#475569">import pstats</text>
+  <text x="76" y="468" class="code" font-size="16" fill="#475569">from timeit import timeit</text>
+  <text x="76" y="494" class="code" font-size="16" fill="#475569">print(timeit("'-'.join(str(i) for i in range(1000))", number=1000))</text>
+  <text x="76" y="520" class="code" font-size="16" fill="#475569">def work() -&gt; int:</text>
+  <text x="76" y="546" class="code" font-size="16" fill="#475569">    return sum(len(str(i)) for i in range(200_000))</text>
+  <text x="76" y="572" class="code" font-size="16" fill="#475569">profiler = cProfile.Profile()</text>
+  <text x="76" y="598" class="code" font-size="16" fill="#475569">profiler.enable()</text>
+  <text x="76" y="624" class="code" font-size="16" fill="#475569">work()</text>
+  <text x="76" y="650" class="code" font-size="16" fill="#475569">profiler.disable()</text>
+  <text x="76" y="676" class="code" font-size="16" fill="#475569">pstats.Stats(profiler).sort_stats("cumtime").print_stats(5)</text>
+  <text x="76" y="716" font-size="16" fill="#475569">cProfile 有开销，但足以判断「时间花在哪个函数」。</text>
+
+  <rect x="48" y="770" width="496" height="160" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="76" y="808" font-size="22" font-weight="700" fill="#059669">内存与测量细节</text>
+  <text x="76" y="844" font-size="16" fill="#475569">tracemalloc 或 sys.getsizeof 排查内存问题</text>
+  <text x="76" y="872" font-size="16" fill="#475569">注意 getsizeof 不含引用对象</text>
+  <text x="76" y="900" font-size="16" fill="#475569">timeit 会自动多次运行以减少噪声</text>
+
+  <rect x="576" y="770" width="496" height="160" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="604" y="808" font-size="22" font-weight="700" fill="#2563EB">瓶颈定位顺序</text>
+  <text x="604" y="844" font-size="16" fill="#475569">先用 timeit 测微基准</text>
+  <text x="604" y="872" font-size="16" fill="#475569">再用 cProfile 找热点</text>
+  <text x="604" y="900" font-size="16" fill="#475569">最后才优化</text>
+</svg>

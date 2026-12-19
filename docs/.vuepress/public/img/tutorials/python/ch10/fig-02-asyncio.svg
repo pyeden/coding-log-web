@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="图 2 asyncio 事件循环与超时 / 取消 / 背压：协程是单线程内协作式并发，async def 定义协程，await 让出控制权，事件循环负责调度，适合大量网络连接、不适合 CPU 计算；asyncio.run() 是程序入口，不要在已运行的事件循环里再次调用；asyncio.timeout(delay + 0.1)（3.11+）是上下文管理器，替代 wait_for 更易组合；asyncio.TaskGroup()（3.11+）在任一任务失败时取消同组其余任务并抛出 ExceptionGroup；asyncio.gather 仍然可用，但失败时不会自动取消其余任务，需要 return_exceptions 或外层超时兼顾；不要用 time.sleep 阻塞事件循环，改用 await asyncio.sleep，同步库调用放进 asyncio.to_thread()；任务取消通过 CancelledError 传播，捕获后应重新抛出（除非确实要吞掉）；生产代码要给外部调用设超时，并限制并发数（asyncio.Semaphore 或线程池 max_workers），否则对端会被打垮；队列满时阻塞生产者就是最简单的背压；超时值应来自配置而不是散落在每个调用点，方便按环境调整。">
+  <title>图 2 asyncio 事件循环与超时 / 取消 / 背压</title>
+  <desc>按原文「asyncio」「超时、取消与背压」绘制：顶部左卡是协程与事件循环要点，右卡是 asyncio.timeout 与 TaskGroup 语义；中间是取消、超时、背压三栏；底部展示原文 fetch / main 代码，其中用 asyncio.timeout(delay + 0.1) 与 asyncio.TaskGroup()。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1120" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">asyncio 事件循环与超时 / 取消 / 背压</text>
+  <text x="48" y="90" font-size="16" fill="#475569">协程是单线程内协作式并发：async def 定义，await 让出控制权，事件循环负责调度</text>
+
+  <rect x="48" y="114" width="496" height="280" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="152" font-size="22" font-weight="700" fill="#2563EB">事件循环与协程</text>
+  <text x="76" y="188" font-size="16" fill="#475569">async def 定义协程；await 让出控制权</text>
+  <text x="76" y="217" font-size="16" fill="#475569">单线程内协作式并发，事件循环负责调度</text>
+  <text x="76" y="246" font-size="16" fill="#475569">适合大量网络连接，不适合 CPU 计算</text>
+  <text x="76" y="275" font-size="16" fill="#475569">asyncio.run() 是程序入口</text>
+  <text x="76" y="304" font-size="16" fill="#475569">不要在已运行的事件循环里再次调用</text>
+  <text x="76" y="333" font-size="16" fill="#475569">不要用 time.sleep 阻塞事件循环</text>
+  <text x="76" y="362" font-size="16" fill="#475569">改用 await asyncio.sleep</text>
+
+  <rect x="576" y="114" width="496" height="280" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="22" font-weight="700" fill="#059669">TaskGroup 与超时</text>
+  <text x="604" y="184" font-size="16" fill="#475569">asyncio.timeout(delay + 0.1)（3.11+）</text>
+  <text x="604" y="212" font-size="16" fill="#475569">上下文管理器，替代 wait_for 更易组合</text>
+  <text x="604" y="240" font-size="16" fill="#475569">asyncio.TaskGroup()（3.11+）</text>
+  <text x="604" y="268" font-size="16" fill="#475569">任一任务失败 → 取消同组其余任务</text>
+  <text x="604" y="296" font-size="16" fill="#475569">并抛出 ExceptionGroup</text>
+  <text x="604" y="324" font-size="16" fill="#475569">asyncio.gather 仍然可用</text>
+  <text x="604" y="352" font-size="16" fill="#475569">失败时不会自动取消其余任务</text>
+  <text x="604" y="380" font-size="16" fill="#475569">需 return_exceptions 或外层超时兼顾</text>
+
+  <rect x="48" y="410" width="1024" height="196" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="76" y="448" font-size="22" font-weight="700" fill="#EA580C">超时、取消与背压</text>
+  <line x1="368" y1="430" x2="368" y2="586" stroke="#FED7AA" stroke-width="1"/>
+  <line x1="684" y1="430" x2="684" y2="586" stroke="#FED7AA" stroke-width="1"/>
+  <text x="76" y="482" font-size="18" font-weight="700" fill="#EA580C">取消</text>
+  <text x="76" y="512" font-size="16" fill="#475569">CancelledError 传播</text>
+  <text x="76" y="538" font-size="16" fill="#475569">捕获后应重新抛出</text>
+  <text x="76" y="564" font-size="16" fill="#475569">（除非确实要吞掉）</text>
+  <text x="392" y="482" font-size="18" font-weight="700" fill="#EA580C">超时</text>
+  <text x="392" y="512" font-size="16" fill="#475569">给外部调用设超时</text>
+  <text x="392" y="538" font-size="16" fill="#475569">超时值应来自配置</text>
+  <text x="392" y="564" font-size="16" fill="#475569">不要散落在每个调用点</text>
+  <text x="708" y="482" font-size="18" font-weight="700" fill="#EA580C">背压</text>
+  <text x="708" y="512" font-size="16" fill="#475569">Semaphore 或 max_workers 限制并发</text>
+  <text x="708" y="538" font-size="16" fill="#475569">否则对端会被打垮</text>
+  <text x="708" y="564" font-size="16" fill="#475569">队列满时阻塞生产者</text>
+  <text x="708" y="590" font-size="16" fill="#475569">就是最简单的背压</text>
+
+  <rect x="48" y="622" width="1024" height="470" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="662" font-size="22" font-weight="700" fill="#2563EB">原文代码：超时 + TaskGroup</text>
+  <text x="76" y="698" class="code" font-size="16" fill="#475569">import asyncio</text>
+  <text x="76" y="722" class="code" font-size="16" fill="#475569">async def fetch(name: str, delay: float) -&gt; str:</text>
+  <text x="76" y="746" class="code" font-size="16" fill="#475569">    try:</text>
+  <text x="76" y="770" class="code" font-size="16" fill="#475569">        async with asyncio.timeout(delay + 0.1):  # 3.11+</text>
+  <text x="76" y="794" class="code" font-size="16" fill="#475569">            await asyncio.sleep(delay)</text>
+  <text x="76" y="818" class="code" font-size="16" fill="#475569">        return f"{name} 完成"</text>
+  <text x="76" y="842" class="code" font-size="16" fill="#475569">    except TimeoutError:</text>
+  <text x="76" y="866" class="code" font-size="16" fill="#475569">        return f"{name} 超时"</text>
+  <text x="76" y="890" class="code" font-size="16" fill="#475569">async def main() -&gt; None:</text>
+  <text x="76" y="914" class="code" font-size="16" fill="#475569">    async with asyncio.TaskGroup() as tg:  # 3.11+</text>
+  <text x="76" y="938" class="code" font-size="16" fill="#475569">        t1 = tg.create_task(fetch("A", 0.5))</text>
+  <text x="76" y="962" class="code" font-size="16" fill="#475569">        t2 = tg.create_task(fetch("B", 0.2))</text>
+  <text x="76" y="986" class="code" font-size="16" fill="#475569">    print(t1.result(), t2.result())</text>
+  <text x="76" y="1010" class="code" font-size="16" fill="#475569">asyncio.run(main())</text>
+  <text x="76" y="1052" font-size="16" fill="#475569">要点：TaskGroup 在任一任务失败时取消同组其余任务并抛出 ExceptionGroup；gather 失败时不会自动取消其余任务。</text>
+</svg>

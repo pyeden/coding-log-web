@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 1 GIL 与线程 / 进程模型：CPython 有全局解释器锁（GIL），同一时刻只有一个线程执行 Python 字节码；多线程不能加速纯 Python 计算，可以加速 IO 等待（网络、磁盘），因为等待时会释放 GIL；NumPy 在 C 层释放 GIL 仍能并行；3.13 提供实验性的 free-threaded 构建 python3.13t，可关闭 GIL，但生态兼容性与性能仍在演进，生产环境应谨慎评估；threading.Thread 适合少量长生命周期任务，批量任务用 ThreadPoolExecutor，线程共享内存必须用 Lock 保护复合操作，queue.Queue 是更安全的线程间通信方式；ProcessPoolExecutor 为每个任务开独立解释器、绕开 GIL，代价是进程启动开销与数据序列化（pickle），传给子进程的函数必须可导入、交互数据必须可 pickle，if __name__ == &quot;__main__&quot;: 守卫在 Windows 与 macOS 上必需；判断任务类型比记结论更重要：等待多 → 并发；计算多 → 并行进程。">
+  <title>图 1 GIL 与线程 / 进程模型</title>
+  <desc>按原文「GIL 意味着什么」「threading 与线程池」「multiprocessing 与进程池」绘制：顶部左卡是 GIL 的三条结论与 3.13 free-threaded 构建说明，右卡是线程与进程的关键词；中间并排展示 threading 与线程池、ProcessPoolExecutor 与进程池的原文要点及代码片段；底部是「等待多 → 并发；计算多 → 并行进程」的选型速查。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">GIL 与线程 / 进程模型</text>
+  <text x="48" y="90" font-size="16" fill="#475569">判断任务类型比记结论更重要：等待多 → 并发；计算多 → 并行进程</text>
+
+  <rect x="48" y="114" width="620" height="300" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="152" font-size="22" font-weight="700" fill="#2563EB">GIL 意味着什么</text>
+  <text x="76" y="188" font-size="16" fill="#475569">CPython 有全局解释器锁（GIL）</text>
+  <text x="76" y="217" font-size="16" fill="#475569">同一时刻只有一个线程执行 Python 字节码</text>
+  <text x="76" y="246" font-size="16" fill="#475569">多线程不能加速纯 Python 计算</text>
+  <text x="76" y="275" font-size="16" fill="#475569">多线程可以加速 IO 等待（网络、磁盘）</text>
+  <text x="76" y="304" font-size="16" fill="#475569">等待时会释放 GIL；NumPy 在 C 层释放 GIL</text>
+  <text x="76" y="333" font-size="16" fill="#475569">3.13 实验性 free-threaded 构建（python3.13t）</text>
+  <text x="76" y="362" font-size="16" fill="#475569">可关闭 GIL；生态兼容性与性能仍在演进</text>
+  <text x="76" y="391" font-size="16" fill="#475569">生产环境应谨慎评估</text>
+
+  <rect x="692" y="114" width="380" height="300" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="720" y="152" font-size="22" font-weight="700" fill="#EA580C">线程 vs 进程</text>
+  <text x="720" y="188" font-size="16" fill="#475569">线程：threading.Thread / 线程池</text>
+  <text x="720" y="217" font-size="16" fill="#475569">批量任务：ThreadPoolExecutor</text>
+  <text x="720" y="246" font-size="16" fill="#475569">线程共享内存，Lock 保护复合操作</text>
+  <text x="720" y="275" font-size="16" fill="#475569">queue.Queue 更安全</text>
+  <text x="720" y="304" font-size="16" fill="#475569">进程：ProcessPoolExecutor</text>
+  <text x="720" y="333" font-size="16" fill="#475569">绕开 GIL，每个任务独立解释器</text>
+  <text x="720" y="362" font-size="16" fill="#475569">代价：进程启动开销 + pickle</text>
+  <text x="720" y="391" font-size="16" fill="#475569">子进程函数必须可导入</text>
+
+  <rect x="48" y="430" width="496" height="340" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="76" y="468" font-size="22" font-weight="700" fill="#059669">threading 与线程池</text>
+  <text x="76" y="502" font-size="16" fill="#475569">threading.Thread：少量长生命周期任务</text>
+  <text x="76" y="530" font-size="16" fill="#475569">ThreadPoolExecutor：批量任务</text>
+  <text x="76" y="558" font-size="16" fill="#475569">线程共享内存，必须用 Lock 保护复合操作</text>
+  <text x="76" y="586" font-size="16" fill="#475569">queue.Queue 是更安全的线程间通信方式</text>
+  <rect x="68" y="602" width="456" height="148" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="82" y="628" class="code" font-size="16" fill="#475569">with ThreadPoolExecutor(</text>
+  <text x="82" y="654" class="code" font-size="16" fill="#475569">        max_workers=4) as pool:</text>
+  <text x="82" y="680" class="code" font-size="16" fill="#475569">    futures = [pool.submit(fetch, url)</text>
+  <text x="82" y="706" class="code" font-size="16" fill="#475569">               for url in urls]</text>
+  <text x="82" y="732" class="code" font-size="16" fill="#475569">    for future in as_completed(futures):</text>
+
+  <rect x="576" y="430" width="496" height="340" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="604" y="468" font-size="22" font-weight="700" fill="#EA580C">multiprocessing 与进程池</text>
+  <text x="604" y="502" font-size="16" fill="#475569">ProcessPoolExecutor：每个任务独立解释器</text>
+  <text x="604" y="530" font-size="16" fill="#475569">绕开 GIL，代价是进程启动开销与 pickle</text>
+  <text x="604" y="558" font-size="16" fill="#475569">传给子进程的函数必须可导入</text>
+  <text x="604" y="586" font-size="16" fill="#475569">交互数据必须可 pickle</text>
+  <rect x="596" y="602" width="456" height="148" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="610" y="628" class="code" font-size="16" fill="#475569">if __name__ == "__main__":</text>
+  <text x="610" y="654" class="code" font-size="16" fill="#475569">    with ProcessPoolExecutor() as pool:</text>
+  <text x="610" y="680" class="code" font-size="16" fill="#475569">        print(list(pool.map(cpu_bound,</text>
+  <text x="610" y="706" class="code" font-size="16" fill="#475569">            [100_000, 200_000])))</text>
+  <text x="610" y="734" font-size="16" fill="#475569">（Windows 与 macOS 上必需）</text>
+
+  <rect x="48" y="790" width="1024" height="130" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="826" font-size="22" font-weight="700" fill="#2563EB">选型速查</text>
+  <text x="76" y="862" font-size="16" fill="#475569">等待多（IO 密集）→ 并发：线程 / 协程；计算多（CPU 密集）→ 并行进程（绕开 GIL）。</text>
+  <text x="76" y="894" font-size="16" fill="#475569">判断任务类型比记结论更重要；3.13 free-threaded 构建生产环境应谨慎评估。</text>
+</svg>
