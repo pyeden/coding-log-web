@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="JDK 工具链与项目结构：左侧列出 javac、java、jshell、jar、javadoc、jdeps、jcmd / jstack；右侧列出代码示例里的 Hello.java、Hello.class、Toolchain.java、ReleaseDemo.java；底部说明 Maven / Gradle、Toolchains 与环境核对。">
+  <title>JDK 工具链与项目结构</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。左侧 JDK 自带工具链：javac 编译、java 运行、jshell 是 JDK 9 引入的交互式求值工具（REPL）、jar 打包、javadoc 生成文档、jdeps 分析依赖、jcmd / jstack 诊断运行时状态；均属 JDK 自带工具链，无需额外安装。右侧代码示例与产物：Hello.java 编译生成 Hello.class，运行命令 javac Hello.java &amp;&amp; java Hello；Toolchain.java 输出 java.version、java.home、os.arch；ReleaseDemo.java 使用文本块（Text Block，Java 15 正式），命令 javac --release 17 ReleaseDemo.java 与 java ReleaseDemo；java.home 指向 JRE 目录（JDK 内嵌），与 JAVA_HOME 不一定相同。底部：Maven / Gradle 编排依赖下载、增量编译、测试执行、打包发布，编译单元是源文件、发布单元是构件（artifact）；Maven Toolchains / Gradle Toolchain 让 CI 声明所需 JDK；macOS/Linux 用 SDKMAN 或 alternatives 按目录切换；以及 javac 与 java 版本核对、JAVA_HOME 指向 JDK 根目录而不是 bin、写 java Hello.class 会报找不到主类、只改 -source 会产出高版本字节码、jshell 面向交互探索等常见坑。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">JDK 工具链与项目结构</text>
+  <text x="48" y="88" font-size="16" fill="#475569">三个命令要分清：javac 编译、java 运行、jshell 是 JDK 9 引入的交互式求值工具（REPL）；其余工具均属 JDK 自带工具链，无需额外安装。</text>
+  <rect x="48" y="120" width="490" height="424" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="158" font-size="20" font-weight="700" fill="#0F172A">JDK 自带工具链</text>
+  <text x="72" y="200" font-size="16" fill="#475569">javac — 编译</text>
+  <text x="72" y="238" font-size="16" fill="#475569">java — 运行</text>
+  <text x="72" y="276" font-size="16" fill="#475569">jshell — 交互式求值工具（REPL）</text>
+  <text x="72" y="314" font-size="16" fill="#475569">jar — 打包</text>
+  <text x="72" y="352" font-size="16" fill="#475569">javadoc — 生成文档</text>
+  <text x="72" y="390" font-size="16" fill="#475569">jdeps — 分析依赖</text>
+  <text x="72" y="428" font-size="16" fill="#475569">jcmd / jstack — 诊断运行时状态</text>
+  <text x="72" y="490" font-size="16" fill="#C2410C">以上都属于 JDK 自带工具链，无需额外安装。</text>
+  <rect x="566" y="120" width="506" height="424" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="590" y="158" font-size="20" font-weight="700" fill="#0F172A">代码示例与产物</text>
+  <text x="590" y="200" font-size="16" fill="#475569">Hello.java → 编译生成 Hello.class</text>
+  <text x="590" y="232" font-size="16" fill="#475569">运行：javac Hello.java &amp;&amp; java Hello</text>
+  <text x="590" y="264" font-size="16" fill="#475569">Toolchain.java</text>
+  <text x="590" y="294" font-size="16" fill="#475569">属性：java.version、java.home、os.arch</text>
+  <text x="590" y="326" font-size="16" fill="#475569">ReleaseDemo.java</text>
+  <text x="590" y="356" font-size="16" fill="#475569">文本块（Text Block，Java 15 正式）</text>
+  <text x="590" y="386" font-size="16" fill="#475569">javac --release 17 ReleaseDemo.java</text>
+  <text x="590" y="416" font-size="16" fill="#475569">java ReleaseDemo</text>
+  <text x="590" y="456" font-size="16" fill="#C2410C">java.home 指向 JRE 目录（JDK 内嵌），</text>
+  <text x="590" y="486" font-size="16" fill="#C2410C">与 JAVA_HOME 不一定相同</text>
+  <rect x="48" y="568" width="490" height="270" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="606" font-size="18" font-weight="700" fill="#0F172A">构建工具与多版本</text>
+  <text x="72" y="640" font-size="16" fill="#475569">Maven / Gradle：编排依赖下载、增量编译、</text>
+  <text x="72" y="670" font-size="16" fill="#475569">测试执行、打包发布；</text>
+  <text x="72" y="700" font-size="16" fill="#475569">编译单元是源文件，发布单元是构件（artifact）。</text>
+  <text x="72" y="730" font-size="16" fill="#475569">Maven Toolchains / Gradle Toolchain：</text>
+  <text x="72" y="760" font-size="16" fill="#475569">CI 里声明所需 JDK，让构建自己找匹配版本。</text>
+  <text x="72" y="790" font-size="16" fill="#475569">macOS/Linux：SDKMAN 或 alternatives 按目录切换</text>
+  <rect x="566" y="568" width="506" height="270" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="590" y="606" font-size="18" font-weight="700" fill="#C2410C">环境核对与常见坑</text>
+  <text x="590" y="640" font-size="16" fill="#475569">javac -version 与 java -version 必须指向同一个 JDK</text>
+  <text x="590" y="670" font-size="16" fill="#475569">JAVA_HOME 应指向 JDK 根目录而不是 bin</text>
+  <text x="590" y="700" font-size="16" fill="#475569">运行写 java Hello，而不是写 java Hello.class</text>
+  <text x="590" y="730" font-size="16" fill="#475569">只改 -source 不同步改 -target 会产出高版本字节码</text>
+  <text x="590" y="760" font-size="16" fill="#475569">javac --release 17 同时限制语言特性与 API 面</text>
+  <text x="590" y="790" font-size="16" fill="#475569">比 -source 17 -target 17 更严格</text>
+  <text x="590" y="820" font-size="16" fill="#475569">jshell 面向交互探索，正式代码仍应写成 .java 文件</text>
+</svg>

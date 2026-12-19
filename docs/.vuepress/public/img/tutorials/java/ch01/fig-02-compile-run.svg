@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="从源码到运行：javac 把 Hello.java 编译成平台无关的 Hello.class 字节码，java 启动 JVM 加载字节码执行；运行时写类名 Hello 而不是文件名 Hello.class；低版本 JVM 无法运行高版本字节码。">
+  <title>从源码到运行：javac 编译与 java 启动 JVM</title>
+  <desc>按原文「核心概念」「代码示例」绘制。左侧 Hello.java 是一段 Java 源码，经 javac Hello.java 编译生成平台无关的 Hello.class 字节码；字节码的版本号与编译时目标版本绑定。右侧 java 启动 JVM 加载字节码执行，运行期参数是类名 Hello 而不是文件名 Hello.class；合并写法是 javac Hello.java &amp;&amp; java Hello。底部橙色框说明低版本 JVM 无法运行高版本字节码，这就是 UnsupportedClassVersionError 的来源；javac --release 17 同时限制语言特性与 API 面，比 -source 17 -target 17 更严格，跨版本兼容检查应优先用它。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">从源码到运行：javac 编译与 java 启动 JVM</text>
+  <text x="48" y="88" font-size="16" fill="#475569">一段 Java 源码要经过编译与运行两步：javac 把 .java 编译成平台无关的 .class 字节码，java 启动 JVM 加载字节码执行。</text>
+  <rect x="48" y="150" width="260" height="220" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="190" font-size="20" font-weight="700" fill="#1D4ED8">Hello.java</text>
+  <text x="72" y="224" font-size="16" fill="#475569">一段 Java 源码</text>
+  <text x="72" y="254" font-size="16" fill="#475569">public class Hello</text>
+  <text x="72" y="284" font-size="16" fill="#475569">java.version / java.vendor</text>
+  <text x="72" y="314" font-size="16" fill="#475569">System.out.printf(...)</text>
+  <text x="72" y="344" font-size="16" fill="#475569">运行于 JDK %s (%s)%n</text>
+  <line x1="318" y1="260" x2="368" y2="260" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="380" y="150" width="270" height="220" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="404" y="190" font-size="20" font-weight="700" fill="#047857">Hello.class</text>
+  <text x="404" y="224" font-size="16" fill="#475569">平台无关的字节码</text>
+  <text x="404" y="256" font-size="16" fill="#475569">javac 编译产物</text>
+  <text x="404" y="286" font-size="16" fill="#475569">字节码的版本号与</text>
+  <text x="404" y="316" font-size="16" fill="#475569">编译时目标版本绑定</text>
+  <text x="404" y="346" font-size="16" fill="#475569">javac Hello.java 生成</text>
+  <line x1="658" y1="260" x2="700" y2="260" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="712" y="150" width="336" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="736" y="190" font-size="20" font-weight="700" fill="#1E40AF">JVM</text>
+  <text x="736" y="224" font-size="16" fill="#475569">java Hello 启动 JVM</text>
+  <text x="736" y="256" font-size="16" fill="#475569">加载字节码执行</text>
+  <text x="736" y="286" font-size="16" fill="#475569">运行期参数是类名 Hello</text>
+  <text x="736" y="316" font-size="16" fill="#475569">而不是文件名 Hello.class</text>
+  <text x="736" y="346" font-size="16" fill="#475569">Hello.class 由 javac 生成</text>
+  <rect x="48" y="404" width="1024" height="96" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="442" font-size="18" font-weight="700" fill="#1E40AF">编译运行：javac Hello.java &amp;&amp; java Hello</text>
+  <text x="72" y="476" font-size="16" fill="#475569">注意生成的是 Hello.class，运行时写的是类名 Hello 而不是文件名 Hello.class。</text>
+  <rect x="48" y="528" width="1024" height="180" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="568" font-size="18" font-weight="700" fill="#C2410C">低版本 JVM 无法运行高版本字节码 → UnsupportedClassVersionError</text>
+  <text x="72" y="600" font-size="16" fill="#C2410C">字节码的版本号与编译时目标版本绑定，这就是 UnsupportedClassVersionError 的来源。</text>
+  <text x="72" y="632" font-size="16" fill="#C2410C">javac --release 17 会同时限制语言特性与 API 面，比 -source 17 -target 17 更严格，</text>
+  <text x="72" y="662" font-size="16" fill="#C2410C">跨版本兼容检查应优先用它。</text>
+</svg>
