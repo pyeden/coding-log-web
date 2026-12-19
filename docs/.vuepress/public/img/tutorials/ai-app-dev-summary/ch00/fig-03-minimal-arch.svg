@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="最小可用架构与上线前检查要点：八步链路从请求入口、意图与输入校验、上下文装配、模型调用、工具或沙箱执行、确定性验证、产物与 trace 落盘到人工审阅与发布，模型只占中间一段；下方为 14 条上线前检查清单。">
+  <title>最小可用架构：模型只占中间一段</title>
+  <desc>按原文「十二、一个最小可用的架构」与「十一、上线前检查清单」绘制。八步链路：请求入口 → 意图与输入校验（缺什么就明确说）→ 上下文装配（规则 + 仓库地图 + 任务卡 + 观察摘要）→ 模型调用（预算、超时、重试、结构化输出）→ 工具/沙箱执行（最小权限、只读优先）→ 确定性验证（断言、文件、状态码）→ 产物与 trace 落盘 → 人工审阅 / 发布。底部说明：其中模型只占中间一段；前面是产品契约，后面是验证与可观测性；把这三段做扎实，模型换供应商、换版本、偶发 5xx，都不会让系统失去可控性。上线前检查清单共 14 条：每个 LLM 调用都有明确超时且超时不超过剩余总预算；max_tokens 覆盖 reasoning + content，JSON 调用单独设预算；识别并单独上报 finish_reason=length、空 content、空 choices；只对瞬时错误重试，退避带抖动，保留供应商 request_id；max_steps 与 total_timeout 联动，剩余预算不足时能优雅收尾；JSON 解析有严格模式、容错提取、一次修复重试和确定性兜底；模板中的端点、参数、域名标记为 assumption，不冒充已验证事实；探索/生成前先观察真实环境，沙箱按最小权限只读挂载；成功标准落成可执行检查，固化后能在无 LLM 情况下重放；无 LLM、无网络、无外部 API 时都有明确降级路径；每次调用写结构化 trace，能区分上游、配置、预算、产品四类原因；外部内容标注为不可信，写操作有权限校验和人工闸门；价格、权限、合规等确定性场景不使用 LLM 生成最终结果；错误码可行动，默认值有说明，replan/变更后元数据同步更新。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1120" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">最小可用架构：模型只占中间一段</text>
+  <text x="40" y="84" font-size="16" fill="#475569">从请求入口到人工审阅 / 发布共 8 步；前面是产品契约，后面是验证与可观测性，外加 14 条上线前检查</text>
+
+  <text x="40" y="112" font-size="22" font-weight="700" fill="#2563EB">最小闭环：八步链路</text>
+  <rect x="40" y="126" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="54" y="158" font-size="18" font-weight="700" fill="#2563EB">1. 请求入口</text>
+  <rect x="296" y="126" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="310" y="158" font-size="18" font-weight="700" fill="#2563EB">2. 意图与输入校验</text>
+  <text x="310" y="188" font-size="16" fill="#475569">缺什么就明确说</text>
+  <rect x="552" y="126" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="566" y="158" font-size="18" font-weight="700" fill="#2563EB">3. 上下文装配</text>
+  <text x="566" y="188" font-size="16" fill="#475569">规则 + 仓库地图</text>
+  <text x="566" y="212" font-size="16" fill="#475569">+ 任务卡 + 观察摘要</text>
+  <rect x="808" y="126" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="822" y="158" font-size="18" font-weight="700" fill="#2563EB">4. 模型调用</text>
+  <text x="822" y="188" font-size="16" fill="#475569">预算、超时、重试</text>
+  <text x="822" y="212" font-size="16" fill="#475569">结构化输出</text>
+  <rect x="40" y="282" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="54" y="314" font-size="18" font-weight="700" fill="#2563EB">5. 工具 / 沙箱执行</text>
+  <text x="54" y="344" font-size="16" fill="#475569">最小权限</text>
+  <text x="54" y="368" font-size="16" fill="#475569">只读优先</text>
+  <rect x="296" y="282" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="310" y="314" font-size="18" font-weight="700" fill="#2563EB">6. 确定性验证</text>
+  <text x="310" y="344" font-size="16" fill="#475569">断言、文件、状态码</text>
+  <rect x="552" y="282" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="566" y="314" font-size="18" font-weight="700" fill="#2563EB">7. 产物与 trace 落盘</text>
+  <rect x="808" y="282" width="232" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="822" y="314" font-size="18" font-weight="700" fill="#2563EB">8. 人工审阅 / 发布</text>
+  <text x="280" y="196" font-size="18" fill="#2563EB">→</text>
+  <text x="280" y="352" font-size="18" fill="#2563EB">→</text>
+  <text x="536" y="196" font-size="18" fill="#2563EB">→</text>
+  <text x="536" y="352" font-size="18" fill="#2563EB">→</text>
+  <text x="792" y="196" font-size="18" fill="#2563EB">→</text>
+  <text x="792" y="352" font-size="18" fill="#2563EB">→</text>
+  <text x="550" y="272" font-size="18" fill="#2563EB">↓</text>
+
+  <rect x="40" y="426" width="1036" height="54" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="64" y="459" font-size="16" fill="#1E3A8A">模型只占中间一段。前面是产品契约，后面是验证与可观测性。把这三段做扎实，模型换供应商、换版本、偶发 5xx，都不会让系统失去可控性。</text>
+
+  <text x="40" y="522" font-size="22" font-weight="700" fill="#2563EB">上线前检查清单（14 项）</text>
+  <rect x="40" y="538" width="1036" height="548" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="64" y="556" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="572" font-size="16" fill="#0F172A">每个 LLM 调用都有明确超时，且超时不超过剩余总预算。</text>
+  <rect x="64" y="594" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="610" font-size="16" fill="#0F172A">max_tokens 覆盖 reasoning + content，JSON 调用单独设预算。</text>
+  <rect x="64" y="632" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="648" font-size="16" fill="#0F172A">识别并单独上报 finish_reason=length、空 content、空 choices。</text>
+  <rect x="64" y="670" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="686" font-size="16" fill="#0F172A">只对瞬时错误重试，退避带抖动，保留供应商 request_id。</text>
+  <rect x="64" y="708" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="724" font-size="16" fill="#0F172A">max_steps 与 total_timeout 联动，剩余预算不足时能优雅收尾。</text>
+  <rect x="64" y="746" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="762" font-size="16" fill="#0F172A">JSON 解析有严格模式、容错提取、一次修复重试和确定性兜底。</text>
+  <rect x="64" y="784" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="800" font-size="16" fill="#0F172A">模板中的端点、参数、域名标记为 assumption，不冒充已验证事实。</text>
+  <rect x="64" y="822" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="838" font-size="16" fill="#0F172A">探索/生成前先观察真实环境，沙箱按最小权限只读挂载。</text>
+  <rect x="64" y="860" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="876" font-size="16" fill="#0F172A">成功标准落成可执行检查，固化后能在无 LLM 情况下重放。</text>
+  <rect x="64" y="898" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="914" font-size="16" fill="#0F172A">无 LLM、无网络、无外部 API 时都有明确降级路径。</text>
+  <rect x="64" y="936" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="952" font-size="16" fill="#0F172A">每次调用写结构化 trace，能区分上游、配置、预算、产品四类原因。</text>
+  <rect x="64" y="974" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="990" font-size="16" fill="#0F172A">外部内容标注为不可信，写操作有权限校验和人工闸门。</text>
+  <rect x="64" y="1012" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="1028" font-size="16" fill="#0F172A">价格、权限、合规等确定性场景不使用 LLM 生成最终结果。</text>
+  <rect x="64" y="1050" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="1066" font-size="16" fill="#0F172A">错误码可行动，默认值有说明，replan/变更后元数据同步更新。</text>
+
+</svg>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="九个坑按故障面分组：模型层含坑一、坑三，请求层含坑二，规划层含坑四，上下文层含坑七，验证层含坑五，产品层含坑六、坑九，可观测性含坑八；每个坑标题与原文一致，并给出从原文摘出的关键句。">
+  <title>九个坑：按故障面分组的一页速查</title>
+  <desc>按原文「二、坑一」到「十、坑九」绘制，九个坑标题逐字一致。模型层：坑一 把推理模型当成普通对话模型（先看 usage 和 finish_reason）、坑三 JSON 模式不等于“一定返回 JSON”（严格解析 → 容错提取 → 修复重试）。请求层：坑二 重试次数和总预算各算各的（超时是全链路预算的一部分）。规划层：坑四 让模型“先观察”，不要“先编计划”（事实来自观察，计划来自事实）。上下文层：坑七 上下文、沙箱与权限是一体三面（给模型看什么，是权限设计）。验证层：坑五 模型说“成功了”不算成功（模型提议，系统证明）。产品层：坑六 没有 LLM 时的降级路径不是可选项（能用规则解决的，不要用 LLM）、坑九 产品层的隐性失败最容易被忽略（错误要可行动，默认值要可解释）。可观测性：坑八 可观测性缺失，让“老是报错”无法归因（一条结构化调用记录）。底部为原文结语三条原则：先观察，后计划；模型提议，系统证明；预算是系统属性。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0F172A">九个坑：按故障面分组的一页速查</text>
+  <text x="40" y="84" font-size="16" fill="#475569">坑一～坑九标题与原文一致；每组对应故障面的一层，卡片下方是从原文摘出的关键句</text>
+
+  <rect x="40" y="118" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="56" y="146" font-size="22" font-weight="700" fill="#FFFFFF">模型层</text>
+  <rect x="40" y="172" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="198" font-size="16" font-weight="700" fill="#EA580C">坑一</text>
+  <text x="56" y="222" font-size="16" font-weight="700" fill="#0F172A">把推理模型当成普通对话模型</text>
+  <text x="56" y="248" font-size="16" fill="#475569">先看 usage 和 finish_reason</text>
+  <rect x="40" y="280" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="306" font-size="16" font-weight="700" fill="#EA580C">坑三</text>
+  <text x="56" y="330" font-size="16" font-weight="700" fill="#0F172A">JSON 模式不等于“一定返回 JSON”</text>
+  <text x="56" y="356" font-size="16" fill="#475569">严格解析 → 容错提取 → 修复重试</text>
+  <rect x="40" y="398" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="56" y="426" font-size="22" font-weight="700" fill="#FFFFFF">请求层</text>
+  <rect x="40" y="452" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="478" font-size="16" font-weight="700" fill="#EA580C">坑二</text>
+  <text x="56" y="502" font-size="16" font-weight="700" fill="#0F172A">重试次数和总预算各算各的</text>
+  <text x="56" y="528" font-size="16" fill="#475569">超时是全链路预算的一部分</text>
+  <rect x="392" y="118" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="408" y="146" font-size="22" font-weight="700" fill="#FFFFFF">规划层</text>
+  <rect x="392" y="172" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="408" y="198" font-size="16" font-weight="700" fill="#EA580C">坑四</text>
+  <text x="408" y="222" font-size="16" font-weight="700" fill="#0F172A">让模型“先观察”，不要“先编计划”</text>
+  <text x="408" y="248" font-size="16" fill="#475569">事实来自观察，计划来自事实</text>
+  <rect x="392" y="290" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="408" y="318" font-size="22" font-weight="700" fill="#FFFFFF">上下文层</text>
+  <rect x="392" y="344" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="408" y="370" font-size="16" font-weight="700" fill="#EA580C">坑七</text>
+  <text x="408" y="394" font-size="16" font-weight="700" fill="#0F172A">上下文、沙箱与权限是一体三面</text>
+  <text x="408" y="420" font-size="16" fill="#475569">给模型看什么，是权限设计</text>
+  <rect x="392" y="462" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="408" y="490" font-size="22" font-weight="700" fill="#FFFFFF">验证层</text>
+  <rect x="392" y="516" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="408" y="542" font-size="16" font-weight="700" fill="#EA580C">坑五</text>
+  <text x="408" y="566" font-size="16" font-weight="700" fill="#0F172A">模型说“成功了”不算成功</text>
+  <text x="408" y="592" font-size="16" fill="#475569">模型提议，系统证明</text>
+  <rect x="744" y="118" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="760" y="146" font-size="22" font-weight="700" fill="#FFFFFF">产品层</text>
+  <rect x="744" y="172" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="760" y="198" font-size="16" font-weight="700" fill="#EA580C">坑六</text>
+  <text x="760" y="222" font-size="16" font-weight="700" fill="#0F172A">没有 LLM 时的降级路径不是可选项</text>
+  <text x="760" y="248" font-size="16" fill="#475569">能用规则解决的，不要用 LLM</text>
+  <rect x="744" y="280" width="330" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="760" y="306" font-size="16" font-weight="700" fill="#EA580C">坑九</text>
+  <text x="760" y="330" font-size="16" font-weight="700" fill="#0F172A">产品层的隐性失败最容易被忽略</text>
+  <text x="760" y="356" font-size="16" fill="#475569">错误要可行动，默认值要可解释</text>
+  <rect x="744" y="398" width="330" height="42" rx="10" fill="#2563EB"/>
+  <text x="760" y="426" font-size="22" font-weight="700" fill="#FFFFFF">可观测性</text>
+  <rect x="744" y="452" width="330" height="116" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="760" y="478" font-size="16" font-weight="700" fill="#EA580C">坑八</text>
+  <text x="760" y="498" font-size="16" font-weight="700" fill="#0F172A">可观测性缺失，让“</text>
+  <text x="760" y="520" font-size="16" font-weight="700" fill="#0F172A">老是报错”无法归因</text>
+  <text x="760" y="548" font-size="16" fill="#475569">一条结构化调用记录</text>
+
+  <rect x="40" y="660" width="1034" height="78" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="64" y="692" font-size="17" font-weight="700" fill="#059669">原文结语 · 三条原则</text>
+  <text x="64" y="720" font-size="16" fill="#0F172A">先观察，后计划 · 模型提议，系统证明 · 预算是系统属性</text>
+</svg>
