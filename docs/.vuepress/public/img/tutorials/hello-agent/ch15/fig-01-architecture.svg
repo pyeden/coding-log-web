@@ -75,7 +75,7 @@
   <rect x="48" y="482" width="1024" height="220" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
   <rect x="48" y="482" width="6" height="220" rx="3" fill="#EA580C"/>
   <text x="72" y="520" font-size="22" font-weight="700" fill="#C2410C">智能体层</text>
-  <text x="72" y="546" font-size="16" fill="#334155">HelloAgents · 一 NPC 一 Agent</text>
+  <text x="72" y="546" font-size="16" fill="#334155">HelloAgents · 多 Agent</text>
   <rect x="280" y="498" width="186" height="110" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
   <text x="296" y="526" font-size="16" font-weight="700" fill="#9A3412">SimpleAgent</text>
   <text x="296" y="552" font-size="16" fill="#334155">agent.run()</text>
