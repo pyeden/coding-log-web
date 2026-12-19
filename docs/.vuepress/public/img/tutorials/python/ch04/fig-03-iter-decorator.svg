@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="迭代协议与装饰器包装：for 先调用 iter(obj) 得到迭代器，再反复 next() 直到 StopIteration；实现 __iter__ 与 __next__ 即可自定义迭代，生成器函数用 yield 自动实现这套协议并天然支持惰性求值；装饰器是接收函数、返回函数的可调用对象，@decorator 等价于 func = decorator(func)，依赖函数是一等对象与闭包，写装饰器时用 functools.wraps 保留原函数的名称与文档，带参数的装饰器需要多一层函数；timed 装饰器的 wrapper(*args, **kwargs) 调用 func(*args, **kwargs) 并在 finally 打印用时；生产代码优先用标准库 functools.lru_cache、contextlib.contextmanager。">
+  <title>迭代协议与装饰器包装</title>
+  <desc>按原文「装饰器基础」与「迭代协议」绘制。左卡是迭代协议：iter(obj)、next()、StopIteration、__iter__ 与 __next__、生成器 yield；右卡是装饰器基础：接收函数返回函数、@decorator 等价于 func = decorator(func)、functools.wraps、带参数装饰器多一层函数；下方蓝卡是 timed 装饰器包装流程与代码，底部灰条提醒优先用标准库。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">迭代协议与装饰器包装</text>
+  <text x="48" y="88" font-size="16" fill="#475569">for 先调用 iter(obj) 得到迭代器，再反复 next() 直到 StopIteration；@decorator 等价于 func = decorator(func)</text>
+
+  <rect x="48" y="116" width="500" height="360" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">迭代协议</text>
+  <text x="80" y="188" font-size="16" fill="#475569">for 先调用 iter(obj) 得到迭代器</text>
+  <text x="80" y="217" font-size="16" fill="#475569">再反复 next() 直到 StopIteration</text>
+  <text x="80" y="246" font-size="16" fill="#475569">实现 __iter__ 与 __next__ 即可自定义迭代</text>
+  <text x="80" y="275" font-size="16" fill="#475569">生成器函数用 yield 自动实现这套协议</text>
+  <text x="80" y="304" font-size="16" fill="#475569">并天然支持惰性求值</text>
+  <rect x="76" y="346" width="116" height="48" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="134" y="377" font-size="16" fill="#2563EB" text-anchor="middle" class="code">iter(obj)</text>
+  <text x="208" y="378" font-size="18" fill="#475569" text-anchor="middle">→</text>
+  <rect x="232" y="346" width="82" height="48" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="273" y="377" font-size="16" fill="#2563EB" text-anchor="middle" class="code">next()</text>
+  <text x="330" y="378" font-size="18" fill="#475569" text-anchor="middle">→</text>
+  <rect x="350" y="346" width="174" height="48" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="437" y="377" font-size="16" fill="#C2410C" text-anchor="middle" class="code">StopIteration</text>
+
+  <rect x="572" y="116" width="500" height="360" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="22" font-weight="700" fill="#059669">装饰器基础</text>
+  <text x="604" y="188" font-size="16" fill="#475569">装饰器是「接收函数、返回函数」的可调用对象</text>
+  <text x="604" y="216" font-size="16" fill="#475569" class="code">@decorator 等价于 func = decorator(func)</text>
+  <text x="604" y="244" font-size="16" fill="#475569">依赖函数是一等对象与闭包</text>
+  <text x="604" y="272" font-size="16" fill="#475569">写装饰器时用 functools.wraps</text>
+  <text x="604" y="300" font-size="16" fill="#475569">保留原函数的名称与文档</text>
+  <text x="604" y="328" font-size="16" fill="#475569">带参数的装饰器需要多一层函数</text>
+  <text x="604" y="356" font-size="16" fill="#475569">生产代码优先用 functools.lru_cache、</text>
+  <text x="604" y="384" font-size="16" fill="#475569">contextlib.contextmanager</text>
+  <text x="604" y="412" font-size="16" fill="#475569">而不是重复造轮子</text>
+
+  <rect x="48" y="500" width="1024" height="280" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="538" font-size="22" font-weight="700" fill="#EA580C">timed 装饰器：接收函数、返回 wrapper</text>
+  <rect x="72" y="558" width="250" height="56" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="197" y="593" font-size="16" fill="#C2410C" text-anchor="middle" class="code">slow_sum(100_000)</text>
+  <text x="347" y="594" font-size="22" fill="#475569" text-anchor="middle">→</text>
+  <rect x="372" y="558" width="280" height="56" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="512" y="593" font-size="16" fill="#C2410C" text-anchor="middle" class="code">wrapper(*args, **kwargs)</text>
+  <text x="677" y="594" font-size="22" fill="#475569" text-anchor="middle">→</text>
+  <rect x="702" y="558" width="340" height="56" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="872" y="593" font-size="16" fill="#C2410C" text-anchor="middle" class="code">func(*args, **kwargs)</text>
+  <text x="80" y="656" font-size="16" fill="#475569" class="code">@functools.wraps(func)</text>
+  <text x="80" y="681" font-size="16" fill="#475569" class="code">def wrapper(*args, **kwargs):</text>
+  <text x="80" y="706" font-size="16" fill="#475569" class="code">    start = time.perf_counter()</text>
+  <text x="80" y="731" font-size="16" fill="#475569" class="code">    try: return func(*args, **kwargs)</text>
+  <text x="80" y="756" font-size="16" fill="#475569" class="code">    finally: print(f"{func.__name__} 用时 {elapsed:.4f}s")</text>
+
+  <rect x="48" y="804" width="1024" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="842" font-size="16" fill="#475569">生成器函数用 yield 自动实现这套协议并天然支持惰性求值；生产代码优先用标准库，而不是重复造轮子。</text>
+</svg>

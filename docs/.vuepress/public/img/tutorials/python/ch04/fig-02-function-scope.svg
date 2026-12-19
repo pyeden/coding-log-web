@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="函数参数、作用域与闭包：位置参数、关键字参数、默认参数、*args、**kwargs 可以组合，顺序固定为普通参数 → 默认参数 → *args → 仅关键字参数 → **kwargs；/ 之前只能按位置传，* 之后只能按关键字传；默认参数在定义时求值一次，可变默认值是经典错误；参数传递采用传对象引用；名字按 LEGB 规则查找，修改外层变量需 nonlocal，修改模块级变量需 global；闭包是函数加引用的外层变量，内层函数记住的是变量本身而非当时的值；lambda 只能包含单个表达式；循环中创建闭包要小心延迟绑定。">
+  <title>函数参数、作用域与闭包</title>
+  <desc>按原文「函数参数」与「作用域、闭包与 lambda」绘制。左卡列出参数形态、顺序、/ 与 * 的限制、默认参数求值时机与传对象引用；右卡列出 LEGB、nonlocal 与 global、闭包与 lambda；下方蓝卡是 make_counter 的闭包计数器示例，底部灰条提醒循环中的延迟绑定。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">函数参数、作用域与闭包</text>
+  <text x="48" y="88" font-size="16" fill="#475569">参数顺序固定：普通 → 默认 → *args → 仅关键字 → **kwargs；名字按 LEGB 规则查找</text>
+
+  <rect x="48" y="116" width="500" height="370" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">函数参数：顺序固定</text>
+  <text x="80" y="188" font-size="16" fill="#475569">位置 / 关键字 / 默认 / *args / **kwargs 可组合</text>
+  <text x="80" y="217" font-size="16" fill="#475569">顺序固定：普通参数 → 默认参数 → *args</text>
+  <text x="80" y="246" font-size="16" fill="#475569">→ 仅关键字参数 → **kwargs</text>
+  <text x="80" y="275" font-size="16" fill="#475569">/ 之前只能按位置传，* 之后只能按关键字传</text>
+  <text x="80" y="304" font-size="16" fill="#475569" class="code">def fetch(url, /, timeout=5, *,</text>
+  <text x="80" y="333" font-size="16" fill="#475569" class="code">           retries=2, **headers):</text>
+  <text x="80" y="362" font-size="16" fill="#475569">默认参数在定义时求值一次</text>
+  <text x="80" y="391" font-size="16" fill="#475569">可变默认值是经典错误（见第 03 章）</text>
+  <text x="80" y="420" font-size="16" fill="#475569">传对象引用：改可变对象影响调用方，重新赋值不会</text>
+
+  <rect x="572" y="116" width="500" height="370" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="22" font-weight="700" fill="#059669">作用域、闭包与 lambda</text>
+  <text x="604" y="188" font-size="16" fill="#475569">LEGB：Local → Enclosing → Global → Builtin</text>
+  <text x="604" y="216" font-size="16" fill="#475569">函数内赋值会创建局部变量</text>
+  <text x="604" y="244" font-size="16" fill="#475569">修改外层变量需 nonlocal；模块级需 global</text>
+  <text x="604" y="272" font-size="16" fill="#475569">后者应尽量避免</text>
+  <text x="604" y="300" font-size="16" fill="#475569">闭包是「函数 + 引用的外层变量」</text>
+  <text x="604" y="328" font-size="16" fill="#475569">内层函数记住的是变量本身而非当时的值</text>
+  <text x="604" y="356" font-size="16" fill="#475569">lambda 只能包含单个表达式</text>
+  <text x="604" y="384" font-size="16" fill="#475569">适合作为 key、sorted、map 的短回调</text>
+  <text x="604" y="412" font-size="16" fill="#475569">有分支或需要文档时用 def</text>
+
+  <rect x="48" y="510" width="1024" height="240" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="546" font-size="22" font-weight="700" fill="#2563EB">闭包计数器：nonlocal 修改外层变量，三次调用输出 1 2 3</text>
+  <text x="80" y="578" font-size="16" fill="#475569" class="code">def make_counter():</text>
+  <text x="80" y="603" font-size="16" fill="#475569" class="code">    count = 0</text>
+  <text x="80" y="628" font-size="16" fill="#475569" class="code">    def step():</text>
+  <text x="80" y="653" font-size="16" fill="#475569" class="code">        nonlocal count; count += 1; return count</text>
+  <text x="80" y="678" font-size="16" fill="#475569" class="code">    return step</text>
+  <text x="80" y="703" font-size="16" fill="#475569" class="code">counter = make_counter()</text>
+  <text x="80" y="728" font-size="16" fill="#475569" class="code">print(counter(), counter(), counter())   # 1 2 3</text>
+
+  <rect x="48" y="774" width="1024" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="812" font-size="16" fill="#C2410C">循环中创建闭包要小心延迟绑定：用默认参数 lambda i=i: ... 或 functools.partial 固定当前值</text>
+</svg>

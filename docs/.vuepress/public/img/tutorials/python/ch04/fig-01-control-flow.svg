@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 864" width="1120" height="864" role="img" aria-label="分支、循环与 match 的控制流选择：if / elif / else 按顺序短路求值，条件表达式 x if cond else y 适合简单二选一，海象运算符 := 在条件里赋值；for 遍历任何可迭代对象，while 依赖条件；break 跳出当前循环，continue 跳过本轮；循环 else 在正常结束（没有被 break）时执行，常用于查找失败分支；range、enumerate、zip 简化遍历；match 是结构化模式匹配，不是简单的 switch，能解构序列、映射与类实例并绑定变量，case _ 是通配分支，模式中的名字是捕获而非比较，match 需要 Python 3.10 及以上。">
+  <title>分支、循环与 match 的控制流选择</title>
+  <desc>按原文「分支与循环」与「match 语句（3.10+）」绘制。左卡列出 if / elif / else、条件表达式与海象运算符；右卡列出 for / while、break / continue、循环 else 与 range、enumerate、zip；下方橙卡列出 match 的结构化模式匹配、捕获与版本要求。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="864" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">分支、循环与 match 的控制流选择</text>
+  <text x="48" y="88" font-size="16" fill="#475569">if / elif / else 按顺序短路求值；for 遍历任何可迭代对象；match 是结构化模式匹配</text>
+
+  <rect x="48" y="116" width="480" height="300" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">分支：if / elif / else</text>
+  <text x="80" y="188" font-size="16" fill="#475569">按顺序短路求值</text>
+  <text x="80" y="220" font-size="16" fill="#475569">条件表达式 x if cond else y</text>
+  <text x="80" y="252" font-size="16" fill="#475569">适合简单二选一</text>
+  <text x="80" y="284" font-size="16" fill="#475569">海象运算符 :=（3.8+）</text>
+  <text x="80" y="316" font-size="16" fill="#475569">在条件里赋值，适合「读取后立即判断」</text>
+  <text x="80" y="348" font-size="16" fill="#475569" class="code">while (line := fh.readline()):</text>
+
+  <rect x="560" y="116" width="512" height="300" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="592" y="152" font-size="22" font-weight="700" fill="#059669">循环：for / while</text>
+  <text x="592" y="188" font-size="16" fill="#475569">for 遍历任何可迭代对象，while 依赖条件</text>
+  <text x="592" y="216" font-size="16" fill="#475569">break 跳出当前循环，continue 跳过本轮</text>
+  <text x="592" y="244" font-size="16" fill="#475569">循环 else：循环正常结束（没有被 break）时执行</text>
+  <text x="592" y="272" font-size="16" fill="#475569">常用于「查找失败」分支</text>
+  <text x="592" y="300" font-size="16" fill="#475569">range(stop)、range(start, stop)、</text>
+  <text x="592" y="328" font-size="16" fill="#475569">range(start, stop, step)：惰性且省内存</text>
+  <text x="592" y="356" font-size="16" fill="#475569">需要索引用 enumerate，并行遍历用 zip</text>
+  <text x="592" y="384" font-size="16" fill="#475569">targets = [3, 7, 11] 示例打印「没有偶数」</text>
+
+  <rect x="48" y="444" width="1024" height="280" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="482" font-size="22" font-weight="700" fill="#EA580C">match 语句（3.10+）：结构化模式匹配，不是简单的 switch</text>
+  <text x="80" y="522" font-size="16" fill="#475569">能解构序列、映射与类实例，并绑定变量；case _ 是通配分支</text>
+  <text x="80" y="552" font-size="16" fill="#475569" class="code">case ["go", direction]: return f"向 {direction} 前进"</text>
+  <text x="80" y="582" font-size="16" fill="#475569" class="code">case ["pick", *items] if items: return f"拾取 {len(items)} 件物品"</text>
+  <text x="80" y="612" font-size="16" fill="#475569" class="code">case _: return "未知指令"</text>
+  <text x="80" y="642" font-size="16" fill="#475569">模式中的名字是捕获而非比较；比较字面量要写常量或用守卫（if）</text>
+  <text x="80" y="672" font-size="16" fill="#C2410C">match 需要 Python 3.10 及以上，低版本请用 if/elif</text>
+
+  <rect x="48" y="748" width="1024" height="84" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="784" font-size="16" fill="#475569">选择提示：简单二选一用条件表达式 x if cond else y；读取后立即判断用 :=；查找失败用循环 else。</text>
+  <text x="80" y="814" font-size="16" fill="#475569">多分支结构匹配用 match（3.10+），低版本请用 if/elif；模式中的名字是捕获而非比较。</text>
+</svg>
