@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="赛博小镇的消息路由与事件流。第一行玩家对话：player.gd 的 _input 与 interact_with_npc，dialogue_ui.gd 的 start_dialogue 与 send_message，api_client.gd 发 POST /dialogue，main.py 的 dialogue 调 agent_manager.get_agent，SimpleAgent.run 调 HelloAgentsLLM，RelationshipManager.update_affinity 与 DialogueLogger.log_dialogue 处理后，DialogueResponse 经 chat_response_received 信号到 on_chat_response_received。第二行后台背景对话：background_dialogue_update 每 300 秒调 NPCBatchGenerator.generate_batch_dialogues，_build_batch_prompt 一次 LLM 调用，json.loads(response) 解析三个 NPC，StateManager 保存，api_client.get_npc_status 拉取 /npcs/status，main.gd 的 _on_npc_status_received 分发给 npc.gd 的 update_dialogue。底部列出信号、路由与 Config 配置项。">
+  <title>消息路由与事件流：玩家对话与后台背景对话</title>
+  <desc>两条并排的水平链路。第一条是玩家按 E 后的同步对话请求，从 Godot 的 player.gd、dialogue_ui.gd、api_client.gd 到 FastAPI 的 /dialogue，再经 SimpleAgent 与记忆调用 HelloAgentsLLM，更新好感度与日志后由信号回 UI；第二条是每 300 秒的后台批量生成与状态拉取，从 background_dialogue_update 到 NPCBatchGenerator、json.loads、StateManager、api_client.get_npc_status、main.gd，最后到 npc.gd 的 update_dialogue。底部列出信号、HTTP 路由与 Config 配置项。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwCh15Flow01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arwCh15Flow02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <text x="48" y="48" font-size="28" font-weight="700" fill="#0F172A">消息路由与事件流</text>
+  <text x="48" y="78" font-size="16" fill="#475569">实线：玩家对话（即时请求）；橙色：后台批量背景对话（定时拉取）</text>
+
+  <!-- 第一行：玩家对话 -->
+  <text x="48" y="112" font-size="22" font-weight="700" fill="#1D4ED8">① 玩家对话：按 E → POST /dialogue → 信号回 UI</text>
+  <rect x="48" y="124" width="140" height="176" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="58" y="150" font-size="16" font-weight="700" fill="#1E3A8A">player.gd</text>
+  <text x="58" y="172" font-size="16" fill="#334155">_input</text>
+  <text x="58" y="194" font-size="16" fill="#334155">KEY_E</text>
+  <text x="58" y="216" font-size="16" fill="#334155">interact_with_</text>
+  <text x="58" y="238" font-size="16" fill="#334155">npc()</text>
+  <text x="58" y="260" font-size="16" fill="#334155">call_group</text>
+  <rect x="196" y="124" width="140" height="176" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="206" y="150" font-size="16" font-weight="700" fill="#1E3A8A">dialogue_ui.gd</text>
+  <text x="206" y="172" font-size="16" fill="#334155">start_dialogue</text>
+  <text x="206" y="194" font-size="16" fill="#334155">send_message()</text>
+  <text x="206" y="216" font-size="16" fill="#334155">读取输入框</text>
+  <text x="206" y="238" font-size="16" fill="#334155">等待响应</text>
+  <rect x="344" y="124" width="140" height="176" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="354" y="150" font-size="16" font-weight="700" fill="#1E3A8A">api_client.gd</text>
+  <text x="354" y="172" font-size="16" fill="#334155">HTTPRequest</text>
+  <text x="354" y="194" font-size="16" fill="#334155">POST</text>
+  <text x="354" y="216" font-size="16" fill="#334155">/dialogue</text>
+  <text x="354" y="238" font-size="16" fill="#334155">异步请求</text>
+  <text x="354" y="260" font-size="16" fill="#334155">信号回 UI</text>
+  <rect x="492" y="124" width="140" height="176" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="502" y="150" font-size="16" font-weight="700" fill="#065F46">main.py</text>
+  <text x="502" y="172" font-size="16" fill="#334155">dialogue()</text>
+  <text x="502" y="194" font-size="16" fill="#334155">读 npc_id</text>
+  <text x="502" y="216" font-size="16" fill="#334155">agent_manager</text>
+  <text x="502" y="238" font-size="16" fill="#334155">.get_agent()</text>
+  <text x="502" y="260" font-size="16" fill="#334155">校验 / 路由</text>
+  <rect x="640" y="124" width="140" height="176" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="650" y="150" font-size="16" font-weight="700" fill="#065F46">SimpleAgent</text>
+  <text x="650" y="172" font-size="16" fill="#334155">.run()</text>
+  <text x="650" y="194" font-size="16" fill="#334155">WorkingMemory</text>
+  <text x="650" y="216" font-size="16" fill="#334155">EpisodicMemory</text>
+  <text x="650" y="238" font-size="16" fill="#334155">HelloAgentsLLM</text>
+  <text x="650" y="260" font-size="16" fill="#334155">生成 reply</text>
+  <rect x="788" y="124" width="140" height="176" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="798" y="150" font-size="16" font-weight="700" fill="#9A3412">Relationship</text>
+  <text x="798" y="172" font-size="16" font-weight="700" fill="#9A3412">Manager</text>
+  <text x="798" y="194" font-size="16" fill="#334155">update_</text>
+  <text x="798" y="216" font-size="16" fill="#334155">affinity()</text>
+  <text x="798" y="238" font-size="16" fill="#334155">DialogueLogger</text>
+  <text x="798" y="260" font-size="16" fill="#334155">log_dialogue()</text>
+  <text x="798" y="282" font-size="16" fill="#334155">写日志</text>
+  <rect x="936" y="124" width="140" height="176" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="946" y="148" font-size="16" font-weight="700" fill="#1E3A8A">Dialogue</text>
+  <text x="946" y="168" font-size="16" font-weight="700" fill="#1E3A8A">Response</text>
+  <text x="946" y="188" font-size="16" fill="#334155">chat_response_</text>
+  <text x="946" y="208" font-size="16" fill="#334155">received</text>
+  <text x="946" y="228" font-size="16" fill="#334155">on_chat_</text>
+  <text x="946" y="248" font-size="16" fill="#334155">response_</text>
+  <text x="946" y="268" font-size="16" fill="#334155">received()</text>
+  <line x1="186" y1="212" x2="193" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+  <line x1="334" y1="212" x2="341" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+  <line x1="482" y1="212" x2="489" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+  <line x1="630" y1="212" x2="637" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+  <line x1="778" y1="212" x2="785" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+  <line x1="926" y1="212" x2="933" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arwCh15Flow01)"/>
+
+  <!-- 第二行：后台背景对话 -->
+  <text x="48" y="336" font-size="22" font-weight="700" fill="#C2410C">② 后台背景对话：每 300 秒批量生成 → GET /npcs/status → 气泡</text>
+  <rect x="48" y="348" width="140" height="190" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="58" y="374" font-size="16" font-weight="700" fill="#9A3412">background_</text>
+  <text x="58" y="396" font-size="16" font-weight="700" fill="#9A3412">dialogue_</text>
+  <text x="58" y="418" font-size="16" font-weight="700" fill="#9A3412">update</text>
+  <text x="58" y="440" font-size="16" fill="#334155">每 300 秒</text>
+  <text x="58" y="462" font-size="16" fill="#334155">asyncio.sleep</text>
+  <text x="58" y="484" font-size="16" fill="#334155">后台循环</text>
+  <rect x="196" y="348" width="140" height="190" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="206" y="374" font-size="16" font-weight="700" fill="#9A3412">NPCBatch</text>
+  <text x="206" y="396" font-size="16" font-weight="700" fill="#9A3412">Generator</text>
+  <text x="206" y="418" font-size="16" fill="#334155">generate_batch</text>
+  <text x="206" y="440" font-size="16" fill="#334155">dialogues()</text>
+  <text x="206" y="462" font-size="16" fill="#334155">一次 LLM</text>
+  <text x="206" y="484" font-size="16" fill="#334155">调用生成</text>
+  <rect x="344" y="348" width="140" height="190" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="354" y="374" font-size="16" font-weight="700" fill="#9A3412">_build_batch_</text>
+  <text x="354" y="396" font-size="16" font-weight="700" fill="#9A3412">prompt()</text>
+  <text x="354" y="418" font-size="16" fill="#334155">3 个 NPC 描述</text>
+  <text x="354" y="440" font-size="16" fill="#334155">要求只返回</text>
+  <text x="354" y="462" font-size="16" fill="#334155">JSON</text>
+  <text x="354" y="484" font-size="16" fill="#334155">场景上下文</text>
+  <rect x="492" y="348" width="140" height="190" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="502" y="374" font-size="16" font-weight="700" fill="#9A3412">json.loads</text>
+  <text x="502" y="396" font-size="16" font-weight="700" fill="#9A3412">(response)</text>
+  <text x="502" y="418" font-size="16" fill="#334155">得到 3 个 NPC</text>
+  <text x="502" y="440" font-size="16" fill="#334155">张三 李四 王五</text>
+  <text x="502" y="462" font-size="16" fill="#334155">对话映射</text>
+  <text x="502" y="484" font-size="16" fill="#334155">Dict[str, str]</text>
+  <rect x="640" y="348" width="140" height="190" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="650" y="374" font-size="16" font-weight="700" fill="#9A3412">StateManager</text>
+  <text x="650" y="396" font-size="16" fill="#334155">保存背景对话</text>
+  <text x="650" y="418" font-size="16" fill="#334155">update_npc_</text>
+  <text x="650" y="440" font-size="16" fill="#334155">background_</text>
+  <text x="650" y="462" font-size="16" fill="#334155">dialogue()</text>
+  <text x="650" y="484" font-size="16" fill="#334155">写入状态</text>
+  <rect x="788" y="348" width="140" height="190" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="798" y="374" font-size="16" font-weight="700" fill="#9A3412">api_client.gd</text>
+  <text x="798" y="396" font-size="16" fill="#334155">get_npc_status</text>
+  <text x="798" y="418" font-size="16" fill="#334155">GET /npcs/</text>
+  <text x="798" y="440" font-size="16" fill="#334155">status</text>
+  <text x="798" y="462" font-size="16" fill="#334155">读 dialogues</text>
+  <text x="798" y="484" font-size="16" fill="#334155">发射信号</text>
+  <rect x="936" y="348" width="140" height="190" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="946" y="374" font-size="16" font-weight="700" fill="#065F46">main.gd</text>
+  <text x="946" y="396" font-size="16" fill="#334155">_on_npc_</text>
+  <text x="946" y="418" font-size="16" fill="#334155">status_</text>
+  <text x="946" y="440" font-size="16" fill="#334155">received()</text>
+  <text x="946" y="462" font-size="16" fill="#334155">→ npc.gd</text>
+  <text x="946" y="484" font-size="16" fill="#334155">update_</text>
+  <text x="946" y="506" font-size="16" fill="#334155">dialogue()</text>
+  <line x1="186" y1="440" x2="193" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+  <line x1="334" y1="440" x2="341" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+  <line x1="482" y1="440" x2="489" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+  <line x1="630" y1="440" x2="637" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+  <line x1="778" y1="440" x2="785" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+  <line x1="926" y1="440" x2="933" y2="440" stroke="#EA580C" stroke-width="2" marker-end="url(#arwCh15Flow02)"/>
+
+  <!-- 第三段：事件、路由与配置 -->
+  <text x="48" y="574" font-size="22" font-weight="700" fill="#0F172A">③ 事件、路由与配置</text>
+  <rect x="48" y="588" width="334" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="614" font-size="16" font-weight="700" fill="#334155">信号（GDScript signal）</text>
+  <text x="64" y="638" font-size="16" fill="#475569">chat_response_received</text>
+  <text x="64" y="658" font-size="16" fill="#475569">npc_status_received</text>
+  <text x="64" y="678" font-size="16" fill="#475569">chat_error / npc_list_received</text>
+  <rect x="397" y="588" width="334" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="413" y="614" font-size="16" font-weight="700" fill="#334155">HTTP 路由（main.py）</text>
+  <text x="413" y="638" font-size="16" fill="#475569">/dialogue · /npcs/status</text>
+  <text x="413" y="658" font-size="16" fill="#475569">/npcs/{npc_id}/status</text>
+  <text x="413" y="678" font-size="16" fill="#475569">/affinity/{npc_id}/{player_name}</text>
+  <rect x="746" y="588" width="334" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="762" y="614" font-size="16" font-weight="700" fill="#334155">Config 配置项</text>
+  <text x="762" y="638" font-size="16" fill="#475569">Config.API_CHAT</text>
+  <text x="762" y="658" font-size="16" fill="#475569">Config.API_NPC_STATUS · API_NPCS</text>
+  <text x="762" y="678" font-size="16" fill="#475569">Config.NPC_STATUS_UPDATE_INTERVAL</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="722" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="72" y="736" font-size="16" fill="#475569">玩家对话（即时）</text>
+  <rect x="236" y="722" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="260" y="736" font-size="16" fill="#475569">后台批量背景对话</text>
+  <rect x="456" y="722" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="480" y="736" font-size="16" fill="#475569">后端路由 / 状态分发</text>
+  <rect x="688" y="722" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="712" y="736" font-size="16" fill="#475569">辅助 / 数据形状</text>
+</svg>
+

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="赛博小镇的四层架构：游戏引擎层（Godot 4.5 的 main.gd、player.gd、npc.gd、dialogue_ui.gd、api_client.gd）、后端服务层（FastAPI 的 /dialogue、/npcs/status、/affinity/{npc_id}/{player_name} 与 NPCAgentManager、RelationshipManager、StateManager、DialogueLogger）、智能体层（HelloAgents 的 SimpleAgent、create_npc_agent、WorkingMemory、EpisodicMemory、NPCBatchGenerator、background_dialogue_update）、外部服务层（HelloAgentsLLM、Qdrant、SQLite、logs 日志）。">
+  <title>赛博小镇的四层架构：游戏引擎层、后端服务层、智能体层、外部服务层</title>
+  <desc>四层自上而下排列。游戏引擎层由 Godot 4.5 的五个 GDScript 脚本组成；后端服务层是 FastAPI 的 main.py，包含对话、NPC 状态、好感度路由与四个管理器；智能体层每个 NPC 一个 SimpleAgent，配有短期与长期记忆，另有批量背景对话生成器；外部服务层提供 LLM、向量库、SQLite 与日志文件。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwCh15Arch01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">赛博小镇的四层架构</text>
+  <text x="48" y="84" font-size="16" fill="#475569">Godot 4.5 前端 → FastAPI 后端 → HelloAgents 多 Agent → LLM / Qdrant / SQLite</text>
+
+  <!-- 游戏引擎层 -->
+  <rect x="48" y="106" width="1024" height="148" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="106" width="6" height="148" rx="3" fill="#2563EB"/>
+  <text x="72" y="142" font-size="22" font-weight="700" fill="#1D4ED8">游戏引擎层</text>
+  <text x="72" y="166" font-size="16" fill="#334155">Godot 4.5 · GDScript</text>
+  <rect x="280" y="122" width="152" height="116" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="292" y="150" font-size="16" font-weight="700" fill="#1E3A8A">main.gd</text>
+  <text x="292" y="176" font-size="16" fill="#334155">主场景</text>
+  <text x="292" y="200" font-size="16" fill="#334155">定时拉 NPC 状态</text>
+  <rect x="442" y="122" width="152" height="116" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="454" y="150" font-size="16" font-weight="700" fill="#1E3A8A">player.gd</text>
+  <text x="454" y="174" font-size="16" fill="#334155">WASD 移动</text>
+  <text x="454" y="196" font-size="16" fill="#334155">E 键交互</text>
+  <text x="454" y="218" font-size="16" fill="#334155">通知对话 UI</text>
+  <rect x="604" y="122" width="152" height="116" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="616" y="150" font-size="16" font-weight="700" fill="#1E3A8A">npc.gd</text>
+  <text x="616" y="176" font-size="16" fill="#334155">巡逻 · 气泡</text>
+  <text x="616" y="200" font-size="16" fill="#334155">update_dialogue</text>
+  <rect x="766" y="122" width="152" height="116" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="778" y="150" font-size="16" font-weight="700" fill="#1E3A8A">dialogue_ui.gd</text>
+  <text x="778" y="176" font-size="16" fill="#334155">对话框 · 输入</text>
+  <text x="778" y="200" font-size="16" fill="#334155">start_dialogue</text>
+  <rect x="928" y="122" width="152" height="116" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="940" y="150" font-size="16" font-weight="700" fill="#1E3A8A">api_client.gd</text>
+  <text x="940" y="176" font-size="16" fill="#334155">HTTPRequest</text>
+  <text x="940" y="200" font-size="16" fill="#334155">异步 · 信号</text>
+
+  <line x1="560" y1="256" x2="560" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#arwCh15Arch01)"/>
+
+  <!-- 后端服务层 -->
+  <rect x="48" y="270" width="1024" height="196" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="270" width="6" height="196" rx="3" fill="#059669"/>
+  <text x="72" y="306" font-size="22" font-weight="700" fill="#047857">后端服务层</text>
+  <text x="72" y="332" font-size="16" fill="#334155">FastAPI · main.py</text>
+  <rect x="280" y="286" width="250" height="64" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="296" y="312" font-size="16" font-weight="700" fill="#065F46">/dialogue</text>
+  <text x="296" y="336" font-size="16" fill="#334155">玩家对话 · 即时响应</text>
+  <rect x="545" y="286" width="250" height="64" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="561" y="312" font-size="16" font-weight="700" fill="#065F46">/npcs/status</text>
+  <text x="561" y="336" font-size="16" fill="#334155">NPC 状态 · 气泡数据</text>
+  <rect x="810" y="286" width="250" height="64" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="826" y="312" font-size="16" font-weight="700" fill="#065F46">/affinity/{npc_id}/</text>
+  <text x="826" y="336" font-size="16" fill="#334155">{player_name} · 好感度查询</text>
+  <rect x="280" y="362" width="186" height="80" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="296" y="390" font-size="16" font-weight="700" fill="#065F46">NPCAgentManager</text>
+  <text x="296" y="416" font-size="16" fill="#334155">取 Agent / 初始化</text>
+  <rect x="478" y="362" width="186" height="80" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="494" y="390" font-size="16" font-weight="700" fill="#065F46">RelationshipManager</text>
+  <text x="494" y="416" font-size="16" fill="#334155">好感度读写</text>
+  <rect x="676" y="362" width="186" height="80" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="692" y="390" font-size="16" font-weight="700" fill="#065F46">StateManager</text>
+  <text x="692" y="416" font-size="16" fill="#334155">状态与忙标记</text>
+  <rect x="874" y="362" width="186" height="80" rx="8" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="890" y="390" font-size="16" font-weight="700" fill="#065F46">DialogueLogger</text>
+  <text x="890" y="416" font-size="16" fill="#334155">控制台 + 文件日志</text>
+
+  <line x1="560" y1="468" x2="560" y2="480" stroke="#475569" stroke-width="2" marker-end="url(#arwCh15Arch01)"/>
+
+  <!-- 智能体层 -->
+  <rect x="48" y="482" width="1024" height="220" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="48" y="482" width="6" height="220" rx="3" fill="#EA580C"/>
+  <text x="72" y="520" font-size="22" font-weight="700" fill="#C2410C">智能体层</text>
+  <text x="72" y="546" font-size="16" fill="#334155">HelloAgents · 一 NPC 一 Agent</text>
+  <rect x="280" y="498" width="186" height="110" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="296" y="526" font-size="16" font-weight="700" fill="#9A3412">SimpleAgent</text>
+  <text x="296" y="552" font-size="16" fill="#334155">agent.run()</text>
+  <text x="296" y="576" font-size="16" fill="#334155">system_prompt</text>
+  <rect x="478" y="498" width="186" height="110" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="494" y="526" font-size="16" font-weight="700" fill="#9A3412">create_npc_agent</text>
+  <text x="494" y="552" font-size="16" fill="#334155">装配记忆管理器</text>
+  <text x="494" y="576" font-size="16" fill="#334155">按 npc_id 隔离</text>
+  <rect x="676" y="498" width="186" height="110" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="692" y="526" font-size="16" font-weight="700" fill="#9A3412">WorkingMemory</text>
+  <text x="692" y="552" font-size="16" fill="#334155">capacity=10</text>
+  <text x="692" y="576" font-size="16" fill="#334155">ttl_minutes=120</text>
+  <rect x="874" y="498" width="186" height="110" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="890" y="526" font-size="16" font-weight="700" fill="#9A3412">EpisodicMemory</text>
+  <text x="890" y="552" font-size="16" fill="#334155">SQLite + Qdrant</text>
+  <text x="890" y="576" font-size="16" fill="#334155">db_path / 检索</text>
+  <rect x="280" y="624" width="382" height="66" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="296" y="650" font-size="16" font-weight="700" fill="#9A3412">NPCBatchGenerator</text>
+  <text x="296" y="674" font-size="16" fill="#334155">generate_batch_dialogues() 一次调用</text>
+  <rect x="678" y="624" width="382" height="66" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="694" y="650" font-size="16" font-weight="700" fill="#9A3412">background_dialogue_update</text>
+  <text x="694" y="674" font-size="16" fill="#334155">每 300 秒刷新背景对话</text>
+
+  <line x1="560" y1="704" x2="560" y2="716" stroke="#475569" stroke-width="2" marker-end="url(#arwCh15Arch01)"/>
+
+  <!-- 外部服务层 -->
+  <rect x="48" y="718" width="1024" height="128" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="718" width="6" height="128" rx="3" fill="#475569"/>
+  <text x="72" y="756" font-size="22" font-weight="700" fill="#334155">外部服务层</text>
+  <text x="72" y="780" font-size="16" fill="#334155">LLM · 存储 · 持久化</text>
+  <rect x="280" y="734" width="186" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="296" y="758" font-size="16" font-weight="700" fill="#334155">HelloAgentsLLM</text>
+  <text x="296" y="780" font-size="16" fill="#334155">对话 + 情感分析</text>
+  <text x="296" y="802" font-size="16" fill="#334155">OpenAI / DeepSeek</text>
+  <rect x="478" y="734" width="186" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="494" y="758" font-size="16" font-weight="700" fill="#334155">Qdrant</text>
+  <text x="494" y="780" font-size="16" fill="#334155">向量检索</text>
+  <text x="494" y="802" font-size="16" fill="#334155">collection 存储</text>
+  <rect x="676" y="734" width="186" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="692" y="758" font-size="16" font-weight="700" fill="#334155">SQLite</text>
+  <text x="692" y="780" font-size="16" fill="#334155">memory_data/</text>
+  <text x="692" y="802" font-size="16" fill="#334155">episodic.db</text>
+  <rect x="874" y="734" width="186" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="890" y="758" font-size="16" font-weight="700" fill="#334155">logs/</text>
+  <text x="890" y="780" font-size="16" fill="#334155">DialogueLogger</text>
+  <text x="890" y="802" font-size="16" fill="#334155">dialogue_*.log</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="856" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="72" y="870" font-size="16" fill="#475569">主流程</text>
+  <rect x="168" y="856" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="192" y="870" font-size="16" fill="#475569">输入 / 数据</text>
+  <rect x="328" y="856" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="352" y="870" font-size="16" fill="#475569">批处理 / 分支</text>
+  <rect x="508" y="856" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="532" y="870" font-size="16" fill="#475569">辅助 / 存储</text>
+</svg>
+
