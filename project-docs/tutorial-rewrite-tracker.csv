@@ -67,7 +67,7 @@
 66,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/07.可观测与评测：Tracing与数据集评估.md,/note/langchain/observability/,可观测与评测：Tracing 与数据集评估,0,2370,已上线,pm,e31a25e,2026-12-03-tutorial-langchain-observability-875c3b2,2026-12-03,QA 9/9（首轮内联评测 contains 与输出不符 FAIL，改 coverage 875c3b2 后 PASS）；coder 两轮未落盘，PM 补正文；UI 修 fig-01 字号；线上 3 图 200
 67,P1,AI技术/11.LangChain学习笔记,docs/07.AI技术/11.LangChain学习笔记/08.工程化：流式、并发、成本与常见坑.md,/note/langchain/engineering/,工程化：流式、并发、成本与常见坑,0,2408,已上线,pm,5568fc5,2026-12-03-tutorial-langchain-engineering-9f89890,2026-12-03,QA PASS 14/14；stream 26/events 95→27/batch 0.95→0.32s/retry 3次；batch max_concurrency TypeError 与默认重试 400 均复现；UI 修 fig-01 底边/fig-03 曲线穿字；线上 LangChain 9 篇全 200
 68,P1,AI技术/13.AI大模型应用开发总结,docs/07.AI技术/13.AI大模型应用开发总结/00.AI大模型应用开发总结.md,/note/ai-app-dev-summary/guide/,AI大模型应用开发总结,0,4145,已上线,pm,3c12036,2026-12-20-tutorial-ai-app-dev-summary-3c12036,2026-12-20,3新图(故障面地图/九坑分类/最小架构)+教程骨架; 原文15节逐字保留; ui PASS改fig-03提示条换行(3c12036); QA 6/6 PASS; 线上200/5details/3SVG 200
-69,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/01.环境与工具链.md,/pages/a515c478dc50e430/,环境与工具链,0,1167,开发中,coder,,,,
+69,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/01.环境与工具链.md,/pages/a515c478dc50e430/,环境与工具链,0,1167,已上线,pm,e2fd979,2026-12-20-tutorial-python-ch01-e2fd979,2026-12-20,3新图(解释器栈/环境排查/项目布局)+教程骨架; 原文9节逐字保留; ui PASS改fig-03 e2fd979; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/74ee81ce0d352962/ 200
 70,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/02.语言基础与字符串.md,/pages/74ee81ce0d352962/,语言基础与字符串,0,1067,待改造,,,,,
 71,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/03.数据结构与推导式.md,/pages/0c4e3e4711c6b9fe/,数据结构与推导式,0,1062,待改造,,,,,
 72,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/04.控制流、函数与迭代.md,/pages/5a28f72dcaaf2787/,控制流、函数与迭代,0,1069,待改造,,,,,
