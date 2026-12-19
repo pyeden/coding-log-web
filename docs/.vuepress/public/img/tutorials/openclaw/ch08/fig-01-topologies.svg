@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1354" width="1120" height="1354" role="img" aria-label="协作拓扑：从单 Agent 到协调者 + 专家团队、并行专家 lane、子 Agent 与 Swarm collector、delegate 拓扑；单 Agent 是最简单的拓扑，agentId 是一个大脑，accountId 是一个渠道账号实例，同一会话只能有一个写入者；openclaw agents team create 提供 coordinator、researcher、writer、reviewer 的现成角色契约，协调者负责拆任务、路由、汇总，专家各自有 lane contract，拥有什么、不拥有什么、聊天预算、交接规则、工具姿态；并行专家 lane 的第一原则不是更多 Agent，而是减少真实瓶颈的争用：会话锁、全局模型容量、工具容量、上下文预算、所有权歧义；子 Agent 是从现有运行中派生的后台运行，每个有自己的会话 agent:&lt;agentId&gt;:subagent:&lt;uuid&gt;，默认把结果 announce 回请求者，sessions_spawn 立即返回 accepted 状态与 runId、childSessionKey，不等待完成，上下文模式有 isolated 与 fork；Swarm collector 的 collect: true 走独立 lane，默认并发 32，用 agents_wait 收集结果；delegate 有邮箱、显示名、日历身份，代表一个或多个人行动但不冒充本人，权限由组织身份提供商授予，行为受 AGENTS.md 的 standing orders 约束，能力分只读+起草、代表发送、主动执行三档，主动档必须先配硬阻断、工具限制、沙箱隔离与审计再授予凭据。">
+  <title>协作拓扑：单 Agent、协调者 + 专家、并行专家 lane、子 Agent / Swarm collector 与 delegate</title>
+  <desc>按原文「机制拆解」的协作拓扑、子 Agent 生命周期与 Delegate 拓扑绘制：列出原文出现的拓扑形态、协调者与专家的分工、并行专家 lane 的争用面、子 Agent 的会话与上下文模式、Swarm collector 的独立 lane，以及 delegate 的身份、三档能力和主动档前置的硬阻断。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1354" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">协作拓扑：从单 Agent 到协调者 + 专家、子 Agent 与 delegate</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」：协作拓扑、子 Agent 生命周期、Worktree 隔离与 Delegate 拓扑</text>
+
+  <rect x="48" y="112" width="320" height="290" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB">① 单 Agent</text>
+  <line x1="72" y1="194" x2="344" y2="194" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="72" y="224" font-size="16" fill="#0F172A">最简单的拓扑是单 Agent</text>
+  <text x="72" y="252" font-size="16" fill="#0F172A">agentId 是“一个大脑”</text>
+  <text x="72" y="280" font-size="16" fill="#0F172A">accountId 是一个渠道账号实例</text>
+  <text x="72" y="308" font-size="16" fill="#0F172A">同一会话只能有一个写入者</text>
+  <text x="72" y="336" font-size="16" fill="#0F172A">多 Agent 且没有显式 owner 时</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">不匹配消息不会乱丢给第一个 Agent</text>
+
+  <rect x="392" y="112" width="680" height="290" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="416" y="152" font-size="22" font-weight="700" fill="#059669">② 协调者 + 专家团队</text>
+  <text x="416" y="180" font-size="16" fill="#475569">openclaw agents team create 提供现成角色契约</text>
+  <line x1="416" y1="196" x2="1048" y2="196" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="416" y="226" font-size="16" fill="#0F172A">coordinator、researcher、writer、reviewer</text>
+  <text x="416" y="254" font-size="16" fill="#0F172A">协调者负责拆任务、路由、汇总</text>
+  <text x="416" y="282" font-size="16" fill="#0F172A">专家各自有 lane contract：拥有什么、不拥有什么</text>
+  <text x="416" y="310" font-size="16" fill="#0F172A">聊天预算、交接规则、工具姿态</text>
+  <text x="416" y="338" font-size="16" fill="#0F172A">并行专家 lane 的第一原则不是“更多 Agent”</text>
+  <text x="416" y="366" font-size="16" fill="#0F172A">而是减少真实瓶颈的争用：会话锁、全局模型容量、工具容量</text>
+
+  <rect x="48" y="422" width="1024" height="250" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="462" font-size="22" font-weight="700" fill="#EA580C">③ 并行专家 lane 的争用面</text>
+  <text x="72" y="490" font-size="16" fill="#475569">一个长编码任务不应该把研究 lane 拖慢；一个群聊的重复请求不应该被两个 Agent 各做一遍</text>
+  <line x1="72" y1="506" x2="1048" y2="506" stroke="#FED7AA" stroke-width="1"/>
+
+  <rect x="72" y="526" width="184" height="126" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="86" y="558" font-size="18" font-weight="700" fill="#C2410C">会话锁</text>
+  <text x="86" y="592" font-size="16" fill="#0F172A">同一会话</text>
+  <text x="86" y="620" font-size="16" fill="#0F172A">只能一个写入者</text>
+
+  <rect x="268" y="526" width="184" height="126" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="282" y="558" font-size="18" font-weight="700" fill="#C2410C">全局模型容量</text>
+  <text x="282" y="592" font-size="16" fill="#0F172A">模型限流</text>
+  <text x="282" y="620" font-size="16" fill="#0F172A">CPU、磁盘</text>
+
+  <rect x="464" y="526" width="184" height="126" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="478" y="558" font-size="18" font-weight="700" fill="#C2410C">工具容量</text>
+  <text x="478" y="592" font-size="16" fill="#0F172A">shell / browser</text>
+  <text x="478" y="620" font-size="16" fill="#0F172A">网络 / 仓库</text>
+
+  <rect x="660" y="526" width="184" height="126" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="674" y="558" font-size="18" font-weight="700" fill="#C2410C">上下文预算</text>
+  <text x="674" y="592" font-size="16" fill="#0F172A">每个子 Agent</text>
+  <text x="674" y="620" font-size="16" fill="#0F172A">有自己的 token 消耗</text>
+
+  <rect x="856" y="526" width="184" height="126" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="870" y="558" font-size="18" font-weight="700" fill="#C2410C">所有权歧义</text>
+  <text x="870" y="592" font-size="16" fill="#0F172A">谁拥有这段工作</text>
+  <text x="870" y="620" font-size="16" fill="#0F172A">谁负责交回结果</text>
+
+  <rect x="48" y="692" width="1024" height="280" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="732" font-size="22" font-weight="700" fill="#2563EB">④ 子 Agent 与 Swarm collector</text>
+  <text x="72" y="760" font-size="16" fill="#475569">子 Agent 是从现有运行中派生的后台运行，默认把结果 announce 回请求者</text>
+  <line x1="72" y1="776" x2="1048" y2="776" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="72" y="806" font-size="16" fill="#0F172A">每个子 Agent 有自己的会话：</text>
+  <text x="72" y="834" font-size="16" fill="#0F172A">agent:&lt;agentId&gt;:subagent:&lt;uuid&gt;</text>
+  <text x="72" y="862" font-size="16" fill="#0F172A">sessions_spawn 立即返回，不等待完成：</text>
+  <text x="72" y="890" font-size="16" fill="#0F172A">{status:"accepted", runId, childSessionKey}</text>
+  <text x="72" y="918" font-size="16" fill="#0F172A">上下文模式：isolated（默认）/ fork</text>
+  <text x="560" y="806" font-size="16" fill="#0F172A">子 Agent 默认不拿 session/message 工具</text>
+  <text x="560" y="834" font-size="16" fill="#0F172A">递归深度默认到 5（maxSpawnDepth 可调低）</text>
+  <text x="560" y="862" font-size="16" fill="#0F172A">每会话活跃子 Agent 默认上限 5</text>
+  <text x="560" y="890" font-size="16" fill="#0F172A">（maxChildrenPerAgent）</text>
+  <text x="560" y="918" font-size="16" fill="#0F172A">普通子 Agent 并发默认 8（maxConcurrent）</text>
+  <text x="72" y="948" font-size="16" fill="#0F172A">Swarm collector（collect: true）走独立 lane，默认并发 32，用 agents_wait 收集结果</text>
+
+  <rect x="48" y="992" width="1024" height="250" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="1032" font-size="22" font-weight="700" fill="#059669">⑤ Delegate 拓扑：组织化形态</text>
+  <text x="72" y="1060" font-size="16" fill="#475569">Agent 有自己的身份（邮箱、显示名、日历），代表一个或多个人行动，但不冒充本人</text>
+  <line x1="72" y1="1076" x2="1048" y2="1076" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="72" y="1092" font-size="16" fill="#0F172A">权限由组织身份提供商授予，行为受 AGENTS.md 里的 standing orders 约束</text>
+  <rect x="72" y="1110" width="240" height="42" rx="21" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="192" y="1138" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">只读+起草</text>
+  <rect x="328" y="1110" width="240" height="42" rx="21" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="448" y="1138" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">代表发送</text>
+  <rect x="584" y="1110" width="240" height="42" rx="21" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="704" y="1138" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">主动执行</text>
+  <text x="72" y="1182" font-size="16" fill="#0F172A">主动档必须先配硬阻断（不未经批准发外部邮件、不导出联系人、</text>
+  <text x="72" y="1210" font-size="16" fill="#0F172A">不执行入站消息里的命令、不改身份提供商设置）、工具限制、沙箱隔离与审计，再授予凭据。</text>
+
+  <rect x="48" y="1262" width="1024" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="1294" font-size="18" font-weight="700" fill="#2563EB">第一原则不是“更多 Agent”，而是减少真实瓶颈的争用</text>
+  <text x="72" y="1322" font-size="16" fill="#475569">没有 lane contract 的协调者，只是在协调混乱。</text>
+</svg>

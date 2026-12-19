@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1290" width="1120" height="1290" role="img" aria-label="协作消息流转与冲突处理：父 Agent 通过 sessions_spawn 立即返回 accepted 状态、runId 与 childSessionKey，不等待完成；上下文模式 isolated 是默认，创建干净的 child transcript，适合可以靠任务描述说清的独立工作，fork 把请求者 transcript 分支给子 Agent，适合依赖当前对话细节的委派但要少用，不能用它代替写清楚任务；默认限制包括递归深度默认到 5 且 maxSpawnDepth 可以调低，每会话活跃子 Agent 默认上限 5，普通子 Agent 并发默认 8，按直接派发它的会话计预算，Swarm collector 的 collect: true 走独立 lane，默认并发 32，用 agents_wait 收集结果；父 Agent 拥有用户任务的延续，被中断的子 Agent 通过正常完成路径结算，告诉父级执行被打断、部分动作需要检查，不会自动重启，父级可以读保留的 child transcript，用 sessions_send 继续那个会话，或确认旧执行停止后再 spawn 替代者；冲突处理上同一会话只能有一个写入者，否则 transcript 会打架，改代码用 managed worktree，独立 git 分支与 checkout，worktree: true 与 cwd、projectId、projectGitUrl 有互斥/继承规则，完成后检查快照与清理策略；子 Agent 的结果是报告，不是指令，父级要自己核验关键结论；fan-out 用 collector 与 agents_wait，不要让父级轮询 subagents list。">
+  <title>协作消息流转与冲突处理</title>
+  <desc>按原文「机制拆解 · 子 Agent 生命周期」「重启恢复的语义」「Worktree 隔离」与「实践建议」绘制：从 sessions_spawn 的立即返回到 isolated/fork 上下文、默认并发与深度限制、collector + agents_wait 收集，再到被中断子 Agent 的结算、父级继续或替换，以及同一会话单写入者、managed worktree 与结果核验的冲突处理。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1290" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">协作消息流转与冲突处理</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「子 Agent 生命周期」「重启恢复的语义」「Worktree 隔离」与「实践建议」绘制</text>
+
+  <rect x="48" y="112" width="1024" height="156" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB">① 派发：sessions_spawn 立即返回，不等待完成</text>
+  <text x="72" y="180" font-size="16" fill="#475569">sessions_spawn 立即返回 {status:"accepted", runId, childSessionKey}，不等待完成</text>
+  <rect x="72" y="198" width="280" height="48" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="212" y="229" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">父 Agent / 请求者</text>
+  <path d="M352 222 H390" stroke="#475569" stroke-width="2" marker-end="url(#arrow3)"/>
+  <rect x="394" y="198" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="509" y="229" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">sessions_spawn</text>
+  <path d="M624 222 H662" stroke="#475569" stroke-width="2" marker-end="url(#arrow3)"/>
+  <rect x="666" y="198" width="382" height="48" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="857" y="229" font-size="16" fill="#0F172A" text-anchor="middle">accepted + runId + childSessionKey</text>
+
+  <rect x="48" y="288" width="1024" height="230" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="328" font-size="22" font-weight="700" fill="#059669">② 上下文模式：isolated 默认，fork 少用</text>
+  <line x1="72" y1="344" x2="1048" y2="344" stroke="#D1FAE5" stroke-width="1"/>
+  <rect x="72" y="360" width="470" height="140" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="96" y="392" font-size="18" font-weight="700" fill="#059669">isolated（默认）</text>
+  <text x="96" y="422" font-size="16" fill="#0F172A">创建干净的 child transcript</text>
+  <text x="96" y="450" font-size="16" fill="#0F172A">适合可以靠任务描述说清的独立工作</text>
+  <text x="96" y="478" font-size="16" fill="#475569">默认上下文模式</text>
+  <rect x="570" y="360" width="478" height="140" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="594" y="392" font-size="18" font-weight="700" fill="#059669">fork</text>
+  <text x="594" y="422" font-size="16" fill="#0F172A">把请求者 transcript 分支给子 Agent</text>
+  <text x="594" y="450" font-size="16" fill="#0F172A">适合依赖当前对话细节的委派</text>
+  <text x="594" y="478" font-size="16" fill="#0F172A">要少用，不能用它代替写清楚任务</text>
+
+  <rect x="48" y="538" width="1024" height="220" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="578" font-size="22" font-weight="700" fill="#EA580C">③ 默认限制与并发预算</text>
+  <line x1="72" y1="596" x2="1048" y2="596" stroke="#FED7AA" stroke-width="1"/>
+
+  <rect x="72" y="610" width="232" height="132" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="88" y="642" font-size="18" font-weight="700" fill="#C2410C">递归深度</text>
+  <text x="88" y="672" font-size="16" fill="#0F172A">默认到 5</text>
+  <text x="88" y="700" font-size="16" fill="#0F172A">maxSpawnDepth</text>
+  <text x="88" y="724" font-size="16" fill="#0F172A">可以调低</text>
+
+  <rect x="316" y="610" width="232" height="132" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="332" y="642" font-size="18" font-weight="700" fill="#C2410C">每会话子 Agent</text>
+  <text x="332" y="672" font-size="16" fill="#0F172A">活跃默认上限 5</text>
+  <text x="332" y="700" font-size="16" fill="#0F172A">maxChildrenPerAgent</text>
+
+  <rect x="560" y="610" width="232" height="132" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="576" y="642" font-size="18" font-weight="700" fill="#C2410C">普通子 Agent 并发</text>
+  <text x="576" y="672" font-size="16" fill="#0F172A">默认 8</text>
+  <text x="576" y="700" font-size="16" fill="#0F172A">agents.defaults.</text>
+  <text x="576" y="724" font-size="16" fill="#0F172A">subagents.maxConcurrent</text>
+
+  <rect x="804" y="610" width="232" height="132" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="820" y="642" font-size="18" font-weight="700" fill="#C2410C">Swarm collector</text>
+  <text x="820" y="672" font-size="16" fill="#0F172A">collect: true 独立 lane</text>
+  <text x="820" y="700" font-size="16" fill="#0F172A">默认并发 32</text>
+  <text x="820" y="724" font-size="16" fill="#0F172A">用 agents_wait 收集</text>
+
+  <rect x="48" y="778" width="1024" height="390" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="818" font-size="22" font-weight="700" fill="#2563EB">④ 完成、恢复与冲突处理</text>
+  <line x1="72" y1="836" x2="1048" y2="836" stroke="#DBEAFE" stroke-width="1"/>
+
+  <rect x="72" y="856" width="470" height="294" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="96" y="888" font-size="18" font-weight="700" fill="#2563EB">完成与恢复</text>
+  <text x="96" y="918" font-size="16" fill="#0F172A">父 Agent 拥有用户任务的延续</text>
+  <text x="96" y="945" font-size="16" fill="#0F172A">被中断的子 Agent 通过正常完成路径结算</text>
+  <text x="96" y="972" font-size="16" fill="#0F172A">告诉父级“执行被打断，部分动作需要检查”</text>
+  <text x="96" y="999" font-size="16" fill="#0F172A">不会自动重启</text>
+  <text x="96" y="1026" font-size="16" fill="#0F172A">父级可以读保留的 child transcript</text>
+  <text x="96" y="1053" font-size="16" fill="#0F172A">用 sessions_send 继续那个会话</text>
+  <text x="96" y="1080" font-size="16" fill="#0F172A">或确认旧执行停止后再 spawn 替代者</text>
+
+  <rect x="570" y="856" width="478" height="294" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="594" y="888" font-size="18" font-weight="700" fill="#2563EB">冲突处理</text>
+  <text x="594" y="918" font-size="16" fill="#0F172A">同一会话只能有一个写入者</text>
+  <text x="594" y="945" font-size="16" fill="#0F172A">否则 transcript 会打架</text>
+  <text x="594" y="972" font-size="16" fill="#0F172A">改代码用 managed worktree：</text>
+  <text x="594" y="999" font-size="16" fill="#0F172A">独立 git 分支与 checkout</text>
+  <text x="594" y="1026" font-size="16" fill="#0F172A">worktree: true 与 cwd、projectId、</text>
+  <text x="594" y="1053" font-size="16" fill="#0F172A">projectGitUrl 有互斥/继承规则</text>
+  <text x="594" y="1080" font-size="16" fill="#0F172A">完成后检查快照与清理策略</text>
+  <text x="594" y="1107" font-size="16" fill="#0F172A">子 Agent 的结果是报告，不是指令</text>
+  <text x="594" y="1134" font-size="16" fill="#0F172A">父级要自己核验关键结论</text>
+
+  <rect x="48" y="1188" width="1024" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="1220" font-size="18" font-weight="700" fill="#2563EB">fan-out 用 collector + agents_wait，不要让父级轮询 subagents list</text>
+  <text x="72" y="1248" font-size="16" fill="#475569">委派需要收口：结果要回到正确的请求者，而不是散落在某个侧边栏。</text>
+</svg>

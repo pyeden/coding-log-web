@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1218" width="1120" height="1218" role="img" aria-label="多 Agent 绑定、路由与会话归属：每个 Agent 有自己的 workspace、agentDir 和 session store；agentId 是一个大脑，accountId 是一个渠道账号实例；binding 把 (channel, accountId, peer) 路由到 agentId，路由是确定性的、最具体匹配优先，顺序是精确 peer、父 peer、peer 通配、guild+roles、guild、team、account、channel、fallback owner；多个 binding 同层匹配时按配置顺序取第一个，多 Agent 且没有显式 owner 时，不匹配的消息不会随便丢给第一个 Agent；workspace 放文件、AGENTS.md、SOUL.md、USER.md、笔记、人格规则，agentDir 放认证 profile、模型注册表、每 Agent 配置，session store 是 openclaw-agent.sqlite；子 Agent 会话是 agent:&lt;agentId&gt;:subagent:&lt;uuid&gt;，结果默认 announce 回请求者，父 Agent 拥有用户任务的延续，被中断的子 Agent 不会自动重启，visible:true 的持久会话适合用户要回来继续 steer 的工作，普通 QA、研究、编码、评审应该用隐藏子 Agent 把结果交回父任务，同一会话只能有一个写入者，否则 transcript 会打架。">
+  <title>多 Agent 绑定、路由与会话归属</title>
+  <desc>按原文「机制拆解 · Agent 作为隔离单元」与「子 Agent 生命周期」绘制：一条入站消息经由 (channel, accountId, peer) 进入 binding 路由，按九级优先级找到 agentId；agentId 是一个大脑，对应 workspace、agentDir 与 session store；下半部分说明子 Agent 会话 ID、结果归属、父 Agent 的任务延续与持久会话的适用范围。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1218" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">多 Agent 绑定、路由与会话归属</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · Agent 作为隔离单元／子 Agent 生命周期」绘制</text>
+
+  <rect x="48" y="112" width="300" height="112" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="150" font-size="18" font-weight="700" fill="#2563EB">一条入站消息</text>
+  <text x="72" y="180" font-size="16" fill="#0F172A">channel · accountId · peer</text>
+  <text x="72" y="206" font-size="16" fill="#475569">accountId 是一个渠道账号实例</text>
+
+  <path d="M348 168 H370" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <rect x="372" y="112" width="360" height="112" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="396" y="150" font-size="18" font-weight="700" fill="#059669">binding 路由到 agentId</text>
+  <text x="396" y="180" font-size="16" fill="#0F172A">路由是确定性的</text>
+  <text x="396" y="206" font-size="16" fill="#0F172A">最具体匹配优先</text>
+
+  <path d="M732 168 H754" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <rect x="756" y="112" width="316" height="112" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="780" y="150" font-size="18" font-weight="700" fill="#C2410C">agentId：一个大脑</text>
+  <text x="780" y="180" font-size="16" fill="#0F172A">隔离单元：workspace、</text>
+  <text x="780" y="206" font-size="16" fill="#0F172A">agentDir、session store</text>
+
+  <text x="48" y="270" font-size="22" font-weight="700" fill="#0F172A">路由优先级：最具体 → 最宽泛</text>
+  <text x="48" y="298" font-size="16" fill="#475569">按 1 → 9 依次匹配；多个 binding 同层匹配时按配置顺序取第一个。</text>
+  <text x="48" y="324" font-size="16" fill="#475569">多 Agent 且没有显式 owner 时，不匹配的消息不会随便丢给第一个 Agent。</text>
+
+  <rect x="48" y="344" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="384" font-size="18" font-weight="700" fill="#2563EB">1</text>
+  <text x="100" y="384" font-size="16" fill="#0F172A">精确 peer</text>
+
+  <rect x="396" y="344" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="420" y="384" font-size="18" font-weight="700" fill="#2563EB">2</text>
+  <text x="448" y="384" font-size="16" fill="#0F172A">父 peer</text>
+
+  <rect x="744" y="344" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="768" y="384" font-size="18" font-weight="700" fill="#2563EB">3</text>
+  <text x="796" y="384" font-size="16" fill="#0F172A">peer 通配</text>
+
+  <rect x="48" y="418" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="458" font-size="18" font-weight="700" fill="#2563EB">4</text>
+  <text x="100" y="458" font-size="16" fill="#0F172A">guild+roles</text>
+
+  <rect x="396" y="418" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="420" y="458" font-size="18" font-weight="700" fill="#2563EB">5</text>
+  <text x="448" y="458" font-size="16" fill="#0F172A">guild</text>
+
+  <rect x="744" y="418" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="768" y="458" font-size="18" font-weight="700" fill="#2563EB">6</text>
+  <text x="796" y="458" font-size="16" fill="#0F172A">team</text>
+
+  <rect x="48" y="492" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="532" font-size="18" font-weight="700" fill="#2563EB">7</text>
+  <text x="100" y="532" font-size="16" fill="#0F172A">account</text>
+
+  <rect x="396" y="492" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="420" y="532" font-size="18" font-weight="700" fill="#2563EB">8</text>
+  <text x="448" y="532" font-size="16" fill="#0F172A">channel</text>
+
+  <rect x="744" y="492" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="768" y="532" font-size="18" font-weight="700" fill="#2563EB">9</text>
+  <text x="796" y="532" font-size="16" fill="#0F172A">fallback owner</text>
+
+
+  <rect x="48" y="606" width="1024" height="270" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="646" font-size="22" font-weight="700" fill="#2563EB">Agent 是隔离单元：workspace、agentDir、session store</text>
+  <line x1="72" y1="662" x2="1048" y2="662" stroke="#DBEAFE" stroke-width="1"/>
+
+  <rect x="72" y="678" width="304" height="180" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="96" y="710" font-size="18" font-weight="700" fill="#2563EB">workspace</text>
+  <text x="96" y="740" font-size="16" fill="#0F172A">文件</text>
+  <text x="96" y="768" font-size="16" fill="#0F172A">AGENTS.md / SOUL.md /</text>
+  <text x="96" y="796" font-size="16" fill="#0F172A">USER.md</text>
+  <text x="96" y="824" font-size="16" fill="#0F172A">笔记、人格规则</text>
+
+  <rect x="408" y="678" width="304" height="180" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="432" y="710" font-size="18" font-weight="700" fill="#2563EB">agentDir</text>
+  <text x="432" y="740" font-size="16" fill="#0F172A">认证 profile</text>
+  <text x="432" y="768" font-size="16" fill="#0F172A">模型注册表</text>
+  <text x="432" y="796" font-size="16" fill="#0F172A">每 Agent 配置</text>
+
+  <rect x="744" y="678" width="304" height="180" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="768" y="710" font-size="18" font-weight="700" fill="#2563EB">session store</text>
+  <text x="768" y="740" font-size="16" fill="#0F172A">openclaw-agent.sqlite</text>
+  <text x="768" y="768" font-size="16" fill="#0F172A">每个 Agent 自己的</text>
+  <text x="768" y="796" font-size="16" fill="#0F172A">会话存储</text>
+
+  <rect x="48" y="896" width="1024" height="240" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="934" font-size="22" font-weight="700" fill="#059669">会话归属：谁拥有这段上下文</text>
+  <line x1="72" y1="950" x2="1048" y2="950" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="72" y="982" font-size="16" fill="#0F172A">子 Agent 会话：agent:&lt;agentId&gt;:subagent:&lt;uuid&gt;</text>
+  <text x="72" y="1010" font-size="16" fill="#0F172A">结果默认 announce 回请求者，而不是散落在某个侧边栏</text>
+  <text x="72" y="1038" font-size="16" fill="#0F172A">父 Agent 拥有用户任务的延续；被中断的子 Agent 不会自动重启</text>
+  <text x="72" y="1066" font-size="16" fill="#0F172A">visible:true 的持久会话适合用户要回来继续 steer 的工作</text>
+  <text x="72" y="1094" font-size="16" fill="#0F172A">普通 QA、研究、编码、评审应该用隐藏子 Agent 把结果交回父任务</text>
+  <text x="72" y="1122" font-size="16" fill="#0F172A">同一会话只能有一个写入者，否则 transcript 会打架</text>
+
+  <rect x="48" y="1156" width="1024" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="1185" font-size="16" fill="#475569">路由是确定性的、最具体匹配优先；子 Agent 的结果要回到正确的请求者。</text>
+</svg>
