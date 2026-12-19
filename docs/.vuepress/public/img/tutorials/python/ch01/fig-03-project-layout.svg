@@ -12,7 +12,7 @@
   <text x="72" y="156" font-size="20" font-weight="700" fill="#0F172A">demo/：项目根目录</text>
   <text x="72" y="196" font-size="16" class="mono" fill="#2563EB">demo/</text>
   <text x="72" y="228" font-size="16" class="mono" fill="#C2410C">├── .venv/                  ← 不提交到 Git</text>
-  <text x="72" y="260" font-size="16" class="mono" fill="#475569">│   ├── bin/activate     （Windows: Scripts\activate）</text>
+  <text x="72" y="260" font-size="16" class="mono" fill="#475569">│   ├── bin/activate  Windows: Scripts\activate</text>
   <text x="72" y="292" font-size="16" class="mono" fill="#475569">│   └── lib/.../site-packages</text>
   <text x="72" y="324" font-size="16" class="mono" fill="#059669">├── pyproject.toml</text>
   <text x="72" y="356" font-size="16" class="mono" fill="#475569">├── requirements.txt</text>
