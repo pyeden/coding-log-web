@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="一次 turn 的流动路径：01 连接，接入层统一消息与账号、权限、mention 规则，WebSocket 使用 connect → req/res + event；02 会话车道，per-session 车道处理会话、队列与恢复机制；03 prompt 组装，工作区/技能准备后做 prompt 组装，关注上下文怎么组装、工具 schema 怎么暴露；04 模型推理，agent RPC → agentCommand → runEmbeddedAgent → 模型推理；05 工具调用，关注工具 schema 怎么暴露、失败如何重试以及 tools / skills；06 流式回复，流式输出 → 回复整形，Agent 运行是长任务，需要服务端推送事件。底部说明事件不重放，以及不确定性收拢在模型推理和工具副作用。">
+  <title>一次 turn 的流动路径：连接 → 会话车道 → prompt 组装 → 模型推理 → 工具调用 → 流式回复</title>
+  <desc>六个步骤自上而下排列：连接、会话车道、prompt 组装、模型推理、工具调用、流式回复。每一步给出原文中的运行时主线关键词；底部写有两个约束：事件不重放，客户端遇到序号缺口只能主动刷新状态；不确定性收拢在模型推理和工具副作用。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">一次 turn 的流动路径：从连接到流式回复</text>
+  <text x="48" y="84" font-size="16" fill="#475569">按原文运行时层展开：连接 → 会话车道 → prompt 组装 → 模型 → 工具 → 流式回复</text>
+
+  <rect x="48" y="116" width="1024" height="80" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="91" cy="156" r="27" fill="#2563EB"/>
+  <text x="91" y="162" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+  <text x="136" y="149" font-size="20" font-weight="700" fill="#1D4ED8">连接</text>
+  <text x="136" y="176" font-size="16" fill="#334155">接入层统一消息与账号、权限、mention 规则；WebSocket：connect → req/res + event</text>
+  <path d="M82 199 L100 199 L91 209 Z" fill="#475569"/>
+
+  <rect x="48" y="214" width="1024" height="80" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="91" cy="254" r="27" fill="#2563EB"/>
+  <text x="91" y="260" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+  <text x="136" y="247" font-size="20" font-weight="700" fill="#1D4ED8">会话车道</text>
+  <text x="136" y="274" font-size="16" fill="#334155">per-session 车道：会话、队列与恢复机制；会话车道 → 工作区/技能准备</text>
+  <path d="M82 297 L100 297 L91 307 Z" fill="#475569"/>
+
+  <rect x="48" y="312" width="1024" height="80" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="91" cy="352" r="27" fill="#059669"/>
+  <text x="91" y="358" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text>
+  <text x="136" y="345" font-size="20" font-weight="700" fill="#047857">prompt 组装</text>
+  <text x="136" y="372" font-size="16" fill="#334155">工作区/技能准备 → prompt 组装；上下文怎么组装、工具 schema 怎么暴露</text>
+  <path d="M82 395 L100 395 L91 405 Z" fill="#475569"/>
+
+  <rect x="48" y="410" width="1024" height="80" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="91" cy="450" r="27" fill="#059669"/>
+  <text x="91" y="456" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+  <text x="136" y="443" font-size="20" font-weight="700" fill="#047857">模型推理</text>
+  <text x="136" y="470" font-size="16" fill="#334155">agent RPC → agentCommand → runEmbeddedAgent → 模型推理</text>
+  <path d="M82 493 L100 493 L91 503 Z" fill="#475569"/>
+
+  <rect x="48" y="508" width="1024" height="80" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="91" cy="548" r="27" fill="#EA580C"/>
+  <text x="91" y="554" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">05</text>
+  <text x="136" y="541" font-size="20" font-weight="700" fill="#C2410C">工具调用</text>
+  <text x="136" y="568" font-size="16" fill="#334155">工具 schema 怎么暴露、失败如何重试；能力层：tools / skills</text>
+  <path d="M82 591 L100 591 L91 601 Z" fill="#475569"/>
+
+  <rect x="48" y="606" width="1024" height="80" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="91" cy="646" r="27" fill="#EA580C"/>
+  <text x="91" y="652" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">06</text>
+  <text x="136" y="639" font-size="20" font-weight="700" fill="#C2410C">流式回复</text>
+  <text x="136" y="666" font-size="16" fill="#334155">流式输出 → 回复整形；Agent 运行是长任务，需要服务端推送事件</text>
+
+  <rect x="48" y="712" width="1024" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="742" font-size="16" fill="#475569">两个约束：事件不是消息队列，Gateway 明确不重放事件；客户端遇到序号缺口只能主动刷新状态。</text>
+  <text x="68" y="770" font-size="16" fill="#475569">不确定性收拢在两个地方：模型推理和工具副作用；路由、排队、权限、持久化尽量做成确定性的。</text>
+</svg>

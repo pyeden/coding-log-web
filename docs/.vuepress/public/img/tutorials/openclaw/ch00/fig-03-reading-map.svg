@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="三条阅读线与本笔记章节地图。顶部三张卡片：请求如何流动（从接入层到运行时，Gateway → 会话车道 → 模型推理 → 工具调用，对应 01 / 02 / 05 / 07）；状态放在哪里（每 Agent SQLite + workspace 文件 + openclaw.json，区分上下文与记忆）；边界由谁守（认证与设备配对、工具调用如何被授权、node 是外设而不是第二个 Gateway）。下方 01 到 09 章节地图：01 全景，以 Gateway 为中心的架构；02 一次 Turn 的完整生命周期；03 会话、队列与状态；04 上下文工程与压缩；05 工具、沙箱与权限边界；06 记忆体系，五层模型与写入闸门；07 扩展机制，插件、渠道、技能与自动化；08 多智能体与协作拓扑；09 架构心得，可复用的 AI 应用设计原则。01、02、05、07 用绿色描边标出快速改代码路径；底部列出 01→09 完整心智模型路径与 01→02→05→07 快速改代码路径。">
+  <title>三条阅读线与章节地图：请求如何流动 / 状态放在哪里 / 边界由谁守</title>
+  <desc>顶部是三条阅读线卡片，对应本笔记 01 至 09 章；下方是三行三列的章节地图，绿色描边标出快速改代码路径 01→02→05→07；底部两条路径带分别给出 01→09 顺序阅读与 01→02→05→07 快速改代码的说明。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">三条阅读线与章节地图</text>
+  <text x="48" y="84" font-size="16" fill="#475569">请求如何流动 / 状态放在哪里 / 边界由谁守，对应本笔记 01–09 章</text>
+
+  <rect x="48" y="112" width="332" height="164" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="112" width="6" height="164" rx="3" fill="#2563EB"/>
+  <text x="68" y="148" font-size="20" font-weight="700" fill="#1D4ED8">请求如何流动</text>
+  <text x="68" y="180" font-size="16" fill="#334155">从接入层到运行时：</text>
+  <text x="68" y="206" font-size="16" fill="#334155">Gateway → 会话车道</text>
+  <text x="68" y="232" font-size="16" fill="#334155">→ 模型推理 → 工具调用</text>
+  <text x="68" y="258" font-size="16" fill="#475569">对应 01 / 02 / 05 / 07</text>
+
+  <rect x="400" y="112" width="332" height="164" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="400" y="112" width="6" height="164" rx="3" fill="#059669"/>
+  <text x="420" y="148" font-size="20" font-weight="700" fill="#047857">状态放在哪里</text>
+  <text x="420" y="180" font-size="16" fill="#334155">每 Agent SQLite</text>
+  <text x="420" y="206" font-size="16" fill="#334155">+ workspace 文件</text>
+  <text x="420" y="232" font-size="16" fill="#334155">+ openclaw.json</text>
+  <text x="420" y="258" font-size="16" fill="#475569">区分上下文与记忆</text>
+
+  <rect x="752" y="112" width="332" height="164" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="752" y="112" width="6" height="164" rx="3" fill="#EA580C"/>
+  <text x="772" y="148" font-size="20" font-weight="700" fill="#C2410C">边界由谁守</text>
+  <text x="772" y="180" font-size="16" fill="#334155">认证与设备配对</text>
+  <text x="772" y="206" font-size="16" fill="#334155">工具调用如何被授权</text>
+  <text x="772" y="232" font-size="16" fill="#334155">node 是外设</text>
+  <text x="772" y="258" font-size="16" fill="#475569">不是第二个 Gateway</text>
+
+  <text x="48" y="318" font-size="22" font-weight="700" fill="#0F172A">章节地图：01 → 09（绿色描边为快速改代码路径 01→02→05→07）</text>
+
+  <rect x="48" y="332" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="68" y="374" font-size="16" font-weight="700" fill="#059669">01</text>
+  <text x="104" y="376" font-size="19" font-weight="700" fill="#0F172A">全景</text>
+  <text x="104" y="406" font-size="16" fill="#475569">以 Gateway 为中心的架构</text>
+
+  <rect x="400" y="332" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="374" font-size="16" font-weight="700" fill="#059669">02</text>
+  <text x="456" y="376" font-size="19" font-weight="700" fill="#0F172A">一次 Turn 的完整生命周期</text>
+  <text x="456" y="406" font-size="16" fill="#475569">agent RPC → 回复整形</text>
+
+  <rect x="752" y="332" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="772" y="374" font-size="16" font-weight="700" fill="#475569">03</text>
+  <text x="808" y="376" font-size="19" font-weight="700" fill="#0F172A">会话、队列与状态</text>
+  <text x="808" y="406" font-size="16" fill="#475569">per-session 车道</text>
+
+  <rect x="48" y="452" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="494" font-size="16" font-weight="700" fill="#475569">04</text>
+  <text x="104" y="496" font-size="19" font-weight="700" fill="#0F172A">上下文工程与压缩</text>
+  <text x="104" y="526" font-size="16" fill="#475569">模型能看到的窗口</text>
+
+  <rect x="400" y="452" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="494" font-size="16" font-weight="700" fill="#059669">05</text>
+  <text x="456" y="496" font-size="19" font-weight="700" fill="#0F172A">工具、沙箱与权限边界</text>
+  <text x="456" y="526" font-size="16" fill="#475569">工具调用如何被授权</text>
+
+  <rect x="752" y="452" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="772" y="494" font-size="16" font-weight="700" fill="#475569">06</text>
+  <text x="808" y="496" font-size="19" font-weight="700" fill="#0F172A">记忆体系</text>
+  <text x="808" y="526" font-size="16" fill="#475569">五层模型与写入闸门</text>
+
+  <rect x="48" y="572" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="68" y="614" font-size="16" font-weight="700" fill="#059669">07</text>
+  <text x="104" y="616" font-size="19" font-weight="700" fill="#0F172A">扩展机制</text>
+  <text x="104" y="646" font-size="16" fill="#475569">插件、渠道、技能与自动化</text>
+
+  <rect x="400" y="572" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="420" y="614" font-size="16" font-weight="700" fill="#475569">08</text>
+  <text x="456" y="616" font-size="19" font-weight="700" fill="#0F172A">多智能体与协作拓扑</text>
+  <text x="456" y="646" font-size="16" fill="#475569">多智能体</text>
+
+  <rect x="752" y="572" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="772" y="614" font-size="16" font-weight="700" fill="#475569">09</text>
+  <text x="808" y="616" font-size="19" font-weight="700" fill="#0F172A">架构心得</text>
+  <text x="808" y="646" font-size="16" fill="#475569">可复用的 AI 应用设计原则</text>
+
+  <rect x="48" y="700" width="1024" height="56" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="735" font-size="16" fill="#1E3A8A">完整心智模型：按 01→09 顺序读：Gateway 全景 → turn 生命周期 → 会话与队列 → 上下文、工具权限、记忆 → 扩展、多智能体、可复用原则</text>
+
+  <rect x="48" y="772" width="1024" height="56" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="68" y="807" font-size="16" fill="#047857">快速改代码：01 → 02 → 05 → 07：先看请求怎么进来，再看工具权限与插件挂载点，足以定位大多数接入问题</text>
+</svg>

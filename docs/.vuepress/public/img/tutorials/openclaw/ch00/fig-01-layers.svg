@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="OpenClaw 分层图：接入层、协议层 Gateway、运行时层、能力层、状态层、执行层。接入层是聊天渠道 / WebChat / CLI / 自动化 / 外部 webhook，经统一消息与账号、权限、mention 规则进入协议层；协议层 Gateway 单进程，默认 127.0.0.1:18789，WebSocket 使用 connect → req/res + event，并连接 operator 客户端与 role=node 设备；运行时层是 agent RPC → agentCommand → runEmbeddedAgent，以及会话车道 → 工作区/技能准备 → prompt 组装 → 模型推理 → 工具调用 → 流式输出 → 回复整形；能力层是 tools / skills / plugins / memory / cron / nodes；状态层是每 Agent SQLite + workspace 文件 + openclaw.json；执行层是 Gateway 主机 / sandbox / 配对 node。">
+  <title>OpenClaw 分层图：每层只承担一种责任</title>
+  <desc>按原文文字版分层图展开的六层结构：接入层、协议层（Gateway）、运行时层、能力层、状态层、执行层；底部说明 Gateway 是控制平面，模型运行时是数据平面，SQLite 与 workspace 是持久层，node 是外设而不是第二个 Gateway。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">OpenClaw 分层图：每层只承担一种责任</text>
+  <text x="48" y="84" font-size="16" fill="#475569">按原文文字版分层图展开：接入 → 协议 → 运行时 → 能力 → 状态 → 执行</text>
+
+  <rect x="48" y="112" width="1024" height="84" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="122" width="120" height="64" rx="8" fill="#2563EB"/>
+  <text x="124" y="160" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">接入层</text>
+  <text x="208" y="148" font-size="18" font-weight="600" fill="#334155">聊天渠道 / WebChat / CLI / 自动化 / 外部 webhook</text>
+  <text x="208" y="176" font-size="16" fill="#475569">↓ 统一消息与账号、权限、mention 规则</text>
+  <path d="M104 199 L116 199 L110 209 Z" fill="#475569"/>
+
+  <rect x="48" y="212" width="1024" height="132" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="64" y="224" width="120" height="100" rx="8" fill="#2563EB"/>
+  <text x="124" y="266" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">协议层</text>
+  <text x="124" y="294" font-size="16" fill="#FFFFFF" text-anchor="middle">Gateway</text>
+  <text x="208" y="248" font-size="20" font-weight="700" fill="#1D4ED8">Gateway（单进程，默认 127.0.0.1:18789）</text>
+  <text x="208" y="276" font-size="16" fill="#475569">WebSocket：connect → req/res + event</text>
+  <text x="208" y="304" font-size="16" fill="#334155">├─ operator 客户端：CLI、Web Control UI、macOS App</text>
+  <text x="208" y="330" font-size="16" fill="#334155">└─ node 设备：macOS/iOS/Android/headless，role=node</text>
+  <path d="M104 347 L116 347 L110 357 Z" fill="#475569"/>
+
+  <rect x="48" y="360" width="1024" height="112" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="64" y="370" width="120" height="92" rx="8" fill="#059669"/>
+  <text x="124" y="424" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">运行时层</text>
+  <text x="208" y="394" font-size="18" font-weight="700" fill="#047857">agent RPC → agentCommand → runEmbeddedAgent</text>
+  <text x="208" y="422" font-size="16" fill="#334155">会话车道 → 工作区/技能准备 → prompt 组装</text>
+  <text x="208" y="450" font-size="16" fill="#334155">→ 模型推理 → 工具调用 → 流式输出 → 回复整形</text>
+  <path d="M104 475 L116 475 L110 485 Z" fill="#475569"/>
+
+  <rect x="48" y="488" width="1024" height="72" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="64" y="496" width="120" height="56" rx="8" fill="#EA580C"/>
+  <text x="124" y="531" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">能力层</text>
+  <text x="208" y="532" font-size="18" font-weight="600" fill="#334155">tools / skills / plugins / memory / cron / nodes</text>
+  <path d="M104 563 L116 563 L110 573 Z" fill="#475569"/>
+
+  <rect x="48" y="576" width="1024" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="64" y="584" width="120" height="48" rx="8" fill="#475569"/>
+  <text x="124" y="615" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">状态层</text>
+  <text x="208" y="614" font-size="18" font-weight="600" fill="#334155">每 Agent SQLite + workspace 文件 + openclaw.json</text>
+  <path d="M104 643 L116 643 L110 653 Z" fill="#475569"/>
+
+  <rect x="48" y="656" width="1024" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="64" y="664" width="120" height="48" rx="8" fill="#475569"/>
+  <text x="124" y="695" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">执行层</text>
+  <text x="208" y="694" font-size="18" font-weight="600" fill="#334155">Gateway 主机 / sandbox / 配对 node</text>
+
+  <text x="48" y="756" font-size="16" fill="#475569">边界：Gateway 是控制平面，模型运行时是数据平面，SQLite 与 workspace 是持久层，node 是外设而不是第二个 Gateway。</text>
+  <text x="48" y="784" font-size="16" fill="#475569">每层只承担一种责任；后面九章基本都在解释这些边界为什么这样划。</text>
+</svg>
