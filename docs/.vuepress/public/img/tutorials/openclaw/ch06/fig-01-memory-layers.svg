@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1048" width="1120" height="1048" role="img" aria-label="五层记忆模型：Instructions 是 AGENTS.md 等工作区指令，只能由人写，每次会话开始注入；Curated core 是 MEMORY.md、USER.md，由 dreaming 整合或用户直接要求写入，会话开始时在预算内注入；Episodic 是 memory/YYYY-MM-DD.md 日常笔记与会话 transcript，Agent 工作时写、压缩前 flush、会话结束摄取，只在召回时读取；Prospective 是 standing intents（SQLite）与 cron，只在触发时注入；Review 是 DREAMS.md 与 dreaming 报告，只给人看，不进提示。最重要的边界是 curated 与 episodic：curated 小、常驻、只通过有闸门的整合写入；episodic 大、可追加、靠搜索或 Active Memory 取；没有任何内容能绕过 promotion gate 从 episodic 进入 curated。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1064" width="1120" height="1064" role="img" aria-label="五层记忆模型：Instructions 是 AGENTS.md 等工作区指令，只能由人写，每次会话开始注入；Curated core 是 MEMORY.md、USER.md，由 dreaming 整合或用户直接要求写入，会话开始时在预算内注入；Episodic 是 memory/YYYY-MM-DD.md 日常笔记与会话 transcript，Agent 工作时写、压缩前 flush、会话结束摄取，只在召回时读取；Prospective 是 standing intents（SQLite）与 cron，只在触发时注入；Review 是 DREAMS.md 与 dreaming 报告，只给人看，不进提示。最重要的边界是 curated 与 episodic：curated 小、常驻、只通过有闸门的整合写入；episodic 大、可追加、靠搜索或 Active Memory 取；没有任何内容能绕过 promotion gate 从 episodic 进入 curated。">
   <title>五层记忆模型与 curated / episodic 边界</title>
   <desc>按原文「机制拆解 · 五层模型」绘制：五层自上而下依次为 Instructions、Curated core、Episodic、Prospective、Review，底部对比 curated 与 episodic 的写入和读取方式，并强调没有任何内容能绕过 promotion gate 从 episodic 进入 curated。</desc>
   <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
-  <rect width="1120" height="1048" fill="#FFFFFF"/>
+  <rect width="1120" height="1064" fill="#FFFFFF"/>
 
   <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">五层记忆模型：先分层，再用写入闸门决定晋升</text>
   <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · 五层模型」：五层分别为 Instructions、Curated core、Episodic、Prospective、Review</text>
