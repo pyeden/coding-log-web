@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="并行协作：多人与多 agent 同仓；两条额外规则按文件划分所有权、提交前先同步；同步命令；生成物或锁文件冲突处理；agent 之间不要共享会话。">
+  <title>并行协作：多人与多 agent 同仓</title>
+  <desc>按原文「并行协作：多人与多 agent 同仓」绘制。两条额外规则：按文件划分所有权（同一时间只让一个执行者改同一个文件，尤其导航配置、路由表、依赖清单这类聚合文件；最可怕的是自动合并后的语义错误）；提交前先同步（拉取远端、检查新提交，再决定合并或变基；共享 checkout 里按文件逐个暂存，不要用「全部添加」）。中部是同步命令：git fetch origin、git log --oneline HEAD..origin/main、git rebase origin/main、pnpm test &amp;&amp; pnpm build。底部：生成物或锁文件冲突不要手工猜，重新生成更可靠；agent 之间不要共享会话，各用独立会话、独立分支，通过提交与 PR 交流。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">并行协作：多人与多 agent 同仓</text>
+  <text x="48" y="86" font-size="16" fill="#475569">两条额外规则：按文件划分所有权、提交前先同步；生成物冲突重新生成，agent 不共享会话</text>
+
+  <rect x="48" y="116" width="504" height="220" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#2563EB">规则 1：按文件划分所有权</text>
+  <text x="68" y="194" font-size="16" fill="#475569">• 同一时间只让一个执行者改同一个文件</text>
+  <text x="68" y="228" font-size="16" fill="#475569">• 尤其导航配置、路由表、依赖清单这类聚合文件</text>
+  <text x="68" y="262" font-size="16" fill="#475569">• 冲突不是最可怕的，最可怕的是自动合并后语义错误</text>
+  <text x="68" y="296" font-size="16" fill="#475569">• 两边各加一行，语法没问题，顺序却乱了</text>
+
+  <rect x="568" y="116" width="504" height="220" rx="12" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="588" y="152" font-size="22" font-weight="700" fill="#059669">规则 2：提交前先同步</text>
+  <text x="588" y="194" font-size="16" fill="#475569">• 拉取远端、检查是否有新提交，再决定合并或变基</text>
+  <text x="588" y="228" font-size="16" fill="#475569">• 共享 checkout 里按文件逐个暂存，不要用「全部添加」</text>
+  <text x="588" y="262" font-size="16" fill="#475569">• 否则会把别人未完成的改动卷进自己的提交</text>
+  <text x="588" y="296" font-size="16" fill="#475569">• 有更新则先同步，再重新验证</text>
+
+  <text x="48" y="380" font-size="22" font-weight="700" fill="#0F172A">同步命令（原文示例）</text>
+
+  <rect x="48" y="396" width="244" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="66" y="432" font-size="16" font-weight="700" fill="#2563EB">拉取远端</text>
+  <text x="66" y="474" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">git fetch origin</text>
+
+  <line x1="295" y1="452" x2="300" y2="452" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="300,446 308,452 300,458" fill="#94A3B8"/>
+
+  <rect x="308" y="396" width="244" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="326" y="432" font-size="16" font-weight="700" fill="#2563EB">检查新提交</text>
+  <text x="326" y="464" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">git log --oneline</text>
+  <text x="326" y="488" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HEAD..origin/main</text>
+
+  <line x1="555" y1="452" x2="560" y2="452" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="560,446 568,452 560,458" fill="#94A3B8"/>
+
+  <rect x="568" y="396" width="244" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="586" y="432" font-size="16" font-weight="700" fill="#2563EB">变基同步</text>
+  <text x="586" y="470" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">git rebase origin/main</text>
+
+  <line x1="815" y1="452" x2="820" y2="452" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="820,446 828,452 820,458" fill="#94A3B8"/>
+
+  <rect x="828" y="396" width="244" height="112" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="846" y="432" font-size="16" font-weight="700" fill="#2563EB">重新验证</text>
+  <text x="846" y="464" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">pnpm test</text>
+  <text x="846" y="488" font-size="16" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&amp;&amp; pnpm build</text>
+
+  <rect x="48" y="544" width="504" height="224" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="68" y="584" font-size="20" font-weight="700" fill="#EA580C">生成物或锁文件冲突</text>
+  <text x="68" y="624" font-size="16" fill="#C2410C">不要手工「猜」一个结果</text>
+  <text x="68" y="658" font-size="16" fill="#475569">重新生成（安装依赖、重新构建）通常比手工合并更可靠</text>
+  <text x="68" y="692" font-size="16" fill="#475569">生成物冲突是信号：</text>
+  <text x="68" y="726" font-size="16" fill="#475569">说明有人提交了本不该提交的产物</text>
+
+  <rect x="568" y="544" width="504" height="224" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="588" y="584" font-size="20" font-weight="700" fill="#0F172A">agent 之间不要共享会话</text>
+  <text x="588" y="624" font-size="16" fill="#475569">每个执行者用独立会话、独立分支</text>
+  <text x="588" y="658" font-size="16" fill="#475569">通过提交与 PR 交流，而不是通过聊天记录传递上下文</text>
+  <text x="588" y="692" font-size="16" fill="#475569">聊天记录不可审计，提交可以</text>
+
+  <text x="48" y="812" font-size="16" fill="#475569">两条规则 + 同步命令 + 冲突处理 + 独立会话：让多人与多 agent 同仓时不互相污染。</text>
+</svg>
+

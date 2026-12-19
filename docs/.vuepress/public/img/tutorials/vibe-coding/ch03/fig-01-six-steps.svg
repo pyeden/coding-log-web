@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" aria-label="六步闭环与分工：1 需求、2 规格、3 计划、4 实现、5 自测评审、6 合并；每一步列出人的动作、模型的动作与通过标准。">
+  <title>六步闭环与分工</title>
+  <desc>按原文「六步闭环与分工」表格绘制。六步依次为：1 需求（人：写清背景、用户、成功指标；模型：追问歧义、列出假设；通过标准：能一句话说清「为谁解决什么」）；2 规格（人：定义行为、错误、边界、非目标；模型：补边界用例、指出矛盾；通过标准：每条行为都可判定）；3 计划（人：审范围、砍扩权；模型：列出文件、步骤、验证方式；通过标准：计划不超出任务卡范围）；4 实现（人：盯范围、随时叫停；模型：最小改动、沿用既有约定；通过标准：单次 diff 可读完）；5 自测评审（人：看 diff、跑关键路径；模型：跑测试、修失败、解释改动；通过标准：构建与测试全绿）；6 合并（人：写提交信息、合并、观察；模型：无（或生成发布说明）；通过标准：主干可构建、可回滚）。底部强调「通过标准」是这张表最重要的一列。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="920" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">六步闭环与分工</text>
+  <text x="48" y="86" font-size="16" fill="#475569">需求 → 规格 → 计划 → 小步实现 → 自测与评审 → 合并；蓝色是人，绿色是模型，橙色是通过标准</text>
+
+  <rect x="48" y="116" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#2563EB">1 需求</text>
+  <text x="68" y="188" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>写清背景、用户、成功指标</text>
+  <text x="68" y="222" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>追问歧义、列出假设</text>
+  <text x="68" y="256" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>能一句话说清「为谁解决什么」</text>
+
+  <rect x="568" y="116" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="588" y="152" font-size="22" font-weight="700" fill="#2563EB">2 规格</text>
+  <text x="588" y="188" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>定义行为、错误、边界、非目标</text>
+  <text x="588" y="222" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>补边界用例、指出矛盾</text>
+  <text x="588" y="256" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>每条行为都可判定</text>
+
+  <rect x="48" y="326" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="362" font-size="22" font-weight="700" fill="#2563EB">3 计划</text>
+  <text x="68" y="398" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>审范围、砍扩权</text>
+  <text x="68" y="432" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>列出文件、步骤、验证方式</text>
+  <text x="68" y="466" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>计划不超出任务卡范围</text>
+
+  <rect x="568" y="326" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="588" y="362" font-size="22" font-weight="700" fill="#2563EB">4 实现</text>
+  <text x="588" y="398" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>盯范围、随时叫停</text>
+  <text x="588" y="432" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>最小改动、沿用既有约定</text>
+  <text x="588" y="466" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>单次 diff 可读完</text>
+
+  <rect x="48" y="536" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="572" font-size="22" font-weight="700" fill="#2563EB">5 自测评审</text>
+  <text x="68" y="608" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>看 diff、跑关键路径</text>
+  <text x="68" y="642" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>跑测试、修失败、解释改动</text>
+  <text x="68" y="676" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>构建与测试全绿</text>
+
+  <rect x="568" y="536" width="504" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="588" y="572" font-size="22" font-weight="700" fill="#2563EB">6 合并</text>
+  <text x="588" y="608" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">人：</tspan>写提交信息、合并、观察</text>
+  <text x="588" y="642" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">模型：</tspan>无（或生成发布说明）</text>
+  <text x="588" y="676" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">通过标准：</tspan>主干可构建、可回滚</text>
+
+  <rect x="48" y="750" width="1024" height="140" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="68" y="790" font-size="22" font-weight="700" fill="#EA580C">最重要的一列：通过标准</text>
+  <text x="68" y="828" font-size="16" fill="#475569">没有标准的步骤会自然退化成「看起来差不多」。</text>
+  <text x="68" y="860" font-size="16" fill="#475569">而 Vibe coding 的所有事故几乎都发生在「差不多」的地方。</text>
+</svg>
+
