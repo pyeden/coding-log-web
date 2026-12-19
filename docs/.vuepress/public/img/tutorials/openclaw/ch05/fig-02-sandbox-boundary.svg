@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="沙箱与执行边界：Agent 发起 exec 后，同一个命令在 Gateway 主机、沙箱容器、配对 node 三个位置的影响面完全不同。Gateway 主机在无沙箱或 elevated 逃出沙箱时按 Gateway 进程权限执行；沙箱容器用 non-main 或 all 模式，涉及文件投影、依赖准备与 workspaceAccess 的 none、ro、rw；配对 node 的审批请求带 canonical systemRunPlan，包含 command、cwd、session 上下文。沙箱由 agents.defaults.sandbox.mode 的 off、non-main、all 控制，operator role 要求 sandbox required 时覆盖 Agent 配置，不能用 elevated 或 host 覆盖绕过，沙箱起不来就失败关闭。审批防篡改在审查前记录每个解析出的命令段可执行文件，启动前复核；受保护可执行文件用真实路径身份，可写可执行文件加内容哈希；脚本和解释器绑定本地文件操作数，批准后变化拒绝执行；批准后 Gateway 转发存储的计划，修改 command、cwd、agentId、sessionKey 会被丢弃，env 变更判为不匹配。沙箱用隔离换性能，容器启动、文件投影、依赖准备都有成本，更适合高风险或不信任的会话。">
+  <title>沙箱与执行边界：同一个 exec，影响面完全不同</title>
+  <desc>按原文「机制拆解」展开：顶部从 Agent 发起 exec 分出 Gateway 主机、沙箱容器、配对 node 三个执行位置；中间是 Sandbox 配置落点与 operator role 的 required 硬约束；底部是审批防篡改的审查前记录、启动前复核、真实路径身份、内容哈希、本地文件操作数绑定与 canonical systemRunPlan，以及用隔离换性能的取舍。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="980" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">沙箱与执行边界：同一个 exec，影响面完全不同</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」：执行位置、workspaceAccess、审批绑定与沙箱成本</text>
+
+  <rect x="48" y="130" width="250" height="164" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="162" font-size="16" font-weight="700" fill="#2563EB">Agent 发起 exec</text>
+  <text x="72" y="192" font-size="16" fill="#475569">同一份命令</text>
+  <text x="72" y="218" font-size="16" fill="#475569">影响面取决于</text>
+  <text x="72" y="244" font-size="16" fill="#475569">在哪里跑</text>
+  <line x1="298" y1="212" x2="330" y2="212" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="328,204 344,212 328,220" fill="#2563EB"/>
+
+  <rect x="340" y="130" width="228" height="164" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="364" y="162" font-size="16" font-weight="700" fill="#EA580C">Gateway 主机</text>
+  <text x="364" y="192" font-size="16" fill="#475569">无沙箱（off）</text>
+  <text x="364" y="218" font-size="16" fill="#475569">或 elevated 逃出沙箱</text>
+  <text x="364" y="244" font-size="16" fill="#475569">按 Gateway 进程权限</text>
+  <text x="364" y="270" font-size="16" fill="#475569">执行</text>
+
+  <rect x="586" y="130" width="228" height="164" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="610" y="162" font-size="16" font-weight="700" fill="#059669">沙箱容器</text>
+  <text x="610" y="192" font-size="16" fill="#475569">non-main / all</text>
+  <text x="610" y="218" font-size="16" fill="#475569">文件投影、依赖准备</text>
+  <text x="610" y="244" font-size="16" fill="#475569">workspaceAccess</text>
+  <text x="610" y="270" font-size="16" fill="#475569">none / ro / rw</text>
+
+  <rect x="832" y="130" width="228" height="164" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="856" y="162" font-size="16" font-weight="700" fill="#2563EB">配对 node</text>
+  <text x="856" y="192" font-size="16" fill="#475569">node 审批请求带</text>
+  <text x="856" y="218" font-size="16" fill="#475569">canonical</text>
+  <text x="856" y="244" font-size="16" fill="#475569">systemRunPlan</text>
+  <text x="856" y="270" font-size="16" fill="#475569">含 command/cwd/session</text>
+
+  <text x="48" y="338" font-size="22" font-weight="700" fill="#2563EB">① 沙箱配置落点与 operator role 硬约束</text>
+
+  <rect x="48" y="354" width="500" height="204" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="384" font-size="16" font-weight="700" fill="#2563EB">agents.defaults.sandbox</text>
+  <text x="72" y="414" font-size="16" fill="#475569">mode：off 不沙箱</text>
+  <text x="72" y="442" font-size="16" fill="#475569">non-main：只沙箱非 main 会话</text>
+  <text x="72" y="470" font-size="16" fill="#475569">all：全部沙箱</text>
+  <text x="72" y="498" font-size="16" fill="#475569">workspaceAccess：none / ro / rw</text>
+  <text x="72" y="526" font-size="16" fill="#475569">决定沙箱能看到哪些文件</text>
+
+  <rect x="572" y="354" width="500" height="204" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="596" y="384" font-size="16" font-weight="700" fill="#EA580C">operator role 的硬约束</text>
+  <text x="596" y="414" font-size="16" fill="#475569">要求 sandbox:&quot;required&quot; 时</text>
+  <text x="596" y="442" font-size="16" fill="#475569">覆盖 Agent 配置</text>
+  <text x="596" y="470" font-size="16" fill="#475569">不能用 elevated 或 host 覆盖绕过</text>
+  <text x="596" y="498" font-size="16" fill="#475569">沙箱起不来就失败关闭</text>
+  <text x="596" y="526" font-size="16" fill="#C2410C">不是建议，是失败关闭的边界</text>
+
+  <text x="48" y="604" font-size="22" font-weight="700" fill="#2563EB">② 审批防篡改：批准前后都绑定</text>
+
+  <rect x="48" y="620" width="240" height="190" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="650" font-size="16" font-weight="700" fill="#2563EB">审查前记录</text>
+  <text x="72" y="680" font-size="16" fill="#475569">绑定每个解析出的</text>
+  <text x="72" y="706" font-size="16" fill="#475569">命令段可执行文件</text>
+  <text x="72" y="732" font-size="16" fill="#475569">受保护可执行文件用</text>
+  <text x="72" y="758" font-size="16" fill="#475569">真实路径身份</text>
+  <text x="72" y="784" font-size="16" fill="#475569">启动前复核</text>
+
+  <rect x="309" y="620" width="240" height="190" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="333" y="650" font-size="16" font-weight="700" fill="#059669">启动前复核</text>
+  <text x="333" y="680" font-size="16" fill="#475569">可写可执行文件</text>
+  <text x="333" y="706" font-size="16" fill="#475569">加内容哈希</text>
+  <text x="333" y="732" font-size="16" fill="#475569">脚本 / 解释器绑定</text>
+  <text x="333" y="758" font-size="16" fill="#475569">本地文件操作数</text>
+  <text x="333" y="784" font-size="16" fill="#475569">批准后变化就拒绝执行</text>
+
+  <rect x="570" y="620" width="240" height="190" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="594" y="650" font-size="16" font-weight="700" fill="#EA580C">node canonical 计划</text>
+  <text x="594" y="680" font-size="16" fill="#475569">审批带 systemRunPlan</text>
+  <text x="594" y="706" font-size="16" fill="#475569">command / cwd / session</text>
+  <text x="594" y="732" font-size="16" fill="#475569">批准后转发存储的计划</text>
+  <text x="594" y="758" font-size="16" fill="#475569">调用方改字段被丢弃</text>
+  <text x="594" y="784" font-size="16" fill="#475569">env 变更判为不匹配</text>
+
+  <rect x="831" y="620" width="240" height="190" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="855" y="650" font-size="16" font-weight="700" fill="#2563EB">审查与执行</text>
+  <text x="855" y="680" font-size="16" fill="#475569">审查前记录</text>
+  <text x="855" y="706" font-size="16" fill="#475569">启动前复核</text>
+  <text x="855" y="732" font-size="16" fill="#475569">批准后转发存储计划</text>
+  <text x="855" y="758" font-size="16" fill="#475569">environment 变更</text>
+  <text x="855" y="784" font-size="16" fill="#475569">判为不匹配</text>
+
+  <text x="48" y="850" font-size="22" font-weight="700" fill="#2563EB">③ 代价与调试</text>
+  <rect x="48" y="866" width="1024" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="898" font-size="16" font-weight="700" fill="#2563EB">沙箱用隔离换性能：容器启动、文件投影、依赖准备都有成本</text>
+  <text x="72" y="926" font-size="16" fill="#475569">更适合高风险或不信任的会话；调试用 openclaw sandbox explain 与 exec-policy show</text>
+</svg>
