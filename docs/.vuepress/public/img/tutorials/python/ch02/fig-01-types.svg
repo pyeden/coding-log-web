@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 928" width="1120" height="928" role="img" aria-label="变量与动态类型、数字与字符串类型全景：变量是对象的引用，类型属于对象；数字分为 int、float、complex 与 bool，字符串是不可变序列并支持切片与常用方法，底部说明真值判断与 and/or 短路运算。">
+  <title>变量与动态类型、数字与字符串类型全景</title>
+  <desc>按原文「变量与动态类型」「数字」「字符串」绘制。蓝色卡片：Python 变量是对象的引用，不是装值的盒子；赋值只改变引用指向，类型属于对象而非变量，x = 42 时 type(x) 得到 &lt;class 'int'&gt;，x = "四十二" 时 type(x) 得到 &lt;class 'str'&gt;；a = [1, 2, 3]，b = a 是同一个列表对象的两个名字，b.append(4) 后 print(a) 得到 [1, 2, 3, 4]；is 判断是不是同一个对象且只应用于 None、True、False 这类单例，== 判断值是否相等；真值判断中 0、0.0、空字符串、空列表、空字典、set()、None、False 都为假。绿色卡片：int 是任意精度整数，float 是 IEEE-754 双精度，complex 表示复数，bool 是 int 的子类且 True == 1；除法 / 永远得到 float，整除用 //，取余 %，幂 **；浮点数存在二进制表示误差，金额计算用 decimal.Decimal 或整数分。橙色卡片：字符串是不可变序列，支持索引、切片 s[start:stop:step]（左闭右开，省略边界表示到头，负索引从末尾算）；strip、replace、split 都返回新字符串；示例包括 s.strip()、s.strip().lower()、s.strip()[0:6]、s.strip()[::-1]、"a,b,c".split(",")、"-".join(["2026", "10", "27"]) 与 "py" in "python"，并给出 startswith / endswith。底部灰框：and、or 是短路运算符且返回操作数本身，name = user_input or "匿名" 可作为默认值写法；链式比较 0 &lt;= x &lt; 100 只求值一次中间项，可通过 __bool__ 或 __len__ 自定义真假判断。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="928" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">变量、类型与数字/字符串全景</text>
+  <text x="48" y="88" font-size="16" fill="#475569">变量是对象的引用，类型属于对象；数字与字符串各有自己的边界</text>
+
+  <rect x="48" y="116" width="1024" height="216" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="72" cy="150" r="18" fill="#2563EB"/>
+  <text x="72" y="156" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="104" y="150" font-size="20" font-weight="700" fill="#2563EB">变量与动态类型：变量是对象的引用</text>
+  <text x="80" y="182" font-size="16" fill="#475569">Python 变量是对象的引用，不是装值的盒子；赋值只改变引用指向，类型属于对象</text>
+  <text x="80" y="210" font-size="16" fill="#475569">x = 42 → type(x) 得到 &lt;class 'int'&gt;；x = "四十二" → type(x) 得到 &lt;class 'str'&gt;</text>
+  <text x="80" y="238" font-size="16" fill="#475569">a = [1, 2, 3]；b = a 是同一个列表对象的两个名字；b.append(4) 后 print(a) 得到 [1, 2, 3, 4]</text>
+  <text x="80" y="266" font-size="16" fill="#475569">需要判断「是不是同一个对象」用 is，判断「值是否相等」用 ==；is 只应用于 None、True、False 这类单例</text>
+  <text x="80" y="294" font-size="16" fill="#475569">真值判断：0、0.0、""、[]、{}、set()、None、False 都为假，其余对象默认为真</text>
+
+  <rect x="48" y="352" width="1024" height="156" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="72" cy="386" r="18" fill="#059669"/>
+  <text x="72" y="392" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="104" y="386" font-size="20" font-weight="700" fill="#059669">数字：int / float / complex 与 bool</text>
+  <text x="80" y="418" font-size="16" fill="#475569">int 是任意精度整数，float 是 IEEE-754 双精度，complex 表示复数；bool 是 int 的子类，True == 1</text>
+  <text x="80" y="446" font-size="16" fill="#475569">除法 / 永远得到 float，整除用 //，取余 %，幂 **</text>
+  <text x="80" y="474" font-size="16" fill="#C2410C">浮点数存在二进制表示误差，金额计算用 decimal.Decimal 或整数分</text>
+
+  <rect x="48" y="528" width="1024" height="220" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="72" cy="562" r="18" fill="#EA580C"/>
+  <text x="72" y="568" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="104" y="562" font-size="20" font-weight="700" fill="#EA580C">字符串：不可变序列、切片与常用方法</text>
+  <text x="80" y="594" font-size="16" fill="#475569">字符串是不可变序列，支持索引、切片 s[start:stop:step]：左闭右开，省略边界表示到头，负索引从末尾算</text>
+  <text x="80" y="622" font-size="16" fill="#475569">s = "  Python 学习笔记  "；s.strip() 去掉两端空白；s.strip().lower() 得到 python 学习笔记</text>
+  <text x="80" y="650" font-size="16" fill="#475569">s.strip()[0:6] 得到 Python；s.strip()[::-1] 得到 记笔习学 nohtyP；所有「修改」都返回新对象</text>
+  <text x="80" y="678" font-size="16" fill="#475569">"a,b,c".split(",") 得到 ['a', 'b', 'c']；"-".join(["2026", "10", "27"]) 得到 2026-10-27</text>
+  <text x="80" y="706" font-size="16" fill="#475569">"py" in "python" 得到 True；startswith / endswith 判断前后缀比切片比较更清晰</text>
+
+  <rect x="48" y="768" width="1024" height="144" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="802" font-size="18" font-weight="700" fill="#0F172A">真值与短路：and、or 返回操作数本身</text>
+  <text x="72" y="832" font-size="16" fill="#475569">and、or 是短路运算符且返回操作数本身：name = user_input or "匿名" 可作为默认值写法</text>
+  <text x="72" y="860" font-size="16" fill="#475569">链式比较 0 &lt;= x &lt; 100 只求值一次中间项；可通过 __bool__ 或 __len__ 自定义真假判断</text>
+</svg>

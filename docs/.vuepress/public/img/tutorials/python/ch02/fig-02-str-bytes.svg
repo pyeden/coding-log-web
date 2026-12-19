@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" width="1120" height="830" role="img" aria-label="str 与 bytes 的转换边界与编码：左侧 str 是 Unicode 码点序列，右侧 bytes 是 0 到 255 的字节序列，中间用 encode 和 decode 显式转换，底部提醒 UnicodeDecodeError 与 encoding=utf-8。">
+  <title>str 与 bytes 的转换边界与编码</title>
+  <desc>按原文「bytes 与 str」绘制。左侧蓝色卡片：str 是 Unicode 码点序列，是不可变序列，支持索引、切片与大量方法，strip、replace、split 返回新对象，多行文本用三引号并保留换行与缩进。右侧绿色卡片：bytes 是 0–255 的字节序列，网络与文件二进制读写产生 bytes，两者不能隐式拼接，需显式编解码 encode / decode。中间橙色卡片：str 到 bytes 用 encode("utf-8")，bytes 到 str 用 .decode("utf-8")；示例 "中文".encode("utf-8") 得到 b'\xe4\xb8\xad\xe6\x96\x87'；编码不匹配会抛 UnicodeDecodeError，处理外部数据时要指定 encoding="utf-8"。底部灰框：str 是 Unicode 码点序列，bytes 是 0–255 的字节序列；"中文".encode("utf-8") 得到 b'\xe4\xb8\xad\xe6\x96\x87'，反向用 .decode("utf-8")；处理外部数据时要指定 encoding="utf-8"，不要依赖系统默认。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="830" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">str 与 bytes：转换边界与编码</text>
+  <text x="48" y="88" font-size="16" fill="#475569">str 是 Unicode 码点序列，bytes 是 0–255 的字节序列；两者不能隐式拼接</text>
+
+  <rect x="48" y="116" width="500" height="220" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="20" font-weight="700" fill="#2563EB">str：Unicode 码点序列</text>
+  <text x="80" y="186" font-size="16" fill="#475569">str 是 Unicode 码点序列</text>
+  <text x="80" y="214" font-size="16" fill="#475569">不可变序列，支持索引、切片与大量方法</text>
+  <text x="80" y="242" font-size="16" fill="#475569">strip / replace / split 返回新对象</text>
+  <text x="80" y="270" font-size="16" fill="#475569">多行文本用三引号，保留换行与缩进</text>
+
+  <rect x="572" y="116" width="500" height="220" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="20" font-weight="700" fill="#059669">bytes：0–255 的字节序列</text>
+  <text x="604" y="186" font-size="16" fill="#475569">bytes 是 0–255 的字节序列</text>
+  <text x="604" y="214" font-size="16" fill="#475569">网络与文件二进制读写产生 bytes</text>
+  <text x="604" y="242" font-size="16" fill="#475569">两者不能隐式拼接</text>
+  <text x="604" y="270" font-size="16" fill="#475569">需显式编解码：encode / decode</text>
+
+  <rect x="48" y="360" width="1024" height="264" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="398" font-size="20" font-weight="700" fill="#EA580C">转换边界：显式 encode / decode</text>
+
+  <rect x="80" y="420" width="288" height="108" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="224" y="454" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">str：Unicode 码点序列</text>
+  <text x="224" y="486" font-size="16" fill="#475569" text-anchor="middle">"中文"</text>
+
+  <rect x="560" y="420" width="380" height="108" rx="10" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="750" y="454" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">bytes：0–255 的字节序列</text>
+  <text x="750" y="486" font-size="16" fill="#475569" text-anchor="middle">b'\xe4\xb8\xad\xe6\x96\x87'</text>
+
+  <line x1="376" y1="462" x2="540" y2="462" stroke="#EA580C" stroke-width="3"/>
+  <polygon points="556,462 538,452 538,472" fill="#EA580C"/>
+  <text x="460" y="440" font-size="16" fill="#C2410C" text-anchor="middle">encode("utf-8")</text>
+  <text x="460" y="504" font-size="16" fill="#475569" text-anchor="middle">显式编码</text>
+
+  <text x="80" y="562" font-size="16" fill="#475569">反向用 .decode("utf-8") 回到 str；两者不能隐式拼接</text>
+  <text x="80" y="594" font-size="16" fill="#C2410C">编码不匹配会抛 UnicodeDecodeError；处理外部数据时要指定 encoding="utf-8"</text>
+
+  <rect x="48" y="644" width="1024" height="170" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="682" font-size="18" font-weight="700" fill="#0F172A">编码与错误处理：外部数据永远显式指定 encoding="utf-8"</text>
+  <text x="72" y="714" font-size="16" fill="#475569">str 是 Unicode 码点序列，bytes 是 0–255 的字节序列</text>
+  <text x="72" y="744" font-size="16" fill="#475569">"中文".encode("utf-8") 得到 b'\xe4\xb8\xad\xe6\x96\x87'；反向用 .decode("utf-8")</text>
+  <text x="72" y="774" font-size="16" fill="#475569">处理外部数据时要指定 encoding="utf-8"，不要依赖系统默认</text>
+</svg>
