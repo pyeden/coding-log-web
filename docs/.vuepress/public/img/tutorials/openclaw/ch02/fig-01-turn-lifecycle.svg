@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1290" width="1120" height="1290" role="img" aria-label="一次 turn 的完整时间线：七个阶段自上而下排列，依次是受理 agent RPC 返回 runId 与 acceptedAt、命令层 agentCommand、内嵌运行时 runEmbeddedAgent、事件桥接 subscribeEmbeddedAgentSession 三条流、会话与工作区准备、prompt 组装、工具执行与回复整形；底部列出 agent.wait 等待超时、Agent runtime 执行预算、模型 idle timeout、provider HTTP 超时以及重试预算。">
+  <title>一次 turn 的完整生命周期：七个阶段与四条时间线</title>
+  <desc>按原文机制拆解与超时重试展开：受理只返回 runId 与 acceptedAt；命令层做策略与装配；内嵌运行时用 per-session 与全局队列串行化并执行超时；事件桥接输出 tool、assistant、lifecycle 三条流；运行前准备工作区、skills 快照与 transcript writer claim；prompt 组装把稳定内容放前、易变内容放后；工具执行按 schema 校验并做回复整形。底部比较四个容易混淆的时间与重试预算。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1290" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">一次 turn 的完整生命周期：七个阶段与四条时间线</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」与「超时与重试」展开：每个阶段标出真正的输出与边界</text>
+  <line x1="92" y1="150" x2="92" y2="989" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="136" y="112" width="912" height="122" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="92" cy="173" r="20" fill="#2563EB"/>
+  <text x="92" y="179" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="160" y="146" font-size="20" font-weight="700" fill="#1D4ED8">第一阶段 · 受理（agent RPC）</text>
+  <text x="160" y="172" font-size="16" fill="#334155">客户端调用 agent RPC：校验参数、解析会话（sessionKey 或 sessionId）、持久化会话元数据</text>
+  <text x="160" y="196" font-size="16" fill="#334155">立刻返回 { runId, acceptedAt }：只表示「已受理」，不表示模型已经开始，更不表示任务完成</text>
+  <text x="160" y="220" font-size="16" fill="#334155">agent.wait 是另一个入口，用来等待某个 runId 的终态</text>
+  <rect x="136" y="248" width="912" height="122" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="92" cy="309" r="20" fill="#2563EB"/>
+  <text x="92" y="315" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="160" y="282" font-size="20" font-weight="700" fill="#1D4ED8">第二阶段 · 命令层（agentCommand）</text>
+  <text x="160" y="308" font-size="16" fill="#334155">agentCommand：解析模型与 thinking/verbose/trace 默认值，加载 skills 快照</text>
+  <text x="160" y="332" font-size="16" fill="#334155">调用 runEmbeddedAgent；若内嵌循环没发出 lifecycle 的 end/error，补一个兜底事件</text>
+  <text x="160" y="356" font-size="16" fill="#334155">这一层是「策略与装配」，不直接跑模型</text>
+  <rect x="136" y="384" width="912" height="122" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="92" cy="445" r="20" fill="#059669"/>
+  <text x="92" y="451" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="160" y="418" font-size="20" font-weight="700" fill="#047857">第三阶段 · 内嵌运行时（runEmbeddedAgent）</text>
+  <text x="160" y="444" font-size="16" fill="#334155">per-session 与全局队列串行化运行；解析模型与认证 profile；构建 OpenClaw 会话</text>
+  <text x="160" y="468" font-size="16" fill="#334155">订阅运行时事件；把 assistant/tool 增量转成事件；执行运行超时并在到期时中止</text>
+  <text x="160" y="492" font-size="16" fill="#334155">返回 payload 与 usage 元数据；Codex app-server 的 turn/completed 由原生 Codex 负责</text>
+  <rect x="136" y="520" width="912" height="122" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="92" cy="581" r="20" fill="#059669"/>
+  <text x="92" y="587" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="160" y="554" font-size="20" font-weight="700" fill="#047857">第四阶段 · 事件桥接（subscribeEmbeddedAgentSession）</text>
+  <text x="160" y="580" font-size="16" fill="#334155">subscribeEmbeddedAgentSession 把运行时事件映射到 agent 流</text>
+  <text x="160" y="604" font-size="16" fill="#334155">工具事件 → stream:"tool"；assistant 增量 → stream:"assistant"；生命周期 → stream:"lifecycle"</text>
+  <text x="160" y="628" font-size="16" fill="#334155">phase：start / finishing / end / error；客户端看到三条流，不是模型原始 SSE</text>
+  <rect x="136" y="656" width="912" height="122" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="92" cy="717" r="20" fill="#059669"/>
+  <text x="92" y="723" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="160" y="690" font-size="20" font-weight="700" fill="#047857">第五阶段 · 会话与工作区准备</text>
+  <text x="160" y="716" font-size="16" fill="#334155">解析并创建工作区；沙箱运行可能把工作区重定向到 sandbox 根目录</text>
+  <text x="160" y="740" font-size="16" fill="#334155">加载或复用 skills 快照并注入环境与提示；解析 bootstrap/context 并注入系统提示</text>
+  <text x="160" y="764" font-size="16" fill="#334155">开始流式输出前准备 transcript 目标与 writer claim；重写/compaction/截断都过事务内校验</text>
+  <rect x="136" y="792" width="912" height="122" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="92" cy="853" r="20" fill="#2563EB"/>
+  <text x="92" y="859" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="160" y="826" font-size="20" font-weight="700" fill="#1D4ED8">第六阶段 · prompt 组装</text>
+  <text x="160" y="852" font-size="16" fill="#334155">系统提示 = 基础提示 + skills 提示 + bootstrap 上下文 + 本轮覆盖项</text>
+  <text x="160" y="876" font-size="16" fill="#334155">历史消息、工具结果、附件和运行时上下文一起进入模型请求；受上下文上限与 compaction reserve 约束</text>
+  <text x="160" y="900" font-size="16" fill="#334155">原则：运行前可确定的稳定内容放前面，易变的每轮内容放后面，以利于前缀缓存</text>
+  <rect x="136" y="928" width="912" height="122" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="92" cy="989" r="20" fill="#EA580C"/>
+  <text x="92" y="995" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="160" y="962" font-size="20" font-weight="700" fill="#C2410C">第七阶段 · 工具执行与回复整形</text>
+  <text x="160" y="988" font-size="16" fill="#334155">工具参数按 schema 校验；执行发出 start/update/end 事件；结果记录和发送前做大小与图片载荷清洗</text>
+  <text x="160" y="1012" font-size="16" fill="#334155">payload = assistant 文本 + 可选 reasoning + 工具摘要 + 错误文本；消息类工具发送被跟踪以防重复</text>
+  <text x="160" y="1036" font-size="16" fill="#334155">过滤精确的 NO_REPLY，移除重复的消息工具结果；无答案时做一次不重复执行工具的 finalization pass</text>
+  <rect x="48" y="1072" width="1024" height="174" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="1104" font-size="18" font-weight="700" fill="#334155">四个容易混淆的时间与重试预算（原文「超时与重试」）</text>
+  <text x="68" y="1134" font-size="16" fill="#334155">等待超时：agent.wait 默认 30 秒，只等结果不停止底层运行；执行预算：runtime 默认 172800 秒（48 小时），到期才 abort</text>
+  <text x="68" y="1158" font-size="16" fill="#334155">空闲超时：模型 idle timeout 云端 120 秒 / 自托管 300 秒；provider HTTP 超时由 models.providers.&lt;id&gt;.timeoutSeconds 控制</text>
+  <text x="68" y="1182" font-size="16" fill="#334155">重试按请求：限流最多 10 次总尝试；其他瞬时故障在 90 秒窗口内最多 8 次重试</text>
+  <text x="68" y="1206" font-size="16" fill="#334155">退避从约 1 秒开始指数增长并加抖动；已完成的有副作用步骤不会因为重试被重放</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" width="1120" height="830" role="img" aria-label="事件与状态：左侧运行时事件经 subscribeEmbeddedAgentSession 映射为 stream:tool、stream:assistant、stream:lifecycle 三条流，lifecycle 的 phase 为 start、finishing、end、error；右侧 agent RPC 返回 runId 与 acceptedAt，agent.wait 等待 runId 终态但默认 30 秒只是等待超时，lifecycle 的 end 与 error 都当终态，断线后重新拉取历史对账；底部说明每个 run 独立序号、快照纠正、终态事件，以及增量用于展示、历史用于对账。">
+  <title>事件与状态：三条流、终态与对账</title>
+  <desc>按原文第四阶段事件桥接、设计取舍第二段与实践建议第四点展开：工具事件进入 stream:tool，assistant 增量进入 stream:assistant，生命周期进入 stream:lifecycle；客户端看到的不是模型原始 SSE。终态以 lifecycle 的 end 与 error 为准，agent.wait 默认 30 秒不会停止底层运行。顺序与去重依赖每个 run 独立序号、快照纠正与终态事件；相邻文本增量可以合并，但快照、内容块变化、reasoning、工具与终态事件必须保持边界。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="830" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">事件与状态：三条流、终态与对账</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「第四阶段：事件桥接」「设计取舍」与「实践建议」第四点展开</text>
+  <rect x="48" y="104" width="600" height="470" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="140" font-size="20" font-weight="700" fill="#1D4ED8">事件桥接：三条流</text>
+  <text x="68" y="166" font-size="16" fill="#475569">客户端看到的是三条流，不是模型的原始 SSE</text>
+  <rect x="72" y="184" width="160" height="58" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="152" y="218" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">运行时事件</text>
+  <line x1="232" y1="213" x2="260" y2="213" stroke="#475569" stroke-width="2"/>
+  <path d="M260 207 L270 213 L260 219 Z" fill="#475569"/>
+  <rect x="268" y="184" width="360" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="448" y="218" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">subscribeEmbeddedAgentSession</text>
+  <path d="M448 242 L448 256 L64 256 L64 419" fill="none" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="64" y1="295" x2="80" y2="295" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="64" y1="357" x2="80" y2="357" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="64" y1="419" x2="80" y2="419" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="80" y="270" width="548" height="50" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="100" y="301" font-size="16" fill="#047857">stream:"tool" → 工具事件</text>
+  <rect x="80" y="332" width="548" height="50" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="100" y="363" font-size="16" fill="#047857">stream:"assistant" → assistant 增量</text>
+  <rect x="80" y="394" width="548" height="50" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="100" y="425" font-size="16" fill="#C2410C">stream:"lifecycle" → phase: start / finishing / end / error</text>
+  <text x="68" y="478" font-size="16" fill="#475569">工具 → tool；assistant 增量 → assistant；生命周期 → lifecycle</text>
+  <text x="68" y="506" font-size="16" fill="#475569">lifecycle 的 phase：start / finishing / end / error</text>
+  <rect x="672" y="104" width="400" height="470" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="692" y="140" font-size="20" font-weight="700" fill="#047857">终态与对账</text>
+  <text x="692" y="166" font-size="16" fill="#475569">accepted 不是 done；end/error 都是终态</text>
+  <rect x="696" y="184" width="352" height="64" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="872" y="210" font-size="16" fill="#047857" text-anchor="middle">agent RPC 返回</text>
+  <text x="872" y="236" font-size="16" fill="#047857" text-anchor="middle">{ runId, acceptedAt }</text>
+  <line x1="872" y1="248" x2="872" y2="262" stroke="#475569" stroke-width="2"/>
+  <path d="M866 262 L872 272 L878 262 Z" fill="#475569"/>
+  <rect x="696" y="272" width="352" height="76" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="716" y="300" font-size="16" fill="#047857">agent.wait：等待 runId 终态</text>
+  <text x="716" y="326" font-size="16" fill="#334155">默认 30 秒只是等待超时，不停止运行</text>
+  <line x1="872" y1="348" x2="872" y2="362" stroke="#475569" stroke-width="2"/>
+  <path d="M866 362 L872 372 L878 362 Z" fill="#475569"/>
+  <rect x="696" y="372" width="352" height="58" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="716" y="406" font-size="16" fill="#C2410C">lifecycle：end / error 都当终态</text>
+  <line x1="872" y1="430" x2="872" y2="444" stroke="#475569" stroke-width="2"/>
+  <path d="M866 444 L872 454 L878 444 Z" fill="#475569"/>
+  <rect x="696" y="454" width="352" height="58" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="716" y="488" font-size="16" fill="#334155">断线后重新拉取历史对账</text>
+  <text x="692" y="538" font-size="16" fill="#475569">等待超时后可再次 wait 同一个 runId</text>
+  <rect x="48" y="594" width="1024" height="204" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="628" font-size="20" font-weight="700" fill="#334155">顺序与去重：增量用于展示，历史用于对账</text>
+  <circle cx="74" cy="662" r="4" fill="#2563EB"/>
+  <text x="88" y="668" font-size="16" fill="#334155">每个 run 独立序号 ｜ 快照纠正 ｜ 终态事件</text>
+  <circle cx="74" cy="694" r="4" fill="#2563EB"/>
+  <text x="88" y="700" font-size="16" fill="#334155">可合并：相邻文本增量</text>
+  <circle cx="74" cy="726" r="4" fill="#2563EB"/>
+  <text x="88" y="732" font-size="16" fill="#334155">必须保持边界：快照、内容块变化、reasoning、工具、终态</text>
+  <circle cx="606" cy="662" r="4" fill="#059669"/>
+  <text x="620" y="668" font-size="16" fill="#334155">增量用于展示，历史用于对账；增量不是唯一事实来源</text>
+  <circle cx="606" cy="694" r="4" fill="#059669"/>
+  <text x="620" y="700" font-size="16" fill="#334155">lifecycle 的 end 与 error 都当终态</text>
+  <circle cx="606" cy="726" r="4" fill="#059669"/>
+  <text x="620" y="732" font-size="16" fill="#334155">排障先分清：排队 / 准备 / 模型 / 工具</text>
+  <text x="68" y="770" font-size="16" fill="#475569">流式输出换来了体验，但带来顺序与去重问题；正确做法是「增量用于展示，历史用于对账」。</text>
+</svg>
