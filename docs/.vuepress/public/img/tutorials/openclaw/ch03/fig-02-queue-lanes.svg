@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="队列与车道：会话已有 active run 时，新消息由 /queue 决定为 steer、followup、collect 或 interrupt；默认参数 500ms debounce、cap 20、drop summarize；队列是 lane-aware FIFO，每个 session:key 一条车道保证同一会话串行，之后进入全局 main 车道，并发由 agents.defaults.maxConcurrent 控制；前台任务对普通任务有最多 15 秒优先级领先，对后台任务最多 30 秒，超过后不能无限插队。">
+  <title>队列与车道：四种队列模式、session 车道与全局 main 车道</title>
+  <desc>按原文「机制拆解」的四种队列模式与默认参数段展开：steer 注入当前运行并在工具边界处理，followup 等当前运行结束再开新 turn，collect 在 debounce 窗口内合并兼容消息，interrupt 中止当前运行再执行最新消息且不通过重启恢复续跑；队列是 lane-aware FIFO，每个 session:key 一条车道，然后进入全局 main 车道，并发由 agents.defaults.maxConcurrent 控制；前台任务对普通任务有 15 秒、对后台任务有 30 秒的优先级领先，避免饿死旧任务。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="980" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">队列与车道：四种队列模式、session 车道与全局 main 车道</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」：当会话已有 active run 时，新消息的行为由 /queue 决定</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#1D4ED8">① 会话已有 active run 时，/queue 的四种模式</text>
+
+  <rect x="48" y="140" width="244" height="280" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="172" font-size="19" font-weight="700" fill="#1D4ED8">steer（默认）</text>
+  <text x="68" y="200" font-size="16" fill="#334155">注入当前运行，包括工具</text>
+  <text x="68" y="224" font-size="16" fill="#334155">执行期间；正在跑的工具</text>
+  <text x="68" y="248" font-size="16" fill="#334155">会完成；顺序执行的后续</text>
+  <text x="68" y="272" font-size="16" fill="#334155">工具若还没开始，可被跳过</text>
+  <text x="68" y="296" font-size="16" fill="#334155">补一条合成的「已跳过」</text>
+  <text x="68" y="320" font-size="16" fill="#334155">结果；保证 transcript 里</text>
+  <text x="68" y="344" font-size="16" fill="#334155">工具调用与结果仍然配对</text>
+  <text x="68" y="368" font-size="16" fill="#334155">并行批次不会被跳过，等</text>
+  <text x="68" y="392" font-size="16" fill="#334155">批次结束后再检查 steer</text>
+
+  <rect x="308" y="140" width="244" height="280" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="328" y="172" font-size="19" font-weight="700" fill="#047857">followup</text>
+  <text x="328" y="200" font-size="16" fill="#334155">不打断当前运行</text>
+  <text x="328" y="224" font-size="16" fill="#334155">等它结束后再开新 turn</text>
+
+  <rect x="568" y="140" width="244" height="280" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="588" y="172" font-size="19" font-weight="700" fill="#C2410C">collect</text>
+  <text x="588" y="200" font-size="16" fill="#334155">同样不打断，但在</text>
+  <text x="588" y="224" font-size="16" fill="#334155">debounce 窗口内把兼容</text>
+  <text x="588" y="248" font-size="16" fill="#334155">的消息合并成一个</text>
+  <text x="588" y="272" font-size="16" fill="#334155">followup turn</text>
+  <text x="588" y="304" font-size="16" fill="#475569">只合并路由、授权、执行</text>
+  <text x="588" y="328" font-size="16" fill="#475569">设置兼容的消息</text>
+
+  <rect x="828" y="140" width="244" height="280" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="848" y="172" font-size="19" font-weight="700" fill="#334155">interrupt</text>
+  <text x="848" y="200" font-size="16" fill="#334155">中止当前运行，再执行</text>
+  <text x="848" y="224" font-size="16" fill="#334155">最新消息；被中止的 turn</text>
+  <text x="848" y="248" font-size="16" fill="#334155">不会通过重启恢复续跑</text>
+
+  <text x="48" y="462" font-size="20" font-weight="700" fill="#1D4ED8">② 车道：lane-aware FIFO（每个 session:&lt;key&gt; 一条车道）</text>
+
+  <rect x="48" y="480" width="480" height="116" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="510" font-size="18" font-weight="700" fill="#1D4ED8">Session A · session:&lt;key&gt;</text>
+  <rect x="72" y="524" width="432" height="54" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="80" y="532" width="196" height="38" rx="6" fill="#2563EB"/>
+  <text x="178" y="557" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">Run 1 执行中</text>
+  <rect x="288" y="532" width="208" height="38" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="392" y="557" font-size="16" fill="#C2410C" text-anchor="middle">Run 2 排队</text>
+
+  <rect x="572" y="480" width="500" height="116" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="596" y="510" font-size="18" font-weight="700" fill="#047857">Session B · session:&lt;key&gt;</text>
+  <rect x="596" y="524" width="452" height="54" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="604" y="532" width="220" height="38" rx="6" fill="#059669"/>
+  <text x="714" y="557" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">Run 3 执行中</text>
+
+  <rect x="48" y="612" width="1024" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="644" font-size="19" font-weight="700" fill="#334155">全局 main 车道</text>
+  <text x="72" y="674" font-size="16" fill="#334155">之后进入全局 main 车道，并发由 agents.defaults.maxConcurrent 控制</text>
+  <text x="72" y="700" font-size="16" fill="#475569">同一会话串行；不同会话可以并行，避免一个长任务堵住所有人</text>
+
+  <text x="48" y="762" font-size="20" font-weight="700" fill="#1D4ED8">③ 公平性与默认参数</text>
+  <rect x="48" y="778" width="500" height="152" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="810" font-size="20" font-weight="700" fill="#C2410C">前台任务的优先级领先</text>
+  <text x="72" y="840" font-size="16" fill="#334155">对普通任务最多 15 秒优先级领先</text>
+  <text x="72" y="864" font-size="16" fill="#334155">对后台任务最多 30 秒优先级领先</text>
+  <text x="72" y="888" font-size="16" fill="#334155">超过后新来的前台消息不能无限插队</text>
+  <text x="72" y="912" font-size="16" fill="#334155">避免饿死旧任务</text>
+
+  <rect x="572" y="778" width="500" height="152" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="596" y="810" font-size="20" font-weight="700" fill="#1D4ED8">默认参数与队列约定</text>
+  <text x="596" y="840" font-size="16" fill="#334155">500ms debounce</text>
+  <text x="596" y="864" font-size="16" fill="#334155">cap: 20</text>
+  <text x="596" y="888" font-size="16" fill="#334155">drop: 「summarize」</text>
+  <text x="596" y="912" font-size="16" fill="#334155">队列是 lane-aware FIFO</text>
+</svg>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="会话模型：入站消息按来源决定默认会话（私聊默认共享同一个 main 会话、群聊按群隔离、房间/频道按房间隔离、cron 每次运行新建会话、webhook 按 hook 隔离）；session.dmScope 提供 per-peer、per-channel-peer、per-account-channel-peer 三种私聊隔离粒度，多用户部署应至少用 per-channel-peer；session.identityLinks 把同一个人在不同渠道的身份映射到一个 canonical peer；多 Agent 场景下 agentId 决定哪个大脑、accountId 决定哪个渠道账号、binding 决定消息路由到哪个 Agent。">
+  <title>会话模型：消息落到哪个会话，与渠道和账号是什么关系</title>
+  <desc>按原文「机制拆解」的 sessionKey 路由段展开：私聊默认共享 main 会话，群聊按群隔离，房间和频道按房间隔离，cron 每次运行新建会话，webhook 按 hook 隔离；dmScope 可改成 per-peer、per-channel-peer 或 per-account-channel-peer；identityLinks 合并跨渠道身份；agentId、accountId、binding 决定多 Agent 路由。底部回到原文导语：sessionKey 做路由，车道做串行化，writer claim 做写入隔离，SQLite 和重启恢复兜住持久性。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">会话模型：消息落到哪个会话，与渠道和账号是什么关系</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · sessionKey 路由」：先由来源决定默认会话，再由配置细化隔离粒度</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#1D4ED8">① 来源决定默认会话</text>
+  <rect x="48" y="140" width="192" height="72" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="144" y="168" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">私聊</text>
+  <text x="144" y="194" font-size="16" fill="#334155" text-anchor="middle">默认共享 main 会话</text>
+
+  <rect x="256" y="140" width="192" height="72" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="352" y="168" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">群聊</text>
+  <text x="352" y="194" font-size="16" fill="#334155" text-anchor="middle">默认按群隔离</text>
+
+  <rect x="464" y="140" width="192" height="72" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="560" y="168" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">房间 / 频道</text>
+  <text x="560" y="194" font-size="16" fill="#334155" text-anchor="middle">按房间隔离</text>
+
+  <rect x="672" y="140" width="192" height="72" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="768" y="168" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">cron</text>
+  <text x="768" y="194" font-size="16" fill="#334155" text-anchor="middle">每次运行新建会话</text>
+
+  <rect x="880" y="140" width="192" height="72" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="976" y="168" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">webhook</text>
+  <text x="976" y="194" font-size="16" fill="#334155" text-anchor="middle">按 hook 隔离</text>
+
+  <text x="48" y="252" font-size="20" font-weight="700" fill="#1D4ED8">② session.dmScope 细化私聊隔离</text>
+  <rect x="48" y="268" width="328" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="212" y="306" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">per-peer</text>
+  <rect x="384" y="268" width="328" height="72" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+  <text x="548" y="296" font-size="17" font-weight="700" fill="#C2410C" text-anchor="middle">per-channel-peer</text>
+  <text x="548" y="322" font-size="16" fill="#C2410C" text-anchor="middle">多用户部署至少</text>
+  <rect x="720" y="268" width="328" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="884" y="306" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">per-account-channel-peer</text>
+  <text x="48" y="364" font-size="16" fill="#C2410C">否则 Alice 的私聊会进入 Bob 也能看到的同一上下文</text>
+
+  <rect x="48" y="392" width="500" height="152" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="428" font-size="20" font-weight="700" fill="#047857">③ 身份合并：session.identityLinks</text>
+  <text x="72" y="462" font-size="16" fill="#334155">把同一个人在不同渠道的身份</text>
+  <text x="72" y="488" font-size="16" fill="#334155">映射到一个 canonical peer</text>
+  <text x="72" y="516" font-size="16" fill="#475569">多用户、多渠道场景下使用</text>
+
+  <rect x="572" y="392" width="500" height="152" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="596" y="428" font-size="20" font-weight="700" fill="#1D4ED8">④ 多 Agent 场景的路由三要素</text>
+  <text x="596" y="462" font-size="16" fill="#334155">agentId 决定「哪个大脑」</text>
+  <text x="596" y="488" font-size="16" fill="#334155">accountId 决定「哪个渠道账号」</text>
+  <text x="596" y="514" font-size="16" fill="#334155">binding 决定消息路由到哪个 Agent</text>
+
+  <text x="48" y="588" font-size="20" font-weight="700" fill="#1D4ED8">⑤ 本章的总解法（原文导语）</text>
+  <rect x="48" y="604" width="244" height="76" rx="8" fill="#2563EB"/>
+  <text x="170" y="636" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">sessionKey</text>
+  <text x="170" y="662" font-size="16" fill="#EFF6FF" text-anchor="middle">做路由</text>
+  <rect x="308" y="604" width="244" height="76" rx="8" fill="#059669"/>
+  <text x="430" y="636" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">车道</text>
+  <text x="430" y="662" font-size="16" fill="#ECFDF5" text-anchor="middle">做串行化</text>
+  <rect x="568" y="604" width="244" height="76" rx="8" fill="#EA580C"/>
+  <text x="690" y="636" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">writer claim</text>
+  <text x="690" y="662" font-size="16" fill="#FFF7ED" text-anchor="middle">做写入隔离</text>
+  <rect x="828" y="604" width="244" height="76" rx="8" fill="#475569"/>
+  <text x="950" y="636" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">SQLite 和重启恢复</text>
+  <text x="950" y="662" font-size="16" fill="#F8FAFC" text-anchor="middle">兜住持久性</text>
+</svg>

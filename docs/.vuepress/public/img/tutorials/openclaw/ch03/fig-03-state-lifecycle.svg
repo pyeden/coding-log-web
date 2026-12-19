@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1030" width="1120" height="1030" role="img" aria-label="状态存放与恢复：运行时会话行与 transcript 默认在 ~/.openclaw/agents/agentId/agent/openclaw-agent.sqlite，归档 transcript 在 ~/.openclaw/agents/agentId/sessions/；会话行用 sessionStartedAt、lastInteractionAt、updatedAt 分别服务 daily reset、idle reset、列表和清理；writer claim 用 activeWriterRunId 与 expectedWriterRunId 校验，SQLite 写入队列按 Agent 排序，Gateway 状态目录锁防止另一个 Gateway 或 openclaw agent --local 同时拥有同一状态目录；Gateway 重启后 main-session turn 自动恢复，恢复预算默认三次，子 Agent 交给父级决定，cron 按计划重跑，Gateway 终端 PTY 不恢复，被 interrupt 中止的 turn 不会通过重启恢复续跑。">
+  <title>状态存放与恢复：SQLite、三个时间戳、writer claim 与重启恢复范围</title>
+  <desc>按原文「机制拆解」的 writer claim 与状态恢复段展开：会话行与 transcript 默认存放在 SQLite，归档 transcript 在 sessions 目录；sessionStartedAt 用于 daily reset，lastInteractionAt 用于 idle reset，updatedAt 用于列表和清理；开始流式输出前记录持久 activeWriterRunId，每次 transcript 追加或重写都带 expectedWriterRunId 并由同步提交事务校验；SQLite 写入队列按 Agent 排序，Gateway 状态目录锁防止并发占用；Gateway 重启时被中断的 main-session turn 会被重新派发，保留已记录的工具调用与结果，恢复预算默认三次；子 Agent、cron、Gateway 终端 PTY 与被 interrupt 中止的 turn 走不同处理。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1030" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">状态存放与恢复：SQLite、三个时间戳、writer claim 与重启范围</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · writer claim / 状态与恢复」：状态放在哪里、谁能写、重启后谁恢复</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#1D4ED8">① 状态存放位置</text>
+  <rect x="48" y="140" width="500" height="112" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="170" font-size="18" font-weight="700" fill="#1D4ED8">运行时会话行与 transcript（默认）</text>
+  <text x="72" y="200" font-size="16" fill="#334155">~/.openclaw/agents/&lt;agentId&gt;/agent/</text>
+  <text x="72" y="226" font-size="16" fill="#334155">openclaw-agent.sqlite</text>
+
+  <rect x="572" y="140" width="500" height="112" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="596" y="170" font-size="18" font-weight="700" fill="#047857">归档 transcript</text>
+  <text x="596" y="200" font-size="16" fill="#334155">~/.openclaw/agents/&lt;agentId&gt;/sessions/</text>
+  <text x="596" y="226" font-size="16" fill="#475569">与会话行和运行时 transcript 分开存放</text>
+
+  <text x="48" y="294" font-size="20" font-weight="700" fill="#1D4ED8">② 会话行的三个时间戳</text>
+  <rect x="48" y="310" width="328" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="212" y="342" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">sessionStartedAt</text>
+  <text x="212" y="372" font-size="16" fill="#475569" text-anchor="middle">daily reset 看第一个</text>
+
+  <rect x="384" y="310" width="328" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="548" y="342" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">lastInteractionAt</text>
+  <text x="548" y="372" font-size="16" fill="#475569" text-anchor="middle">idle reset 看第二个</text>
+
+  <rect x="720" y="310" width="328" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="884" y="342" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">updatedAt</text>
+  <text x="884" y="372" font-size="16" fill="#475569" text-anchor="middle">列表和清理看第三个</text>
+
+  <text x="48" y="444" font-size="20" font-weight="700" fill="#1D4ED8">③ 写入隔离：writer claim 与存储互斥</text>
+  <rect x="48" y="460" width="500" height="196" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="492" font-size="19" font-weight="700" fill="#C2410C">writer claim</text>
+  <text x="72" y="524" font-size="16" fill="#334155">开始流式输出前记录持久的 activeWriterRunId</text>
+  <text x="72" y="550" font-size="16" fill="#334155">每次 transcript 追加或重写都带上</text>
+  <text x="72" y="576" font-size="16" fill="#334155">expectedWriterRunId；同步提交事务会校验</text>
+  <text x="72" y="602" font-size="16" fill="#334155">它是否仍匹配当前 claim；被取代的旧运行</text>
+  <text x="72" y="628" font-size="16" fill="#334155">无法把过期数据写进 transcript</text>
+
+  <rect x="572" y="460" width="500" height="196" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="596" y="492" font-size="19" font-weight="700" fill="#334155">SQLite 写入队列与状态目录锁</text>
+  <text x="596" y="524" font-size="16" fill="#334155">SQLite 写入队列按 Agent 排序</text>
+  <text x="596" y="550" font-size="16" fill="#334155">Gateway 状态目录锁则防止另一个</text>
+  <text x="596" y="576" font-size="16" fill="#334155">Gateway 或 openclaw agent --local</text>
+  <text x="596" y="602" font-size="16" fill="#334155">同时拥有同一状态目录</text>
+
+  <text x="48" y="696" font-size="20" font-weight="700" fill="#1D4ED8">④ Gateway 重启后的恢复与不恢复范围</text>
+  <rect x="48" y="712" width="1024" height="272" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <rect x="72" y="730" width="470" height="236" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="92" y="762" font-size="18" font-weight="700" fill="#047857">恢复：被中断的 main-session turn</text>
+  <text x="92" y="792" font-size="16" fill="#334155">Gateway 重启时，被中断的</text>
+  <text x="92" y="818" font-size="16" fill="#334155">main-session turn 会在启动几秒后被重新派发</text>
+  <text x="92" y="846" font-size="16" fill="#334155">恢复会保留已记录的工具调用与结果</text>
+  <text x="92" y="872" font-size="16" fill="#334155">复用原用户消息，并给会话发一条系统消息</text>
+  <text x="92" y="898" font-size="16" fill="#334155">「上次被重启打断，请从现有 transcript 继续」</text>
+  <text x="92" y="928" font-size="16" fill="#334155">恢复预算默认三次；真正的后端 turn 开始后刷新</text>
+
+  <rect x="572" y="730" width="476" height="236" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="592" y="762" font-size="18" font-weight="700" fill="#C2410C">其他范围的恢复策略</text>
+  <text x="592" y="792" font-size="16" fill="#334155">子 Agent：不会被自动重启</text>
+  <text x="592" y="818" font-size="16" fill="#334155">中断结果交给父级决定</text>
+  <text x="592" y="846" font-size="16" fill="#334155">cron：由调度器按计划重跑</text>
+  <text x="592" y="872" font-size="16" fill="#334155">Gateway 终端 PTY：不恢复</text>
+  <text x="592" y="900" font-size="16" fill="#334155">被 interrupt 中止的 turn：</text>
+  <text x="592" y="928" font-size="16" fill="#334155">不会通过重启恢复续跑</text>
+</svg>
