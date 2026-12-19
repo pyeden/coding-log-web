@@ -76,7 +76,7 @@
 75,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/07.异常、日志与调试.md,/pages/a62f0e5cba2f26b1/,异常、日志与调试,0,1117,已上线,pm,dbc7297,2026-12-20-tutorial-python-ch07-dbc7297,2026-12-20,3新图(try执行路径/异常层级异常组/logging与调试)+教程骨架; 原文8节逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/c2a5802951673617/ 200
 76,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/08.标准库与数据处理.md,/pages/c2a5802951673617/,标准库与数据处理,0,1139,已上线,pm,4adf68e,2026-12-20-tutorial-python-ch08-4adf68e,2026-12-20,3新图(pathlib与时间/正则与迭代工具/命令行与持久化)+教程骨架; 原文8节逐字保留; ui PASS改fig-01(b74eecc); QA首轮FAIL(details第3题尖括号被解析)退回coder转义4adf68e后复验PASS; 线上200/5details/3SVG 200
 77,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/09.类型注解与测试工程化.md,/pages/f9903de912164c18/,类型注解与测试工程化,0,1146,已上线,pm,bfa3111,2026-12-20-tutorial-python-ch09-bfa3111,2026-12-20,3新图(类型注解/检查格式化链路/pytest与CI)+教程骨架; 原文8节逐字保留; details正文非空无裸尖括号; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/1c6788ef26cc31e6/ 200
-78,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/10.并发、异步与性能.md,/pages/1c6788ef26cc31e6/,并发、异步与性能,0,1087,待改造,,,,,
+78,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/10.并发、异步与性能.md,/pages/1c6788ef26cc31e6/,并发、异步与性能,0,1087,开发中,coder,,,,
 79,P2,编程/01.Python学习笔记,docs/09.编程/01.Python学习笔记/11.官方文档导航与学习路线.md,/pages/fac2a0cbe84106ee/,官方文档导航与学习路线,0,1121,待改造,,,,,
 80,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/01.环境与工具链.md,/pages/28d435d49d42d9d4/,环境与工具链,0,1092,待改造,,,,,
 81,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/02.语言基础与类型系统.md,/pages/389942c143fd661b/,语言基础与类型系统,0,1215,待改造,,,,,
