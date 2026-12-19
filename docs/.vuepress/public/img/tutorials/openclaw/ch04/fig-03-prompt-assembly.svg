@@ -35,10 +35,10 @@
 
   <text x="48" y="492" font-size="20" font-weight="700" fill="#2563EB">③ 内部缓存边界：稳定在上，易变在下</text>
 
-  <rect x="48" y="512" width="1024" height="112" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="72" y="544" font-size="18" font-weight="700" fill="#2563EB">缓存边界之上：稳定的长内容</text>
-  <text x="72" y="574" font-size="16" fill="#475569">Project Context、静态记忆召回指令</text>
-  <text x="72" y="602" font-size="16" fill="#475569">让支持前缀缓存的后端可以复用稳定前缀</text>
+  <rect x="48" y="512" width="1024" height="100" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="540" font-size="18" font-weight="700" fill="#2563EB">缓存边界之上：稳定的长内容</text>
+  <text x="72" y="570" font-size="16" fill="#475569">Project Context、静态记忆召回指令</text>
+  <text x="72" y="598" font-size="16" fill="#475569">让支持前缀缓存的后端可以复用稳定前缀</text>
 
   <line x1="48" y1="642" x2="1072" y2="642" stroke="#EA580C" stroke-width="2" stroke-dasharray="8 6"/>
   <text x="1072" y="634" font-size="16" fill="#C2410C" text-anchor="end">内部缓存边界</text>
