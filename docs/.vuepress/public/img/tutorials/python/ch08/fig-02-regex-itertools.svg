@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="图 2 正则匹配流程与容器 / 迭代工具：re.compile 预编译 r&quot;(?P&lt;date&gt;\d{4}-\d{2}-\d{2})\s+(?P&lt;level&gt;INFO|ERROR)&quot;，pattern.finditer(text) 返回匹配对象（可拿到位置），for m in pattern.finditer(text) 打印 m.group(&quot;date&quot;) 与 m.group(&quot;level&quot;)，findall 返回字符串或元组，命名分组提高可读性，原始字符串避免转义混乱，少用嵌套量词 (a+)+ 避免灾难性回溯；collections 的 Counter、defaultdict、deque、namedtuple，itertools 的 chain、islice、groupby（需先按 key 排序）、product，functools 的 lru_cache 与 partial；原文示例输出 Counter(words).most_common(2) 为 [('py', 2), ('go', 1)]，groups 为 {2: ['py', 'go', 'py'], 4: ['rust']}，islice(chain(range(3), range(10, 13)), 4) 为 [0, 1, 2, 10]，fib(50) 使用 lru_cache。">
+  <title>图 2 正则匹配流程与容器 / 迭代工具</title>
+  <desc>按原文「正则」「容器与迭代工具」绘制：顶部左卡是 re.compile、命名分组、finditer 与 findall 的说明，右卡是 collections、itertools、functools 的用途清单；中间流程卡展示两行日志经过 re.compile、finditer 到 Match 对象并取出 date 与 level；底部代码卡给出原文 Counter、defaultdict、islice、chain、lru_cache 示例的效果。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#2563EB">正则匹配流程与容器 / 迭代工具</text>
+  <text x="48" y="88" font-size="16" fill="#475569">re 预编译与命名分组抽取日志；collections / itertools / functools 处理容器与迭代</text>
+
+  <rect x="48" y="112" width="512" height="300" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="148" font-size="22" font-weight="700" fill="#2563EB">re：结构化文本抽取</text>
+  <text x="76" y="182" font-size="16" fill="#475569" class="code">pattern = re.compile(</text>
+  <text x="76" y="210" font-size="16" fill="#475569" class="code">  r&quot;(?P&lt;date&gt;\d{4}-\d{2}-\d{2})</text>
+  <text x="76" y="238" font-size="16" fill="#475569" class="code">    \s+(?P&lt;level&gt;INFO|ERROR)&quot;)</text>
+  <text x="76" y="266" font-size="16" fill="#475569" class="code">for m in pattern.finditer(text):</text>
+  <text x="76" y="294" font-size="16" fill="#475569" class="code">    print(m.group(&quot;date&quot;), m.group(&quot;level&quot;))</text>
+  <text x="76" y="326" font-size="16" fill="#475569">findall 返回字符串或元组；finditer 返回匹配对象</text>
+  <text x="76" y="354" font-size="16" fill="#475569">finditer 可拿到位置；命名分组提高可读性</text>
+  <text x="76" y="382" font-size="16" fill="#C2410C">原始字符串避免转义混乱；少用嵌套量词 (a+)+</text>
+
+  <rect x="560" y="112" width="512" height="300" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="588" y="148" font-size="22" font-weight="700" fill="#059669">collections / itertools</text>
+  <text x="588" y="180" font-size="16" fill="#475569">Counter：计数，most_common(2)</text>
+  <text x="588" y="207" font-size="16" fill="#475569" class="code">→ [('py', 2), ('go', 1)]</text>
+  <text x="588" y="234" font-size="16" fill="#475569">defaultdict：缺省值 · deque：双端队列</text>
+  <text x="588" y="261" font-size="16" fill="#475569">namedtuple · chain 串联 · islice 切片</text>
+  <text x="588" y="288" font-size="16" fill="#475569">groupby 分组（需先按 key 排序）</text>
+  <text x="588" y="315" font-size="16" fill="#475569">product 笛卡尔积</text>
+  <text x="588" y="342" font-size="16" fill="#475569">functools：lru_cache 记忆化</text>
+  <text x="588" y="369" font-size="16" fill="#475569">partial 固定部分参数</text>
+
+  <rect x="48" y="434" width="1024" height="200" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="470" font-size="22" font-weight="700" fill="#2563EB">正则匹配流程：两行日志 → 命名分组</text>
+
+  <rect x="72" y="494" width="190" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="88" y="526" font-size="16" font-weight="700" fill="#2563EB">text（两行日志）</text>
+  <text x="88" y="554" font-size="16" fill="#475569" class="code">2026-10-27 INFO</text>
+  <text x="88" y="578" font-size="16" fill="#475569" class="code">2026-10-28 ERROR</text>
+  <line x1="262" y1="540" x2="288" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="292" y="494" width="210" height="92" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="308" y="526" font-size="16" font-weight="700" fill="#2563EB" class="code">re.compile(r&quot;...&quot;)</text>
+  <text x="308" y="554" font-size="16" fill="#475569">预编译常用模式</text>
+  <text x="308" y="578" font-size="16" fill="#475569">原始字符串避免转义</text>
+  <line x1="502" y1="540" x2="528" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="532" y="494" width="220" height="92" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="548" y="522" font-size="16" font-weight="700" fill="#059669" class="code">pattern.finditer</text>
+  <text x="548" y="548" font-size="16" fill="#475569" class="code">(text)</text>
+  <text x="548" y="574" font-size="16" fill="#475569">返回匹配对象</text>
+  <line x1="752" y1="540" x2="778" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="782" y="494" width="262" height="92" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="798" y="526" font-size="16" font-weight="700" fill="#EA580C">Match 对象</text>
+  <text x="798" y="554" font-size="16" fill="#475569" class="code">m.group(&quot;date&quot;)</text>
+  <text x="798" y="578" font-size="16" fill="#475569" class="code">m.group(&quot;level&quot;)</text>
+
+  <text x="72" y="614" font-size="16" fill="#475569">输出：2026-10-27 INFO / 2026-10-28 ERROR</text>
+
+  <rect x="48" y="654" width="1024" height="176" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="76" y="690" font-size="22" font-weight="700" fill="#059669">原文示例：Counter / defaultdict / islice / lru_cache</text>
+  <text x="76" y="720" font-size="16" fill="#475569" class="code">groups = defaultdict(list); groups[len(word)].append(word)</text>
+  <text x="76" y="748" font-size="16" fill="#475569" class="code">print(dict(groups))  # {2: ['py', 'go', 'py'], 4: ['rust']}</text>
+  <text x="76" y="776" font-size="16" fill="#475569" class="code">print(list(islice(chain(range(3), range(10, 13)), 4)))  # [0, 1, 2, 10]</text>
+  <text x="76" y="804" font-size="16" fill="#475569" class="code">@lru_cache(maxsize=None)  def fib(n: int) -&gt; int: ...  print(fib(50))</text>
+</svg>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 3 命令行参数与数据持久化：argparse 生成帮助、校验类型并返回命名空间，ArgumentParser(description=&quot;导入记录&quot;) 添加 --db 默认 :memory: 与 --limit type=int default=10，args = parser.parse_args([])；sqlite3 零配置单文件数据库，connect(args.db)、CREATE TABLE IF NOT EXISTS note、INSERT INTO note (body) VALUES (?)、SELECT id, body FROM note LIMIT ?，SQL 参数必须用占位符 ? 传递，禁止字符串拼接，避免注入，多线程默认禁止共享连接、按线程创建；csv.reader / DictReader 不要手写 split(&quot;,&quot;)，写 CSV 用 newline=&quot;&quot; 打开文件，否则 Windows 上会多出空行；json.dumps 默认 ensure_ascii=True，中文会变成 \uXXXX，对外输出时设为 False，json.loads 解析失败抛 JSONDecodeError；subprocess.run 传列表而不是字符串，避免 shell 注入，check=True 非零退出码抛 CalledProcessError，capture_output=True 收集输出，不要用 os.system。">
+  <title>图 3 命令行参数与数据持久化</title>
+  <desc>按原文「命令行与数据持久化」绘制：顶部左卡是 argparse 生成帮助、校验类型并返回命名空间，右卡是 sqlite3 的建表、插入、查询与占位符 ?；中间流程卡展示命令行参数到 argparse、args、sqlite3/csv/json、落盘的链路；底部左卡是 csv 与 JSON 的读写要点，右卡是 subprocess.run 与 os.system 的提醒。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#2563EB">命令行参数与数据持久化</text>
+  <text x="48" y="88" font-size="16" fill="#475569">argparse 校验参数，sqlite3 用占位符 ?，CSV 用 csv 模块，外部命令用 subprocess.run 传列表</text>
+
+  <rect x="48" y="112" width="512" height="270" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="146" font-size="22" font-weight="700" fill="#2563EB">argparse：帮助、类型校验与命名空间</text>
+  <text x="76" y="176" font-size="16" fill="#475569" class="code">parser = argparse.ArgumentParser(</text>
+  <text x="76" y="202" font-size="16" fill="#475569" class="code">    description=&quot;导入记录&quot;)</text>
+  <text x="76" y="228" font-size="16" fill="#475569" class="code">parser.add_argument(&quot;--db&quot;,</text>
+  <text x="76" y="254" font-size="16" fill="#475569" class="code">    default=&quot;:memory:&quot;)</text>
+  <text x="76" y="280" font-size="16" fill="#475569" class="code">parser.add_argument(&quot;--limit&quot;,</text>
+  <text x="76" y="306" font-size="16" fill="#475569" class="code">    type=int, default=10)</text>
+  <text x="76" y="332" font-size="16" fill="#475569" class="code">args = parser.parse_args([])</text>
+  <text x="76" y="358" font-size="16" fill="#475569">生成帮助、校验类型并返回命名空间</text>
+
+  <rect x="560" y="112" width="512" height="270" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="588" y="146" font-size="22" font-weight="700" fill="#EA580C">sqlite3：零配置单文件数据库</text>
+  <text x="588" y="176" font-size="16" fill="#475569" class="code">conn = sqlite3.connect(args.db)</text>
+  <text x="588" y="202" font-size="16" fill="#475569" class="code">CREATE TABLE IF NOT EXISTS note</text>
+  <text x="588" y="228" font-size="16" fill="#475569" class="code">INSERT INTO note (body) VALUES (?)</text>
+  <text x="588" y="254" font-size="16" fill="#475569" class="code">SELECT id, body FROM note LIMIT ?</text>
+  <text x="588" y="280" font-size="16" fill="#475569">SQL 参数必须用占位符 ? 传递</text>
+  <text x="588" y="306" font-size="16" fill="#475569">禁止字符串拼接，避免注入</text>
+  <text x="588" y="332" font-size="16" fill="#475569">多线程默认禁止共享连接</text>
+  <text x="588" y="358" font-size="16" fill="#475569">按线程创建连接</text>
+
+  <rect x="48" y="402" width="1024" height="200" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="438" font-size="22" font-weight="700" fill="#2563EB">从命令行参数到数据落盘</text>
+
+  <rect x="76" y="464" width="156" height="94" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="92" y="498" font-size="16" font-weight="700" fill="#2563EB">命令行参数</text>
+  <text x="92" y="530" font-size="16" fill="#475569">终端输入</text>
+  <line x1="232" y1="511" x2="248" y2="511" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="252" y="464" width="176" height="94" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="268" y="500" font-size="20" font-weight="700" fill="#2563EB" class="code">argparse</text>
+  <text x="268" y="530" font-size="16" fill="#475569">类型校验</text>
+  <line x1="428" y1="511" x2="444" y2="511" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="448" y="464" width="196" height="94" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="464" y="496" font-size="16" font-weight="700" fill="#059669">args（命名空间）</text>
+  <text x="464" y="524" font-size="16" fill="#475569" class="code">args.db</text>
+  <text x="464" y="548" font-size="16" fill="#475569" class="code">args.limit</text>
+  <line x1="644" y1="511" x2="660" y2="511" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="664" y="464" width="180" height="94" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="680" y="500" font-size="16" font-weight="700" fill="#EA580C">sqlite3 / csv</text>
+  <text x="680" y="530" font-size="16" fill="#475569" class="code">json</text>
+  <line x1="844" y1="511" x2="860" y2="511" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="864" y="464" width="180" height="94" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="880" y="500" font-size="16" font-weight="700" fill="#475569">落盘</text>
+  <text x="880" y="530" font-size="16" fill="#475569" class="code">:memory:</text>
+
+  <text x="76" y="586" font-size="16" fill="#475569">SQL 参数必须用占位符 ? 传递；CSV 用 csv.reader / DictReader</text>
+
+  <rect x="48" y="622" width="512" height="232" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="658" font-size="22" font-weight="700" fill="#2563EB">csv 与 JSON：读写要点</text>
+  <text x="76" y="692" font-size="16" fill="#475569">csv.reader / DictReader，不要手写 split(&quot;,&quot;)</text>
+  <text x="76" y="720" font-size="16" fill="#475569">写 CSV 用 newline=&quot;&quot; 打开文件</text>
+  <text x="76" y="748" font-size="16" fill="#475569">否则 Windows 上会多出空行</text>
+  <text x="76" y="776" font-size="16" fill="#475569">json.dumps 默认 ensure_ascii=True</text>
+  <text x="76" y="804" font-size="16" fill="#475569">中文会变成 \uXXXX，对外输出时设为 False</text>
+  <text x="76" y="832" font-size="16" fill="#475569">json.loads 解析失败抛 JSONDecodeError</text>
+
+  <rect x="560" y="622" width="512" height="232" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="588" y="658" font-size="22" font-weight="700" fill="#EA580C">subprocess 与持久化提醒</text>
+  <text x="588" y="692" font-size="16" fill="#475569">subprocess.run 传列表而不是字符串</text>
+  <text x="588" y="720" font-size="16" fill="#475569">避免 shell 注入</text>
+  <text x="588" y="748" font-size="16" fill="#475569">check=True：非零退出码</text>
+  <text x="588" y="776" font-size="16" fill="#475569">直接抛 CalledProcessError</text>
+  <text x="588" y="804" font-size="16" fill="#475569">capture_output=True 收集输出</text>
+  <text x="588" y="832" font-size="16" fill="#C2410C">不要用 os.system：无法可靠拿到输出与退出码</text>
+</svg>
