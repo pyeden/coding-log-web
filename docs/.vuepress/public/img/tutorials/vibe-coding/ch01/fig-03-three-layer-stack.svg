@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="组合搭配三层工具栈：第一层补全用 IDE 插件，默认开启，需要跨文件修改时升级；第二层编辑用 AI 编辑器或编辑器内对话，已明确目标文件与验收时进入，diff 超过单文件规模时拆分；第三层执行用终端 agent 或常驻 agent，需要跑命令、看输出、多步验证时进入，任务完成或触发高风险动作需人工确认。">
+  <title>组合搭配：三层工具栈</title>
+  <desc>按原文「组合搭配：三层工具栈」表格绘制。第一层：补全，工具形态 IDE 插件，进入条件 默认开启，退出条件 需要跨文件修改时升级。第二层：编辑，工具形态 AI 编辑器 / 编辑器内对话，进入条件 已明确目标文件与验收，退出条件 diff 超过单文件规模时拆分。第三层：执行，工具形态 终端 agent / 常驻 agent，进入条件 需要跑命令、看输出、多步验证，退出条件 任务完成或触发高风险动作需人工确认。图底部保留原文对该结构的判断。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">组合搭配：三层工具栈</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按「权限递进」搭三层，每层有明确的进入条件与退出条件（按原文表格）</text>
+
+  <rect x="96" y="112" width="976" height="150" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="96" y="112" width="220" height="150" rx="12" fill="#EFF6FF"/>
+  <text x="116" y="156" font-size="16" font-weight="700" fill="#2563EB">第一层</text>
+  <text x="116" y="196" font-size="26" font-weight="700" fill="#0F172A">补全</text>
+  <text x="340" y="156" font-size="16" font-weight="700" fill="#2563EB">工具形态</text>
+  <text x="436" y="156" font-size="16" fill="#475569">IDE 插件</text>
+  <text x="340" y="200" font-size="16" font-weight="700" fill="#059669">进入条件</text>
+  <text x="436" y="200" font-size="16" fill="#475569">默认开启</text>
+  <text x="340" y="244" font-size="16" font-weight="700" fill="#C2410C">退出条件</text>
+  <text x="436" y="244" font-size="16" fill="#475569">需要跨文件修改时升级</text>
+
+  <path d="M 126 266 V 293" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="142" y="287" font-size="16" fill="#475569">升级</text>
+
+  <rect x="96" y="298" width="976" height="150" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="96" y="298" width="220" height="150" rx="12" fill="#ECFDF5"/>
+  <text x="116" y="342" font-size="16" font-weight="700" fill="#059669">第二层</text>
+  <text x="116" y="382" font-size="26" font-weight="700" fill="#0F172A">编辑</text>
+  <text x="340" y="342" font-size="16" font-weight="700" fill="#2563EB">工具形态</text>
+  <text x="436" y="342" font-size="16" fill="#475569">AI 编辑器 / 编辑器内对话</text>
+  <text x="340" y="386" font-size="16" font-weight="700" fill="#059669">进入条件</text>
+  <text x="436" y="386" font-size="16" fill="#475569">已明确目标文件与验收</text>
+  <text x="340" y="430" font-size="16" font-weight="700" fill="#C2410C">退出条件</text>
+  <text x="436" y="430" font-size="16" fill="#475569">diff 超过单文件规模时拆分</text>
+
+  <path d="M 126 452 V 479" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="142" y="473" font-size="16" fill="#475569">升级</text>
+
+  <rect x="96" y="484" width="976" height="150" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <rect x="96" y="484" width="220" height="150" rx="12" fill="#FFF7ED"/>
+  <text x="116" y="528" font-size="16" font-weight="700" fill="#C2410C">第三层</text>
+  <text x="116" y="568" font-size="26" font-weight="700" fill="#0F172A">执行</text>
+  <text x="340" y="528" font-size="16" font-weight="700" fill="#2563EB">工具形态</text>
+  <text x="436" y="528" font-size="16" fill="#475569">终端 agent / 常驻 agent</text>
+  <text x="340" y="572" font-size="16" font-weight="700" fill="#059669">进入条件</text>
+  <text x="436" y="572" font-size="16" fill="#475569">需要跑命令、看输出、多步验证</text>
+  <text x="340" y="616" font-size="16" font-weight="700" fill="#C2410C">退出条件</text>
+  <text x="436" y="616" font-size="16" fill="#475569">任务完成或触发高风险动作需人工确认</text>
+
+  <rect x="48" y="660" width="1024" height="190" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="696" font-size="22" font-weight="700" fill="#2563EB">原文对这个结构的判断</text>
+  <text x="72" y="730" font-size="16" fill="#475569">· 好处是「默认低权限」：大部分日常改动停在第一、二层，只有真正需要执行与多轮验证时才进第三层。</text>
+  <text x="72" y="760" font-size="16" fill="#475569">· 三层之间需要共享同一份规则文件与同一套命令，否则会出现「补全按 A 风格写、agent 按 B 风格改」的撕裂。</text>
+  <text x="72" y="790" font-size="16" fill="#475569">· 工具不是越多越好：团队规模小于十人时两层足够；自动化需求（定时、跨系统、消息驱动）真实出现时，才引入常驻 agent。</text>
+  <text x="72" y="820" font-size="16" fill="#475569">· 成本可控：最高权限的额度留给排障与迁移这类高价值任务，而不是用来改文案。</text>
+</svg>

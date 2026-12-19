@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="六类工具的能力边界：GitHub Copilot、Cursor、Claude Code、OpenAI Codex CLI、Aider、OpenClaw 六类工具按交互形态、上下文来源、可执行动作、适合任务、主要风险五个维度对比。">
+  <title>六类工具的能力边界</title>
+  <desc>按原文「六类工具的能力边界」表格绘制。GitHub Copilot：IDE 内补全与对话；Cursor：AI 原生编辑器；Claude Code：终端里的 agent；OpenAI Codex CLI：终端里的 agent；Aider：终端配对编程；OpenClaw：常驻 agent 网关。每张卡片列出交互形态、上下文来源、可执行动作、适合任务与主要风险。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">六类工具的能力边界</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按「交互形态 / 上下文来源 / 可执行动作 / 适合任务 / 主要风险」对比（按原文表格）</text>
+
+  <rect x="48" y="112" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="150" font-size="22" font-weight="700" fill="#0F172A">GitHub Copilot</text>
+  <text x="68" y="180" font-size="16" fill="#2563EB">交互形态：IDE 内补全与对话</text>
+  <text x="68" y="212" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="172" y="212" font-size="16" fill="#475569">当前文件、打开的文件、仓库索引</text>
+  <text x="68" y="242" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="172" y="242" font-size="16" fill="#475569">建议代码、局部编辑</text>
+  <text x="68" y="272" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="172" y="272" font-size="16" fill="#475569">逐行编写、样板、测试骨架</text>
+  <text x="68" y="302" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="172" y="302" font-size="16" fill="#C2410C">片段脱离整体设计；跨文件重构弱</text>
+
+  <rect x="572" y="112" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="592" y="150" font-size="22" font-weight="700" fill="#0F172A">Cursor</text>
+  <text x="592" y="180" font-size="16" fill="#2563EB">交互形态：AI 原生编辑器</text>
+  <text x="592" y="212" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="696" y="212" font-size="16" fill="#475569">打开文件、代码库索引、显式 @ 引用</text>
+  <text x="592" y="242" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="696" y="242" font-size="16" fill="#475569">多文件编辑、终端命令（需确认）</text>
+  <text x="592" y="272" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="696" y="272" font-size="16" fill="#475569">中等规模功能开发、边写边改</text>
+  <text x="592" y="302" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="696" y="302" font-size="16" fill="#C2410C">索引过期导致改错位置；易产生大 diff</text>
+
+  <rect x="48" y="338" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="376" font-size="22" font-weight="700" fill="#0F172A">Claude Code</text>
+  <text x="68" y="406" font-size="16" fill="#2563EB">交互形态：终端里的 agent</text>
+  <text x="68" y="438" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="172" y="438" font-size="16" fill="#475569">仓库文件、命令输出、显式引用</text>
+  <text x="68" y="468" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="172" y="468" font-size="16" fill="#475569">读写文件、执行命令、跑测试</text>
+  <text x="68" y="498" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="172" y="498" font-size="16" fill="#475569">跨文件改造、排障、脚本化任务</text>
+  <text x="68" y="528" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="172" y="528" font-size="16" fill="#C2410C">命令副作用；长会话上下文漂移</text>
+
+  <rect x="572" y="338" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="592" y="376" font-size="22" font-weight="700" fill="#0F172A">OpenAI Codex CLI</text>
+  <text x="592" y="406" font-size="16" fill="#2563EB">交互形态：终端里的 agent</text>
+  <text x="592" y="438" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="696" y="438" font-size="16" fill="#475569">仓库文件、命令输出</text>
+  <text x="592" y="468" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="696" y="468" font-size="16" fill="#475569">读写文件、执行命令</text>
+  <text x="592" y="498" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="696" y="498" font-size="16" fill="#475569">本地任务委派、批量修改</text>
+  <text x="592" y="528" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="696" y="528" font-size="16" fill="#C2410C">与现有工具链集成需自行约束</text>
+
+  <rect x="48" y="564" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="602" font-size="22" font-weight="700" fill="#0F172A">Aider</text>
+  <text x="68" y="632" font-size="16" fill="#2563EB">交互形态：终端配对编程</text>
+  <text x="68" y="664" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="172" y="664" font-size="16" fill="#475569">显式加入的文件、git 仓库</text>
+  <text x="68" y="694" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="172" y="694" font-size="16" fill="#475569">编辑文件并自动提交</text>
+  <text x="68" y="724" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="172" y="724" font-size="16" fill="#475569">小步重构、按 git 历史推进</text>
+  <text x="68" y="754" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="172" y="754" font-size="16" fill="#C2410C">依赖人工控制文件集合；大仓库需精选</text>
+
+  <rect x="572" y="564" width="500" height="206" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="592" y="602" font-size="22" font-weight="700" fill="#0F172A">OpenClaw</text>
+  <text x="592" y="632" font-size="16" fill="#2563EB">交互形态：常驻 agent 网关</text>
+  <text x="592" y="664" font-size="16" font-weight="700" fill="#2563EB">上下文来源</text>
+  <text x="696" y="664" font-size="16" fill="#475569">工作区文件、技能、记忆、渠道消息</text>
+  <text x="592" y="694" font-size="16" font-weight="700" fill="#2563EB">可执行动作</text>
+  <text x="696" y="694" font-size="16" fill="#475569">工具调用、脚本、定时任务、多 agent</text>
+  <text x="592" y="724" font-size="16" font-weight="700" fill="#059669">适合任务</text>
+  <text x="696" y="724" font-size="16" fill="#475569">长期自动化、跨系统协作</text>
+  <text x="592" y="754" font-size="16" font-weight="700" fill="#C2410C">主要风险</text>
+  <text x="696" y="754" font-size="16" fill="#C2410C">权限面大；需要审批与沙箱策略</text>
+
+  <rect x="48" y="790" width="1024" height="72" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="820" font-size="16" fill="#475569">判别顺序：先问这次任务需要多少上下文，再问需要多大执行权，最后才看品牌与价格。</text>
+  <text x="72" y="846" font-size="16" fill="#475569">产品迭代很快，具体能力以官方文档为准，这里只描述形态层面的稳定差异。</text>
+</svg>

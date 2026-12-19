@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="选型决策树：任务需要跨 3 个以上文件或需要跑测试才能确认；否则看只是补几行写样板，选 IDE 补全或单文件内对话式修改；是则看是否需要反复执行命令看输出，选编辑器多文件编辑或终端 agent，终端 agent 再分 Aider 类、常驻 agent（OpenClaw 类）、一次性本地任务（Claude Code / Codex CLI 类）。">
+  <title>选型决策树</title>
+  <desc>按原文「选型决策树」绘制。根节点：任务需要跨 3 个以上文件，或需要跑测试才能确认？否：只是补几行 / 写样板？是 → IDE 补全（Copilot 类）；否 → 单文件内的对话式修改（编辑器内对话）。是：需要反复执行命令、看输出再决定？否 → 编辑器多文件编辑 + 显式引用相关文件；是 → 终端 agent，再按提交粒度与回滚、长期驻留与消息/定时/多系统、一次性本地任务分三支。图底部是两条隐含规则。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="48" font-size="26" font-weight="700" fill="#0F172A">选型决策树</text>
+  <text x="48" y="80" font-size="16" fill="#475569">从「任务需要跨 3 个以上文件，或需要跑测试才能确认？」开始，按原文决策树逐层判断</text>
+
+  <rect x="250" y="108" width="620" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="560" y="144" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">任务需要跨 3 个以上文件，</text>
+  <text x="560" y="176" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">或需要跑测试才能确认？</text>
+
+  <path d="M 560 200 V 232 H 248 V 260" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 560 232 H 820 V 260" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="236" y="254" text-anchor="end" font-size="18" font-weight="700" fill="#EA580C">否</text>
+  <text x="832" y="254" text-anchor="start" font-size="18" font-weight="700" fill="#059669">是</text>
+
+  <rect x="48" y="268" width="400" height="92" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="248" y="324" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">只是补几行 / 写样板？</text>
+
+  <rect x="568" y="268" width="504" height="92" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="820" y="324" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">需要反复执行命令、看输出再决定？</text>
+
+  <path d="M 248 360 V 396 H 158 V 426" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 248 396 H 410 V 426" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="150" y="420" text-anchor="end" font-size="16" font-weight="700" fill="#059669">是</text>
+  <text x="402" y="420" text-anchor="end" font-size="16" font-weight="700" fill="#EA580C">否</text>
+
+  <path d="M 820 360 V 396 H 690 V 426" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 820 396 H 952 V 426" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="682" y="420" text-anchor="end" font-size="16" font-weight="700" fill="#EA580C">否</text>
+  <text x="944" y="420" text-anchor="end" font-size="16" font-weight="700" fill="#059669">是</text>
+
+  <rect x="48" y="432" width="220" height="100" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="158" y="474" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">IDE 补全</text>
+  <text x="158" y="504" text-anchor="middle" font-size="16" fill="#059669">（Copilot 类）</text>
+
+  <rect x="288" y="432" width="244" height="100" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="410" y="474" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">单文件内的对话式修改</text>
+  <text x="410" y="504" text-anchor="middle" font-size="16" fill="#2563EB">（编辑器内对话）</text>
+
+  <rect x="568" y="432" width="244" height="100" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="690" y="474" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">编辑器多文件编辑</text>
+  <text x="690" y="504" text-anchor="middle" font-size="16" fill="#2563EB">+ 显式引用相关文件</text>
+
+  <rect x="832" y="432" width="240" height="100" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="952" y="490" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">终端 agent</text>
+
+  <path d="M 952 532 V 570 H 210" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 210 570 V 604" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 554 570 V 604" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 904 570 V 604" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="560" y="558" text-anchor="middle" font-size="16" fill="#475569">终端 agent 的三条分支</text>
+
+  <rect x="48" y="610" width="324" height="144" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="210" y="650" text-anchor="middle" font-size="16" fill="#475569">需要严格可控的</text>
+  <text x="210" y="678" text-anchor="middle" font-size="16" fill="#475569">提交粒度与回滚 →</text>
+  <text x="210" y="710" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Aider 类</text>
+
+  <rect x="392" y="610" width="324" height="144" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="554" y="644" text-anchor="middle" font-size="16" fill="#475569">需要长期驻留、</text>
+  <text x="554" y="672" text-anchor="middle" font-size="16" fill="#475569">接消息/定时/多系统 →</text>
+  <text x="554" y="702" text-anchor="middle" font-size="16" fill="#475569">常驻 agent</text>
+  <text x="554" y="730" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">（OpenClaw 类）</text>
+
+  <rect x="736" y="610" width="336" height="144" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="904" y="644" text-anchor="middle" font-size="16" fill="#475569">一次性本地任务 →</text>
+  <text x="904" y="672" text-anchor="middle" font-size="16" fill="#475569">终端 agent</text>
+  <text x="904" y="702" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">（Claude Code / Codex CLI 类）</text>
+
+  <rect x="48" y="786" width="1024" height="136" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="822" font-size="22" font-weight="700" fill="#059669">两条隐含规则</text>
+  <text x="72" y="856" font-size="16" fill="#475569">第一，能用低权限形态解决就不要升级：补全能搞定的不要开终端 agent。</text>
+  <text x="72" y="884" font-size="16" fill="#475569">第二，任务越靠近不可逆操作，越要选「默认不执行」的形态：涉及生产数据、部署、删除的，宁可多一步人工确认。</text>
+</svg>
