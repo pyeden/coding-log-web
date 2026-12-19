@@ -18,7 +18,7 @@
 17,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/16.第十六章_毕业设计.md,/pages/968eaf/,第十六章 毕业设计,4,5924,已上线,pm,124d570,2026-12-19-tutorial-hello-agent-ch16-124d570,2026-12-19,"3新图+4原书图本地化回插(lg-figure+scroll, alt/题注逐字); 4项小修正入版本说明; 2/2 python围栏过ast; ui PASS未改图; QA 6/6 PASS; 线上200/4本地图/5details/3SVG 200"
 18,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/00.导读.md,/pages/d99a3e1b29fe9955/,导读：为什么要读一个 Agent 框架的架构,0,1627,已上线,pm,4bd3caa,2026-12-20-tutorial-openclaw-ch00-4bd3caa,2026-12-20,"3新图(分层/turn路径/阅读地图)+教程骨架; 原文51行逐字保留, text分层图原样; ui PASS修fig-03压线; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/606f565f89b929f7/ 200"
 19,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/01.全景：以-Gateway-为中心的架构.md,/pages/606f565f89b929f7/,全景：以 Gateway 为中心的架构,1,2201,已图文,,,,,
-20,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/02.一次-Turn-的完整生命周期.md,/pages/6170d6bd2797276b/,一次 Turn 的完整生命周期,0,1734,待改造,,,,,
+20,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/02.一次-Turn-的完整生命周期.md,/pages/6170d6bd2797276b/,一次 Turn 的完整生命周期,0,1734,开发中,coder,,,,
 21,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/03.会话、队列与状态.md,/pages/990caa52a41217f2/,会话、队列与状态,0,1661,待改造,,,,,
 22,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/04.上下文工程与压缩.md,/pages/1ed03cd3128bf5b9/,上下文工程与压缩,0,1823,待改造,,,,,
 23,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/05.工具、沙箱与权限边界.md,/pages/cf67755e82f636f0/,工具、沙箱与权限边界,0,1688,待改造,,,,,
