@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="示例项目 jjyaoao-CodeReviewAgent 的目录结构与交付物构成：目录包含 README.md、requirements.txt、main.ipynb、.env.example、.gitignore、data/sample_code.py、outputs/review_report.md；右侧按入口、依赖、文档、配置、数据、输出、协作归类；底部是 main.ipynb 内的 CodeAnalysisTool、StyleCheckTool、ToolRegistry 与 SimpleAgent。">
+  <title>示例项目目录结构：jjyaoao-CodeReviewAgent</title>
+  <desc>左侧是 16.6 的目录树：jjyaoao-CodeReviewAgent 下有 README.md、requirements.txt、main.ipynb、.env.example、.gitignore、data/sample_code.py、outputs/review_report.md。右侧把这些文件按入口、依赖、文档、配置、数据、输出、协作归类，并标注命名格式 你的用户名-项目名称 与示例 jjyaoao-CodeReviewAgent。底部说明 main.ipynb 内的 CodeAnalysisTool 对应 code_analysis，StyleCheckTool 对应 style_check，ToolRegistry 注册工具后交给 SimpleAgent 生成审查报告。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">示例项目目录结构：jjyaoao-CodeReviewAgent</text>
+  <text x="48" y="86" font-size="16" fill="#475569">Co-creation-projects/jjyaoao-CodeReviewAgent/ 的交付物构成</text>
+
+  <!-- 左侧目录树 -->
+  <rect x="48" y="116" width="650" height="440" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="156" font-size="22" font-weight="700" fill="#1D4ED8">目录树（16.6）</text>
+  <text x="72" y="200" font-size="16" class="mono" font-weight="700" fill="#0F172A">jjyaoao-CodeReviewAgent/</text>
+  <text x="72" y="234" font-size="16" class="mono" fill="#334155">├── README.md              # 项目文档</text>
+  <text x="72" y="268" font-size="16" class="mono" fill="#334155">├── requirements.txt       # 依赖列表</text>
+  <text x="72" y="302" font-size="16" class="mono" fill="#334155">├── main.ipynb            # 主程序(含快速演示和完整功能)</text>
+  <text x="72" y="336" font-size="16" class="mono" fill="#334155">├── .env.example          # 环境变量示例</text>
+  <text x="72" y="370" font-size="16" class="mono" fill="#334155">├── .gitignore            # Git忽略规则</text>
+  <text x="72" y="404" font-size="16" class="mono" fill="#334155">├── data/</text>
+  <text x="72" y="438" font-size="16" class="mono" fill="#334155">│   └── sample_code.py    # 示例代码</text>
+  <text x="72" y="472" font-size="16" class="mono" fill="#334155">└── outputs/</text>
+  <text x="72" y="506" font-size="16" class="mono" fill="#334155">    └── review_report.md  # 示例报告</text>
+
+  <!-- 右侧交付物归类 -->
+  <rect x="722" y="116" width="350" height="440" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="746" y="156" font-size="22" font-weight="700" fill="#1D4ED8">交付物构成</text>
+  <rect x="746" y="180" width="8" height="8" rx="2" fill="#2563EB"/>
+  <text x="766" y="192" font-size="16" fill="#334155">入口：main.ipynb</text>
+  <rect x="746" y="216" width="8" height="8" rx="2" fill="#059669"/>
+  <text x="766" y="228" font-size="16" fill="#334155">依赖：requirements.txt</text>
+  <rect x="746" y="252" width="8" height="8" rx="2" fill="#EA580C"/>
+  <text x="766" y="264" font-size="16" fill="#334155">文档：README.md</text>
+  <rect x="746" y="288" width="8" height="8" rx="2" fill="#2563EB"/>
+  <text x="766" y="300" font-size="16" fill="#334155">配置：.env.example</text>
+  <text x="766" y="328" font-size="16" fill="#334155">.gitignore</text>
+  <rect x="746" y="352" width="8" height="8" rx="2" fill="#059669"/>
+  <text x="766" y="364" font-size="16" fill="#334155">数据：data/sample_code.py</text>
+  <rect x="746" y="388" width="8" height="8" rx="2" fill="#EA580C"/>
+  <text x="766" y="400" font-size="16" fill="#334155">输出：outputs/</text>
+  <text x="766" y="428" font-size="16" fill="#334155">review_report.md</text>
+  <rect x="746" y="452" width="8" height="8" rx="2" fill="#2563EB"/>
+  <text x="766" y="464" font-size="16" fill="#334155">协作：Pull Request</text>
+  <text x="746" y="506" font-size="16" fill="#C2410C">命名：你的用户名-项目名称</text>
+  <text x="746" y="536" font-size="16" fill="#C2410C">示例：jjyaoao-CodeReviewAgent</text>
+
+  <!-- 底部代码组件 -->
+  <rect x="48" y="582" width="1024" height="230" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="622" font-size="22" font-weight="700" fill="#0F172A">main.ipynb 内的代码组件（16.6）</text>
+
+  <rect x="72" y="640" width="230" height="120" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="90" y="674" font-size="16" font-weight="700" fill="#1D4ED8">CodeAnalysisTool</text>
+  <text x="90" y="706" font-size="16" fill="#334155">name: code_analysis</text>
+  <text x="90" y="736" font-size="16" fill="#334155">ast.parse 统计结构</text>
+
+  <rect x="318" y="640" width="230" height="120" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="336" y="674" font-size="16" font-weight="700" fill="#C2410C">StyleCheckTool</text>
+  <text x="336" y="706" font-size="16" fill="#334155">name: style_check</text>
+  <text x="336" y="736" font-size="16" fill="#334155">检查 PEP 8 风格</text>
+
+  <rect x="564" y="640" width="230" height="120" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="582" y="674" font-size="16" font-weight="700" fill="#047857">ToolRegistry</text>
+  <text x="582" y="706" font-size="16" fill="#334155">register_tool(...)</text>
+  <text x="582" y="736" font-size="16" fill="#334155">注册两个工具</text>
+
+  <rect x="810" y="640" width="230" height="120" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="828" y="674" font-size="16" font-weight="700" fill="#1D4ED8">SimpleAgent</text>
+  <text x="828" y="706" font-size="16" fill="#334155">tool_registry=...</text>
+  <text x="828" y="736" font-size="16" fill="#334155">生成审查报告</text>
+
+  <text x="72" y="792" font-size="16" fill="#475569">运行顺序：读取 data/sample_code.py → agent.run(...) → 写入 outputs/review_report.md</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="从 Fork 到 Review 的 Pull Request 流程：Fork 复制仓库到自己的账号，Clone 克隆并添加 upstream，Branch 创建 feature 分支，Commit 用 feat 类型提交，PR 推送并创建 Pull Request，Review 查看评论、修改代码、再次推送并回复 reviewer；底部列出 PR 标题格式和示例。">
+  <title>Pull Request 流程：从 Fork 到 Review</title>
+  <desc>六步流程分两行排列：第一行是 Fork、Clone、Branch，第二行是 Commit、PR、Review。Fork 在 GitHub 上把 datawhalechina/hello-agents 复制到你的用户名下；Clone 使用 git clone 与 git remote add upstream；Branch 使用 git checkout -b feature/你的项目名称；Commit 使用 git add . 与 git commit -m 的 feat 类型；PR 使用 git push origin 分支并在 GitHub 点 New pull request；Review 查看 reviewer 评论、修改代码、再次 push 并回复评论。底部给出 PR 标题格式 [毕业设计] 项目名称 - 简短描述 与示例。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwCh16Pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">Pull Request 流程：从 Fork 到 Review</text>
+  <text x="48" y="86" font-size="16" fill="#475569">按 16.5 的顺序操作：Fork → Clone → Branch → Commit → PR → Review</text>
+
+  <!-- 第一行 -->
+  <rect x="48" y="120" width="300" height="176" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="120" width="6" height="176" rx="3" fill="#2563EB"/>
+  <text x="70" y="152" font-size="16" fill="#475569">步骤 1</text>
+  <text x="70" y="188" font-size="22" font-weight="700" fill="#1D4ED8">Fork</text>
+  <text x="70" y="224" font-size="16" fill="#334155">在 GitHub 点击 Fork</text>
+  <text x="70" y="254" font-size="16" fill="#334155">你的用户名/hello-agents</text>
+  <text x="70" y="284" font-size="16" fill="#334155">上游 upstream 仓库</text>
+
+  <rect x="388" y="120" width="300" height="176" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="388" y="120" width="6" height="176" rx="3" fill="#059669"/>
+  <text x="410" y="152" font-size="16" fill="#475569">步骤 2</text>
+  <text x="410" y="188" font-size="22" font-weight="700" fill="#047857">Clone</text>
+  <text x="410" y="224" font-size="16" fill="#334155">git clone（你的 Fork）</text>
+  <text x="410" y="254" font-size="16" fill="#334155">git remote add upstream</text>
+  <text x="410" y="284" font-size="16" fill="#334155">git remote -v</text>
+
+  <rect x="728" y="120" width="300" height="176" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="728" y="120" width="6" height="176" rx="3" fill="#EA580C"/>
+  <text x="750" y="152" font-size="16" fill="#475569">步骤 3</text>
+  <text x="750" y="188" font-size="22" font-weight="700" fill="#C2410C">Branch</text>
+  <text x="750" y="224" font-size="16" fill="#334155">git checkout -b</text>
+  <text x="750" y="254" font-size="16" fill="#334155">feature/你的项目名称</text>
+  <text x="750" y="284" font-size="16" fill="#334155">在项目目录内创建分支</text>
+
+  <!-- 第二行 -->
+  <rect x="48" y="390" width="300" height="176" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="390" width="6" height="176" rx="3" fill="#2563EB"/>
+  <text x="70" y="422" font-size="16" fill="#475569">步骤 4</text>
+  <text x="70" y="458" font-size="22" font-weight="700" fill="#1D4ED8">Commit</text>
+  <text x="70" y="494" font-size="16" fill="#334155">git add .</text>
+  <text x="70" y="524" font-size="16" fill="#334155">git commit -m “feat: ...”</text>
+  <text x="70" y="554" font-size="16" fill="#334155">提交类型用 feat</text>
+
+  <rect x="388" y="390" width="300" height="176" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="388" y="390" width="6" height="176" rx="3" fill="#059669"/>
+  <text x="410" y="422" font-size="16" fill="#475569">步骤 5</text>
+  <text x="410" y="458" font-size="22" font-weight="700" fill="#047857">Pull Request</text>
+  <text x="410" y="494" font-size="16" fill="#334155">git push origin</text>
+  <text x="410" y="524" font-size="16" fill="#334155">feature/你的项目名称</text>
+  <text x="410" y="554" font-size="16" fill="#334155">点 New pull request</text>
+
+  <rect x="728" y="390" width="300" height="176" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="728" y="390" width="6" height="176" rx="3" fill="#EA580C"/>
+  <text x="750" y="422" font-size="16" fill="#475569">步骤 6</text>
+  <text x="750" y="458" font-size="22" font-weight="700" fill="#C2410C">Review</text>
+  <text x="750" y="494" font-size="16" fill="#334155">查看 reviewer 评论</text>
+  <text x="750" y="524" font-size="16" fill="#334155">修改代码并再次 push</text>
+  <text x="750" y="554" font-size="16" fill="#334155">回复评论说明修改</text>
+
+  <!-- 箭头 -->
+  <line x1="352" y1="208" x2="380" y2="208" stroke="#475569" stroke-width="3" marker-end="url(#arwCh16Pr)"/>
+  <line x1="692" y1="208" x2="720" y2="208" stroke="#475569" stroke-width="3" marker-end="url(#arwCh16Pr)"/>
+  <path d="M878 300 L878 352 L198 352 L198 380" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arwCh16Pr)"/>
+  <line x1="352" y1="478" x2="380" y2="478" stroke="#475569" stroke-width="3" marker-end="url(#arwCh16Pr)"/>
+  <line x1="692" y1="478" x2="720" y2="478" stroke="#475569" stroke-width="3" marker-end="url(#arwCh16Pr)"/>
+
+  <!-- 底部说明 -->
+  <rect x="48" y="606" width="980" height="236" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="646" font-size="22" font-weight="700" fill="#0F172A">PR 标题与描述（16.5.2）</text>
+  <text x="72" y="686" font-size="18" font-weight="700" fill="#1D4ED8">标题格式：[毕业设计] 项目名称 - 简短描述</text>
+  <text x="72" y="720" font-size="16" fill="#334155">示例：[毕业设计] CodeReviewAgent - 智能代码审查助手</text>
+  <text x="72" y="752" font-size="16" fill="#334155">Base repository: datawhalechina/hello-agents · Compare branch: feature/你的项目名称</text>
+  <text x="72" y="784" font-size="16" fill="#334155">Review 后：git add . → git commit → git push origin feature/你的项目名称</text>
+  <text x="72" y="816" font-size="16" fill="#475569">push 后回到 PR 页面回复 reviewer；PR 合并即完成毕业设计。</text>
+</svg>

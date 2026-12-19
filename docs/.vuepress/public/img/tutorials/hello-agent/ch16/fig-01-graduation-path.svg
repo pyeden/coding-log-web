@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="从学习到交付的毕业设计路径：需求与选题、架构与目录、代码实现、文档与自检、开源协作五段，最终交付 main.ipynb、README.md、requirements.txt、data、outputs 等文件，并通过 Pull Request 与 Review 完成提交。">
+  <title>从学习到交付：毕业设计的五段路径</title>
+  <desc>五段路径从左到右依次为：需求与选题（16.1 毕业设计、16.2 选题方向、示例 CodeReviewAgent）、架构与目录（Co-creation-projects、main.ipynb、requirements.txt、README.md）、代码实现（SimpleAgent、ToolRegistry、CodeAnalysisTool、StyleCheckTool）、文档与自检（README.md、requirements.txt、review_report.md、16.4.4 自检清单）、开源协作（git commit、git push、Pull Request、Review）。底部列出交付物清单。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="28" font-weight="700" fill="#0F172A">从学习到交付：毕业设计的五段路径</text>
+  <text x="48" y="86" font-size="16" fill="#475569">需求 → 架构 → 代码 → 文档 → 开源协作，最终落到 Co-creation-projects 里的一个 Pull Request</text>
+
+  <!-- 五段卡片 -->
+  <rect x="48" y="146" width="184" height="360" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="146" width="6" height="360" rx="3" fill="#2563EB"/>
+  <text x="66" y="184" font-size="16" font-weight="700" fill="#2563EB">01</text>
+  <text x="66" y="218" font-size="22" font-weight="700" fill="#1D4ED8">需求与选题</text>
+  <line x1="66" y1="236" x2="214" y2="236" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="272" font-size="16" fill="#334155">毕业设计意义</text>
+  <text x="66" y="308" font-size="16" fill="#334155">五类选题方向</text>
+  <text x="66" y="344" font-size="16" fill="#334155">示例项目</text>
+  <text x="66" y="380" font-size="16" fill="#334155">CodeReviewAgent</text>
+  <text x="66" y="426" font-size="16" fill="#475569">16.1 / 16.2</text>
+
+  <rect x="250" y="146" width="184" height="360" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="250" y="146" width="6" height="360" rx="3" fill="#059669"/>
+  <text x="268" y="184" font-size="16" font-weight="700" fill="#059669">02</text>
+  <text x="268" y="218" font-size="22" font-weight="700" fill="#047857">架构与目录</text>
+  <line x1="268" y1="236" x2="416" y2="236" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="268" y="272" font-size="16" fill="#334155">Co-creation</text>
+  <text x="268" y="300" font-size="16" fill="#334155">-projects</text>
+  <text x="268" y="340" font-size="16" fill="#334155">main.ipynb</text>
+  <text x="268" y="376" font-size="16" fill="#334155">requirements.txt</text>
+  <text x="268" y="412" font-size="16" fill="#334155">README.md</text>
+  <text x="268" y="450" font-size="16" fill="#475569">16.3</text>
+
+  <rect x="452" y="146" width="184" height="360" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="452" y="146" width="6" height="360" rx="3" fill="#EA580C"/>
+  <text x="470" y="184" font-size="16" font-weight="700" fill="#EA580C">03</text>
+  <text x="470" y="218" font-size="22" font-weight="700" fill="#C2410C">代码实现</text>
+  <line x1="470" y1="236" x2="618" y2="236" stroke="#FED7AA" stroke-width="1"/>
+  <text x="470" y="272" font-size="16" fill="#334155">SimpleAgent</text>
+  <text x="470" y="308" font-size="16" fill="#334155">ToolRegistry</text>
+  <text x="470" y="344" font-size="16" fill="#334155">CodeAnalysisTool</text>
+  <text x="470" y="380" font-size="16" fill="#334155">StyleCheckTool</text>
+  <text x="470" y="426" font-size="16" fill="#475569">16.4 / 16.6</text>
+
+  <rect x="654" y="146" width="184" height="360" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="654" y="146" width="6" height="360" rx="3" fill="#2563EB"/>
+  <text x="672" y="184" font-size="16" font-weight="700" fill="#2563EB">04</text>
+  <text x="672" y="218" font-size="22" font-weight="700" fill="#1D4ED8">文档与自检</text>
+  <line x1="672" y1="236" x2="820" y2="236" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="672" y="272" font-size="16" fill="#334155">README.md</text>
+  <text x="672" y="308" font-size="16" fill="#334155">requirements.txt</text>
+  <text x="672" y="344" font-size="16" fill="#334155">review_report.md</text>
+  <text x="672" y="380" font-size="16" fill="#334155">测试清单</text>
+  <text x="672" y="426" font-size="16" fill="#475569">16.4.4</text>
+
+  <rect x="856" y="146" width="184" height="360" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="856" y="146" width="6" height="360" rx="3" fill="#059669"/>
+  <text x="874" y="184" font-size="16" font-weight="700" fill="#059669">05</text>
+  <text x="874" y="218" font-size="22" font-weight="700" fill="#047857">开源协作</text>
+  <line x1="874" y1="236" x2="1022" y2="236" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="874" y="272" font-size="16" fill="#334155">git commit</text>
+  <text x="874" y="308" font-size="16" fill="#334155">git push</text>
+  <text x="874" y="344" font-size="16" fill="#334155">Pull Request</text>
+  <text x="874" y="380" font-size="16" fill="#334155">Review</text>
+  <text x="874" y="426" font-size="16" fill="#475569">16.5</text>
+
+  <!-- 箭头 -->
+  <path d="M234 318 L249 326 L234 334 Z" fill="#475569"/>
+  <path d="M436 318 L451 326 L436 334 Z" fill="#475569"/>
+  <path d="M638 318 L653 326 L638 334 Z" fill="#475569"/>
+  <path d="M840 318 L855 326 L840 334 Z" fill="#475569"/>
+
+  <!-- 交付物面板 -->
+  <rect x="48" y="540" width="992" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="580" font-size="22" font-weight="700" fill="#0F172A">交付物清单（提交前逐项确认）</text>
+  <text x="72" y="606" font-size="16" fill="#475569">格式：{你的GitHub用户名}-{项目名称}，放进 Co-creation-projects 目录</text>
+
+  <rect x="72" y="620" width="160" height="46" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="92" y="650" font-size="16" fill="#1E3A8A">main.ipynb</text>
+  <rect x="248" y="620" width="150" height="46" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="268" y="650" font-size="16" fill="#1E3A8A">README.md</text>
+  <rect x="414" y="620" width="180" height="46" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="434" y="650" font-size="16" fill="#1E3A8A">requirements.txt</text>
+  <rect x="610" y="620" width="160" height="46" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="630" y="650" font-size="16" fill="#047857">.env.example</text>
+  <rect x="786" y="620" width="150" height="46" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="806" y="650" font-size="16" fill="#047857">.gitignore</text>
+
+  <rect x="72" y="680" width="220" height="46" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="710" font-size="16" fill="#C2410C">data/sample_code.py</text>
+  <rect x="308" y="680" width="250" height="46" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="328" y="710" font-size="16" fill="#C2410C">outputs/review_report.md</text>
+  <rect x="574" y="680" width="230" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="594" y="710" font-size="16" fill="#475569">Co-creation-projects/</text>
+  <text x="72" y="760" font-size="16" fill="#475569">最后一步：按 16.5 提交 Pull Request，按 16.5.3 响应 Review 意见。</text>
+</svg>
