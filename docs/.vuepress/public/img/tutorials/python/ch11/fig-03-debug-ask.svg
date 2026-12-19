@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 3 排错与提问方法 + 推荐工具链：遇到报错按这个顺序处理，1 读最后一行异常类型与消息，再读最上面一帧自己的代码；2 用最小复现剥离无关代码，能稳定复现就成功了一半；3 查文档的 Changed in version，确认是否版本差异；4 搜索时带上完整错误消息与版本号，优先看官方 issue 与 Stack Overflow 高票答案；5 提问附上目标、最小代码、完整 traceback、Python 版本与操作系统，缺少这些信息的问题很难得到有效回答；推荐工具链 7 条：pyenv 或系统包管理器，venv + pip 或 uv，ruff，mypy 或 pyright，pytest + pytest-cov，pre-commit，VS Code + Pylance 或 PyCharm。">
+  <title>图 3 排错与提问方法 + 推荐工具链</title>
+  <desc>按原文「排错与提问方法」「推荐工具链」绘制：左侧五步卡是遇到报错的处理顺序；右上卡展开第 5 步提问要附上的 5 项信息（目标、最小代码、完整 traceback、Python 版本、操作系统）与「缺少这些信息的问题很难得到有效回答」；底部卡是原文 7 条推荐工具链。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">排错与提问方法 + 推荐工具链</text>
+  <text x="48" y="90" font-size="16" fill="#475569">遇到报错按顺序处理；提问附全信息；工具链按原文 7 条配置</text>
+
+  <rect x="48" y="120" width="580" height="470" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="160" font-size="22" font-weight="700" fill="#2563EB">遇到报错按这个顺序处理</text>
+
+  <circle cx="86" cy="200" r="14" fill="#2563EB"/>
+  <text x="86" y="206" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="112" y="206" font-size="16" fill="#475569">读最后一行异常类型与消息</text>
+  <text x="112" y="232" font-size="16" fill="#475569">再读最上面一帧自己的代码</text>
+
+  <circle cx="86" cy="272" r="14" fill="#2563EB"/>
+  <text x="86" y="278" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="112" y="278" font-size="16" fill="#475569">用最小复现剥离无关代码</text>
+  <text x="112" y="304" font-size="16" fill="#475569">能稳定复现就成功了一半</text>
+
+  <circle cx="86" cy="344" r="14" fill="#2563EB"/>
+  <text x="86" y="350" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="112" y="350" font-size="16" fill="#475569">查文档的「Changed in version」</text>
+  <text x="112" y="376" font-size="16" fill="#475569">确认是否版本差异</text>
+
+  <circle cx="86" cy="416" r="14" fill="#2563EB"/>
+  <text x="86" y="422" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="112" y="422" font-size="16" fill="#475569">搜索时带上完整错误消息与版本号</text>
+  <text x="112" y="448" font-size="16" fill="#475569">优先看官方 issue 与 Stack Overflow 高票答案</text>
+
+  <circle cx="86" cy="488" r="14" fill="#2563EB"/>
+  <text x="86" y="494" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="112" y="494" font-size="16" fill="#475569">提问附上完整信息（见右卡）</text>
+  <text x="112" y="520" font-size="16" fill="#475569">缺少这些信息的问题很难得到有效回答</text>
+
+  <rect x="664" y="120" width="408" height="470" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="692" y="160" font-size="22" font-weight="700" fill="#EA580C">提问附上 5 项</text>
+
+  <rect x="692" y="186" width="352" height="44" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="712" y="214" font-size="16" fill="#475569">1. 目标</text>
+  <rect x="692" y="240" width="352" height="44" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="712" y="268" font-size="16" fill="#475569">2. 最小代码</text>
+  <rect x="692" y="294" width="352" height="44" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="712" y="322" font-size="16" fill="#475569">3. 完整 traceback</text>
+  <rect x="692" y="348" width="352" height="44" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="712" y="376" font-size="16" fill="#475569">4. Python 版本</text>
+  <rect x="692" y="402" width="352" height="44" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="712" y="430" font-size="16" fill="#475569">5. 操作系统</text>
+
+  <text x="692" y="494" font-size="16" fill="#C2410C">缺少这些信息的问题</text>
+  <text x="692" y="522" font-size="16" fill="#C2410C">很难得到有效回答</text>
+
+  <rect x="48" y="618" width="1024" height="330" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="76" y="656" font-size="22" font-weight="700" fill="#059669">推荐工具链（原文 7 条）</text>
+
+  <circle cx="80" cy="691" r="4" fill="#059669"/>
+  <text x="96" y="696" font-size="16" fill="#475569">解释器管理：pyenv 或系统包管理器，项目内固定次版本。</text>
+
+  <circle cx="80" cy="727" r="4" fill="#059669"/>
+  <text x="96" y="732" font-size="16" fill="#475569">环境与依赖：venv + pip，或 uv（速度快，兼容 pyproject）。</text>
+
+  <circle cx="80" cy="763" r="4" fill="#059669"/>
+  <text x="96" y="768" font-size="16" fill="#475569">格式化与 lint：ruff（format + lint 一体）。</text>
+
+  <circle cx="80" cy="799" r="4" fill="#059669"/>
+  <text x="96" y="804" font-size="16" fill="#475569">类型检查：mypy 或 pyright，新项目开严格模式。</text>
+
+  <circle cx="80" cy="835" r="4" fill="#059669"/>
+  <text x="96" y="840" font-size="16" fill="#475569">测试：pytest + pytest-cov。</text>
+
+  <circle cx="80" cy="871" r="4" fill="#059669"/>
+  <text x="96" y="876" font-size="16" fill="#475569">提交前检查：pre-commit。</text>
+
+  <circle cx="80" cy="907" r="4" fill="#059669"/>
+  <text x="96" y="912" font-size="16" fill="#475569">编辑器：VS Code + Pylance，或 PyCharm，关键是开启保存即格式化与类型提示。</text>
+</svg>

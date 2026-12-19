@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="图 1 官方文档的四块地图：官方文档按用途分为四部分，中文版与英文版结构一致；Tutorial（教程）是语言入门、按主题递进，第一次系统学习时读；Library Reference（库参考）是标准库逐模块说明，查 API 细节；Language Reference（语言参考）是语法与语义的正式定义，搞不清边界行为；HOWTO / FAQ 是专题指南与常见问题，解决具体场景；教程告诉你「怎么用」，库参考告诉你「参数与返回值」，语言参考告诉你「为什么这样」；「Python 的 for 为什么不会越界」「装饰器求值顺序」这类问题，答案通常在语言参考而不是教程。">
+  <title>图 1 官方文档的四块地图</title>
+  <desc>按原文「文档的四块地图」绘制：四张卡片分别对应 Tutorial（教程）、Library Reference（库参考）、Language Reference（语言参考）、HOWTO / FAQ 的内容与什么时候读；底部左卡说明教程、库参考、语言参考三者的差别，右卡给出「Python 的 for 为什么不会越界」「装饰器求值顺序」两个例子及「答案通常在语言参考而不是教程」的结论。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">官方文档的四块地图</text>
+  <text x="48" y="90" font-size="16" fill="#475569">官方文档按用途分为四部分，中文版与英文版结构一致：知道遇到问题该翻哪一册</text>
+
+  <rect x="48" y="120" width="496" height="200" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="162" font-size="22" font-weight="700" fill="#2563EB">Tutorial（教程）</text>
+  <text x="76" y="206" font-size="16" fill="#475569">内容：语言入门，按主题递进</text>
+  <text x="76" y="246" font-size="16" font-weight="700" fill="#2563EB">什么时候读：第一次系统学习</text>
+  <text x="76" y="286" font-size="16" fill="#475569">回答「怎么用」</text>
+
+  <rect x="576" y="120" width="496" height="200" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="162" font-size="22" font-weight="700" fill="#059669">Library Reference（库参考）</text>
+  <text x="604" y="206" font-size="16" fill="#475569">内容：标准库逐模块说明</text>
+  <text x="604" y="246" font-size="16" font-weight="700" fill="#059669">什么时候读：查 API 细节</text>
+  <text x="604" y="286" font-size="16" fill="#475569">回答「参数与返回值」</text>
+
+  <rect x="48" y="344" width="496" height="200" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="76" y="386" font-size="22" font-weight="700" fill="#EA580C">Language Reference（语言参考）</text>
+  <text x="76" y="430" font-size="16" fill="#475569">内容：语法与语义的正式定义</text>
+  <text x="76" y="470" font-size="16" font-weight="700" fill="#EA580C">什么时候读：搞不清边界行为</text>
+  <text x="76" y="510" font-size="16" fill="#475569">回答「为什么这样」</text>
+
+  <rect x="576" y="344" width="496" height="200" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="604" y="386" font-size="22" font-weight="700" fill="#475569">HOWTO / FAQ</text>
+  <text x="604" y="430" font-size="16" fill="#475569">内容：专题指南与常见问题</text>
+  <text x="604" y="470" font-size="16" font-weight="700" fill="#475569">什么时候读：解决具体场景</text>
+  <text x="604" y="510" font-size="16" fill="#475569">按场景查阅专题</text>
+
+  <rect x="48" y="574" width="620" height="230" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="614" font-size="22" font-weight="700" fill="#2563EB">三者的差别很关键</text>
+  <text x="76" y="656" font-size="16" fill="#475569">教程告诉你「怎么用」</text>
+  <text x="76" y="692" font-size="16" fill="#475569">库参考告诉你「参数与返回值」</text>
+  <text x="76" y="728" font-size="16" fill="#475569">语言参考告诉你「为什么这样」</text>
+
+  <rect x="692" y="574" width="380" height="230" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="720" y="614" font-size="22" font-weight="700" fill="#EA580C">边界问题翻哪一册</text>
+  <text x="720" y="656" font-size="16" fill="#475569">「Python 的 for 为什么不会越界」</text>
+  <text x="720" y="692" font-size="16" fill="#475569">「装饰器求值顺序」</text>
+  <text x="720" y="728" font-size="16" fill="#C2410C">答案通常在语言参考而不是教程</text>
+</svg>

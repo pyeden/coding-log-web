@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 2 四周学习路线：第 1 周学习环境与 venv、语法、字符串、容器、控制流与函数，交付命令行小工具；第 2 周学习模块与包、面向对象、异常与日志，交付拆成包并加测试；第 3 周学习标准库实战、类型注解、pytest 与工具链，交付接入真实数据（CSV/JSON/SQLite）；第 4 周学习并发与 asyncio、性能剖析、完成一个小项目，交付并发抓取或异步服务；原文示例用 plan 字典按周打印主题，结论是没有产出的学习会迅速蒸发。">
+  <title>图 2 四周学习路线</title>
+  <desc>按原文「四周学习路线」绘制：四张周卡对应 plan 字典的四个键与每周主题，每张卡写对应可交付物；底部代码卡是原文 plan 字典与 for week, topics in plan.items() 打印示例，页脚强调「没有产出的学习会迅速蒸发」。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" font-weight="700" fill="#2563EB">四周学习路线</text>
+  <text x="48" y="90" font-size="16" fill="#475569">每周主题 + 一个可交付物：没有产出的学习会迅速蒸发</text>
+
+  <rect x="48" y="120" width="496" height="190" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="160" font-size="22" font-weight="700" fill="#2563EB">第 1 周</text>
+  <text x="76" y="200" font-size="16" fill="#475569">环境与 venv</text>
+  <text x="76" y="230" font-size="16" fill="#475569">语法、字符串、容器</text>
+  <text x="76" y="260" font-size="16" fill="#475569">控制流与函数</text>
+  <text x="76" y="292" font-size="16" font-weight="700" fill="#059669">交付：命令行小工具</text>
+
+  <rect x="576" y="120" width="496" height="190" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="160" font-size="22" font-weight="700" fill="#059669">第 2 周</text>
+  <text x="604" y="200" font-size="16" fill="#475569">模块与包</text>
+  <text x="604" y="230" font-size="16" fill="#475569">面向对象</text>
+  <text x="604" y="260" font-size="16" fill="#475569">异常与日志</text>
+  <text x="604" y="292" font-size="16" font-weight="700" fill="#059669">交付：拆成包并加测试</text>
+
+  <rect x="48" y="330" width="496" height="190" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="370" font-size="22" font-weight="700" fill="#2563EB">第 3 周</text>
+  <text x="76" y="410" font-size="16" fill="#475569">标准库实战</text>
+  <text x="76" y="440" font-size="16" fill="#475569">类型注解</text>
+  <text x="76" y="470" font-size="16" fill="#475569">pytest 与工具链</text>
+  <text x="76" y="502" font-size="16" font-weight="700" fill="#059669">交付：接入真实数据（CSV/JSON/SQLite）</text>
+
+  <rect x="576" y="330" width="496" height="190" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="604" y="370" font-size="22" font-weight="700" fill="#EA580C">第 4 周</text>
+  <text x="604" y="410" font-size="16" fill="#475569">并发与 asyncio</text>
+  <text x="604" y="440" font-size="16" fill="#475569">性能剖析</text>
+  <text x="604" y="470" font-size="16" fill="#475569">完成一个小项目</text>
+  <text x="604" y="502" font-size="16" font-weight="700" fill="#059669">交付：并发抓取或异步服务</text>
+
+  <rect x="48" y="548" width="1024" height="330" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="76" y="584" font-size="22" font-weight="700" fill="#2563EB">原文示例：plan 字典与逐周打印</text>
+  <text x="76" y="622" class="code" font-size="16" fill="#475569">plan = {</text>
+  <text x="76" y="650" class="code" font-size="16" fill="#475569">    "第 1 周": ["环境与 venv", "语法、字符串、容器", "控制流与函数"],</text>
+  <text x="76" y="678" class="code" font-size="16" fill="#475569">    "第 2 周": ["模块与包", "面向对象", "异常与日志"],</text>
+  <text x="76" y="706" class="code" font-size="16" fill="#475569">    "第 3 周": ["标准库实战", "类型注解", "pytest 与工具链"],</text>
+  <text x="76" y="734" class="code" font-size="16" fill="#475569">    "第 4 周": ["并发与 asyncio", "性能剖析", "完成一个小项目"],</text>
+  <text x="76" y="762" class="code" font-size="16" fill="#475569">}</text>
+  <text x="76" y="790" class="code" font-size="16" fill="#475569">for week, topics in plan.items():</text>
+  <text x="76" y="818" class="code" font-size="16" fill="#475569">    print(week + "：" + "、".join(topics))</text>
+  <text x="76" y="852" font-size="16" fill="#C2410C">读图要点：把每周主题与可交付物配对，按路线执行才有用。</text>
+
+  <text x="48" y="932" font-size="16" font-weight="700" fill="#EA580C">没有产出的学习会迅速蒸发：每周都要有一个可交付物。</text>
+</svg>
