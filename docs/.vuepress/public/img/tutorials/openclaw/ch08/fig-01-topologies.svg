@@ -78,7 +78,7 @@
   <rect x="48" y="992" width="1024" height="250" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="72" y="1032" font-size="22" font-weight="700" fill="#059669">⑤ Delegate 拓扑：组织化形态</text>
   <text x="72" y="1060" font-size="16" fill="#475569">Agent 有自己的身份（邮箱、显示名、日历），代表一个或多个人行动，但不冒充本人</text>
-  <line x1="72" y1="1076" x2="1048" y2="1076" stroke="#D1FAE5" stroke-width="1"/>
+  <line x1="72" y1="1070" x2="1048" y2="1070" stroke="#D1FAE5" stroke-width="1"/>
   <text x="72" y="1092" font-size="16" fill="#0F172A">权限由组织身份提供商授予，行为受 AGENTS.md 里的 standing orders 约束</text>
   <rect x="72" y="1110" width="240" height="42" rx="21" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
   <text x="192" y="1138" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">只读+起草</text>
