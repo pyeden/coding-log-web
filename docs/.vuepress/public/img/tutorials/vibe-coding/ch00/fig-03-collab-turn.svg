@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="一次协作回合的拆解与一套最小可用流程：现场开始人确认现象、目标、边界；模型先读、再计划、再写、再自查 diff；回合结束人跑构建与测试、勾验收项、写提交信息。最小可用流程是四行任务卡、原样贴进对话、先计划后动手、实现、提交、跑测试与构建。">
+  <title>一次协作回合的拆解 / 最小可用流程</title>
+  <desc>按原文「一套最小可用流程」与「一次协作回合的拆解」绘制。上半部分是一次协作回合：回合开始、读、计划、写、自查 diff、回合结束，橙色是人，蓝色是模型；下半部分是最小可用流程：四行任务卡与六步流程。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">一次协作回合的拆解 / 最小可用流程</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「一套最小可用流程」与「一次协作回合的拆解」绘制；橙色是人，蓝色是模型</text>
+
+  <rect x="48" y="108" width="1024" height="346" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="142" font-size="22" font-weight="700" fill="#2563EB">一次协作回合的拆解</text>
+
+  <rect x="72" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="84" y="184" font-size="16" font-weight="700" fill="#C2410C">人</text>
+  <text x="84" y="214" font-size="22" font-weight="700" fill="#0F172A">回合开始</text>
+  <text x="84" y="242" font-size="16" fill="#475569">确认现象</text>
+  <text x="84" y="264" font-size="16" fill="#475569">确认目标</text>
+  <text x="84" y="286" font-size="16" fill="#475569">确认边界</text>
+
+  <rect x="237" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="249" y="184" font-size="16" font-weight="700" fill="#2563EB">模型</text>
+  <text x="249" y="214" font-size="22" font-weight="700" fill="#0F172A">读</text>
+  <text x="249" y="242" font-size="16" fill="#475569">先列出相关文件</text>
+  <text x="249" y="264" font-size="16" fill="#475569">现有校验方式</text>
+  <text x="249" y="286" font-size="16" fill="#475569">错误码定义位置</text>
+  <text x="249" y="308" font-size="16" fill="#475569">产出事实清单</text>
+
+  <rect x="402" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="414" y="184" font-size="16" font-weight="700" fill="#2563EB">模型</text>
+  <text x="414" y="214" font-size="22" font-weight="700" fill="#0F172A">计划</text>
+  <text x="414" y="242" font-size="16" fill="#475569">要改哪些文件</text>
+  <text x="414" y="264" font-size="16" fill="#475569">每个文件改什么</text>
+  <text x="414" y="286" font-size="16" fill="#475569">如何验证</text>
+  <text x="414" y="308" font-size="16" fill="#475569">具体的函数名</text>
+  <text x="414" y="330" font-size="16" fill="#475569">与分支条件</text>
+
+  <rect x="567" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="579" y="184" font-size="16" font-weight="700" fill="#2563EB">模型</text>
+  <text x="579" y="214" font-size="22" font-weight="700" fill="#0F172A">写</text>
+  <text x="579" y="242" font-size="16" fill="#475569">保持最小改动</text>
+  <text x="579" y="264" font-size="16" fill="#475569">沿用既有错误码</text>
+  <text x="579" y="286" font-size="16" fill="#475569">沿用日志格式</text>
+  <text x="579" y="308" font-size="16" fill="#475569">不引入新依赖</text>
+
+  <rect x="732" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="744" y="184" font-size="16" font-weight="700" fill="#C2410C">人</text>
+  <text x="744" y="214" font-size="22" font-weight="700" fill="#0F172A">自查 diff</text>
+  <text x="744" y="242" font-size="16" fill="#475569">新增分支覆盖</text>
+  <text x="744" y="264" font-size="16" fill="#475569">缺省值</text>
+  <text x="744" y="286" font-size="16" fill="#475569">错误码复用常量</text>
+  <text x="744" y="308" font-size="16" fill="#475569">有没有改格式</text>
+  <text x="744" y="330" font-size="16" fill="#475569">测试真断言行为</text>
+
+  <rect x="897" y="160" width="150" height="196" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="909" y="184" font-size="16" font-weight="700" fill="#C2410C">人</text>
+  <text x="909" y="214" font-size="22" font-weight="700" fill="#0F172A">回合结束</text>
+  <text x="909" y="242" font-size="16" fill="#475569">跑完整构建</text>
+  <text x="909" y="264" font-size="16" fill="#475569">与相关测试</text>
+  <text x="909" y="286" font-size="16" fill="#475569">逐条勾验收项</text>
+  <text x="909" y="308" font-size="16" fill="#475569">提交信息写清</text>
+  <text x="909" y="330" font-size="16" fill="#475569">「为什么改」</text>
+
+  <text x="72" y="388" font-size="16" fill="#C2410C">人确认三件事：现象（现在的接口对非法参数返回 500）、目标（返回 400 并带错误码）、</text>
+  <text x="72" y="412" font-size="16" fill="#475569">边界（只动这一层，不顺手改日志格式）。模型的动作顺序是：读 → 计划 → 写 → 自查 diff，第一个动作是读，不是写。</text>
+  <text x="72" y="436" font-size="16" fill="#475569">回合结束人做两件事：跑完整构建与相关测试，把任务卡的验收项逐条勾掉；写提交信息，说明「为什么改」而不是「改了什么」。</text>
+
+  <rect x="48" y="470" width="1024" height="402" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="504" font-size="22" font-weight="700" fill="#059669">一套最小可用流程：四行任务卡 + 先计划后动手</text>
+
+  <rect x="72" y="520" width="228" height="120" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="84" y="554" font-size="22" font-weight="700" fill="#059669">目标</text>
+  <text x="84" y="580" font-size="16" fill="#475569">GET /api/orders</text>
+  <text x="84" y="602" font-size="16" fill="#475569">支持 status 参数，</text>
+  <text x="84" y="624" font-size="16" fill="#475569">非法值返回 400</text>
+
+  <rect x="316" y="520" width="228" height="120" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="328" y="554" font-size="22" font-weight="700" fill="#059669">范围</text>
+  <text x="328" y="580" font-size="16" fill="#475569">仅 src/orders/ 下的</text>
+  <text x="328" y="602" font-size="16" fill="#475569">controller 与 service</text>
+  <text x="328" y="624" font-size="16" fill="#475569">不改数据库 schema</text>
+
+  <rect x="560" y="520" width="228" height="120" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="572" y="554" font-size="22" font-weight="700" fill="#059669">验收</text>
+  <text x="572" y="580" font-size="16" fill="#475569">单测覆盖合法/非法</text>
+  <text x="572" y="602" font-size="16" fill="#475569">缺省三种情况；</text>
+  <text x="572" y="624" font-size="16" fill="#475569">npm test -- orders 通过</text>
+
+  <rect x="804" y="520" width="228" height="120" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="816" y="554" font-size="22" font-weight="700" fill="#059669">禁止</text>
+  <text x="816" y="580" font-size="16" fill="#475569">不新增依赖</text>
+  <text x="816" y="602" font-size="16" fill="#475569">不改动公共错误码定义</text>
+  <text x="816" y="624" font-size="16" fill="#475569">先计划后动手</text>
+
+  <rect x="72" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="84" y="694" font-size="22" font-weight="700" fill="#0F172A">写任务卡</text>
+  <text x="84" y="722" font-size="16" fill="#475569">四行就够</text>
+  <text x="84" y="744" font-size="16" fill="#475569">目标、范围、</text>
+  <text x="84" y="766" font-size="16" fill="#475569">验收、禁止</text>
+
+  <rect x="237" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="249" y="694" font-size="22" font-weight="700" fill="#0F172A">贴进对话</text>
+  <text x="249" y="722" font-size="16" fill="#475569">原样贴进对话</text>
+  <text x="249" y="744" font-size="16" fill="#475569">要求：先计划</text>
+  <text x="249" y="766" font-size="16" fill="#475569">后动手</text>
+
+  <rect x="402" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="414" y="694" font-size="22" font-weight="700" fill="#0F172A">确认计划</text>
+  <text x="414" y="722" font-size="16" fill="#475569">计划确认后</text>
+  <text x="414" y="744" font-size="16" fill="#475569">再让它实现</text>
+
+  <rect x="567" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="579" y="694" font-size="22" font-weight="700" fill="#0F172A">实现</text>
+  <text x="579" y="722" font-size="16" fill="#475569">保持最小改动</text>
+  <text x="579" y="744" font-size="16" fill="#475569">跑一次目标测试</text>
+
+  <rect x="732" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="744" y="694" font-size="22" font-weight="700" fill="#0F172A">提交</text>
+  <text x="744" y="722" font-size="16" fill="#475569">每次提交</text>
+  <text x="744" y="744" font-size="16" fill="#475569">保持单一目的</text>
+  <text x="744" y="766" font-size="16" fill="#475569">「为什么」</text>
+
+  <rect x="897" y="656" width="150" height="132" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="909" y="694" font-size="22" font-weight="700" fill="#0F172A">跑测试</text>
+  <text x="909" y="722" font-size="16" fill="#475569">npm test</text>
+  <text x="909" y="744" font-size="16" fill="#475569">npm run build</text>
+
+  <text x="72" y="816" font-size="16" fill="#C2410C">跑偏时：不要在原对话里继续打补丁，直接 git checkout -- . 回到干净状态，把新学到的约束补进任务卡，重开一轮。回滚比重写便宜。</text>
+  <text x="72" y="840" font-size="16" fill="#475569">熟练之后，一个中小改动从任务卡到合并大约十几分钟，其中模型生成只占一两分钟，剩下的是人的判断。</text>
+</svg>

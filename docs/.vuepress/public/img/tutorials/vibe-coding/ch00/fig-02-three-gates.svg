@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="人在回路的三道闸门与四类风险：四类风险是幻觉、上下文漂移、不可审查的大 diff、安全与许可；三道闸门是第一道计划闸门、第二道 diff 闸门、第三道验证闸门。">
+  <title>人在回路的三道闸门 + 四类风险</title>
+  <desc>按原文「四类风险」与「人在回路的三道闸门」绘制。四类风险逐类给出原文的防御方式；三道闸门分别是计划闸门、diff 闸门、验证闸门，三道闸门都过，才允许合并。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">人在回路的三道闸门 + 四类风险</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「四类风险」与「人在回路的三道闸门」绘制，措辞与原文一致</text>
+
+  <rect x="48" y="108" width="1024" height="404" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="142" font-size="22" font-weight="700" fill="#C2410C">四类风险</text>
+
+  <rect x="72" y="160" width="232" height="310" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="84" y="194" font-size="22" font-weight="700" fill="#0F172A">幻觉</text>
+  <text x="84" y="226" font-size="16" fill="#475569">模型会编造配置键、</text>
+  <text x="84" y="250" font-size="16" fill="#475569">函数签名、文件路径，</text>
+  <text x="84" y="274" font-size="16" fill="#475569">而且语气笃定</text>
+  <text x="84" y="306" font-size="16" fill="#C2410C">防御：动手前先读文件、</text>
+  <text x="84" y="330" font-size="16" fill="#C2410C">动手后必须跑构建与</text>
+  <text x="84" y="354" font-size="16" fill="#C2410C">测试；「引用了不存在</text>
+  <text x="84" y="378" font-size="16" fill="#C2410C">的符号」一律视为未完成</text>
+
+  <rect x="320" y="160" width="232" height="310" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="332" y="194" font-size="22" font-weight="700" fill="#0F172A">上下文漂移</text>
+  <text x="332" y="226" font-size="16" fill="#475569">对话越长，早期约束</text>
+  <text x="332" y="250" font-size="16" fill="#475569">越容易被稀释：说好只改</text>
+  <text x="332" y="274" font-size="16" fill="#475569">A 模块，改到第五轮</text>
+  <text x="332" y="298" font-size="16" fill="#475569">顺手重构了 B</text>
+  <text x="332" y="330" font-size="16" fill="#C2410C">防御：约束写进任务卡、</text>
+  <text x="332" y="354" font-size="16" fill="#C2410C">会话按任务切分、</text>
+  <text x="332" y="378" font-size="16" fill="#C2410C">每轮结束复查 diff</text>
+  <text x="332" y="402" font-size="16" fill="#C2410C">涉及的文件清单</text>
+
+  <rect x="568" y="160" width="232" height="310" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="580" y="194" font-size="22" font-weight="700" fill="#0F172A">不可审查的大 diff</text>
+  <text x="580" y="226" font-size="16" fill="#475569">一次生成八百行，</text>
+  <text x="580" y="250" font-size="16" fill="#475569">评审者只会看个开头</text>
+  <text x="580" y="274" font-size="16" fill="#475569">就点通过</text>
+  <text x="580" y="306" font-size="16" fill="#C2410C">防御：设定单次改动上限</text>
+  <text x="580" y="330" font-size="16" fill="#C2410C">（例如单文件、单职责），</text>
+  <text x="580" y="354" font-size="16" fill="#C2410C">超出就拆任务；先给计划</text>
+  <text x="580" y="378" font-size="16" fill="#C2410C">再动手</text>
+
+  <rect x="816" y="160" width="232" height="310" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="828" y="194" font-size="22" font-weight="700" fill="#0F172A">安全与许可</text>
+  <text x="828" y="226" font-size="16" fill="#475569">模型可能引入来源不明</text>
+  <text x="828" y="250" font-size="16" fill="#475569">的代码片段、把密钥</text>
+  <text x="828" y="274" font-size="16" fill="#475569">硬编码、给接口加上</text>
+  <text x="828" y="298" font-size="16" fill="#475569">不必要的宽权限，或者</text>
+  <text x="828" y="322" font-size="16" fill="#475569">生成有已知漏洞的</text>
+  <text x="828" y="346" font-size="16" fill="#475569">依赖用法</text>
+  <text x="828" y="378" font-size="16" fill="#C2410C">防御：依赖白名单、</text>
+  <text x="828" y="402" font-size="16" fill="#C2410C">密钥扫描、最小权限</text>
+  <text x="828" y="426" font-size="16" fill="#C2410C">沙箱；默认不执行</text>
+  <text x="828" y="450" font-size="16" fill="#C2410C">来自模型的安装命令</text>
+
+  <rect x="48" y="528" width="1024" height="402" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="560" font-size="22" font-weight="700" fill="#2563EB">人在回路的三道闸门</text>
+
+  <rect x="72" y="572" width="976" height="104" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="108" cy="624" r="20" fill="#2563EB"/>
+  <text x="108" y="631" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="144" y="610" font-size="22" font-weight="700" fill="#0F172A">第一道：计划闸门</text>
+  <text x="144" y="638" font-size="16" fill="#475569">动手前要求模型输出「改哪些文件、为什么、怎么验证」的计划，人确认后再写。</text>
+  <text x="144" y="662" font-size="16" fill="#475569">「重构整个模块」「顺便升级依赖」这类扩权表述，直接驳回；计划的成本是几十秒，返工的成本是几小时。</text>
+
+  <rect x="72" y="690" width="976" height="104" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="108" cy="742" r="20" fill="#2563EB"/>
+  <text x="108" y="749" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="144" y="728" font-size="22" font-weight="700" fill="#0F172A">第二道：diff 闸门</text>
+  <text x="144" y="756" font-size="16" fill="#475569">按文件审查，不看总结看差异；重点看边界条件、错误处理、并发与资源释放、以及对既有行为的破坏。</text>
+  <text x="144" y="780" font-size="16" fill="#475569">单次 diff 控制在可读完的规模，读不完就拆。</text>
+
+  <rect x="72" y="808" width="976" height="104" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="108" cy="860" r="20" fill="#2563EB"/>
+  <text x="108" y="867" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="144" y="846" font-size="22" font-weight="700" fill="#0F172A">第三道：验证闸门</text>
+  <text x="144" y="874" font-size="16" fill="#475569">构建、测试、静态检查全绿才算完成；没有自动化测试的路径，必须留下可复现的手工验证步骤。</text>
+  <text x="144" y="898" font-size="16" fill="#475569">三道闸门都过，才允许合并。</text>
+</svg>

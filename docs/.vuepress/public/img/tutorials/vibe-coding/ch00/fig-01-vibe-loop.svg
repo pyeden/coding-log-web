@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="把「说」变成「可合并的改动」的闭环：意图到规格到生成到验证到合并；三个要素是明确的意图、足够的上下文、可执行的验收；人的角色从生产者变成意图定义者、验收者、风险承担者。">
+  <title>把「说」变成「可合并的改动」的闭环</title>
+  <desc>按原文「定义」「核心概念与术语」绘制。五步闭环：意图（intent）→ 规格（spec）→ 生成 → 验证 → 合并。三个要素缺一不可：明确的意图、足够的上下文、可执行的验收。人的角色：从生产者变成意图定义者、验收者、风险承担者。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">把「说」变成「可合并的改动」的闭环</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「定义」与「核心概念与术语」绘制：五步闭环、三个要素、人的三重角色</text>
+
+  <rect x="48" y="108" width="1024" height="256" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="146" font-size="22" font-weight="700" fill="#2563EB">闭环：意图 → 规格 → 生成 → 验证 → 合并</text>
+
+  <rect x="72" y="160" width="172" height="130" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="86" y="190" font-size="22" font-weight="700" fill="#0F172A">意图</text>
+  <text x="86" y="214" font-size="16" fill="#2563EB">intent</text>
+  <text x="86" y="240" font-size="16" fill="#475569">你真正想达成的</text>
+  <text x="86" y="264" font-size="16" fill="#475569">用户价值与约束</text>
+
+  <rect x="270" y="160" width="172" height="130" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="284" y="190" font-size="22" font-weight="700" fill="#0F172A">规格</text>
+  <text x="284" y="214" font-size="16" fill="#2563EB">spec</text>
+  <text x="284" y="240" font-size="16" fill="#475569">把意图翻译成</text>
+  <text x="284" y="264" font-size="16" fill="#475569">可验证的行为描述</text>
+
+  <rect x="468" y="160" width="172" height="130" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="482" y="190" font-size="22" font-weight="700" fill="#0F172A">生成</text>
+  <text x="482" y="214" font-size="16" fill="#2563EB">模型</text>
+  <text x="482" y="240" font-size="16" fill="#475569">模型生成或</text>
+  <text x="482" y="264" font-size="16" fill="#475569">修改代码</text>
+
+  <rect x="666" y="160" width="172" height="130" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="680" y="190" font-size="22" font-weight="700" fill="#0F172A">验证</text>
+  <text x="680" y="214" font-size="16" fill="#2563EB">构建 · 测试</text>
+  <text x="680" y="240" font-size="16" fill="#475569">能跑的测试、</text>
+  <text x="680" y="264" font-size="16" fill="#475569">能过的构建</text>
+
+  <rect x="864" y="160" width="172" height="130" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="878" y="190" font-size="22" font-weight="700" fill="#0F172A">合并</text>
+  <text x="878" y="214" font-size="16" fill="#2563EB">diff 审查后</text>
+  <text x="878" y="240" font-size="16" fill="#475569">产出可评审的</text>
+  <text x="878" y="264" font-size="16" fill="#475569">一个 diff</text>
+
+  <line x1="248" y1="225" x2="262" y2="225" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="446" y1="225" x2="460" y2="225" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="644" y1="225" x2="658" y2="225" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="842" y1="225" x2="856" y2="225" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <path d="M 950 290 V 344 H 158 V 296" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow-blue)"/>
+  <text x="560" y="332" text-anchor="middle" font-size="16" fill="#475569">跑偏：git checkout -- . 回到干净状态，把新学到的约束补进任务卡，重开一轮</text>
+
+  <rect x="48" y="380" width="1024" height="216" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="414" font-size="22" font-weight="700" fill="#059669">三个要素缺一不可</text>
+
+  <rect x="72" y="428" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="88" y="462" font-size="22" font-weight="700" fill="#0F172A">明确的意图</text>
+  <text x="88" y="492" font-size="16" fill="#475569">要解决谁的什么问题</text>
+  <text x="88" y="516" font-size="16" fill="#475569">边界在哪里</text>
+
+  <rect x="406" y="428" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="422" y="462" font-size="22" font-weight="700" fill="#0F172A">足够的上下文</text>
+  <text x="422" y="492" font-size="16" fill="#475569">模型需要知道仓库结构、</text>
+  <text x="422" y="516" font-size="16" fill="#475569">既有约定、相关实现</text>
+
+  <rect x="740" y="428" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="756" y="462" font-size="22" font-weight="700" fill="#0F172A">可执行的验收</text>
+  <text x="756" y="492" font-size="16" fill="#475569">能跑的测试、能过的构建</text>
+  <text x="756" y="516" font-size="16" fill="#475569">能复现的手工步骤</text>
+
+  <text x="72" y="578" font-size="16" fill="#475569">缺任何一项，产出都会退化成「看起来像代码的文本」。</text>
+
+  <rect x="48" y="612" width="1024" height="180" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="646" font-size="22" font-weight="700" fill="#C2410C">人的角色：从「生产者」到三重身份</text>
+
+  <rect x="72" y="660" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="222" y="698" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">意图定义者</text>
+  <rect x="410" y="660" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="560" y="698" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">验收者</text>
+  <rect x="748" y="660" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="898" y="698" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">风险承担者</text>
+
+  <text x="72" y="748" font-size="16" fill="#475569">Vibe coding 指的是用自然语言描述意图，由模型生成或修改代码，人负责定义目标、</text>
+  <text x="72" y="772" font-size="16" fill="#475569">提供上下文、审查结果，并对最终质量负责。</text>
+</svg>
