@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="上下文预算分配与上下文中毒和噪声：规则文件加仓库地图占一成、相关源码占五成、测试与报错占两成、对话历史占两成，以及各自超支时的处理；压缩要保住约束、决策、未完成项；过期文档与矛盾示例两类信息会伤害产出，处理办法是单一事实源、正例定方向反例划红线。">
+  <title>上下文预算分配与上下文中毒和噪声</title>
+  <desc>按原文「上下文预算怎么分配」「上下文中毒与噪声」绘制。顶部是预算比例条与四张卡片：规则文件 + 仓库地图 10%（拆分规则，子目录局部加载）、相关源码 50%（只保留调用链上的文件，其余用摘要）、测试与报错 20%（贴关键堆栈，不贴全量日志）、对话历史 20%（到阈值就摘要并开新会话）。中部是压缩时要保住的三类信息：约束、决策、未完成项。底部是两类会主动伤害产出的信息：过期文档、矛盾示例，以及处理办法：单一事实源、正例定方向反例划红线。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">上下文预算分配与中毒、噪声</text>
+  <text x="48" y="86" font-size="16" fill="#475569">一个可用的经验比例：规则与地图一成、任务相关代码五成、测试与错误信息两成、对话历史两成</text>
+
+  <rect x="48" y="116" width="102" height="56" fill="#2563EB"/>
+  <rect x="150" y="116" width="512" height="56" fill="#059669"/>
+  <rect x="662" y="116" width="205" height="56" fill="#EA580C"/>
+  <rect x="867" y="116" width="205" height="56" fill="#475569"/>
+
+  <rect x="48" y="198" width="235" height="6" rx="3" fill="#2563EB"/>
+  <rect x="48" y="204" width="235" height="170" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="60" y="242" font-size="22" font-weight="700" fill="#0F172A">规则文件 + 仓库地图</text>
+  <text x="60" y="282" font-size="28" font-weight="700" fill="#2563EB">10%</text>
+  <text x="60" y="320" font-size="16" fill="#475569">拆分规则，</text>
+  <text x="60" y="346" font-size="16" fill="#475569">子目录局部加载</text>
+
+  <rect x="311" y="198" width="235" height="6" rx="3" fill="#059669"/>
+  <rect x="311" y="204" width="235" height="170" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="327" y="242" font-size="22" font-weight="700" fill="#0F172A">相关源码</text>
+  <text x="327" y="282" font-size="28" font-weight="700" fill="#059669">50%</text>
+  <text x="327" y="320" font-size="16" fill="#475569">只保留调用链上的文件</text>
+  <text x="327" y="346" font-size="16" fill="#475569">其余用摘要</text>
+
+  <rect x="574" y="198" width="235" height="6" rx="3" fill="#EA580C"/>
+  <rect x="574" y="204" width="235" height="170" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="590" y="242" font-size="22" font-weight="700" fill="#0F172A">测试与报错</text>
+  <text x="590" y="282" font-size="28" font-weight="700" fill="#EA580C">20%</text>
+  <text x="590" y="320" font-size="16" fill="#475569">贴关键堆栈，</text>
+  <text x="590" y="346" font-size="16" fill="#475569">不贴全量日志</text>
+
+  <rect x="837" y="198" width="235" height="6" rx="3" fill="#475569"/>
+  <rect x="837" y="204" width="235" height="170" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="853" y="242" font-size="22" font-weight="700" fill="#0F172A">对话历史</text>
+  <text x="853" y="282" font-size="28" font-weight="700" fill="#475569">20%</text>
+  <text x="853" y="320" font-size="16" fill="#475569">到阈值就摘要</text>
+  <text x="853" y="346" font-size="16" fill="#475569">并开新会话</text>
+
+  <text x="48" y="430" font-size="22" font-weight="700" fill="#0F172A">压缩时要保住三类信息</text>
+  <rect x="48" y="450" width="330" height="88" rx="12" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="68" y="486" font-size="22" font-weight="700" fill="#059669">约束</text>
+  <text x="68" y="514" font-size="16" fill="#475569">不许做什么</text>
+
+  <rect x="395" y="450" width="330" height="88" rx="12" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="415" y="486" font-size="22" font-weight="700" fill="#059669">决策</text>
+  <text x="415" y="514" font-size="16" fill="#475569">为什么选这个方案</text>
+
+  <rect x="742" y="450" width="330" height="88" rx="12" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="762" y="486" font-size="22" font-weight="700" fill="#059669">未完成项</text>
+  <text x="762" y="514" font-size="16" fill="#475569">下一步做什么</text>
+
+  <text x="48" y="576" font-size="16" fill="#475569">可以丢的是探索过程：试过哪些错路、看过哪些无关文件。</text>
+
+  <text x="48" y="622" font-size="22" font-weight="700" fill="#0F172A">两类会主动伤害产出的信息</text>
+
+  <rect x="48" y="642" width="500" height="114" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="68" y="678" font-size="22" font-weight="700" fill="#EA580C">过期文档</text>
+  <text x="68" y="706" font-size="16" fill="#C2410C">README 里写着旧的启动命令，模型照做后报错，</text>
+  <text x="68" y="730" font-size="16" fill="#C2410C">然后开始自行编造替代命令。</text>
+
+  <rect x="572" y="642" width="500" height="114" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="592" y="678" font-size="22" font-weight="700" fill="#EA580C">矛盾示例</text>
+  <text x="592" y="706" font-size="16" fill="#C2410C">仓库里同时存在两种错误处理风格，模型随机选一种，</text>
+  <text x="592" y="730" font-size="16" fill="#C2410C">评审时又要返工。</text>
+
+  <rect x="48" y="770" width="1024" height="110" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="802" font-size="22" font-weight="700" fill="#0F172A">处理办法：单一事实源</text>
+  <text x="68" y="826" font-size="16" fill="#475569">命令只在规则文件里写一次；风格以一处参考实现为准，并在规则里指明「参考 src/services/order.ts 的写法」。</text>
+  <text x="68" y="850" font-size="16" fill="#475569">正例定方向，反例划红线：任务卡里附上反例，如「不要像 legacy/order_old.ts 那样在 controller 里拼 SQL」。</text>
+  <text x="68" y="873" font-size="16" fill="#C2410C">反例只需要保留一条，多了反而变成新的噪声；每隔一个季度复查一次规则与反例。</text>
+</svg>

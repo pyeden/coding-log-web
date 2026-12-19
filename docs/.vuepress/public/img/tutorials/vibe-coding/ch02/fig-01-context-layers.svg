@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="上下文分层与仓库地图：上下文工程的四个动作选材、组织、压缩、隔离；仓库地图要回答的四个问题；放在 AGENTS.md 顶部的仓库地图目录职责与常见需求落点。">
+  <title>上下文分层与仓库地图</title>
+  <desc>按原文「为什么上下文比提示词更重要」「仓库地图：让模型先学会找路」绘制。顶部是上下文工程四动作：选材（哪些文件相关）、组织（地图、规则、任务卡）、压缩（长会话摘要）、隔离（按任务切会话）。左栏是仓库地图要回答的四个问题：这个仓库有哪几层、每层的职责边界、关键入口在哪、改某类需求通常要动哪些目录。右栏是放在 AGENTS.md 顶部的仓库地图示例：apps/web/、apps/api/、packages/shared/、migrations/、scripts/ 的职责。底部是常见需求的落点：新增接口、新增页面、改共享类型。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">上下文分层与仓库地图</text>
+  <text x="48" y="86" font-size="16" fill="#475569">上下文工程四动作：选材、组织、压缩、隔离；仓库地图按原文放在 AGENTS.md 顶部</text>
+
+  <rect x="48" y="116" width="235" height="84" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#2563EB">选材</text>
+  <text x="68" y="182" font-size="16" fill="#475569">哪些文件相关</text>
+
+  <rect x="311" y="116" width="235" height="84" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="331" y="152" font-size="22" font-weight="700" fill="#2563EB">组织</text>
+  <text x="331" y="182" font-size="16" fill="#475569">地图、规则、任务卡</text>
+
+  <rect x="574" y="116" width="235" height="84" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="594" y="152" font-size="22" font-weight="700" fill="#2563EB">压缩</text>
+  <text x="594" y="182" font-size="16" fill="#475569">长会话摘要</text>
+
+  <rect x="837" y="116" width="235" height="84" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="857" y="152" font-size="22" font-weight="700" fill="#2563EB">隔离</text>
+  <text x="857" y="182" font-size="16" fill="#475569">按任务切会话</text>
+
+  <text x="48" y="252" font-size="22" font-weight="700" fill="#0F172A">仓库地图：要回答四个问题</text>
+
+  <rect x="48" y="274" width="432" height="344" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="312" font-size="22" font-weight="700" fill="#0F172A">四个问题</text>
+  <text x="68" y="360" font-size="16" font-weight="700" fill="#2563EB">1</text>
+  <text x="96" y="360" font-size="16" fill="#0F172A">这个仓库有哪几层</text>
+  <text x="68" y="402" font-size="16" font-weight="700" fill="#2563EB">2</text>
+  <text x="96" y="402" font-size="16" fill="#0F172A">每层的职责边界</text>
+  <text x="68" y="444" font-size="16" font-weight="700" fill="#2563EB">3</text>
+  <text x="96" y="444" font-size="16" fill="#0F172A">关键入口在哪</text>
+  <text x="68" y="486" font-size="16" font-weight="700" fill="#2563EB">4</text>
+  <text x="96" y="486" font-size="16" fill="#0F172A">改某类需求通常要动哪些目录</text>
+  <text x="68" y="548" font-size="16" fill="#475569">地图不需要详尽，只要回答四个问题</text>
+  <text x="68" y="584" font-size="16" fill="#C2410C">过期地图比没有地图更危险</text>
+
+  <rect x="500" y="274" width="580" height="344" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="520" y="312" font-size="22" font-weight="700" fill="#0F172A">仓库地图（放在 AGENTS.md 顶部）</text>
+
+  <text x="520" y="352" font-size="16" font-weight="700" fill="#2563EB">apps/web/</text>
+  <text x="520" y="376" font-size="16" fill="#475569">前端应用，路由在 src/router，接口封装在 src/api</text>
+
+  <text x="520" y="408" font-size="16" font-weight="700" fill="#2563EB">apps/api/</text>
+  <text x="520" y="432" font-size="16" fill="#475569">后端服务，routes/ 只做参数校验与编排，业务逻辑在 services/</text>
+
+  <text x="520" y="464" font-size="16" font-weight="700" fill="#2563EB">packages/shared/</text>
+  <text x="520" y="488" font-size="16" fill="#475569">前后端共享类型，改这里要同时跑两端测试</text>
+
+  <text x="520" y="520" font-size="16" font-weight="700" fill="#2563EB">migrations/</text>
+  <text x="520" y="544" font-size="16" fill="#475569">数据库迁移，只增不改</text>
+
+  <text x="520" y="576" font-size="16" font-weight="700" fill="#2563EB">scripts/</text>
+  <text x="520" y="600" font-size="16" fill="#475569">运维脚本，禁止在业务代码中引用</text>
+
+  <text x="48" y="660" font-size="22" font-weight="700" fill="#0F172A">常见需求的落点</text>
+  <rect x="48" y="676" width="1024" height="156" rx="12" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="68" y="716" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">新增接口：</tspan>apps/api/routes/ + apps/api/services/ + 对应测试</text>
+  <text x="68" y="756" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">新增页面：</tspan>apps/web/src/views/ + 路由表 + api 封装</text>
+  <text x="68" y="796" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">改共享类型：</tspan>packages/shared/ 后跑 pnpm -r test</text>
+
+  <text x="48" y="856" font-size="16" fill="#475569">地图也会随仓库演进而过期，所以最好由 CI 或例行检查提醒：目录新增时同步更新地图。</text>
+</svg>

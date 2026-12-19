@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="规格驱动流程：先定义「对」再让模型写。流程为规格、任务卡、实现、评审；一份够用的规格包含背景、行为、错误、边界、非目标五块；任务卡用目标、范围、验收、禁止四行限定边界，并与规格分工。">
+  <title>规格驱动流程</title>
+  <desc>按原文「规格驱动：先定义「对」，再让模型写」「任务卡：控制范围的开关」「规格与任务卡的分工」绘制。顶部流程：规格（长期契约，这个能力应该怎样表现）→ 任务卡（一次性切片，改哪里、改到什么程度）→ 实现（实现已经定义清楚的契约）→ 评审（对照契约）。中部是规格五块：背景、行为、错误、边界、非目标。下部左栏是任务卡四行：目标、范围、验收、禁止；右栏是规格与任务卡的分工规则。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">规格驱动：先定义「对」，再让模型写</text>
+  <text x="48" y="86" font-size="16" fill="#475569">实现变成「满足契约」，评审变成「对照契约」；任务卡从规格里裁剪出来</text>
+
+  <rect x="48" y="118" width="220" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="64" y="150" font-size="22" font-weight="700" fill="#2563EB">规格</text>
+  <text x="64" y="178" font-size="16" fill="#475569">长期契约</text>
+  <text x="64" y="200" font-size="16" fill="#475569">这个能力应该怎样表现</text>
+
+  <text x="280" y="172" font-size="26" fill="#2563EB">→</text>
+
+  <rect x="316" y="118" width="220" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="332" y="150" font-size="22" font-weight="700" fill="#2563EB">任务卡</text>
+  <text x="332" y="178" font-size="16" fill="#475569">一次性切片</text>
+  <text x="332" y="200" font-size="16" fill="#475569">这一轮改哪里</text>
+
+  <text x="548" y="172" font-size="26" fill="#2563EB">→</text>
+
+  <rect x="584" y="118" width="220" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#2563EB">实现</text>
+  <text x="600" y="178" font-size="16" fill="#475569">满足契约</text>
+  <text x="600" y="200" font-size="16" fill="#475569">实现已经定义清楚的契约</text>
+
+  <text x="816" y="172" font-size="26" fill="#2563EB">→</text>
+
+  <rect x="852" y="118" width="220" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="868" y="150" font-size="22" font-weight="700" fill="#2563EB">评审</text>
+  <text x="868" y="178" font-size="16" fill="#475569">对照契约</text>
+  <text x="868" y="200" font-size="16" fill="#475569">评审变成对照契约</text>
+
+  <text x="48" y="256" font-size="22" font-weight="700" fill="#0F172A">一份够用的规格包含五块</text>
+
+  <rect x="48" y="280" width="190" height="196" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="318" font-size="22" font-weight="700" fill="#2563EB">背景</text>
+  <text x="66" y="358" font-size="16" fill="#475569">为什么要做</text>
+
+  <rect x="256" y="280" width="190" height="196" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="274" y="318" font-size="22" font-weight="700" fill="#2563EB">行为</text>
+  <text x="274" y="354" font-size="16" fill="#475569">输入到输出的</text>
+  <text x="274" y="378" font-size="16" fill="#475569">映射</text>
+
+  <rect x="464" y="280" width="190" height="196" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="482" y="318" font-size="22" font-weight="700" fill="#2563EB">错误</text>
+  <text x="482" y="358" font-size="16" fill="#475569">失败时返回什么</text>
+
+  <rect x="672" y="280" width="190" height="196" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="690" y="318" font-size="22" font-weight="700" fill="#2563EB">边界</text>
+  <text x="690" y="354" font-size="16" fill="#475569">空值、超长</text>
+  <text x="690" y="380" font-size="16" fill="#475569">并发、权限</text>
+
+  <rect x="880" y="280" width="190" height="196" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="898" y="318" font-size="22" font-weight="700" fill="#EA580C">非目标</text>
+  <text x="898" y="354" font-size="16" fill="#475569">这次不做什么</text>
+  <text x="898" y="392" font-size="16" fill="#C2410C">最能防止</text>
+  <text x="898" y="416" font-size="16" fill="#C2410C">范围蔓延</text>
+
+  <rect x="48" y="508" width="500" height="290" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="546" font-size="22" font-weight="700" fill="#0F172A">任务卡：四行限定边界</text>
+  <text x="68" y="590" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">目标：</tspan>这次要做什么</text>
+  <text x="68" y="632" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">范围：</tspan>具体到目录或文件</text>
+  <text x="68" y="674" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">验收：</tspan>具体到命令</text>
+  <text x="68" y="716" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">禁止：</tspan>具体到「不许做什么」</text>
+  <text x="68" y="758" font-size="16" fill="#475569">一张卡对应一个会话，做完就结束</text>
+
+  <rect x="572" y="508" width="500" height="290" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="592" y="546" font-size="22" font-weight="700" fill="#0F172A">规格与任务卡的分工</text>
+  <text x="592" y="586" font-size="16" fill="#475569">规格是长期契约，可对应多次迭代</text>
+  <text x="592" y="622" font-size="16" fill="#475569">任务卡是一次性切片，回答这一轮改哪里</text>
+  <text x="592" y="658" font-size="16" fill="#475569">改变对外行为（接口、错误码、数据结构）</text>
+  <text x="592" y="684" font-size="16" fill="#2563EB">→ 先改规格再写码</text>
+  <text x="592" y="720" font-size="16" fill="#475569">内部重构、性能优化、补测试</text>
+  <text x="592" y="746" font-size="16" fill="#059669">→ 规格不动，直接写任务卡</text>
+  <text x="592" y="782" font-size="16" fill="#475569">一张规格只描述一个能力，不超过两页</text>
+
+  <text x="48" y="840" font-size="16" fill="#475569">先定义「对」，再让模型写：非目标最容易被忽略，却最能防止范围蔓延。</text>
+</svg>
