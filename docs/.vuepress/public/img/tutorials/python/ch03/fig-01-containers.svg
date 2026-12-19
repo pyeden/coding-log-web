@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="四种核心容器对比：list 有序、可变、可重复，尾部追加和索引是 O(1)、头部插入是 O(n)；tuple 有序、不可变、可哈希，适合当「记录」或字典键；dict 键值映射，3.7 起保证插入顺序，查找平均 O(1)，键必须可哈希；set 无序不重复集合，成员判断平均 O(1)，常用于去重与集合运算；底部给出选择顺序与复杂度退化提醒。">
+  <title>四种核心容器对比：list / tuple / dict / set</title>
+  <desc>按原文「四种核心容器」绘制。蓝卡 list：有序、可变、可重复，尾部追加和索引是 O(1)，头部插入是 O(n)，随机下标多就 list，需要顺序与可变用 list。绿卡 tuple：有序、不可变，可哈希，适合当「记录」或字典键，需要不可变记录用 tuple 或 NamedTuple。蓝卡 dict：键值映射，3.7 起保证插入顺序，查找平均 O(1)，键必须可哈希，需要键值映射用 dict，按 key 查就 dict，还提供 setdefault、update 与 | 合并（3.9+）。绿卡 set：无序不重复集合，成员判断平均 O(1)，常用于去重与集合运算，需要去重或快速成员判断用 set，输出顺序不保证，需要稳定顺序就排序。橙条给出选择顺序。灰条提醒判断依据不是「哪个更高级」，而是访问模式：随机下标多就 list，按 key 查就 dict，只判断存在性就 set；容器选错往往不会报错，只会让复杂度悄悄从 O(1) 退化到 O(n)；字典还提供 setdefault、update 与 | 合并（3.9+），写配置合并时比手写循环清晰。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">四种核心容器：按访问模式选，不是按「高级」选</text>
+  <text x="48" y="88" font-size="16" fill="#475569">选择依据不是「哪个更高级」，而是访问模式：随机下标多就 list，按 key 查就 dict，只判断存在性就 set</text>
+
+  <rect x="48" y="116" width="500" height="220" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">list：有序、可变、可重复</text>
+  <text x="80" y="190" font-size="16" fill="#475569">尾部追加和索引是 O(1)，头部插入是 O(n)</text>
+  <text x="80" y="222" font-size="16" fill="#475569">随机下标多就 list</text>
+  <text x="80" y="254" font-size="16" fill="#475569">需要顺序与可变用 list</text>
+
+  <rect x="572" y="116" width="500" height="220" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="22" font-weight="700" fill="#059669">tuple：有序、不可变、可哈希</text>
+  <text x="604" y="190" font-size="16" fill="#475569">有序、不可变，可哈希</text>
+  <text x="604" y="222" font-size="16" fill="#475569">适合当「记录」或字典键</text>
+  <text x="604" y="254" font-size="16" fill="#475569">需要不可变记录用 tuple 或 NamedTuple</text>
+
+  <rect x="48" y="356" width="500" height="220" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="392" font-size="22" font-weight="700" fill="#2563EB">dict：键值映射</text>
+  <text x="80" y="430" font-size="16" fill="#475569">键值映射，3.7 起保证插入顺序</text>
+  <text x="80" y="462" font-size="16" fill="#475569">查找平均 O(1)，键必须可哈希</text>
+  <text x="80" y="494" font-size="16" fill="#475569">需要键值映射用 dict，按 key 查就 dict</text>
+  <text x="80" y="526" font-size="16" fill="#475569">setdefault、update 与 | 合并（3.9+）</text>
+
+  <rect x="572" y="356" width="500" height="220" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="392" font-size="22" font-weight="700" fill="#059669">set：无序不重复集合</text>
+  <text x="604" y="430" font-size="16" fill="#475569">无序不重复集合，成员判断平均 O(1)</text>
+  <text x="604" y="462" font-size="16" fill="#475569">常用于去重与集合运算</text>
+  <text x="604" y="494" font-size="16" fill="#475569">需要去重或快速成员判断用 set</text>
+  <text x="604" y="526" font-size="16" fill="#475569">输出顺序不保证，需要稳定顺序就排序</text>
+
+  <rect x="48" y="596" width="1024" height="160" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="634" font-size="20" font-weight="700" fill="#EA580C">选择顺序：按访问模式决定容器</text>
+  <text x="80" y="666" font-size="16" fill="#475569">选择顺序：需要键值映射用 dict，需要去重或快速成员判断用 set，</text>
+  <text x="80" y="696" font-size="16" fill="#475569">需要顺序与可变用 list，需要不可变记录用 tuple 或 NamedTuple。</text>
+  <text x="80" y="726" font-size="16" fill="#C2410C">容器选错往往不会报错，只会让复杂度悄悄从 O(1) 退化到 O(n)。</text>
+
+  <rect x="48" y="776" width="1024" height="88" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="810" font-size="16" fill="#475569">判断依据不是「哪个更高级」，而是访问模式：随机下标多就 list，按 key 查就 dict，只判断存在性就 set。</text>
+  <text x="72" y="840" font-size="16" fill="#475569">字典还提供 setdefault、update 与 | 合并（3.9+），写配置合并时比手写循环清晰。</text>
+</svg>

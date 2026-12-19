@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" width="1120" height="830" role="img" aria-label="浅拷贝与可变默认值陷阱：b = a 只是别名，a.copy()、a[:]、list(a) 是浅拷贝，内层可变对象仍共享；grid = [[0, 0], [0, 0]] 经 shallow = grid.copy()、shallow[0][0] = 9 后 grid 变成 [[9, 0], [0, 0]]；深拷贝用 copy.deepcopy，deep[1][1] = 7 后 grid 不受影响；默认参数只在函数定义时求值一次，可变默认值成了跨调用共享的全局缓存，错误示范 bucket=[] 两次调用得到 [1] 与 [1, 2]，正确写法默认 None 并在函数内部创建，得到 [1] [2]。">
+  <title>浅拷贝与可变默认值：共享的是内层对象</title>
+  <desc>按原文「浅拷贝与可变默认值」绘制。左上蓝卡：b = a 只是别名；a.copy()、a[:]、list(a) 是浅拷贝，内层可变对象仍共享；grid = [[0, 0], [0, 0]]、shallow = grid.copy()、shallow[0][0] = 9 后 print(grid) 得到 [[9, 0], [0, 0]]：内层共享。右上绿卡：deep = copy.deepcopy(grid)、deep[1][1] = 7 后 print(grid) 不受影响；深拷贝用 copy.deepcopy，但先问自己是否真的需要。底部橙卡：默认参数只在函数定义时求值一次，于是可变默认值成了跨调用共享的「全局缓存」。错误示范 def append_bad(item, bucket=[])，两次调用 print(append_bad(1)) 得到 [1]、print(append_bad(2)) 得到 [1, 2]，不是 [2]。正确写法 def append_item(item, bucket=None)，if bucket is None: bucket = []，函数内部再创建，print(append_item(1), append_item(2)) 得到 [1] [2]。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="830" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">浅拷贝与可变默认值：共享的是内层对象</text>
+  <text x="48" y="88" font-size="16" fill="#475569">b = a 只是别名；a.copy()、a[:]、list(a) 是浅拷贝，内层可变对象仍共享</text>
+
+  <rect x="48" y="116" width="500" height="250" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">浅拷贝：a.copy() 后内层仍共享</text>
+  <text x="80" y="190" font-size="16" fill="#475569">b = a 只是别名</text>
+  <text x="80" y="220" font-size="16" fill="#475569">a.copy()、a[:]、list(a) 是浅拷贝</text>
+  <text x="80" y="250" font-size="16" fill="#475569">grid = [[0, 0], [0, 0]]</text>
+  <text x="80" y="280" font-size="16" fill="#475569">shallow = grid.copy()</text>
+  <text x="80" y="310" font-size="16" fill="#475569">shallow[0][0] = 9</text>
+  <text x="80" y="340" font-size="16" fill="#475569">print(grid)  # [[9, 0], [0, 0]]：内层共享</text>
+
+  <rect x="572" y="116" width="500" height="250" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="604" y="152" font-size="22" font-weight="700" fill="#059669">深拷贝：copy.deepcopy</text>
+  <text x="604" y="190" font-size="16" fill="#475569">deep = copy.deepcopy(grid)</text>
+  <text x="604" y="220" font-size="16" fill="#475569">deep[1][1] = 7</text>
+  <text x="604" y="250" font-size="16" fill="#475569">print(grid)  # 不受影响</text>
+  <text x="604" y="280" font-size="16" fill="#475569">深拷贝用 copy.deepcopy</text>
+  <text x="604" y="310" font-size="16" fill="#475569">但先问自己是否真的需要</text>
+
+  <rect x="48" y="386" width="1024" height="420" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="426" font-size="20" font-weight="700" fill="#EA580C">可变默认值：默认参数只在函数定义时求值一次</text>
+  <text x="72" y="458" font-size="16" fill="#475569">于是可变默认值成了跨调用共享的「全局缓存」</text>
+
+  <rect x="72" y="478" width="472" height="310" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="512" font-size="18" font-weight="700" fill="#C2410C">错误示范：bucket=[]</text>
+  <text x="92" y="546" font-size="16" fill="#475569">def append_bad(item, bucket=[]):</text>
+  <text x="92" y="576" font-size="16" fill="#475569">    bucket.append(item)</text>
+  <text x="92" y="606" font-size="16" fill="#475569">    return bucket</text>
+  <text x="92" y="636" font-size="16" fill="#475569">print(append_bad(1))   # [1]</text>
+  <text x="92" y="666" font-size="16" fill="#475569">print(append_bad(2))   # [1, 2]，不是 [2]</text>
+
+  <rect x="576" y="478" width="472" height="310" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="596" y="512" font-size="18" font-weight="700" fill="#059669">正确写法：bucket=None</text>
+  <text x="596" y="546" font-size="16" fill="#475569">def append_item(item, bucket=None):</text>
+  <text x="596" y="576" font-size="16" fill="#475569">    if bucket is None:</text>
+  <text x="596" y="606" font-size="16" fill="#475569">        bucket = []</text>
+  <text x="596" y="636" font-size="16" fill="#475569">    bucket.append(item)</text>
+  <text x="596" y="666" font-size="16" fill="#475569">    return bucket</text>
+  <text x="596" y="696" font-size="16" fill="#475569">print(append_item(1), append_item(2))</text>
+  <text x="596" y="726" font-size="16" fill="#475569">    # [1] [2]</text>
+</svg>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="1120" height="770" role="img" aria-label="推导式与生成器表达式：列表推导式用表达式构造容器，比手写循环更快也更清晰；字典与集合推导式同样构造容器；生成器表达式用圆括号，惰性求值，适合大数据流，不建中间列表；嵌套推导式的顺序与嵌套 for 循环一致，先写外层，超过两层嵌套就该改回普通循环。">
+  <title>推导式与生成器表达式：求值时机与内存</title>
+  <desc>按原文「推导式与生成器表达式」绘制。蓝卡列表推导式：squares = [x * x for x in range(6) if x % 2 == 0] 结果 [0, 4, 16]，列表、字典、集合推导式是「用表达式构造容器」的语法糖，比手写循环更快也更清晰。绿卡字典与集合推导式：lengths = {w: len(w) for w in ["py", "rust", "go"]} 结果 {'py': 2, 'rust': 4, 'go': 2}。橙卡生成器表达式：total = sum(x * x for x in range(1_000_000)) 不建中间列表，用圆括号，惰性求值，适合大数据流。对比带左侧给出 matrix = [[1, 2], [3, 4]]、flat = [n for row in matrix for n in row]、print(flat) 得到 [1, 2, 3, 4]；右侧重申生成器表达式用圆括号、惰性求值，不建中间列表。灰条：嵌套推导式的顺序与嵌套 for 循环一致，先写外层；可读性优先，超过两层嵌套就该改回普通循环。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="770" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">推导式与生成器表达式：求值时机与内存</text>
+  <text x="48" y="88" font-size="16" fill="#475569">列表、字典、集合推导式是「用表达式构造容器」的语法糖；生成器表达式用圆括号，惰性求值，适合大数据流</text>
+
+  <rect x="48" y="116" width="328" height="240" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#2563EB">列表推导式 []</text>
+  <text x="68" y="190" font-size="16" fill="#475569">squares = [x * x for x</text>
+  <text x="68" y="218" font-size="16" fill="#475569">    in range(6) if x % 2 == 0]</text>
+  <text x="68" y="246" font-size="16" fill="#475569">结果：[0, 4, 16]</text>
+  <text x="68" y="274" font-size="16" fill="#475569">用表达式构造容器</text>
+  <text x="68" y="302" font-size="16" fill="#475569">比手写循环更快也更清晰</text>
+
+  <rect x="396" y="116" width="328" height="240" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="416" y="152" font-size="22" font-weight="700" fill="#059669">字典 / 集合推导式 {}</text>
+  <text x="416" y="190" font-size="16" fill="#475569">lengths = {w: len(w) for</text>
+  <text x="416" y="218" font-size="16" fill="#475569">    w in ["py", "rust", "go"]}</text>
+  <text x="416" y="246" font-size="16" fill="#475569">结果：{'py': 2,</text>
+  <text x="416" y="274" font-size="16" fill="#475569">  'rust': 4, 'go': 2}</text>
+  <text x="416" y="302" font-size="16" fill="#475569">字典、集合推导式同为语法糖</text>
+
+  <rect x="744" y="116" width="328" height="240" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="764" y="152" font-size="22" font-weight="700" fill="#EA580C">生成器表达式 ()</text>
+  <text x="764" y="190" font-size="16" fill="#475569">total = sum(x * x for x</text>
+  <text x="764" y="218" font-size="16" fill="#475569">    in range(1_000_000))</text>
+  <text x="764" y="246" font-size="16" fill="#475569">不建中间列表</text>
+  <text x="764" y="274" font-size="16" fill="#475569">用圆括号，惰性求值</text>
+  <text x="764" y="302" font-size="16" fill="#475569">适合大数据流</text>
+
+  <rect x="48" y="376" width="500" height="250" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="414" font-size="20" font-weight="700" fill="#2563EB">推导式：用表达式构造容器</text>
+  <text x="80" y="452" font-size="16" fill="#475569">列表、字典、集合推导式是「用表达式构造容器」的语法糖</text>
+  <text x="80" y="482" font-size="16" fill="#475569">比手写循环更快也更清晰</text>
+  <text x="80" y="512" font-size="16" fill="#475569">matrix = [[1, 2], [3, 4]]</text>
+  <text x="80" y="542" font-size="16" fill="#475569">flat = [n for row in matrix for n in row]</text>
+  <text x="80" y="572" font-size="16" fill="#475569">print(flat)  # [1, 2, 3, 4]</text>
+
+  <rect x="572" y="376" width="500" height="250" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="604" y="414" font-size="20" font-weight="700" fill="#EA580C">生成器表达式：惰性求值</text>
+  <text x="604" y="452" font-size="16" fill="#475569">用圆括号，惰性求值，适合大数据流</text>
+  <text x="604" y="482" font-size="16" fill="#475569">total = sum(x * x for x in range(1_000_000))</text>
+  <text x="604" y="512" font-size="16" fill="#475569"># 不建中间列表</text>
+  <text x="604" y="542" font-size="16" fill="#475569">print(total)</text>
+
+  <rect x="48" y="646" width="1024" height="100" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="682" font-size="16" fill="#475569">嵌套推导式的顺序与嵌套 for 循环一致：先写外层。</text>
+  <text x="72" y="714" font-size="16" fill="#475569">可读性优先，超过两层嵌套就该改回普通循环。</text>
+</svg>
