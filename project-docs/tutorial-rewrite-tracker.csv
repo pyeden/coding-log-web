@@ -22,7 +22,7 @@
 21,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/03.会话、队列与状态.md,/pages/990caa52a41217f2/,会话、队列与状态,0,1661,已上线,pm,46cb40a,2026-12-20-tutorial-openclaw-ch03-46cb40a,2026-12-20,3新图(会话模型/队列车道/状态生命周期)+教程骨架; 原文41行20块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/1ed03cd3128bf5b9/ 200
 22,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/04.上下文工程与压缩.md,/pages/1ed03cd3128bf5b9/,上下文工程与压缩,0,1823,已上线,pm,bf1fba3,2026-12-20-tutorial-openclaw-ch04-bf1fba3,2026-12-20,3新图(上下文预算/压缩流程/prompt组装)+教程骨架; 原文20段逐字保留; ui PASS修fig-03压线(3a025cf); QA首轮FAIL(版本说明术语表18项实际19)退回coder修bf1fba3后复验PASS; 线上200/5details/3SVG 200; 下一篇/pages/cf67755e82f636f0/ 200
 23,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/05.工具、沙箱与权限边界.md,/pages/cf67755e82f636f0/,工具、沙箱与权限边界,0,1688,已上线,pm,85869fd,2026-12-20-tutorial-openclaw-ch05-85869fd,2026-12-20,3新图(权限分层/沙箱边界/工具审批流)+教程骨架; 原文20段逐字保留; ui PASS改fig-02/03(85869fd); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/615412a16e428b56/ 200
-24,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/06.记忆体系：五层模型与写入闸门.md,/pages/615412a16e428b56/,记忆体系：五层模型与写入闸门,0,1990,待改造,,,,,
+24,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/06.记忆体系：五层模型与写入闸门.md,/pages/615412a16e428b56/,记忆体系：五层模型与写入闸门,0,1990,开发中,coder,,,,
 25,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/07.扩展机制：插件、渠道、技能与自动化.md,/pages/2ccdd3b77e3471f5/,扩展机制：插件、渠道、技能与自动化,0,1845,待改造,,,,,
 26,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/08.多智能体与协作拓扑.md,/pages/110a0f0283046ed1/,多智能体与协作拓扑,0,1783,待改造,,,,,
 27,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/09.架构心得：可复用的-AI-应用设计原则.md,/pages/fbc433983c2b51a8/,架构心得：可复用的 AI 应用设计原则,0,1751,待改造,,,,,
