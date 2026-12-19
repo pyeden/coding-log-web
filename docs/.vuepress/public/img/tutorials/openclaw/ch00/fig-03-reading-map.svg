@@ -80,7 +80,8 @@
   <text x="808" y="646" font-size="16" fill="#475569">可复用的 AI 应用设计原则</text>
 
   <rect x="48" y="700" width="1024" height="56" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="68" y="735" font-size="16" fill="#1E3A8A">完整心智模型：按 01→09 顺序读：Gateway 全景 → turn 生命周期 → 会话与队列 → 上下文、工具权限、记忆 → 扩展、多智能体、可复用原则</text>
+  <text x="68" y="724" font-size="16" fill="#1E3A8A">完整心智模型（按 01→09 顺序读）：Gateway 全景 → turn 生命周期 → 会话与队列</text>
+  <text x="68" y="746" font-size="16" fill="#1E3A8A">→ 上下文、工具权限、记忆 → 扩展、多智能体与可复用原则</text>
 
   <rect x="48" y="772" width="1024" height="56" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="68" y="807" font-size="16" fill="#047857">快速改代码：01 → 02 → 05 → 07：先看请求怎么进来，再看工具权限与插件挂载点，足以定位大多数接入问题</text>
