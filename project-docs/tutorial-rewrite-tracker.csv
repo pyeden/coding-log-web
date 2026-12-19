@@ -25,7 +25,7 @@
 24,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/06.记忆体系：五层模型与写入闸门.md,/pages/615412a16e428b56/,记忆体系：五层模型与写入闸门,0,1990,已上线,pm,e9ae695,2026-12-20-tutorial-openclaw-ch06-e9ae695,2026-12-20,3新图(五层记忆/写入闸门/召回路径)+教程骨架; 原文逐段保留; ui PASS改fig-02箭头/fig-03内边距(e9ae695); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/2ccdd3b77e3471f5/ 200
 25,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/07.扩展机制：插件、渠道、技能与自动化.md,/pages/2ccdd3b77e3471f5/,扩展机制：插件、渠道、技能与自动化,0,1845,已上线,pm,2aad8c6,2026-12-20-tutorial-openclaw-ch07-2aad8c6,2026-12-20,3新图(扩展点/插件生命周期/渠道到技能)+教程骨架; 原文20块40行逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/110a0f0283046ed1/ 200
 26,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/08.多智能体与协作拓扑.md,/pages/110a0f0283046ed1/,多智能体与协作拓扑,0,1783,已上线,pm,041bb8c,2026-12-20-tutorial-openclaw-ch08-041bb8c,2026-12-20,3新图(协作拓扑/绑定路由/消息流转)+教程骨架; 原文19段逐字保留; ui PASS改图1(041bb8c); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/fbc433983c2b51a8/ 200
-27,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/09.架构心得：可复用的-AI-应用设计原则.md,/pages/fbc433983c2b51a8/,架构心得：可复用的 AI 应用设计原则,0,1751,待改造,,,,,
+27,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/09.架构心得：可复用的-AI-应用设计原则.md,/pages/fbc433983c2b51a8/,架构心得：可复用的 AI 应用设计原则,0,1751,开发中,coder,,,,
 28,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/00.导读：Vibe coding 是什么.md,/note/vibe-coding/intro/,导读：Vibe coding 是什么,0,3278,待改造,,,,,
 29,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/01.工具链与选型.md,/note/vibe-coding/tools/,工具链与选型,0,3226,待改造,,,,,
 30,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/02.上下文工程与规格驱动.md,/note/vibe-coding/context/,上下文工程与规格驱动,0,3175,待改造,,,,,
