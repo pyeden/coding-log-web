@@ -27,7 +27,7 @@
 26,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/08.多智能体与协作拓扑.md,/pages/110a0f0283046ed1/,多智能体与协作拓扑,0,1783,已上线,pm,041bb8c,2026-12-20-tutorial-openclaw-ch08-041bb8c,2026-12-20,3新图(协作拓扑/绑定路由/消息流转)+教程骨架; 原文19段逐字保留; ui PASS改图1(041bb8c); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/fbc433983c2b51a8/ 200
 27,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/09.架构心得：可复用的-AI-应用设计原则.md,/pages/fbc433983c2b51a8/,架构心得：可复用的 AI 应用设计原则,0,1751,已上线,pm,0f4d159,2026-12-20-tutorial-openclaw-ch09-0f4d159,2026-12-20,3新图(10原则全景/控制面数据面/落地检查表)+教程骨架; 原文5段含10原则与最后三条自检逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/vibe-coding/intro/ 200
 28,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/00.导读：Vibe coding 是什么.md,/note/vibe-coding/intro/,导读：Vibe coding 是什么,0,3278,已上线,pm,3db2cd5,2026-12-20-tutorial-vibe-coding-ch00-3db2cd5,2026-12-20,3新图(vibe闭环/三道闸门+四类风险/协作回合)+教程骨架; 原文12节逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/vibe-coding/tools/ 200
-29,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/01.工具链与选型.md,/note/vibe-coding/tools/,工具链与选型,0,3226,待改造,,,,,
+29,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/01.工具链与选型.md,/note/vibe-coding/tools/,工具链与选型,0,3226,开发中,coder,,,,
 30,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/02.上下文工程与规格驱动.md,/note/vibe-coding/context/,上下文工程与规格驱动,0,3175,待改造,,,,,
 31,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/03.从需求到合并的工作流.md,/note/vibe-coding/workflow/,从需求到合并的工作流,0,3153,待改造,,,,,
 32,P1,AI技术/05.Vibe coding学习笔记,docs/07.AI技术/05.Vibe coding学习笔记/04.质量、安全与团队落地.md,/note/vibe-coding/quality/,质量、安全与团队落地,0,3148,待改造,,,,,
