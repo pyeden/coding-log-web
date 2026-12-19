@@ -33,21 +33,21 @@
   <text x="68" y="462" font-size="22" font-weight="700" fill="#2563EB">团队落地路线：三阶段不要跳</text>
 
   <rect x="68" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="84" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段一：个人试点（两到四周）</text>
+  <text x="84" y="512" font-size="18" font-weight="700" fill="#2563EB">阶段一：个人试点（两到四周）</text>
   <text x="84" y="542" font-size="16" fill="#475569">目标不是提效数字，而是收集「哪些</text>
   <text x="84" y="568" font-size="16" fill="#475569">任务适合、哪些不适合」的具体案例</text>
   <text x="84" y="594" font-size="16" fill="#475569">产出：一页纸的经验（有效任务类型、</text>
   <text x="84" y="620" font-size="16" fill="#475569">失败模式、规则文件片段）</text>
 
   <rect x="400" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="416" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段二：小队规范（一到两个月）</text>
+  <text x="416" y="512" font-size="18" font-weight="700" fill="#2563EB">阶段二：小队规范（一到两个月）</text>
   <text x="416" y="542" font-size="16" fill="#475569">统一规则文件、任务卡模板、PR 清单、</text>
   <text x="416" y="568" font-size="16" fill="#475569">评审分级</text>
   <text x="416" y="594" font-size="16" fill="#475569">选一个仓库做完整落地，包括测试</text>
   <text x="416" y="620" font-size="16" fill="#475569">补齐与 CI 门禁</text>
 
   <rect x="732" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="748" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段三：组织基线（持续）</text>
+  <text x="748" y="512" font-size="18" font-weight="700" fill="#2563EB">阶段三：组织基线（持续）</text>
   <text x="748" y="542" font-size="16" fill="#475569">依赖白名单、密钥扫描、沙箱策略、</text>
   <text x="748" y="568" font-size="16" fill="#475569">审计日志、度量看板</text>
   <text x="748" y="594" font-size="16" fill="#475569">例外流程：记录理由与复审时间</text>
