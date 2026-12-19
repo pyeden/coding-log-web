@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="系统提示的组装顺序与缓存边界：buildAgentSystemPrompt 是纯渲染器，只根据显式输入生成文本，不直接读全局配置；buildConfiguredAgentSystemPrompt 在其上应用配置驱动开关，包括 owner 展示、TTS 提示、模型别名、记忆引用模式、子 Agent 委派模式；运行时适配器 embedded、CLI、导出预览、compaction 收集工具、沙箱状态、渠道能力、上下文文件与 provider 贡献等实时事实；固定结构包含 Tooling、Execution Bias、Promised Work、Care、Runtime Context、Skills、OpenClaw Control、Messaging、Workspace、Documentation、Workspace Files、Sandbox、Temporal Context、Assistant Output Directives 等；内部缓存边界之上放 Project Context、静态记忆召回指令等稳定长内容，之下放 UI 展示、Messaging、Runtime、Temporal Context、当前 elevated 级别等易变的每轮内容；用 prompt 快照测试降低放错位置的风险">
+  <title>系统提示的组装顺序与缓存边界</title>
+  <desc>按原文「机制拆解 · 系统提示的三层装配」与「设计取舍」展开：三层装配从左到右为纯渲染器、配置开关、运行时适配器；中间列出固定结构段落；底部以内部缓存边界分隔稳定长内容与每轮易变内容，并说明导出提示与真实运行一致以及 prompt 快照测试的作用。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">系统提示的组装顺序与缓存边界</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · 系统提示的三层装配」与「设计取舍」：三层装配、固定结构、稳定在上 / 易变在下</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#2563EB">① 三层装配：纯渲染器 → 配置开关 → 运行时适配器</text>
+
+  <rect x="48" y="140" width="330" height="160" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="172" font-size="18" font-weight="700" fill="#2563EB">渲染层</text>
+  <text x="72" y="198" font-size="16" fill="#475569">buildAgentSystemPrompt</text>
+  <text x="72" y="226" font-size="16" fill="#475569">纯渲染器，只根据显式输入</text>
+  <text x="72" y="252" font-size="16" fill="#475569">生成文本，不直接读全局配置</text>
+
+  <rect x="395" y="140" width="330" height="160" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="419" y="172" font-size="18" font-weight="700" fill="#059669">配置装配层</text>
+  <text x="419" y="198" font-size="16" fill="#475569">buildConfiguredAgentSystemPrompt</text>
+  <text x="419" y="226" font-size="16" fill="#475569">配置驱动开关：owner 展示、</text>
+  <text x="419" y="252" font-size="16" fill="#475569">TTS 提示、模型别名、记忆引用模式</text>
+  <text x="419" y="278" font-size="16" fill="#475569">子 Agent 委派模式</text>
+
+  <rect x="742" y="140" width="330" height="160" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="766" y="172" font-size="18" font-weight="700" fill="#EA580C">运行时适配器</text>
+  <text x="766" y="198" font-size="16" fill="#475569">embedded / CLI / 导出预览 / compaction</text>
+  <text x="766" y="226" font-size="16" fill="#475569">收集实时事实：工具、沙箱状态、</text>
+  <text x="766" y="252" font-size="16" fill="#475569">渠道能力、上下文文件、provider 贡献</text>
+
+  <text x="48" y="344" font-size="20" font-weight="700" fill="#2563EB">② 固定结构（等）</text>
+  <rect x="48" y="360" width="1024" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="400" font-size="16" fill="#475569">Tooling · Execution Bias · Promised Work · Care · Runtime Context · Skills · OpenClaw Control</text>
+  <text x="72" y="428" font-size="16" fill="#475569">Messaging · Workspace · Documentation · Workspace Files · Sandbox · Temporal Context · Assistant Output Directives</text>
+
+  <text x="48" y="492" font-size="20" font-weight="700" fill="#2563EB">③ 内部缓存边界：稳定在上，易变在下</text>
+
+  <rect x="48" y="512" width="1024" height="112" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="544" font-size="18" font-weight="700" fill="#2563EB">缓存边界之上：稳定的长内容</text>
+  <text x="72" y="574" font-size="16" fill="#475569">Project Context、静态记忆召回指令</text>
+  <text x="72" y="602" font-size="16" fill="#475569">让支持前缀缓存的后端可以复用稳定前缀</text>
+
+  <line x1="48" y1="642" x2="1072" y2="642" stroke="#EA580C" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1072" y="634" font-size="16" fill="#C2410C" text-anchor="end">内部缓存边界</text>
+
+  <rect x="48" y="656" width="1024" height="124" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="688" font-size="18" font-weight="700" fill="#EA580C">缓存边界之下：易变的每轮内容</text>
+  <text x="72" y="718" font-size="16" fill="#475569">UI 展示、Messaging、Runtime、Temporal Context、当前 elevated 级别</text>
+  <text x="72" y="746" font-size="16" fill="#475569">放错位置不会立刻报错，只会让缓存失效或让模型看到过期信息</text>
+
+  <rect x="48" y="804" width="1024" height="72" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="834" font-size="16" fill="#475569">维护：稳定内容在上、易变内容在下 + prompt 快照测试，降低放错位置的风险</text>
+  <text x="72" y="862" font-size="16" fill="#475569">导出提示与真实运行保持一致，又不会把所有运行时细节塞进一个巨型 builder</text>
+</svg>

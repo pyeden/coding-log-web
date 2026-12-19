@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1064" width="1120" height="1064" role="img" aria-label="压缩触发与流程：什么时候压（会话接近模型上下文上限或 provider 返回上下文溢出错误，压缩前可触发静默 memory flush，失败不阻塞回复）；压什么（较早对话总结成一条 compact entry 写回 transcript，内置总结一次请求处理旧历史）；保留什么（最近消息，assistant 工具调用与对应 toolResult 不被拆开，切在工具块中间会把边界移开）；流程：选择切分点、总结旧历史（输入上限 160000 字符约 40000 token，超限时按最新消息原文一半、用户消息四分之一、最旧消息十分之一、其余均匀采样，缺口标注遗漏条数，中日韩字符按近似 token 权重计算）、默认 mode safeguard 做摘要质量审计、写回 transcript；失败路径：摘要超时 deadline 或 HTTP 408/504 提交没有摘要的压缩结果并保留最近消息和原请求继续本轮，溢出恢复从记录结果继续不重放已完成动作">
+  <title>Compaction：什么时候压、压什么、保留什么</title>
+  <desc>按原文「机制拆解 · compaction」展开。顶部三栏回答触发条件、压缩对象与保留内容；中间五步为触发、选择切分点、总结旧历史、safeguard 摘要质量审计、写回 transcript；底部给出摘要超时提交无摘要压缩结果与溢出恢复从记录结果继续的失败路径。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1064" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">Compaction：什么时候压、压什么、保留什么</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · compaction」：触发、切分、总结、审计、写回与失败路径</text>
+
+  <rect x="48" y="128" width="328" height="156" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="160" font-size="18" font-weight="700" fill="#EA580C">什么时候压</text>
+  <text x="72" y="190" font-size="16" fill="#475569">会话接近模型上下文上限</text>
+  <text x="72" y="216" font-size="16" fill="#475569">或 provider 返回上下文溢出错误</text>
+  <text x="72" y="242" font-size="16" fill="#475569">压缩前可触发静默 memory flush</text>
+  <text x="72" y="268" font-size="16" fill="#475569">flush 失败不会阻塞回复</text>
+
+  <rect x="396" y="128" width="328" height="156" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="420" y="160" font-size="18" font-weight="700" fill="#2563EB">压什么</text>
+  <text x="420" y="190" font-size="16" fill="#475569">较早的对话</text>
+  <text x="420" y="216" font-size="16" fill="#475569">总结成一条 compact entry</text>
+  <text x="420" y="242" font-size="16" fill="#475569">写回 transcript</text>
+  <text x="420" y="268" font-size="16" fill="#475569">内置总结一次请求处理旧历史</text>
+
+  <rect x="744" y="128" width="328" height="156" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="768" y="160" font-size="18" font-weight="700" fill="#059669">保留什么</text>
+  <text x="768" y="190" font-size="16" fill="#475569">最近消息</text>
+  <text x="768" y="216" font-size="16" fill="#475569">assistant 工具调用与对应</text>
+  <text x="768" y="242" font-size="16" fill="#475569">toolResult 不被拆开</text>
+  <text x="768" y="268" font-size="16" fill="#475569">切在工具块中间会把边界移开</text>
+
+  <text x="48" y="326" font-size="20" font-weight="700" fill="#2563EB">压缩流程（内置总结，默认 safeguard）</text>
+
+  <rect x="48" y="346" width="1024" height="82" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="374" font-size="18" font-weight="700" fill="#2563EB">① 触发</text>
+  <text x="72" y="402" font-size="16" fill="#475569">接近上下文上限，或 provider 返回上下文溢出错误；压缩前可触发静默 memory flush（失败不阻塞回复）</text>
+  <line x1="560" y1="432" x2="560" y2="446" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="552,444 568,444 560,454" fill="#2563EB"/>
+
+  <rect x="48" y="454" width="1024" height="82" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="482" font-size="18" font-weight="700" fill="#2563EB">② 选择切分点</text>
+  <text x="72" y="510" font-size="16" fill="#475569">保证 assistant 的工具调用与对应 toolResult 不被拆开；如果切在工具块中间，会把边界移开</text>
+  <line x1="560" y1="540" x2="560" y2="546" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="552,544 568,544 560,554" fill="#2563EB"/>
+
+  <rect x="48" y="554" width="1024" height="142" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="584" font-size="18" font-weight="700" fill="#2563EB">③ 总结旧历史</text>
+  <text x="72" y="612" font-size="16" fill="#475569">一次请求处理旧历史，输入上限 160000 字符（约 40000 token），或按总结模型自己的窗口取更小值</text>
+  <text x="72" y="640" font-size="16" fill="#475569">超限时按四档采样填充：最新消息原文一半、用户消息四分之一、最旧消息十分之一、其余均匀采样</text>
+  <text x="72" y="668" font-size="16" fill="#475569">缺口处标注遗漏条数；中文、日文、韩文字符按近似 token 权重计算</text>
+  <line x1="560" y1="700" x2="560" y2="706" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="552,704 568,704 560,714" fill="#2563EB"/>
+
+  <rect x="48" y="716" width="1024" height="94" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="746" font-size="18" font-weight="700" fill="#EA580C">④ safeguard 摘要质量审计</text>
+  <text x="72" y="774" font-size="16" fill="#475569">默认 mode: "safeguard"；不合格只允许有限次纠正</text>
+  <text x="72" y="800" font-size="16" fill="#475569">仍不合格就不写 transcript，保留原历史</text>
+  <line x1="560" y1="814" x2="560" y2="820" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="552,818 568,818 560,828" fill="#2563EB"/>
+
+  <rect x="48" y="830" width="1024" height="82" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="858" font-size="18" font-weight="700" fill="#059669">⑤ 写回 transcript</text>
+  <text x="72" y="886" font-size="16" fill="#475569">较早对话总结成一条 compact entry，写回 transcript，并保留最近消息，继续本轮</text>
+
+  <rect x="48" y="936" width="500" height="104" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="966" font-size="18" font-weight="700" fill="#C2410C">超时兜底</text>
+  <text x="72" y="992" font-size="16" fill="#475569">摘要超时（deadline 或 HTTP 408/504）</text>
+  <text x="72" y="1018" font-size="16" fill="#475569">提交无摘要压缩结果，保留最近消息和原请求，继续本轮</text>
+
+  <rect x="572" y="936" width="500" height="104" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="596" y="966" font-size="18" font-weight="700" fill="#2563EB">溢出恢复</text>
+  <text x="596" y="992" font-size="16" fill="#475569">工具结果已结算后，从记录结果继续</text>
+  <text x="596" y="1018" font-size="16" fill="#475569">不重放已完成动作；memory flush 失败不阻塞</text>
+</svg>

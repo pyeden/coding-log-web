@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 848" width="1120" height="848" role="img" aria-label="上下文窗口预算：留在现场的有固定结构的系统提示、bootstrap 注入（单文件 20000 字符、总上限 60000 字符、USER.md 4000 字符、子 Agent 只注入 AGENTS.md）、技能目录（name、description、location）、工具列表文本与 JSON schema、最近对话；按需读取的有 SKILL.md、memory 日常笔记（memory_search 与 memory_get）和注入副本被截断后要求直读的原文件；超限时 compaction 把较早对话总结成 compact entry，保留最近消息且不拆开工具调用与 toolResult，总结输入上限 160000 字符约 40000 token，默认 mode safeguard，memory flush 失败不阻塞回复，摘要超时提交无摘要结果继续本轮">
+  <title>上下文窗口预算：什么留在现场、什么按需取、超限压什么</title>
+  <desc>按原文「要解决的问题」与「机制拆解」展开：系统提示固定结构、bootstrap 限额注入、技能目录只含 name/description/location、工具列表与 JSON schema 两份成本、最近消息留在现场；SKILL.md、memory/*.md 与截断后的原文件按需读取；会话接近上下文上限或 provider 溢出时触发 compaction，较早对话总结成 compact entry 写回 transcript 并保留最近消息，总结输入上限 160000 字符（约 40000 token），采样按最新原文一半、用户消息四分之一、最旧十分之一、其余均匀采样并标注遗漏条数，默认 mode safeguard 做摘要质量审计。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="848" fill="#FFFFFF"/>
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">上下文窗口预算：什么在现场、什么按需取、超限压什么</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「要解决的问题」与「机制拆解」：系统提示、bootstrap、技能目录、工具 schema 与 compaction 分工</text>
+
+  <text x="48" y="124" font-size="20" font-weight="700" fill="#2563EB">① 留在现场（常驻上下文）</text>
+
+  <rect x="48" y="140" width="192" height="180" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="144" y="176" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">系统提示</text>
+  <text x="144" y="206" font-size="16" fill="#475569" text-anchor="middle">固定 14 段结构</text>
+  <text x="144" y="232" font-size="16" fill="#475569" text-anchor="middle">稳定内容在上</text>
+  <text x="144" y="258" font-size="16" fill="#475569" text-anchor="middle">易变内容在下</text>
+  <text x="144" y="284" font-size="16" fill="#C2410C" text-anchor="middle">三层装配</text>
+
+  <rect x="256" y="140" width="192" height="180" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="352" y="176" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">bootstrap 注入</text>
+  <text x="352" y="206" font-size="16" fill="#475569" text-anchor="middle">6 个工作区文件</text>
+  <text x="352" y="232" font-size="16" fill="#475569" text-anchor="middle">单文件 20000 字符</text>
+  <text x="352" y="258" font-size="16" fill="#475569" text-anchor="middle">总上限 60000 字符</text>
+  <text x="352" y="284" font-size="16" fill="#475569" text-anchor="middle">USER.md 4000 字符</text>
+  <text x="352" y="308" font-size="16" fill="#475569" text-anchor="middle">子 Agent 仅 AGENTS.md</text>
+
+  <rect x="464" y="140" width="192" height="180" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="560" y="176" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">技能目录</text>
+  <text x="560" y="206" font-size="16" fill="#475569" text-anchor="middle">只含 name</text>
+  <text x="560" y="232" font-size="16" fill="#475569" text-anchor="middle">description</text>
+  <text x="560" y="258" font-size="16" fill="#475569" text-anchor="middle">location</text>
+  <text x="560" y="284" font-size="16" fill="#475569" text-anchor="middle">SKILL.md 按需读</text>
+
+  <rect x="672" y="140" width="192" height="180" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="768" y="176" font-size="18" font-weight="700" fill="#EA580C" text-anchor="middle">工具成本</text>
+  <text x="768" y="206" font-size="16" fill="#475569" text-anchor="middle">提示里的工具列表</text>
+  <text x="768" y="232" font-size="16" fill="#475569" text-anchor="middle">发给模型的</text>
+  <text x="768" y="258" font-size="16" fill="#475569" text-anchor="middle">JSON schema</text>
+  <text x="768" y="284" font-size="16" fill="#475569" text-anchor="middle">/context detail</text>
+  <text x="768" y="308" font-size="16" fill="#475569" text-anchor="middle">列出最大 schema</text>
+
+  <rect x="880" y="140" width="192" height="180" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="976" y="176" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">最近对话</text>
+  <text x="976" y="206" font-size="16" fill="#475569" text-anchor="middle">最近消息与</text>
+  <text x="976" y="232" font-size="16" fill="#475569" text-anchor="middle">工具调用结果</text>
+  <text x="976" y="258" font-size="16" fill="#475569" text-anchor="middle">压缩时保留</text>
+  <text x="976" y="284" font-size="16" fill="#475569" text-anchor="middle">旧历史被总结</text>
+
+  <text x="48" y="356" font-size="20" font-weight="700" fill="#2563EB">② 按需取（不常驻，用时再读）</text>
+
+  <rect x="48" y="372" width="330" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="213" y="406" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">SKILL.md</text>
+  <text x="213" y="434" font-size="16" fill="#475569" text-anchor="middle">真正的技能指令</text>
+  <text x="213" y="458" font-size="16" fill="#475569" text-anchor="middle">模型需要时再读</text>
+
+  <rect x="395" y="372" width="330" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="560" y="406" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">memory/*.md</text>
+  <text x="560" y="434" font-size="16" fill="#475569" text-anchor="middle">不进入常规 bootstrap</text>
+  <text x="560" y="458" font-size="16" fill="#475569" text-anchor="middle">memory_search / memory_get</text>
+
+  <rect x="742" y="372" width="330" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="907" y="406" font-size="18" font-weight="700" fill="#EA580C" text-anchor="middle">原文件</text>
+  <text x="907" y="434" font-size="16" fill="#475569" text-anchor="middle">注入副本被截断时</text>
+  <text x="907" y="458" font-size="16" fill="#475569" text-anchor="middle">提示模型直接读原文件</text>
+
+  <text x="48" y="512" font-size="20" font-weight="700" fill="#EA580C">③ 超限时压缩（compaction）</text>
+  <rect x="48" y="528" width="1024" height="188" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="560" font-size="17" font-weight="700" fill="#C2410C">触发：会话接近模型上下文上限，或 provider 返回上下文溢出错误</text>
+  <text x="72" y="588" font-size="16" fill="#475569">动作：较早对话总结成一条 compact entry 写回 transcript，并保留最近消息</text>
+  <text x="72" y="616" font-size="16" fill="#475569">切分：保证 assistant 工具调用与对应 toolResult 不被拆开；切在工具块中间会把边界移开</text>
+  <text x="72" y="644" font-size="16" fill="#475569">总结输入上限 160000 字符（约 40000 token），或按总结模型窗口取更小值</text>
+  <text x="72" y="672" font-size="16" fill="#475569">采样：最新消息原文一半、用户消息四分之一、最旧消息十分之一、其余均匀采样；缺口标注遗漏条数</text>
+  <text x="72" y="700" font-size="16" fill="#475569">中文、日文、韩文字符按近似 token 权重计算</text>
+
+  <rect x="48" y="740" width="1024" height="84" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="772" font-size="16" fill="#C2410C">默认 mode: "safeguard"：摘要质量审计，不合格只允许有限次纠正；仍不合格不写 transcript，保留原历史</text>
+  <text x="72" y="800" font-size="16" fill="#475569">memory flush 失败不阻塞回复；摘要超时（deadline 或 HTTP 408/504）提交无摘要结果，继续本轮</text>
+</svg>
