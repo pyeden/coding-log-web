@@ -13,7 +13,7 @@
   <text x="48" y="52" font-size="26" font-weight="700" fill="#2563EB">pathlib 路径处理与时间时区</text>
   <text x="48" y="88" font-size="16" fill="#475569">Path 用 / 拼接并显式指定 encoding；datetime 分朴素与感知，时间戳是 UTC 秒数</text>
 
-  <rect x="48" y="114" width="496" height="318" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="114" width="496" height="306" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
   <text x="76" y="150" font-size="22" font-weight="700" fill="#2563EB">pathlib：用对象表达路径</text>
   <text x="76" y="184" font-size="16" fill="#475569" class="code">Path(&quot;data&quot;) → mkdir(exist_ok=True)</text>
   <text x="76" y="212" font-size="16" fill="#475569" class="code">path = data_dir / &quot;config.json&quot;</text>
@@ -25,7 +25,7 @@
   <text x="76" y="380" font-size="16" fill="#475569" class="code">    print(item.name, item.stat().st_size)</text>
   <text x="76" y="408" font-size="16" fill="#475569">二进制用 &quot;rb&quot;/&quot;wb&quot;；with 确保文件关闭</text>
 
-  <rect x="576" y="114" width="496" height="318" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <rect x="576" y="114" width="496" height="306" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
   <text x="604" y="150" font-size="22" font-weight="700" fill="#EA580C">时间与时区：朴素 vs 感知</text>
   <text x="604" y="184" font-size="16" fill="#475569">没有 tzinfo 的是朴素时间</text>
   <text x="604" y="212" font-size="16" fill="#475569">只能表示本地墙上时间，跨时区计算必然出错</text>
@@ -37,33 +37,34 @@
   <text x="604" y="380" font-size="16" fill="#475569">不要用 datetime.utcnow()（已弃用）</text>
   <text x="604" y="408" font-size="16" fill="#475569">datetime.fromisoformat（3.11+ 增强解析）</text>
 
-  <rect x="48" y="452" width="1024" height="232" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-  <text x="76" y="488" font-size="22" font-weight="700" fill="#2563EB">原文示例：pathlib 读写与时间转换</text>
-  <line x1="560" y1="470" x2="560" y2="664" stroke="#E2E8F0" stroke-width="2"/>
-  <text x="76" y="518" font-size="18" font-weight="700" fill="#2563EB">pathlib 与 JSON</text>
-  <text x="76" y="548" font-size="16" fill="#475569" class="code">path = data_dir / &quot;config.json&quot;</text>
-  <text x="76" y="576" font-size="16" fill="#475569" class="code">path.write_text(..., encoding=&quot;utf-8&quot;)</text>
-  <text x="76" y="604" font-size="16" fill="#475569" class="code">with path.open(encoding=&quot;utf-8&quot;) as fh:</text>
-  <text x="76" y="632" font-size="16" fill="#475569" class="code">    loaded = json.load(fh)</text>
-  <text x="76" y="660" font-size="16" fill="#475569" class="code">print(loaded[&quot;tags&quot;])</text>
-  <text x="590" y="518" font-size="18" font-weight="700" fill="#EA580C">时间与时区</text>
-  <text x="590" y="548" font-size="16" fill="#475569" class="code">sh = ZoneInfo(&quot;Asia/Shanghai&quot;)</text>
-  <text x="590" y="576" font-size="16" fill="#475569" class="code">start = datetime(2026, 10, 27, 9, 0,</text>
-  <text x="590" y="604" font-size="16" fill="#475569" class="code">                tzinfo=sh)</text>
-  <text x="590" y="632" font-size="16" fill="#475569" class="code">end = start + timedelta(hours=8)</text>
-  <text x="590" y="660" font-size="16" fill="#475569" class="code">print(end.isoformat())</text>
+  <rect x="48" y="440" width="1024" height="226" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="76" y="476" font-size="22" font-weight="700" fill="#2563EB">原文示例：pathlib 读写与时间转换</text>
+  <line x1="560" y1="458" x2="560" y2="650" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="76" y="506" font-size="18" font-weight="700" fill="#2563EB">pathlib 与 JSON</text>
+  <text x="76" y="536" font-size="16" fill="#475569" class="code">path = data_dir / &quot;config.json&quot;</text>
+  <text x="76" y="564" font-size="16" fill="#475569" class="code">path.write_text(..., encoding=&quot;utf-8&quot;)</text>
+  <text x="76" y="592" font-size="16" fill="#475569" class="code">with path.open(encoding=&quot;utf-8&quot;) as fh:</text>
+  <text x="76" y="620" font-size="16" fill="#475569" class="code">    loaded = json.load(fh)</text>
+  <text x="76" y="648" font-size="16" fill="#475569" class="code">print(loaded[&quot;tags&quot;])</text>
+  <text x="590" y="506" font-size="18" font-weight="700" fill="#EA580C">时间与时区</text>
+  <text x="590" y="536" font-size="16" fill="#475569" class="code">sh = ZoneInfo(&quot;Asia/Shanghai&quot;)</text>
+  <text x="590" y="564" font-size="16" fill="#475569" class="code">start = datetime(2026, 10, 27, 9, 0,</text>
+  <text x="590" y="592" font-size="16" fill="#475569" class="code">                tzinfo=sh)</text>
+  <text x="590" y="620" font-size="16" fill="#475569" class="code">end = start + timedelta(hours=8)</text>
+  <text x="590" y="648" font-size="16" fill="#475569" class="code">print(end.isoformat()); print(end.timestamp())</text>
 
-  <rect x="48" y="704" width="496" height="150" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="76" y="738" font-size="22" font-weight="700" fill="#059669">时间示例输出（原文注释）</text>
-  <text x="76" y="766" font-size="16" fill="#475569" class="code">2026-10-27T17:00:00+08:00</text>
-  <text x="76" y="792" font-size="16" fill="#475569" class="code">2026-10-27 09:00:00+00:00</text>
-  <text x="76" y="818" font-size="16" fill="#475569">时间戳是 UTC 秒数，是存储与传输的首选</text>
-  <text x="76" y="844" font-size="16" fill="#475569">展示时再转本地时区</text>
+  <rect x="48" y="686" width="496" height="168" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="76" y="716" font-size="22" font-weight="700" fill="#059669">时间示例输出（原文注释）</text>
+  <text x="76" y="748" font-size="16" fill="#475569" class="code">2026-10-27T17:00:00+08:00</text>
+  <text x="76" y="774" font-size="16" fill="#475569" class="code">2026-10-27 09:00:00+00:00</text>
+  <text x="76" y="800" font-size="16" fill="#475569">时间戳是 UTC 秒数，是存储与传输的首选</text>
+  <text x="76" y="826" font-size="16" fill="#475569">展示时再转本地时区</text>
 
-  <rect x="576" y="704" width="496" height="150" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="604" y="738" font-size="22" font-weight="700" fill="#2563EB">读写与 JSON 要点</text>
-  <text x="604" y="766" font-size="16" fill="#475569">json.dumps 默认 ensure_ascii=True</text>
-  <text x="604" y="792" font-size="16" fill="#475569">中文变 \uXXXX，对外输出时设为 False</text>
-  <text x="604" y="818" font-size="16" fill="#475569">先写临时文件再 rename（write_text 非原子）</text>
-  <text x="604" y="844" font-size="16" fill="#475569">大文件按行迭代或分块；CSV 用 newline=&quot;&quot;</text>
+  <rect x="576" y="686" width="496" height="168" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="604" y="716" font-size="22" font-weight="700" fill="#2563EB">读写与 JSON 要点</text>
+  <text x="604" y="742" font-size="16" fill="#475569">json.dumps 默认 ensure_ascii=True</text>
+  <text x="604" y="767" font-size="16" fill="#475569">中文变 \uXXXX，对外输出时设为 False</text>
+  <text x="604" y="792" font-size="16" fill="#475569">json.loads 失败抛 JSONDecodeError</text>
+  <text x="604" y="817" font-size="16" fill="#475569">先写临时文件再 rename（write_text 非原子）</text>
+  <text x="604" y="842" font-size="16" fill="#475569">大文件按行迭代或分块；CSV 用 newline=&quot;&quot;</text>
 </svg>
