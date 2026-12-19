@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 988" width="1120" height="988" role="img" aria-label="四类扩展点：插件实现厂商与渠道，内核定义能力契约；渠道可以是 bundle、官方插件或外部插件，Gateway 拥有连接与账号状态，渠道插件负责协议适配，binding 按 (channel, accountId, peer) 路由到 Agent 且最具体匹配优先，多账号场景下 accountId 是隔离边界；技能是 SKILL.md 指令包，加载优先级从高到低是 workspace skills/、workspace .agents/skills、个人 ~/.agents/skills、managed/local、workshop、bundled、extraDirs 与插件技能，同名时高优先级胜出，系统提示只放 name/description/location 的目录，正文按需 read；自动化负责时间维度，cron 运行在 Gateway 进程内，Job 定义、运行状态、历史存在共享 SQLite，支持一次性 --at、间隔、cron 表达式与入站 webhook，heartbeat 是系统拥有的环境监控自动化，默认每 30 分钟跑一次 main-session turn。内核定义能力契约：插件实现厂商与渠道，技能承载流程知识，自动化负责时间维度。">
+  <title>四类扩展点：插件、渠道、技能与自动化</title>
+  <desc>按原文导语与「机制拆解」绘制：四张卡片分别说明插件、渠道、技能、自动化的职责与边界；底部强调内核定义能力契约，插件实现厂商与渠道，技能承载流程知识，自动化负责时间维度。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="988" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">四类扩展点：内核定义能力契约，其余各管一层</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文导语与「机制拆解」：插件实现厂商与渠道，技能承载流程知识，自动化负责时间维度</text>
+
+  <rect x="48" y="112" width="500" height="360" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">① 插件</text>
+  <text x="72" y="178" font-size="16" fill="#475569">所有权边界：实现厂商与渠道，内核定义能力契约</text>
+  <line x1="72" y1="194" x2="524" y2="194" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="72" y="224" font-size="16" fill="#0F172A">四层加载：manifest + discovery</text>
+  <text x="72" y="251" font-size="16" fill="#0F172A">→ enablement + validation</text>
+  <text x="72" y="278" font-size="16" fill="#0F172A">→ runtime loading → surface consumption</text>
+  <text x="72" y="305" font-size="16" fill="#0F172A">能力所有权边界，不是大杂烩</text>
+  <text x="72" y="332" font-size="16" fill="#0F172A">原生插件进程内运行，信任边界与 Gateway 相同</text>
+  <text x="72" y="359" font-size="16" fill="#0F172A">失败注册会回滚并留在诊断里，不阻塞健康插件</text>
+  <text x="72" y="386" font-size="16" fill="#0F172A">真正的运行时行为：register(api)</text>
+  <text x="72" y="413" font-size="16" fill="#0F172A">且 api.registrationMode === "full"</text>
+
+  <rect x="572" y="112" width="500" height="360" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="596" y="150" font-size="22" font-weight="700" fill="#059669">② 渠道</text>
+  <text x="596" y="178" font-size="16" fill="#475569">Gateway 拥有连接与账号状态</text>
+  <line x1="596" y1="194" x2="1048" y2="194" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="596" y="224" font-size="16" fill="#0F172A">可以是 bundle、官方插件或外部插件</text>
+  <text x="596" y="251" font-size="16" fill="#0F172A">Gateway 拥有连接与账号状态</text>
+  <text x="596" y="278" font-size="16" fill="#0F172A">渠道插件负责协议适配</text>
+  <text x="596" y="305" font-size="16" fill="#0F172A">一个渠道可以有多个 accountId</text>
+  <text x="596" y="332" font-size="16" fill="#0F172A">binding 按 (channel, accountId, peer)</text>
+  <text x="596" y="359" font-size="16" fill="#0F172A">路由到 Agent，最具体匹配优先</text>
+  <text x="596" y="386" font-size="16" fill="#0F172A">多账号场景下 accountId 是隔离边界</text>
+  <text x="596" y="413" font-size="16" fill="#0F172A">群聊默认要求 mention 或 allowlist</text>
+  <text x="596" y="440" font-size="16" fill="#0F172A">私聊用 allowlist 与配对控制谁能进来</text>
+
+  <rect x="48" y="492" width="500" height="360" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="530" font-size="22" font-weight="700" fill="#EA580C">③ 技能</text>
+  <text x="72" y="558" font-size="16" fill="#475569">SKILL.md 指令包：承载流程知识</text>
+  <line x1="72" y1="574" x2="524" y2="574" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="604" font-size="16" fill="#0F172A">加载优先级（高 → 低）</text>
+  <text x="72" y="631" font-size="16" fill="#0F172A">workspace skills/ → workspace .agents/skills</text>
+  <text x="72" y="658" font-size="16" fill="#0F172A">→ 个人 ~/.agents/skills → managed/local</text>
+  <text x="72" y="685" font-size="16" fill="#0F172A">→ workshop → bundled → extraDirs 与插件技能</text>
+  <text x="72" y="712" font-size="16" fill="#0F172A">同名时高优先级胜出</text>
+  <text x="72" y="739" font-size="16" fill="#0F172A">SKILL.md 至少要有 name 和 description</text>
+  <text x="72" y="766" font-size="16" fill="#0F172A">系统提示只放 name/description/location 的目录</text>
+  <text x="72" y="793" font-size="16" fill="#0F172A">正文按需 read；长流程放在正文而不是描述里</text>
+
+  <rect x="572" y="492" width="500" height="360" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="596" y="530" font-size="22" font-weight="700" fill="#2563EB">④ 自动化</text>
+  <text x="596" y="558" font-size="16" fill="#475569">负责时间维度：cron、heartbeat 与入站 webhook</text>
+  <line x1="596" y1="574" x2="1048" y2="574" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="596" y="604" font-size="16" fill="#0F172A">cron 运行在 Gateway 进程内，不是模型里</text>
+  <text x="596" y="631" font-size="16" fill="#0F172A">Job 定义、运行状态、历史存在共享 SQLite，重启不丢</text>
+  <text x="596" y="658" font-size="16" fill="#0F172A">支持一次性 --at、间隔、cron 表达式与入站 webhook</text>
+  <text x="596" y="685" font-size="16" fill="#0F172A">一次性任务成功后自动删除，失败保留 disabled</text>
+  <text x="596" y="712" font-size="16" fill="#0F172A">每 run 预算：agent-turn 60 分钟看门狗兜底</text>
+  <text x="596" y="739" font-size="16" fill="#0F172A">命令任务 10 分钟，脚本 5 分钟</text>
+  <text x="596" y="766" font-size="16" fill="#0F172A">heartbeat 是系统拥有的环境监控自动化</text>
+  <text x="596" y="793" font-size="16" fill="#0F172A">默认每 30 分钟跑一次 main-session turn</text>
+  <text x="596" y="820" font-size="16" fill="#0F172A">不是通用调度器，独立计划应建独立 job</text>
+
+  <rect x="48" y="872" width="1024" height="80" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="904" font-size="18" font-weight="700" fill="#2563EB">内核定义能力契约 · 插件实现厂商与渠道 · 技能承载流程知识 · 自动化负责时间维度</text>
+  <text x="72" y="934" font-size="16" fill="#475569">新增一个领域时，第一问不是“哪个厂商硬编码”，而是“核心契约是什么”。</text>
+</svg>

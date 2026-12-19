@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1300" width="1120" height="1300" role="img" aria-label="插件加载与钩子边界：四层依次是 manifest + discovery、enablement + validation、runtime loading、surface consumption。manifest + discovery 从配置路径、workspace、全局插件根、内置插件发现候选并读取 openclaw.plugin.json 或 bundle manifest，只读 manifest/schema，不执行插件代码；enablement + validation 由内核决定启用、禁用、阻断或占用 memory 这类独占 slot，只依赖 manifest/schema 元数据，不执行插件代码；runtime loading 中原生插件在进程内加载并注册到中央 registry，managed 实例通过 Node 加载 JS、必要时编译 TS，兼容 bundle 被规范化为 registry 记录、不导入运行时代码，真正的运行时行为来自 register(api) 且 api.registrationMode === full，失败注册会回滚并留在诊断里、不阻塞健康插件；surface consumption 从 registry 读取并暴露 tools、channels、provider setup、hooks、HTTP routes、CLI commands、services；底部说明插件在进程内运行、信任边界与 Gateway 相同，安装前审查代码、只装可信来源；插件 hook 通过 api.on(...) 注册生命周期钩子并按权限与作用域生效，内部 hook 是 HOOK.md，与 webhook、插件 hook 是三套不同机制。">
+  <title>插件加载与钩子边界：校验不执行代码，运行时才注册</title>
+  <desc>按原文「机制拆解 · 插件的四层」与「关键边界」绘制：自上而下为 manifest + discovery、enablement + validation、runtime loading、surface consumption 四层；标出 manifest/config 校验不执行插件代码、原生能力发现可加载受信任入口代码构建非激活快照、真正运行时行为来自 register(api) 且 api.registrationMode === full 的边界；底部对比信任边界与钩子边界。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1300" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">插件加载与钩子边界：校验不执行代码，运行时才注册</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · 插件的四层」与「关键边界」：从发现候选到 surface consumption</text>
+
+  <text x="48" y="126" font-size="22" font-weight="700" fill="#2563EB">① 四层加载流程与边界</text>
+
+  <rect x="48" y="142" width="1024" height="160" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="174" font-size="16" font-weight="700" fill="#2563EB">第 1 层</text>
+  <text x="72" y="204" font-size="18" font-weight="700" fill="#0F172A">manifest + discovery</text>
+  <text x="350" y="178" font-size="16" fill="#475569">从配置路径、workspace、全局插件根、</text>
+  <text x="350" y="204" font-size="16" fill="#475569">内置插件发现候选，读取</text>
+  <text x="350" y="230" font-size="16" fill="#475569">openclaw.plugin.json 或 bundle manifest</text>
+  <rect x="812" y="168" width="236" height="118" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="828" y="208" font-size="16" font-weight="700" fill="#059669">只读 manifest/schema</text>
+  <text x="828" y="238" font-size="16" font-weight="700" fill="#059669">不执行插件代码</text>
+
+  <line x1="560" y1="304" x2="560" y2="322" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="326" width="1024" height="160" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="358" font-size="16" font-weight="700" fill="#059669">第 2 层</text>
+  <text x="72" y="388" font-size="18" font-weight="700" fill="#0F172A">enablement + validation</text>
+  <text x="350" y="362" font-size="16" fill="#475569">内核决定插件是启用、禁用、阻断，还是</text>
+  <text x="350" y="388" font-size="16" fill="#475569">占用 memory 这类独占 slot；尽量只依赖</text>
+  <text x="350" y="414" font-size="16" fill="#475569">manifest/schema 元数据</text>
+  <rect x="812" y="352" width="236" height="118" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="828" y="396" font-size="16" font-weight="700" fill="#2563EB">不执行插件代码</text>
+  <text x="828" y="426" font-size="16" font-weight="700" fill="#2563EB">只依赖元数据</text>
+
+  <line x1="560" y1="488" x2="560" y2="506" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="510" width="1024" height="200" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="542" font-size="16" font-weight="700" fill="#EA580C">第 3 层</text>
+  <text x="72" y="572" font-size="18" font-weight="700" fill="#0F172A">runtime loading</text>
+  <text x="350" y="546" font-size="16" fill="#475569">原生插件在进程内加载，把能力注册到</text>
+  <text x="350" y="572" font-size="16" fill="#475569">中央 registry；managed 实例通过 Node</text>
+  <text x="350" y="598" font-size="16" fill="#475569">加载 JS，必要时编译 TS</text>
+  <text x="350" y="624" font-size="16" fill="#475569">兼容 bundle 被规范化为 registry 记录</text>
+  <text x="350" y="650" font-size="16" fill="#475569">不导入运行时代码</text>
+  <rect x="812" y="534" width="236" height="152" rx="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="828" y="576" font-size="16" font-weight="700" fill="#C2410C">真正运行时行为</text>
+  <text x="828" y="602" font-size="16" font-weight="700" fill="#C2410C">register(api)</text>
+  <text x="828" y="628" font-size="16" font-weight="700" fill="#C2410C">registrationMode</text>
+  <text x="828" y="654" font-size="16" font-weight="700" fill="#C2410C">=== "full"</text>
+
+  <line x1="560" y1="712" x2="560" y2="730" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="734" width="1024" height="160" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="766" font-size="16" font-weight="700" fill="#2563EB">第 4 层</text>
+  <text x="72" y="796" font-size="18" font-weight="700" fill="#0F172A">surface consumption</text>
+  <text x="350" y="770" font-size="16" fill="#475569">内核其余部分从 registry 读取，暴露：</text>
+  <text x="350" y="796" font-size="16" fill="#475569">tools、channels、provider setup、hooks、</text>
+  <text x="350" y="822" font-size="16" fill="#475569">HTTP routes、CLI commands、services</text>
+  <rect x="812" y="759" width="236" height="110" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="828" y="800" font-size="16" font-weight="700" fill="#059669">从 registry 读取</text>
+  <text x="828" y="830" font-size="16" font-weight="700" fill="#059669">供内核其余部分消费</text>
+
+  <rect x="48" y="912" width="1024" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="944" font-size="16" font-weight="700" fill="#C2410C">真正的运行时行为来自 register(api) 且 api.registrationMode === "full"</text>
+  <text x="72" y="974" font-size="16" fill="#475569">失败注册会回滚并留在诊断里，不阻塞健康插件；manifest/config 校验不执行插件代码。</text>
+
+  <text x="48" y="1048" font-size="22" font-weight="700" fill="#2563EB">② 信任边界与钩子边界</text>
+
+  <rect x="48" y="1064" width="500" height="200" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="1098" font-size="18" font-weight="700" fill="#2563EB">信任边界：与 Gateway 相同</text>
+  <text x="72" y="1128" font-size="16" fill="#475569">插件在进程内运行，换来了低延迟和直接</text>
+  <text x="72" y="1154" font-size="16" fill="#475569">访问 registry；代价是信任边界与 Gateway</text>
+  <text x="72" y="1180" font-size="16" fill="#475569">相同：一个恶意插件可以做进程能做的任何事。</text>
+  <text x="72" y="1206" font-size="16" fill="#475569">所以：安装前审查代码，只装可信来源。</text>
+
+  <rect x="572" y="1064" width="500" height="200" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="596" y="1098" font-size="18" font-weight="700" fill="#EA580C">钩子边界：三套机制不要混</text>
+  <text x="596" y="1128" font-size="16" fill="#475569">插件 hook：api.on(...) 生命周期钩子，</text>
+  <text x="596" y="1154" font-size="16" fill="#475569">按权限与作用域生效；</text>
+  <text x="596" y="1180" font-size="16" fill="#475569">内部 hook 是 HOOK.md，Gateway 内的事件脚本；</text>
+  <text x="596" y="1206" font-size="16" fill="#475569">和 webhook、插件 hook 是三套不同机制。</text>
+</svg>

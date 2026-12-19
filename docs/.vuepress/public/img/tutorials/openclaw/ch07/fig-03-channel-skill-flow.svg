@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1244" width="1120" height="1244" role="img" aria-label="渠道消息到技能触发的路径：渠道差异巨大，Telegram 是 bot token，WhatsApp 要 QR 配对，iMessage 走本地桥，Slack 有 Socket Mode 和 HTTP 两种入口；渠道可以是 bundle、官方插件或外部插件，Gateway 拥有连接与账号状态，渠道插件负责协议适配并消费共享能力；一个渠道可以有多个 accountId，binding 按 (channel, accountId, peer) 路由到 Agent，最具体匹配优先，多账号场景下 accountId 是隔离边界，群聊默认要求 mention 或 allowlist，私聊用 allowlist 与配对；系统提示只放 name/description/location 的目录，每个技能条目都占提示预算，正文要等模型按需 read，SKILL.md 至少要有 name 和 description，技能支持 gating、agent allowlist、快照刷新与沙箱同步，工作区技能在沙箱里读的是物化副本；底部列出技能加载优先级从高到低：workspace skills/、workspace .agents/skills、个人 ~/.agents/skills、managed/local、workshop、bundled、extraDirs 与插件技能，同名时高优先级胜出。">
+  <title>渠道消息到技能触发：协议适配、路由与按需读取</title>
+  <desc>按原文「机制拆解 · 渠道」与「机制拆解 · 技能」绘制：从渠道消息出发，经渠道插件协议适配、Gateway 连接与账号状态、binding 按 (channel, accountId, peer) 路由到 Agent，再到系统提示只放技能目录、模型按需 read SKILL.md 正文；底部是七级技能加载优先级。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1244" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">渠道消息到技能触发：协议适配 → 路由 → 按需读取</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · 渠道」「机制拆解 · 技能」：从一条入站消息到技能正文被 read</text>
+
+  <text x="48" y="126" font-size="22" font-weight="700" fill="#2563EB">① 一条入站消息的路径</text>
+
+  <rect x="48" y="142" width="1024" height="130" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="178" font-size="20" font-weight="700" fill="#059669">① 渠道消息</text>
+  <text x="72" y="206" font-size="16" fill="#475569">渠道差异巨大</text>
+  <text x="330" y="182" font-size="16" fill="#0F172A">Telegram 是 bot token；WhatsApp 要 QR 配对</text>
+  <text x="330" y="210" font-size="16" fill="#0F172A">iMessage 走本地桥；Slack 有 Socket Mode 和 HTTP 两种入口</text>
+  <text x="330" y="238" font-size="16" fill="#475569">没有统一协议：所以渠道插件负责协议适配</text>
+
+  <line x1="560" y1="274" x2="560" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="296" width="1024" height="150" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="332" font-size="20" font-weight="700" fill="#059669">② 渠道插件</text>
+  <text x="72" y="360" font-size="16" fill="#475569">协议适配</text>
+  <text x="330" y="336" font-size="16" fill="#0F172A">渠道可以是 bundle、官方插件或外部插件</text>
+  <text x="330" y="362" font-size="16" fill="#0F172A">Gateway 拥有连接与账号状态</text>
+  <text x="330" y="388" font-size="16" fill="#0F172A">渠道插件负责协议适配</text>
+  <text x="330" y="414" font-size="16" fill="#475569">渠道插件应消费共享能力：语音、媒体、消息投递</text>
+
+  <line x1="560" y1="448" x2="560" y2="464" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="470" width="1024" height="190" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="506" font-size="20" font-weight="700" fill="#2563EB">③ binding 路由</text>
+  <text x="72" y="534" font-size="16" fill="#475569">到 Agent</text>
+  <text x="330" y="510" font-size="16" fill="#0F172A">一个渠道可以有多个 accountId</text>
+  <text x="330" y="536" font-size="16" fill="#0F172A">binding 按 (channel, accountId, peer) 路由到 Agent</text>
+  <text x="330" y="562" font-size="16" fill="#0F172A">最具体匹配优先</text>
+  <text x="330" y="588" font-size="16" fill="#0F172A">多账号场景下 accountId 是隔离边界</text>
+  <text x="330" y="614" font-size="16" fill="#0F172A">群聊默认要求 mention 或 allowlist；私聊用 allowlist 与配对</text>
+
+  <line x1="560" y1="662" x2="560" y2="678" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="684" width="1024" height="150" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="720" font-size="20" font-weight="700" fill="#EA580C">④ 技能目录</text>
+  <text x="72" y="748" font-size="16" fill="#475569">系统提示常驻</text>
+  <text x="330" y="720" font-size="16" fill="#0F172A">系统提示只放 name/description/location 的目录</text>
+  <text x="330" y="746" font-size="16" fill="#0F172A">每个技能条目都占提示预算</text>
+  <text x="330" y="772" font-size="16" fill="#0F172A">正文要等模型按需 read</text>
+  <text x="330" y="798" font-size="16" fill="#0F172A">所以技能不是“越多越好”，长流程应放在正文而不是描述里</text>
+
+  <line x1="560" y1="836" x2="560" y2="852" stroke="#475569" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <rect x="48" y="858" width="1024" height="140" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="894" font-size="20" font-weight="700" fill="#EA580C">⑤ 按需读取</text>
+  <text x="72" y="922" font-size="16" fill="#475569">SKILL.md 正文</text>
+  <text x="330" y="894" font-size="16" fill="#0F172A">SKILL.md 至少要有 name 和 description</text>
+  <text x="330" y="920" font-size="16" fill="#0F172A">技能还支持 gating、agent allowlist、快照刷新与沙箱同步</text>
+  <text x="330" y="946" font-size="16" fill="#0F172A">工作区技能在沙箱里读的是物化副本，不是宿主原路径</text>
+
+  <text x="48" y="1052" font-size="22" font-weight="700" fill="#2563EB">② 技能加载优先级（高 → 低），同名时高优先级胜出</text>
+
+  <rect x="48" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="118" y="1104" font-size="16" text-anchor="middle" fill="#0F172A">workspace</text>
+  <text x="118" y="1130" font-size="16" text-anchor="middle" fill="#0F172A">skills/</text>
+
+  <rect x="195" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="265" y="1094" font-size="16" text-anchor="middle" fill="#0F172A">workspace</text>
+  <text x="265" y="1118" font-size="16" text-anchor="middle" fill="#0F172A">.agents/</text>
+  <text x="265" y="1142" font-size="16" text-anchor="middle" fill="#0F172A">skills/</text>
+
+  <rect x="342" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="412" y="1094" font-size="16" text-anchor="middle" fill="#0F172A">个人</text>
+  <text x="412" y="1118" font-size="16" text-anchor="middle" fill="#0F172A">~/.agents/</text>
+  <text x="412" y="1142" font-size="16" text-anchor="middle" fill="#0F172A">skills/</text>
+
+  <rect x="489" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="559" y="1104" font-size="16" text-anchor="middle" fill="#0F172A">managed/</text>
+  <text x="559" y="1130" font-size="16" text-anchor="middle" fill="#0F172A">local</text>
+
+  <rect x="636" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="706" y="1118" font-size="16" text-anchor="middle" fill="#0F172A">workshop</text>
+
+  <rect x="783" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="853" y="1118" font-size="16" text-anchor="middle" fill="#0F172A">bundled</text>
+
+  <rect x="930" y="1068" width="140" height="100" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1000" y="1104" font-size="16" text-anchor="middle" fill="#0F172A">extraDirs 与</text>
+  <text x="1000" y="1130" font-size="16" text-anchor="middle" fill="#0F172A">插件技能</text>
+
+  <text x="48" y="1204" font-size="16" fill="#475569">原文：技能不是“越多越好”——每个技能条目都占提示预算，长流程应放在正文而不是描述里。</text>
+</svg>
