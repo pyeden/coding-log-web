@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1010" width="1120" height="1010" role="img" aria-label="上线门禁、团队落地路线与常见失败模式：门禁分提交前、合并前、发布前三道，落地路线分个人试点、小队规范、组织基线三阶段，常见失败模式五条。">
+  <title>上线门禁 · 团队落地路线 · 常见失败模式</title>
+  <desc>按原文「上线门禁：把护栏接进流水线」「团队落地路线」「常见失败模式」三节绘制。门禁分三道：提交前（格式、密钥、类型）、合并前（单测、契约测试、依赖扫描）、发布前（构建、端到端冒烟、变更说明）。设计注意快速失败与可解释；对 AI 参与的提交要求提交信息标注「AI 辅助」并附任务卡编号。团队落地路线三阶段：阶段一个人试点（两到四周），阶段二小队规范（一到两个月），阶段三组织基线（持续），三个阶段不要跳。常见失败模式五条：只买工具不改流程、用 AI 补测试缺口、权限一步到位、度量变成考核、规范过度。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1010" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">上线门禁 · 团队落地路线 · 常见失败模式</text>
+  <text x="48" y="84" font-size="16" fill="#475569">把护栏接进流水线；落地分三阶段不要跳；五种常见失败模式对号入座</text>
+
+  <rect x="48" y="110" width="1024" height="300" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="146" font-size="22" font-weight="700" fill="#2563EB">上线门禁：把护栏接进流水线</text>
+
+  <rect x="68" y="162" width="320" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="192" font-size="20" font-weight="700" fill="#2563EB">1 提交前</text>
+  <text x="84" y="224" font-size="16" fill="#475569">格式、密钥、类型</text>
+  <text x="84" y="256" font-size="16" fill="#0F172A" class="mono">pnpm lint / typecheck</text>
+
+  <rect x="400" y="162" width="320" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="416" y="192" font-size="20" font-weight="700" fill="#2563EB">2 合并前</text>
+  <text x="416" y="224" font-size="16" fill="#475569">单测、契约测试、依赖扫描</text>
+  <text x="416" y="256" font-size="16" fill="#0F172A" class="mono">pnpm test · npm audit</text>
+
+  <rect x="732" y="162" width="320" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="748" y="192" font-size="20" font-weight="700" fill="#2563EB">3 发布前</text>
+  <text x="748" y="224" font-size="16" fill="#475569">构建、端到端冒烟、变更说明</text>
+  <text x="748" y="256" font-size="16" fill="#0F172A" class="mono">pnpm build</text>
+
+  <text x="68" y="348" font-size="16" fill="#475569"><tspan font-weight="700" fill="#EA580C">设计两点：</tspan>快速失败（最便宜、最容易失败的检查放最前面）· 可解释（失败信息指向具体文件与规则）</text>
+  <text x="68" y="378" font-size="16" fill="#475569"><tspan font-weight="700" fill="#EA580C">AI 辅助标注：</tspan>提交信息标注「AI 辅助」，并附上任务卡编号，用于复盘哪类任务收益高、哪类总是返工</text>
+
+  <rect x="48" y="426" width="1024" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="462" font-size="22" font-weight="700" fill="#2563EB">团队落地路线：三阶段不要跳</text>
+
+  <rect x="68" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段一：个人试点（两到四周）</text>
+  <text x="84" y="542" font-size="16" fill="#475569">目标不是提效数字，而是收集「哪些</text>
+  <text x="84" y="568" font-size="16" fill="#475569">任务适合、哪些不适合」的具体案例</text>
+  <text x="84" y="594" font-size="16" fill="#475569">产出：一页纸的经验（有效任务类型、</text>
+  <text x="84" y="620" font-size="16" fill="#475569">失败模式、规则文件片段）</text>
+
+  <rect x="400" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="416" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段二：小队规范（一到两个月）</text>
+  <text x="416" y="542" font-size="16" fill="#475569">统一规则文件、任务卡模板、PR 清单、</text>
+  <text x="416" y="568" font-size="16" fill="#475569">评审分级</text>
+  <text x="416" y="594" font-size="16" fill="#475569">选一个仓库做完整落地，包括测试</text>
+  <text x="416" y="620" font-size="16" fill="#475569">补齐与 CI 门禁</text>
+
+  <rect x="732" y="480" width="320" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="748" y="512" font-size="20" font-weight="700" fill="#2563EB">阶段三：组织基线（持续）</text>
+  <text x="748" y="542" font-size="16" fill="#475569">依赖白名单、密钥扫描、沙箱策略、</text>
+  <text x="748" y="568" font-size="16" fill="#475569">审计日志、度量看板</text>
+  <text x="748" y="594" font-size="16" fill="#475569">例外流程：记录理由与复审时间</text>
+  <text x="748" y="620" font-size="16" fill="#475569">基线评审每季度一次</text>
+
+  <text x="68" y="702" font-size="16" fill="#475569">三个阶段不要跳：没有试点就直接推组织基线，通常会得到一份没人执行的文档；</text>
+  <text x="68" y="730" font-size="16" fill="#475569">试点做完不固化，经验会随人员流动消失。</text>
+
+  <rect x="48" y="772" width="1024" height="220" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="808" font-size="22" font-weight="700" fill="#2563EB">常见失败模式：五条</text>
+  <text x="68" y="844" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">① 只买工具不改流程：</tspan>工具装上了，评审还是「看一眼就过」，问题照旧。</text>
+  <text x="68" y="872" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">② 用 AI 补测试缺口：</tspan>让模型生成大量断言实现的测试，覆盖率上去了，保护力没上去。</text>
+  <text x="68" y="900" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">③ 权限一步到位：</tspan>直接给 agent 生产凭证，第一次事故就是最后一次试点。</text>
+  <text x="68" y="928" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">④ 度量变成考核：</tspan>一旦按生成行数排名，团队会开始制造无意义代码。</text>
+  <text x="68" y="956" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">⑤ 规范过度：</tspan>规则文件几百行，模型忽略中段，人也不维护。</text>
+</svg>

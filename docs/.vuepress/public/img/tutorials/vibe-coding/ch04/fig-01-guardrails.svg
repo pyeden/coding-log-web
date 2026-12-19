@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 983" width="1120" height="983" role="img" aria-label="防御层级：测试护栏、静态检查与依赖许可；包含测试护栏三层及优先级、静态检查三类与提交前命令、依赖与许可三道防线及审查新增依赖的四个问题。">
+  <title>防御层级：测试护栏 · 静态检查 · 依赖与许可</title>
+  <desc>按原文「测试护栏：先有网，再走钢丝」「静态检查与类型」「依赖与许可」三节绘制。测试护栏三层为单元测试（纯函数、业务规则、边界，成本低）、契约测试（接口输入输出、错误码，成本中）、端到端（关键用户路径，成本高），优先级是先单元再契约最后端到端，反模式是模型改测试来适配实现。静态检查含类型检查、lint、格式检查，提交前最小闭环为 pnpm typecheck、pnpm lint --max-warnings=0、pnpm test -- --run，关键是不要允许跳过。依赖与许可三道防线是规则文件明确新增依赖需先评审、CI 检查依赖清单变更、定期扫描已知漏洞与许可证；审查新增依赖问四个问题：是否真的需要、维护是否活跃、许可证是否兼容、体积与安全记录如何，任一答不上来就不合并。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="983" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">防御层级：测试护栏 · 静态检查 · 依赖与许可</text>
+  <text x="48" y="84" font-size="16" fill="#475569">先有网再走钢丝；静态检查不要允许跳过；新增依赖先过四问，三道防线都不能少</text>
+
+  <rect x="48" y="110" width="1024" height="315" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="146" font-size="22" font-weight="700" fill="#2563EB">测试护栏：先有网，再走钢丝</text>
+
+  <rect x="68" y="162" width="320" height="166" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="192" font-size="20" font-weight="700" fill="#2563EB">单元测试</text>
+  <text x="84" y="222" font-size="16" fill="#475569">覆盖：纯函数、业务规则、边界</text>
+  <text x="84" y="248" font-size="16" fill="#475569">成本：低</text>
+  <text x="84" y="274" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">对 AI：</tspan>改完立刻知道</text>
+  <text x="84" y="300" font-size="16" fill="#475569">有没有破坏行为</text>
+
+  <rect x="400" y="162" width="320" height="166" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="416" y="192" font-size="20" font-weight="700" fill="#2563EB">契约测试</text>
+  <text x="416" y="222" font-size="16" fill="#475569">覆盖：接口输入输出、错误码</text>
+  <text x="416" y="248" font-size="16" fill="#475569">成本：中</text>
+  <text x="416" y="274" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">对 AI：</tspan>防止字段语义</text>
+  <text x="416" y="300" font-size="16" fill="#475569">被悄悄改写</text>
+
+  <rect x="732" y="162" width="320" height="166" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="748" y="192" font-size="20" font-weight="700" fill="#2563EB">端到端</text>
+  <text x="748" y="222" font-size="16" fill="#475569">覆盖：关键用户路径</text>
+  <text x="748" y="248" font-size="16" fill="#475569">成本：高</text>
+  <text x="748" y="274" font-size="16" fill="#475569"><tspan font-weight="700" fill="#059669">对 AI：</tspan>防止跨模块</text>
+  <text x="748" y="300" font-size="16" fill="#475569">组合失效</text>
+
+  <text x="68" y="360" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">优先级：</tspan>先补业务规则的单元测试，再补接口契约，最后才是端到端</text>
+  <text x="68" y="392" font-size="16" fill="#475569"><tspan font-weight="700" fill="#C2410C">反模式：</tspan>模型改测试来适配实现；审查时单独看测试文件的 diff，测试的修改要与实现的修改分开提交</text>
+
+  <rect x="48" y="445" width="1024" height="210" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="481" font-size="22" font-weight="700" fill="#2563EB">静态检查与类型</text>
+  <text x="68" y="515" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">类型检查：</tspan>拦住「字段名写错」「返回值可能为空」这类高频错误</text>
+  <text x="68" y="543" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">lint：</tspan>拦住未使用变量、危险的相等比较、遗留的调试输出</text>
+  <text x="68" y="571" font-size="16" fill="#475569"><tspan font-weight="700" fill="#2563EB">格式检查：</tspan>让 diff 只包含语义变化，避免格式化噪声淹没真正的改动</text>
+
+  <rect x="68" y="586" width="720" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="82" y="614" font-size="16" fill="#0F172A" class="mono">pnpm typecheck · pnpm lint --max-warnings=0 · pnpm test -- --run</text>
+  <rect x="800" y="586" width="252" height="44" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="816" y="614" font-size="16" font-weight="700" fill="#C2410C">关键：不要允许跳过</text>
+
+  <rect x="48" y="675" width="1024" height="290" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="711" font-size="22" font-weight="700" fill="#2563EB">依赖与许可</text>
+
+  <text x="68" y="747" font-size="18" font-weight="700" fill="#059669">三道防线</text>
+  <text x="68" y="779" font-size="16" fill="#475569">① 规则文件明确「新增依赖需先评审」</text>
+  <text x="68" y="807" font-size="16" fill="#475569">② CI 检查依赖清单的变更</text>
+  <text x="68" y="835" font-size="16" fill="#475569">③ 定期扫描已知漏洞与许可证</text>
+
+  <text x="580" y="747" font-size="18" font-weight="700" fill="#EA580C">审查新增依赖的四个问题</text>
+  <text x="580" y="779" font-size="16" fill="#475569">① 是否真的需要（标准库或现有依赖能否替代）</text>
+  <text x="580" y="807" font-size="16" fill="#475569">② 维护是否活跃</text>
+  <text x="580" y="835" font-size="16" fill="#475569">③ 许可证是否兼容</text>
+  <text x="580" y="861" font-size="16" fill="#475569">④ 体积与安全记录如何</text>
+
+  <rect x="68" y="876" width="984" height="64" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="84" y="902" font-size="16" fill="#475569">四个问题里任何一个答不上来，就不合并；这条规则对人和模型一视同仁，</text>
+  <text x="84" y="926" font-size="16" fill="#475569">才不会变成「AI 写的就放宽」。</text>
+</svg>
