@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1070" width="1120" height="1070" role="img" aria-label="两个报错的排查路径：command not found 查 PATH、python3 与多版本；ModuleNotFoundError 查 sys.executable、python3 -m pip --version 与 .venv；两条路共用第一步确认当前解释器。">
+  <title>command not found / ModuleNotFoundError 排查路径</title>
+  <desc>按原文「版本与解释器」「PATH 与多版本」「venv 与 pip」「常见坑」绘制。顶部两张症状卡：command not found 是 shell 找不到这个命令，ModuleNotFoundError 是当前解释器里找不到这个模块。中间橙色框是两条路共用的第一步：先问现在用的是哪个解释器，命令是 sys.executable、python3 -V、which -a python3；装包会装上却 import 不到，几乎都是这里不一致。左下四格是 command not found 的路径：用 which -a python3 看全部候选，PATH 决定 shell 找到哪个 python3；某些发行版 python 与 python3 版本不同，脚本 shebang 和文档统一写 python3；多版本交给 pyenv，pyenv install 3.13.1、pyenv local 3.13.1，Windows 用官方 py launcher 的 py -3.12；检查是否忘了激活 .venv，source .venv/bin/activate，退出用 deactivate。右下四格是 ModuleNotFoundError 的路径：python3 -m pip --version 确认 pip 属于哪个解释器；pip -V 的输出路径里应出现 .venv，忘了激活环境包就会装到系统环境；Homebrew Python 标记为 externally-managed，直接 pip install 会被拒绝，永不用 sudo pip；用 pip freeze 导出 requirements.txt、pip install -r requirements.txt 复现依赖。底部结论：先建 .venv，再用 python -m pip 装。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1070" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">两个报错的排查路径</text>
+  <text x="48" y="88" font-size="16" fill="#475569">command not found 查 PATH 与解释器；ModuleNotFoundError 查 sys.executable 与 .venv</text>
+
+  <rect x="48" y="112" width="1024" height="64" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="152" font-size="18" font-weight="700" fill="#EA580C">顺序：先确认「当前是哪个解释器」→ 再确认「环境是否激活」→ 最后才怀疑包与依赖</text>
+
+  <rect x="48" y="200" width="504" height="84" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="238" font-size="20" font-weight="700" fill="#2563EB">command not found</text>
+  <text x="72" y="268" font-size="16" fill="#475569">shell 找不到这个命令：PATH 里没有或名字不对</text>
+
+  <rect x="568" y="200" width="504" height="84" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="592" y="238" font-size="20" font-weight="700" fill="#059669">ModuleNotFoundError</text>
+  <text x="592" y="268" font-size="16" fill="#475569">当前解释器里找不到这个模块：装到了别的解释器</text>
+
+  <line x1="560" y1="288" x2="560" y2="300" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="553,300 567,300 560,310" fill="#94A3B8"/>
+
+  <rect x="48" y="312" width="1024" height="112" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="350" font-size="20" font-weight="700" fill="#EA580C">第一步（两条路共用）：先问「现在用的是哪个解释器」</text>
+  <text x="72" y="382" font-size="16" fill="#475569">sys.executable · python3 -V · which -a python3 —— IDE、pip 和终端可能不是同一个解释器</text>
+  <text x="72" y="410" font-size="16" fill="#475569">装包会「装上了却 import 不到」，几乎都是这里不一致；sys.executable 尤其重要</text>
+
+  <line x1="300" y1="424" x2="300" y2="434" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="293,434 307,434 300,444" fill="#94A3B8"/>
+  <line x1="820" y1="424" x2="820" y2="434" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="813,434 827,434 820,444" fill="#94A3B8"/>
+
+  <rect x="48" y="448" width="504" height="466" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="488" font-size="20" font-weight="700" fill="#2563EB">command not found：查 PATH、名字与多版本</text>
+
+  <rect x="68" y="504" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="532" font-size="18" font-weight="700" fill="#0F172A">① 看全部候选：which -a python3</text>
+  <text x="88" y="560" font-size="16" fill="#475569">PATH 决定 shell 找到哪个 python3</text>
+  <text x="88" y="586" font-size="16" fill="#475569">which -a python3 列出全部候选</text>
+
+  <rect x="68" y="606" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="634" font-size="18" font-weight="700" fill="#0F172A">② 统一写 python3</text>
+  <text x="88" y="662" font-size="16" fill="#475569">某些发行版 python 与 python3 版本不同</text>
+  <text x="88" y="688" font-size="16" fill="#475569">脚本 shebang 和文档统一写 python3</text>
+
+  <rect x="68" y="708" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="736" font-size="18" font-weight="700" fill="#0F172A">③ 多版本：pyenv / py launcher</text>
+  <text x="88" y="764" font-size="16" fill="#475569">pyenv install 3.13.1、pyenv local 3.13.1</text>
+  <text x="88" y="790" font-size="16" fill="#475569">为单个项目固定版本；Windows 用 py -3.12</text>
+
+  <rect x="68" y="810" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88" y="838" font-size="18" font-weight="700" fill="#0F172A">④ 检查是否忘了激活环境</text>
+  <text x="88" y="866" font-size="16" fill="#475569">source .venv/bin/activate；退出用 deactivate</text>
+  <text x="88" y="892" font-size="16" fill="#475569">shebang 别依赖激活状态：用绝对路径或显式激活</text>
+
+  <rect x="568" y="448" width="504" height="466" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="592" y="488" font-size="20" font-weight="700" fill="#059669">ModuleNotFoundError：查解释器与 .venv</text>
+
+  <rect x="588" y="504" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="532" font-size="18" font-weight="700" fill="#0F172A">① 确认 pip 属于哪个解释器</text>
+  <text x="608" y="560" font-size="16" fill="#475569">python3 -m pip --version</text>
+  <text x="608" y="586" font-size="16" fill="#475569">-m 是排查环境错乱的第一把钥匙</text>
+
+  <rect x="588" y="606" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="634" font-size="18" font-weight="700" fill="#0F172A">② 最快的自检：pip -V</text>
+  <text x="608" y="662" font-size="16" fill="#475569">输出路径里应出现 .venv</text>
+  <text x="608" y="688" font-size="16" fill="#475569">忘了激活环境，包就会装到系统环境</text>
+
+  <rect x="588" y="708" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="736" font-size="18" font-weight="700" fill="#0F172A">③ 不混用系统包管理器与 pip</text>
+  <text x="608" y="764" font-size="16" fill="#475569">Homebrew Python 标记为 externally-managed</text>
+  <text x="608" y="790" font-size="16" fill="#475569">pip install 会被拒绝；永不用 sudo pip</text>
+
+  <rect x="588" y="810" width="464" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="608" y="838" font-size="18" font-weight="700" fill="#0F172A">④ 找到并复现依赖</text>
+  <text x="608" y="866" font-size="16" fill="#475569">pip freeze &gt; requirements.txt 导出精确版本</text>
+  <text x="608" y="892" font-size="16" fill="#475569">pip install -r requirements.txt 复现</text>
+
+  <rect x="48" y="938" width="1024" height="96" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="974" font-size="18" font-weight="700" fill="#0F172A">结论：先建 .venv，再用 python -m pip 装</text>
+  <text x="72" y="1006" font-size="16" fill="#475569">python3 -m venv .venv → source .venv/bin/activate → python -m pip install -U pip</text>
+</svg>

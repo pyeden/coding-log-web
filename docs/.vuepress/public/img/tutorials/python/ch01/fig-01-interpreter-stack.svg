@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="解释器、虚拟环境与依赖管理器：三块横条分别说明 CPython 解释器、venv 虚拟环境、pip 依赖管理器的分工与原文命令，底部给出 sys.executable、python3 -m pip --version、pip -V 三把核对尺。">
+  <title>解释器、虚拟环境与依赖管理器</title>
+  <desc>按原文「版本与解释器」「venv 与 pip」绘制。第一块蓝色：解释器（CPython）谁来执行代码，命令 python3 -V、sys.version_info[:3]、sys.executable、sys.platform；本书以 Python 3.12 / 3.13 为基准，3.12 引入更灵活的 f-string 解析、type 语句别名，3.13 带来实验性的 free-threaded 构建（可选，非默认，不建议直接用于生产）。第二块绿色：虚拟环境（venv）是隔离依赖的最小手段，项目根目录执行 python3 -m venv .venv，激活 source .venv/bin/activate，退出用 deactivate；激活后 python、pip 都指向 .venv 内的副本，安装的包落在 .venv/lib/.../site-packages；目录名建议统一为 .venv，不要把 .venv 提交到 Git，换机器时重建环境比拷贝目录可靠。第三块橙色：依赖管理器（pip），python -m pip install -U pip 升级 pip、pip install requests 安装包、pip freeze 导出精确版本、pip install -r requirements.txt 复现；freeze 会包含间接依赖，适合锁定而不适合表达直接用了什么。底部灰框：sys.executable 看当前解释器，python3 -m pip --version 确认 pip 属于哪个解释器，pip -V 的路径里应出现 .venv。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">解释器、虚拟环境与依赖管理器</text>
+  <text x="48" y="88" font-size="16" fill="#475569">三者各管一件事：谁来执行代码、这个项目用哪一套包、pip 往哪个环境装包</text>
+
+  <rect x="48" y="116" width="1024" height="152" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="92" cy="156" r="20" fill="#2563EB"/>
+  <text x="92" y="163" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="128" y="152" font-size="20" font-weight="700" fill="#2563EB">解释器（CPython）：谁来执行代码</text>
+  <text x="128" y="186" font-size="16" fill="#475569">python3 -V；sys.version_info[:3]、sys.executable、sys.platform</text>
+  <text x="128" y="216" font-size="16" fill="#475569">本书以 Python 3.12 / 3.13 为基准；3.12 引入更灵活的 f-string 解析、type 语句别名</text>
+  <text x="128" y="244" font-size="16" fill="#C2410C">3.13 带来实验性的 free-threaded 构建（可选，非默认，不建议直接用于生产）</text>
+
+  <rect x="48" y="288" width="1024" height="152" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="92" cy="328" r="20" fill="#059669"/>
+  <text x="92" y="335" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="128" y="324" font-size="20" font-weight="700" fill="#059669">虚拟环境（venv）：隔离依赖的最小手段</text>
+  <text x="128" y="358" font-size="16" fill="#475569">项目根目录：python3 -m venv .venv；激活 source .venv/bin/activate，退出用 deactivate</text>
+  <text x="128" y="388" font-size="16" fill="#475569">激活后 python、pip 都指向 .venv 内的副本，安装的包落在 .venv/lib/.../site-packages</text>
+  <text x="128" y="416" font-size="16" fill="#C2410C">目录名建议统一为 .venv；不要把 .venv 提交到 Git；换机器时重建环境比拷贝目录可靠</text>
+
+  <rect x="48" y="460" width="1024" height="152" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <circle cx="92" cy="500" r="20" fill="#EA580C"/>
+  <text x="92" y="507" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="128" y="496" font-size="20" font-weight="700" fill="#EA580C">依赖管理器（pip）：往当前解释器里装包</text>
+  <text x="128" y="530" font-size="16" fill="#475569">python -m pip install -U pip 升级 pip；pip install requests 安装包</text>
+  <text x="128" y="560" font-size="16" fill="#475569">pip freeze &gt; requirements.txt 导出精确版本；pip install -r requirements.txt 复现</text>
+  <text x="128" y="588" font-size="16" fill="#C2410C">freeze 会包含间接依赖：适合锁定，不适合表达「我直接用了什么」</text>
+
+  <rect x="48" y="636" width="1024" height="108" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="674" font-size="18" font-weight="700" fill="#0F172A">三者是否一致：按原文的三把尺核对</text>
+  <text x="72" y="706" font-size="16" fill="#475569">sys.executable 看当前解释器；python3 -m pip --version 确认 pip 属于哪个解释器</text>
+  <text x="72" y="734" font-size="16" fill="#475569">pip -V 的路径里应出现 .venv —— 这是最快的自检（忘了激活就会装到系统环境）</text>
+</svg>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="项目目录、.venv 布局与 python -m：左侧 demo 项目目录树与 .venv 的 bin/activate、lib/.../site-packages；右侧 python3 -m 与可编辑安装五条命令；底部 REPL、脚本、python3 -m 三种运行方式。">
+  <title>项目目录、.venv 布局与 python -m</title>
+  <desc>按原文「REPL、脚本与 python -m」「venv 与 pip」「pyproject 概览」绘制。左侧 demo/ 项目目录树：.venv/（含 bin/activate 与 lib/.../site-packages，标注不提交到 Git，Windows 用 Scripts/activate）、pyproject.toml、requirements.txt、data.json、main.py。左下提示：目录名建议统一为 .venv，编辑器、pre-commit、CI 都能按约定自动发现；换机器时重建环境比拷贝目录可靠，因为 venv 里的路径和解释器版本是硬编码的。右侧面板标题 python3 -m 与可编辑安装，五条命令：python3 -m 模块名把模块当作脚本运行并自动把当前目录加入 sys.path；python3 -m json.tool data.json 格式化 JSON；python3 -m venv .venv 在项目根目录创建虚拟环境；python3 -m pip --version 确认 pip 属于哪个解释器；pip install -e ".[dev]" 以可编辑模式装入当前项目并带上开发依赖。底部三张卡：REPL 用不带参数的 python3，适合验证一行表达式；脚本用 python3 main.py，写进 .py 文件适合正式开发；python3 -m 模块名把模块当作脚本运行并自动把当前目录加入 sys.path。页脚提醒项目根目录的 pyproject.toml 描述构建后端、元数据和工具配置，不要把 .venv 提交到 Git。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">项目目录、.venv 布局与 python -m</text>
+  <text x="48" y="88" font-size="16" fill="#475569">左：新建项目的最小目录；右：python3 -m 与可编辑安装；下：REPL、脚本、模块三种运行方式</text>
+
+  <rect x="48" y="116" width="480" height="332" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="156" font-size="20" font-weight="700" fill="#0F172A">demo/：项目根目录</text>
+  <text x="72" y="196" font-size="16" class="mono" fill="#2563EB">demo/</text>
+  <text x="72" y="228" font-size="16" class="mono" fill="#C2410C">├── .venv/                  ← 不提交到 Git</text>
+  <text x="72" y="260" font-size="16" class="mono" fill="#475569">│   ├── bin/activate     （Windows: Scripts\activate）</text>
+  <text x="72" y="292" font-size="16" class="mono" fill="#475569">│   └── lib/.../site-packages</text>
+  <text x="72" y="324" font-size="16" class="mono" fill="#059669">├── pyproject.toml</text>
+  <text x="72" y="356" font-size="16" class="mono" fill="#475569">├── requirements.txt</text>
+  <text x="72" y="388" font-size="16" class="mono" fill="#475569">├── data.json</text>
+  <text x="72" y="420" font-size="16" class="mono" fill="#475569">└── main.py</text>
+
+  <rect x="48" y="464" width="480" height="156" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="72" y="496" font-size="16" fill="#475569">目录名建议统一为 .venv，编辑器、</text>
+  <text x="72" y="524" font-size="16" fill="#475569">pre-commit、CI 都能按约定自动发现</text>
+  <text x="72" y="560" font-size="16" fill="#C2410C">换机器时重建环境比拷贝目录可靠：</text>
+  <text x="72" y="588" font-size="16" fill="#C2410C">venv 里的路径和解释器版本是硬编码的</text>
+
+  <rect x="552" y="116" width="520" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="576" y="156" font-size="20" font-weight="700" fill="#2563EB">python3 -m 与可编辑安装</text>
+  <text x="576" y="186" font-size="16" fill="#475569">把模块当作脚本运行，并自动把当前目录加入 sys.path</text>
+
+  <rect x="568" y="204" width="488" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="234" font-size="18" font-weight="700" class="mono" fill="#0F172A">python3 -m 模块名</text>
+  <text x="586" y="260" font-size="16" fill="#475569">把模块当作脚本运行，并自动把当前目录加入 sys.path</text>
+
+  <rect x="568" y="286" width="488" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="316" font-size="18" font-weight="700" class="mono" fill="#0F172A">python3 -m json.tool data.json</text>
+  <text x="586" y="342" font-size="16" fill="#475569">格式化 JSON</text>
+
+  <rect x="568" y="368" width="488" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="398" font-size="18" font-weight="700" class="mono" fill="#0F172A">python3 -m venv .venv</text>
+  <text x="586" y="424" font-size="16" fill="#475569">在项目根目录创建虚拟环境</text>
+
+  <rect x="568" y="450" width="488" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="480" font-size="18" font-weight="700" class="mono" fill="#0F172A">python3 -m pip --version</text>
+  <text x="586" y="506" font-size="16" fill="#475569">确认 pip 属于哪个解释器</text>
+
+  <rect x="568" y="532" width="488" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="586" y="562" font-size="18" font-weight="700" class="mono" fill="#0F172A">pip install -e ".[dev]"</text>
+  <text x="586" y="588" font-size="16" fill="#475569">以可编辑模式装入当前项目，并带上开发依赖</text>
+
+  <text x="48" y="660" font-size="20" font-weight="700" fill="#0F172A">三种运行方式：REPL / 脚本 / python3 -m</text>
+
+  <rect x="48" y="676" width="328" height="132" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="68" y="712" font-size="20" font-weight="700" fill="#2563EB">REPL</text>
+  <text x="68" y="746" font-size="16" fill="#475569">python3 不带参数</text>
+  <text x="68" y="776" font-size="16" fill="#475569">适合验证一行表达式</text>
+
+  <rect x="396" y="676" width="328" height="132" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="416" y="712" font-size="20" font-weight="700" fill="#059669">脚本</text>
+  <text x="416" y="746" font-size="16" class="mono" fill="#475569">python3 main.py</text>
+  <text x="416" y="776" font-size="16" fill="#475569">写进 .py，适合正式开发</text>
+
+  <rect x="744" y="676" width="328" height="132" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="764" y="712" font-size="20" font-weight="700" fill="#EA580C">python3 -m 模块名</text>
+  <text x="764" y="746" font-size="16" fill="#475569">把模块当作脚本运行</text>
+  <text x="764" y="776" font-size="16" fill="#475569">自动把当前目录加入 sys.path</text>
+
+  <rect x="48" y="828" width="1024" height="68" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="870" font-size="16" fill="#475569">项目根目录的 pyproject.toml 描述构建后端、元数据和工具配置；不要把 .venv 提交到 Git</text>
+</svg>
