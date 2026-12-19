@@ -13,7 +13,7 @@
 12,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/11.第十一章_Agentic-RL.md,/pages/02be47/,第十一章 Agentic-RL,18,20377,已上线,pm,376971a,2026-12-09-tutorial-hello-agent-ch11-376971a,2026-12-09,六段写；14张旧图表保留可拖，4张(11-1/2/3/table-1)改写为正文；2处代码笔误最小修正；窄口径QA 7/7 PASS
 13,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/12.第十二章_智能体性能评估.md,/pages/ff84f2/,第十二章 智能体性能评估,12,19204,已上线,pm,b121d48,2026-12-10-tutorial-hello-agent-ch12-b121d48,2026-12-10,六段写；12-1由新图1替代；11张逐项列明保留（图12.2-12.7、表12.1-12.5）；窄口径QA 7/7 PASS
 14,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/13.第十三章_智能旅行助手.md,/pages/bfe31c/,第十三章 智能旅行助手,10,14668,已上线,pm,d332823,2026-12-16-tutorial-hello-agent-ch13-d332823,2026-12-16,"10张原书图表回插(图13.1-13.8/表13.1/13.2)+1处代码笔误修正; ui PASS; QA子任务stalled改PM自查(旧题注10/14缺0, 3新图, lg-figure14, details5, 3档无横滚, 线上200/14图/5details)"
-15,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/14.第十四章_自动化深度研究智能体.md,/pages/64523c/,第十四章 自动化深度研究智能体,12,12367,开发中,coder,,,,
+15,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/14.第十四章_自动化深度研究智能体.md,/pages/64523c/,第十四章 自动化深度研究智能体,12,12367,已上线,pm,43f94d7,2026-12-19-tutorial-hello-agent-ch14-43f94d7,2026-12-19,"3新图+12原书图表回插(lg-figure+scroll, alt/题注逐字一致); 修14.5.2围栏截断+4处强调标记并逐项入版本说明; 24/24 python围栏过ast; ui PASS(未改图); QA 6/6 PASS; 线上200/15图/5details/3SVG 200"
 16,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/15.第十五章_构建赛博小镇.md,/pages/b617bb/,第十五章 构建赛博小镇,15,15558,已图文,,,,,
 17,P1,AI技术/01.hello-agent学习笔记,docs/07.AI技术/01.hello-agent学习笔记/16.第十六章_毕业设计.md,/pages/968eaf/,第十六章 毕业设计,4,5924,已图文,,,,,
 18,P1,AI技术/03.OpenClaw架构学习笔记,docs/07.AI技术/03.OpenClaw架构学习笔记/00.导读.md,/pages/d99a3e1b29fe9955/,导读：为什么要读一个 Agent 框架的架构,0,1627,待改造,,,,,
