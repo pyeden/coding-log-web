@@ -32,7 +32,7 @@
 
   <text x="48" y="572" font-size="22" font-weight="700" fill="#2563EB">② 第二条通道：升级通道 Active Memory</text>
 
-  <rect x="48" y="590" width="1024" height="184" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="48" y="590" width="1024" height="192" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="72" y="622" font-size="18" font-weight="700" fill="#059669">阻塞式召回子 Agent</text>
   <text x="72" y="652" font-size="16" fill="#475569">能搜索和读取会话历史；在 rememberAcrossConversations 允许时跨私密会话召回</text>
   <text x="72" y="684" font-size="16" fill="#475569">默认只在两个确定性条件同时满足时运行：</text>

@@ -49,7 +49,7 @@
   <text x="250" y="532" font-size="16" fill="#0F172A">日常笔记、压缩前 flush、会话结束的 transcript 摄取</text>
   <text x="250" y="560" font-size="16" fill="#475569">都先进入 episodic 与索引，等待 dreaming</text>
 
-  <text x="560" y="598" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+  <path d="M560 584 V598 M554 592 L560 600 L566 592" fill="none" stroke="#475569" stroke-width="2"/>
 
   <rect x="48" y="606" width="1024" height="152" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
   <text x="72" y="640" font-size="18" font-weight="700" fill="#059669">Dreaming</text>
@@ -58,14 +58,14 @@
   <text x="250" y="696" font-size="16" fill="#475569">多日复现、概念丰富度加权排序</text>
   <text x="250" y="726" font-size="16" fill="#C2410C">untrusted / system 在构建提示前就被结构性排除</text>
 
-  <text x="560" y="778" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+  <path d="M560 762 V778 M554 772 L560 780 L566 772" fill="none" stroke="#475569" stroke-width="2"/>
 
   <rect x="48" y="786" width="1024" height="102" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
   <text x="72" y="820" font-size="18" font-weight="700" fill="#2563EB">整合</text>
   <text x="250" y="818" font-size="16" fill="#475569">通过闸门的候选再和当前 MEMORY.md 一起送给整合模型</text>
   <text x="250" y="848" font-size="16" fill="#475569">合并、按 supersession key 退休旧条目、保留来源锚点</text>
 
-  <text x="560" y="910" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+  <path d="M560 892 V908 M554 902 L560 910 L566 902" fill="none" stroke="#475569" stroke-width="2"/>
 
   <rect x="48" y="918" width="1024" height="122" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
   <text x="72" y="952" font-size="18" font-weight="700" fill="#EA580C">并发</text>
