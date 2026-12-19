@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="搜索调度、工具调用与 SSE 进度三段流程。第一段 SearchService.search 读取 Configuration 的 search_api（.env 里的 SEARCH_API），调用 SearchTool.run，传 input、backend、mode=structured、max_results，再用 _deduplicate_sources 与 _limit_source_tokens 处理结果；异常时 logger.error 并返回空列表。第二段 ToolAwareSimpleAgent 通过 _execute_tool_call 生成工具调用指令，ToolRegistry 解析工具名与参数后调用 SearchTool 或 NoteTool 的 run，结果经 tool_call_listener 回调变成 tool_call 事件。第三段 DeepResearchAgent 的 _emit_event 发出 progress、plan、task_summary、report 等事件，经 FastAPI StreamingResponse 的 text/event-stream 推给 useResearch.ts 的 EventSource，更新 ResearchModal.vue 的进度条与 renderedMarkdown。">
+  <title>搜索调度、工具调用与 SSE 进度</title>
+  <desc>三段自上而下：搜索调度从 Configuration 读 search_api，经 SearchTool.run 拿结果并做去重和 Token 限制，失败返回空列表；工具调用由 ToolAwareSimpleAgent 生成指令，ToolRegistry 解析后调用工具 run，再通过 tool_call_listener 上报；SSE 由 DeepResearchAgent 发出事件，经 StreamingResponse 以 text/event-stream 推给前端 EventSource，更新进度条与 Markdown。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arwCh14Sse01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">搜索调度、工具调用与 SSE 进度</text>
+  <text x="48" y="82" font-size="16" fill="#475569">配置决定搜哪个引擎，工具调用经 ToolRegistry 解析，进度用 SSE 推给前端</text>
+
+  <!-- 第一段 -->
+  <text x="48" y="130" font-size="22" font-weight="700" fill="#1D4ED8">① SearchService.search()：按配置调度搜索引擎</text>
+  <rect x="48" y="146" width="210" height="116" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="64" y="176" font-size="17" font-weight="700" fill="#1E3A8A">Configuration</text>
+  <text x="64" y="200" font-size="16" fill="#334155">search_api: SearchAPI</text>
+  <text x="64" y="222" font-size="16" fill="#334155">.env: SEARCH_API</text>
+  <text x="64" y="244" font-size="16" fill="#475569">=tavily 等</text>
+  <line x1="258" y1="204" x2="286" y2="204" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="288" y="146" width="230" height="116" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="304" y="174" font-size="17" font-weight="700" fill="#1E3A8A">SearchTool.run()</text>
+  <text x="304" y="196" font-size="16" fill="#334155">input · backend</text>
+  <text x="304" y="218" font-size="16" fill="#334155">mode=structured</text>
+  <text x="304" y="240" font-size="16" fill="#334155">max_results=5</text>
+  <line x1="518" y1="204" x2="546" y2="204" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="548" y="146" width="240" height="116" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="564" y="174" font-size="17" font-weight="700" fill="#1E3A8A">_deduplicate_sources</text>
+  <text x="564" y="196" font-size="16" fill="#1E3A8A" font-weight="700">_limit_source_tokens</text>
+  <text x="564" y="220" font-size="16" fill="#334155">返回 results 列表</text>
+  <text x="564" y="242" font-size="16" fill="#475569">缓存目录 cache/search</text>
+  <line x1="788" y1="204" x2="816" y2="204" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="818" y="146" width="250" height="116" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="834" y="174" font-size="17" font-weight="700" fill="#C2410C">异常分支</text>
+  <text x="834" y="196" font-size="16" fill="#7C2D12">except → logger.error</text>
+  <text x="834" y="218" font-size="16" fill="#7C2D12">search() 返回 []</text>
+  <text x="834" y="242" font-size="16" fill="#7C2D12">前端收到 error 事件</text>
+
+  <!-- 第二段 -->
+  <text x="48" y="306" font-size="22" font-weight="700" fill="#1D4ED8">② 工具调用：ToolAwareSimpleAgent → ToolRegistry → tool.run()</text>
+  <rect x="48" y="322" width="240" height="124" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="64" y="352" font-size="17" font-weight="700" fill="#1E3A8A">ToolAwareSimpleAgent</text>
+  <text x="64" y="376" font-size="16" fill="#334155">生成工具调用指令</text>
+  <text x="64" y="398" font-size="16" fill="#334155">_execute_tool_call()</text>
+  <text x="64" y="422" font-size="16" fill="#475569">tool_call_listener 回调</text>
+  <line x1="288" y1="384" x2="326" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="328" y="322" width="240" height="124" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="344" y="352" font-size="17" font-weight="700" fill="#1E3A8A">ToolRegistry</text>
+  <text x="344" y="376" font-size="16" fill="#334155">解析工具名与参数</text>
+  <text x="344" y="398" font-size="16" fill="#334155">[TOOL_CALL:search_tool]</text>
+  <text x="344" y="422" font-size="16" fill="#475569">按名字查找对应工具</text>
+  <line x1="568" y1="384" x2="606" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="608" y="322" width="220" height="124" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="624" y="352" font-size="17" font-weight="700" fill="#1E3A8A">SearchTool / NoteTool</text>
+  <text x="624" y="376" font-size="16" fill="#334155">tool.run(params)</text>
+  <text x="624" y="398" font-size="16" fill="#334155">执行并返回结果</text>
+  <text x="624" y="422" font-size="16" fill="#475569">result 回传 Agent</text>
+  <line x1="828" y1="384" x2="866" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="868" y="322" width="200" height="124" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="884" y="352" font-size="17" font-weight="700" fill="#C2410C">监听与上报</text>
+  <text x="884" y="376" font-size="16" fill="#7C2D12">tool_call_listener</text>
+  <text x="884" y="398" font-size="16" fill="#7C2D12">type: tool_call</text>
+  <text x="884" y="422" font-size="16" fill="#7C2D12">→ _emit_event</text>
+
+  <!-- 第三段 -->
+  <text x="48" y="490" font-size="22" font-weight="700" fill="#1D4ED8">③ SSE：/research/stream 把事件推给前端</text>
+  <rect x="48" y="506" width="250" height="150" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="64" y="536" font-size="17" font-weight="700" fill="#1E3A8A">DeepResearchAgent</text>
+  <text x="64" y="560" font-size="16" fill="#334155">_emit_event()</text>
+  <text x="64" y="582" font-size="16" fill="#334155">progress · plan</text>
+  <text x="64" y="604" font-size="16" fill="#334155">task_summary · report</text>
+  <text x="64" y="628" font-size="16" fill="#475569">tool_call · status</text>
+  <line x1="298" y1="580" x2="336" y2="580" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="338" y="506" width="240" height="150" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="354" y="536" font-size="17" font-weight="700" fill="#1E3A8A">StreamingResponse</text>
+  <text x="354" y="560" font-size="16" fill="#334155">FastAPI 端点</text>
+  <text x="354" y="582" font-size="16" fill="#334155">text/event-stream</text>
+  <text x="354" y="604" font-size="16" fill="#334155">Cache-Control: no-cache</text>
+  <text x="354" y="628" font-size="16" fill="#475569">每条消息以空行结尾</text>
+  <line x1="578" y1="580" x2="616" y2="580" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="618" y="506" width="210" height="150" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="634" y="536" font-size="17" font-weight="700" fill="#1E3A8A">useResearch.ts</text>
+  <text x="634" y="560" font-size="16" fill="#334155">EventSource</text>
+  <text x="634" y="582" font-size="16" fill="#334155">onmessage 更新</text>
+  <text x="634" y="604" font-size="16" fill="#334155">progressPercentage</text>
+  <text x="634" y="628" font-size="16" fill="#475569">markdownContent</text>
+  <line x1="828" y1="580" x2="866" y2="580" stroke="#475569" stroke-width="2" marker-end="url(#arwCh14Sse01)"/>
+  <rect x="868" y="506" width="200" height="150" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="884" y="536" font-size="17" font-weight="700" fill="#1E3A8A">ResearchModal.vue</text>
+  <text x="884" y="560" font-size="16" fill="#334155">进度条 progress</text>
+  <text x="884" y="582" font-size="16" fill="#334155">renderedMarkdown</text>
+  <text x="884" y="604" font-size="16" fill="#334155">错误态 error</text>
+  <text x="884" y="628" font-size="16" fill="#475569">statusText</text>
+
+  <!-- 排查条 -->
+  <rect x="48" y="676" width="1024" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="714" font-size="16" fill="#334155">排查顺序：先在 Network 看 /research/stream 是否建立 → 再看后端 search() 日志 → 最后看前端是否收到 error 事件</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="768" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="72" y="782" font-size="16" fill="#334155">主流程</text>
+  <rect x="176" y="768" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="200" y="782" font-size="16" fill="#334155">数据与产物</text>
+  <rect x="340" y="768" width="16" height="16" rx="3" fill="#EA580C"/>
+  <text x="364" y="782" font-size="16" fill="#334155">异常与上报</text>
+  <rect x="504" y="768" width="16" height="16" rx="3" fill="#475569"/>
+  <text x="528" y="782" font-size="16" fill="#334155">辅助说明</text>
+</svg>
