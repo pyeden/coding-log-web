@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1112" width="1120" height="1112" role="img" aria-label="写入闸门流程：索引里每条记忆带 SQLite 列记录 provenance 的四个 origin，owner 是在可信渠道由 owner 输入，agent 是 Agent 从 owner 内容派生，untrusted 是网页、工具输出、群聊非 owner 参与者等外部内容派生，system 是心跳提示、cron 前言等脚手架；同时记录 session kind（interactive、cron、heartbeat、subagent）、observed timestamp 与 supersession key，分类保守，无法确定来源的外部内容按 untrusted，脚手架按 system，绝不默认成 owner。卫生规则：cron、heartbeat、subagent 会话不产生可晋升的长期记忆候选，被注入过上下文的记忆会被结构化标记，永远不会被再次抽取成新记忆。写入路径：持久记忆只有一个主要写入者 dreaming 整合，日常笔记、压缩前 flush、会话结束的 transcript 摄取先进入 episodic 与索引等待 dreaming；Dreaming 默认开启，Light/REM 去重、暂存候选、做主题反思与强化记录，Deep 先过确定性闸门，按检索相关性、召回频率、查询多样性、新近度、多日复现、概念丰富度加权排序，untrusted 与 system 在构建提示前就被结构性排除；通过闸门的候选再和当前 MEMORY.md 一起送给整合模型做合并、按 supersession key 退休旧条目、保留来源锚点；写入用乐观并发，构建输入时记录内容哈希，原子 rename 前再校验，期间被编辑器或其他会话改过就放弃本次重写退回追加模式，每次接受的改写保存 pre-image 并把变更摘要写进 DREAMS.md。">
+  <title>写入闸门：provenance 四个 origin 与 dreaming 整合路径</title>
+  <desc>按原文「机制拆解」的 provenance、卫生规则与写入路径绘制：上部是 owner、agent、untrusted、system 四个 origin 与保守分类；中部是卫生规则；下部是从 episodic 输入、Dreaming 的 Light/REM 与 Deep 确定性闸门、整合模型到乐观并发的完整写入流程。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1112" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">写入闸门：什么能写、谁审批与过滤</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」：先标 provenance，再用 dreaming 整合与确定性闸门决定晋升</text>
+
+  <text x="48" y="124" font-size="22" font-weight="700" fill="#2563EB">① provenance：每条记忆都带 SQLite 列，模型不能通过正文伪造</text>
+
+  <rect x="48" y="142" width="244" height="124" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="172" font-size="18" font-weight="700" fill="#2563EB">owner</text>
+  <text x="72" y="202" font-size="16" fill="#475569">在可信渠道</text>
+  <text x="72" y="228" font-size="16" fill="#475569">由 owner 输入</text>
+  <text x="72" y="254" font-size="16" fill="#475569">可信来源</text>
+
+  <rect x="308" y="142" width="244" height="124" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="332" y="172" font-size="18" font-weight="700" fill="#059669">agent</text>
+  <text x="332" y="202" font-size="16" fill="#475569">Agent 从 owner</text>
+  <text x="332" y="228" font-size="16" fill="#475569">内容派生</text>
+  <text x="332" y="254" font-size="16" fill="#475569">派生来源</text>
+
+  <rect x="568" y="142" width="244" height="124" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="592" y="172" font-size="18" font-weight="700" fill="#EA580C">untrusted</text>
+  <text x="592" y="202" font-size="16" fill="#475569">网页、工具输出、</text>
+  <text x="592" y="228" font-size="16" fill="#475569">群聊非 owner 参与者</text>
+  <text x="592" y="254" font-size="16" fill="#475569">等外部内容派生</text>
+
+  <rect x="828" y="142" width="244" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="852" y="172" font-size="18" font-weight="700" fill="#475569">system</text>
+  <text x="852" y="202" font-size="16" fill="#475569">心跳提示、cron 前言</text>
+  <text x="852" y="228" font-size="16" fill="#475569">等脚手架</text>
+  <text x="852" y="254" font-size="16" fill="#475569">按 system 处理</text>
+
+  <text x="48" y="298" font-size="16" fill="#C2410C">保守分类：无法确定来源的外部内容按 untrusted，脚手架按 system，绝不默认成 owner。</text>
+  <text x="48" y="326" font-size="16" fill="#475569">同时记录：session kind（interactive/cron/heartbeat/subagent）、observed timestamp 与 supersession key</text>
+
+  <rect x="48" y="346" width="1024" height="94" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="378" font-size="18" font-weight="700" fill="#0F172A">卫生规则</text>
+  <text x="72" y="404" font-size="16" fill="#475569">cron、heartbeat、subagent 会话不产生可晋升的长期记忆候选。</text>
+  <text x="72" y="430" font-size="16" fill="#475569">被注入过上下文的记忆（bootstrap、搜索结果、召回摘录）会被结构化标记，永远不会被再次抽取成新记忆。</text>
+
+  <text x="48" y="484" font-size="22" font-weight="700" fill="#2563EB">② 写入路径：持久记忆只有一个主要写入者——dreaming 整合</text>
+
+  <rect x="48" y="500" width="1024" height="80" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="534" font-size="18" font-weight="700" fill="#2563EB">输入</text>
+  <text x="250" y="532" font-size="16" fill="#0F172A">日常笔记、压缩前 flush、会话结束的 transcript 摄取</text>
+  <text x="250" y="560" font-size="16" fill="#475569">都先进入 episodic 与索引，等待 dreaming</text>
+
+  <text x="560" y="598" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+
+  <rect x="48" y="606" width="1024" height="152" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="640" font-size="18" font-weight="700" fill="#059669">Dreaming</text>
+  <text x="250" y="638" font-size="16" fill="#475569">默认开启，分阶段运行：Light/REM 去重、暂存候选、做主题反思与强化记录</text>
+  <text x="250" y="668" font-size="16" fill="#475569">Deep 先过确定性闸门，按检索相关性、召回频率、查询多样性、新近度、</text>
+  <text x="250" y="696" font-size="16" fill="#475569">多日复现、概念丰富度加权排序</text>
+  <text x="250" y="726" font-size="16" fill="#C2410C">untrusted / system 在构建提示前就被结构性排除</text>
+
+  <text x="560" y="778" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+
+  <rect x="48" y="786" width="1024" height="102" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="820" font-size="18" font-weight="700" fill="#2563EB">整合</text>
+  <text x="250" y="818" font-size="16" fill="#475569">通过闸门的候选再和当前 MEMORY.md 一起送给整合模型</text>
+  <text x="250" y="848" font-size="16" fill="#475569">合并、按 supersession key 退休旧条目、保留来源锚点</text>
+
+  <text x="560" y="910" font-size="22" fill="#475569" text-anchor="middle">↓</text>
+
+  <rect x="48" y="918" width="1024" height="122" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="952" font-size="18" font-weight="700" fill="#EA580C">并发</text>
+  <text x="250" y="950" font-size="16" fill="#475569">乐观并发：构建输入时记录内容哈希，原子 rename 前再校验</text>
+  <text x="250" y="980" font-size="16" fill="#475569">期间被编辑器或其他会话改过，就放弃本次重写，退回追加模式</text>
+  <text x="250" y="1010" font-size="16" fill="#475569">每次接受的改写都保存 pre-image，并把变更摘要写进 DREAMS.md</text>
+
+  <text x="48" y="1082" font-size="16" fill="#475569">结论：先分层，再标 provenance，最后用确定性闸门决定什么有资格进入长期记忆。</text>
+</svg>

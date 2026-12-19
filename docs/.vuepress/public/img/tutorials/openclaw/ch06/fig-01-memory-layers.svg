@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1048" width="1120" height="1048" role="img" aria-label="五层记忆模型：Instructions 是 AGENTS.md 等工作区指令，只能由人写，每次会话开始注入；Curated core 是 MEMORY.md、USER.md，由 dreaming 整合或用户直接要求写入，会话开始时在预算内注入；Episodic 是 memory/YYYY-MM-DD.md 日常笔记与会话 transcript，Agent 工作时写、压缩前 flush、会话结束摄取，只在召回时读取；Prospective 是 standing intents（SQLite）与 cron，只在触发时注入；Review 是 DREAMS.md 与 dreaming 报告，只给人看，不进提示。最重要的边界是 curated 与 episodic：curated 小、常驻、只通过有闸门的整合写入；episodic 大、可追加、靠搜索或 Active Memory 取；没有任何内容能绕过 promotion gate 从 episodic 进入 curated。">
+  <title>五层记忆模型与 curated / episodic 边界</title>
+  <desc>按原文「机制拆解 · 五层模型」绘制：五层自上而下依次为 Instructions、Curated core、Episodic、Prospective、Review，底部对比 curated 与 episodic 的写入和读取方式，并强调没有任何内容能绕过 promotion gate 从 episodic 进入 curated。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1048" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">五层记忆模型：先分层，再用写入闸门决定晋升</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解 · 五层模型」：五层分别为 Instructions、Curated core、Episodic、Prospective、Review</text>
+
+  <text x="48" y="124" font-size="22" font-weight="700" fill="#2563EB">① 五层模型（严格按原文层级）</text>
+
+  <rect x="48" y="140" width="1024" height="112" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="174" font-size="18" font-weight="700" fill="#2563EB">Instructions</text>
+  <text x="76" y="202" font-size="16" fill="#475569">第一层 · 工作区指令</text>
+  <text x="332" y="172" font-size="16" font-weight="700" fill="#0F172A">AGENTS.md 等工作区指令</text>
+  <text x="332" y="200" font-size="16" fill="#475569">只能由人写</text>
+  <text x="704" y="172" font-size="16" fill="#475569">注入：每次会话开始</text>
+  <text x="704" y="200" font-size="16" fill="#475569">来源：人</text>
+
+  <rect x="48" y="264" width="1024" height="112" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="76" y="298" font-size="18" font-weight="700" fill="#059669">Curated core</text>
+  <text x="76" y="326" font-size="16" fill="#475569">第二层 · 常驻核心</text>
+  <text x="332" y="296" font-size="16" font-weight="700" fill="#0F172A">MEMORY.md、USER.md</text>
+  <text x="332" y="324" font-size="16" fill="#475569">由 dreaming 整合写入</text>
+  <text x="332" y="352" font-size="16" fill="#475569">或用户直接要求写入</text>
+  <text x="704" y="296" font-size="16" fill="#475569">注入：会话开始时</text>
+  <text x="704" y="324" font-size="16" fill="#475569">在预算内注入</text>
+  <text x="704" y="352" font-size="16" fill="#475569">常驻、小、只经有闸门整合写入</text>
+
+  <rect x="48" y="388" width="1024" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="76" y="422" font-size="18" font-weight="700" fill="#2563EB">Episodic</text>
+  <text x="76" y="450" font-size="16" fill="#475569">第三层 · 日常笔记与会话</text>
+  <text x="332" y="420" font-size="16" font-weight="700" fill="#0F172A">memory/YYYY-MM-DD.md 日常笔记</text>
+  <text x="332" y="448" font-size="16" fill="#475569">与会话 transcript</text>
+  <text x="332" y="476" font-size="16" fill="#475569">Agent 工作时写、压缩前 flush</text>
+  <text x="704" y="420" font-size="16" fill="#475569">会话结束摄取</text>
+  <text x="704" y="448" font-size="16" fill="#475569">只在召回时读取</text>
+  <text x="704" y="476" font-size="16" fill="#475569">大、可追加</text>
+
+  <rect x="48" y="512" width="1024" height="112" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="76" y="546" font-size="18" font-weight="700" fill="#EA580C">Prospective</text>
+  <text x="76" y="574" font-size="16" fill="#475569">第四层 · 触发意图</text>
+  <text x="332" y="544" font-size="16" font-weight="700" fill="#0F172A">standing intents（SQLite）</text>
+  <text x="332" y="572" font-size="16" fill="#475569">与 cron</text>
+  <text x="704" y="544" font-size="16" fill="#475569">注入：只在触发时</text>
+  <text x="704" y="572" font-size="16" fill="#475569">其他时候不进入提示</text>
+
+  <rect x="48" y="636" width="1024" height="112" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="76" y="670" font-size="18" font-weight="700" fill="#475569">Review</text>
+  <text x="76" y="698" font-size="16" fill="#475569">第五层 · 人类审查</text>
+  <text x="332" y="668" font-size="16" font-weight="700" fill="#0F172A">DREAMS.md 与 dreaming 报告</text>
+  <text x="704" y="668" font-size="16" fill="#475569">只给人看</text>
+  <text x="704" y="696" font-size="16" fill="#C2410C">不进提示</text>
+
+  <text x="48" y="796" font-size="22" font-weight="700" fill="#2563EB">② 最重要的边界：curated 与 episodic</text>
+
+  <rect x="48" y="812" width="500" height="156" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="846" font-size="18" font-weight="700" fill="#059669">Curated core</text>
+  <text x="72" y="878" font-size="16" fill="#475569">小、常驻</text>
+  <text x="72" y="906" font-size="16" fill="#475569">只通过有闸门的整合写入</text>
+  <text x="72" y="934" font-size="16" fill="#475569">进入方式：dreaming 整合或用户直接要求写入</text>
+
+  <rect x="572" y="812" width="500" height="156" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="596" y="846" font-size="18" font-weight="700" fill="#2563EB">Episodic</text>
+  <text x="596" y="878" font-size="16" fill="#475569">大、可追加</text>
+  <text x="596" y="906" font-size="16" fill="#475569">靠搜索或 Active Memory 取</text>
+  <text x="596" y="934" font-size="16" fill="#475569">只在召回时读取，不常驻提示</text>
+
+  <text x="48" y="1004" font-size="18" font-weight="700" fill="#C2410C">没有任何内容能绕过 promotion gate 从 episodic 进入 curated。</text>
+  <text x="48" y="1032" font-size="16" fill="#475569">先分层，再标 provenance，最后用确定性闸门决定什么有资格进入长期记忆。</text>
+</svg>

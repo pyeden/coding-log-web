@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="读取与召回路径及降级：第一条通道常开、零模型调用，MEMORY.md 与 USER.md 在来源合格时随会话注入，memory_search 用混合相关性乘以 30 天半衰期的指数新近度再乘写入时标注的 importance，写入者给条目加 trigger 短语后每条入站消息做快速词法或向量预筛，分数达到 0.65 的条目以隐藏上下文注入且每轮最多三条；自动注入只限 curated 层，日常笔记和 transcript 永远不会自动注入，这是安全属性不是调参选项。第二条通道是升级通道 Active Memory，一个阻塞式召回子 Agent，能搜索和读取会话历史，在 rememberAcrossConversations 允许时跨私密会话召回，默认只在消息表现出回忆意图且第一条通道没有强命中两个确定性条件同时满足时运行，mode always 恢复无条件预召回，mode off 关闭。standing intents 中时间型意图在说出口时编译成 cron，事件型意图通过 intent 工具写入每 Agent 的 SQLite 表，字段包括关键词、可选触发 embedding、渠道与发送者范围、过期时间、触发预算、冷却时间；每条入站消息跑确定性预筛，命中就把意图作为隐藏上下文注入，匹配路径不调用模型；生命周期是 pending、armed、fired、done、cancelled、expired，默认冷却 24 小时、最多触发 3 次、90 天过期、每轮最多注入 3 条。失败不阻塞：索引挂了、检索超时、flush 失败，最坏结果是召回质量下降，不会吃掉这一轮回复。">
+  <title>读取与召回路径：两条召回通道、standing intents 与失败降级</title>
+  <desc>按原文「机制拆解」的两条召回通道、standing intents 与失败不阻塞绘制：上部是常开零模型调用的第一条通道及 curated 自动注入边界；中部是 Active Memory 的触发条件与模式；下部是 standing intents 的编译与注入路径，以及任何记忆步骤失败都不阻塞回复的降级原则。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1160" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#0F172A">读取与召回路径：两条通道，失败不阻塞回复</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文「机制拆解」：先走常开的零模型调用通道，再按条件升级到 Active Memory</text>
+
+  <text x="48" y="124" font-size="22" font-weight="700" fill="#2563EB">① 第一条通道：常开、零模型调用</text>
+
+  <rect x="48" y="142" width="1024" height="78" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="174" font-size="18" font-weight="700" fill="#059669">常驻注入</text>
+  <text x="280" y="172" font-size="16" fill="#475569">MEMORY.md / USER.md 在来源合格时随会话注入</text>
+  <text x="280" y="200" font-size="16" fill="#475569">自动注入只限 curated 层</text>
+
+  <rect x="48" y="232" width="1024" height="102" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="266" font-size="18" font-weight="700" fill="#2563EB">memory_search</text>
+  <text x="280" y="264" font-size="16" fill="#475569">混合相关性乘以 30 天半衰期的指数新近度</text>
+  <text x="280" y="292" font-size="16" fill="#475569">再乘写入时标注的 importance</text>
+  <text x="280" y="320" font-size="16" fill="#475569">零模型调用</text>
+
+  <rect x="48" y="346" width="1024" height="102" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="380" font-size="18" font-weight="700" fill="#2563EB">trigger 预筛</text>
+  <text x="280" y="378" font-size="16" fill="#475569">写入者可以给条目加 trigger 短语；每条入站消息做快速词法/向量预筛</text>
+  <text x="280" y="406" font-size="16" fill="#475569">分数达到 0.65 的条目以隐藏上下文注入，每轮最多三条</text>
+  <text x="280" y="434" font-size="16" fill="#475569">零模型调用</text>
+
+  <rect x="48" y="464" width="1024" height="62" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="502" font-size="16" font-weight="700" fill="#C2410C">自动注入只限 curated 层；日常笔记和 transcript 永远不会自动注入，这是安全属性，不是调参选项。</text>
+
+  <text x="48" y="572" font-size="22" font-weight="700" fill="#2563EB">② 第二条通道：升级通道 Active Memory</text>
+
+  <rect x="48" y="590" width="1024" height="184" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="622" font-size="18" font-weight="700" fill="#059669">阻塞式召回子 Agent</text>
+  <text x="72" y="652" font-size="16" fill="#475569">能搜索和读取会话历史；在 rememberAcrossConversations 允许时跨私密会话召回</text>
+  <text x="72" y="684" font-size="16" fill="#475569">默认只在两个确定性条件同时满足时运行：</text>
+  <text x="72" y="714" font-size="16" fill="#475569">① 消息表现出回忆意图（提到过去、时间性措辞、询问之前的决定）</text>
+  <text x="72" y="744" font-size="16" fill="#475569">② 第一条通道没有强命中</text>
+  <text x="72" y="770" font-size="16" fill="#C2410C">mode:"always" 可以恢复无条件预召回；mode:"off" 关闭</text>
+
+  <text x="48" y="816" font-size="22" font-weight="700" fill="#2563EB">③ standing intents：时间型编译 cron，事件型写入 SQLite</text>
+
+  <rect x="48" y="834" width="1024" height="224" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="866" font-size="16" fill="#475569">时间型意图（“周五提醒我”）在说出口时就编译成 cron</text>
+  <text x="72" y="894" font-size="16" fill="#475569">事件型意图（“发布开始时提醒我看 changelog”）通过 intent 工具写入每 Agent 的 SQLite 表</text>
+  <text x="72" y="922" font-size="16" fill="#475569">字段：关键词、可选触发 embedding、渠道与发送者范围、过期时间、触发预算、冷却时间</text>
+  <text x="72" y="950" font-size="16" fill="#475569">每条入站消息跑确定性预筛，命中就把意图作为隐藏上下文注入，匹配路径不调用模型</text>
+  <text x="72" y="978" font-size="16" fill="#475569">生命周期：pending、armed、fired、done、cancelled、expired</text>
+  <text x="72" y="1006" font-size="16" fill="#475569">默认冷却 24 小时、最多触发 3 次、90 天过期、每轮最多注入 3 条</text>
+  <text x="72" y="1034" font-size="16" fill="#C2410C">记住“要做某事”与记住“某个事实”是不同能力</text>
+
+  <rect x="48" y="1074" width="1024" height="66" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="1104" font-size="16" font-weight="700" fill="#C2410C">失败不阻塞：索引挂了、检索超时、flush 失败</text>
+  <text x="72" y="1128" font-size="16" fill="#475569">最坏结果是召回质量下降，不会吃掉这一轮回复。</text>
+</svg>
