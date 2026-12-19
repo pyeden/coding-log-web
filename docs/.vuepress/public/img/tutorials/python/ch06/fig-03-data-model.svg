@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="图 3 特殊方法与数据模型 / 抽象基类与组合：__str__ 面向用户、__repr__ 面向开发者（理想情况下可用来重建对象），__eq__ 定义相等语义，__hash__ 决定能否作为字典键，定义了 __eq__ 而未定义 __hash__ 时实例会变为不可哈希；__len__、__iter__、__getitem__、__enter__/__exit__ 让对象融入语言协议，这比提供一堆 get_x() 方法更自然；abc.ABC + @abstractmethod 在实例化时强制子类实现方法，适合表达接口契约，typing.Protocol 则提供结构化子类型（见第 09 章），二者都不是必须的，小项目用文档约定也可行；「组合优于继承」的含义是把能力拆成独立对象并持有引用，而不是堆继承层级，继承适合真正的「is-a」关系，组合适合「has-a」，当子类只需要父类的一两个方法时，通常说明该用组合；常见坑：__repr__ 返回非字符串会抛 TypeError，过度继承时层级超过三层就该重新审视设计。">
+  <title>特殊方法、抽象基类与组合</title>
+  <desc>按原文「特殊方法与数据模型」「抽象基类与组合」「常见坑」绘制。左卡列出 __str__、__repr__、__eq__、__hash__、__len__、__iter__、__getitem__、__enter__/__exit__ 的职责与协议意义；右卡列出 abc.ABC + @abstractmethod、typing.Protocol，以及继承（is-a）与组合（has-a）的适用范围；底部橙卡列出 __repr__ 返回非字符串与过度继承两条常见坑。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="740" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">特殊方法、抽象基类与组合</text>
+  <text x="48" y="88" font-size="16" fill="#475569">__str__ / __repr__ / __eq__ / __hash__ 与 abc.ABC + @abstractmethod</text>
+  <rect x="48" y="116" width="480" height="420" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">特殊方法与数据模型</text>
+  <text x="80" y="190" font-size="16" fill="#475569">__str__ 面向用户</text>
+  <text x="80" y="220" font-size="16" fill="#475569">__repr__ 面向开发者（理想情况可重建对象）</text>
+  <text x="80" y="250" font-size="16" fill="#475569">__eq__ 定义相等语义</text>
+  <text x="80" y="280" font-size="16" fill="#475569">__hash__ 决定能否作为字典键</text>
+  <text x="80" y="310" font-size="16" fill="#475569">定义了 __eq__ 而未定义 __hash__ 时</text>
+  <text x="80" y="340" font-size="16" fill="#475569">实例会变为不可哈希</text>
+  <text x="80" y="370" font-size="16" fill="#475569">__len__、__iter__、__getitem__</text>
+  <text x="80" y="400" font-size="16" fill="#475569">__enter__/__exit__ 让对象融入语言协议</text>
+  <text x="80" y="430" font-size="16" fill="#475569">这比提供一堆 get_x() 方法更自然</text>
+  <rect x="592" y="116" width="480" height="420" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">抽象基类与组合</text>
+  <text x="624" y="190" font-size="16" fill="#475569">abc.ABC + @abstractmethod</text>
+  <text x="624" y="220" font-size="16" fill="#475569">在实例化时强制子类实现方法</text>
+  <text x="624" y="250" font-size="16" fill="#475569">适合表达接口契约</text>
+  <text x="624" y="280" font-size="16" fill="#475569">typing.Protocol 提供结构化子类型（见第 09 章）</text>
+  <text x="624" y="310" font-size="16" fill="#475569">二者都不是必须的，小项目用文档约定也可行</text>
+  <text x="624" y="340" font-size="16" fill="#475569">组合优于继承：把能力拆成独立对象并持有引用</text>
+  <text x="624" y="370" font-size="16" fill="#475569">而不是堆继承层级</text>
+  <text x="624" y="400" font-size="16" fill="#475569">继承适合真正的「is-a」，组合适合「has-a」</text>
+  <text x="624" y="430" font-size="16" fill="#475569">子类只需要父类一两个方法时，通常该用组合</text>
+  <rect x="48" y="556" width="1024" height="150" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="590" font-size="22" font-weight="700" fill="#EA580C">原文「常见坑」提醒</text>
+  <text x="80" y="622" font-size="16" fill="#475569">__repr__ 返回非字符串：会抛 TypeError</text>
+  <text x="80" y="650" font-size="16" fill="#475569">过度继承：层级超过三层就该重新审视设计</text>
+  <text x="80" y="678" font-size="16" fill="#475569">在 __init__ 里做重 IO：对象构造应轻量，副作用放到显式方法</text>
+</svg>

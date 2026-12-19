@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" aria-label="图 2 property 受控属性与 dataclass 生成的方法：@property 把方法伪装成属性，用于校验、惰性计算或保持向后兼容，配套的 @x.setter 定义赋值逻辑，属性名与内部字段不要同名否则无限递归，属性适合「便宜且无副作用」的计算，如果一次读取要发网络请求，保留显式方法更能提醒调用方代价；Temperature 用 self._celsius 内部字段，celsius 属性在 value 小于 -273.15 时 raise ValueError(&quot;低于绝对零度&quot;)，t = Temperature(25) 时 print(t.celsius) 输出 25；@dataclass 根据字段注解自动生成 __init__、__repr__、__eq__，frozen=True 生成不可变对象（可哈希），slots=True（3.10+）减少内存占用，field(default_factory=list) 解决可变默认值问题，__post_init__ 可以补充校验逻辑，field(compare=False) 让某字段不参与相等比较；标准库 dataclass 只做结构生成，不做类型检查，需要严格校验时用 pydantic 等第三方库；Point(1, 2) 与 Order(&quot;A1&quot;, [&quot;book&quot;]) 是原文示例；注意 frozen=True 只是禁止属性赋值，内部可变字段仍可能被修改。">
+  <title>property 与 dataclass</title>
+  <desc>按原文「property 与受控属性」「dataclass」绘制。左卡列出 @property 的用途、@x.setter、同名递归警告、适用边界与 Temperature 示例；右卡列出 @dataclass 自动生成的 __init__、__repr__、__eq__ 以及 frozen、slots、default_factory、__post_init__、compare=False 与 pydantic 的边界；底部橙卡列出 Point 与 Order 示例及 frozen=True 的注意事项。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="690" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">property 与 dataclass</text>
+  <text x="48" y="88" font-size="16" fill="#475569">@property 把方法伪装成属性；@dataclass 根据字段注解自动生成方法</text>
+  <rect x="48" y="116" width="480" height="390" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">property 与受控属性</text>
+  <text x="80" y="190" font-size="16" fill="#475569">@property 把方法伪装成属性</text>
+  <text x="80" y="220" font-size="16" fill="#475569">用于校验、惰性计算或保持向后兼容</text>
+  <text x="80" y="250" font-size="16" fill="#475569">@x.setter 定义赋值逻辑</text>
+  <text x="80" y="280" font-size="16" fill="#475569">属性名与内部字段不要同名，否则无限递归</text>
+  <text x="80" y="310" font-size="16" fill="#475569">适合「便宜且无副作用」的计算</text>
+  <text x="80" y="340" font-size="16" fill="#475569">一次读取要发网络请求时，保留显式方法</text>
+  <text x="80" y="370" font-size="16" fill="#475569">Temperature：_celsius 是内部字段</text>
+  <text x="80" y="400" font-size="16" fill="#475569">value &lt; -273.15 → ValueError(&quot;低于绝对零度&quot;)</text>
+  <text x="80" y="430" font-size="16" fill="#475569">t = Temperature(25)；t.celsius 为 25</text>
+  <rect x="592" y="116" width="480" height="390" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">dataclass 自动生成的方法</text>
+  <text x="624" y="190" font-size="16" fill="#475569">@dataclass 根据字段注解自动生成</text>
+  <text x="624" y="220" font-size="16" fill="#475569">__init__、__repr__、__eq__</text>
+  <text x="624" y="250" font-size="16" fill="#475569">frozen=True 生成不可变对象（可哈希）</text>
+  <text x="624" y="280" font-size="16" fill="#475569">slots=True（3.10+）减少内存占用</text>
+  <text x="624" y="310" font-size="16" fill="#475569">field(default_factory=list) 解决可变默认值问题</text>
+  <text x="624" y="340" font-size="16" fill="#475569">__post_init__ 可以补充校验逻辑</text>
+  <text x="624" y="370" font-size="16" fill="#475569">field(compare=False) 让某字段不参与相等比较</text>
+  <text x="624" y="400" font-size="16" fill="#475569">标准库 dataclass 只做结构生成，不做类型检查</text>
+  <text x="624" y="430" font-size="16" fill="#475569">需要严格校验时用 pydantic 等第三方库</text>
+  <rect x="48" y="522" width="1024" height="140" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="556" font-size="22" font-weight="700" fill="#EA580C">原文示例与注意</text>
+  <text x="80" y="588" font-size="16" fill="#475569">@dataclass(frozen=True, slots=True) class Point: x: float; y: float → Point(1, 2)</text>
+  <text x="80" y="616" font-size="16" fill="#475569">@dataclass class Order: order_id: str; items = field(default_factory=list) → Order(&quot;A1&quot;, [&quot;book&quot;])</text>
+  <text x="80" y="644" font-size="16" fill="#475569">注意：frozen=True 只是禁止属性赋值，内部可变字段仍可能被修改</text>
+</svg>

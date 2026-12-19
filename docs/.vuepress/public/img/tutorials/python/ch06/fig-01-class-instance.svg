@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="图 1 类与实例属性 / 继承与 super 的属性查找顺序：类体中的赋值创建类属性，__init__ 中通过 self.x = ... 创建实例属性，查找时先实例字典，再类及基类，方法本质是定义在类上的函数，通过描述符协议在访问时绑定 self；可变类属性会被所有实例共享，Team.members = [] 在 a.add(&quot;alice&quot;) 后 b.members 也是 ['alice']，正确做法是在 __init__ 里为每个实例创建独立列表；@classmethod 的第一个参数是类，常用于替代构造器如 from_dict，@staticmethod 不接收隐式参数，二者都不需要实例即可调用；class Child(Base) 建立继承关系，super() 按 MRO（方法解析顺序）调用下一个实现，多继承务必使用 super().__init__() 协作式初始化，而不是显式写死父类名，Python 支持多继承，但菱形继承会放大复杂度，通常用 mixin 表达「可叠加的能力」；示例 Animal.__init__(self, name: str) 与 Dog(Animal).speak() 返回 f&quot;{self.name}: 汪&quot;，Dog(&quot;旺财&quot;).speak() 输出旺财: 汪。">
+  <title>类与实例属性 / 继承与 super</title>
+  <desc>按原文「类与实例属性」「继承与 super」绘制。左卡列出类属性与实例属性的创建、查找顺序、描述符协议、可变类属性共享的例子，以及 @classmethod 与 @staticmethod；右卡列出继承关系、MRO 与 super()、协作式初始化、菱形继承与 mixin，以及原文 Animal / Dog 示例；底部橙卡总结查找顺序与 MRO。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="740" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">类与实例属性 / 继承与 super</text>
+  <text x="48" y="88" font-size="16" fill="#475569">查找时先实例字典，再类及基类；super() 按 MRO 调用下一个实现</text>
+  <rect x="48" y="116" width="480" height="420" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">类与实例属性</text>
+  <text x="80" y="190" font-size="16" fill="#475569">类体赋值创建类属性</text>
+  <text x="80" y="220" font-size="16" fill="#475569">__init__ 中 self.x = ... 创建实例属性</text>
+  <text x="80" y="250" font-size="16" fill="#475569">查找：先实例字典，再类及基类</text>
+  <text x="80" y="280" font-size="16" fill="#475569">方法通过描述符协议在访问时绑定 self</text>
+  <text x="80" y="310" font-size="16" fill="#475569">可变类属性会被所有实例共享</text>
+  <text x="80" y="340" font-size="16" fill="#475569">Team.members = []：a.add(&quot;alice&quot;) 后</text>
+  <text x="80" y="370" font-size="16" fill="#475569">b.members 也是 ['alice']</text>
+  <text x="80" y="400" font-size="16" fill="#475569">正确做法：在 __init__ 里创建独立列表</text>
+  <text x="80" y="430" font-size="16" fill="#475569">@classmethod 第一个参数是类（from_dict）</text>
+  <text x="80" y="460" font-size="16" fill="#475569">@staticmethod 不接收隐式参数</text>
+  <text x="80" y="490" font-size="16" fill="#475569">二者都不需要实例即可调用</text>
+  <rect x="592" y="116" width="480" height="420" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">继承与 super</text>
+  <text x="624" y="190" font-size="16" fill="#475569">class Child(Base) 建立继承关系</text>
+  <text x="624" y="220" font-size="16" fill="#475569">super() 按 MRO 调用下一个实现</text>
+  <text x="624" y="250" font-size="16" fill="#475569">多继承务必使用 super().__init__()</text>
+  <text x="624" y="280" font-size="16" fill="#475569">协作式初始化，而不是显式写死父类名</text>
+  <text x="624" y="310" font-size="16" fill="#475569">菱形继承会放大复杂度</text>
+  <text x="624" y="340" font-size="16" fill="#475569">通常用 mixin 表达「可叠加的能力」</text>
+  <text x="624" y="370" font-size="16" fill="#475569">class Animal: __init__(self, name: str)</text>
+  <text x="624" y="400" font-size="16" fill="#475569">speak(self) -&gt; str: raise NotImplementedError</text>
+  <text x="624" y="430" font-size="16" fill="#475569">class Dog(Animal): speak → 旺财: 汪</text>
+  <text x="624" y="460" font-size="16" fill="#475569">Dog(&quot;旺财&quot;).speak() 输出 旺财: 汪</text>
+  <rect x="48" y="556" width="1024" height="150" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="590" font-size="22" font-weight="700" fill="#EA580C">查找顺序：实例字典 → 类 → 基类（MRO）</text>
+  <text x="80" y="622" font-size="16" fill="#475569">MRO 即方法解析顺序；super() 按 MRO 调用下一个实现</text>
+  <text x="80" y="650" font-size="16" fill="#475569">多继承时使用 super().__init__() 协作式初始化，不要显式写死父类名</text>
+  <text x="80" y="678" font-size="16" fill="#475569">菱形继承会放大复杂度；通常用 mixin 表达「可叠加的能力」</text>
+</svg>
