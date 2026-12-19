@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="控制面、数据面、串行与并行以及上下文预算的关键取舍：Gateway 是控制平面，负责接入、路由、会话、配对、审批与状态；runtime 是数据平面，负责模型推理、工具执行、流式输出；node 只是受控外设；控制面不直接跑模型，数据面不持有渠道连接；每个 session:&lt;key&gt; 一条车道保证同一会话只有一个运行，不同会话进入全局 main 车道并行并用 agents.defaults.maxConcurrent 限流，transcript 写入用 activeWriterRunId 做 fence，被取代的运行不能提交过期数据；上下文预算包括系统提示分层、bootstrap 单文件与总字符上限、技能只常驻目录正文按需读、接近上限时 compaction 并保留最近消息与工具配对、压缩前 flush 记忆。">
+  <title>控制面 / 数据面、串行 / 并行与上下文预算</title>
+  <desc>按原文第 1、2、3 条绘制：上段是 Gateway 控制平面、runtime 数据平面与 node 受控外设的边界；中段是 session:&lt;key&gt; 串行车道、全局 main 并行车道与 activeWriterRunId fence；下段是系统提示分层、bootstrap 上限、技能按需读、compaction 与压缩前 flush 记忆。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">控制面 / 数据面、串行 / 并行与上下文预算</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文第 1、2、3 条绘制；把三条结构选择的取舍关系放在同一张图里</text>
+
+  <rect x="48" y="112" width="1024" height="238" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">1. 控制平面与数据平面分离</text>
+
+  <rect x="72" y="170" width="300" height="128" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="96" y="202" font-size="22" font-weight="700" fill="#0F172A">Gateway：控制平面</text>
+  <text x="96" y="230" font-size="16" fill="#475569">接入、路由、会话</text>
+  <text x="96" y="256" font-size="16" fill="#475569">配对、审批与状态</text>
+  <text x="96" y="282" font-size="16" fill="#475569">不直接跑模型</text>
+
+  <rect x="410" y="170" width="300" height="128" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="434" y="202" font-size="22" font-weight="700" fill="#0F172A">runtime：数据平面</text>
+  <text x="434" y="230" font-size="16" fill="#475569">模型推理、工具执行</text>
+  <text x="434" y="256" font-size="16" fill="#475569">流式输出</text>
+  <text x="434" y="282" font-size="16" fill="#475569">不持有渠道连接</text>
+
+  <rect x="748" y="170" width="300" height="128" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="772" y="202" font-size="22" font-weight="700" fill="#0F172A">node：受控外设</text>
+  <text x="772" y="230" font-size="16" fill="#475569">只是受控外设</text>
+  <text x="772" y="256" font-size="16" fill="#475569">把执行扩展到设备</text>
+  <text x="772" y="282" font-size="16" fill="#475569">不改变控制面</text>
+
+  <text x="72" y="328" font-size="16" fill="#2563EB">取舍：控制面不直接跑模型，数据面不持有渠道连接。</text>
+
+  <rect x="48" y="370" width="1024" height="252" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="72" y="408" font-size="22" font-weight="700" fill="#059669">2. 按会话串行化，按资源并行</text>
+
+  <rect x="72" y="426" width="460" height="118" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="96" y="458" font-size="22" font-weight="700" fill="#0F172A">串行：每个 session:&lt;key&gt; 一条车道</text>
+  <text x="96" y="486" font-size="16" fill="#475569">保证同一会话只有一个运行</text>
+  <text x="96" y="512" font-size="16" fill="#475569">被取代的运行不能提交过期数据</text>
+
+  <rect x="548" y="426" width="500" height="118" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="572" y="458" font-size="22" font-weight="700" fill="#0F172A">并行：不同会话进入全局 main 车道</text>
+  <text x="572" y="486" font-size="16" fill="#475569">agents.defaults.maxConcurrent 限流</text>
+  <text x="572" y="512" font-size="16" fill="#475569">吞吐与共享容量分开考虑</text>
+
+  <rect x="72" y="558" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="96" y="588" font-size="16" fill="#0F172A">transcript 写入用 activeWriterRunId 做 fence：被取代的运行不能提交过期数据。</text>
+
+  <rect x="48" y="638" width="1024" height="302" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="676" font-size="22" font-weight="700" fill="#C2410C">3. 上下文预算优先</text>
+
+  <rect x="72" y="696" width="232" height="160" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="96" y="728" font-size="22" font-weight="700" fill="#0F172A">系统提示分层</text>
+  <text x="96" y="758" font-size="16" fill="#475569">稳定内容放缓存</text>
+  <text x="96" y="784" font-size="16" fill="#475569">边界之上</text>
+  <text x="96" y="810" font-size="16" fill="#475569">易变内容放下</text>
+
+  <rect x="320" y="696" width="232" height="160" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="344" y="728" font-size="22" font-weight="700" fill="#0F172A">bootstrap</text>
+  <text x="344" y="758" font-size="16" fill="#475569">单文件上限</text>
+  <text x="344" y="784" font-size="16" fill="#475569">总字符上限</text>
+
+  <rect x="568" y="696" width="232" height="160" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="592" y="728" font-size="22" font-weight="700" fill="#0F172A">技能</text>
+  <text x="592" y="758" font-size="16" fill="#475569">只常驻目录</text>
+  <text x="592" y="784" font-size="16" fill="#475569">正文按需读</text>
+
+  <rect x="816" y="696" width="232" height="160" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="840" y="728" font-size="22" font-weight="700" fill="#0F172A">compaction</text>
+  <text x="840" y="758" font-size="16" fill="#475569">接近上限时压缩</text>
+  <text x="840" y="784" font-size="16" fill="#475569">保留最近消息与</text>
+  <text x="840" y="810" font-size="16" fill="#475569">工具配对</text>
+  <text x="840" y="836" font-size="16" fill="#475569">压缩前 flush 记忆</text>
+
+  <text x="72" y="888" font-size="16" fill="#C2410C">适用边界：长会话、工具多、提示会持续增长的 Agent。</text>
+  <text x="72" y="916" font-size="16" fill="#C2410C">反模式：把所有文档塞进系统提示，用更大窗口掩盖浪费；或者一超限就报错。</text>
+</svg>

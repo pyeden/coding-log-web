@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="复用这套原则时的落地检查表与三条自检：上半部分是十项可勾选检查，包括控制面不直接跑模型、数据面不持有渠道连接；同一会话只有一个运行、activeWriterRunId 做 fence 不能提交过期数据；接近上限时 compaction、保留最近消息与工具配对、压缩前 flush 记忆；sandbox 决定在哪里跑、tool policy 决定能调用什么、elevated 不能绕过强制沙箱、deny 永远赢；只有 dreaming 能把候选晋升到 curated core、每条记忆带 owner、agent、untrusted、system 四类 provenance；binding 路由、队列模式、阈值、standing intent 预筛都是确定性代码、路由和权限不交给模型猜；记忆检索与 flush 失败不阻塞回复、provider 重试有预算与窗口；lifecycle、assistant、tool 三条事件流、审计 ledger 只投影元数据与结果码；插件四层是发现、校验、加载、消费、新增渠道或模型优先加插件而不是改主流程；需要隔离时才多 Gateway、端口、配置、状态、workspace 全部独立。下半部分是原文最后三条自检：状态的所有者是谁、失败后谁来恢复；模型能做什么是由提示词决定还是由运行时闸门决定；新增一个渠道、模型或工具需要改内核还是加一个扩展点。">
+  <title>复用这套原则：落地检查表与三条自检</title>
+  <desc>对应原文十条原则与「最后三条自检」：上半部分把十条原则的 OpenClaw 做法改写成十项可勾选检查，下半部分列出原文最后三条自检问题，并在底部保留原文结论：这三个问题答清楚，架构就不会太差；架构不是把功能堆齐，而是把失败模式收拢。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">复用这套原则：落地检查表与三条自检</text>
+  <text x="48" y="82" font-size="16" fill="#475569">对应原文十条原则与「最后三条自检」；检查项把「OpenClaw 的做法」改写成可勾选的标准</text>
+
+  <text x="48" y="122" font-size="22" font-weight="700" fill="#2563EB">落地检查表</text>
+  <text x="48" y="148" font-size="16" fill="#475569">逐项对照：控制面 / 数据面、串行 / 并行、预算、权限、记忆、闸门、降级、可观测、扩展点、部署。</text>
+
+  <rect x="48" y="162" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="78" cy="201" r="16" fill="#2563EB"/>
+  <text x="78" y="207" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="106" y="194" font-size="16" font-weight="600" fill="#0F172A">控制面不直接跑模型</text>
+  <text x="106" y="220" font-size="16" fill="#475569">数据面不持有渠道连接</text>
+
+  <rect x="572" y="162" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="602" cy="201" r="16" fill="#2563EB"/>
+  <text x="602" y="207" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="630" y="194" font-size="16" font-weight="600" fill="#0F172A">同一会话只有一个运行</text>
+  <text x="630" y="220" font-size="16" fill="#475569">activeWriterRunId 做 fence，不能提交过期数据</text>
+
+  <rect x="48" y="250" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="78" cy="289" r="16" fill="#2563EB"/>
+  <text x="78" y="295" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="106" y="282" font-size="16" font-weight="600" fill="#0F172A">接近上限时 compaction</text>
+  <text x="106" y="308" font-size="16" fill="#475569">保留最近消息与工具配对，压缩前 flush 记忆</text>
+
+  <rect x="572" y="250" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="602" cy="289" r="16" fill="#2563EB"/>
+  <text x="602" y="295" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="630" y="282" font-size="16" font-weight="600" fill="#0F172A">sandbox 决定在哪跑，tool policy 决定能调什么</text>
+  <text x="630" y="308" font-size="16" fill="#475569">elevated 不能绕过强制沙箱；deny 永远赢</text>
+
+  <rect x="48" y="338" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="78" cy="377" r="16" fill="#2563EB"/>
+  <text x="78" y="383" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="106" y="370" font-size="16" font-weight="600" fill="#0F172A">只有 dreaming 能把候选晋升到 curated core</text>
+  <text x="106" y="396" font-size="16" fill="#475569">provenance 四类：owner、agent、untrusted、system</text>
+
+  <rect x="572" y="338" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="602" cy="377" r="16" fill="#2563EB"/>
+  <text x="602" y="383" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="630" y="370" font-size="16" font-weight="600" fill="#0F172A">binding 路由、队列模式、阈值、standing intent 预筛</text>
+  <text x="630" y="396" font-size="16" fill="#475569">都是确定性代码；路由和权限不交给模型猜</text>
+
+  <rect x="48" y="426" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="78" cy="465" r="16" fill="#2563EB"/>
+  <text x="78" y="471" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="106" y="458" font-size="16" font-weight="600" fill="#0F172A">记忆检索与 flush 失败不阻塞回复</text>
+  <text x="106" y="484" font-size="16" fill="#475569">provider 重试有预算与窗口</text>
+
+  <rect x="572" y="426" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="602" cy="465" r="16" fill="#2563EB"/>
+  <text x="602" y="471" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="630" y="458" font-size="16" font-weight="600" fill="#0F172A">lifecycle / assistant / tool 三条事件流</text>
+  <text x="630" y="484" font-size="16" fill="#475569">审计 ledger 只投影元数据与结果码</text>
+
+  <rect x="48" y="514" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="78" cy="553" r="16" fill="#2563EB"/>
+  <text x="78" y="559" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="106" y="546" font-size="16" font-weight="600" fill="#0F172A">插件四层：发现、校验、加载、消费</text>
+  <text x="106" y="572" font-size="16" fill="#475569">新增渠道或模型优先加插件而不是改主流程</text>
+
+  <rect x="572" y="514" width="500" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="602" cy="553" r="16" fill="#2563EB"/>
+  <text x="602" y="559" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+  <text x="630" y="546" font-size="16" font-weight="600" fill="#0F172A">需要隔离时才多 Gateway</text>
+  <text x="630" y="572" font-size="16" fill="#475569">端口、配置、状态、workspace 全部独立</text>
+
+  <text x="48" y="648" font-size="22" font-weight="700" fill="#0F172A">最后三条自检（原文）</text>
+  <text x="48" y="674" font-size="16" fill="#475569">设计自己的 Agent 应用时，可以反复问这三个问题。</text>
+
+  <rect x="48" y="692" width="320" height="200" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="48" y="692" width="320" height="6" rx="3" fill="#2563EB"/>
+  <text x="72" y="734" font-size="22" font-weight="700" fill="#2563EB">自检 1 · 状态所有权</text>
+  <line x1="72" y1="750" x2="344" y2="750" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="72" y="782" font-size="17" fill="#0F172A">状态的所有者是谁，</text>
+  <text x="72" y="812" font-size="17" fill="#0F172A">失败后谁来恢复？</text>
+  <text x="72" y="870" font-size="16" fill="#2563EB">答清楚，架构就不会太差。</text>
+
+  <rect x="392" y="692" width="320" height="200" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="392" y="692" width="320" height="6" rx="3" fill="#059669"/>
+  <text x="416" y="734" font-size="22" font-weight="700" fill="#059669">自检 2 · 权限裁决点</text>
+  <line x1="416" y1="750" x2="688" y2="750" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="416" y="782" font-size="17" fill="#0F172A">模型能做什么，</text>
+  <text x="416" y="812" font-size="17" fill="#0F172A">是由提示词决定，</text>
+  <text x="416" y="842" font-size="17" fill="#0F172A">还是由运行时闸门决定？</text>
+  <text x="416" y="870" font-size="16" fill="#059669">答清楚，架构就不会太差。</text>
+
+  <rect x="736" y="692" width="320" height="200" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <rect x="736" y="692" width="320" height="6" rx="3" fill="#EA580C"/>
+  <text x="760" y="734" font-size="22" font-weight="700" fill="#EA580C">自检 3 · 扩展点</text>
+  <line x1="760" y1="750" x2="1032" y2="750" stroke="#FDBA74" stroke-width="1"/>
+  <text x="760" y="782" font-size="17" fill="#0F172A">新增一个渠道、模型或工具，</text>
+  <text x="760" y="812" font-size="17" fill="#0F172A">需要改内核，</text>
+  <text x="760" y="842" font-size="17" fill="#0F172A">还是加一个扩展点？</text>
+  <text x="760" y="870" font-size="16" fill="#C2410C">答清楚，架构就不会太差。</text>
+
+  <text x="48" y="928" font-size="16" fill="#475569">原文结论：这三个问题答清楚，架构就不会太差；架构不是把功能堆齐，而是把失败模式收拢。</text>
+</svg>

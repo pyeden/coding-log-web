@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1090" width="1120" height="1090" role="img" aria-label="十条设计原则全景：按原文 1 到 10 编号的十张卡片，依次为控制平面与数据平面分离、按会话串行化按资源并行、上下文预算优先、工具即权限面、写路径决定记忆质量、确定性闸门 + 模型判断、失败降级不阻塞回复、可观测性内建、扩展点优先于改内核、部署形态决定运维成本；每张卡片给出对应的 OpenClaw 做法，包括 Gateway 是控制平面与 runtime 是数据平面、node 是受控外设、session:&lt;key&gt; 一条车道、全局 main 车道并行、maxConcurrent 限流与 activeWriterRunId fence、系统提示分层与 bootstrap 上限与 compaction、sandbox 与 tool policy 与 elevated 三层、deny 永远赢、只有 dreaming 能把候选晋升到 curated core、四类 provenance、确定性闸门与模型判断、失败降级不阻塞回复、三条事件流与审计 ledger 只投影元数据与结果码、插件四层与 hook、单 Gateway 单状态目录与需要隔离时才多 Gateway；原文提醒这些原则不是 checklist，而是做取舍时的提问方式。">
+  <title>十条设计原则全景：从控制平面到部署形态</title>
+  <desc>按原文「09 架构心得：可复用的 AI 应用设计原则」的 1 到 10 条顺序与措辞绘制十张编号卡片，每张列出原文「OpenClaw 的做法」中的关键机制，并在底部保留原文关于适用边界、反模式与提问方式的提醒。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1090" fill="#FFFFFF"/>
+
+  <text x="48" y="50" font-size="26" font-weight="700" fill="#0F172A">十条设计原则全景：从控制平面到部署形态</text>
+  <text x="48" y="82" font-size="16" fill="#475569">按原文第 1–10 条的顺序与措辞绘制；括号内为对应章节的具体机制</text>
+
+  <g>
+    <rect x="48" y="110" width="500" height="174" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <rect x="48" y="110" width="500" height="6" rx="3" fill="#2563EB"/>
+    <circle cx="84" cy="152" r="20" fill="#2563EB"/>
+    <text x="84" y="159" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="118" y="160" font-size="22" font-weight="700" fill="#0F172A">控制平面与数据平面分离</text>
+    <text x="72" y="192" font-size="16" fill="#475569">Gateway 是控制平面，runtime 是数据平面</text>
+    <text x="72" y="218" font-size="16" fill="#475569">node 只是受控外设</text>
+    <text x="72" y="244" font-size="16" fill="#475569">控制面不直接跑模型</text>
+    <text x="72" y="270" font-size="16" fill="#475569">数据面不持有渠道连接</text>
+  </g>
+
+  <g>
+    <rect x="48" y="296" width="500" height="174" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <rect x="48" y="296" width="500" height="6" rx="3" fill="#2563EB"/>
+    <circle cx="84" cy="338" r="20" fill="#2563EB"/>
+    <text x="84" y="345" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="118" y="346" font-size="22" font-weight="700" fill="#0F172A">按会话串行化，按资源并行</text>
+    <text x="72" y="378" font-size="16" fill="#475569">每个 session:&lt;key&gt; 一条车道</text>
+    <text x="72" y="404" font-size="16" fill="#475569">同一会话只有一个运行</text>
+    <text x="72" y="430" font-size="16" fill="#475569">不同会话进入全局 main 车道并行</text>
+    <text x="72" y="456" font-size="16" fill="#475569">maxConcurrent 限流；activeWriterRunId 做 fence</text>
+  </g>
+
+  <g>
+    <rect x="48" y="482" width="500" height="174" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <rect x="48" y="482" width="500" height="6" rx="3" fill="#2563EB"/>
+    <circle cx="84" cy="524" r="20" fill="#2563EB"/>
+    <text x="84" y="531" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="118" y="532" font-size="22" font-weight="700" fill="#0F172A">上下文预算优先</text>
+    <text x="72" y="564" font-size="16" fill="#475569">系统提示分层：稳定内容放缓存边界之上</text>
+    <text x="72" y="590" font-size="16" fill="#475569">易变内容放下</text>
+    <text x="72" y="616" font-size="16" fill="#475569">bootstrap 有单文件与总字符上限</text>
+    <text x="72" y="642" font-size="16" fill="#475569">技能按需读；compaction 保留最近消息与工具配对</text>
+  </g>
+
+  <g>
+    <rect x="48" y="668" width="500" height="174" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <rect x="48" y="668" width="500" height="6" rx="3" fill="#2563EB"/>
+    <circle cx="84" cy="710" r="20" fill="#2563EB"/>
+    <text x="84" y="717" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="118" y="718" font-size="22" font-weight="700" fill="#0F172A">工具即权限面</text>
+    <text x="72" y="750" font-size="16" fill="#475569">sandbox 决定在哪里跑</text>
+    <text x="72" y="776" font-size="16" fill="#475569">tool policy 决定能调用什么；deny 永远赢</text>
+    <text x="72" y="802" font-size="16" fill="#475569">elevated 只影响 exec，不能绕过强制沙箱</text>
+    <text x="72" y="828" font-size="16" fill="#475569">exec 审批绑定命令、cwd、可执行文件与内容哈希</text>
+  </g>
+
+  <g>
+    <rect x="48" y="854" width="500" height="174" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <rect x="48" y="854" width="500" height="6" rx="3" fill="#059669"/>
+    <circle cx="84" cy="896" r="20" fill="#059669"/>
+    <text x="84" y="903" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="118" y="904" font-size="22" font-weight="700" fill="#0F172A">写路径决定记忆质量</text>
+    <text x="72" y="936" font-size="16" fill="#475569">记忆分五层，只有 dreaming 能晋升到 curated core</text>
+    <text x="72" y="962" font-size="16" fill="#475569">每条记忆带四类 provenance：</text>
+    <text x="72" y="988" font-size="16" fill="#475569">owner / agent / untrusted / system</text>
+    <text x="72" y="1014" font-size="16" fill="#475569">不可信内容在整合提示前被排除；召回循环不再抽取</text>
+  </g>
+
+  <g>
+    <rect x="572" y="110" width="500" height="174" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <rect x="572" y="110" width="500" height="6" rx="3" fill="#059669"/>
+    <circle cx="608" cy="152" r="20" fill="#059669"/>
+    <text x="608" y="159" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="642" y="160" font-size="22" font-weight="700" fill="#0F172A">确定性闸门 + 模型判断</text>
+    <text x="596" y="192" font-size="16" fill="#475569">binding 路由、队列模式、阈值都是确定性代码</text>
+    <text x="596" y="218" font-size="16" fill="#475569">standing intent 预筛、dreaming 评分也是</text>
+    <text x="596" y="244" font-size="16" fill="#475569">模型只在闸门内部做语言判断</text>
+    <text x="596" y="270" font-size="16" fill="#475569">路由和权限不交给模型猜</text>
+  </g>
+
+  <g>
+    <rect x="572" y="296" width="500" height="174" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <rect x="572" y="296" width="500" height="6" rx="3" fill="#059669"/>
+    <circle cx="608" cy="338" r="20" fill="#059669"/>
+    <text x="608" y="345" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="642" y="346" font-size="22" font-weight="700" fill="#0F172A">失败降级不阻塞回复</text>
+    <text x="596" y="378" font-size="16" fill="#475569">记忆检索与 flush 失败不阻塞回复</text>
+    <text x="596" y="404" font-size="16" fill="#475569">自动 compaction 摘要超时提交无摘要结果继续</text>
+    <text x="596" y="430" font-size="16" fill="#475569">provider 重试有预算与窗口</text>
+    <text x="596" y="456" font-size="16" fill="#475569">某个工具失败只在没有回复时加 fallback 警告</text>
+  </g>
+
+  <g>
+    <rect x="572" y="482" width="500" height="174" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <rect x="572" y="482" width="500" height="6" rx="3" fill="#EA580C"/>
+    <circle cx="608" cy="524" r="20" fill="#EA580C"/>
+    <text x="608" y="531" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+    <text x="642" y="532" font-size="22" font-weight="700" fill="#0F172A">可观测性内建</text>
+    <text x="596" y="564" font-size="16" fill="#475569">lifecycle / assistant / tool 三条事件流</text>
+    <text x="596" y="590" font-size="16" fill="#475569">审计 ledger 只投影元数据与结果码</text>
+    <text x="596" y="616" font-size="16" fill="#475569">不复制 prompt、消息、工具参数与结果</text>
+    <text x="596" y="642" font-size="16" fill="#475569">session_state_events 记录会话变更信号</text>
+  </g>
+
+  <g>
+    <rect x="572" y="668" width="500" height="174" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <rect x="572" y="668" width="500" height="6" rx="3" fill="#EA580C"/>
+    <circle cx="608" cy="710" r="20" fill="#EA580C"/>
+    <text x="608" y="717" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+    <text x="642" y="718" font-size="22" font-weight="700" fill="#0F172A">扩展点优先于改内核</text>
+    <text x="596" y="750" font-size="16" fill="#475569">插件四层：发现、校验、加载、消费</text>
+    <text x="596" y="776" font-size="16" fill="#475569">manifest 校验不执行插件代码</text>
+    <text x="596" y="802" font-size="16" fill="#475569">核心定义能力契约，厂商实现，渠道消费</text>
+    <text x="596" y="828" font-size="16" fill="#475569">技能承载流程知识；hook 提供生命周期拦截</text>
+  </g>
+
+  <g>
+    <rect x="572" y="854" width="500" height="174" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <rect x="572" y="854" width="500" height="6" rx="3" fill="#EA580C"/>
+    <circle cx="608" cy="896" r="20" fill="#EA580C"/>
+    <text x="608" y="903" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+    <text x="642" y="904" font-size="22" font-weight="700" fill="#0F172A">部署形态决定运维成本</text>
+    <text x="596" y="936" font-size="16" fill="#475569">单 Gateway、单状态目录、每 Agent SQLite</text>
+    <text x="596" y="962" font-size="16" fill="#475569">workspace 文件；launchd/systemd 监督</text>
+    <text x="596" y="988" font-size="16" fill="#475569">需要隔离时才多 Gateway，端口、配置、状态、</text>
+    <text x="596" y="1014" font-size="16" fill="#475569">workspace 全部独立；worktree 与 node 扩展执行</text>
+  </g>
+
+  <text x="48" y="1062" font-size="16" fill="#475569">原文：十条原则每条都对应前面章节的具体机制，并标注适用边界与反模式；它们不是 checklist，而是做取舍时的提问方式。</text>
+</svg>
