@@ -64,7 +64,7 @@
   <text x="72" y="682" font-size="16" font-weight="700" fill="#2563EB">审批请求</text>
   <text x="72" y="710" font-size="16" fill="#475569">绑定每个解析出的命令段</text>
   <text x="72" y="736" font-size="16" fill="#475569">审查前记录，启动前复核</text>
-  <text x="72" y="762" font-size="16" fill="#475569">受保护可执行文件用真实路径身份</text>
+  <text x="72" y="762" font-size="16" fill="#475569">受保护用真实路径；可写加内容哈希</text>
 
   <line x1="352" y1="712" x2="378" y2="712" stroke="#2563EB" stroke-width="2"/>
   <polygon points="376,704 392,712 376,720" fill="#2563EB"/>

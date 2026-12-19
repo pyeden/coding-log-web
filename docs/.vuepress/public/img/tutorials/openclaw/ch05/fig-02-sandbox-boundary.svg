@@ -13,8 +13,12 @@
   <text x="72" y="192" font-size="16" fill="#475569">同一份命令</text>
   <text x="72" y="218" font-size="16" fill="#475569">影响面取决于</text>
   <text x="72" y="244" font-size="16" fill="#475569">在哪里跑</text>
-  <line x1="298" y1="212" x2="330" y2="212" stroke="#2563EB" stroke-width="2"/>
-  <polygon points="328,204 344,212 328,220" fill="#2563EB"/>
+  <path d="M173 130 V108 H946 V120" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <line x1="454" y1="108" x2="454" y2="120" stroke="#2563EB" stroke-width="2"/>
+  <line x1="700" y1="108" x2="700" y2="120" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="448,119 460,119 454,130" fill="#2563EB"/>
+  <polygon points="694,119 706,119 700,130" fill="#2563EB"/>
+  <polygon points="940,119 952,119 946,130" fill="#2563EB"/>
 
   <rect x="340" y="130" width="228" height="164" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
   <text x="364" y="162" font-size="16" font-weight="700" fill="#EA580C">Gateway 主机</text>
