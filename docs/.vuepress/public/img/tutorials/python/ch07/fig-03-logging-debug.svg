@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 870" width="1120" height="870" role="img" aria-label="图 3 logging 层级与配置 和 调试手段选择：print 没有级别、时间、来源，也无法在部署时关闭，logging 提供 DEBUG、INFO、WARNING、ERROR、CRITICAL 五级；level=logging.INFO 时 logger.debug(这条不会显示)，logger.info(服务启动，端口 %s, 8000) 正常输出，logger.exception(计算失败) 自动附带 traceback，只能在 except 块内使用；应用入口 logging.basicConfig(level=logging.INFO, format=%(asctime)s %(levelname)s %(name)s: %(message)s)，logger = logging.getLogger(__name__)，库代码只声明 logger，库模块不要调用 basicConfig，把配置权交给应用；使用 %s 惰性格式化，生产环境用 stderr 与轮转文件、RotatingFileHandler 控制体积，结构化日志输出 JSON；调试手段：读 traceback 从最后一行往上看，最后一行是异常类型与消息，其上是调用栈，During handling of the above exception 说明有二次异常；breakpoint() 3.7+ 内置进入 pdb，l 看代码、p expr 打印、n 单步、s 进入函数、c 继续、q 退出；python3 -m pdb script.py 从第一行开始调试；python3 -X dev script.py 开发模式，开启额外警告，暴露资源未关闭等问题；最小复现把问题剥离成十几行脚本；assert 是调试工具而不是输入校验，python3 -O 会移除所有 assert，需要始终执行的校验请显式写 if ...: raise。">
+  <title>图 3 logging 层级 / 配置与调试手段选择</title>
+  <desc>按原文「logging 而不是 print」「调试手段」绘制。左卡列出 logging 的五个级别、配置与使用要点；右卡列出读 traceback、breakpoint()、python3 -m pdb、python3 -X dev、最小复现与 assert 的适用场景；底部橙卡总结配置一次、handler 重复与 assert 生产失效三个提醒。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="870" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#2563EB">logging 层级 / 配置 与 调试手段选择</text>
+  <text x="48" y="88" font-size="16" fill="#475569">print 没有级别、时间、来源，也无法在部署时关闭；库只声明 logger，应用入口统一配置</text>
+
+  <rect x="48" y="114" width="500" height="566" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="76" y="150" font-size="22" font-weight="700" fill="#2563EB">logging 五级与配置</text>
+
+  <rect x="76" y="174" width="84" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="118" y="197" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">DEBUG</text>
+  <rect x="166" y="174" width="84" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="208" y="197" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">INFO</text>
+  <rect x="256" y="174" width="84" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="298" y="197" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">WARNING</text>
+  <rect x="346" y="174" width="84" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="388" y="197" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">ERROR</text>
+  <rect x="436" y="174" width="84" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="478" y="197" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">CRITICAL</text>
+
+  <text x="76" y="238" font-size="16" fill="#475569">level=logging.INFO 时 logger.debug(&quot;这条不会显示&quot;)</text>
+  <text x="76" y="270" font-size="16" fill="#475569">logger.debug(&quot;这条不会显示&quot;)</text>
+  <text x="76" y="298" font-size="16" fill="#475569">logger.info(&quot;服务启动，端口 %s&quot;, 8000)</text>
+  <text x="76" y="326" font-size="16" fill="#475569">logger.exception(&quot;计算失败&quot;)  # 自动附带 traceback</text>
+
+  <text x="76" y="362" font-size="16" fill="#475569">logging.basicConfig(level=logging.INFO,</text>
+  <text x="76" y="388" font-size="16" fill="#475569">    format=&quot;%(asctime)s %(levelname)s </text>
+  <text x="76" y="414" font-size="16" fill="#475569">            &quot;%(name)s: %(message)s&quot;)</text>
+  <text x="76" y="440" font-size="16" fill="#475569">logger = logging.getLogger(__name__)</text>
+
+  <text x="76" y="476" font-size="16" fill="#475569">· %s 惰性格式化，避免无谓的字符串拼接</text>
+  <text x="76" y="504" font-size="16" fill="#475569">· logger.exception 只能在 except 块内使用</text>
+  <text x="76" y="532" font-size="16" fill="#475569">· 库模块不要调用 basicConfig，把配置权交给应用</text>
+  <text x="76" y="560" font-size="16" fill="#475569">· 生产：stderr 与轮转文件（RotatingFileHandler）</text>
+  <text x="76" y="588" font-size="16" fill="#475569">· 结构化日志输出 JSON，便于采集与检索</text>
+  <text x="76" y="616" font-size="16" fill="#475569">· print 没有级别、时间、来源，也无法在部署时关闭</text>
+
+  <rect x="572" y="114" width="500" height="566" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#059669">调试手段选择</text>
+
+  <text x="600" y="186" font-size="18" font-weight="700" fill="#059669">1. 读 traceback</text>
+  <text x="600" y="212" font-size="16" fill="#475569">从最后一行往上看：最后一行是异常类型与消息，</text>
+  <text x="600" y="238" font-size="16" fill="#475569">其上是调用栈；During handling of the above</text>
+  <text x="600" y="264" font-size="16" fill="#475569">exception 说明有二次异常</text>
+
+  <text x="600" y="298" font-size="18" font-weight="700" fill="#059669">2. breakpoint()（3.7+ 内置，进入 pdb）</text>
+  <text x="600" y="324" font-size="16" fill="#475569">l 看代码、p expr 打印、n 单步、</text>
+  <text x="600" y="350" font-size="16" fill="#475569">s 进入函数、c 继续、q 退出</text>
+
+  <text x="600" y="384" font-size="18" font-weight="700" fill="#059669">3. python3 -m pdb script.py</text>
+  <text x="600" y="410" font-size="16" fill="#475569">从第一行开始调试</text>
+
+  <text x="600" y="444" font-size="18" font-weight="700" fill="#059669">4. python3 -X dev script.py</text>
+  <text x="600" y="470" font-size="16" fill="#475569">开发模式，开启额外警告，暴露资源未关闭等问题</text>
+
+  <text x="600" y="504" font-size="18" font-weight="700" fill="#059669">5. 最小复现</text>
+  <text x="600" y="530" font-size="16" fill="#475569">把问题剥离成十几行脚本，多数 bug 在这一步就现形</text>
+
+  <text x="600" y="564" font-size="18" font-weight="700" fill="#059669">6. assert：调试工具而不是输入校验</text>
+  <text x="600" y="590" font-size="16" fill="#475569">python3 -O 会移除所有 assert；依赖它做安全检查</text>
+  <text x="600" y="616" font-size="16" fill="#475569">会在生产环境失效，请显式写 if ...: raise</text>
+
+  <rect x="48" y="696" width="1024" height="136" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="76" y="732" font-size="22" font-weight="700" fill="#EA580C">记住三件事</text>
+  <text x="76" y="764" font-size="16" fill="#475569">print 没有级别、时间、来源，也无法在部署时关闭 → 用 logging 五级取代它</text>
+  <text x="76" y="792" font-size="16" fill="#475569">多次 basicConfig 无效，handler 重复添加则会重复打印，配置一次即可</text>
+  <text x="76" y="820" font-size="16" fill="#475569">assert 是调试工具，python3 -O 会移除所有 assert；需要始终执行的校验请显式写 if ...: raise</text>
+</svg>
