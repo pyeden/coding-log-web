@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="包结构、相对导入与 __name__ 入口：含有 __init__.py 的目录是包，__init__.py 会被执行并可用于暴露公共 API，示例从 .core 导入 Engine、从 .errors 导入 ConfigError 并定义 __all__；包内部互相引用用相对导入 .core、..utils，顶层入口用绝对导入，相对导入只在包内有效，直接运行包内文件会失败，正确做法是 python3 -m mypkg.cli；模块的 __name__ 在被导入时是模块名，被直接执行时是 __main__，把只在命令行运行的逻辑放进 if __name__ == __main__ 守卫，raise SystemExit(code) 让退出码可控，便于 CI 判断成功与否。">
+  <title>包结构、相对导入与 __name__ 入口</title>
+  <desc>按原文「__name__ 与入口」「包的写法与相对导入」绘制。左卡列出 __init__.py、__all__、相对导入与包内互引规则；右卡列出 __name__ 的两种取值、入口守卫与 SystemExit；下方橙卡给出包内模块引用与运行方式速查，灰条提醒入口守卫与 __all__ 的边界。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">包结构、相对导入与 __name__ 入口</text>
+  <text x="48" y="88" font-size="16" fill="#475569">含有 __init__.py 的目录是包；相对导入只在包内有效，入口放进 __name__ 守卫</text>
+
+  <rect x="48" y="116" width="480" height="474" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">包的写法与相对导入</text>
+  <text x="80" y="190" font-size="16" fill="#475569">__init__.py 会被执行，</text>
+  <text x="80" y="220" font-size="16" fill="#475569">可用于暴露公共 API</text>
+  <text x="80" y="252" font-size="16" fill="#475569" class="code"># mypkg/__init__.py</text>
+  <text x="80" y="282" font-size="16" fill="#475569" class="code">from .core import Engine</text>
+  <text x="80" y="312" font-size="16" fill="#475569" class="code">from .errors import ConfigError</text>
+  <text x="80" y="342" font-size="16" fill="#475569" class="code">__all__ = ["Engine", "ConfigError"]</text>
+  <text x="80" y="378" font-size="16" fill="#475569">包内部互相引用用相对导入（.core、..utils）</text>
+  <text x="80" y="408" font-size="16" fill="#475569">顶层入口用绝对导入</text>
+  <text x="80" y="438" font-size="16" fill="#475569">相对导入只在包内有效，</text>
+  <text x="80" y="468" font-size="16" fill="#475569">直接运行包内文件会失败</text>
+  <text x="80" y="498" font-size="16" fill="#475569" class="code">正确做法：python3 -m mypkg.cli</text>
+  <text x="80" y="528" font-size="16" fill="#475569">__all__ 只影响 from mypkg import * 与文档工具</text>
+  <text x="80" y="558" font-size="16" fill="#475569">不限制显式导入</text>
+
+  <rect x="592" y="116" width="480" height="474" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">__name__ 与入口</text>
+  <text x="624" y="190" font-size="16" fill="#475569">被导入时 __name__ 是模块名</text>
+  <text x="624" y="220" font-size="16" fill="#475569">被直接执行时是 "__main__"</text>
+  <text x="624" y="256" font-size="16" fill="#475569" class="code">def main() -&gt; int:</text>
+  <text x="624" y="286" font-size="16" fill="#475569" class="code">    print("执行主流程")</text>
+  <text x="624" y="316" font-size="16" fill="#475569" class="code">    return 0</text>
+  <text x="624" y="346" font-size="16" fill="#475569" class="code">if __name__ == "__main__":</text>
+  <text x="624" y="376" font-size="16" fill="#475569" class="code">    raise SystemExit(main())</text>
+  <text x="624" y="412" font-size="16" fill="#475569">把「只在命令行运行」的逻辑放进守卫</text>
+  <text x="624" y="442" font-size="16" fill="#475569">raise SystemExit(code) 让退出码可控</text>
+  <text x="624" y="472" font-size="16" fill="#475569">便于 CI 判断成功与否</text>
+  <text x="624" y="508" font-size="16" fill="#475569">单独执行 __init__.py 会因相对导入失败</text>
+  <text x="624" y="538" font-size="16" fill="#475569">请在真实包中验证</text>
+
+  <rect x="48" y="610" width="1024" height="228" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="648" font-size="22" font-weight="700" fill="#EA580C">包内模块如何互相引用</text>
+  <text x="80" y="686" font-size="16" fill="#475569">mypkg/__init__.py 里暴露公共 API：Engine、ConfigError</text>
+  <text x="80" y="716" font-size="16" fill="#475569">.core、..utils 是相对导入，只在包内有效</text>
+  <text x="80" y="746" font-size="16" fill="#475569" class="code">python3 -m mypkg.cli 以模块方式运行入口</text>
+  <text x="80" y="776" font-size="16" fill="#475569">直接运行包内文件会因相对导入失败</text>
+  <text x="80" y="806" font-size="16" fill="#475569">运行入口时 sys.path[0] 是当前目录，不是脚本目录</text>
+
+  <rect x="48" y="854" width="1024" height="88" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="884" font-size="16" fill="#475569">「只在命令行运行」的逻辑放进 if __name__ == "__main__" 守卫。</text>
+  <text x="80" y="912" font-size="16" fill="#475569">导入保持轻量；__all__ 不限制显式导入。</text>
+</svg>

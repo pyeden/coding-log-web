@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1176" width="1120" height="1176" role="img" aria-label="项目布局、pyproject 与依赖可复现：推荐 src layout，project 下包含 pyproject.toml、README.md、src/mypkg 的 __init__.py、core.py、cli.py 以及 tests/test_core.py；测试与源码分离，tests 不随包发布，pip install -e . 后 import mypkg 指向 src/mypkg，路径问题一次性解决；pyproject.toml 统一描述构建后端、元数据与工具配置，示例包含 project 的 name、version、requires-python 大于等于 3.12、dependencies 为 httpx 大于等于 0.27，optional-dependencies 的 dev 为 pytest 与 ruff，build-system 使用 hatchling；pip install -e .[dev] 以可编辑模式装入当前项目并带上开发依赖，标准库 tomllib（3.11+，只读）可直接解析 TOML，写入仍需第三方库；依赖声明与锁定分开，pyproject.toml 的 dependencies 写范围表达兼容性，锁文件写精确版本加哈希，pip 生态常用 pip-tools 生成 requirements.txt，uv、poetry、pdm 各有锁文件格式，开发依赖放 optional-dependencies.dev，CI 使用锁文件安装并固定 Python 次版本如 3.12.x。">
+  <title>项目布局、pyproject 与依赖可复现</title>
+  <desc>按原文「pyproject 概览」「项目布局」「依赖与可复现环境」绘制。左卡给出推荐 src layout 的项目树、可编辑安装与测试分离；右卡给出 pyproject.toml 的 project、optional-dependencies、build-system 字段与 tomllib 说明；下方橙卡说明 dependencies 范围、锁文件精确版本加哈希、开发依赖与创建环境的命令；灰条提醒 CI 使用锁文件并固定 Python 次版本。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1176" fill="#FFFFFF"/>
+
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">项目布局、pyproject 与依赖可复现</text>
+  <text x="48" y="88" font-size="16" fill="#475569">推荐 src layout；pyproject.toml 声明范围，锁文件写精确版本 + 哈希</text>
+
+  <rect x="48" y="116" width="480" height="564" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="80" y="152" font-size="22" font-weight="700" fill="#2563EB">推荐 src layout</text>
+  <text x="80" y="190" font-size="16" fill="#475569" class="code">project/</text>
+  <text x="80" y="220" font-size="16" fill="#475569" class="code">  pyproject.toml</text>
+  <text x="80" y="250" font-size="16" fill="#475569" class="code">  README.md</text>
+  <text x="80" y="280" font-size="16" fill="#475569" class="code">  src/</text>
+  <text x="80" y="310" font-size="16" fill="#475569" class="code">    mypkg/</text>
+  <text x="80" y="340" font-size="16" fill="#475569" class="code">      __init__.py</text>
+  <text x="80" y="370" font-size="16" fill="#475569" class="code">      core.py</text>
+  <text x="80" y="400" font-size="16" fill="#475569" class="code">      cli.py</text>
+  <text x="80" y="430" font-size="16" fill="#475569" class="code">  tests/</text>
+  <text x="80" y="460" font-size="16" fill="#475569" class="code">    test_core.py</text>
+  <text x="80" y="496" font-size="16" fill="#475569">测试与源码分离，tests/ 不随包发布</text>
+  <text x="80" y="526" font-size="16" fill="#475569" class="code">pip install -e . 后</text>
+  <text x="80" y="556" font-size="16" fill="#475569" class="code">import mypkg 指向 src/mypkg</text>
+  <text x="80" y="586" font-size="16" fill="#475569">路径问题一次性解决</text>
+  <text x="80" y="616" font-size="16" fill="#475569">扁平布局在小脚本里够用</text>
+  <text x="80" y="646" font-size="16" fill="#475569">项目变大后容易与同名目录冲突</text>
+
+  <rect x="592" y="116" width="480" height="564" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">pyproject.toml 概览</text>
+  <text x="624" y="190" font-size="16" fill="#475569" class="code">[project]</text>
+  <text x="624" y="220" font-size="16" fill="#475569" class="code">name = "mypkg"</text>
+  <text x="624" y="250" font-size="16" fill="#475569" class="code">version = "0.1.0"</text>
+  <text x="624" y="280" font-size="16" fill="#475569" class="code">requires-python = "&gt;=3.12"</text>
+  <text x="624" y="310" font-size="16" fill="#475569" class="code">dependencies = ["httpx&gt;=0.27"]</text>
+  <text x="624" y="340" font-size="16" fill="#475569" class="code">[project.optional-dependencies]</text>
+  <text x="624" y="370" font-size="16" fill="#475569" class="code">dev = ["pytest&gt;=8", "ruff&gt;=0.6"]</text>
+  <text x="624" y="400" font-size="16" fill="#475569" class="code">[build-system]</text>
+  <text x="624" y="430" font-size="16" fill="#475569" class="code">requires = ["hatchling"]</text>
+  <text x="624" y="460" font-size="16" fill="#475569" class="code">build-backend = "hatchling.build"</text>
+  <text x="624" y="496" font-size="16" fill="#475569" class="code">pip install -e ".[dev]"</text>
+  <text x="624" y="526" font-size="16" fill="#475569">可编辑模式装入当前项目并带上开发依赖</text>
+  <text x="624" y="556" font-size="16" fill="#475569">读取 pyproject.toml 不需要第三方库</text>
+  <text x="624" y="586" font-size="16" fill="#475569">tomllib（3.11+，只读）可直接解析</text>
+  <text x="624" y="616" font-size="16" fill="#475569">写入 TOML 仍需第三方库</text>
+
+  <rect x="48" y="696" width="1024" height="350" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="80" y="734" font-size="22" font-weight="700" fill="#EA580C">依赖与可复现环境</text>
+  <text x="80" y="770" font-size="16" fill="#475569">pyproject.toml 的 dependencies 写范围，表达兼容性</text>
+  <text x="80" y="800" font-size="16" fill="#475569">锁文件写精确版本 + 哈希，保证任何机器装出同一套包</text>
+  <text x="80" y="830" font-size="16" fill="#475569">pip 生态常用 pip-tools 生成 requirements.txt</text>
+  <text x="80" y="860" font-size="16" fill="#475569">uv、poetry、pdm 各有自己的锁文件格式</text>
+  <text x="80" y="890" font-size="16" fill="#475569">开发依赖放 optional-dependencies.dev，不进入运行时</text>
+  <text x="80" y="920" font-size="16" fill="#475569" class="code">python3 -m venv .venv &amp;&amp; source .venv/bin/activate</text>
+  <text x="80" y="950" font-size="16" fill="#475569" class="code">python -m pip install -U pip</text>
+  <text x="80" y="980" font-size="16" fill="#475569" class="code">python -m pip install -e ".[dev]"</text>
+  <text x="80" y="1010" font-size="16" fill="#475569" class="code">python -m pip freeze &gt; requirements.lock</text>
+
+  <rect x="48" y="1062" width="1024" height="88" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="1094" font-size="16" fill="#475569">CI 中使用锁文件安装，并固定 Python 次版本（如 3.12.x），</text>
+  <text x="80" y="1122" font-size="16" fill="#475569">否则「本地能跑」无法复现。</text>
+</svg>
