@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 848" width="1120" height="848" role="img" aria-label="哨兵错误与自定义类型：哨兵错误是包级 var ErrX = errors.New(...)，调用方用 errors.Is 判断，适合调用方需要区分这一种情况的少量错误；自定义类型携带上下文字段，调用方用 errors.As 提取，适合需要结构化信息的场景；原文 QueryError 有字段 Table string 与 Err error，实现 Error() string 与 Unwrap() error；错误信息应包含做什么失败与关键参数，用 fmt.Errorf 配合 %w，避免只返回 failed，不写敏感信息，错误字符串通常小写开头、结尾不加标点。">
+  <title>哨兵错误与自定义类型</title>
+  <desc>按原文「哨兵错误与自定义类型」绘制。哨兵错误（sentinel error）是包级 var ErrX = errors.New(...)，调用方用 errors.Is 判断，适合调用方需要区分这一种情况的少量错误。自定义类型携带上下文字段，调用方用 errors.As 提取，适合需要结构化信息的场景；原文 QueryError 有字段 Table string 与 Err error，实现 Error() string 与 Unwrap() error，Unwrap() 后即可参与错误链。错误信息应包含做什么失败与关键参数，用 fmt.Errorf 配合 %w 这种形式，避免只返回 failed，不要把敏感信息写进错误文本，错误字符串通常小写开头、结尾不加标点，因为上层往往会把它嵌入更长的句子。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="848" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">哨兵错误与自定义类型</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：包级 sentinel error 用 errors.Is 判断；自定义类型用 errors.As 提取。</text>
+  <rect x="48" y="124" width="496" height="360" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">哨兵错误（sentinel error）</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">包级 var ErrX = errors.New(...)</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">调用方用 errors.Is 判断</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">适合「调用方需要区分这一种情况」的少量错误</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">原文：var ErrNotFound = errors.New("not found")</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">find(0) 用 %w 包装后返回</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">errors.Is(find(0), ErrNotFound) 为 true</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">用 errors.Is 而不是直接比较 ==</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">哨兵错误只用于少量需要区分的错误</text>
+  <rect x="576" y="124" width="496" height="360" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">自定义类型</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">携带上下文字段，调用方用 errors.As 提取</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">适合需要结构化信息的场景</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">原文 QueryError：Table string、Err error</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">func (e *QueryError) Error() string {</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">    return fmt.Sprintf("query %s: %v",</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">        e.Table, e.Err)</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">}</text>
+  <text x="600" y="412" font-size="16" fill="#0F172A">func (e *QueryError) Unwrap() error { return e.Err }</text>
+  <text x="600" y="442" font-size="16" fill="#0F172A">Unwrap() 后即可参与错误链</text>
+  <rect x="48" y="512" width="1024" height="280" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="550" font-size="22" fill="#C2410C" font-weight="700">错误信息怎么写</text>
+  <text x="72" y="590" font-size="16" fill="#0F172A">应包含「做什么失败」与「关键参数」</text>
+  <text x="72" y="620" font-size="16" fill="#0F172A">用 fmt.Errorf("open %s: %w", path, err) 这种形式</text>
+  <text x="72" y="650" font-size="16" fill="#0F172A">避免只返回 "failed"</text>
+  <text x="72" y="680" font-size="16" fill="#0F172A">不要把敏感信息写进错误文本</text>
+  <text x="72" y="710" font-size="16" fill="#0F172A">错误字符串通常小写开头、结尾不加标点</text>
+  <text x="72" y="740" font-size="16" fill="#0F172A">因为上层往往会把它嵌入更长的句子</text>
+</svg>

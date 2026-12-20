@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="error 接口、包装与判定：error 接口只有一个方法 Error() string，任何实现它的类型都能作为错误；Go 把错误当作值，错误作为最后一个返回值交给调用方，调用方显式判断；fmt.Errorf 配合 %w 保留原始错误链，errors.Is 判断链上是否存在目标错误，errors.As 把链上某个错误提取为具体类型；errors.As 第二个参数必须是指向错误类型的指针，否则会 panic；自定义错误实现 Unwrap() 后即可参与错误链；原文 find 示例输出 true 与 表: users。">
+  <title>error 接口、包装与判定</title>
+  <desc>按原文「error 接口」与「包装与判定」绘制。Go 把错误当作值：函数把错误作为最后一个返回值交给调用方，调用方显式判断。error 接口只有一个方法 Error() string，任何实现它的类型都能作为错误。这种设计让错误处理显式、可测试，也意味着没有自动向上抛，每一层要么处理，要么包装后返回。fmt.Errorf 配合 %w 可以包装错误，保留原始错误链；errors.Is 判断链上是否存在目标错误，errors.As 把链上某个错误提取为具体类型，二者都比直接比较 == 更可靠。errors.As 的第二个参数必须是指向错误类型的指针，否则会 panic。自定义错误实现 Unwrap() 后即可参与错误链，Is 与 As 会逐层解包。原文 find 示例中 find(0) 让 errors.Is 输出 true，find(1) 让 errors.As 提取 QueryError 并输出 表: users。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">error 接口、包装与判定</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：错误是值；%w 保留错误链；errors.Is 判断链上目标，errors.As 提取具体类型。</text>
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">error 接口</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">error 接口只有一个方法 Error() string</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">任何实现它的类型都能作为错误</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">Go 把错误当作值</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">错误作为最后一个返回值交给调用方</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">调用方显式判断，没有「自动向上抛」</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">每一层要么处理，要么包装后返回</text>
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">包装与判定</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">fmt.Errorf 配合 %w 包装错误</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">保留原始错误链</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">errors.Is 判断链上是否存在目标错误</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">errors.As 把链上某个错误提取为具体类型</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">二者都比直接比较 == 更可靠</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">errors.As 第二个参数必须是指向错误类型的指针</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">否则会 panic；Is/As 会逐层解包</text>
+  <rect x="48" y="452" width="1024" height="380" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="490" font-size="22" fill="#2563EB" font-weight="700">原文示例：find 与 QueryError</text>
+  <text x="72" y="530" font-size="16" fill="#0F172A">var ErrNotFound = errors.New("not found")</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">type QueryError struct { Table string; Err error }</text>
+  <text x="72" y="594" font-size="16" fill="#0F172A">func (e *QueryError) Error() string { ... }</text>
+  <text x="72" y="626" font-size="16" fill="#0F172A">func (e *QueryError) Unwrap() error { return e.Err }</text>
+  <text x="72" y="658" font-size="16" fill="#0F172A">find(0) 返回 fmt.Errorf("find(%d): %w", id, ErrNotFound)</text>
+  <text x="72" y="690" font-size="16" fill="#0F172A">find(1) 返回 &amp;QueryError{Table: "users", Err: ErrNotFound}</text>
+  <text x="72" y="722" font-size="16" fill="#0F172A">自定义错误实现 Unwrap() 后即可参与错误链</text>
+  <rect x="700" y="512" width="340" height="220" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="724" y="550" font-size="22" fill="#059669" font-weight="700">预期输出</text>
+  <text x="724" y="590" font-size="16" fill="#0F172A">errors.Is(find(0), ErrNotFound)</text>
+  <text x="724" y="620" font-size="16" fill="#0F172A">→ true</text>
+  <text x="724" y="654" font-size="16" fill="#0F172A">errors.As(err, &amp;qerr)</text>
+  <text x="724" y="684" font-size="16" fill="#0F172A">→ 表: users</text>
+  <text x="724" y="716" font-size="16" fill="#C2410C">As 第二参数需指向错误类型的指针</text>
+</svg>
