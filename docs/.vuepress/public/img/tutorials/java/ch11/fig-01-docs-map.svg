@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="官方文档地图。dev.java 是 Oracle 维护的官方教程站，按主题组织（Language Basics、Classes、Generics、Streams、Concurrency 等），适合系统学习与快速回顾语法；API 文档（Javadoc）是查询入口，页面结构固定为模块归属、包声明、类签名（implements/extends）、说明、字段/构造器/方法摘要、方法详情，方法详情里的 Since: 标注版本起点，@since 21 即 Java 21 新增；Java 语言规范 JLS 定义语法的精确语义，JVM 规范 JVMS 描述字节码与类文件格式；OpenJDK 的 JEP 索引记录每个特性的提案与版本，是判断某特性是否正式的唯一可靠来源，标题带 Preview 说明是预览特性，需要 --enable-preview 且可能在后续版本变化；Java 8 到 11 到 17 到 21 是 LTS，其余为半年一个的功能版本，学习与生产以 LTS 为锚点；三种典型场景是查 API 用法看方法详情与 @throws、判断版本兼容看 Since: 与 @Deprecated、理解边界行为看 JLS 对应章节，博客适合建立直觉，不适合当依据。">
+  <title>官方文档地图：四份入口各查什么</title>
+  <desc>按原文「核心概念」绘制。左上 dev.java 是 Oracle 维护的官方教程站，按主题组织；右上 API 文档（Javadoc）是查询入口，页面结构固定为模块归属、包声明、类签名、说明、字段/构造器/方法摘要、方法详情，方法详情里的 Since: 标注版本起点；左下 Java 语言规范 JLS 定义语法的精确语义，JVM 规范 JVMS 描述字节码与类文件格式；右下 OpenJDK 的 JEP 索引记录每个特性的提案与版本，是判断某特性是否正式的唯一可靠来源，标题带 Preview 是预览特性，需要 --enable-preview 且可能在后续版本变化。底部是版本策略：Java 8 到 11 到 17 到 21 是 LTS，其余为半年一个的功能版本，学习与生产以 LTS 为锚点；三种典型查证场景：查 API 用法看方法详情与 @throws，判断版本兼容看 Since: 与 @Deprecated，理解边界行为看 JLS 对应章节；博客适合建立直觉，不适合当依据。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">官方文档地图：四份入口各查什么</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文分工：dev.java 学主题、API 文档查用法、JLS/JVMS 定语义、JEP 索引判断是否正式。</text>
+
+  <rect x="48" y="124" width="496" height="252" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">dev.java：官方教程站</text>
+  <text x="72" y="200" font-size="16" fill="#0F172A">Oracle 维护的官方教程站</text>
+  <text x="72" y="230" font-size="16" fill="#0F172A">按主题组织：Language Basics、</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">Classes、Generics、Streams、</text>
+  <text x="72" y="290" font-size="16" fill="#0F172A">Concurrency 等</text>
+  <text x="72" y="326" font-size="16" fill="#059669" font-weight="700">适合系统学习与快速回顾语法</text>
+
+  <rect x="576" y="124" width="496" height="252" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="158" font-size="22" fill="#1D4ED8" font-weight="700">API 文档（Javadoc）</text>
+  <text x="600" y="192" font-size="16" fill="#475569">docs.oracle.com/en/java/javase/21/docs/api/</text>
+  <text x="600" y="220" font-size="16" fill="#0F172A">查询入口：每个类的页面结构固定</text>
+  <text x="600" y="246" font-size="16" fill="#0F172A">模块归属 → 包声明 → 类签名</text>
+  <text x="600" y="272" font-size="16" fill="#0F172A">（implements/extends）→ 说明</text>
+  <text x="600" y="298" font-size="16" fill="#0F172A">→ 字段/构造器/方法摘要 → 方法详情</text>
+  <text x="600" y="330" font-size="16" fill="#C2410C" font-weight="700">注意方法详情里的 Since: 标注</text>
+  <text x="600" y="356" font-size="16" fill="#475569">@since 21 即 Java 21 新增</text>
+
+  <rect x="48" y="400" width="496" height="252" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="438" font-size="22" fill="#059669" font-weight="700">Java 语言规范（JLS）</text>
+  <text x="72" y="472" font-size="16" fill="#475569">docs.oracle.com/javase/specs/</text>
+  <text x="72" y="502" font-size="16" fill="#0F172A">定义语法的精确语义</text>
+  <text x="72" y="530" font-size="16" fill="#0F172A">「整数提升规则」「重载解析顺序」</text>
+  <text x="72" y="558" font-size="16" fill="#0F172A">这类问题只有它能给出权威答案</text>
+  <text x="72" y="588" font-size="16" fill="#0F172A">JVM 规范（JVMS）描述字节码</text>
+  <text x="72" y="616" font-size="16" fill="#0F172A">与类文件格式</text>
+
+  <rect x="576" y="400" width="496" height="252" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="438" font-size="22" fill="#C2410C" font-weight="700">OpenJDK 的 JEP 索引</text>
+  <text x="600" y="468" font-size="16" fill="#475569">openjdk.org/jeps/</text>
+  <text x="600" y="495" font-size="16" fill="#0F172A">记录每个特性的提案与版本</text>
+  <text x="600" y="522" font-size="16" fill="#0F172A">判断「某特性是否正式」</text>
+  <text x="600" y="549" font-size="16" fill="#0F172A">的唯一可靠来源</text>
+  <text x="600" y="576" font-size="16" fill="#0F172A">标题带 Preview 是预览特性</text>
+  <text x="600" y="603" font-size="16" fill="#C2410C">需 --enable-preview</text>
+  <text x="600" y="630" font-size="16" fill="#0F172A">且可能在后续版本变化</text>
+
+  <rect x="48" y="676" width="1024" height="196" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="712" font-size="22" fill="#0F172A" font-weight="700">版本策略与三种典型查证场景</text>
+  <text x="72" y="746" font-size="16" fill="#0F172A">LTS：Java 8 → 11 → 17 → 21；其余为半年一个的功能版本</text>
+  <text x="72" y="774" font-size="16" fill="#0F172A">学习与生产以 LTS 为锚点，读到新特性先查它落在哪个 LTS</text>
+  <text x="72" y="802" font-size="16" fill="#0F172A">查 API 用法：看方法详情与 @throws</text>
+  <text x="72" y="830" font-size="16" fill="#0F172A">判断版本兼容：看 Since: 与 @Deprecated</text>
+  <text x="72" y="858" font-size="16" fill="#0F172A">理解边界行为：看 JLS 对应章节</text>
+  <text x="600" y="802" font-size="18" fill="#C2410C" font-weight="700">博客适合建立直觉，</text>
+  <text x="600" y="830" font-size="18" fill="#C2410C" font-weight="700">不适合当依据</text>
+</svg>
