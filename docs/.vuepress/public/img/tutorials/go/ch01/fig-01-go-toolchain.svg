@@ -16,28 +16,28 @@
   <rect x="48" y="124" width="496" height="340" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">安装与 go env</text>
   <text x="72" y="200" font-size="16" fill="#0F172A">go version 应输出类似：</text>
-  <text x="72" y="228" font-size="16" fill="#475569">go version go1.21.5 darwin/arm64</text>
-  <text x="72" y="260" font-size="16" fill="#0F172A">go env 最常看的字段：</text>
-  <text x="72" y="288" font-size="16" fill="#0F172A">GOROOT：Go 安装目录，通常不用手动设置</text>
-  <text x="72" y="316" font-size="16" fill="#0F172A">GOPATH：旧式工作区，默认 $HOME/go</text>
-  <text x="72" y="344" font-size="16" fill="#0F172A">GOMODCACHE：默认 $GOPATH/pkg/mod</text>
-  <text x="72" y="372" font-size="16" fill="#0F172A">GOOS / GOARCH：目标平台，交叉编译覆盖</text>
-  <text x="72" y="400" font-size="16" fill="#0F172A">GOPROXY：模块代理，默认 proxy.golang.org</text>
-  <text x="72" y="428" font-size="16" fill="#0F172A">GOSUMDB 校验；私有仓库设 GOPRIVATE</text>
-  <text x="72" y="452" font-size="16" fill="#C2410C" font-weight="700">go env -w 写入用户级配置，先确认范围</text>
+  <text x="72" y="227" font-size="16" fill="#475569">go version go1.21.5 darwin/arm64</text>
+  <text x="72" y="254" font-size="16" fill="#0F172A">go env 最常看的字段：</text>
+  <text x="72" y="281" font-size="16" fill="#0F172A">GOROOT：Go 安装目录，通常不用手动设置</text>
+  <text x="72" y="308" font-size="16" fill="#0F172A">GOPATH：旧式工作区，默认 $HOME/go</text>
+  <text x="72" y="335" font-size="16" fill="#0F172A">GOMODCACHE：默认 $GOPATH/pkg/mod</text>
+  <text x="72" y="362" font-size="16" fill="#0F172A">GOOS / GOARCH：目标平台，交叉编译覆盖</text>
+  <text x="72" y="389" font-size="16" fill="#0F172A">GOPROXY：模块代理，默认 proxy.golang.org</text>
+  <text x="72" y="416" font-size="16" fill="#0F172A">GOSUMDB 校验；私有仓库设 GOPRIVATE</text>
+  <text x="72" y="443" font-size="16" fill="#C2410C" font-weight="700">go env -w 写入用户级配置，先确认范围</text>
 
   <rect x="576" y="124" width="496" height="340" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
   <text x="600" y="162" font-size="22" fill="#1D4ED8" font-weight="700">运行、构建与安装</text>
   <text x="600" y="200" font-size="16" fill="#0F172A">go mod init example.com/hello</text>
-  <text x="600" y="228" font-size="16" fill="#475569"># 初始化模块，生成 go.mod</text>
-  <text x="600" y="260" font-size="16" fill="#0F172A">go run .  # 编译并运行，不保留产物</text>
-  <text x="600" y="288" font-size="16" fill="#0F172A">go build -o bin/hello .</text>
-  <text x="600" y="316" font-size="16" fill="#475569"># 生成可执行文件</text>
-  <text x="600" y="348" font-size="16" fill="#0F172A">go install example.com/hello@latest</text>
-  <text x="600" y="376" font-size="16" fill="#475569"># 安装到 GOBIN/GOPATH/bin</text>
-  <text x="600" y="408" font-size="16" fill="#0F172A">go build ./...  构建当前模块下所有包</text>
-  <text x="600" y="436" font-size="16" fill="#0F172A">go test ./...   运行所有测试</text>
-  <text x="600" y="458" font-size="16" fill="#059669" font-weight="700">go install 安装带版本的可执行程序</text>
+  <text x="600" y="227" font-size="16" fill="#475569"># 初始化模块，生成 go.mod</text>
+  <text x="600" y="254" font-size="16" fill="#0F172A">go run .  # 编译并运行，不保留产物</text>
+  <text x="600" y="281" font-size="16" fill="#0F172A">go build -o bin/hello .</text>
+  <text x="600" y="308" font-size="16" fill="#475569"># 生成可执行文件</text>
+  <text x="600" y="335" font-size="16" fill="#0F172A">go install example.com/hello@latest</text>
+  <text x="600" y="362" font-size="16" fill="#475569"># 安装到 GOBIN/GOPATH/bin</text>
+  <text x="600" y="389" font-size="16" fill="#0F172A">go build ./...  构建当前模块下所有包</text>
+  <text x="600" y="416" font-size="16" fill="#0F172A">go test ./...   运行所有测试</text>
+  <text x="600" y="443" font-size="16" fill="#059669" font-weight="700">go install 安装带版本的可执行程序</text>
 
   <rect x="48" y="484" width="496" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
   <text x="72" y="522" font-size="22" fill="#059669" font-weight="700">格式化、静态检查与构建信息</text>
