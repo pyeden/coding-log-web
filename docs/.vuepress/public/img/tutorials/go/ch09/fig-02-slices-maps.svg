@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="Go 1.21+ 的 slices、maps 与内建函数：Go 1.21 新增 slices、maps 标准库包与内建 min、max、clear；for range 整数是 Go 1.22 的语言变更；原文示例 slices.Sort 与 slices.BinarySearch 处理 nums := []int{3, 1, 2}，输出 [1 2 3] 1 true，注释写明需要 Go 1.21+、在 1.20 上无法编译；兼容 1.20 时排序用 sort.Ints、遍历用 for i := 0; i &lt; n; i++；实际项目应以 go.mod 声明的版本为准，忽略标准库版本差异时编译报错要先确认 Go 版本与 go.mod 声明。">
+  <title>Go 1.21+：slices、maps 与内建函数</title>
+  <desc>按原文「1.21+ 的 slices、maps 与内建函数」绘制。Go 1.21 新增 slices、maps 标准库包，以及内建 min、max、clear；for range 整数则是 Go 1.22 的语言变更。以下写法需要 Go 1.21+：原文示例 nums := []int{3, 1, 2}、slices.Sort(nums)、idx, found := slices.BinarySearch(nums, 2)、fmt.Println(nums, idx, found)，输出为 [1 2 3] 1 true；注释写明「需要 Go 1.21+，在 1.20 上无法编译」。for range int 需要 Go 1.22+，实际项目应以 go.mod 声明的版本为准。兼容 1.20 时，排序用 sort.Ints，遍历用 for i := 0; i &lt; n; i++。忽略标准库的版本差异时，同一 API 在旧版本可能不存在，编译报错时先确认 Go 版本与 go.mod 声明。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Go 1.21+：slices、maps 与内建函数</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：Go 1.21 新增 slices、maps、min/max/clear；for range 整数是 Go 1.22 语言变更；以 go.mod 声明为准。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">Go 1.21 新增</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">Go 1.21 新增 slices、maps 标准库包</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">以及内建 min、max、clear</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">for range 整数是 Go 1.22 的语言变更</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">以下写法需要 Go 1.21+</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">在 1.20 上无法编译</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">实际项目应以 go.mod 声明的版本为准</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">原文示例：排序与二分查找</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">nums := []int{3, 1, 2}</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">slices.Sort(nums)</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">idx, found := slices.BinarySearch(nums, 2)</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">fmt.Println(nums, idx, found)</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">输出：[1 2 3] 1 true</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">注释：需要 Go 1.21+，在 1.20 上无法编译</text>
+
+  <rect x="48" y="448" width="496" height="220" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#EA580C" font-weight="700">兼容 1.20 的写法</text>
+  <text x="72" y="526" font-size="16" fill="#0F172A">排序用 sort.Ints</text>
+  <text x="72" y="556" font-size="16" fill="#0F172A">遍历用 for i := 0; i &lt; n; i++</text>
+  <text x="72" y="586" font-size="16" fill="#0F172A">实际项目应以 go.mod 声明的版本为准</text>
+  <text x="72" y="616" font-size="16" fill="#0F172A">原文：兼容 1.20 时，排序用 sort.Ints</text>
+
+  <rect x="576" y="448" width="496" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="486" font-size="22" fill="#2563EB" font-weight="700">版本门槛速记</text>
+  <text x="600" y="526" font-size="16" fill="#0F172A">Go 1.21：slices、maps、min、max、clear</text>
+  <text x="600" y="556" font-size="16" fill="#0F172A">Go 1.22：for range 整数</text>
+  <text x="600" y="586" font-size="16" fill="#0F172A">原文示例要求 Go 1.21+</text>
+  <text x="600" y="616" font-size="16" fill="#0F172A">在 1.20 上无法编译</text>
+
+  <rect x="48" y="692" width="1024" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="730" font-size="22" fill="#EA580C" font-weight="700">版本差异要留意</text>
+  <text x="72" y="766" font-size="16" fill="#0F172A">同一 API 在旧版本可能不存在</text>
+  <text x="72" y="796" font-size="16" fill="#C2410C">编译报错时先确认 Go 版本与 go.mod 声明</text>
+</svg>
+

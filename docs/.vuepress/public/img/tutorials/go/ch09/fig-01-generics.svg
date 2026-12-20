@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="泛型类型参数与约束：泛型从 Go 1.18 开始提供，函数用方括号在函数名后声明类型参数，约束描述类型参数允许的底层类型与方法集合；any 等价于 interface{}，comparable 支持 == 与 !=，~T 表示底层类型为 T 的任意命名类型；原文示例 Number 约束与 Sum、Map 的签名和输出 6、4、[2 4 6]；类型推断让调用处通常不必写类型参数，失败时显式指定 Sum[float64](nil)；泛型编译期实例化、运行时没有反射开销，但每个类型组合生成对应代码、类型参数过多会增大二进制体积；限制是方法不能声明自己的类型参数、类型参数不能用于 type switch 具体分支、不能对类型参数使用字段访问。">
+  <title>泛型类型参数与约束</title>
+  <desc>按原文「类型参数与约束」绘制。泛型（generics）从 Go 1.18 开始提供；函数可以声明类型参数，用方括号写在函数名后；约束（constraint）描述类型参数允许的底层类型与方法集合。any 等价于 interface{}；comparable 约束支持 == 与 !=；~T 表示「底层类型为 T 的任意命名类型」，这是让自定义类型也能使用泛型函数的关键。原文示例定义 Number 接口（~int | ~int64 | ~float64）、Sum[T Number] 与 Map[T, U any]，main 的输出依次为 6、4、[2 4 6]。类型推断让调用处通常不必写类型参数，Go 会从实参推断；推断失败时仍需显式指定，例如 Sum[float64](nil)。约束里可以包含方法，如 interface{ ~int; String() string }，此时只有同时满足底层类型与方法集的类型才能使用。泛型在编译期实例化，运行时没有反射开销，但每个类型组合都会生成对应代码，类型参数过多会增大二进制体积。限制：方法不能声明自己的类型参数；类型参数不能用于 type switch 的具体分支；也不能对类型参数使用字段访问。泛型适合容器、算法与「对多种类型做同一件事」的工具函数；若只有一两个具体类型，写普通函数更简单，泛型会增加类型签名复杂度，不应为了炫技而用。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">泛型：类型参数与约束</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：Go 1.18 泛型、类型参数与约束、any / comparable / ~T、类型推断、编译期实例化、三条限制与适用场景。</text>
+
+  <rect x="48" y="124" width="496" height="340" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">类型参数与约束</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">泛型（generics）从 Go 1.18 开始提供</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">函数用方括号在函数名后声明类型参数</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">约束描述类型参数允许的底层类型</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">与方法集合</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">any 等价于 interface{}</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">comparable 约束支持 == 与 !=</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">~T：底层类型为 T 的任意命名类型</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">是自定义类型也能用泛型函数的关键</text>
+  <text x="72" y="442" font-size="16" fill="#0F172A">原文 Number 约束：~int | ~int64 | ~float64</text>
+
+  <rect x="576" y="124" width="496" height="340" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">原文示例：Sum 与 Map</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">type Number interface {</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">    ~int | ~int64 | ~float64</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">}</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">func Sum[T Number](values []T) T</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">func Map[T, U any](values []T, f func(T) U) []U</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">func main() 依次打印：</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">Sum([]int{1, 2, 3}) → 6</text>
+  <text x="600" y="412" font-size="16" fill="#0F172A">Sum([]float64{1.5, 2.5}) → 4</text>
+  <text x="600" y="442" font-size="16" fill="#0F172A">Map 示例输出：[2 4 6]</text>
+
+  <rect x="48" y="488" width="320" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="526" font-size="22" fill="#2563EB" font-weight="700">类型推断</text>
+  <text x="72" y="564" font-size="16" fill="#0F172A">调用处通常不必写类型参数</text>
+  <text x="72" y="594" font-size="16" fill="#0F172A">Go 会从实参推断</text>
+  <text x="72" y="624" font-size="16" fill="#0F172A">推断失败时仍需显式指定</text>
+  <text x="72" y="654" font-size="16" fill="#0F172A">如 Sum[float64](nil)</text>
+
+  <rect x="388" y="488" width="320" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="412" y="526" font-size="22" fill="#059669" font-weight="700">编译期实例化</text>
+  <text x="412" y="564" font-size="16" fill="#0F172A">运行时没有反射开销</text>
+  <text x="412" y="594" font-size="16" fill="#0F172A">每个类型组合生成对应代码</text>
+  <text x="412" y="624" font-size="16" fill="#0F172A">类型参数过多</text>
+  <text x="412" y="654" font-size="16" fill="#0F172A">会增大二进制体积</text>
+
+  <rect x="728" y="488" width="344" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="752" y="526" font-size="22" fill="#EA580C" font-weight="700">约束里的方法</text>
+  <text x="752" y="564" font-size="16" fill="#0F172A">如 interface{ ~int; String() string }</text>
+  <text x="752" y="594" font-size="16" fill="#0F172A">只有同时满足底层类型</text>
+  <text x="752" y="624" font-size="16" fill="#0F172A">与方法集的类型才能使用</text>
+
+  <rect x="48" y="712" width="1024" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="750" font-size="22" fill="#EA580C" font-weight="700">适合场景与限制</text>
+  <text x="72" y="790" font-size="16" fill="#0F172A">适合容器、算法与「对多种类型做同一件事」的工具函数</text>
+  <text x="72" y="820" font-size="16" fill="#0F172A">只有一两个具体类型时写普通函数更简单，不为了炫技而用</text>
+  <text x="72" y="850" font-size="16" fill="#C2410C">限制：方法不能声明自己的类型参数；类型参数不能用于 type switch 的具体分支</text>
+  <text x="72" y="880" font-size="16" fill="#C2410C">也不能对类型参数使用字段访问</text>
+</svg>
+

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="时间与 JSON / net/http 最小服务：time.Time 带时区信息并序列化为 RFC 3339，time.Duration 用 time.Second 这类常量表达、不要硬编码纳秒；JSON 通过结构体标签控制字段名，omitempty 在零值时省略字段；原文 Event 示例输出 name 为上线、at 为 2026-10-27T22:30:00Z 的 JSON，回读后打印 上线 2026-10-27T22:30:00Z；http.HandleFunc 注册路由、http.ListenAndServe 启动服务，Handler 接口只有一个 ServeHTTP(ResponseWriter, *Request) 方法，http.HandlerFunc 让普通函数也能作为处理器；生产代码应设置 ReadHeaderTimeout、ReadTimeout、WriteTimeout 与 IdleTimeout，用 http.Server 显式配置，默认没有写超时，慢客户端会长期占用连接。">
+  <title>时间与 JSON / net/http 最小服务</title>
+  <desc>按原文「时间与 JSON」「net/http 最小服务」绘制。time.Time 带时区信息，序列化为 RFC 3339；time.Duration 用 time.Second 这类常量表达，不要硬编码纳秒。JSON 通过结构体标签控制字段名，omitempty 在零值时省略字段。原文示例定义 Event，字段 Name string 带 json:"name" 标签、At time.Time 带 json:"at" 标签；json.Marshal(e) 输出 {"name":"上线","at":"2026-10-27T22:30:00Z"}，json.Unmarshal(data, &amp;back) 回读后打印 back.Name 与 back.At.Format(time.RFC3339)，输出「上线 2026-10-27T22:30:00Z」。http.HandleFunc 注册路由，http.ListenAndServe 启动服务；Handler 接口只有一个 ServeHTTP(ResponseWriter, *Request) 方法，http.HandlerFunc 让普通函数也能作为处理器。生产代码应设置 ReadHeaderTimeout、ReadTimeout、WriteTimeout 与 IdleTimeout，并用 http.Server 显式配置，而不是依赖默认值——默认没有写超时，慢客户端会长期占用连接。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">时间与 JSON / net/http 最小服务</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：time.Time / time.Duration、结构体标签与 omitempty、Event 示例、net/http 最小服务与超时配置。</text>
+
+  <rect x="48" y="124" width="496" height="240" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">时间：time.Time 与 time.Duration</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">time.Time 带时区信息</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">序列化为 RFC 3339</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">time.Duration 用 time.Second 这类常量</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">不要硬编码纳秒</text>
+
+  <rect x="576" y="124" width="496" height="240" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">JSON：结构体标签与 omitempty</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">JSON 通过结构体标签控制字段名</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">omitempty 在零值时省略字段</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">Name string 带标签 json:"name"</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">At time.Time 带标签 json:"at"</text>
+
+  <rect x="48" y="388" width="496" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="426" font-size="22" fill="#2563EB" font-weight="700">原文示例：序列化与回读</text>
+  <text x="72" y="466" font-size="16" fill="#0F172A">e := Event{Name: "上线", At: time.Date(...)}</text>
+  <text x="72" y="496" font-size="16" fill="#0F172A">json.Marshal(e) 输出：</text>
+  <text x="72" y="526" font-size="16" fill="#0F172A">{"name":"上线","at":"2026-10-27T22:30:00Z"}</text>
+  <text x="72" y="556" font-size="16" fill="#0F172A">json.Unmarshal(data, &amp;back)</text>
+  <text x="72" y="586" font-size="16" fill="#0F172A">back.At.Format(time.RFC3339)：</text>
+  <text x="72" y="616" font-size="16" fill="#0F172A">2026-10-27T22:30:00Z</text>
+  <text x="72" y="646" font-size="16" fill="#0F172A">打印：上线 2026-10-27T22:30:00Z</text>
+
+  <rect x="576" y="388" width="496" height="280" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="426" font-size="22" fill="#059669" font-weight="700">net/http 最小服务</text>
+  <text x="600" y="466" font-size="16" fill="#0F172A">http.HandleFunc 注册路由</text>
+  <text x="600" y="496" font-size="16" fill="#0F172A">http.ListenAndServe 启动服务</text>
+  <text x="600" y="526" font-size="16" fill="#0F172A">Handler 接口只有一个方法：</text>
+  <text x="600" y="556" font-size="16" fill="#0F172A">ServeHTTP(ResponseWriter, *Request)</text>
+  <text x="600" y="586" font-size="16" fill="#0F172A">http.HandlerFunc 让普通函数</text>
+  <text x="600" y="616" font-size="16" fill="#0F172A">也能作为处理器</text>
+
+  <rect x="48" y="692" width="1024" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="730" font-size="22" fill="#EA580C" font-weight="700">生产代码：用 http.Server 显式配置超时</text>
+  <text x="72" y="770" font-size="16" fill="#0F172A">应设置 ReadHeaderTimeout、ReadTimeout、WriteTimeout 与 IdleTimeout</text>
+  <text x="72" y="800" font-size="16" fill="#0F172A">并用 http.Server 显式配置，而不是依赖默认值</text>
+  <text x="72" y="830" font-size="16" fill="#C2410C">默认没有写超时，慢客户端会长期占用连接</text>
+</svg>
+
