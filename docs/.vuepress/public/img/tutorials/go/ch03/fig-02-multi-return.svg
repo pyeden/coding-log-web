@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1024" width="1120" height="1024" role="img" aria-label="多返回值与错误：Go 函数可以返回多个值，最常见的组合是结果加 error，调用方必须显式处理错误，这是 Go 错误处理风格的基石；原文示例 divmod 接收 a、b 两个 int，返回 int、int、error，当 b 等于 0 时用 errors.New 返回除数不能为零，否则返回 a 除以 b、a 除以 b 的余数与 nil；调用方写 q, r, err := divmod(17, 5)，err 非 nil 时打印失败并 return，正常时打印 q r；命名返回值可以在函数体内直接赋值并用裸 return 返回，适合短函数，长函数使用命名返回值会降低可读性；公共函数应保持职责单一，参数超过四五个时考虑用配置结构体，避免调用方按位置猜含义。">
+  <title>多返回值与错误：结果 + error 约定、divmod 示例与函数设计</title>
+  <desc>按原文「多返回值与错误」绘制。Go 函数可以返回多个值，最常见的组合是「结果 + error」；调用方必须显式处理错误，这是 Go 错误处理风格的基石（第 06 章展开）。原文示例 divmod(a, b int) 返回 (int, int, error)：b 为 0 时返回 0、0、errors.New("除数不能为零")，否则返回 a / b、a % b、nil。示例调用 q, r, err := divmod(17, 5)：err 不为 nil 时打印失败并 return，正常时打印 q、r，结果是 3 2。命名返回值可以在函数体内直接赋值并用裸 return 返回，适合短函数；长函数使用命名返回值会降低可读性。公共函数应保持职责单一，参数超过四五个时考虑用配置结构体，避免调用方按位置猜含义。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1024" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">多返回值与错误：结果 + error</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：函数可以返回多个值；调用方必须显式处理错误；命名返回值适合短函数；参数过多考虑配置结构体。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">「结果 + error」约定</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">Go 函数可以返回多个值</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">最常见的组合是「结果 + error」</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">调用方必须显式处理错误</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">这是 Go 错误处理风格的基石</text>
+  <text x="72" y="318" font-size="16" fill="#0F172A">第 06 章展开</text>
+  <text x="72" y="347" font-size="16" fill="#2563EB" font-weight="700">divmod(a, b int) (int, int, error)</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">divmod 的实现</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">func divmod(a, b int) (int, int, error) {</text>
+  <text x="600" y="231" font-size="16" fill="#0F172A">  if b == 0 {</text>
+  <text x="600" y="260" font-size="16" fill="#C2410C">    return 0, 0, errors.New("除数不能为零")</text>
+  <text x="600" y="289" font-size="16" fill="#0F172A">  }</text>
+  <text x="600" y="318" font-size="16" fill="#0F172A">  return a / b, a % b, nil</text>
+  <text x="600" y="347" font-size="16" fill="#0F172A">}</text>
+  <text x="600" y="376" font-size="16" fill="#475569">用 errors.New 返回错误值</text>
+
+  <rect x="48" y="448" width="496" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#2563EB" font-weight="700">调用方：显式处理错误</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">q, r, err := divmod(17, 5)</text>
+  <text x="72" y="555" font-size="16" fill="#0F172A">if err != nil {</text>
+  <text x="72" y="586" font-size="16" fill="#C2410C">  fmt.Println("失败:", err)</text>
+  <text x="72" y="617" font-size="16" fill="#C2410C">  return</text>
+  <text x="72" y="648" font-size="16" fill="#0F172A">}</text>
+  <text x="72" y="679" font-size="16" fill="#059669" font-weight="700">fmt.Println(q, r)</text>
+
+  <rect x="576" y="448" width="496" height="280" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="486" font-size="22" fill="#EA580C" font-weight="700">17 ÷ 5 的走查</text>
+  <text x="600" y="524" font-size="16" fill="#0F172A">正常路径：q = 3, r = 2, err = nil</text>
+  <text x="600" y="555" font-size="16" fill="#059669" font-weight="700">输出：3 2</text>
+  <text x="600" y="586" font-size="16" fill="#0F172A">失败路径：b == 0 时 err 非 nil</text>
+  <text x="600" y="617" font-size="16" fill="#C2410C">输出：失败: 除数不能为零</text>
+  <text x="600" y="648" font-size="16" fill="#0F172A">并用 return 提前结束</text>
+
+  <rect x="48" y="752" width="1024" height="170" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="790" font-size="22" fill="#059669" font-weight="700">命名返回值与函数设计</text>
+  <text x="72" y="826" font-size="16" fill="#0F172A">命名返回值可在函数体内直接赋值并用裸 return 返回，适合短函数</text>
+  <text x="72" y="854" font-size="16" fill="#0F172A">长函数使用命名返回值会降低可读性</text>
+  <text x="72" y="882" font-size="16" fill="#0F172A">公共函数应保持职责单一，参数超过四五个时考虑用配置结构体，避免调用方按位置猜含义</text>
+
+  <rect x="48" y="944" width="1024" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="560" y="983" text-anchor="middle" font-size="18" fill="#2563EB" font-weight="700">多返回值最常见是「结果 + error」；调用方必须显式处理错误；参数超过四五个时考虑配置结构体</text>
+</svg>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1066" width="1120" height="1066" role="img" aria-label="函数值、闭包与可变参数：函数是一等公民，可以赋值、作为参数、作为返回值；原文示例 apply 接收 f func(int) int 与 v int，返回 f(v)，apply 传入平方函数与 6 得到 36；可变参数 ...T 在函数内表现为 []T，调用时用 slice... 展开，sum(1, 2, 3) 得到 6，values 为 4、5、6 的切片时 sum(values...) 得到 15；闭包捕获外部变量，捕获的是变量本身而非副本，counter 返回的闭包每次调用让 n 递增并返回，next 三次调用得到 1、2、3；闭包在并发场景要特别注意共享变量；Go 1.22 起 for 循环变量每轮独立，此前版本需要用局部变量或参数固定当前值；函数值只能与 nil 比较，不能互相比较，需要把行为作为映射键时改用字符串或枚举标识；递归函数必须有明确终止条件，Go 不做尾调用优化，深层递归仍可能耗尽栈。">
+  <title>函数值、闭包与可变参数：一等公民、sum、counter 与注意事项</title>
+  <desc>按原文「函数值、闭包与可变参数」绘制。函数是一等公民，可以赋值、作为参数、作为返回值。原文示例 apply(f func(int) int, v int) int 返回 f(v)，调用 apply 传入 func(x int) int { return x * x } 与 6，结果是 36。可变参数 ...T 在函数内表现为 []T，调用时用 slice... 展开；sum(nums ...int) int 用 range 累加，sum(1, 2, 3) 得到 6，values := []int{4, 5, 6} 后 sum(values...) 得到 15。闭包捕获外部变量，捕获的是变量本身而非副本；counter() 返回 func() int，内部 n 从 0 开始，每次调用 n++ 并返回 n，next 三次调用输出 1、2、3。闭包在并发场景要特别注意共享变量；Go 1.22 起 for 循环变量每轮独立（见第 08 章），此前版本需要用局部变量或参数固定当前值。函数值只能与 nil 比较，不能互相比较；需要把行为作为映射键时，改用字符串或枚举标识。递归函数必须有明确终止条件，Go 不做尾调用优化，深层递归仍可能耗尽栈。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1066" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">函数值、闭包与可变参数</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：函数是一等公民；闭包捕获变量本身而非副本；可变参数 ...T 在函数内表现为 []T。</text>
+
+  <rect x="48" y="124" width="496" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">函数是一等公民</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">函数可以赋值、作为参数、作为返回值</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">func apply(f func(int) int, v int) int {</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">  return f(v)</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">}</text>
+  <text x="72" y="318" font-size="16" fill="#0F172A">apply(func(x int) int { return x * x }, 6)</text>
+  <text x="72" y="347" font-size="16" fill="#059669" font-weight="700">结果：36</text>
+
+  <rect x="576" y="124" width="496" height="290" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">可变参数：sum(nums ...int)</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">func sum(nums ...int) int {</text>
+  <text x="600" y="231" font-size="16" fill="#0F172A">  total := 0</text>
+  <text x="600" y="260" font-size="16" fill="#0F172A">  for _, n := range nums { total += n }</text>
+  <text x="600" y="289" font-size="16" fill="#0F172A">  return total</text>
+  <text x="600" y="318" font-size="16" fill="#2563EB" font-weight="700">...T 在函数内表现为 []T</text>
+  <text x="600" y="347" font-size="16" fill="#0F172A">sum(1, 2, 3) → 6</text>
+  <text x="600" y="376" font-size="16" fill="#0F172A">values := []int{4, 5, 6}; sum(values...) → 15</text>
+
+  <rect x="48" y="438" width="496" height="290" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="476" font-size="22" fill="#EA580C" font-weight="700">闭包：捕获变量本身而非副本</text>
+  <text x="72" y="512" font-size="16" fill="#0F172A">func counter() func() int {</text>
+  <text x="72" y="541" font-size="16" fill="#0F172A">  n := 0</text>
+  <text x="72" y="570" font-size="16" fill="#0F172A">  return func() int {</text>
+  <text x="72" y="599" font-size="16" fill="#0F172A">    n++</text>
+  <text x="72" y="628" font-size="16" fill="#0F172A">    return n</text>
+  <text x="72" y="657" font-size="16" fill="#0F172A">  }</text>
+  <text x="72" y="686" font-size="16" fill="#0F172A">}</text>
+
+  <rect x="576" y="438" width="496" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="476" font-size="22" fill="#2563EB" font-weight="700">counter 的调用</text>
+  <text x="600" y="512" font-size="16" fill="#0F172A">next := counter()</text>
+  <text x="600" y="541" font-size="16" fill="#0F172A">next() → 1</text>
+  <text x="600" y="570" font-size="16" fill="#0F172A">next() → 2</text>
+  <text x="600" y="599" font-size="16" fill="#0F172A">next() → 3</text>
+  <text x="600" y="628" font-size="16" fill="#059669" font-weight="700">捕获的是变量本身而非副本</text>
+  <text x="600" y="657" font-size="16" fill="#C2410C">闭包在并发场景要特别注意共享变量</text>
+
+  <rect x="48" y="752" width="1024" height="210" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="790" font-size="22" fill="#EA580C" font-weight="700">函数值比较、循环变量与递归</text>
+  <text x="72" y="826" font-size="16" fill="#0F172A">Go 1.22 起 for 循环变量每轮独立（见第 08 章），此前的版本需要用局部变量或参数固定当前值</text>
+  <text x="72" y="854" font-size="16" fill="#0F172A">函数值只能与 nil 比较，不能互相比较</text>
+  <text x="72" y="882" font-size="16" fill="#0F172A">需要把「行为」作为映射键时，改用字符串或枚举标识</text>
+  <text x="72" y="910" font-size="16" fill="#0F172A">递归函数必须有明确终止条件，Go 不做尾调用优化，深层递归仍可能耗尽栈</text>
+
+  <rect x="48" y="982" width="1024" height="64" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="560" y="1021" text-anchor="middle" font-size="18" fill="#059669" font-weight="700">函数是一等公民；闭包捕获变量本身而非副本；...T 在函数内表现为 []T，调用时用 slice... 展开</text>
+</svg>
