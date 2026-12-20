@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="变量短声明与常量 iota。var 用于显式声明，可以带类型或直接初始化，包级变量只能用 var；:= 是短变量声明，只能在函数内部使用，类型由右侧推断，同一作用域内至少要声明一个新变量，否则编译失败，age, err := 1, nil 常用于复用已有变量。Go 的变量总有零值：数值 0、字符串空串、布尔 false、指针切片映射通道函数接口 nil，不存在未初始化的变量。包级变量在 main 之前按依赖顺序初始化。const 声明编译期常量，值必须是常量表达式；iota 在每个 const 块内从 0 递增，适合定义枚举，需要跳过值时用下划线占位，字符串枚举配合自定义类型与 String 方法。无类型常量在赋值时按上下文取类型，Pi 既能参与 float64 运算也能赋给 float32；整数常量按任意精度计算，赋给具体类型时才检查溢出，Big 左移 62 位可以通过编译。">
+  <title>变量短声明与常量 iota：var、:=、零值、const 与 iota</title>
+  <desc>按原文「变量与短声明」「常量与 iota」绘制。var 用于显式声明，可以带类型或直接初始化；包级变量只能用 var，不能用 :=。:= 是短变量声明，只能在函数内部使用，类型由右侧推断；同一作用域内 := 至少要声明一个新变量，否则编译失败；age, err := 1, nil 这种写法常用于复用已有变量。Go 的变量总有零值：数值为 0，字符串为空串，布尔为 false，指针、切片、映射、通道、函数、接口为 nil；不存在未初始化的变量，这消除了大量悬空值问题。包级变量在 main 之前按依赖顺序初始化，不要依赖命令行参数或环境中的运行时状态。const 声明编译期常量，值必须是常量表达式；iota 在每个 const 块内从 0 递增，适合定义枚举，需要跳过值时用 _ 占位；需要字符串枚举时，配合自定义类型与 String() 方法比裸字符串更安全。无类型常量在赋值时按上下文取类型，const Pi = 3.14 既能参与 float64 运算，也能赋给 float32；一旦显式标注类型，这种灵活性就消失了。整数常量按任意精度计算，只有赋给具体类型时才检查溢出，所以 const Big = 1 &lt;&lt; 62 可以通过编译。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">变量短声明与常量 iota</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：var 显式声明、:= 短变量声明、变量总有零值、const 与 iota 定义编译期枚举。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">变量声明：var 与 :=</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">var：显式声明，可带类型或直接初始化</text>
+  <text x="72" y="229" font-size="16" fill="#0F172A">包级变量只能用 var，不能用 :=</text>
+  <text x="72" y="256" font-size="16" fill="#0F172A">:=：短变量声明，只能在函数内部使用</text>
+  <text x="72" y="283" font-size="16" fill="#0F172A">类型由右侧推断</text>
+  <text x="72" y="310" font-size="16" fill="#0F172A">同一作用域内 := 至少要声明一个新变量，</text>
+  <text x="72" y="337" font-size="16" fill="#0F172A">否则编译失败</text>
+  <text x="72" y="364" font-size="16" fill="#2563EB" font-weight="700">age, err := 1, nil</text>
+  <text x="72" y="391" font-size="16" fill="#475569">这种写法常用于复用已有变量</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">零值：变量总有零值</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">数值：0</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">字符串：""</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">布尔：false</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">指针、切片、映射、通道、函数、接口为 nil</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">不存在「未初始化」的变量</text>
+  <text x="600" y="352" font-size="16" fill="#059669" font-weight="700">这消除了大量悬空值问题</text>
+
+  <rect x="48" y="448" width="496" height="250" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#2563EB" font-weight="700">包级变量与初始化顺序</text>
+  <text x="72" y="520" font-size="16" fill="#0F172A">包级变量只能用 var，不能用 :=</text>
+  <text x="72" y="550" font-size="16" fill="#0F172A">在 main 之前按依赖顺序初始化</text>
+  <text x="72" y="580" font-size="16" fill="#0F172A">不要让包级变量依赖命令行参数</text>
+  <text x="72" y="610" font-size="16" fill="#0F172A">或环境中的运行时状态</text>
+
+  <rect x="576" y="448" width="496" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="486" font-size="22" fill="#EA580C" font-weight="700">const 与 iota</text>
+  <text x="600" y="520" font-size="16" fill="#0F172A">const：声明编译期常量</text>
+  <text x="600" y="546" font-size="16" fill="#0F172A">值必须是常量表达式</text>
+  <text x="600" y="572" font-size="16" fill="#0F172A">iota：每个 const 块内从 0 递增</text>
+  <text x="600" y="598" font-size="16" fill="#0F172A">适合定义枚举；需要跳过值时用 _ 占位</text>
+  <text x="600" y="624" font-size="16" fill="#0F172A">字符串枚举配合自定义类型</text>
+  <text x="600" y="650" font-size="16" fill="#0F172A">与 String() 方法，比裸字符串更安全</text>
+  <text x="600" y="676" font-size="16" fill="#C2410C" font-weight="700">示例：StatusOK = iota</text>
+
+  <rect x="48" y="722" width="1024" height="250" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="760" font-size="22" fill="#EA580C" font-weight="700">无类型常量与溢出</text>
+  <text x="72" y="800" font-size="16" fill="#0F172A">无类型常量（untyped constant）在赋值时按上下文取类型</text>
+  <text x="72" y="829" font-size="16" fill="#0F172A">const Pi = 3.14 既能参与 float64 运算，也能赋给 float32</text>
+  <text x="72" y="858" font-size="16" fill="#0F172A">一旦显式标注类型，这种灵活性就消失了</text>
+  <text x="72" y="887" font-size="16" fill="#0F172A">整数常量按任意精度计算，只有赋给具体类型时才检查溢出</text>
+  <text x="72" y="916" font-size="16" fill="#C2410C" font-weight="700">所以 const Big = 1 &lt;&lt; 62 可以通过编译</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="Go 基本类型与零值。整数有 int、int8、int16、int32、int64、uint 系列与 uintptr，int 的宽度随平台变化，涉及二进制协议或文件格式时要用定宽类型；浮点 float32、float64，金额计算不要用浮点，改用整数分或定点库；复数 complex64、complex128；布尔 bool 不能与整数互转；字符串 string 是不可变字节序列，通常存放 UTF-8；字符 byte 是 uint8 的别名，rune 是 int32 的别名，表示一个 Unicode 码点。零值为数值 0、字符串空串、布尔 false，指针、切片、映射、通道、函数、接口为 nil，不存在未初始化的变量。Go 没有隐式类型转换，int 与 int64 是不同类型，必须显式转换；转换可能截断，编译器不会阻止。">
+  <title>Go 基本类型与零值：整数、浮点、复数、布尔、字符串与字符</title>
+  <desc>按原文「基本类型」「变量与短声明」绘制。整数：int、int8/16/32/64、uint 系列、uintptr，int 的宽度随平台变化，涉及二进制协议或文件格式时要用定宽类型；浮点：float32、float64，金额计算不要用浮点，改用整数分或定点库；复数：complex64、complex128；布尔：bool，不能与整数互转；字符串：string，不可变字节序列，通常存放 UTF-8；字符：byte 是 uint8 的别名，rune 是 int32 的别名，表示一个 Unicode 码点。零值：数值 0、字符串空串、布尔 false，指针、切片、映射、通道、函数、接口 nil；不存在未初始化的变量。Go 没有隐式类型转换，int 与 int64 是不同类型，必须显式转换；转换可能截断，编译器不会阻止。示例 var i int = 300，b := byte(i) 截断只保留低 8 位，f := float64(i) / 7。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Go 基本类型与零值</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：整数、浮点、复数、布尔、字符串与字符；Go 没有隐式类型转换，转换可能截断。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">数值类型：整数、浮点与复数</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">整数：int、int8/16/32/64</text>
+  <text x="72" y="229" font-size="16" fill="#0F172A">uint 系列、uintptr</text>
+  <text x="72" y="256" font-size="16" fill="#0F172A">int 的宽度随平台变化</text>
+  <text x="72" y="283" font-size="16" fill="#0F172A">涉及二进制协议或文件格式时要用定宽类型</text>
+  <text x="72" y="310" font-size="16" fill="#0F172A">浮点：float32、float64</text>
+  <text x="72" y="337" font-size="16" fill="#0F172A">金额计算不要用浮点，改用整数分或定点库</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">复数：complex64、complex128</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">布尔、字符串与字符</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">布尔：bool，不能与整数互转</text>
+  <text x="600" y="229" font-size="16" fill="#0F172A">字符串：string，不可变字节序列</text>
+  <text x="600" y="256" font-size="16" fill="#0F172A">通常存放 UTF-8</text>
+  <text x="600" y="283" font-size="16" fill="#0F172A">字符：byte 是 uint8 的别名</text>
+  <text x="600" y="310" font-size="16" fill="#0F172A">rune 是 int32 的别名</text>
+  <text x="600" y="337" font-size="16" fill="#0F172A">表示一个 Unicode 码点</text>
+
+  <rect x="48" y="448" width="496" height="260" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#059669" font-weight="700">零值：变量总有零值</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">数值：0</text>
+  <text x="72" y="552" font-size="16" fill="#0F172A">字符串：""</text>
+  <text x="72" y="580" font-size="16" fill="#0F172A">布尔：false</text>
+  <text x="72" y="608" font-size="16" fill="#0F172A">指针、切片、映射、通道、函数、接口：nil</text>
+  <text x="72" y="636" font-size="16" fill="#0F172A">不存在「未初始化」的变量</text>
+
+  <rect x="576" y="448" width="496" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="486" font-size="22" fill="#EA580C" font-weight="700">没有隐式类型转换</text>
+  <text x="600" y="524" font-size="16" fill="#0F172A">Go 没有隐式类型转换</text>
+  <text x="600" y="551" font-size="16" fill="#0F172A">int 与 int64 是不同类型，必须显式转换</text>
+  <text x="600" y="578" font-size="16" fill="#0F172A">转换可能截断，编译器不会阻止</text>
+  <text x="600" y="605" font-size="16" fill="#2563EB" font-weight="700">var i int = 300</text>
+  <text x="600" y="632" font-size="16" fill="#C2410C">b := byte(i)  // 截断，只保留低 8 位</text>
+  <text x="600" y="659" font-size="16" fill="#2563EB" font-weight="700">f := float64(i) / 7</text>
+
+  <rect x="48" y="732" width="1024" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="560" y="771" text-anchor="middle" font-size="18" fill="#2563EB" font-weight="700">Go 没有隐式类型转换；int 与 int64 必须显式转换，转换可能截断，编译器不会阻止</text>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" aria-label="字符串、字节与 UTF-8。len(s) 返回字节数，不是字符数；用 range 遍历字符串时每轮解码一个 UTF-8 码点，索引是字节偏移，值类型是 rune；需要按字符随机访问时先转 []rune，处理二进制或网络协议时用 []byte。示例 text := Go语言，len(text) 看字节数，utf8.RuneCountInString(text) 看字符数；for i, r := range text 配合 fmt.Printf 输出索引与字符；bs := []byte(text) 取字节，rs := []rune(text) 取字符。字符串拼接用 + 在少量场景可读，循环内应使用 strings.Builder 避免反复分配；string 与 []byte 互转都会复制，热点路径要留意。格式化输出常用 %v、%+v、%q 与 %#v，动词与参数类型不匹配时 go vet 会给出提示。常见坑：以为 len(中文) 是 2，实际是 6 个字节；用下标取中文字符，s[0] 得到的是字节，不是字符。">
+  <title>字符串、字节与 UTF-8：len、range、[]rune 与 []byte</title>
+  <desc>按原文「字符串、字节与 UTF-8」「常见坑」绘制。len(s) 返回字节数，不是字符数；用 range 遍历字符串时，每轮解码一个 UTF-8 码点，索引是字节偏移，值类型是 rune；需要按字符随机访问时先转 []rune，处理二进制或网络协议时用 []byte。示例 text := Go语言：len(text) 是字节数，utf8.RuneCountInString(text) 是字符数；for i, r := range text 配合 fmt.Printf 输出索引与字符；bs := []byte(text) 之后 bs[0]、bs[2] 取字节；rs := []rune(text) 之后 len(rs)、string(rs[2]) 按字符处理。字符串拼接用 + 在少量场景可读，循环内应使用 strings.Builder 避免反复分配；string 与 []byte 互转都会复制，热点路径要留意。格式化输出常用 %v 默认格式、%+v 带字段名、%q 带引号转义与 %#v Go 语法表示，调试结构体时尤其有用；动词与参数类型不匹配时 go vet 会给出提示。常见坑：以为 len(中文) 是 2，实际是 6 个字节；用下标取中文字符，s[0] 得到的是字节，不是字符。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="920" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">字符串、字节与 UTF-8</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：len(s) 返回字节数；range 按 UTF-8 码点解码，索引是字节偏移；[]rune 与 []byte 各有用途。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">len 与 range</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">len(s) 返回字节数，不是字符数</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">range 遍历字符串时</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">每轮解码一个 UTF-8 码点</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">索引是字节偏移，值类型是 rune</text>
+  <text x="72" y="318" font-size="16" fill="#0F172A">需要按字符随机访问时先转 []rune</text>
+  <text x="72" y="347" font-size="16" fill="#0F172A">处理二进制或网络协议时用 []byte</text>
+  <text x="72" y="376" font-size="16" fill="#059669" font-weight="700">len(s) 数的是字节，不是字符</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">示例：text := "Go语言"</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">text := "Go语言"</text>
+  <text x="600" y="228" font-size="16" fill="#2563EB">len(text)  // 字节数</text>
+  <text x="600" y="254" font-size="16" fill="#2563EB">utf8.RuneCountInString(text)  // 字符数</text>
+  <text x="600" y="280" font-size="16" fill="#0F172A">for i, r := range text</text>
+  <text x="600" y="306" font-size="16" fill="#0F172A">fmt.Printf("%d:%c ", i, r)</text>
+  <text x="600" y="332" font-size="16" fill="#0F172A">bs := []byte(text)  // bs[0]、bs[2] 是字节</text>
+  <text x="600" y="358" font-size="16" fill="#0F172A">rs := []rune(text)  // len(rs)、string(rs[2])</text>
+
+  <rect x="48" y="448" width="1024" height="230" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#EA580C" font-weight="700">字符串拼接与格式化</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">字符串拼接用 + 在少量场景可读，循环内应使用 strings.Builder</text>
+  <text x="72" y="551" font-size="16" fill="#0F172A">避免反复分配；string 与 []byte 互转都会复制，热点路径要留意</text>
+  <text x="72" y="578" font-size="16" fill="#0F172A">格式化输出常用 %v（默认格式）、%+v（带字段名）</text>
+  <text x="72" y="605" font-size="16" fill="#0F172A">%q（带引号转义）与 %#v（Go 语法表示），调试结构体时尤其有用</text>
+  <text x="72" y="632" font-size="16" fill="#C2410C" font-weight="700">动词与参数类型不匹配时，go vet 会给出提示</text>
+
+  <rect x="48" y="702" width="1024" height="190" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="740" font-size="22" fill="#EA580C" font-weight="700">常见坑：字节与字符</text>
+  <text x="72" y="778" font-size="16" fill="#C2410C">以为 len("中文") 是 2：实际是 6 个字节</text>
+  <text x="72" y="805" font-size="16" fill="#C2410C">用下标取中文字符：s[0] 得到的是字节，不是字符</text>
+  <text x="72" y="832" font-size="16" fill="#0F172A">需要按字符随机访问时先转 []rune</text>
+</svg>
