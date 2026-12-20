@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1062" width="1120" height="1062" role="img" aria-label="映射 map 的结构与操作：map[K]V 是哈希表，键必须可比较，切片、映射、函数不能作为键，包含这些字段的结构体也不能；零值是 nil，向 nil map 写入会 panic，读取则返回值类型的零值，声明后必须 make 或使用字面量初始化；原文示例 scores 以字面量初始化 alice 为 90，再写入 bob 为 85，comma-ok 对 carol 判断为不存在并打印 carol 不存在，delete 删除 alice 后 range 只剩 bob 85，len(scores) 为 1；comma-ok 区分键不存在与值为零值，range 遍历顺序随机，需要稳定顺序时把键取出来排序；并发读写 map 会直接触发运行时致命错误，必须加锁或使用 sync.Map。">
+  <title>映射 map：键必须可比较，nil map 写入会 panic</title>
+  <desc>按原文「映射」绘制。map[K]V 是哈希表，键必须可比较；切片、映射、函数不能作为键，包含这些字段的结构体也不能。零值是 nil，向 nil map 写入会 panic，读取则返回值类型的零值，因此声明后必须 make 或使用字面量初始化。comma-ok 用来区分键不存在与值为零值。range 遍历 map 的顺序是随机的，需要稳定顺序时把键取出来排序。并发读写 map 会直接触发运行时致命错误，必须加锁或使用 sync.Map（第 08 章）。原文示例：scores := map[string]int 字面量中 alice 为 90，scores["bob"] = 85；对 carol 的 comma-ok 判断为不存在，打印 carol 不存在；delete(scores, "alice") 后 range 只剩 bob 85，len(scores) 为 1、打印 1。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1062" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">映射 map：键必须可比较，nil map 写入会 panic</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：map[K]V 是哈希表；零值是 nil；comma-ok 区分「键不存在」与「值为零值」；range 顺序随机。</text>
+
+  <rect x="48" y="124" width="496" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">map[K]V 的结构与键规则</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">map[K]V 是哈希表</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">键必须可比较</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">切片、映射、函数不能作为键</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">包含这些字段的结构体也不能</text>
+  <text x="72" y="318" font-size="16" fill="#0F172A">原文示例的键类型是 string</text>
+
+  <rect x="576" y="124" width="496" height="290" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">零值与初始化</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">零值是 nil</text>
+  <text x="600" y="231" font-size="16" fill="#0F172A">向 nil map 写入会 panic</text>
+  <text x="600" y="260" font-size="16" fill="#0F172A">读取则返回值类型的零值</text>
+  <text x="600" y="289" font-size="16" fill="#0F172A">因此声明后必须 make</text>
+  <text x="600" y="318" font-size="16" fill="#0F172A">或使用字面量初始化</text>
+
+  <rect x="48" y="438" width="496" height="290" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="478" font-size="22" fill="#2563EB" font-weight="700">原文示例</text>
+  <text x="72" y="516" font-size="16" fill="#0F172A">scores := map[string]int{"alice": 90}</text>
+  <text x="72" y="546" font-size="16" fill="#0F172A">scores["bob"] = 85</text>
+  <text x="72" y="576" font-size="16" fill="#0F172A">if v, ok := scores["carol"]; ok {</text>
+  <text x="72" y="606" font-size="16" fill="#0F172A">} else { fmt.Println("carol 不存在") }</text>
+  <text x="72" y="636" font-size="16" fill="#0F172A">delete(scores, "alice")</text>
+  <text x="72" y="666" font-size="16" fill="#0F172A">for name, score := range scores { ... }</text>
+  <text x="72" y="696" font-size="16" fill="#0F172A">fmt.Println(len(scores))</text>
+
+  <rect x="576" y="438" width="496" height="290" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="478" font-size="22" fill="#059669" font-weight="700">comma-ok 与遍历</text>
+  <text x="600" y="516" font-size="16" fill="#0F172A">comma-ok 用来区分「键不存在」</text>
+  <text x="600" y="545" font-size="16" fill="#0F172A">与「值为零值」</text>
+  <text x="600" y="574" font-size="16" fill="#0F172A">range 遍历 map 的顺序是随机的</text>
+  <text x="600" y="603" font-size="16" fill="#0F172A">需要稳定顺序时把键取出来排序</text>
+  <text x="600" y="632" font-size="16" fill="#0F172A">delete(scores, "alice") 删除</text>
+  <text x="600" y="661" font-size="16" fill="#0F172A">原文示例对 carol 打印 carol 不存在</text>
+  <text x="600" y="690" font-size="16" fill="#0F172A">len(scores) 为 1，打印 1</text>
+
+  <rect x="48" y="752" width="1024" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="792" font-size="22" fill="#EA580C" font-weight="700">并发读写 map</text>
+  <text x="72" y="830" font-size="16" fill="#0F172A">并发读写 map 会直接触发运行时致命错误</text>
+  <text x="72" y="862" font-size="16" fill="#0F172A">必须加锁或使用 sync.Map（第 08 章）</text>
+  <rect x="796" y="786" width="252" height="60" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="922" y="824" text-anchor="middle" font-size="18" fill="#C2410C" font-weight="700">运行时致命错误</text>
+
+  <rect x="48" y="976" width="1024" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="560" y="1015" text-anchor="middle" font-size="18" fill="#2563EB" font-weight="700">键必须可比较；nil map 写入 panic；comma-ok 区分零值；range 顺序随机；并发读写致命错误</text>
+</svg>
+

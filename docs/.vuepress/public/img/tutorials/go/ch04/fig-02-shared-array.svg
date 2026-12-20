@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1014" width="1120" height="1014" role="img" aria-label="共享底层数组的陷阱：a := make([]int, 2, 4) 的长度是 2、容量是 4；b := append(a, 3) 与 c := append(a, 4) 两次 append 都没有扩容，b 与 c 写的是同一块内存的第三个位置，最终 b 也会看到 c 写入的 4；fmt.Println(a, b, c) 输出 [0 0] [0 0 4] [0 0 4]；需要独立结果时先复制或用 append([]int(nil), a...)；从一个大切片截取很小的一段，只要这段仍被引用，整个底层数组都不会被回收。">
+  <title>共享底层数组的陷阱：两次 append 写到同一块内存</title>
+  <desc>按原文「共享底层数组的陷阱」绘制。原文示例先写 a := make([]int, 2, 4)，a 的长度是 2、容量是 4，然后 b := append(a, 3) 与 c := append(a, 4)。两次 append 都没有扩容，b 与 c 写的是同一块内存的第三个位置，最终 b 也会看到 c 写入的 4，fmt.Println(a, b, c) 输出 [0 0] [0 0 4] [0 0 4]。需要独立结果时，先复制或用 append([]int(nil), a...)。另一个隐蔽问题是内存滞留：从一个大切片截取很小的一段，只要这段仍被引用，整个底层数组都不会被回收；长期存活的缓存应把需要的元素复制到新切片，而不是保留大数组的窗口。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1014" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">共享底层数组的陷阱：两次 append 写到同一块内存</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：a 的长度是 2、容量是 4；两次 append 都没有扩容；b 与 c 写的是同一块内存的第三个位置。</text>
+
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">原文示例</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">a := make([]int, 2, 4)</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">b := append(a, 3)</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">c := append(a, 4)</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">fmt.Println(a, b, c)</text>
+  <text x="72" y="322" font-size="16" fill="#2563EB" font-weight="700">a 的长度是 2、容量是 4</text>
+  <text x="72" y="351" font-size="16" fill="#0F172A">两次 append 都没有扩容</text>
+  <text x="72" y="380" font-size="16" fill="#0F172A">b 与 c 写的是同一块内存的第三个位置</text>
+
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">同一块底层数组（容量 4）</text>
+  <text x="600" y="196" font-size="16" fill="#475569">第三个位置被两次写入：先 3，后 4</text>
+  <rect x="600" y="212" width="76" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="638" y="254" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">0</text>
+  <rect x="682" y="212" width="76" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="720" y="254" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">0</text>
+  <rect x="764" y="212" width="76" height="64" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+  <text x="802" y="254" text-anchor="middle" font-size="22" fill="#C2410C" font-weight="700">4</text>
+  <rect x="846" y="212" width="76" height="64" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="884" y="254" text-anchor="middle" font-size="22" fill="#475569" font-weight="700">—</text>
+  <text x="802" y="300" text-anchor="middle" font-size="16" fill="#C2410C" font-weight="700">第 3 格</text>
+  <text x="600" y="332" font-size="16" fill="#0F172A">a（长度 2）只看前两格 → [0 0]</text>
+  <text x="600" y="360" font-size="16" fill="#0F172A">b、c（长度 3）看前三格 → 都看到 4</text>
+  <text x="600" y="390" font-size="16" fill="#059669" font-weight="700">最终 b 也会看到 c 写入的 4</text>
+
+  <rect x="48" y="448" width="496" height="240" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" fill="#2563EB" font-weight="700">原文示例输出</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">fmt.Println(a, b, c)</text>
+  <text x="72" y="562" font-size="22" fill="#059669" font-weight="700">[0 0] [0 0 4] [0 0 4]</text>
+  <text x="72" y="598" font-size="16" fill="#0F172A">a 仍是 [0 0]：长度 2 看不到第三格</text>
+  <text x="72" y="628" font-size="16" fill="#0F172A">b 也会看到 c 写入的 4</text>
+
+  <rect x="576" y="448" width="496" height="240" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="486" font-size="22" fill="#059669" font-weight="700">需要独立结果时</text>
+  <text x="600" y="524" font-size="16" fill="#0F172A">先复制，或用</text>
+  <text x="600" y="560" font-size="16" fill="#0F172A">append([]int(nil), a...)</text>
+  <text x="600" y="600" font-size="16" fill="#059669" font-weight="700">不复用 a 的底层数组</text>
+  <text x="600" y="630" font-size="16" fill="#0F172A">两次 append 都没有扩容时会互相覆盖</text>
+
+  <rect x="48" y="712" width="1024" height="190" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="750" font-size="22" fill="#EA580C" font-weight="700">内存滞留</text>
+  <text x="72" y="788" font-size="16" fill="#0F172A">从一个大切片截取很小的一段，只要这段仍被引用，整个底层数组都不会被回收。</text>
+  <text x="72" y="818" font-size="16" fill="#0F172A">长期存活的缓存应把需要的元素复制到新切片，而不是保留大数组的窗口。</text>
+  <rect x="72" y="840" width="560" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="120" y="840" width="80" height="36" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+  <text x="660" y="864" font-size="16" fill="#C2410C" font-weight="700">小切片仍被引用 → 整个底层数组不会回收</text>
+
+  <rect x="48" y="926" width="1024" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="560" y="965" text-anchor="middle" font-size="18" fill="#2563EB" font-weight="700">两次 append 都没有扩容；b 与 c 写同一块内存的第三个位置，最终 b 也会看到 4</text>
+</svg>
+

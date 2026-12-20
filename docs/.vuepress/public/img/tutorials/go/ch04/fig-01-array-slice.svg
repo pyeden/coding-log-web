@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1090" width="1120" height="1090" role="img" aria-label="数组与切片：数组 [N]T 长度是类型的一部分，赋值与传参都会复制整个数组；切片 []T 是描述符，由指向底层数组的指针、长度 len 与容量 cap 组成，赋值只复制描述符、底层数据仍共享；append 容量足够时复用底层数组，否则分配新数组并复制，返回值必须接收；copy 只复制 min(len(dst), len(src)) 个元素并返回实际复制的数量。">
+  <title>数组与切片：数组复制、切片描述符与 len/cap</title>
+  <desc>按原文「数组与切片」「切片操作速查」绘制。数组 [N]T 长度是类型的一部分，赋值与传参都会复制整个数组；切片 []T 是一个描述符：指向底层数组的指针、长度 len 与容量 cap，赋值只复制描述符，底层数据仍共享。实际开发几乎总用切片，数组多用于固定长度的底层缓冲或作为 map 的键。切片可以用 make([]T, len, cap) 创建，容量省略时等于长度；append 在容量足够时复用底层数组，否则分配新数组并复制，因此返回值必须接收，不能假设原切片一定被修改；扩容策略由运行时决定，具体倍数不属于语言规范，不要依赖；能预估容量时用 make([]T, 0, n) 一次性分配。copy 只复制 min(len(dst), len(src)) 个元素，返回值是实际复制的数量。原文示例中 arr := [3]int{1, 2, 3}、slice := []int{1, 2, 3}，slice = append(slice, 4) 后 len 为 4；sub := slice[1:3] 后 sub[0] = 99 使 slice 变成 [1 99 3 4]；n := copy(dst, slice) 返回 4。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1090" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">数组与切片：数组复制、切片描述符与 len/cap</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：数组长度是类型的一部分；切片是描述符；append 容量足够时复用底层数组；copy 返回实际复制数量。</text>
+
+  <rect x="48" y="124" width="496" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">数组 [N]T</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">长度是类型的一部分</text>
+  <text x="72" y="231" font-size="16" fill="#0F172A">赋值与传参都会复制整个数组</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">实际开发几乎总用切片</text>
+  <text x="72" y="289" font-size="16" fill="#0F172A">数组多用于固定长度的底层缓冲</text>
+  <text x="72" y="318" font-size="16" fill="#0F172A">或作为 map 的键</text>
+
+  <rect x="576" y="124" width="496" height="290" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">切片 []T 是描述符</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">指向底层数组的指针、长度 len 与容量 cap</text>
+  <text x="600" y="231" font-size="16" fill="#0F172A">赋值只复制描述符，底层数据仍共享</text>
+  <text x="600" y="260" font-size="16" fill="#0F172A">make([]T, len, cap) 创建，容量省略时等于长度</text>
+  <text x="600" y="289" font-size="16" fill="#0F172A">s[low:high] 左闭右开</text>
+  <text x="600" y="318" font-size="16" fill="#0F172A">容量从 low 到原容量末尾</text>
+
+  <rect x="48" y="438" width="1024" height="236" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="478" font-size="22" fill="#2563EB" font-weight="700">切片描述符与底层数组（共享）</text>
+  <rect x="84" y="496" width="360" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="104" y="524" font-size="16" fill="#2563EB" font-weight="700">切片描述符</text>
+  <text x="104" y="554" font-size="16" fill="#0F172A">指针 → 底层数组</text>
+  <text x="104" y="584" font-size="16" fill="#0F172A">len 当前长度</text>
+  <text x="104" y="614" font-size="16" fill="#0F172A">cap 容量</text>
+  <line x1="456" y1="566" x2="536" y2="566" stroke="#2563EB" stroke-width="3"/>
+  <polygon points="536,556 554,566 536,576" fill="#2563EB"/>
+  <text x="464" y="548" font-size="16" fill="#2563EB" font-weight="700">共享</text>
+  <text x="576" y="524" font-size="16" fill="#475569">底层数组（赋值只复制描述符，底层数据仍共享）</text>
+  <rect x="576" y="542" width="84" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="618" y="584" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">1</text>
+  <rect x="660" y="542" width="84" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="702" y="584" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">2</text>
+  <rect x="744" y="542" width="84" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="786" y="584" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">3</text>
+  <rect x="828" y="542" width="84" height="64" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="870" y="584" text-anchor="middle" font-size="22" fill="#0F172A" font-weight="700">4</text>
+  <text x="576" y="642" font-size="16" fill="#0F172A">示例 slice 的 len 为 4；修改 sub[0] 会影响 slice</text>
+
+  <rect x="48" y="698" width="496" height="280" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="738" font-size="22" fill="#059669" font-weight="700">原文示例：数组与切片</text>
+  <text x="72" y="774" font-size="16" fill="#0F172A">arr := [3]int{1, 2, 3}</text>
+  <text x="72" y="804" font-size="16" fill="#0F172A">slice := []int{1, 2, 3}</text>
+  <text x="72" y="834" font-size="16" fill="#0F172A">slice = append(slice, 4)</text>
+  <text x="72" y="864" font-size="16" fill="#0F172A">sub := slice[1:3]; sub[0] = 99</text>
+  <text x="72" y="894" font-size="16" fill="#0F172A">dst := make([]int, len(slice))</text>
+  <text x="72" y="924" font-size="16" fill="#0F172A">n := copy(dst, slice)</text>
+  <text x="72" y="958" font-size="16" fill="#059669" font-weight="700">arr → [1 2 3] len 3；slice → [1 99 3 4]</text>
+
+  <rect x="576" y="698" width="496" height="280" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="738" font-size="22" fill="#EA580C" font-weight="700">append 与 copy</text>
+  <text x="600" y="772" font-size="16" fill="#0F172A">append 容量足够：复用底层数组</text>
+  <text x="600" y="799" font-size="16" fill="#0F172A">否则：分配新数组并复制</text>
+  <text x="600" y="826" font-size="16" fill="#0F172A">append 的返回值必须接收</text>
+  <text x="600" y="853" font-size="16" fill="#0F172A">不能假设原切片一定被修改</text>
+  <text x="600" y="880" font-size="16" fill="#0F172A">copy 只复制 min(len(dst), len(src)) 个元素</text>
+  <text x="600" y="907" font-size="16" fill="#0F172A">返回值是实际复制的数量</text>
+  <text x="600" y="934" font-size="16" fill="#0F172A">扩容倍数由运行时决定，不要依赖</text>
+  <text x="600" y="961" font-size="16" fill="#0F172A">预估容量：make([]T, 0, n)</text>
+
+  <rect x="48" y="1002" width="1024" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="560" y="1041" text-anchor="middle" font-size="18" fill="#2563EB" font-weight="700">数组复制整个数组；切片赋值只复制描述符、底层数据共享；append 返回值必须接收；copy 返回实际复制的数量</text>
+</svg>
+
