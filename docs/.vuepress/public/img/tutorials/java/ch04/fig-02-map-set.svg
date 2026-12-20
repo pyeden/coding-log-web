@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="Map / Set 实现与行为要点：HashMap 的数组加链表加红黑树结构、容量与负载因子、fail-fast 与 Map 高频方法。">
+  <title>Map / Set 实现与行为要点：HashMap 结构与 fail-fast</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。HashMap 的内部是数组 + 链表 + 红黑树：哈希冲突时同桶元素挂成链表，链表长度超过阈值（8）且容量不小于 64 时转为红黑树，退化为 O(log n)。容量与负载因子（load factor，默认 0.75）会影响性能：HashMap 默认 16，扩容翻倍并重哈希；预知元素规模时用 new HashMap&lt;&gt;(expected / 0.75f + 1) 可减少扩容。HashSet/HashMap 的查找、插入均摊 O(1)，代价是元素无序且依赖 hashCode 质量；需要排序时用 TreeMap/TreeSet，操作 O(log n)。可变对象作 HashMap 的键，键被修改后哈希值变化，原条目再也找不到。遍历时修改集合会触发 ConcurrentModificationException（fail-fast）：要么用 Iterator.remove()，要么用 removeIf，要么改用 ConcurrentHashMap；for-each 只是迭代器的语法糖，编译器会展开成 iterator()、hasNext()、next() 三步，自定义容器实现 Iterable 即可被增强 for 与 Stream 使用。Map 的高频方法 merge、computeIfAbsent、getOrDefault 能省掉大量 if (map.get(k) == null) 分支；Map.of 最多支持 10 组键值对，超出要用 Map.ofEntries，它返回不可变实例，任何修改都会抛异常，适合当常量表。并发读写时不要用 Collections.synchronizedMap 包一层就混用复合操作，先检查再写入依然需要外部加锁，直接用 ConcurrentHashMap 的 putIfAbsent、computeIfAbsent 更安全。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+<text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">Map / Set 实现与行为要点：HashMap 结构与 fail-fast</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文：HashMap 内部是数组 + 链表 + 红黑树；HashSet / HashMap 查找、插入均摊 O(1)，代价是无序且依赖 hashCode 质量。</text>
+<rect x="882" y="74" width="12" height="12" rx="2" fill="#2563EB"/><text x="900" y="86" font-size="16" fill="#475569">结构</text>
+<rect x="962" y="74" width="12" height="12" rx="2" fill="#059669"/><text x="980" y="86" font-size="16" fill="#475569">性能</text>
+<rect x="1042" y="74" width="12" height="12" rx="2" fill="#EA580C"/><text x="1060" y="86" font-size="16" fill="#475569">风险</text>
+<rect x="48" y="116" width="496" height="392" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+<text x="72" y="154" font-size="22" font-weight="700" fill="#1D4ED8">HashMap 内部：数组 + 链表 + 红黑树</text>
+<rect x="72" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="102" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">0</text>
+<rect x="144" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="174" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">1</text>
+<rect x="216" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="246" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">2</text>
+<rect x="288" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="318" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">3</text>
+<rect x="360" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="390" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">4</text>
+<rect x="432" y="176" width="60" height="48" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="462" y="206" font-size="16" font-weight="700" fill="#1E40AF" text-anchor="middle">5</text>
+<line x1="246" y1="224" x2="246" y2="246" stroke="#475569" stroke-width="2"/>
+<rect x="72" y="250" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="132" y="278" font-size="16" fill="#1E40AF" text-anchor="middle">节点</text>
+<rect x="216" y="250" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="276" y="278" font-size="16" fill="#1E40AF" text-anchor="middle">节点</text>
+<rect x="360" y="250" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="420" y="278" font-size="16" fill="#1E40AF" text-anchor="middle">节点</text>
+<line x1="192" y1="272" x2="214" y2="272" stroke="#475569" stroke-width="2"/><polygon points="208,264 208,280 218,272" fill="#475569"/>
+<line x1="336" y1="272" x2="358" y2="272" stroke="#475569" stroke-width="2"/><polygon points="352,264 352,280 362,272" fill="#475569"/>
+<text x="72" y="328" font-size="16" fill="#475569">哈希冲突 → 同桶元素挂成链表</text>
+<text x="72" y="362" font-size="16" fill="#475569">链表长度超过 8 且容量不小于 64</text>
+<text x="72" y="392" font-size="16" fill="#1D4ED8">→ 转为红黑树，退化为 O(log n)</text>
+<text x="72" y="426" font-size="16" fill="#475569">数组 + 链表 + 红黑树，冲突在桶内解决</text>
+<rect x="576" y="116" width="496" height="392" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+<text x="600" y="154" font-size="22" font-weight="700" fill="#047857">容量、负载因子与性能</text>
+<text x="600" y="196" font-size="16" fill="#475569">HashMap 默认 16</text>
+<text x="600" y="228" font-size="16" fill="#475569">负载因子（load factor）默认 0.75</text>
+<text x="600" y="260" font-size="16" fill="#1D4ED8">预知规模：new HashMap&lt;&gt;(expected / 0.75f + 1)</text>
+<text x="600" y="292" font-size="16" fill="#475569">可减少扩容；扩容时容量翻倍并重哈希</text>
+<text x="600" y="324" font-size="16" fill="#059669">查找、插入均摊 O(1)</text>
+<text x="600" y="354" font-size="16" fill="#475569">代价：元素无序，且依赖 hashCode 质量</text>
+<text x="600" y="384" font-size="16" fill="#475569">需要排序：TreeMap / TreeSet，O(log n)</text>
+<text x="600" y="420" font-size="16" fill="#C2410C">可变对象作键：键被修改后哈希值变化，</text>
+<text x="600" y="448" font-size="16" fill="#C2410C">原条目再也找不到</text>
+<rect x="48" y="528" width="496" height="332" rx="16" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+<text x="72" y="566" font-size="22" font-weight="700" fill="#C2410C">遍历时修改 → fail-fast</text>
+<text x="72" y="602" font-size="16" fill="#475569">遍历时修改集合会触发</text>
+<text x="72" y="632" font-size="16" fill="#475569">ConcurrentModificationException</text>
+<text x="72" y="668" font-size="16" fill="#475569">对策 1：Iterator.remove()</text>
+<text x="72" y="698" font-size="16" fill="#475569">对策 2：removeIf</text>
+<text x="72" y="728" font-size="16" fill="#475569">对策 3：改用 ConcurrentHashMap</text>
+<text x="72" y="764" font-size="16" fill="#475569">for-each 只是迭代器的语法糖：</text>
+<text x="72" y="794" font-size="16" fill="#475569">iterator() → hasNext() → next() 三步</text>
+<text x="72" y="826" font-size="16" fill="#475569">自定义容器实现 Iterable 即可用于增强 for 与 Stream</text>
+<rect x="576" y="528" width="496" height="332" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="600" y="566" font-size="22" font-weight="700" fill="#0F172A">Map 高频方法与不可变实例</text>
+<text x="600" y="602" font-size="16" fill="#475569">merge、computeIfAbsent、getOrDefault</text>
+<text x="600" y="632" font-size="16" fill="#475569">省掉大量 if (map.get(k) == null) 分支</text>
+<text x="600" y="664" font-size="16" fill="#475569">Map.of 最多支持 10 组键值对；</text>
+<text x="600" y="694" font-size="16" fill="#475569">超出要用 Map.ofEntries</text>
+<text x="600" y="724" font-size="16" fill="#475569">返回不可变实例，任何修改都会抛异常</text>
+<text x="600" y="754" font-size="16" fill="#475569">适合当常量表</text>
+<text x="600" y="786" font-size="16" fill="#475569">不要 Collections.synchronizedMap 混用复合操作</text>
+<text x="600" y="814" font-size="16" fill="#475569">并发优先 ConcurrentHashMap：</text>
+<text x="600" y="842" font-size="16" fill="#475569">putIfAbsent、computeIfAbsent</text>
+</svg>

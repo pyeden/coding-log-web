@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 990" width="1120" height="990" role="img" aria-label="泛型、类型擦除与通配符：编译期类型安全与运行期类型擦除、三条擦除限制、PECS 通配符、for-each 与 Comparator 契约。">
+  <title>泛型、类型擦除与通配符：编译期安全，运行期消失</title>
+  <desc>按原文「核心概念」「代码示例」绘制。泛型（generics）在编译期提供类型安全，运行期被类型擦除（type erasure）：List&lt;String&gt; 与 List&lt;Integer&gt; 在运行时是同一个类，因此不能 new T[]、不能对泛型做 instanceof、静态成员不能使用类的类型参数；擦除的补偿是编译器在取值处插入强制转换；泛型方法 static &lt;E&gt; List&lt;E&gt; single(E element) 的类型参数只存在于编译期，names.getClass() == nums.getClass() 为 true。通配符遵循 PECS 原则：Producer extends，Consumer super；只读取用 ? extends T（如 Collection&lt;? extends Number&gt; 可接收 List&lt;Integer&gt;），只写入用 ? super T（如 List&lt;? super Integer&gt; target），既读又写就用确定的 T。带边界的泛型类 Box&lt;T extends Comparable&lt;T&gt;&gt; 要求 T 可比较。for-each 只是迭代器的语法糖，编译器会展开成 iterator()、hasNext()、next() 三步，因此自定义容器只要实现 Iterable，就能被增强 for 与 Stream 直接使用。比较器（Comparator）的契约：compare 必须满足自反、反对称与传递性，否则 TimSort 会抛 IllegalArgumentException: Comparison method violates its general contract!；用 Comparator.comparing(...).thenComparing(...) 组合，比手写 if 链更不容易出错。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="990" fill="#FFFFFF"/>
+<text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">泛型、类型擦除与通配符：编译期安全，运行期消失</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文：泛型（generics）在编译期提供类型安全，运行期被类型擦除；通配符遵循 PECS：Producer extends，Consumer super。</text>
+<rect x="868" y="74" width="12" height="12" rx="2" fill="#2563EB"/><text x="886" y="86" font-size="16" fill="#475569">编译期</text>
+<rect x="958" y="74" width="12" height="12" rx="2" fill="#EA580C"/><text x="976" y="86" font-size="16" fill="#475569">限制</text>
+<rect x="1028" y="74" width="12" height="12" rx="2" fill="#059669"/><text x="1046" y="86" font-size="16" fill="#475569">读写</text>
+<rect x="48" y="116" width="496" height="300" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+<text x="72" y="154" font-size="22" font-weight="700" fill="#1D4ED8">编译期 → 运行期：类型擦除</text>
+<text x="72" y="190" font-size="16" fill="#475569">List&lt;String&gt; 与 List&lt;Integer&gt;</text>
+<text x="72" y="220" font-size="16" fill="#475569">在运行时是同一个类</text>
+<text x="72" y="254" font-size="16" fill="#475569">擦除的补偿：编译器在取值处插入强制转换</text>
+<rect x="72" y="274" width="448" height="104" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="88" y="304" font-size="16" fill="#1E40AF">static &lt;E&gt; List&lt;E&gt; single(E element)</text>
+<text x="88" y="332" font-size="16" fill="#1E40AF">List&lt;String&gt; names = single(&quot;java&quot;);</text>
+<text x="88" y="360" font-size="16" fill="#1E40AF">names.getClass() == nums.getClass()  // true</text>
+<rect x="576" y="116" width="496" height="300" rx="16" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+<text x="600" y="154" font-size="22" font-weight="700" fill="#C2410C">擦除带来的限制</text>
+<text x="600" y="196" font-size="16" fill="#475569">1. 不能 new T[]</text>
+<text x="600" y="230" font-size="16" fill="#475569">2. 不能对泛型做 instanceof</text>
+<text x="600" y="264" font-size="16" fill="#475569">3. 静态成员不能使用类的类型参数</text>
+<text x="600" y="300" font-size="16" fill="#475569">泛型方法：类型参数只存在于编译期</text>
+<text x="600" y="334" font-size="16" fill="#1D4ED8">class Box&lt;T extends Comparable&lt;T&gt;&gt;</text>
+<text x="600" y="364" font-size="16" fill="#475569">带边界的泛型类，T 必须可比较（Comparable）</text>
+<rect x="48" y="436" width="1024" height="290" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+<text x="72" y="474" font-size="22" font-weight="700" fill="#047857">通配符与 PECS：Producer extends，Consumer super</text>
+<rect x="72" y="492" width="304" height="120" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="88" y="524" font-size="16" font-weight="700" fill="#1D4ED8">? extends T（只读）</text>
+<text x="88" y="554" font-size="16" fill="#475569">Producer extends</text>
+<text x="88" y="581" font-size="16" fill="#475569">可接收 List&lt;Integer&gt;</text>
+<text x="88" y="608" font-size="16" fill="#475569">传给 Collection&lt;Number&gt;</text>
+<rect x="392" y="492" width="304" height="120" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="408" y="524" font-size="16" font-weight="700" fill="#1D4ED8">? super T（只写）</text>
+<text x="408" y="554" font-size="16" fill="#475569">Consumer super</text>
+<text x="408" y="581" font-size="16" fill="#475569">List&lt;? super Integer&gt; target</text>
+<text x="408" y="608" font-size="16" fill="#475569">target.add(i) 写入</text>
+<rect x="712" y="492" width="304" height="120" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="728" y="524" font-size="16" font-weight="700" fill="#047857">确定的 T（既读又写）</text>
+<text x="728" y="554" font-size="16" fill="#475569">既读又写就用确定的 T</text>
+<text x="728" y="581" font-size="16" fill="#475569">只读取用 ? extends T</text>
+<text x="728" y="608" font-size="16" fill="#475569">只写入用 ? super T</text>
+<text x="72" y="650" font-size="16" fill="#1D4ED8">static double sum(Collection&lt;? extends Number&gt; numbers)</text>
+<text x="72" y="678" font-size="16" fill="#1D4ED8">static void fill(List&lt;? super Integer&gt; target, int n)</text>
+<text x="72" y="706" font-size="16" fill="#C2410C">PECS：只读取用 ? extends T，只写入用 ? super T，既读又写就用确定的 T</text>
+<rect x="48" y="746" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="784" font-size="22" font-weight="700" fill="#0F172A">for-each、Iterable 与 Comparator 契约</text>
+<text x="72" y="816" font-size="16" fill="#475569">for-each 只是迭代器的语法糖，编译器展开成 iterator()、hasNext()、next() 三步；</text>
+<text x="72" y="844" font-size="16" fill="#475569">自定义容器只要实现 Iterable，就能被增强 for 与 Stream 直接使用。</text>
+<text x="72" y="876" font-size="16" fill="#475569">Comparator 契约：compare 必须满足自反、反对称与传递性，否则 TimSort 会抛</text>
+<text x="72" y="904" font-size="16" fill="#C2410C">IllegalArgumentException: Comparison method violates its general contract!</text>
+<text x="72" y="932" font-size="16" fill="#475569">组合优于手写 if 链：Comparator.comparing(...).thenComparing(...)</text>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" aria-label="集合框架层级与选型：Collection 与 Map 两条线，以及 ArrayList、LinkedList、HashMap、TreeMap 的复杂度与容量选型。">
+  <title>集合框架层级与选型：Collection 与 Map 两条线</title>
+  <desc>按原文「本章目标」「核心概念」「常见坑」绘制。Java 集合框架（Collections Framework）分两条线：Collection（单个元素的容器）与 Map（键值对）。Collection 下三大接口：List（有序、可重复）、Set（不可重复）、Queue/Deque（队列与双端队列）。Map 侧包含 HashMap（查找、插入均摊 O(1)，无序且依赖 hashCode 质量）、TreeMap（需要排序时用，操作 O(log n)）、ConcurrentHashMap（遍历时修改的第三种对策）、Map.of / Map.ofEntries（最多 10 组键值对，返回不可变实例）。选型从复杂度出发：ArrayList 随机访问 O(1)、尾部追加均摊 O(1)、中间插入 O(n)、默认容量 10、扩容 1.5 倍；LinkedList 头尾操作 O(1) 但随机访问 O(n)，实践中很少是最优选择，ArrayDeque 更适合当队列；HashMap/HashSet 均摊 O(1)，代价是元素无序且依赖 hashCode 质量，默认 16、扩容翻倍并重哈希；需要排序时用 TreeMap/TreeSet，操作 O(log n)。常见坑：在 for 循环里 list.contains 是 O(n)，嵌套后变 O(n²)，应换 HashSet；滥用 LinkedList，除频繁头插外绝大多数场景 ArrayList 更快（缓存友好）。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="920" fill="#FFFFFF"/>
+<text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">集合框架层级与选型：Collection 与 Map 两条线</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文：Java 集合框架分两条线——Collection（单个元素的容器）与 Map（键值对）。</text>
+<rect x="848" y="74" width="12" height="12" rx="2" fill="#2563EB"/><text x="866" y="86" font-size="16" fill="#475569">主结构</text>
+<rect x="934" y="74" width="12" height="12" rx="2" fill="#059669"/><text x="952" y="86" font-size="16" fill="#475569">实现</text>
+<rect x="1002" y="74" width="12" height="12" rx="2" fill="#EA580C"/><text x="1020" y="86" font-size="16" fill="#475569">风险</text>
+<rect x="300" y="116" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="560" y="148" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle">Java 集合框架（Collections Framework）</text>
+<path d="M560,168 V186 M296,186 H824 M296,186 V206 M824,186 V206" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="288,198 304,198 296,208" fill="#475569"/>
+<polygon points="816,198 832,198 824,208" fill="#475569"/>
+<rect x="48" y="208" width="496" height="360" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+<text x="72" y="246" font-size="22" font-weight="700" fill="#1D4ED8">Collection（单个元素的容器）</text>
+<rect x="72" y="262" width="448" height="88" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="92" y="298" font-size="16" font-weight="700" fill="#1E40AF">List（有序、可重复）</text>
+<text x="92" y="326" font-size="16" fill="#475569">ArrayList / LinkedList 是常见实现</text>
+<rect x="72" y="358" width="448" height="88" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="92" y="394" font-size="16" font-weight="700" fill="#1E40AF">Set（不可重复）</text>
+<text x="92" y="422" font-size="16" fill="#475569">HashSet 均摊 O(1)；排序用 TreeSet</text>
+<rect x="72" y="454" width="448" height="88" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="92" y="490" font-size="16" font-weight="700" fill="#1E40AF">Queue / Deque（队列与双端队列）</text>
+<text x="92" y="518" font-size="16" fill="#475569">ArrayDeque 更适合当队列</text>
+<rect x="576" y="208" width="496" height="360" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+<text x="600" y="246" font-size="22" font-weight="700" fill="#047857">Map（键值对）</text>
+<rect x="600" y="262" width="448" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="620" y="290" font-size="16" font-weight="700" fill="#047857">HashMap</text>
+<text x="620" y="314" font-size="16" fill="#475569">均摊 O(1)；无序、依赖 hashCode 质量</text>
+<rect x="600" y="336" width="448" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="620" y="364" font-size="16" font-weight="700" fill="#047857">TreeMap</text>
+<text x="620" y="388" font-size="16" fill="#475569">需要排序时用，操作 O(log n)</text>
+<rect x="600" y="410" width="448" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="620" y="438" font-size="16" font-weight="700" fill="#047857">ConcurrentHashMap</text>
+<text x="620" y="462" font-size="16" fill="#475569">并发读写；遍历修改的第三种对策</text>
+<rect x="600" y="484" width="448" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="620" y="512" font-size="16" font-weight="700" fill="#047857">Map.of / Map.ofEntries</text>
+<text x="620" y="536" font-size="16" fill="#475569">最多 10 组键值对；返回不可变实例</text>
+<rect x="48" y="584" width="1024" height="300" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="624" font-size="22" font-weight="700" fill="#0F172A">选型从复杂度出发（避免把 O(n) 操作写进循环）</text>
+<rect x="72" y="644" width="240" height="196" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="88" y="674" font-size="16" font-weight="700" fill="#2563EB">ArrayList</text>
+<text x="88" y="708" font-size="16" fill="#475569">随机访问 O(1)</text>
+<text x="88" y="738" font-size="16" fill="#475569">尾部追加均摊 O(1)</text>
+<text x="88" y="768" font-size="16" fill="#475569">中间插入 O(n)</text>
+<text x="88" y="798" font-size="16" fill="#475569">默认容量 10</text>
+<text x="88" y="828" font-size="16" fill="#475569">扩容 1.5 倍</text>
+<rect x="328" y="644" width="240" height="196" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="344" y="674" font-size="16" font-weight="700" fill="#EA580C">LinkedList</text>
+<text x="344" y="708" font-size="16" fill="#475569">头尾操作 O(1)</text>
+<text x="344" y="738" font-size="16" fill="#475569">随机访问 O(n)</text>
+<text x="344" y="768" font-size="16" fill="#475569">很少是最优选择</text>
+<text x="344" y="798" font-size="16" fill="#475569">ArrayDeque 更适合</text>
+<text x="344" y="828" font-size="16" fill="#475569">当队列</text>
+<rect x="584" y="644" width="240" height="196" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+<text x="600" y="674" font-size="16" font-weight="700" fill="#059669">HashMap / HashSet</text>
+<text x="600" y="708" font-size="16" fill="#475569">查找、插入均摊 O(1)</text>
+<text x="600" y="738" font-size="16" fill="#475569">元素无序</text>
+<text x="600" y="768" font-size="16" fill="#475569">依赖 hashCode 质量</text>
+<text x="600" y="798" font-size="16" fill="#475569">默认 16，扩容翻倍</text>
+<text x="600" y="828" font-size="16" fill="#475569">并重哈希</text>
+<rect x="840" y="644" width="240" height="196" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="856" y="674" font-size="16" font-weight="700" fill="#2563EB">TreeMap / TreeSet</text>
+<text x="856" y="708" font-size="16" fill="#475569">需要排序时用</text>
+<text x="856" y="738" font-size="16" fill="#475569">操作 O(log n)</text>
+<text x="856" y="768" font-size="16" fill="#475569">对应 Set 为 TreeSet</text>
+<text x="856" y="798" font-size="16" fill="#475569">对应 Map 为 TreeMap</text>
+<text x="72" y="866" font-size="16" fill="#C2410C">常见坑：循环里 list.contains 是 O(n)，嵌套后 O(n²)，应换 HashSet；LinkedList 极少最优，队列用 ArrayDeque。</text>
+</svg>
