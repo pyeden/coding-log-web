@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 3 最小 CMake 工程与调试：CMakeLists.txt 指定 C++17、开启警告并声明可执行目标，使用 cmake_minimum_required(VERSION 3.16)、project(hello LANGUAGES CXX)、set(CMAKE_CXX_STANDARD 17)、set(CMAKE_CXX_STANDARD_REQUIRED ON)、set(CMAKE_CXX_EXTENSIONS OFF)、add_executable(hello main.cpp) 与 target_compile_options(hello PRIVATE -Wall -Wextra)，构建流程是 cmake -S . -B build 然后 cmake --build build；调试器方面 GDB 与 LLDB 命令高度相似，break 下断点、run 启动、next 单步跳过、step 单步进入、print 查看变量、bt 打印调用栈，macOS 上通常使用 LLDB；未定义行为方面越界访问、解引用空指针、有符号整数溢出、读取未初始化变量标准都不规定结果，编译器可以假设 UB 不会发生，开启 -fsanitize=address,undefined 能在开发期捕获大量此类问题，代价是运行变慢，不要用于发布构建。">
+  <title>图 3 最小 CMake 工程与调试</title>
+  <desc>按原文「最小 CMake 工程」「调试与未定义行为」绘制：CMakeLists.txt 的内容、CMAKE_CXX_EXTENSIONS OFF 的含义与构建流程；调试器 GDB 与 LLDB 的常用命令；未定义行为 UB 的常见情形与 -fsanitize=address,undefined 的用途和代价。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">最小 CMake 工程与调试</text>
+  <text x="48" y="92" font-size="16" fill="#475569">多文件项目建议直接使用 CMake；调试器用 GDB / LLDB，尽早建立未定义行为（UB）意识</text>
+
+  <rect x="48" y="124" width="600" height="330" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" font-weight="700" fill="#2563EB">最小 CMakeLists.txt</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A" class="mono">cmake_minimum_required(VERSION 3.16)</text>
+  <text x="72" y="222" font-size="16" fill="#0F172A" class="mono">project(hello LANGUAGES CXX)</text>
+  <text x="72" y="248" font-size="16" fill="#0F172A" class="mono">set(CMAKE_CXX_STANDARD 17)</text>
+  <text x="72" y="274" font-size="16" fill="#0F172A" class="mono">set(CMAKE_CXX_STANDARD_REQUIRED ON)</text>
+  <text x="72" y="300" font-size="16" fill="#0F172A" class="mono">set(CMAKE_CXX_EXTENSIONS OFF)</text>
+  <text x="72" y="326" font-size="16" fill="#0F172A" class="mono">add_executable(hello main.cpp)</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A" class="mono">target_compile_options(hello PRIVATE -Wall -Wextra)</text>
+  <text x="72" y="390" font-size="16" fill="#0F172A">CMAKE_CXX_EXTENSIONS OFF：纯标准模式</text>
+  <text x="72" y="416" font-size="16" fill="#475569">（-std=c++17 而非 -std=gnu++17），避免依赖编译器扩展</text>
+  <text x="72" y="444" font-size="16" fill="#0F172A">构建流程：cmake -S . -B build → cmake --build build</text>
+
+  <rect x="672" y="124" width="400" height="330" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="696" y="160" font-size="22" font-weight="700" fill="#059669">调试器（debugger）</text>
+  <text x="696" y="198" font-size="16" fill="#0F172A">GDB 与 LLDB 命令高度相似</text>
+  <text x="696" y="232" font-size="16" fill="#0F172A">break  下断点</text>
+  <text x="696" y="264" font-size="16" fill="#0F172A">run  启动</text>
+  <text x="696" y="296" font-size="16" fill="#0F172A">next  单步跳过</text>
+  <text x="696" y="328" font-size="16" fill="#0F172A">step  单步进入</text>
+  <text x="696" y="360" font-size="16" fill="#0F172A">print  查看变量</text>
+  <text x="696" y="392" font-size="16" fill="#0F172A">bt  打印调用栈</text>
+  <text x="696" y="430" font-size="16" fill="#475569">macOS 上通常使用 LLDB</text>
+
+  <rect x="48" y="478" width="1024" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="516" font-size="22" font-weight="700" fill="#EA580C">未定义行为（undefined behavior, UB）</text>
+  <text x="72" y="554" font-size="16" fill="#0F172A">必须尽早建立 UB 意识：越界访问、解引用空指针、</text>
+  <text x="72" y="584" font-size="16" fill="#0F172A">有符号整数溢出、读取未初始化变量，标准都不规定结果。</text>
+  <text x="72" y="620" font-size="16" fill="#0F172A">编译器可以假设 UB 不会发生，从而做出让代码「看起来正常」的优化。</text>
+  <text x="72" y="656" font-size="16" fill="#0F172A">开启 -fsanitize=address,undefined 能在开发期捕获大量此类问题，</text>
+  <text x="72" y="686" font-size="16" fill="#C2410C">代价是运行变慢，不要用于发布构建。</text>
+</svg>

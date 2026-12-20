@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-label="图 1 从源码到可执行文件：C++ 采用分离编译模型，一次构建通常包含四个阶段——预处理（preprocessing）展开 #include、处理宏与条件编译，产出翻译单元（translation unit）；编译（compilation）把翻译单元翻译成汇编或目标文件，此阶段做语法与类型检查；汇编（assembly）把汇编翻译成机器码，形成 .o 目标文件；链接（linking）合并多个目标文件与库，解析外部符号，产出可执行文件。因此「编译通过」不等于「链接通过」：声明了却没定义的函数，语法检查没问题，链接时才会报 undefined symbol；头文件里写了非 inline 的函数定义，被多个源文件包含时又会触发重复定义（ODR 违规）。">
+  <title>图 1 从源码到可执行文件</title>
+  <desc>按原文「从源码到可执行文件」绘制四阶段流水线：预处理、编译、汇编、链接及各自产出；右侧卡片说明编译通过不等于链接通过，声明了却没定义的函数链接时才报 undefined symbol，头文件里非 inline 函数定义被多个源文件包含会触发重复定义（ODR 违规），并给出四阶段产出速记。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="700" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">从源码到可执行文件</text>
+  <text x="48" y="92" font-size="16" fill="#475569">C++ 采用分离编译模型（separate compilation）：一次构建通常包含四个阶段</text>
+
+  <rect x="48" y="124" width="620" height="120" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" font-weight="700" fill="#2563EB">1 预处理（preprocessing）</text>
+  <text x="72" y="194" font-size="16" fill="#0F172A">展开 #include、处理宏与条件编译</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">产出翻译单元（translation unit）</text>
+
+  <line x1="358" y1="246" x2="358" y2="256" stroke="#94A3B8" stroke-width="3"/>
+  <polygon points="351,256 365,256 358,263" fill="#94A3B8"/>
+
+  <rect x="48" y="264" width="620" height="120" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="300" font-size="22" font-weight="700" fill="#059669">2 编译（compilation）</text>
+  <text x="72" y="334" font-size="16" fill="#0F172A">把翻译单元翻译成汇编或目标文件</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">此阶段做语法与类型检查</text>
+
+  <line x1="358" y1="386" x2="358" y2="396" stroke="#94A3B8" stroke-width="3"/>
+  <polygon points="351,396 365,396 358,403" fill="#94A3B8"/>
+
+  <rect x="48" y="404" width="620" height="120" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="440" font-size="22" font-weight="700" fill="#EA580C">3 汇编（assembly）</text>
+  <text x="72" y="474" font-size="16" fill="#0F172A">把汇编翻译成机器码</text>
+  <text x="72" y="504" font-size="16" fill="#0F172A">形成 .o 目标文件</text>
+
+  <line x1="358" y1="526" x2="358" y2="536" stroke="#94A3B8" stroke-width="3"/>
+  <polygon points="351,536 365,536 358,543" fill="#94A3B8"/>
+
+  <rect x="48" y="544" width="620" height="120" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="580" font-size="22" font-weight="700" fill="#2563EB">4 链接（linking）</text>
+  <text x="72" y="614" font-size="16" fill="#0F172A">合并多个目标文件与库，解析外部符号</text>
+  <text x="72" y="644" font-size="16" fill="#0F172A">产出可执行文件</text>
+
+  <rect x="700" y="124" width="372" height="360" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="724" y="160" font-size="22" font-weight="700" fill="#EA580C">关键结论</text>
+  <text x="724" y="202" font-size="18" font-weight="700" fill="#C2410C">「编译通过」不等于</text>
+  <text x="724" y="232" font-size="18" font-weight="700" fill="#C2410C">「链接通过」</text>
+  <text x="724" y="272" font-size="16" fill="#0F172A">声明了却没定义的函数，</text>
+  <text x="724" y="304" font-size="16" fill="#0F172A">语法检查没问题，链接时</text>
+  <text x="724" y="336" font-size="16" fill="#C2410C" class="mono">才会报 undefined symbol</text>
+  <text x="724" y="376" font-size="16" fill="#0F172A">头文件里写了非 inline 的</text>
+  <text x="724" y="408" font-size="16" fill="#0F172A">函数定义，被多个源文件</text>
+  <text x="724" y="440" font-size="16" fill="#0F172A">包含时又会触发重复定义</text>
+  <text x="724" y="472" font-size="16" font-weight="700" fill="#C2410C">（ODR 违规）</text>
+
+  <rect x="700" y="504" width="372" height="160" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="724" y="540" font-size="22" font-weight="700" fill="#2563EB">四阶段产出速记</text>
+  <text x="724" y="574" font-size="16" fill="#0F172A">预处理 → 翻译单元</text>
+  <text x="724" y="602" font-size="16" fill="#0F172A">编译 → 汇编或目标文件</text>
+  <text x="724" y="630" font-size="16" fill="#0F172A">汇编 → .o 目标文件</text>
+  <text x="724" y="656" font-size="16" fill="#0F172A">链接 → 可执行文件</text>
+</svg>
