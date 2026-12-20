@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="Go 命令与工具链。安装后用 go version 确认版本，用 go env 查看 GOROOT、GOPATH、GOMODCACHE、GOOS、GOARCH、GOPROXY，用 GOSUMDB 校验并用 GOPRIVATE 让私有模块绕过公共代理，go env -w 写入用户级配置。模块与运行使用 go mod init 生成 go.mod，go run 编译并运行不保留产物，go build -o bin/hello 生成可执行文件，go install example.com/hello@latest 安装到 GOBIN 或 GOPATH bin，go build ./... 构建所有包，go test ./... 运行所有测试。gofmt 格式化，go vet 静态检查，goimports 自动增删导入；go build 在 Git 仓库自动嵌入版本控制信息，runtime/debug 的 ReadBuildInfo 读取构建信息。工作区用 go work init 创建 go.work，Go 1.18 起支持，把本地模块联合起来开发，避免反复写 replace。">
+  <title>Go 命令与工具链：装好后先分清这些命令</title>
+  <desc>按原文「安装与 go env」「运行、构建与安装」「格式化与静态检查」「工作区与多模块」「构建信息」绘制。go version 确认版本；go env 最常看 GOROOT、GOPATH、GOMODCACHE、GOOS 与 GOARCH、GOPROXY；首次拉取依赖访问 GOPROXY 并校验 GOSUMDB，公司私有仓库设置 GOPRIVATE，配置用 go env -w 写入用户级配置。go mod init 初始化模块并生成 go.mod；go run 编译并运行、不保留产物；go build -o bin/hello 生成可执行文件；go install example.com/hello@latest 安装到 GOBIN 或 GOPATH bin；go build ./... 构建当前模块下所有包；go test ./... 运行所有测试。gofmt -l 列出未格式化文件，gofmt -w 就地格式化，go vet ./... 静态检查，goimports 自动增删导入。go build 在 Git 仓库内自动嵌入版本控制信息，runtime/debug 的 ReadBuildInfo 读取模块与 vcs.revision。go work init 创建 go.work，Go 1.18 起支持，用于多模块工作区，避免反复写 replace，go.work 属于本地开发配置。不要把项目放进 GOPATH/src。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Go 命令与工具链：装好后先分清这些命令</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：go version 看版本、go env 看环境、go mod init 建模块、gofmt 与 go vet 做检查。</text>
+
+  <rect x="48" y="124" width="496" height="340" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">安装与 go env</text>
+  <text x="72" y="200" font-size="16" fill="#0F172A">go version 应输出类似：</text>
+  <text x="72" y="228" font-size="16" fill="#475569">go version go1.21.5 darwin/arm64</text>
+  <text x="72" y="260" font-size="16" fill="#0F172A">go env 最常看的字段：</text>
+  <text x="72" y="288" font-size="16" fill="#0F172A">GOROOT：Go 安装目录，通常不用手动设置</text>
+  <text x="72" y="316" font-size="16" fill="#0F172A">GOPATH：旧式工作区，默认 $HOME/go</text>
+  <text x="72" y="344" font-size="16" fill="#0F172A">GOMODCACHE：默认 $GOPATH/pkg/mod</text>
+  <text x="72" y="372" font-size="16" fill="#0F172A">GOOS / GOARCH：目标平台，交叉编译覆盖</text>
+  <text x="72" y="400" font-size="16" fill="#0F172A">GOPROXY：模块代理，默认 proxy.golang.org</text>
+  <text x="72" y="428" font-size="16" fill="#0F172A">GOSUMDB 校验；私有仓库设 GOPRIVATE</text>
+  <text x="72" y="452" font-size="16" fill="#C2410C" font-weight="700">go env -w 写入用户级配置，先确认范围</text>
+
+  <rect x="576" y="124" width="496" height="340" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#1D4ED8" font-weight="700">运行、构建与安装</text>
+  <text x="600" y="200" font-size="16" fill="#0F172A">go mod init example.com/hello</text>
+  <text x="600" y="228" font-size="16" fill="#475569"># 初始化模块，生成 go.mod</text>
+  <text x="600" y="260" font-size="16" fill="#0F172A">go run .  # 编译并运行，不保留产物</text>
+  <text x="600" y="288" font-size="16" fill="#0F172A">go build -o bin/hello .</text>
+  <text x="600" y="316" font-size="16" fill="#475569"># 生成可执行文件</text>
+  <text x="600" y="348" font-size="16" fill="#0F172A">go install example.com/hello@latest</text>
+  <text x="600" y="376" font-size="16" fill="#475569"># 安装到 GOBIN/GOPATH/bin</text>
+  <text x="600" y="408" font-size="16" fill="#0F172A">go build ./...  构建当前模块下所有包</text>
+  <text x="600" y="436" font-size="16" fill="#0F172A">go test ./...   运行所有测试</text>
+  <text x="600" y="458" font-size="16" fill="#059669" font-weight="700">go install 安装带版本的可执行程序</text>
+
+  <rect x="48" y="484" width="496" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="522" font-size="22" fill="#059669" font-weight="700">格式化、静态检查与构建信息</text>
+  <text x="72" y="556" font-size="16" fill="#0F172A">gofmt -l .    列出未格式化的文件</text>
+  <text x="72" y="584" font-size="16" fill="#0F172A">gofmt -w .    就地格式化</text>
+  <text x="72" y="612" font-size="16" fill="#0F172A">go vet ./...  静态检查</text>
+  <text x="72" y="644" font-size="16" fill="#0F172A">gofmt 没有配置项；CI 用 gofmt -l 断言为空</text>
+  <text x="72" y="672" font-size="16" fill="#0F172A">go vet 查 Printf 格式、不可达代码、锁的复制</text>
+  <text x="72" y="704" font-size="16" fill="#0F172A">goimports 自动增删导入</text>
+  <text x="72" y="736" font-size="16" fill="#0F172A">go build 在 Git 仓库自动嵌入 vcs.revision</text>
+  <text x="72" y="764" font-size="16" fill="#C2410C">runtime/debug 的 ReadBuildInfo 读取构建信息</text>
+
+  <rect x="576" y="484" width="496" height="300" rx="14" fill="#F8FAFC" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="522" font-size="22" fill="#C2410C" font-weight="700">工作区与多模块</text>
+  <text x="600" y="556" font-size="16" fill="#0F172A">一个仓库包含多个模块时：</text>
+  <text x="600" y="584" font-size="16" fill="#0F172A">go work init 创建 go.work（Go 1.18+）</text>
+  <text x="600" y="612" font-size="16" fill="#0F172A">把本地模块联合起来开发</text>
+  <text x="600" y="640" font-size="16" fill="#0F172A">避免反复写 replace</text>
+  <text x="600" y="672" font-size="16" fill="#0F172A">go.work 属于本地开发配置，通常不提交</text>
+  <text x="600" y="700" font-size="16" fill="#0F172A">或者提交时明确团队约定</text>
+  <text x="600" y="732" font-size="16" fill="#0F172A">go env GOMOD 指向当前模块的 go.mod</text>
+  <text x="600" y="764" font-size="16" fill="#C2410C" font-weight="700">不要把项目放进 GOPATH/src</text>
+
+  <rect x="48" y="804" width="1024" height="80" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="836" font-size="16" fill="#0F172A">记住分工：go run 快速验证不保留产物，go build 产出交付物，go install 安装带版本的可执行程序。</text>
+  <text x="72" y="864" font-size="16" fill="#475569">现代 Go 使用模块（module），项目可以放在任意目录；GOMODCACHE 可安全删除后重新下载。</text>
+</svg>

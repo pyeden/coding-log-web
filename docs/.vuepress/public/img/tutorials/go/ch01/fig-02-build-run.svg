@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="从源码到构建产物的流程。先 go mod init 初始化模块生成 go.mod，首次拉取依赖访问 GOPROXY 并校验 GOSUMDB，公司私有仓库设置 GOPRIVATE，下载缓存位于 GOMODCACHE，默认 GOPATH 下的 pkg/mod，可安全删除后重新下载。然后选择命令：go run 编译并运行不保留产物；go build -o bin/hello 生成可执行文件，并在 Git 仓库自动嵌入版本控制信息；go install example.com/hello@latest 安装到 GOBIN 或 GOPATH bin；go build ./... 构建当前模块下所有包；go test ./... 运行所有测试。发布二进制时可用标准库 runtime/debug 的 ReadBuildInfo 读取模块路径与 vcs.revision，go run 时字段可能为空是正常现象。构建产物和缓存不应进版本库。">
+  <title>从源码到构建产物：go run、go build、go install 各留下什么</title>
+  <desc>按原文「运行、构建与安装」「第一个程序」「构建信息」「常见坑」绘制。第一步 go mod init example.com/hello 初始化模块并生成 go.mod，package main 与 func main 是可执行程序的入口约定，导入的包必须被使用。第二步首次拉取依赖会访问 GOPROXY 并校验 GOSUMDB，公司私有仓库设置 GOPRIVATE，让对应模块绕过公共代理与校验和数据库，GOMODCACHE 是模块下载缓存，默认 GOPATH 下的 pkg/mod，可安全删除后重新下载。第三步选择命令：go run 编译并运行、不保留产物；go build -o bin/hello 生成可执行文件；go install example.com/hello@latest 安装到 GOBIN 或 GOPATH bin；go build ./... 构建当前模块下所有包；go test ./... 运行所有测试。产物与构建信息：go build 在 Git 仓库内会自动嵌入版本控制信息，runtime/debug 的 ReadBuildInfo 可以读取 info.Main.Path 模块与 info.Settings 里的 vcs.revision 提交，go run 时字段可能为空，这是正常现象。常见坑：go run 后找不到二进制，因为它本来就不输出文件；构建产物和 GOMODCACHE 不应进版本库。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">从源码到构建产物：三条命令各留下什么</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文分工：go run 适合开发期快速验证，go build 产出交付物，go install 安装带版本的可执行程序。</text>
+
+  <rect x="48" y="124" width="300" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="70" y="160" font-size="22" fill="#1D4ED8" font-weight="700">1 初始化模块</text>
+  <text x="70" y="194" font-size="16" fill="#0F172A">go mod init</text>
+  <text x="70" y="220" font-size="16" fill="#0F172A">example.com/hello</text>
+  <text x="70" y="252" font-size="16" fill="#059669">生成 go.mod</text>
+
+  <line x1="348" y1="199" x2="390" y2="199" stroke="#2563EB" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="398" y="124" width="300" height="150" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="420" y="160" font-size="22" fill="#1D4ED8" font-weight="700">2 拉取依赖</text>
+  <text x="420" y="194" font-size="16" fill="#0F172A">GOPROXY 代理 + GOSUMDB 校验</text>
+  <text x="420" y="220" font-size="16" fill="#0F172A">私有仓库设 GOPRIVATE</text>
+  <text x="420" y="246" font-size="16" fill="#0F172A">GOMODCACHE 缓存下载的模块</text>
+  <text x="420" y="268" font-size="16" fill="#475569">默认 $GOPATH/pkg/mod</text>
+
+  <line x1="698" y1="199" x2="740" y2="199" stroke="#2563EB" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="748" y="124" width="324" height="150" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="770" y="160" font-size="22" fill="#059669" font-weight="700">3 选择命令</text>
+  <text x="770" y="194" font-size="16" fill="#0F172A">go run . / go build . / go install</text>
+  <text x="770" y="220" font-size="16" fill="#0F172A">go build ./... 构建所有包</text>
+  <text x="770" y="246" font-size="16" fill="#0F172A">go test ./... 运行所有测试</text>
+  <text x="770" y="268" font-size="16" fill="#475569">package main 与 func main 是入口</text>
+
+  <text x="48" y="308" font-size="16" fill="#475569">三条常用命令的产物对照：</text>
+
+  <rect x="48" y="324" width="328" height="150" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="70" y="358" font-size="22" fill="#C2410C" font-weight="700">go run .</text>
+  <text x="70" y="390" font-size="16" fill="#0F172A">编译并运行</text>
+  <text x="70" y="416" font-size="16" fill="#C2410C" font-weight="700">不保留产物</text>
+  <text x="70" y="442" font-size="16" fill="#475569">开发期快速验证</text>
+
+  <rect x="396" y="324" width="328" height="150" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="418" y="358" font-size="22" fill="#1D4ED8" font-weight="700">go build -o bin/hello .</text>
+  <text x="418" y="390" font-size="16" fill="#0F172A">生成可执行文件</text>
+  <text x="418" y="416" font-size="16" fill="#059669" font-weight="700">Git 仓库内自动嵌入版本控制信息</text>
+  <text x="418" y="442" font-size="16" fill="#475569">用于产出交付物</text>
+
+  <rect x="744" y="324" width="328" height="150" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="766" y="358" font-size="22" fill="#059669" font-weight="700">go install ...@latest</text>
+  <text x="766" y="390" font-size="16" fill="#0F172A">安装带版本的可执行程序</text>
+  <text x="766" y="416" font-size="16" fill="#0F172A">安装到 GOBIN/GOPATH/bin</text>
+  <text x="766" y="442" font-size="16" fill="#475569">安装 example.com/hello@latest</text>
+
+  <rect x="48" y="502" width="496" height="220" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="540" font-size="22" fill="#1D4ED8" font-weight="700">产物里的构建信息</text>
+  <text x="72" y="572" font-size="16" fill="#0F172A">runtime/debug 的 debug.ReadBuildInfo()</text>
+  <text x="72" y="600" font-size="16" fill="#0F172A">info.Main.Path 读取模块路径</text>
+  <text x="72" y="628" font-size="16" fill="#0F172A">遍历 info.Settings 找 vcs.revision 提交</text>
+  <text x="72" y="658" font-size="16" fill="#0F172A">go build 在 Git 仓库内自动嵌入版本信息</text>
+  <text x="72" y="686" font-size="16" fill="#C2410C" font-weight="700">go run 时字段可能为空，这是正常现象</text>
+
+  <rect x="576" y="502" width="496" height="220" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="540" font-size="22" fill="#C2410C" font-weight="700">缓存、清理与常见坑</text>
+  <text x="600" y="572" font-size="16" fill="#0F172A">GOMODCACHE 默认 $GOPATH/pkg/mod</text>
+  <text x="600" y="600" font-size="16" fill="#0F172A">可安全删除后重新下载</text>
+  <text x="600" y="628" font-size="16" fill="#0F172A">go run 后找不到二进制：它本来就不输出文件</text>
+  <text x="600" y="656" font-size="16" fill="#0F172A">在错误目录执行：先确认 go env GOMOD</text>
+  <text x="600" y="686" font-size="16" fill="#C2410C" font-weight="700">构建产物和 GOMODCACHE 不应进版本库</text>
+
+  <rect x="48" y="754" width="1024" height="96" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="790" font-size="16" fill="#0F172A">发布二进制时，知道它由哪个提交构建很重要：用 go build 嵌入信息，再用 ReadBuildInfo 读出来。</text>
+  <text x="72" y="820" font-size="16" fill="#475569">依赖缓存可删可重建，构建产物可重新生成；GOMODCACHE 与 bin 都不应提交到版本库。</text>
+  <text x="72" y="842" font-size="16" fill="#475569">导入的包必须被使用，否则编译失败；goimports 可以自动增删导入。</text>
+</svg>
