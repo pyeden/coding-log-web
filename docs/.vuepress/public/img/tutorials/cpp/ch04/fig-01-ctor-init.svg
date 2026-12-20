@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="图 1 类与成员初始化：class 默认私有、struct 默认公有、二者语义相同，构造函数建立对象不变式；成员初始化列表比在函数体里赋值更高效，也是引用成员、const 成员和没有默认构造的成员唯一可行的初始化方式；成员按声明顺序初始化，与初始化列表书写顺序无关，顺序写错会产生 -Wreorder 警告；explicit 阻止单参构造函数的隐式转换，除非你确实需要 std::string s = &quot;x&quot; 这类转换，否则默认加上；底部给出原文 Logger 的 explicit Logger(std::string tag) : tag_(std::move(tag)) 初始化列表。">
+  <title>图 1 类与成员初始化</title>
+  <desc>按原文「类与成员初始化」绘制：左上蓝卡是 class 与 struct 的默认访问与构造函数；右上绿卡是成员初始化列表；左下蓝卡是成员按声明顺序初始化与 -Wreorder 警告；右下绿卡是 explicit；底部橙卡是原文 Logger 的成员初始化列表。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="720" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">类与成员初始化</text>
+  <text x="48" y="92" font-size="16" fill="#475569">成员按声明顺序初始化，与初始化列表书写顺序无关；explicit 阻止单参构造函数的隐式转换</text>
+
+  <rect x="48" y="116" width="492" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">class 与 struct</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">class 默认私有</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">struct 默认公有</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">二者语义相同</text>
+  <text x="72" y="272" font-size="16" fill="#475569">构造函数建立对象不变式</text>
+
+  <rect x="564" y="116" width="508" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">成员初始化列表</text>
+  <text x="588" y="180" font-size="16" fill="#475569">member initializer list</text>
+  <text x="588" y="210" font-size="16" fill="#0F172A">比在函数体里赋值更高效</text>
+  <text x="588" y="236" font-size="16" fill="#0F172A">引用成员、const 成员和</text>
+  <text x="588" y="262" font-size="16" fill="#0F172A">没有默认构造的成员</text>
+  <text x="588" y="288" font-size="16" fill="#0F172A">唯一可行的初始化方式</text>
+
+  <rect x="48" y="340" width="492" height="200" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="374" font-size="22" font-weight="700" fill="#2563EB">成员按声明顺序初始化</text>
+  <text x="72" y="408" font-size="16" fill="#0F172A">与初始化列表书写顺序无关</text>
+  <text x="72" y="436" font-size="16" fill="#C2410C">顺序写错会产生 -Wreorder 警告</text>
+  <rect x="72" y="466" width="140" height="42" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="493" font-size="16" fill="#0F172A">声明顺序</text>
+  <text x="228" y="493" font-size="16" fill="#475569">=</text>
+  <rect x="252" y="466" width="156" height="42" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="272" y="493" font-size="16" fill="#0F172A">初始化顺序</text>
+
+  <rect x="564" y="340" width="508" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="374" font-size="22" font-weight="700" fill="#059669">explicit</text>
+  <text x="588" y="408" font-size="16" fill="#0F172A">阻止单参构造函数的隐式转换</text>
+  <text x="588" y="436" font-size="16" fill="#0F172A">除非你确实需要这类转换：</text>
+  <text x="588" y="464" font-size="16" fill="#0F172A" class="mono">std::string s = "x";</text>
+  <text x="588" y="494" font-size="16" fill="#0F172A">否则默认加上 explicit</text>
+
+  <rect x="48" y="564" width="1024" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="598" font-size="22" font-weight="700" fill="#EA580C">原文示例：Logger 的成员初始化列表</text>
+  <text x="600" y="598" font-size="16" fill="#475569">初始化列表直接初始化 tag_</text>
+  <text x="72" y="634" font-size="16" fill="#0F172A" class="mono">explicit Logger(std::string tag) : tag_(std::move(tag)) {</text>
+  <text x="72" y="662" font-size="16" fill="#0F172A" class="mono">    std::cout &lt;&lt; "open " &lt;&lt; tag_ &lt;&lt; '\n';</text>
+</svg>

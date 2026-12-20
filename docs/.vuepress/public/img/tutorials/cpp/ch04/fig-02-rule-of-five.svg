@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 944" width="1120" height="944" role="img" aria-label="图 2 析构、拷贝、移动与 Rule of Five：析构函数在对象生命周期结束时自动调用，是释放内存、关闭文件、解锁互斥量的地方；编译器自动生成拷贝构造、拷贝赋值、移动构造、移动赋值与析构；只管理「值」的类（成员都是 std::string、std::vector 等 RAII 类型）遵循 Rule of Zero：一个都不写；自己管理裸资源（new、文件描述符）遵循 Rule of Five：五个特殊成员函数全部显式定义或 = delete；只写析构不写拷贝会导致 double free；移动构造参数是 T&amp;&amp;、应标记 noexcept，否则 std::vector 扩容时不会使用移动；copy-and-swap 实现拷贝赋值天然具备强异常安全，移动构造把指针置空、避免析构时重复释放；底部给出原文 Buffer 的移动构造代码。">
+  <title>图 2 析构、拷贝、移动与 Rule of Five</title>
+  <desc>按原文「析构、拷贝与移动」「Rule of Five 的完整写法」绘制：顶部是析构函数与编译器自动生成的五个特殊成员函数；中部是 Rule of Zero 与 Rule of Five 的取舍规则以及只写析构不写拷贝的后果；底部是移动构造、copy-and-swap 与原文 Buffer 的移动构造代码。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="944" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">析构、拷贝、移动与 Rule of Five</text>
+  <text x="48" y="92" font-size="16" fill="#475569">只管理「值」的类遵循 Rule of Zero，自己管理裸资源的类遵循 Rule of Five；移动构造应标记 noexcept</text>
+
+  <rect x="48" y="116" width="492" height="184" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">析构函数（destructor）</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">对象生命周期结束时自动调用</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">释放内存、关闭文件</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">解锁互斥量</text>
+
+  <rect x="564" y="116" width="508" height="184" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">编译器自动生成</text>
+  <text x="588" y="186" font-size="16" fill="#0F172A">拷贝构造、拷贝赋值</text>
+  <text x="588" y="214" font-size="16" fill="#0F172A">移动构造、移动赋值与析构</text>
+  <text x="588" y="242" font-size="16" fill="#475569">由编译器按规则生成或删除</text>
+
+  <rect x="48" y="324" width="1024" height="212" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="358" font-size="22" font-weight="700" fill="#2563EB">Rule of Zero 与 Rule of Five</text>
+  <text x="72" y="394" font-size="16" fill="#0F172A">只管理「值」的类（成员都是 std::string、std::vector 等 RAII 类型）</text>
+  <text x="72" y="422" font-size="16" fill="#059669">→ Rule of Zero：一个都不写</text>
+  <text x="72" y="450" font-size="16" fill="#0F172A">自己管理裸资源（new、文件描述符）</text>
+  <text x="72" y="478" font-size="16" fill="#059669">→ Rule of Five：五个特殊成员函数全部显式定义或 = delete</text>
+  <text x="72" y="506" font-size="16" fill="#C2410C">只写析构不写拷贝 → 编译器仍生成拷贝，导致 double free，这是历史遗留的经典陷阱</text>
+
+  <rect x="48" y="560" width="492" height="184" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="594" font-size="22" font-weight="700" fill="#059669">移动构造（move constructor）</text>
+  <text x="72" y="630" font-size="16" fill="#0F172A">C++11 起通过「窃取」源对象</text>
+  <text x="72" y="656" font-size="16" fill="#0F172A">资源来避免深拷贝</text>
+  <text x="72" y="682" font-size="16" fill="#0F172A">参数是 T&amp;&amp;，应标记 noexcept</text>
+  <text x="72" y="708" font-size="16" fill="#C2410C">否则 std::vector 扩容时不会使用移动</text>
+
+  <rect x="564" y="560" width="508" height="184" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="594" font-size="22" font-weight="700" fill="#2563EB">copy-and-swap</text>
+  <text x="588" y="630" font-size="16" fill="#0F172A">用 copy-and-swap 实现拷贝赋值</text>
+  <text x="588" y="656" font-size="16" fill="#0F172A">天然具备强异常安全</text>
+  <text x="588" y="682" font-size="16" fill="#0F172A">移动构造把指针置空</text>
+  <text x="588" y="708" font-size="16" fill="#0F172A">避免析构时重复释放</text>
+
+  <rect x="48" y="768" width="1024" height="160" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="802" font-size="22" font-weight="700" fill="#EA580C">原文示例：Buffer 的移动构造把指针置空</text>
+  <text x="72" y="838" font-size="16" fill="#0F172A" class="mono">Buffer(Buffer&amp;&amp; other) noexcept : data_(other.data_), size_(other.size_) {</text>
+  <text x="72" y="864" font-size="16" fill="#0F172A" class="mono">    other.data_ = nullptr;</text>
+  <text x="72" y="890" font-size="16" fill="#0F172A" class="mono">    other.size_ = 0;</text>
+</svg>

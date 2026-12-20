@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 928" width="1120" height="928" role="img" aria-label="图 3 运算符重载、friend、static 与 RAII：运算符重载让自定义类型拥有与内置类型一致的表达方式，但不要滥用，+ 应当表示加法而不是「打印」；成员函数形式的重载隐含 this 作为左操作数；需要左操作数为非类类型（如 std::ostream）时用非成员函数，并在需要访问私有成员时声明 friend；static 成员属于类而非对象，需要在类外定义（C++17 可用 inline static 在类内定义）；原文 Vec2 给出 friend 声明、static int created()、int Vec2::count_ = 0; 与 operator&lt;&lt; 的实现；RAII 在构造函数中获取资源、在析构函数中释放资源，把「配对操作」交给编译器保证，是异常安全的基础，栈展开时析构函数一定会执行；std::vector、std::string、std::fstream、std::lock_guard 都是 RAII 类型，自己写 RAII 类时记得禁用拷贝或实现引用计数，避免资源被释放两次。">
+  <title>图 3 运算符重载、friend、static 与 RAII</title>
+  <desc>按原文「运算符重载、friend 与 static 成员」「RAII：资源获取即初始化」绘制：左上是运算符重载的用途与边界，右上是非成员函数与 friend；中部是 static 成员的类外定义规则；橙卡是原文 Vec2 的 friend 声明、static int created()、int Vec2::count_ = 0 与 operator&lt;&lt; 实现；底部是 RAII、栈展开与标准库 RAII 类型。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="928" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">运算符重载、friend、static 与 RAII</text>
+  <text x="48" y="92" font-size="16" fill="#475569">成员重载隐含 this；非类类型左操作数用非成员函数 + friend；static 属于类；RAII 把配对操作交给编译器保证</text>
+
+  <rect x="48" y="116" width="492" height="184" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">运算符重载</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">让自定义类型拥有与内置类型</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">一致的表达方式</text>
+  <text x="72" y="238" font-size="16" fill="#0F172A">但不要滥用：+ 应当表示加法</text>
+  <text x="72" y="264" font-size="16" fill="#0F172A">而不是「打印」</text>
+
+  <rect x="564" y="116" width="508" height="184" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">非成员函数与 friend</text>
+  <text x="588" y="186" font-size="16" fill="#0F172A">需要左操作数为非类类型时</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">（如 std::ostream）</text>
+  <text x="588" y="238" font-size="16" fill="#0F172A">用非成员函数</text>
+  <text x="588" y="264" font-size="16" fill="#0F172A">并在需要访问私有成员时声明 friend</text>
+
+  <rect x="48" y="324" width="1024" height="130" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="358" font-size="22" font-weight="700" fill="#2563EB">static 成员</text>
+  <text x="72" y="394" font-size="16" fill="#0F172A">属于类而非对象，需要在类外定义</text>
+  <text x="72" y="422" font-size="16" fill="#0F172A">C++17 可用 inline static 在类内定义</text>
+
+  <rect x="48" y="478" width="1024" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="512" font-size="22" font-weight="700" fill="#EA580C">原文示例：Vec2 的 friend、类外定义与 operator&lt;&lt;</text>
+  <text x="72" y="548" font-size="16" fill="#0F172A" class="mono">friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Vec2&amp; v);</text>
+  <text x="72" y="573" font-size="16" fill="#0F172A" class="mono">static int created() { return count_; }</text>
+  <text x="72" y="598" font-size="16" fill="#0F172A" class="mono">int Vec2::count_ = 0;</text>
+  <text x="72" y="623" font-size="16" fill="#0F172A" class="mono">std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os, const Vec2&amp; v) {</text>
+  <text x="72" y="648" font-size="16" fill="#0F172A" class="mono">    return os &lt;&lt; '(' &lt;&lt; v.x_ &lt;&lt; ", " &lt;&lt; v.y_ &lt;&lt; ')';</text>
+
+  <rect x="48" y="702" width="1024" height="210" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="736" font-size="22" font-weight="700" fill="#059669">RAII：资源获取即初始化</text>
+  <text x="72" y="772" font-size="16" fill="#475569">RAII（Resource Acquisition Is Initialization）</text>
+  <text x="72" y="800" font-size="16" fill="#0F172A">在构造函数中获取资源、在析构函数中释放资源，把「配对操作」交给编译器保证</text>
+  <text x="72" y="828" font-size="16" fill="#0F172A">异常安全的基础：栈展开（stack unwinding）时析构函数一定会执行</text>
+  <text x="72" y="856" font-size="16" fill="#0F172A">标准库的 std::vector、std::string、std::fstream、std::lock_guard 都是 RAII 类型</text>
+  <text x="72" y="884" font-size="16" fill="#C2410C">自己写 RAII 类时，记得禁用拷贝或实现引用计数，避免资源被释放两次</text>
+</svg>
