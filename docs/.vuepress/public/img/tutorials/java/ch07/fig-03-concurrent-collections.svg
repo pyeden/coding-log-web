@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="CompletableFuture 与并发工具：CompletableFuture 用于编排异步任务，thenApply 做同步变换、thenCompose 串接返回 CompletionStage 的操作、thenCombine 合并两个结果；默认使用 ForkJoinPool.commonPool()，IO 密集任务应传入自定义 Executor。ThreadLocal 在虚拟线程下要谨慎：每个虚拟线程有独立副本，任务量大可能内存膨胀，线程池复用可能脏数据，用完必须 remove()。StructuredTaskScope 把一组相关子任务当作整体取消，是 JDK 21 预览特性（JEP 453），需要 --enable-preview，生产代码暂不建议依赖。">
+  <title>CompletableFuture 与并发工具：异步编排、ThreadLocal 与预览特性</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。顶部框给出 CompletableFuture 的 thenApply、thenCompose、thenCombine 三种编排操作，默认 ForkJoinPool.commonPool()，IO 密集任务应传入自定义 Executor。左下框给出 ThreadLocal 在虚拟线程下的独立副本、内存膨胀、线程池复用脏数据以及用完必须 remove()。右下框给出 StructuredTaskScope 的 JEP 453 预览状态与 --enable-preview 要求；底部横条总结计数器用 AtomicInteger、异步编排用 CompletableFuture、线程池用 ThreadPoolExecutor 或虚拟线程执行器。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">CompletableFuture 与并发工具：异步编排、ThreadLocal 与预览特性</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：CompletableFuture 用于编排异步任务；ThreadLocal 在虚拟线程下要谨慎；StructuredTaskScope 是预览特性。</text>
+
+  <rect x="48" y="124" width="1024" height="330" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#0F172A" font-weight="700">CompletableFuture 编排异步任务</text>
+  <text x="72" y="198" font-size="16" fill="#0F172A">用于编排异步任务：</text>
+  <text x="72" y="230" font-size="16" fill="#0F172A">• thenApply 做同步变换</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">• thenCompose 串接返回 CompletionStage 的操作</text>
+  <text x="72" y="294" font-size="16" fill="#0F172A">• thenCombine 合并两个结果</text>
+  <text x="72" y="334" font-size="16" fill="#0F172A">默认使用 ForkJoinPool.commonPool()</text>
+  <text x="72" y="366" font-size="16" fill="#C2410C">IO 密集任务应传入自定义 Executor</text>
+
+  <rect x="596" y="176" width="452" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="612" y="204" font-size="16" fill="#0F172A">thenApply：同步变换</text>
+  <rect x="596" y="230" width="452" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="612" y="258" font-size="16" fill="#0F172A">thenCompose：串接 CompletionStage</text>
+  <rect x="596" y="284" width="452" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="612" y="312" font-size="16" fill="#0F172A">thenCombine：合并两个结果</text>
+  <rect x="596" y="344" width="452" height="76" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="612" y="372" font-size="16" fill="#C2410C">默认使用 ForkJoinPool.commonPool()</text>
+  <text x="612" y="398" font-size="16" fill="#475569">IO 密集任务应传入自定义 Executor</text>
+
+  <rect x="48" y="486" width="500" height="260" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="524" font-size="22" fill="#047857" font-weight="700">ThreadLocal 与虚拟线程</text>
+  <text x="72" y="560" font-size="16" fill="#0F172A">• 每个虚拟线程都有独立副本</text>
+  <text x="72" y="592" font-size="16" fill="#0F172A">• 任务量大时可能造成内存膨胀</text>
+  <text x="72" y="624" font-size="16" fill="#0F172A">• 线程池复用时又可能带来脏数据</text>
+  <text x="72" y="660" font-size="16" fill="#0F172A">• 用完必须 remove()</text>
+  <text x="72" y="698" font-size="16" fill="#C2410C">坑：不 remove() → 脏数据 / 内存膨胀</text>
+
+  <rect x="572" y="486" width="500" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="596" y="524" font-size="22" fill="#C2410C" font-weight="700">StructuredTaskScope（JDK 21 预览）</text>
+  <text x="596" y="560" font-size="16" fill="#0F172A">把「一组相关子任务」当作一个整体取消</text>
+  <text x="596" y="592" font-size="16" fill="#0F172A">JDK 21 提供了 StructuredTaskScope</text>
+  <text x="596" y="624" font-size="16" fill="#0F172A">预览特性（JEP 453）</text>
+  <text x="596" y="656" font-size="16" fill="#0F172A">需要 --enable-preview</text>
+  <text x="596" y="688" font-size="16" fill="#C2410C">生产代码暂不建议依赖</text>
+
+  <rect x="48" y="770" width="1024" height="100" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="806" font-size="16" fill="#0F172A">并发工具选择：计数器用 AtomicInteger（CAS）；异步编排用 CompletableFuture；</text>
+  <text x="72" y="838" font-size="16" fill="#0F172A">线程池用 ThreadPoolExecutor 或虚拟线程执行器；StructuredTaskScope 仍是预览特性。</text>
+</svg>

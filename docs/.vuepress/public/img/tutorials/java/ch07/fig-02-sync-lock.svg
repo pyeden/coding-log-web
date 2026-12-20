@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="同步、锁与 volatile：线程是 JVM 调度最小单位，每个线程有自己的栈，堆与静态区共享；JMM 规定没有同步时一个线程的写入不保证对另一线程可见，需要 volatile（可见性与有序性，不保证原子性）或 synchronized（互斥 + 可见性）；i++ 包含读、加、写三步，不是原子操作，计数器用 AtomicInteger 的 CAS；happens-before 四条规则；锁粒度要小，避免持锁期间做 IO 或调用外部服务；死锁四条件与 jstack 排查。">
+  <title>同步、锁与 volatile：JMM 可见性、i++ 与 happens-before</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。左上框给出线程私有栈与共享堆、静态区，无同步时写入不保证可见，volatile 保证可见性与有序性但不保证原子性，synchronized 提供互斥与可见性。右上框给出 i++ 的读、加、写三步，以及 AtomicInteger 的 CAS（Compare-And-Swap）比加锁更轻，并引用 CounterDemo 的 count.incrementAndGet()。下方给出 happens-before 四条规则、锁粒度与持锁期间不要做 IO、死锁的四个条件（互斥、持有并等待、不可抢占、循环等待）、破坏循环等待的全局锁顺序以及 jstack 打印 Found one Java-level deadlock。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">同步、锁与 volatile：JMM 可见性与 happens-before</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：没有同步时，一个线程的写入不保证对另一线程可见。共享可变状态是并发问题的根源。</text>
+
+  <rect x="48" y="124" width="500" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">JMM 与可见性</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">线程是 JVM 调度的最小单位，每个线程有自己的栈</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">堆与静态区共享；共享可变状态是并发问题的根源</text>
+  <rect x="72" y="244" width="150" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="147" y="272" font-size="16" fill="#0F172A" text-anchor="middle">线程 A：写入</text>
+  <line x1="226" y1="266" x2="258" y2="266" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="264" y="244" width="150" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="339" y="272" font-size="16" fill="#0F172A" text-anchor="middle">线程 B：读取</text>
+  <text x="72" y="320" font-size="16" fill="#C2410C">无同步：写入不保证对另一线程可见</text>
+  <text x="72" y="350" font-size="16" fill="#0F172A">volatile：保证可见性与有序性，不保证原子性</text>
+  <text x="72" y="380" font-size="16" fill="#0F172A">synchronized：互斥 + 可见性</text>
+
+  <rect x="572" y="124" width="500" height="290" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="162" font-size="22" fill="#047857" font-weight="700">i++ 不是原子操作</text>
+  <text x="596" y="196" font-size="16" fill="#0F172A">i++ 包含读、加、写三步：</text>
+  <rect x="596" y="212" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="656" y="242" font-size="16" fill="#0F172A" text-anchor="middle">读</text>
+  <line x1="720" y1="236" x2="750" y2="236" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="756" y="212" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="816" y="242" font-size="16" fill="#0F172A" text-anchor="middle">加</text>
+  <line x1="880" y1="236" x2="910" y2="236" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="916" y="212" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="976" y="242" font-size="16" fill="#0F172A" text-anchor="middle">写</text>
+  <text x="596" y="300" font-size="16" fill="#0F172A">计数器场景用 AtomicInteger 的 CAS</text>
+  <text x="596" y="330" font-size="16" fill="#0F172A">（Compare-And-Swap）比加锁更轻</text>
+  <rect x="596" y="348" width="452" height="66" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="612" y="374" font-size="16" fill="#0F172A">AtomicInteger count = new AtomicInteger();</text>
+  <text x="612" y="400" font-size="16" fill="#0F172A">count.incrementAndGet(); // CAS，无需加锁</text>
+
+  <rect x="48" y="446" width="500" height="340" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="484" font-size="22" fill="#0F172A" font-weight="700">happens-before：满足关系才可见</text>
+  <text x="72" y="520" font-size="16" fill="#0F172A">1. 解锁先于后续加锁</text>
+  <text x="72" y="552" font-size="16" fill="#0F172A">2. volatile 写先于后续读</text>
+  <text x="72" y="584" font-size="16" fill="#0F172A">3. 线程 start() 先于线程内所有操作</text>
+  <text x="72" y="616" font-size="16" fill="#0F172A">4. 线程内操作先于其他线程 join() 返回</text>
+  <text x="72" y="658" font-size="16" fill="#475569">满足这些关系时前一个操作的写入才可见，</text>
+  <text x="72" y="686" font-size="16" fill="#475569">否则一切皆可能。</text>
+  <text x="72" y="726" font-size="16" fill="#475569">排查可见性问题：先找 happens-before 关系</text>
+
+  <rect x="572" y="446" width="500" height="340" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="596" y="484" font-size="22" fill="#C2410C" font-weight="700">锁粒度与死锁</text>
+  <text x="596" y="520" font-size="16" fill="#0F172A">锁的粒度要小，但过小的锁会带来更多上下文切换</text>
+  <text x="596" y="548" font-size="16" fill="#0F172A">更要避免在持锁期间做 IO 或调用外部服务</text>
+  <text x="596" y="588" font-size="16" fill="#0F172A" font-weight="700">死锁需要四个条件同时成立：</text>
+  <text x="596" y="620" font-size="16" fill="#0F172A">互斥 · 持有并等待 · 不可抢占 · 循环等待</text>
+  <text x="596" y="652" font-size="16" fill="#0F172A">最容易破坏循环等待——给所有锁定义全局顺序</text>
+  <text x="596" y="680" font-size="16" fill="#0F172A">并按序获取</text>
+  <text x="596" y="718" font-size="16" fill="#475569">排查：jstack 会直接打印</text>
+  <text x="596" y="746" font-size="16" fill="#475569">Found one Java-level deadlock</text>
+  <text x="596" y="774" font-size="16" fill="#475569">并给出涉事线程</text>
+
+  <rect x="48" y="812" width="1024" height="116" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="840" font-size="16" fill="#0F172A">排查「为什么没看到更新」：先找 happens-before 关系；没有关系就用</text>
+  <text x="72" y="868" font-size="16" fill="#0F172A">volatile、synchronized 或 AtomicInteger。锁粒度要小，但过小会带来更多上下文切换；</text>
+  <text x="72" y="896" font-size="16" fill="#C2410C">坑：volatile int i; i++ 仍会丢更新——volatile 不保证原子性。</text>
+</svg>

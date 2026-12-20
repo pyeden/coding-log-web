@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="线程生命周期与线程池：new Thread 后必须 start() 才启动新线程，直接调 run() 只是普通方法调用；Thread.sleep 响应中断并抛 InterruptedException，捕获后恢复中断标志；线程池解决创建成本与数量失控，newFixedThreadPool 无界队列会 OOM，生产用 new ThreadPoolExecutor 明确核心数、最大数、队列与拒绝策略，JDK 19 起 ExecutorService 实现 AutoCloseable，close() 等待已提交任务结束；虚拟线程由 JVM 调度，阻塞时自动卸载载体线程，适合阻塞式 IO 密集任务，不适合 CPU 密集任务，不能解决 synchronized 内阻塞，ThreadLocal 用完必须 remove()，StructuredTaskScope 是 JDK 21 预览特性。">
+  <title>线程生命周期与线程池：start()、中断、ThreadPoolExecutor 与虚拟线程</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。线程部分给出 new Thread、start()、直接调 run() 的差别，Thread.sleep 抛出 InterruptedException 后应恢复中断标志 Thread.currentThread().interrupt()，以及 start() 先于线程内操作、线程内操作先于 join() 返回。线程池部分给出 newFixedThreadPool 无界队列 OOM 风险、new ThreadPoolExecutor 的核心数/最大数/队列/拒绝策略、JDK 19 起 AutoCloseable 与 close() 等待任务结束。虚拟线程部分给出 JEP 444、JVM 调度、载体线程卸载、阻塞式 IO 密集适用与 CPU 密集不适用、synchronized 钉住载体线程、ThreadLocal 的 remove() 与 JEP 453 预览特性 StructuredTaskScope。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="980" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">线程生命周期与线程池：从 start() 到虚拟线程</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：Thread 的 start() 才是启动新线程；线程池解决线程创建成本与数量失控；虚拟线程阻塞时自动卸载载体线程。</text>
+
+  <rect x="48" y="124" width="500" height="440" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">线程生命周期：start() 才启动新线程</text>
+  <rect x="72" y="184" width="150" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="147" y="212" font-size="16" fill="#0F172A" text-anchor="middle">new Thread(...)</text>
+  <line x1="226" y1="206" x2="258" y2="206" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="264" y="184" width="120" height="44" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="324" y="212" font-size="16" fill="#0F172A" text-anchor="middle">start()</text>
+  <line x1="388" y1="206" x2="420" y2="206" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="426" y="184" width="98" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="475" y="212" font-size="16" fill="#0F172A" text-anchor="middle">新线程</text>
+
+  <rect x="72" y="244" width="452" height="148" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="272" font-size="16" fill="#C2410C" font-weight="700">直接调 run() 只是普通方法调用</text>
+  <text x="88" y="300" font-size="16" fill="#475569">Thread.sleep 会响应中断并抛 InterruptedException</text>
+  <text x="88" y="328" font-size="16" fill="#475569">捕获后应恢复中断标志：</text>
+  <text x="88" y="356" font-size="16" fill="#0F172A">Thread.currentThread().interrupt()</text>
+  <text x="88" y="380" font-size="16" fill="#C2410C">否则上层无法感知取消</text>
+
+  <rect x="72" y="408" width="452" height="72" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="88" y="438" font-size="16" fill="#0F172A">• 线程 start() 先于线程内所有操作</text>
+  <text x="88" y="466" font-size="16" fill="#0F172A">• 线程内操作先于其他线程 join() 返回</text>
+
+  <text x="72" y="514" font-size="16" fill="#475569">代码示例：while (running) { Thread.sleep(10); }</text>
+  <text x="72" y="542" font-size="16" fill="#475569">running 是 volatile，stop() 的写入其他线程可见</text>
+
+  <rect x="572" y="124" width="500" height="440" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="162" font-size="22" fill="#047857" font-weight="700">线程池（thread pool）</text>
+  <text x="596" y="196" font-size="16" fill="#0F172A">解决线程创建成本与数量失控</text>
+  <text x="596" y="226" font-size="16" fill="#0F172A">Executors.newFixedThreadPool 使用无界队列</text>
+  <text x="596" y="254" font-size="16" fill="#C2410C">任务积压时会 OOM</text>
+  <text x="596" y="290" font-size="16" fill="#0F172A">生产环境通常直接 new ThreadPoolExecutor(...)</text>
+  <text x="596" y="318" font-size="16" fill="#0F172A">明确核心数、最大数、队列与拒绝策略</text>
+  <text x="596" y="354" font-size="16" fill="#0F172A">JDK 19 起 ExecutorService 实现 AutoCloseable</text>
+  <text x="596" y="382" font-size="16" fill="#0F172A">close() 会等待已提交任务结束</text>
+  <rect x="596" y="400" width="452" height="68" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="612" y="426" font-size="16" fill="#0F172A">try (ExecutorService pool =</text>
+  <text x="612" y="452" font-size="16" fill="#0F172A">    Executors.newFixedThreadPool(2)) { }</text>
+  <rect x="596" y="486" width="452" height="58" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="612" y="512" font-size="16" fill="#C2410C">PoolDemo：try-with-resources 保证关闭</text>
+  <text x="612" y="534" font-size="16" fill="#475569">VirtualThreadDemo：close() 等待全部任务结束</text>
+
+  <rect x="48" y="592" width="1024" height="356" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="630" font-size="22" fill="#0F172A" font-weight="700">虚拟线程（Virtual Threads，Java 21 正式，JEP 444）</text>
+  <text x="72" y="664" font-size="16" fill="#0F172A">• 由 JVM 而非操作系统调度</text>
+  <text x="72" y="694" font-size="16" fill="#0F172A">• 阻塞时自动卸载载体线程（carrier thread）</text>
+  <text x="72" y="724" font-size="16" fill="#0F172A">• 因此可以创建上百万个</text>
+  <text x="72" y="754" font-size="16" fill="#0F172A">• 适合阻塞式 IO 密集任务，不适合 CPU 密集任务</text>
+  <text x="72" y="784" font-size="16" fill="#0F172A">• 不能靠它解决 synchronized 内的阻塞问题</text>
+  <text x="72" y="812" font-size="16" fill="#C2410C">（会钉住载体线程，坑：改用 ReentrantLock）</text>
+  <text x="72" y="848" font-size="16" fill="#0F172A">代码：Executors.newVirtualThreadPerTaskExecutor()</text>
+  <text x="72" y="876" font-size="16" fill="#475569">IntStream.range(0, 10_000) → pool.submit(...)</text>
+
+  <text x="596" y="664" font-size="16" fill="#0F172A">ThreadLocal 在虚拟线程下要谨慎：</text>
+  <text x="596" y="694" font-size="16" fill="#475569">• 每个虚拟线程都有独立副本</text>
+  <text x="596" y="724" font-size="16" fill="#475569">• 任务量大时可能造成内存膨胀</text>
+  <text x="596" y="754" font-size="16" fill="#475569">• 线程池复用时又可能带来脏数据</text>
+  <text x="596" y="784" font-size="16" fill="#475569">• 用完必须 remove()</text>
+  <rect x="596" y="804" width="452" height="94" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="612" y="830" font-size="16" fill="#C2410C">StructuredTaskScope 是 JDK 21 预览特性</text>
+  <text x="612" y="856" font-size="16" fill="#475569">（JEP 453），需要 --enable-preview</text>
+  <text x="612" y="882" font-size="16" fill="#C2410C">生产代码暂不建议依赖</text>
+</svg>
