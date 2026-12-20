@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 768" width="1120" height="768" role="img" aria-label="图 1 继承与动态绑定：继承表达 is-a 关系；基类指针或引用指向派生类对象时，virtual 成员函数在运行时按动态类型分派，这就是多态；含虚函数的类通常带一张虚表（vtable），每个对象含一个指向该表的指针（vptr），调用虚函数是一次间接跳转、对象多出一个指针大小；原文三条纪律：基类析构函数必须是 virtual、派生类重写时写 override、不希望被继续继承或重写时写 final；纯虚函数 = 0 让类成为抽象类，不能直接实例化，只能作为接口。">
+  <title>图 1 继承与动态绑定</title>
+  <desc>按原文「继承与动态绑定」绘制：左上蓝卡是继承表达 is-a 与多态；右上绿卡是虚表 vtable 与 vptr 的成本；中部是 Circle 对象、vptr、虚表与函数实现的间接跳转路径；底部橙卡是原文三条纪律与抽象类。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="768" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">继承与动态绑定：虚表如何分派</text>
+  <text x="48" y="92" font-size="16" fill="#475569">基类指针或引用指向派生类对象，virtual 成员函数在运行时根据动态类型分派</text>
+
+  <rect x="48" y="116" width="492" height="210" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">继承表达 is-a</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A">继承（inheritance）表达「is-a」关系</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">基类指针或引用指向派生类对象</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">若成员函数是 virtual，调用在运行时</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">根据对象的动态类型分派</text>
+  <text x="72" y="296" font-size="16" fill="#059669">这就是多态（polymorphism）</text>
+
+  <rect x="564" y="116" width="508" height="210" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">虚表（vtable）与 vptr</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">含虚函数的类通常带一张虚函数表</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">每个对象含一个指向该表的指针（vptr）</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A">调用虚函数是一次间接跳转</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">对象也会多出一个指针大小</text>
+  <text x="588" y="296" font-size="16" fill="#C2410C">「为所有函数加 virtual」既无必要也有成本</text>
+
+  <rect x="48" y="346" width="1024" height="220" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="380" font-size="22" font-weight="700" fill="#2563EB">对象、vptr 与虚表：调用虚函数是一次间接跳转</text>
+
+  <rect x="72" y="410" width="230" height="112" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="440" font-size="16" font-weight="700" fill="#0F172A">Circle 对象</text>
+  <text x="92" y="468" font-size="16" fill="#0F172A" class="mono">r_ + vptr</text>
+  <text x="92" y="496" font-size="16" fill="#475569">vptr 指向虚表</text>
+
+  <line x1="302" y1="470" x2="366" y2="470" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="372" y="402" width="380" height="138" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="392" y="432" font-size="16" font-weight="700" fill="#059669">Circle 的虚表（vtable）</text>
+  <text x="392" y="466" font-size="16" fill="#0F172A" class="mono">name() → Circle::name</text>
+  <text x="392" y="496" font-size="16" fill="#0F172A" class="mono">area() → Circle::area</text>
+  <text x="392" y="524" font-size="16" fill="#475569">槽位指向派生类重写的实现</text>
+
+  <line x1="752" y1="470" x2="806" y2="470" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="812" y="410" width="236" height="112" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="832" y="440" font-size="16" font-weight="700" fill="#C2410C">调用 s-&gt;area()</text>
+  <text x="832" y="468" font-size="16" fill="#0F172A">一次间接跳转</text>
+  <text x="832" y="496" font-size="16" fill="#0F172A">按动态类型分派</text>
+
+  <rect x="48" y="586" width="1024" height="154" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="620" font-size="22" font-weight="700" fill="#EA580C">三条纪律（原文）</text>
+  <text x="72" y="650" font-size="16" fill="#0F172A">1. 基类析构函数必须是 virtual，否则通过基类指针 delete 派生类对象是未定义行为</text>
+  <text x="72" y="678" font-size="16" fill="#0F172A">2. 派生类重写（override）时写 override，让编译器检查签名是否真的匹配</text>
+  <text x="72" y="706" font-size="16" fill="#0F172A">3. 不希望被继续继承或重写时写 final；纯虚函数 = 0 让类成为抽象类，不能直接实例化</text>
+</svg>

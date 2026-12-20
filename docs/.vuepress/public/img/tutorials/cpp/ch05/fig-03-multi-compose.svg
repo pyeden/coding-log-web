@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 834" width="1120" height="834" role="img" aria-label="图 3 多继承、虚继承与组合：多继承常见用途是一个实现加多个纯接口；菱形继承中两个中间类继承同一基类，最终类含两份基类子对象，访问基类成员产生歧义；虚继承让最终类只保留一份共享基类子对象，代价是布局更复杂、转换更慢；工程上接口用纯虚类，实现复用优先用组合；继承是编译期最紧的耦合，组合通过成员对象复用实现，耦合更松、测试更容易；Car 有 Engine 应组合，Circle 是一种 Shape 才可以继承，默认选组合。">
+  <title>图 3 多继承、虚继承与组合</title>
+  <desc>按原文「多继承与虚继承」「组合优于继承」绘制：顶部蓝卡是多继承与菱形继承的风险，绿卡是虚继承的共享基类子对象与代价；中部是普通菱形继承与虚继承的子对象份数对照；底部橙卡是组合优于继承的耦合理由与 is-a / has-a 判断标准。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="834" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">多继承、虚继承与组合</text>
+  <text x="48" y="92" font-size="16" fill="#475569">多继承常见于「一个实现 + 多个纯接口」；数据与实现复用优先组合</text>
+
+  <rect x="48" y="116" width="492" height="270" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">多继承与菱形继承</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A">多继承（multiple inheritance）</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">常见用途：「一个实现 + 多个纯接口」</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">风险是菱形继承：两个中间类继承同一基类</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">最终类会含两份基类子对象</text>
+  <text x="72" y="296" font-size="16" fill="#C2410C">访问基类成员产生歧义</text>
+  <text x="72" y="324" font-size="16" fill="#475569">接口用纯虚类，实现复用优先用组合</text>
+
+  <rect x="564" y="116" width="508" height="270" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">虚继承（virtual inheritance）</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">让最终类只保留一份共享基类子对象</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">代价：布局更复杂、转换更慢</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A">工程上更常见的做法：</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">接口用纯虚类</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A">实现复用优先用组合（composition）</text>
+  <text x="588" y="324" font-size="16" fill="#475569">只有确实需要运行时多态接口时才用公有继承</text>
+
+  <rect x="48" y="406" width="1024" height="212" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="438" font-size="22" font-weight="700" fill="#2563EB">普通菱形继承：两份 Base 子对象</text>
+  <text x="572" y="438" font-size="22" font-weight="700" fill="#059669">虚继承：一份共享 Base 子对象</text>
+
+  <line x1="250" y1="486" x2="155" y2="506" stroke="#475569" stroke-width="1.5"/>
+  <line x1="250" y1="486" x2="355" y2="506" stroke="#475569" stroke-width="1.5"/>
+  <line x1="155" y1="540" x2="250" y2="560" stroke="#475569" stroke-width="1.5"/>
+  <line x1="355" y1="540" x2="250" y2="560" stroke="#475569" stroke-width="1.5"/>
+  <rect x="190" y="452" width="120" height="34" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="250" y="475" font-size="16" fill="#0F172A" text-anchor="middle">Base</text>
+  <rect x="90" y="506" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="155" y="529" font-size="16" fill="#0F172A" text-anchor="middle">中间类 1</text>
+  <rect x="290" y="506" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="355" y="529" font-size="16" fill="#0F172A" text-anchor="middle">中间类 2</text>
+  <rect x="185" y="560" width="130" height="34" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="250" y="583" font-size="16" fill="#0F172A" text-anchor="middle">最终类</text>
+  <text x="440" y="494" font-size="16" fill="#C2410C">最终类含两份</text>
+  <text x="440" y="522" font-size="16" fill="#C2410C">Base 子对象</text>
+  <text x="440" y="550" font-size="16" fill="#C2410C">访问产生歧义</text>
+
+  <line x1="750" y1="486" x2="655" y2="506" stroke="#059669" stroke-width="1.5"/>
+  <line x1="750" y1="486" x2="855" y2="506" stroke="#059669" stroke-width="1.5"/>
+  <line x1="655" y1="540" x2="750" y2="560" stroke="#059669" stroke-width="1.5"/>
+  <line x1="855" y1="540" x2="750" y2="560" stroke="#059669" stroke-width="1.5"/>
+  <rect x="690" y="452" width="120" height="34" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="750" y="475" font-size="16" fill="#0F172A" text-anchor="middle">Base</text>
+  <rect x="590" y="506" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="655" y="529" font-size="16" fill="#0F172A" text-anchor="middle">中间类 1</text>
+  <rect x="790" y="506" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="855" y="529" font-size="16" fill="#0F172A" text-anchor="middle">中间类 2</text>
+  <rect x="685" y="560" width="130" height="34" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="750" y="583" font-size="16" fill="#0F172A" text-anchor="middle">最终类</text>
+  <text x="932" y="494" font-size="16" fill="#059669">只保留一份</text>
+  <text x="932" y="522" font-size="16" fill="#059669">Base 子对象</text>
+  <text x="932" y="550" font-size="16" fill="#475569">布局更复杂</text>
+  <text x="932" y="578" font-size="16" fill="#475569">转换更慢</text>
+
+  <rect x="48" y="640" width="1024" height="160" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="674" font-size="22" font-weight="700" fill="#EA580C">组合优于继承：判断 is-a 还是 has-a</text>
+  <text x="72" y="704" font-size="16" fill="#0F172A">继承是编译期最紧的耦合：基类改动会影响所有派生类，且派生类暴露基类全部接口</text>
+  <text x="72" y="732" font-size="16" fill="#0F172A">组合（composition）通过成员对象复用实现，耦合更松、测试更容易</text>
+  <text x="72" y="760" font-size="16" fill="#0F172A">Car 有 Engine，应组合；Circle 是一种 Shape，才可以继承。默认选组合，只有确实需要运行时多态接口时才用公有继承</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 728" width="1120" height="728" role="img" aria-label="图 2 对象切片与 dynamic_cast / RTTI：把派生类对象按值赋给基类对象时，只拷贝基类子对象，派生类部分被切掉，虚函数也不再分派到派生类；参数写成 void f(Base b) 是典型诱因，改成 void f(const Base&amp; b) 即可保留多态；dynamic_cast 用于多态类型的安全向下转换，指针转换失败返回 nullptr，引用转换失败抛 std::bad_cast，依赖 RTTI 且有运行时开销；原文示例 by_value(d) 输出 base、by_ref(d) 输出 derived，对 Base plain 的转换得到 nullptr 并输出 1。">
+  <title>图 2 对象切片与 dynamic_cast / RTTI</title>
+  <desc>按原文「对象切片」「dynamic_cast 与运行时类型识别」绘制：左上蓝卡是按值传递导致的切片与 Base 子对象示意；右上绿卡是 dynamic_cast 的失败行为、RTTI 开销与设计建议；底部橙卡是原文两段示例代码与预期输出。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="728" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">对象切片与 dynamic_cast / RTTI</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按值传递会切掉派生部分；dynamic_cast 指针失败返回 nullptr，引用失败抛 std::bad_cast</text>
+
+  <rect x="48" y="116" width="492" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">对象切片（object slicing）</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A">把派生类对象按值赋给基类对象</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">只拷贝基类子对象，派生类部分被「切掉」</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">虚函数也不再分派到派生类</text>
+
+  <rect x="72" y="270" width="190" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="90" y="302" font-size="16" font-weight="700" fill="#0F172A">Derived 对象</text>
+  <text x="90" y="330" font-size="16" fill="#475569">Base + Derived</text>
+  <line x1="266" y1="312" x2="300" y2="312" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="310" y="270" width="200" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="328" y="302" font-size="16" font-weight="700" fill="#0F172A">Base 拷贝</text>
+  <text x="328" y="330" font-size="16" fill="#C2410C">只剩 Base 子对象</text>
+
+  <text x="72" y="388" font-size="16" fill="#0F172A">诱因：<tspan class="mono">void f(Base b)</tspan> → 改成 <tspan class="mono">const Base&amp; b</tspan></text>
+
+  <rect x="564" y="116" width="508" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">dynamic_cast 与 RTTI</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">用于多态类型的安全向下转换</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">指针转换失败返回 <tspan class="mono">nullptr</tspan></text>
+  <text x="588" y="240" font-size="16" fill="#0F172A">引用转换失败抛 <tspan class="mono">std::bad_cast</tspan></text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">依赖 RTTI（run-time type information）</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A">有运行时开销，通常意味着设计上可用虚函数替代</text>
+  <text x="588" y="324" font-size="16" fill="#0F172A">能用虚函数表达的行为，不要用</text>
+  <text x="588" y="352" font-size="16" fill="#C2410C">dynamic_cast 分支堆砌</text>
+
+  <rect x="48" y="440" width="1024" height="240" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="474" font-size="22" font-weight="700" fill="#EA580C">原文示例与预期输出</text>
+  <text x="72" y="510" font-size="16" fill="#0F172A" class="mono">void by_value(Base b) { std::cout &lt;&lt; b.who() &lt;&lt; '\n'; }        // 切片</text>
+  <text x="72" y="538" font-size="16" fill="#0F172A" class="mono">void by_ref(const Base&amp; b) { std::cout &lt;&lt; b.who() &lt;&lt; '\n'; }</text>
+  <text x="72" y="578" font-size="16" fill="#0F172A">by_value(d) 输出 base（切片后动态类型是 Base）；by_ref(d) 输出 derived（引用保留动态类型）</text>
+  <text x="72" y="614" font-size="16" fill="#0F172A">第二个示例：dynamic_cast&lt;Derived*&gt;(b.get()) 成功后调用 hello()；对 Base plain 转换得到 nullptr，输出 1</text>
+  <text x="72" y="650" font-size="16" fill="#C2410C">原则：能用虚函数表达的行为，不要用 dynamic_cast 分支堆砌</text>
+</svg>
