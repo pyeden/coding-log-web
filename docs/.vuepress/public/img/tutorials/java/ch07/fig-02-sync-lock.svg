@@ -12,7 +12,7 @@
   <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">同步、锁与 volatile：JMM 可见性与 happens-before</text>
   <text x="48" y="92" font-size="16" fill="#475569">原文：没有同步时，一个线程的写入不保证对另一线程可见。共享可变状态是并发问题的根源。</text>
 
-  <rect x="48" y="124" width="500" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="48" y="124" width="500" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">JMM 与可见性</text>
   <text x="72" y="196" font-size="16" fill="#0F172A">线程是 JVM 调度的最小单位，每个线程有自己的栈</text>
   <text x="72" y="224" font-size="16" fill="#0F172A">堆与静态区共享；共享可变状态是并发问题的根源</text>
@@ -25,7 +25,7 @@
   <text x="72" y="350" font-size="16" fill="#0F172A">volatile：保证可见性与有序性，不保证原子性</text>
   <text x="72" y="380" font-size="16" fill="#0F172A">synchronized：互斥 + 可见性</text>
 
-  <rect x="572" y="124" width="500" height="290" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <rect x="572" y="124" width="500" height="300" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
   <text x="596" y="162" font-size="22" fill="#047857" font-weight="700">i++ 不是原子操作</text>
   <text x="596" y="196" font-size="16" fill="#0F172A">i++ 包含读、加、写三步：</text>
   <rect x="596" y="212" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
