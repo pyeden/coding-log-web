@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" width="1120" height="812" role="img" aria-label="字符串与 equals、== 比较语义：基本类型 == 比值，引用类型 == 比引用地址，比较内容必须用 equals。字符串常量池偶尔让 == 看起来对，一旦来自 new 或运行时拼接就翻车；a.toUpperCase 返回新对象，a 不变。Integer 缓存 -128~127，127 时 a == b 为 true，128 为 false，包装类比较永远用 equals。">
+  <title>字符串与 equals / == 比较语义</title>
+  <desc>按原文「核心概念」「代码示例」绘制。基本类型比较用 == 比的是值，引用类型用 == 比的是引用地址，比较内容必须用 equals。String a = "abc"; String b = a.toUpperCase(); 返回新对象，a 不变。用 == 比较字符串时，字符串常量池偶尔让结果「看起来对」，一旦来自 new 或运行时拼接就翻车。Integer 缓存 -128~127，于是 Integer a = 127, b = 127 时 a == b 为 true，而 128 为 false；结论只有一条：包装类比较永远用 equals。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="812" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">字符串与 equals / == 比较语义</text>
+  <text x="48" y="88" font-size="16" fill="#475569">基本类型 == 比的是值；引用类型 == 比的是引用地址；比较内容必须用 equals。</text>
+
+  <rect x="48" y="124" width="504" height="436" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" font-weight="700" fill="#1D4ED8">字符串：常量池与不可变性</text>
+  <text x="72" y="204" font-size="18" fill="#1E40AF">String a = "abc";</text>
+  <rect x="72" y="220" width="456" height="54" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="253" font-size="16" fill="#334155">a → "abc"（字符串常量池）</text>
+  <text x="72" y="312" font-size="18" fill="#1E40AF">String b = a.toUpperCase();</text>
+  <rect x="72" y="328" width="456" height="54" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="361" font-size="16" fill="#334155">b → "ABC"（返回新对象，a 不变）</text>
+  <rect x="72" y="404" width="456" height="124" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="92" y="434" font-size="16" font-weight="600" fill="#C2410C">用 == 比较字符串：</text>
+  <text x="92" y="462" font-size="16" fill="#C2410C">字符串常量池偶尔让结果「看起来对」，</text>
+  <text x="92" y="490" font-size="16" fill="#C2410C">一旦来自 new 或运行时拼接就翻车。</text>
+
+  <rect x="576" y="124" width="496" height="436" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="600" y="164" font-size="22" font-weight="700" fill="#047857">包装类：Integer 缓存 -128~127</text>
+  <text x="600" y="204" font-size="18" fill="#065F46">Integer a = 127, b = 127;</text>
+  <text x="600" y="234" font-size="18" font-weight="700" fill="#059669">a == b → true</text>
+  <text x="600" y="278" font-size="18" fill="#065F46">Integer c = 128, d = 128;</text>
+  <text x="600" y="308" font-size="18" font-weight="700" fill="#C2410C">c == d → false</text>
+  <rect x="600" y="336" width="310" height="44" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="755" y="364" font-size="16" font-weight="600" fill="#047857" text-anchor="middle">-128 ~ 127 缓存</text>
+  <rect x="918" y="336" width="70" height="44" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="953" y="364" font-size="16" font-weight="600" fill="#C2410C" text-anchor="middle">128</text>
+  <text x="600" y="420" font-size="16" fill="#475569">127 在缓存内，128 不在缓存范围内。</text>
+  <text x="600" y="448" font-size="16" fill="#C2410C">结论只有一条：包装类比较永远用 equals。</text>
+
+  <rect x="48" y="584" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="624" font-size="18" font-weight="700" fill="#0F172A">一张表记住三种比较</text>
+  <text x="72" y="666" font-size="16" font-weight="600" fill="#475569">比较对象</text>
+  <text x="520" y="666" font-size="16" font-weight="600" fill="#475569">用 ==</text>
+  <text x="790" y="666" font-size="16" font-weight="600" fill="#475569">用 equals</text>
+  <line x1="72" y1="682" x2="1048" y2="682" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="718" font-size="16" fill="#334155">基本类型</text>
+  <text x="520" y="718" font-size="16" fill="#334155">比的是值</text>
+  <text x="790" y="718" font-size="16" fill="#334155">—</text>
+  <line x1="72" y1="734" x2="1048" y2="734" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="770" font-size="16" fill="#334155">引用类型（含 String、包装类）</text>
+  <text x="520" y="770" font-size="16" fill="#334155">比的是引用地址</text>
+  <text x="790" y="770" font-size="16" fill="#334155">比较内容</text>
+</svg>

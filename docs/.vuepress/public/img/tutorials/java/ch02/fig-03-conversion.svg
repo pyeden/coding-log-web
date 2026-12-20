@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" aria-label="类型转换、装箱拆箱与变量作用域：int max = Integer.MAX_VALUE 后 max + 1 得到 -2147483648，静默回绕；Math.addExact 捕获 ArithmeticException；long wide = max + 1L 提升为 long 后再运算；两个 int 相乘需先 (long) a * b。Integer 缓存 -128~127。var 是 Java 10 局部变量类型推断，不是动态类型。">
+  <title>类型转换、装箱拆箱与变量作用域</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。整数溢出不会报错：int max = Integer.MAX_VALUE 时 max + 1 得到 -2147483648，静默回绕；Math.addExact(max, 1) 抛出 ArithmeticException，示例中捕获并输出「溢出被捕获」；long wide = max + 1L 把运算提升为 long；两个 int 相乘即使赋给 long 也已溢出，需先 (long) a * b。装箱（boxing）与拆箱让基本类型和包装类相互转换，Integer 缓存 -128~127，于是 Integer a = 127, b = 127 时 a == b 为 true，而 128 为 false，包装类比较永远用 equals。var（Java 10）是局部变量类型推断，编译期推导出确定类型，不是动态类型，不能用于字段、方法参数，也不能声明为 null；var x = 1; x = "s"; 直接编译失败。块级变量离开大括号即不可见，for 的循环变量属于循环体；把声明尽量靠近使用点；final 除了表达不可变，也让 lambda 捕获与编译期常量折叠更明确。字面量支持下划线分隔与进制前缀，long 加 L 后缀，float 加 f 后缀。字符串拼接中只要一侧是 String，另一侧就会被转成字符串，1 + 2 + "3" 得到 33，"1" + 2 + 3 得到 123。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="920" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">类型转换、装箱拆箱与变量作用域</text>
+  <text x="48" y="88" font-size="16" fill="#475569">溢出不会报错，必须主动防御；包装类比较永远用 equals；var 是编译期类型推断。</text>
+
+  <rect x="48" y="124" width="504" height="400" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" font-weight="700" fill="#1D4ED8">数值提升与溢出防御</text>
+  <text x="72" y="202" font-size="18" fill="#1E40AF">int max = Integer.MAX_VALUE;</text>
+  <text x="72" y="236" font-size="18" font-weight="700" fill="#C2410C">max + 1 → -2147483648</text>
+  <text x="72" y="264" font-size="16" fill="#475569">（静默回绕，不抛异常）</text>
+  <text x="72" y="302" font-size="18" fill="#1E40AF">Math.addExact(max, 1)</text>
+  <text x="72" y="330" font-size="16" fill="#475569">→ 抛出 ArithmeticException，</text>
+  <text x="72" y="358" font-size="16" fill="#475569">示例中捕获并输出「溢出被捕获」</text>
+  <text x="72" y="398" font-size="18" fill="#1E40AF">long wide = max + 1L;</text>
+  <text x="72" y="426" font-size="16" fill="#475569">// 提升为 long 后再运算</text>
+  <text x="72" y="462" font-size="16" fill="#475569">两个 int 相乘即使赋给 long 也已溢出，</text>
+  <text x="72" y="490" font-size="16" fill="#C2410C">需先 (long) a * b</text>
+
+  <rect x="576" y="124" width="496" height="400" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="600" y="164" font-size="22" font-weight="700" fill="#047857">装箱 / 拆箱与 Integer 缓存</text>
+  <text x="600" y="202" font-size="18" fill="#065F46">Integer a = 127, b = 127;</text>
+  <text x="600" y="232" font-size="18" font-weight="700" fill="#059669">a == b → true</text>
+  <text x="600" y="270" font-size="18" fill="#065F46">Integer c = 128, d = 128;</text>
+  <text x="600" y="300" font-size="18" font-weight="700" fill="#C2410C">c == d → false</text>
+  <rect x="600" y="326" width="300" height="44" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="750" y="354" font-size="16" font-weight="600" fill="#047857" text-anchor="middle">-128 ~ 127 缓存</text>
+  <rect x="908" y="326" width="70" height="44" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="943" y="354" font-size="16" font-weight="600" fill="#C2410C" text-anchor="middle">128</text>
+  <text x="600" y="410" font-size="16" fill="#475569">Integer 缓存 -128~127：127 为 true，128 为 false。</text>
+  <text x="600" y="440" font-size="16" fill="#C2410C">结论只有一条：包装类比较永远用 equals。</text>
+  <text x="600" y="478" font-size="16" fill="#475569">装箱（boxing）让基本类型与包装类相互转换。</text>
+
+  <rect x="48" y="548" width="1024" height="340" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="588" font-size="18" font-weight="700" fill="#0F172A">var 类型推断与变量作用域（Java 10 起）</text>
+  <text x="72" y="630" font-size="16" fill="#1E40AF">var name = "Java"; // 推导为 String</text>
+  <text x="72" y="662" font-size="16" fill="#1E40AF">var count = 21; // 推导为 int</text>
+  <text x="72" y="694" font-size="16" fill="#C2410C">var x = 1; x = "s"; // 直接编译失败</text>
+  <text x="72" y="732" font-size="16" fill="#475569">var 不是动态类型：不能用于字段、方法参数，</text>
+  <text x="72" y="760" font-size="16" fill="#475569">也不能声明为 null。</text>
+  <text x="580" y="630" font-size="16" fill="#475569">块级变量离开 {} 即不可见，</text>
+  <text x="580" y="662" font-size="16" fill="#475569">for 的循环变量属于循环体。</text>
+  <text x="580" y="700" font-size="16" fill="#475569">把声明尽量靠近使用点；final 除了表达不可变，</text>
+  <text x="580" y="728" font-size="16" fill="#475569">也让 lambda 捕获与编译期常量折叠更明确。</text>
+  <line x1="72" y1="788" x2="1048" y2="788" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="824" font-size="16" fill="#475569">字符串拼接：一侧是 String 时另一侧会被转成字符串——1 + 2 + "3" 得到 33，"1" + 2 + 3 得到 123。</text>
+</svg>

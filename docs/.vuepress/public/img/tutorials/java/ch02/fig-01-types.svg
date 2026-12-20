@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="Java 的两套类型世界：8 种基本类型、引用类型与包装类型。基本类型没有 null，直接存值；引用类型存的是对象引用，默认值 null。基本类型比较用 == 比的是值，引用类型用 == 比的是引用地址，比较内容必须用 equals。装箱让基本类型与包装类相互转换，Integer 缓存 -128~127。">
+  <title>Java 的基本类型、引用类型与包装类型</title>
+  <desc>按原文「核心概念」绘制。Java 是静态强类型语言，变量声明即确定类型，编译期完成类型检查。类型分两类：8 种基本类型（primitive）boolean、byte、short、int、long、char、float、double；引用类型（reference type）包括类、接口、数组、枚举、record。基本类型没有 null，直接存值；引用类型存的是对象引用，默认值 null。基本类型比较用 == 比的是值，引用类型用 == 比的是引用地址，比较内容必须用 equals。装箱（boxing）让基本类型与包装类相互转换，Integer 缓存 -128~127，于是 Integer a = 127, b = 127 时 a == b 为 true，而 128 为 false；结论是包装类比较永远用 equals。整数有明确位宽与范围：int 32 位（约 ±21 亿），long 64 位，超出范围会静默回绕（wrap-around），不抛异常；char 是 16 位 UTF-16 码元，一个码点可能由两个 char 组成。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">Java 的两套类型世界：基本类型、引用类型与包装类型</text>
+  <text x="48" y="88" font-size="16" fill="#475569">Java 是静态强类型语言：变量声明即确定类型，编译期完成类型检查。</text>
+
+  <rect x="48" y="124" width="472" height="470" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" font-weight="700" fill="#1D4ED8">基本类型（primitive）8 种</text>
+  <text x="72" y="194" font-size="16" fill="#475569">直接存值，没有 null</text>
+  <rect x="72" y="218" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="172" y="249" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">boolean</text>
+  <rect x="288" y="218" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="388" y="249" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">byte</text>
+  <rect x="72" y="278" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="172" y="309" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">short</text>
+  <rect x="288" y="278" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="388" y="309" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">int</text>
+  <rect x="72" y="338" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="172" y="369" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">long</text>
+  <rect x="288" y="338" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="388" y="369" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">char</text>
+  <rect x="72" y="398" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="172" y="429" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">float</text>
+  <rect x="288" y="398" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="388" y="429" font-size="18" font-weight="600" fill="#1E40AF" text-anchor="middle">double</text>
+  <text x="72" y="482" font-size="16" fill="#475569">int 32 位（约 ±21 亿），long 64 位</text>
+  <text x="72" y="510" font-size="16" fill="#475569">char 是 16 位 UTF-16 码元</text>
+  <text x="72" y="538" font-size="16" fill="#475569">一个码点可能由两个 char 组成</text>
+
+  <rect x="544" y="124" width="528" height="470" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="568" y="164" font-size="22" font-weight="700" fill="#047857">引用类型（reference type）</text>
+  <text x="568" y="194" font-size="16" fill="#475569">存的是对象引用，默认值 null</text>
+  <rect x="568" y="218" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="644" y="248" font-size="18" font-weight="600" fill="#047857" text-anchor="middle">类</text>
+  <rect x="734" y="218" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="810" y="248" font-size="18" font-weight="600" fill="#047857" text-anchor="middle">接口</text>
+  <rect x="900" y="218" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="976" y="248" font-size="18" font-weight="600" fill="#047857" text-anchor="middle">数组</text>
+  <rect x="568" y="278" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="644" y="308" font-size="18" font-weight="600" fill="#047857" text-anchor="middle">枚举</text>
+  <rect x="734" y="278" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="810" y="308" font-size="18" font-weight="600" fill="#047857" text-anchor="middle">record</text>
+  <text x="568" y="366" font-size="16" fill="#475569">基本类型比较用 == 比的是值；</text>
+  <text x="568" y="394" font-size="16" fill="#475569">引用类型用 == 比的是引用地址，</text>
+  <text x="568" y="422" font-size="16" fill="#475569">比较内容必须用 equals。</text>
+
+  <rect x="568" y="444" width="480" height="132" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="588" y="474" font-size="16" fill="#C2410C">装箱（boxing）让基本类型与包装类相互转换</text>
+  <text x="588" y="502" font-size="16" fill="#C2410C">Integer 缓存 -128~127：</text>
+  <text x="588" y="530" font-size="16" fill="#C2410C">Integer a = 127, b = 127; a == b 为 true</text>
+  <text x="588" y="558" font-size="16" font-weight="600" fill="#C2410C">而 128 为 false。包装类比较永远用 equals。</text>
+
+  <rect x="48" y="618" width="1024" height="150" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="650" font-size="18" font-weight="700" fill="#0F172A">默认值与比较规则</text>
+  <text x="72" y="680" font-size="16" fill="#475569">基本类型没有 null，直接存值；引用类型存的是对象引用，默认值 null。</text>
+  <text x="72" y="708" font-size="16" fill="#475569">基本类型用 == 比较值；引用类型用 == 比较引用地址，比较内容必须用 equals。</text>
+  <text x="72" y="736" font-size="16" fill="#C2410C">整数超出范围会静默回绕（wrap-around），不抛异常；需要精确计算时用 Math.addExact 等方法显式捕获溢出。</text>
+</svg>
