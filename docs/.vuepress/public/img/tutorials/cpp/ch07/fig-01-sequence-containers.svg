@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="图 1 顺序容器对比：std::vector 是默认选择，连续内存、随机访问 O(1)、尾部插入摊还 O(1)、中间插入 O(n)；容量 capacity 与大小 size 要分清，reserve 预留容量避免反复扩容，resize 改变元素个数，shrink_to_fit 只是请求不保证生效；std::array 是固定长度的栈上数组、大小必须是编译期常量、没有堆分配，std::string 本质是字符容器，std::deque 支持两端高效插入，std::list 只在确实需要 O(1) 中间插入或拼接时才考虑，节点分散、遍历缓存不友好。">
+  <title>图 1 顺序容器对比</title>
+  <desc>按原文「顺序容器」绘制：左上蓝卡是 std::vector 默认选择与容量、大小操作；右上绿卡是 array、string、deque、list 的定位；底部橙卡是原文「复杂度与选型」的选型要点。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="640" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">顺序容器对比：vector 是默认选择</text>
+  <text x="48" y="92" font-size="16" fill="#475569">连续内存的 vector、固定长度的 array、字符容器 string、双端 deque 与节点式 list</text>
+
+  <rect x="48" y="116" width="492" height="238" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">std::vector（默认选择）</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A">连续内存、随机访问 O(1)</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">尾部插入摊还 O(1)、中间插入 O(n)</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">容量（capacity）与大小（size）要分清</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">reserve 预留容量避免反复扩容</text>
+  <text x="72" y="296" font-size="16" fill="#0F172A">resize 改变元素个数</text>
+  <text x="72" y="324" font-size="16" fill="#C2410C">shrink_to_fit 只是请求，不保证生效</text>
+
+  <rect x="564" y="116" width="508" height="238" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">其他顺序容器</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A" class="mono">std::array 固定长度的栈上数组</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">大小必须是编译期常量，没有堆分配</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A" class="mono">std::string 本质是字符容器</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A" class="mono">std::deque 支持两端高效插入</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A">std::list 只在确实需要 O(1) 中间插入/拼接时</text>
+  <text x="588" y="324" font-size="16" fill="#0F172A">才考虑：节点分散，遍历缓存不友好</text>
+
+  <rect x="48" y="374" width="1024" height="236" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="410" font-size="22" font-weight="700" fill="#EA580C">选型要点（原文「复杂度与选型」）</text>
+  <text x="72" y="446" font-size="16" fill="#0F172A">默认 vector；只在需要稳定节点与 O(1) 拼接时考虑 list</text>
+  <text x="72" y="474" font-size="16" fill="#0F172A">固定大小且生命周期短 → array</text>
+  <text x="72" y="502" font-size="16" fill="#0F172A">字符串拼接多 → 先 reserve，避免反复分配</text>
+  <text x="72" y="530" font-size="16" fill="#0F172A">选择容器前先估计数据规模与访问模式</text>
+  <text x="72" y="558" font-size="16" fill="#0F172A">十万级以内的有序数据，map 与 unordered_map 的差距常被常数因子掩盖</text>
+  <text x="72" y="586" font-size="16" fill="#C2410C">真正的瓶颈往往是内存分配与缓存未命中，而不是渐近复杂度</text>
+</svg>

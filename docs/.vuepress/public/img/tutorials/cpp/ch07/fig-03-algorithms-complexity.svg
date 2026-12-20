@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 3 算法与数值、复杂度与选型：algorithm 提供排序、查找、变换、计数、最值等通用算法，配合 lambda 谓词几乎能表达所有遍历需求，优先用算法而不是手写循环；numeric 提供 accumulate、partial_sum、iota、gcd 等数值操作；accumulate 的初值类型决定累加类型，0 是 int，对 double 序列求和会丢精度，应写 0.0；C++17 还提供并行算法重载 std::execution::par，但需要链接 TBB 等后端，属于可选能力；选型上默认 vector，需要有序遍历或范围查询用 map 与 set，只需快速查找用 unordered_* 并预留桶数减少 rehash，固定大小且生命周期短用 array，字符串拼接多先 reserve；C++20 ranges 让 views::filter 与 transform 可以惰性组合，C++17 项目请用算法加 lambda；选择容器前先估计数据规模与访问模式，真正的瓶颈往往是内存分配与缓存未命中，而不是渐近复杂度。">
+  <title>图 3 算法与数值、复杂度与选型</title>
+  <desc>按原文「算法与数值」「复杂度与选型」绘制：左上蓝卡是 algorithm 与 numeric 的通用算法；右上绿卡是 accumulate 初值类型的坑与 C++17 并行算法；中部是原文六条选型要点；底部橙卡是数据规模估计与真正的瓶颈。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">算法、数值与复杂度选型</text>
+  <text x="48" y="92" font-size="16" fill="#475569">优先用算法而不是手写循环，再按访问模式与数据规模选对容器</text>
+
+  <rect x="48" y="116" width="492" height="238" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">算法与数值</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A" class="mono">&lt;algorithm&gt; 排序、查找、变换、计数、最值</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">配合 lambda 谓词几乎能表达所有遍历需求</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">优先用算法而不是手写循环：意图更明确</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">也更容易被优化</text>
+  <text x="72" y="296" font-size="16" fill="#059669" class="mono">&lt;numeric&gt; accumulate、partial_sum、iota、gcd</text>
+  <text x="72" y="324" font-size="16" fill="#0F172A">提供通用算法与数值操作</text>
+
+  <rect x="564" y="116" width="508" height="238" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">accumulate 初值与并行算法</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">accumulate 的初值类型决定累加类型</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">0 是 int，对 double 序列求和会丢精度</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A" class="mono">应写 0.0</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">C++17 还提供并行算法重载</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A" class="mono">std::execution::par</text>
+  <text x="588" y="324" font-size="16" fill="#C2410C">需要链接 TBB 等后端，属于可选能力</text>
+
+  <rect x="48" y="378" width="1024" height="250" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="414" font-size="22" font-weight="700" fill="#2563EB">复杂度与选型</text>
+  <text x="72" y="450" font-size="16" fill="#0F172A">默认 vector；只在需要稳定节点与 O(1) 拼接时考虑 list</text>
+  <text x="72" y="478" font-size="16" fill="#0F172A">需要有序遍历或范围查询 → map / set</text>
+  <text x="72" y="506" font-size="16" fill="#0F172A">只需快速查找 → unordered_*，并预留桶数减少 rehash</text>
+  <text x="72" y="534" font-size="16" fill="#0F172A">固定大小且生命周期短 → array</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">字符串拼接多 → 先 reserve，避免反复分配</text>
+  <text x="72" y="590" font-size="16" fill="#0F172A">C++20 ranges 让 views::filter / transform 惰性组合；C++17 用算法 + lambda</text>
+
+  <rect x="48" y="652" width="1024" height="190" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="688" font-size="22" font-weight="700" fill="#EA580C">先估计数据规模与访问模式</text>
+  <text x="72" y="720" font-size="16" fill="#0F172A">选择容器前先估计数据规模与访问模式</text>
+  <text x="72" y="748" font-size="16" fill="#0F172A">十万级以内的有序数据，map 与 unordered_map 的差距常被常数因子掩盖</text>
+  <text x="72" y="776" font-size="16" fill="#C2410C">真正的瓶颈往往是内存分配与缓存未命中</text>
+  <text x="72" y="804" font-size="16" fill="#C2410C">而不是渐近复杂度</text>
+</svg>

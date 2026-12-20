@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 2 关联容器与迭代器失效规则：std::map 与 std::set 基于平衡树，有序、查找 O(log n)；std::unordered_map 与 std::unordered_set 基于哈希表，平均 O(1)，但无序且最坏情况退化；按 key 有序遍历用 map，只做存在性查询与计数用 unordered_map；operator[] 在 key 不存在时会插入默认值，只读查询用 find，C++20 起可用 contains，C++17 请写 find(...) != end()，at 越界抛 std::out_of_range；vector 在扩容时所有迭代器、指针、引用失效，erase 使被删元素及其后的迭代器失效；map 与 set 的 erase 只使被删节点失效，其他节点稳定；删除满足条件的元素用 erase 的返回值推进迭代器，C++20 的 std::erase_if 把模式封装成一行。">
+  <title>图 2 关联容器与迭代器失效规则</title>
+  <desc>按原文「关联容器」「迭代器与失效规则」绘制：左上蓝卡比较 map/set 与 unordered_*；右上绿卡是 operator[]、find、contains、at；中部是 vector、map/set 的失效规则与 erase 返回值的写法；底部橙卡说明不要在范围 for 中修改容器结构。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">关联容器与迭代器失效规则</text>
+  <text x="48" y="92" font-size="16" fill="#475569">有序的 map / set 与无序的 unordered_*，以及 erase 时的迭代器失效边界</text>
+
+  <rect x="48" y="116" width="492" height="250" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">关联容器：有序 vs 哈希</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A" class="mono">std::map / std::set 基于平衡树，有序</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">查找 O(log n)</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A" class="mono">std::unordered_map / std::unordered_set</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">基于哈希表，平均 O(1)，但无序且最坏情况退化</text>
+  <text x="72" y="296" font-size="16" fill="#0F172A">需要按 key 有序遍历用 map</text>
+  <text x="72" y="324" font-size="16" fill="#059669">只做存在性查询与计数用 unordered_map</text>
+
+  <rect x="564" y="116" width="508" height="250" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">operator[]、find 与 at</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">operator[] 在 key 不存在时会插入默认值</text>
+  <text x="588" y="212" font-size="16" fill="#C2410C">这是统计代码里最常见的意外</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A">只读查询用 find</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">C++20 起可用 contains，C++17 请写 find(...) != end()</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A">at 越界抛 std::out_of_range</text>
+  <text x="588" y="324" font-size="16" fill="#0F172A">适合「缺失即错误」的场景</text>
+
+  <rect x="48" y="390" width="1024" height="290" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="426" font-size="22" font-weight="700" fill="#2563EB">迭代器失效规则与删除写法</text>
+
+  <rect x="72" y="448" width="300" height="208" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="482" font-size="22" font-weight="700" fill="#0F172A" class="mono">std::vector</text>
+  <text x="92" y="516" font-size="16" fill="#0F172A">扩容时所有迭代器、指针、</text>
+  <text x="92" y="544" font-size="16" fill="#0F172A">引用失效</text>
+  <text x="92" y="576" font-size="16" fill="#0F172A">erase 使被删元素及其后的</text>
+  <text x="92" y="604" font-size="16" fill="#0F172A">迭代器失效</text>
+  <text x="92" y="636" font-size="16" fill="#C2410C">不要在扩容前缓存 &amp;v[0]</text>
+
+  <rect x="404" y="448" width="300" height="208" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="424" y="482" font-size="22" font-weight="700" fill="#0F172A" class="mono">map / set</text>
+  <text x="424" y="516" font-size="16" fill="#0F172A">erase 只使被删节点失效</text>
+  <text x="424" y="544" font-size="16" fill="#0F172A">其他节点稳定</text>
+  <text x="424" y="576" font-size="16" fill="#059669">这是节点式容器的</text>
+  <text x="424" y="604" font-size="16" fill="#059669">重要优势</text>
+
+  <rect x="736" y="448" width="312" height="208" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="756" y="482" font-size="22" font-weight="700" fill="#0F172A">删除满足条件的元素</text>
+  <text x="756" y="516" font-size="16" fill="#0F172A" class="mono">it = xs.erase(it);</text>
+  <text x="756" y="544" font-size="16" fill="#0F172A">返回下一个有效迭代器</text>
+  <text x="756" y="576" font-size="16" fill="#0F172A">C++20 可用 std::erase_if</text>
+  <text x="756" y="604" font-size="16" fill="#C2410C">不要写 for (auto it : xs)</text>
+  <text x="756" y="632" font-size="16" fill="#C2410C">xs.erase(...)，那必然失效</text>
+
+  <line x1="372" y1="552" x2="404" y2="552" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="704" y1="552" x2="736" y2="552" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="704" width="1024" height="150" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="740" font-size="22" font-weight="700" fill="#EA580C">边界：容器结构变化后旧迭代器不再可用</text>
+  <text x="72" y="768" font-size="16" fill="#0F172A">不要在范围 for 中修改容器结构（增删元素）</text>
+  <text x="72" y="796" font-size="16" fill="#0F172A">C++17 用 erase 的返回值推进迭代器，C++20 的 std::erase_if 封装成一行</text>
+  <text x="72" y="824" font-size="16" fill="#C2410C">迭代器失效是容器误用的头号原因</text>
+</svg>
