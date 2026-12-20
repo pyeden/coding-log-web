@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 994" width="1120" height="994" role="img" aria-label="类型断言、type switch 与组合优于继承：v.(T) 在失败时 panic，v, ok := v.(T) 才是安全写法；type switch 按顺序匹配具体类型，case nil 可判断接口是否为 nil；Go 没有继承，用嵌入（embedding）复用字段与方法，把 Base 匿名嵌入 User，User 就获得 Base 的字段与方法，且可被提升到外层；嵌入不是 is-a，而是 has-a 的语法糖，需要多态时用接口，需要复用实现时用组合。">
+  <title>类型断言、type switch 与组合优于继承</title>
+  <desc>按原文「类型断言与 type switch」与「组合优于继承」绘制。v.(T) 在失败时 panic，v, ok := v.(T) 才是安全写法；type switch 按顺序匹配具体类型，case nil 可判断接口是否为 nil。原文示例定义 Base 与嵌入 Base 的 User，u := User{Base: Base{ID: 7}, Name: "三木"}，describe(u) 匹配 case User 打印 user: 三木 base-7，describe("hello") 匹配 case string 打印 string: hello，default 用 fmt.Printf 输出 unknown 与类型。Go 没有继承，用嵌入（embedding）复用字段与方法：把 Base 匿名嵌入 User，User 就获得 Base 的字段与方法，且可被提升到外层。嵌入不是 is-a，而是 has-a 的语法糖；需要多态时用接口，需要复用实现时用组合。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="994" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">类型断言、type switch 与组合优于继承</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：断言失败会 panic，安全写法是 comma-ok；type switch 按顺序匹配；Go 没有继承，用嵌入复用。</text>
+  <rect x="48" y="124" width="496" height="252" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">类型断言</text>
+  <text x="72" y="198" font-size="16" fill="#0F172A">v.(T) 在失败时 panic</text>
+  <text x="72" y="230" font-size="16" fill="#0F172A">v, ok := v.(T) 才是安全写法</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">使用前通常需要类型断言</text>
+  <text x="72" y="294" font-size="16" fill="#0F172A">滥用会丢失静态类型检查</text>
+  <rect x="576" y="124" width="496" height="252" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">type switch</text>
+  <text x="600" y="198" font-size="16" fill="#0F172A">type switch 按顺序匹配具体类型</text>
+  <text x="600" y="228" font-size="16" fill="#0F172A">case nil 可判断接口是否为 nil</text>
+  <text x="600" y="258" font-size="16" fill="#0F172A">原文示例输出：</text>
+  <text x="600" y="288" font-size="16" fill="#0F172A">describe(u) 打印 user: 三木 base-7</text>
+  <text x="600" y="318" font-size="16" fill="#0F172A">describe("hello") 打印 string: hello</text>
+  <text x="600" y="348" font-size="16" fill="#0F172A">default 用 fmt.Printf("unknown: %T\n", x)</text>
+  <rect x="48" y="400" width="1024" height="300" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="438" font-size="22" fill="#2563EB" font-weight="700">原文示例：嵌入与 type switch</text>
+  <text x="72" y="474" font-size="16" fill="#0F172A">type Base struct{ ID int }</text>
+  <text x="72" y="502" font-size="16" fill="#0F172A">func (b Base) Describe() string { return fmt.Sprintf("base-%d", b.ID) }</text>
+  <text x="72" y="530" font-size="16" fill="#0F172A">type User struct {</text>
+  <text x="72" y="558" font-size="16" fill="#0F172A">    Base</text>
+  <text x="72" y="586" font-size="16" fill="#0F172A">    Name string</text>
+  <text x="72" y="614" font-size="16" fill="#0F172A">}</text>
+  <text x="72" y="646" font-size="16" fill="#0F172A">u := User{Base: Base{ID: 7}, Name: "三木"}   → describe(u) 输出 user: 三木 base-7</text>
+  <rect x="48" y="724" width="1024" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="762" font-size="22" fill="#C2410C" font-weight="700">组合优于继承</text>
+  <text x="72" y="798" font-size="16" fill="#0F172A">Go 没有继承，用嵌入（embedding）复用字段与方法</text>
+  <text x="72" y="828" font-size="16" fill="#0F172A">把 Base 匿名嵌入 User，User 就获得 Base 的字段与方法，且可被提升到外层</text>
+  <text x="72" y="858" font-size="16" fill="#0F172A">嵌入不是 is-a，而是 has-a 的语法糖</text>
+  <text x="72" y="888" font-size="16" fill="#0F172A">需要多态时用接口，需要复用实现时用组合</text>
+  <text x="72" y="918" font-size="16" fill="#0F172A">嵌入只复用字段与方法，Go 没有继承</text>
+</svg>
