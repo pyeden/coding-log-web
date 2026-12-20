@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" aria-label="类设计要点：可见性、构造器与方法重写。可见性有 private、包私有、protected、public 四级；构造器是守住不变量的唯一入口；@Override 应始终写上；equals 与 hashCode 必须成对覆写；record 与 sealed 的边界。">
+  <title>类设计要点：可见性、构造器与方法重写</title>
+  <desc>按原文「代码示例」「常见坑」绘制。可见性有四级：private（本类）、包私有（无修饰符、同包可见）、protected（同包加子类）、public；最容易被忽略的是包私有，它其实是模块内封装的基本单位，配合 sealed 与模块系统能形成完整边界。构造器是守住不变量的唯一入口：Account 构造器校验 if (id == null || id.isBlank()) 时抛出 IllegalArgumentException("id 不能为空")，if (initialCents &lt; 0) 时抛出 IllegalArgumentException("初始余额不能为负")；deposit 要求存入金额必须为正；在构造器里调用可覆写方法时，子类字段尚未初始化，会读到默认值。@Override 注解应始终写上，让编译器检查签名是否真的覆写了父类方法；equals / hashCode 必须成对覆写且都用同一组字段，契约是 equals 相等则 hashCode 必须相等，反之不要求；破坏契约会让对象在 HashMap、HashSet 中「放进去就找不到」；instanceof 模式匹配（Java 16 正式）把判断与强转合并成一步。record（Java 16 正式）用于不可变数据载体：编译器自动生成构造器、访问器、equals、hashCode、toString；适合 DTO、值对象、多返回值，不适合需要可变状态或继承的场景（record 隐式 final）；紧凑构造器不需要写参数列表，校验后字段自动赋值；record 里放可变字段（List）内容仍可变，需要 List.copyOf 防御性拷贝。sealed（Java 17 正式）限制谁能继承；子类型必须声明为 final、sealed 或 non-sealed，否则编译失败。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="920" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">类设计要点：可见性、构造器与方法重写</text>
+  <text x="48" y="88" font-size="16" fill="#475569">来自原文「代码示例」与「常见坑」：private 字段、构造器守不变量、@Override 与成对覆写。</text>
+
+  <rect x="48" y="120" width="496" height="300" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#1D4ED8">可见性四级</text>
+  <text x="72" y="194" font-size="16" fill="#475569">private（本类）</text>
+  <text x="72" y="226" font-size="16" fill="#475569">包私有（无修饰符、同包可见）</text>
+  <text x="72" y="258" font-size="16" fill="#475569">protected（同包加子类）</text>
+  <text x="72" y="290" font-size="16" fill="#475569">public</text>
+  <text x="72" y="328" font-size="16" fill="#475569">最容易被忽略的是包私有，它其实是</text>
+  <text x="72" y="356" font-size="16" fill="#475569">模块内封装的基本单位，配合 sealed 与</text>
+  <text x="72" y="384" font-size="16" fill="#475569">模块系统能形成完整边界。</text>
+
+  <rect x="576" y="120" width="496" height="300" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="600" y="158" font-size="22" font-weight="700" fill="#047857">构造器：守住不变量的唯一入口</text>
+  <text x="600" y="188" font-size="16" fill="#1E40AF">if (id == null || id.isBlank())</text>
+  <text x="600" y="214" font-size="16" fill="#1E40AF">  throw new IllegalArgumentException("id 不能为空");</text>
+  <text x="600" y="240" font-size="16" fill="#1E40AF">if (initialCents &lt; 0)</text>
+  <text x="600" y="266" font-size="16" fill="#1E40AF">  throw new IllegalArgumentException(</text>
+  <text x="600" y="292" font-size="16" fill="#1E40AF">      "初始余额不能为负");</text>
+  <text x="600" y="322" font-size="16" fill="#475569">deposit：存入金额必须为正时抛出</text>
+  <text x="600" y="348" font-size="16" fill="#1E40AF">  IllegalArgumentException("存入金额必须为正");</text>
+  <text x="600" y="378" font-size="16" fill="#475569">构造器里调用可覆写方法：子类字段尚未</text>
+  <text x="600" y="404" font-size="16" fill="#475569">初始化，会读到默认值（常见坑）</text>
+
+  <rect x="48" y="444" width="1024" height="444" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="482" font-size="22" font-weight="700" fill="#0F172A">方法重写与对象契约</text>
+  <text x="72" y="518" font-size="16" fill="#475569">@Override 注解应始终写上，让编译器检查签名</text>
+  <text x="72" y="546" font-size="16" fill="#475569">equals / hashCode 必须成对覆写，且都用同一组字段</text>
+  <text x="72" y="574" font-size="16" fill="#475569">契约：equals 相等则 hashCode 必须相等；反之不要求</text>
+  <text x="72" y="602" font-size="16" fill="#475569">破坏契约会让对象在 HashMap、HashSet 中「放进去就找不到」</text>
+  <text x="72" y="630" font-size="16" fill="#475569">instanceof 模式匹配（Java 16 正式）：判断 + 强转合并成一步</text>
+  <text x="72" y="658" font-size="16" fill="#1E40AF">if (!(o instanceof UserKey other)) {</text>
+  <text x="72" y="686" font-size="16" fill="#1E40AF">    return false;</text>
+  <text x="72" y="714" font-size="16" fill="#1E40AF">}</text>
+  <text x="72" y="742" font-size="16" fill="#1E40AF">return userId == other.userId 且</text>
+  <text x="72" y="770" font-size="16" fill="#1E40AF">    Objects.equals(tenant, other.tenant);</text>
+  <text x="72" y="798" font-size="16" fill="#1E40AF">hashCode() → Objects.hash(tenant, userId)</text>
+
+  <text x="592" y="518" font-size="16" font-weight="600" fill="#047857">record（Java 16 正式）</text>
+  <text x="592" y="546" font-size="16" fill="#475569">不可变数据载体：自动生成构造器、访问器、</text>
+  <text x="592" y="574" font-size="16" fill="#475569">equals、hashCode、toString</text>
+  <text x="592" y="602" font-size="16" fill="#475569">适合 DTO、值对象、多返回值；隐式 final</text>
+  <text x="592" y="630" font-size="16" fill="#475569">紧凑构造器不需要写参数列表，校验后字段自动赋值</text>
+  <text x="592" y="658" font-size="16" fill="#475569">不适合需要可变状态或继承的场景</text>
+  <text x="592" y="690" font-size="16" font-weight="600" fill="#047857">sealed（Java 17 正式）：限制谁能继承</text>
+  <text x="592" y="718" font-size="16" fill="#475569">子类型必须声明为 final、sealed 或 non-sealed</text>
+  <text x="592" y="746" font-size="16" fill="#475569">sealed 子类漏写修饰符 → 编译失败</text>
+  <text x="592" y="778" font-size="16" fill="#475569">record 里放可变字段：List 内容仍可变，</text>
+  <text x="592" y="806" font-size="16" fill="#475569">需要 List.copyOf 防御性拷贝</text>
+
+  <text x="72" y="840" font-size="16" fill="#C2410C">常见坑：公开可变字段；覆写 equals 不覆写 hashCode；构造器里调用可覆写方法；</text>
+  <text x="72" y="868" font-size="16" fill="#C2410C">record 里放可变字段；sealed 子类漏写修饰符；用继承复用代码。</text>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="接口、继承与组合。接口表达能力契约，一个类可实现多个接口，接口方法默认 public abstract；继承表达 is-a 关系，Java 只支持单继承；实践中优先组合而不是继承，避免脆弱基类；菱形继承需要显式覆写并用 Interface.super.method() 指定来源。">
+  <title>接口、继承与组合：契约、单继承与脆弱基类</title>
+  <desc>按原文「核心概念」「代码示例」绘制。接口（interface）表达能力契约，一个类可实现多个接口；接口方法默认 public abstract，Java 8 起可有 default 与 static 方法，Java 9 起可有 private 方法。接口的 default 方法带来菱形继承：若两个接口提供同名同签名的 default 方法，实现类必须显式覆写并用 Interface.super.method() 指定来源，否则编译失败；这不是缺陷，而是强制你明确语义。继承（inheritance）表达 is-a 关系，Java 只支持单继承；继承会把父类实现细节泄漏给子类，形成「脆弱基类」问题，所以实践中优先组合（composition）而不是继承。判断该用继承还是组合的三个问题：子类是否真的「是一种」父类？父类实现细节变化时子类能否不受影响？是否需要多态替换？三个答案都是「是」才用继承，否则用组合加接口。代码示例：sealed interface Shape permits Circle, Square；record CardPayment(String last4, long amountCents) implements Payment；子类型必须声明为 final、sealed 或 non-sealed；sealed 配合 switch 模式匹配可实现穷尽检查，是 Java 表达代数数据类型（Algebraic Data Type）的方式。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#0F172A">接口、继承与组合：契约、单继承与脆弱基类</text>
+  <text x="48" y="88" font-size="16" fill="#475569">接口（interface）表达能力契约；继承（inheritance）表达 is-a 关系，Java 只支持单继承。</text>
+
+  <rect x="48" y="120" width="496" height="440" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" font-weight="700" fill="#1D4ED8">接口（interface）：能力契约</text>
+  <text x="72" y="194" font-size="16" fill="#475569">一个类可实现多个接口</text>
+  <text x="72" y="222" font-size="16" fill="#475569">接口方法默认 public abstract；</text>
+  <text x="72" y="250" font-size="16" fill="#475569">Java 8 起可有 default 与 static 方法，</text>
+  <text x="72" y="278" font-size="16" fill="#475569">Java 9 起可有 private 方法</text>
+  <text x="72" y="310" font-size="16" fill="#475569">菱形继承：若两个接口提供同名同签名的</text>
+  <text x="72" y="338" font-size="16" fill="#475569">default 方法，实现类必须显式覆写并用</text>
+  <text x="72" y="366" font-size="16" fill="#475569">Interface.super.method() 指定来源，</text>
+  <text x="72" y="394" font-size="16" fill="#475569">否则编译失败。</text>
+  <rect x="72" y="410" width="448" height="142" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="88" y="438" font-size="16" fill="#C2410C">sealed interface Shape permits Circle, Square</text>
+  <text x="88" y="466" font-size="16" fill="#C2410C">record CardPayment(String last4, long amountCents)</text>
+  <text x="88" y="494" font-size="16" fill="#C2410C">    implements Payment</text>
+  <text x="88" y="522" font-size="16" fill="#C2410C">子类型必须声明为 final、sealed 或 non-sealed。</text>
+
+  <rect x="576" y="120" width="496" height="440" rx="16" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" font-weight="700" fill="#047857">继承（inheritance）与组合（composition）</text>
+  <text x="600" y="194" font-size="16" fill="#475569">继承表达 is-a 关系，Java 只支持单继承</text>
+  <text x="600" y="222" font-size="16" fill="#475569">继承会把父类实现细节泄漏给子类，</text>
+  <text x="600" y="250" font-size="16" fill="#475569">形成「脆弱基类」问题</text>
+  <text x="600" y="282" font-size="16" fill="#475569">实践中优先组合（composition）而不是继承</text>
+  <text x="600" y="314" font-size="16" fill="#475569">判断该用继承还是组合，可以问三个问题：</text>
+  <text x="600" y="346" font-size="16" fill="#475569">① 子类是否真的「是一种」父类？</text>
+  <text x="600" y="378" font-size="16" fill="#475569">② 父类实现细节变化时子类能否不受影响？</text>
+  <text x="600" y="410" font-size="16" fill="#475569">③ 是否需要多态替换？</text>
+  <rect x="600" y="444" width="448" height="60" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="620" y="480" font-size="16" font-weight="600" fill="#C2410C">三个答案都是「是」才用继承，否则用组合加接口。</text>
+  <text x="600" y="536" font-size="16" fill="#475569">接口方法默认 public abstract，Java 8 起可有 default。</text>
+
+  <rect x="48" y="584" width="1024" height="204" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="618" font-size="22" font-weight="700" fill="#0F172A">关键差异与原文边界</text>
+  <text x="72" y="650" font-size="16" fill="#475569">接口：能力契约，一个类可实现多个接口；继承：is-a 关系，Java 只支持单继承。</text>
+  <text x="72" y="680" font-size="16" fill="#475569">接口方法默认 public abstract；Java 8 起可有 default 与 static 方法，Java 9 起可有 private 方法。</text>
+  <text x="72" y="710" font-size="16" fill="#475569">菱形继承：两个接口提供同名同签名的 default 方法时，</text>
+  <text x="72" y="740" font-size="16" fill="#475569">实现类必须显式覆写并用 Interface.super.method() 指定来源，否则编译失败。</text>
+  <text x="72" y="770" font-size="16" fill="#475569">sealed interface Shape permits Circle, Square 配合 switch 模式匹配可实现穷尽检查。</text>
+</svg>
