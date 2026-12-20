@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 1 运算符与求值顺序 / 条件与循环：运算符有优先级与结合性，但操作数的求值顺序在 C++17 之前大量未指定；C++17 收紧了部分规则，例如 a = b 先求 b 再求 a，&lt;&lt; 的左操作数先于右操作数，但 f(i++, i++) 依然是未定义行为；原则是一个表达式里不要对同一对象做多次无序列的修改；短路求值有保证，&amp;&amp; 左侧为假时右侧不执行，|| 左侧为真时右侧不执行，可以用来做空指针保护；条件与循环有 C++ 特有约定：switch 的条件必须是整型或枚举，case 标签必须是常量表达式，忘记 break 会贯穿，C++17 可用 [[fallthrough]] 明确表达意图，优先使用 enum class，范围 for 遍历提供 begin/end 的对象、修改元素写 auto&amp;，C++17 的 if constexpr 在编译期选择分支且未选中的分支不会被实例化，但分支仍然要求语法正确。">
+  <title>图 1 运算符与求值顺序 / 条件与循环</title>
+  <desc>按原文「运算符与求值顺序」与「条件与循环」绘制：上方两卡分别是求值顺序与未定义行为、短路求值；中部列出 switch、enum class、范围 for 与 if constexpr 等 C++ 特有约定；底部说明 if constexpr 的分支仍然要求语法正确，只是不参与实例化，并给出原文的范围 for 示例。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">运算符、求值顺序与条件循环</text>
+  <text x="48" y="92" font-size="16" fill="#475569">C++17 收紧了部分求值顺序规则，但同一表达式内多次无序修改仍是未定义行为</text>
+
+  <rect x="48" y="116" width="600" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">求值顺序与未定义行为</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">运算符有优先级与结合性，但操作数的求值顺序</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">在 C++17 之前大量未指定；C++17 收紧了部分规则</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">例如 a = b 先求 b 再求 a，&lt;&lt; 左操作数先于右操作数</text>
+  <text x="72" y="270" font-size="16" fill="#C2410C">f(i++, i++) 这类写法依然是未定义行为</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A">原则：一个表达式里不要对同一对象做多次无序列的修改</text>
+
+  <rect x="672" y="116" width="400" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="696" y="150" font-size="22" font-weight="700" fill="#059669">短路求值（有保证）</text>
+  <text x="696" y="186" font-size="16" fill="#0F172A">&amp;&amp; 左侧为假时右侧不执行</text>
+  <text x="696" y="214" font-size="16" fill="#0F172A">|| 左侧为真时右侧不执行</text>
+  <text x="696" y="242" font-size="16" fill="#0F172A">可以用它做空指针保护</text>
+  <text x="696" y="270" font-size="16" fill="#475569">短路求值则是有保证的</text>
+
+  <rect x="48" y="340" width="1024" height="240" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="374" font-size="22" font-weight="700" fill="#2563EB">条件与循环：C++ 特有约定</text>
+  <text x="72" y="410" font-size="16" fill="#0F172A">• switch 的条件必须是整型或枚举，case 标签必须是常量表达式</text>
+  <text x="72" y="442" font-size="16" fill="#0F172A">• 忘记 break 会贯穿（fallthrough），C++17 可用 [[fallthrough]] 明确表达意图</text>
+  <text x="72" y="474" font-size="16" fill="#0F172A">• 优先使用 enum class，它不会隐式转成整数，避免不同枚举互相比较</text>
+  <text x="72" y="506" font-size="16" fill="#0F172A">• 范围 for 遍历任何提供 begin/end 的对象，遍历时若需修改元素要写 auto&amp;</text>
+  <text x="72" y="538" font-size="16" fill="#0F172A">• C++17 的 if constexpr 在编译期选择分支，未选中的分支不会被实例化</text>
+
+  <rect x="48" y="604" width="1024" height="152" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="638" font-size="22" font-weight="700" fill="#EA580C">if constexpr 与预处理宏</text>
+  <text x="72" y="672" font-size="16" fill="#0F172A">if constexpr 的分支仍然要求语法正确，只是不参与实例化；这与预处理宏有本质区别。</text>
+  <text x="72" y="704" font-size="16" fill="#0F172A" class="mono">std::vector&lt;int&gt; xs{1, 2, 3};  for (const auto&amp; x : xs) { std::cout &lt;&lt; describe(x) &lt;&lt; ' '; }</text>
+  <text x="72" y="732" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; describe(1.5);</text>
+</svg>

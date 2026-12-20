@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 744" width="1120" height="744" role="img" aria-label="图 2 函数：重载、默认参数与 inline：函数重载（overload）依据参数个数与类型选择版本，返回类型不参与重载决议；默认参数（default argument）只能从右向左连续给出，且不要在虚函数里改默认值，因为调用时按静态类型取默认值，容易与动态绑定结果不一致；inline 的现代含义是「允许在多个翻译单元重复定义」，是否真正内联由优化器决定，不要把它当性能开关；图中还给出原文示例中的 enum class Color 与 switch 分支，以及 main 中的 add(1)、add(1.0, 2.0) 与 name(Color::Green) 调用。">
+  <title>图 2 函数：重载、默认参数与 inline</title>
+  <desc>按原文「函数：重载、默认参数与 inline」绘制：左上是重载规则与 add 的两个版本；右上是默认参数规则；左下是 inline 的现代含义；右下是原文示例的 enum class Color 与 switch 分支；底部指出 main 中的 add(1)、add(1.0, 2.0) 与 name(Color::Green) 调用。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="744" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">函数：重载、默认参数与 inline</text>
+  <text x="48" y="92" font-size="16" fill="#475569">重载看参数个数与类型，返回类型不参与；默认参数从右向左；inline 不是性能开关</text>
+
+  <rect x="48" y="116" width="492" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">重载（overload）</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">依据参数个数与类型选择版本</text>
+  <text x="72" y="214" font-size="16" fill="#C2410C">返回类型不参与重载决议</text>
+  <text x="72" y="246" font-size="16" fill="#0F172A" class="mono">int add(int a, int b = 1) { return a + b; }</text>
+  <text x="72" y="276" font-size="16" fill="#0F172A" class="mono">double add(double a, double b)</text>
+  <text x="72" y="302" font-size="16" fill="#0F172A" class="mono">{ return a + b; }</text>
+
+  <rect x="564" y="116" width="508" height="220" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">默认参数（default argument）</text>
+  <text x="588" y="186" font-size="16" fill="#0F172A">只能从右向左连续给出</text>
+  <text x="588" y="214" font-size="16" fill="#0F172A">且不要在虚函数里改默认值</text>
+  <text x="588" y="242" font-size="16" fill="#0F172A">调用时按静态类型取默认值</text>
+  <text x="588" y="270" font-size="16" fill="#C2410C">容易与动态绑定结果不一致</text>
+
+  <rect x="48" y="360" width="492" height="220" rx="14" fill="#EDF7F3" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="394" font-size="22" font-weight="700" fill="#059669">inline</text>
+  <text x="72" y="430" font-size="16" fill="#0F172A">现代含义是「允许在多个翻译单元重复定义」</text>
+  <text x="72" y="458" font-size="16" fill="#0F172A">是否真正内联由优化器决定</text>
+  <text x="72" y="486" font-size="16" fill="#C2410C">不要把它当性能开关</text>
+
+  <rect x="564" y="360" width="508" height="220" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="394" font-size="22" font-weight="700" fill="#2563EB">原文示例：enum class 与 switch</text>
+  <text x="588" y="424" font-size="16" fill="#0F172A" class="mono">enum class Color { Red, Green, Blue };</text>
+  <text x="588" y="450" font-size="16" fill="#0F172A" class="mono">std::string name(Color c) {</text>
+  <text x="588" y="476" font-size="16" fill="#0F172A" class="mono">  switch (c) {</text>
+  <text x="588" y="502" font-size="16" fill="#0F172A" class="mono">    case Color::Red: return "red";</text>
+  <text x="588" y="528" font-size="16" fill="#0F172A" class="mono">    case Color::Green: return "green";</text>
+  <text x="588" y="554" font-size="16" fill="#0F172A" class="mono">    case Color::Blue: return "blue";</text>
+
+  <rect x="48" y="604" width="1024" height="100" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="638" font-size="22" font-weight="700" fill="#EA580C">原文 main 中的调用</text>
+  <text x="72" y="672" font-size="16" fill="#0F172A">add(1) 与 add(1.0, 2.0) 走不同重载；name(Color::Green) 用 switch 覆盖三个枚举值</text>
+</svg>
