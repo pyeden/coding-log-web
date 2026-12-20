@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="图 1 状态码与断言基线：2xx 成功，4xx 调用方的问题（参数错、无权限、资源不存在），5xx 服务端的问题；一个本该 400 的请求返回了 500，说明服务端缺少参数校验，这是真实缺陷。8 类场景对照表：正常查询 200 断言响应结构、关键字段值、分页字段；创建成功 201（或 200，按团队约定）断言返回的资源 id 可被后续查询到；参数缺失或格式错误 400 断言错误码与错误字段定位；未登录 401 断言不泄漏内部信息；已登录但无权限 403 断言与 401 明确区分；资源不存在 404 断言不要退化成 500；冲突（重复创建）409 断言幂等键生效；服务端异常 500 不应在正常用例中出现。落成规范：每条用例至少断言状态码 + 业务码 + 一个关键字段，只断言状态码的用例价值极低。">
+  <title>图 1 状态码与断言基线</title>
+  <desc>依据原文「核心概念与术语」与「状态码与断言基线」绘制：顶部为 2xx/4xx/5xx 三层语义与真实缺陷提醒，中部为 8 类场景的期望状态码与还应断言什么，底部为落成规范。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">状态码与断言基线：每条用例至少断言「状态码 + 业务码 + 一个关键字段」</text>
+  <text x="48" y="92" font-size="16" fill="#475569">2xx 成功 / 4xx 调用方的问题 / 5xx 服务端的问题；一个本该 400 的请求返回了 500，说明服务端缺少参数校验</text>
+
+  <rect x="48" y="116" width="328" height="112" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="72" y="154" font-size="22" font-weight="700" fill="#059669">2xx 成功</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">2xx 表示成功</text>
+  <text x="72" y="214" font-size="16" fill="#475569">正常查询 / 创建成功</text>
+
+  <rect x="396" y="116" width="328" height="112" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="420" y="154" font-size="22" font-weight="700" fill="#2563EB">4xx 调用方的问题</text>
+  <text x="420" y="188" font-size="16" fill="#0F172A">参数错、无权限、</text>
+  <text x="420" y="214" font-size="16" fill="#0F172A">资源不存在</text>
+
+  <rect x="744" y="116" width="328" height="112" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="768" y="154" font-size="22" font-weight="700" fill="#EA580C">5xx 服务端的问题</text>
+  <text x="768" y="188" font-size="16" fill="#C2410C">服务端的问题</text>
+  <text x="768" y="214" font-size="16" fill="#C2410C">不应在正常用例中出现</text>
+
+  <rect x="48" y="240" width="1024" height="56" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="72" y="274" font-size="16" fill="#C2410C">提醒：一个本该 400 的请求返回了 500，说明服务端缺少参数校验，这是真实缺陷，不是「反正都失败了」。</text>
+
+  <text x="64" y="330" font-size="16" font-weight="700" fill="#475569">场景</text>
+  <text x="310" y="330" font-size="16" font-weight="700" fill="#475569">期望状态码</text>
+  <text x="580" y="330" font-size="16" font-weight="700" fill="#475569">还应断言什么</text>
+
+  <rect x="48" y="344" width="1024" height="54" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="378" font-size="16" fill="#0F172A">正常查询</text>
+  <text x="310" y="378" font-size="16" font-weight="700" fill="#059669">200</text>
+  <text x="580" y="378" font-size="16" fill="#0F172A">响应结构、关键字段值、分页字段</text>
+
+  <rect x="48" y="404" width="1024" height="54" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="438" font-size="16" fill="#0F172A">创建成功</text>
+  <text x="310" y="438" font-size="16" font-weight="700" fill="#059669">201（或 200，按团队约定）</text>
+  <text x="580" y="438" font-size="16" fill="#0F172A">返回的资源 id 可被后续查询到</text>
+
+  <rect x="48" y="464" width="1024" height="54" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="498" font-size="16" fill="#0F172A">参数缺失/格式错误</text>
+  <text x="310" y="498" font-size="16" font-weight="700" fill="#2563EB">400</text>
+  <text x="580" y="498" font-size="16" fill="#0F172A">错误码与错误字段定位</text>
+
+  <rect x="48" y="524" width="1024" height="54" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="558" font-size="16" fill="#0F172A">未登录</text>
+  <text x="310" y="558" font-size="16" font-weight="700" fill="#2563EB">401</text>
+  <text x="580" y="558" font-size="16" fill="#0F172A">不泄漏内部信息</text>
+
+  <rect x="48" y="584" width="1024" height="54" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="618" font-size="16" fill="#0F172A">已登录但无权限</text>
+  <text x="310" y="618" font-size="16" font-weight="700" fill="#2563EB">403</text>
+  <text x="580" y="618" font-size="16" fill="#0F172A">与 401 明确区分</text>
+
+  <rect x="48" y="644" width="1024" height="54" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="678" font-size="16" fill="#0F172A">资源不存在</text>
+  <text x="310" y="678" font-size="16" font-weight="700" fill="#2563EB">404</text>
+  <text x="580" y="678" font-size="16" fill="#0F172A">不要退化成 500</text>
+
+  <rect x="48" y="704" width="1024" height="54" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="738" font-size="16" fill="#0F172A">冲突（重复创建）</text>
+  <text x="310" y="738" font-size="16" font-weight="700" fill="#2563EB">409</text>
+  <text x="580" y="738" font-size="16" fill="#0F172A">幂等键生效</text>
+
+  <rect x="48" y="764" width="1024" height="54" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="798" font-size="16" fill="#0F172A">服务端异常</text>
+  <text x="310" y="798" font-size="16" font-weight="700" fill="#C2410C">500</text>
+  <text x="580" y="798" font-size="16" fill="#0F172A">不应在正常用例中出现</text>
+
+  <rect x="48" y="842" width="1024" height="82" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="876" font-size="22" font-weight="700" fill="#2563EB">落成规范</text>
+  <text x="72" y="906" font-size="16" fill="#0F172A">每条用例至少断言「状态码 + 业务码 + 一个关键字段」，只断言状态码的用例价值极低。</text>
+</svg>

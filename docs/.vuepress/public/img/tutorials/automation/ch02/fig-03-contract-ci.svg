@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 3 契约测试、负向/幂等与 CI 门禁：结构校验包括 JSON Schema（适合跨语言、跨团队共享的契约文件）、pydantic（适合 Python 工程内部，类型提示即文档，错误信息更贴近业务字段名）、OpenAPI 契约测试（从 openapi.json 取出每个路径的响应 schema 对真实响应做校验，发现的是不一致，哪边对需要人来判断，schema 带 $ref 要先用 jsonref 之类工具解析）；负向用例包括缺字段、类型错、越权、边界值、重复提交、并发，幂等用例同一次测试内复用同一个幂等键 test-idem-0001，断言 first.status_code == 201、second.status_code in (200, 201, 409)；工程化报告用 pytest-html 就够，需要更细失败归因再上 allure，关键是把请求与响应打进失败日志，PR 只跑 smoke 标记的用例（几十条，两分钟内），全量放在每日定时任务或发布前。">
+  <title>图 3 契约测试、负向/幂等与 CI 门禁</title>
+  <desc>依据原文「结构校验与契约测试」「负向用例与幂等」「工程化：报告与 CI 门禁」绘制：左上为三种结构校验与契约测试方式，右上为报告与 CI 门禁，下方为六类负向用例、幂等用例代码与写法要点。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">契约测试、负向/幂等与 CI 门禁</text>
+  <text x="48" y="92" font-size="16" fill="#475569">接口符合契约、业务规则正确、异常路径可控：结构校验 → 负向与幂等 → CI 门禁</text>
+
+  <rect x="48" y="116" width="500" height="380" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB">结构校验与契约测试</text>
+  <text x="72" y="184" font-size="18" font-weight="700" fill="#0F172A">JSON Schema</text>
+  <text x="72" y="210" font-size="16" fill="#0F172A">适合跨语言、跨团队共享的契约文件</text>
+  <text x="72" y="244" font-size="18" font-weight="700" fill="#0F172A">pydantic</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A">适合 Python 工程内部，类型提示即文档，</text>
+  <text x="72" y="294" font-size="16" fill="#0F172A">错误信息更贴近业务字段名</text>
+  <text x="72" y="330" font-size="18" font-weight="700" fill="#0F172A">OpenAPI 契约测试</text>
+  <text x="72" y="356" font-size="16" fill="#0F172A">从 openapi.json 取出每个路径的响应 schema，</text>
+  <text x="72" y="380" font-size="16" fill="#0F172A">对真实响应做校验；发现的是「不一致」，</text>
+  <text x="72" y="404" font-size="16" fill="#0F172A">哪边对需要人来判断；schema 带 $ref 要先用</text>
+  <text x="72" y="428" font-size="16" fill="#0F172A">jsonref 之类工具解析引用再校验</text>
+  <text x="72" y="464" font-size="16" fill="#C2410C">接口文档一改，测试就会提醒你「实现与文档不一致」</text>
+
+  <rect x="572" y="116" width="500" height="380" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="596" y="152" font-size="22" font-weight="700" fill="#059669">工程化：报告与 CI 门禁</text>
+  <text x="596" y="184" font-size="18" font-weight="700" fill="#0F172A">报告</text>
+  <text x="596" y="210" font-size="16" fill="#0F172A">pytest-html 就够，需要更细的失败归因</text>
+  <text x="596" y="234" font-size="16" fill="#0F172A">再上 allure；关键是把请求与响应打进失败日志</text>
+  <text x="596" y="278" font-size="18" font-weight="700" fill="#0F172A">CI 门禁</text>
+  <rect x="596" y="290" width="452" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="616" y="318" font-size="16" fill="#0F172A">PR → smoke 标记用例（几十条，两分钟内）</text>
+  <rect x="596" y="342" width="452" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="616" y="370" font-size="16" fill="#0F172A">每日定时任务 / 发布前 → 全量</text>
+  <text x="596" y="414" font-size="16" class="mono" fill="#0F172A">pytest api-tests -q -m smoke</text>
+  <text x="596" y="438" font-size="16" class="mono" fill="#0F172A">--maxfail=1 --html=report.html</text>
+  <text x="596" y="466" font-size="16" fill="#475569">用 -m smoke 这种标记而不是目录划分</text>
+
+  <rect x="48" y="516" width="1024" height="416" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="552" font-size="22" font-weight="700" fill="#2563EB">负向用例与幂等</text>
+
+  <text x="72" y="584" font-size="16" fill="#0F172A">• 缺字段：删掉必填字段，期望 400 且错误信息指向该字段</text>
+  <text x="72" y="610" font-size="16" fill="#0F172A">• 类型错：数字传字符串、数组传对象，期望 400 而不是 500</text>
+  <text x="72" y="636" font-size="16" fill="#0F172A">• 越权：用 A 用户的 token 访问 B 用户的资源，期望</text>
+  <text x="88" y="660" font-size="16" fill="#0F172A">403 或 404（按团队约定，但不能是 200）</text>
+  <text x="72" y="688" font-size="16" fill="#0F172A">• 边界值：金额 0、负数、超大值；分页 size 超上限</text>
+  <text x="72" y="714" font-size="16" fill="#0F172A">• 重复提交：同一幂等键提交两次，第二次应返回同一资源</text>
+  <text x="88" y="738" font-size="16" fill="#0F172A">或明确的冲突码，不能创建两条订单</text>
+  <text x="72" y="766" font-size="16" fill="#0F172A">• 并发：两个请求同时扣减库存，验证不会超卖</text>
+  <text x="88" y="790" font-size="16" fill="#0F172A">这类用例要用线程或协程并发发起</text>
+
+  <rect x="72" y="824" width="484" height="84" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="90" y="854" font-size="16" fill="#C2410C">负向用例才是接口测试的价值所在；</text>
+  <text x="90" y="880" font-size="16" fill="#C2410C">同一次测试内复用同一个幂等键，断言资源总数只增加了一条。</text>
+
+  <rect x="568" y="566" width="504" height="350" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="588" y="590" font-size="16" class="mono" font-weight="700" fill="#059669">test_idempotent_create（原文示例）</text>
+  <text x="588" y="614" font-size="16" class="mono" fill="#0F172A">def test_idempotent_create(api):</text>
+  <text x="588" y="634" font-size="16" class="mono" fill="#0F172A">    key = "test-idem-0001"</text>
+  <text x="588" y="654" font-size="16" class="mono" fill="#0F172A">    headers = {"Idempotency-Key": key}</text>
+  <text x="588" y="674" font-size="16" class="mono" fill="#0F172A">    first = api.post(</text>
+  <text x="588" y="694" font-size="16" class="mono" fill="#0F172A">        f"{api.base_url}/api/orders",</text>
+  <text x="588" y="714" font-size="16" class="mono" fill="#0F172A">        json={"sku": "SKU-1", "qty": 1},</text>
+  <text x="588" y="734" font-size="16" class="mono" fill="#0F172A">        headers=headers, timeout=10)</text>
+  <text x="588" y="754" font-size="16" class="mono" fill="#0F172A">    second = api.post(</text>
+  <text x="588" y="774" font-size="16" class="mono" fill="#0F172A">        f"{api.base_url}/api/orders",</text>
+  <text x="588" y="794" font-size="16" class="mono" fill="#0F172A">        json={"sku": "SKU-1", "qty": 1},</text>
+  <text x="588" y="814" font-size="16" class="mono" fill="#0F172A">        headers=headers, timeout=10)</text>
+  <text x="588" y="834" font-size="16" class="mono" fill="#0F172A">    assert first.status_code == 201</text>
+  <text x="588" y="854" font-size="16" class="mono" fill="#0F172A">    assert second.status_code in (200, 201, 409)</text>
+  <text x="588" y="874" font-size="16" class="mono" fill="#0F172A">    assert first.json()["id"] == second.json()\</text>
+  <text x="604" y="894" font-size="16" class="mono" fill="#0F172A">.get("id", first.json()["id"])</text>
+</svg>

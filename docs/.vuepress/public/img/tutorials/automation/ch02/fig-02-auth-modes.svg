@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="图 2 鉴权三种模式与数据工厂：鉴权收敛成一个 fixture，数据谁需要谁创建、创建即登记、结束即清理。Bearer Token：登录接口拿 token，放进 session 头，过期时间短时在 fixture 里判断 401 后自动刷新一次；OAuth2 客户端模式：服务间调用先用 client_id/secret 换 access_token，grant_type=client_credentials，不要把 secret 写进代码，从环境变量或 CI secret 注入；签名：业务参数按 key 字典序拼接，末尾追加密钥，做 HMAC-SHA256 后转十六进制，测试端要独立实现一遍签名算法。中部是原文 sign 函数：raw 用 &amp; 拼接排序后的 k=params[k]，再用 hmac.new(secret.encode(), raw.encode(), hashlib.sha256).hexdigest()。底部是 factories/order_factory.py 的 order fixture 与数据工厂三条原则：自造、登记、必清；清理失败不应该让用例变红，记录日志即可；无法删除的审计类数据改用标记 + 定时归档，或在独立租户下跑测试。">
+  <title>图 2 鉴权三种模式与数据工厂</title>
+  <desc>依据原文「鉴权：三种模式怎么写」与「数据工厂与清理」绘制：顶部为三种鉴权方式与签名代码，底部为 order fixture 代码、数据工厂自造/登记/必清三原则与清理提醒。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">鉴权三种模式与数据工厂</text>
+  <text x="48" y="92" font-size="16" fill="#475569">鉴权收敛成一个 fixture；数据「谁需要谁创建，创建即登记，结束即清理」</text>
+
+  <text x="48" y="132" font-size="22" font-weight="700" fill="#2563EB">鉴权：三种模式怎么写</text>
+
+  <rect x="48" y="148" width="328" height="222" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="184" font-size="22" font-weight="700" fill="#2563EB">Bearer Token</text>
+  <text x="72" y="216" font-size="16" fill="#0F172A">登录接口拿 token，</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">放进 session 头</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">过期时间短时，在 fixture</text>
+  <text x="72" y="294" font-size="16" fill="#0F172A">里判断 401 后自动刷新一次</text>
+  <text x="72" y="330" font-size="16" fill="#475569">鉴权收敛成一个 fixture</text>
+
+  <rect x="396" y="148" width="328" height="222" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="420" y="184" font-size="22" font-weight="700" fill="#059669">OAuth2 客户端模式</text>
+  <text x="420" y="214" font-size="16" fill="#0F172A">服务间调用先用</text>
+  <text x="420" y="236" font-size="16" fill="#0F172A">client_id/secret 换</text>
+  <text x="420" y="258" font-size="16" fill="#0F172A">access_token</text>
+  <text x="420" y="280" font-size="16" fill="#0F172A">grant_type=</text>
+  <text x="420" y="302" font-size="16" fill="#0F172A">client_credentials</text>
+  <text x="420" y="324" font-size="16" fill="#0F172A">不要把 secret 写进代码</text>
+  <text x="420" y="346" font-size="16" fill="#475569">从环境变量或 CI secret 注入</text>
+
+  <rect x="744" y="148" width="328" height="222" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="768" y="184" font-size="22" font-weight="700" fill="#EA580C">签名</text>
+  <text x="768" y="216" font-size="16" fill="#0F172A">业务参数按 key 字典序拼接，</text>
+  <text x="768" y="242" font-size="16" fill="#0F172A">末尾追加密钥，做 HMAC-SHA256</text>
+  <text x="768" y="268" font-size="16" fill="#0F172A">后转十六进制</text>
+  <text x="768" y="294" font-size="16" fill="#0F172A">测试端要独立实现一遍</text>
+  <text x="768" y="320" font-size="16" fill="#0F172A">签名算法（也是对文档的一次校验）</text>
+
+  <text x="48" y="406" font-size="22" font-weight="700" fill="#2563EB">签名代码（原文 sign 函数）</text>
+  <rect x="48" y="420" width="1024" height="132" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="454" font-size="16" class="mono" fill="#0F172A">import hashlib, hmac</text>
+  <text x="72" y="480" font-size="16" class="mono" fill="#0F172A">raw = "&amp;".join(f"{k}={params[k]}" for k in sorted(params))</text>
+  <text x="72" y="506" font-size="16" class="mono" fill="#0F172A">return hmac.new(secret.encode(), raw.encode(), hashlib.sha256).hexdigest()</text>
+  <text x="72" y="534" font-size="16" fill="#C2410C">测试端要独立实现一遍签名算法——这本身就是对文档的一次校验</text>
+
+  <text x="48" y="588" font-size="22" font-weight="700" fill="#2563EB">数据工厂与清理</text>
+
+  <rect x="48" y="604" width="560" height="320" rx="12" fill="#F8FAFC" stroke="#059669" stroke-width="1.5"/>
+  <text x="72" y="638" font-size="16" class="mono" font-weight="700" fill="#059669">factories/order_factory.py</text>
+  <text x="72" y="668" font-size="16" class="mono" fill="#0F172A">@pytest.fixture</text>
+  <text x="72" y="688" font-size="16" class="mono" fill="#0F172A">def order(api):</text>
+  <text x="72" y="708" font-size="16" class="mono" fill="#0F172A">    resp = api.post(</text>
+  <text x="72" y="728" font-size="16" class="mono" fill="#0F172A">        f"{api.base_url}/api/orders",</text>
+  <text x="72" y="748" font-size="16" class="mono" fill="#0F172A">        json={"sku": "SKU-1", "qty": 1},</text>
+  <text x="72" y="768" font-size="16" class="mono" fill="#0F172A">        timeout=10)</text>
+  <text x="72" y="788" font-size="16" class="mono" fill="#0F172A">    resp.raise_for_status()</text>
+  <text x="72" y="808" font-size="16" class="mono" fill="#0F172A">    data = resp.json()</text>
+  <text x="72" y="828" font-size="16" class="mono" fill="#0F172A">    yield data</text>
+  <text x="72" y="848" font-size="16" class="mono" fill="#059669">    # 清理：即使用例失败也要执行</text>
+  <text x="72" y="868" font-size="16" class="mono" fill="#0F172A">    api.delete(</text>
+  <text x="72" y="888" font-size="16" class="mono" fill="#0F172A">        f"{api.base_url}/api/orders/{data['id']}",</text>
+  <text x="72" y="908" font-size="16" class="mono" fill="#0F172A">        timeout=10)</text>
+
+  <rect x="628" y="604" width="444" height="56" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="652" y="638" font-size="22" font-weight="700" fill="#059669">自造</text>
+  <text x="736" y="636" font-size="16" fill="#0F172A">不依赖别人留下的数据</text>
+
+  <rect x="628" y="668" width="444" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="652" y="702" font-size="22" font-weight="700" fill="#2563EB">登记</text>
+  <text x="736" y="700" font-size="16" fill="#0F172A">创建后立刻记下 id</text>
+
+  <rect x="628" y="732" width="444" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="652" y="764" font-size="22" font-weight="700" fill="#EA580C">必清</text>
+  <text x="652" y="792" font-size="16" fill="#0F172A">放在 fixture 的 teardown 里，</text>
+  <text x="652" y="816" font-size="16" fill="#0F172A">用例抛异常也会执行</text>
+
+  <rect x="628" y="836" width="444" height="88" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="652" y="864" font-size="16" fill="#C2410C">清理失败不应该让用例变红——记录日志即可，</text>
+  <text x="652" y="886" font-size="16" fill="#C2410C">避免「清理失败掩盖真实断言失败」；审计类数据</text>
+  <text x="652" y="908" font-size="16" fill="#C2410C">改用「标记 + 定时归档」，或在独立租户下跑测试。</text>
+</svg>
