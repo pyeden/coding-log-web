@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1024" width="1120" height="1024" role="img" aria-label="图 3 测试分层与仓库工程化结构：测试奖杯以单元测试打底、集成与 API 测试占最大头、UI 测试只留薄薄一层，原文给出的可执行配额是新项目第一年 API 用例数与 UI 用例数之比控制在 5:1 以上；业务规则、边界值与权限矩阵放 API 层，用户能不能走通这条路放 UI 层且只保留主流程；分层不是教条，没有可用接口或风险集中在渲染与交互时只能 UI 验证；工程化把四类自动化放同一仓库的 api、web、android、ios 目录，共享 fixtures、schemas、pages、reports 与 .github/workflows；三条工程约定是失败必须可诊断、用例必须能独立跑、环境必须参数化。">
+  <title>图 3 测试分层与仓库工程化结构</title>
+  <desc>左上依据原文「测试分层：API 为主，UI 为辅」绘制测试奖杯与 5:1 配额；右上依据原文「工程化：一个测试仓库长什么样」列出三条工程约定与分层例外；下方绘制原文的 automation 目录树。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1024" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">测试分层与仓库工程化结构</text>
+  <text x="48" y="92" font-size="16" fill="#475569">API 为主，UI 为辅；四类自动化同仓分目录，共享配置、工具函数与 CI 流水线</text>
+
+  <rect x="48" y="116" width="500" height="456" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB">测试奖杯：API 为主，UI 为辅</text>
+
+  <rect x="198" y="172" width="200" height="52" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="298" y="204" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">UI 层：只保留主流程</text>
+
+  <rect x="88" y="236" width="420" height="94" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="298" y="268" font-size="22" font-weight="700" fill="#2563EB" text-anchor="middle">API 层：占最大头</text>
+  <text x="298" y="294" font-size="16" fill="#0F172A" text-anchor="middle">业务规则、边界值、权限矩阵</text>
+  <text x="298" y="318" font-size="16" fill="#0F172A" text-anchor="middle">跨服务的编排与数据一致性 → API 层 + 少量集成</text>
+
+  <rect x="148" y="344" width="300" height="56" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="298" y="378" font-size="16" font-weight="700" fill="#065F46" text-anchor="middle">单元测试打底（越往下越多越快）</text>
+
+  <rect x="72" y="418" width="452" height="140" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="446" font-size="18" font-weight="700" fill="#C2410C">可执行配额：第一年 API : UI ≥ 5:1</text>
+  <text x="88" y="472" font-size="16" fill="#0F172A">业务规则、边界值、权限矩阵 → API 层</text>
+  <text x="88" y="494" font-size="16" fill="#0F172A">「用户能不能走通这条路」→ UI 层只保留主流程</text>
+  <text x="88" y="516" font-size="16" fill="#0F172A">反过来，说明分层出了问题：先别加 UI 用例，</text>
+  <text x="88" y="538" font-size="16" fill="#0F172A">先把 API 覆盖补上。</text>
+
+  <rect x="572" y="116" width="500" height="456" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="596" y="152" font-size="22" font-weight="700" fill="#2563EB">三条工程约定（第一天就立起来）</text>
+
+  <rect x="596" y="172" width="452" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="612" y="200" font-size="18" font-weight="700" fill="#2563EB">1. 失败必须可诊断</text>
+  <text x="612" y="226" font-size="16" fill="#0F172A">报告里要有请求/响应、截图、trace 或设备日志，</text>
+  <text x="612" y="248" font-size="16" fill="#0F172A">否则排查成本会吃掉自动化的全部收益。</text>
+
+  <rect x="596" y="268" width="452" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="612" y="296" font-size="18" font-weight="700" fill="#2563EB">2. 用例必须能独立跑</text>
+  <text x="612" y="322" font-size="16" fill="#0F172A">任何一条用例单独执行都应通过，</text>
+  <text x="612" y="344" font-size="16" fill="#0F172A">不依赖执行顺序。</text>
+
+  <rect x="596" y="364" width="452" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="612" y="392" font-size="18" font-weight="700" fill="#2563EB">3. 环境必须参数化</text>
+  <text x="612" y="418" font-size="16" fill="#0F172A">地址、账号、设备名从环境变量读，</text>
+  <text x="612" y="440" font-size="16" fill="#0F172A">绝不硬编码。</text>
+
+  <rect x="596" y="460" width="452" height="102" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="612" y="488" font-size="18" font-weight="700" fill="#C2410C">分层不是教条</text>
+  <text x="612" y="514" font-size="16" fill="#0F172A">没有可用接口（例如第三方黑盒页面），</text>
+  <text x="612" y="536" font-size="16" fill="#0F172A">或风险集中在渲染与交互（可视化编辑器、拖拽布局），</text>
+  <text x="612" y="558" font-size="16" fill="#0F172A">也只能在 UI 层验证。</text>
+
+  <rect x="48" y="592" width="1024" height="368" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="628" font-size="22" font-weight="700" fill="#2563EB">工程化：一个测试仓库长什么样（四类自动化同仓分目录）</text>
+  <text x="72" y="662" font-size="16" fill="#0F172A" class="mono">automation/</text>
+  <text x="72" y="688" font-size="16" fill="#0F172A" class="mono">├── api/                 # 接口用例：pytest 或 Playwright request</text>
+  <text x="72" y="714" font-size="16" fill="#0F172A" class="mono">│   ├── fixtures/        # 登录态、数据工厂</text>
+  <text x="72" y="740" font-size="16" fill="#0F172A" class="mono">│   └── schemas/         # JSON Schema 文件</text>
+  <text x="72" y="766" font-size="16" fill="#0F172A" class="mono">├── web/                 # 浏览器用例</text>
+  <text x="72" y="792" font-size="16" fill="#0F172A" class="mono">│   ├── pages/           # page object</text>
+  <text x="72" y="818" font-size="16" fill="#0F172A" class="mono">│   └── tests/</text>
+  <text x="72" y="844" font-size="16" fill="#0F172A" class="mono">├── android/             # Appium + UiAutomator2 用例</text>
+  <text x="72" y="870" font-size="16" fill="#0F172A" class="mono">├── ios/                 # XCUITest 工程或 Appium 用例</text>
+  <text x="72" y="896" font-size="16" fill="#0F172A" class="mono">├── reports/             # 本地输出，不入库</text>
+  <text x="72" y="922" font-size="16" fill="#0F172A" class="mono">└── .github/workflows/   # 分层的 CI 流水线</text>
+
+  <text x="48" y="994" font-size="16" fill="#475569">读完图 3：先摆对分层（API 为主、UI 为辅），再按同仓结构落地，三条工程约定与三类反模式互为对照。</text>
+</svg>
+

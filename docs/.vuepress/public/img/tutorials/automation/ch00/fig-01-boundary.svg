@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1320" width="1120" height="1320" role="img" aria-label="图 1 自动化边界与四类目标对比：只有同时满足可重复、高频或高价值、有维护预算三条才值得自动化；一次性验证、需求剧烈变动中的模块、探索性测试、强依赖不可控外部系统的链路、只跑一次的迁移校验不该自动化；最该优先自动化的是核心业务主流程的冒烟（下单、登录、支付）、接口契约与字段校验、跨端一致的业务规则、每次发版必测的回归集合；四类目标对比按被测对象、主流工具、单条用例耗时、首次投入、收益、维护成本、脆弱度与建议占比展开，建议占比 Web 10%–20%、API 60%–70%、Android 10%、iOS 5%–10%，绝大多数团队的自动化投入应该压在 API 层。">
+  <title>图 1 自动化边界与四类目标对比</title>
+  <desc>上半部分依据原文「自动化的边界：什么时候不该自动化」绘制三条判据、五类不该自动化场景与优先自动化清单；下半部分依据原文「四类目标对比」绘制 Web、API、Android、iOS 四类自动化的八个维度对比与建议占比。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1320" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">自动化边界与四类目标对比</text>
+  <text x="48" y="92" font-size="16" fill="#475569">先把「该不该做」判断清楚，再用四类目标的地图决定投入压在哪一层</text>
+
+  <rect x="48" y="116" width="1024" height="384" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="154" font-size="22" font-weight="700" fill="#2563EB">什么时候值得自动化：三条判据同时满足</text>
+
+  <rect x="72" y="172" width="304" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="200" font-size="18" font-weight="700" fill="#2563EB">可重复</text>
+  <text x="88" y="228" font-size="16" fill="#0F172A">同一份输入，期望结果稳定。</text>
+  <text x="88" y="250" font-size="16" fill="#0F172A">涉及主观判断（界面好不好看、</text>
+  <text x="88" y="272" font-size="16" fill="#0F172A">文案语气是否得体）不适合。</text>
+
+  <rect x="408" y="172" width="304" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="424" y="200" font-size="18" font-weight="700" fill="#2563EB">高频或高价值</text>
+  <text x="424" y="228" font-size="16" fill="#0F172A">回归频率高，或者失败代价高</text>
+  <text x="424" y="250" font-size="16" fill="#0F172A">（支付、权限、数据一致性）。</text>
+
+  <rect x="744" y="172" width="304" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="760" y="200" font-size="18" font-weight="700" fill="#2563EB">有维护预算</text>
+  <text x="760" y="228" font-size="16" fill="#0F172A">脚本是要养的。没有人力跟着</text>
+  <text x="760" y="250" font-size="16" fill="#0F172A">产品迭代修脚本，三个月后</text>
+  <text x="760" y="272" font-size="16" fill="#0F172A">它就是一堆红色告警。</text>
+
+  <text x="72" y="316" font-size="18" font-weight="700" fill="#C2410C">明确不该自动化的典型场景</text>
+  <text x="72" y="346" font-size="16" fill="#0F172A">· 一次性验证：上线前的临时检查，写完脚本的时间比手工点一遍还长。</text>
+  <text x="72" y="374" font-size="16" fill="#0F172A">· 需求剧烈变动中的模块：前端大改版期间写 UI 用例，等于给一个正在移动的靶子画准星。</text>
+  <text x="72" y="402" font-size="16" fill="#0F172A">· 探索性测试：新功能缺陷往往藏在「脚本没想到的路径」里，探索性测试的价值恰恰在于不按剧本走。</text>
+  <text x="72" y="430" font-size="16" fill="#0F172A">· 强依赖不可控外部系统的链路：第三方沙箱不稳定、短信验证码无法自动获取，这类环节应做挡板/桩，而不是硬等。</text>
+  <text x="72" y="458" font-size="16" fill="#0F172A">· 只跑一次的迁移校验：数据迁移用一次性 SQL 校验脚本即可，不必纳入回归体系。</text>
+
+  <rect x="48" y="516" width="1024" height="72" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="544" font-size="16" font-weight="700" fill="#059669">最该优先自动化：</text>
+  <text x="208" y="544" font-size="16" fill="#065F46">核心业务主流程的冒烟（下单、登录、支付）、接口契约与字段校验、</text>
+  <text x="208" y="568" font-size="16" fill="#065F46">跨端一致的业务规则、每次发版必测的回归集合。</text>
+
+  <text x="48" y="624" font-size="16" fill="#475569">四类目标对比：「投入」指首次建成成本，「维护成本」指每轮迭代的持续成本；读法重点看最后一行的占比。</text>
+
+  <rect x="48" y="640" width="1024" height="44" fill="#2563EB"/>
+  <text x="60" y="670" font-size="18" font-weight="700" fill="#FFFFFF">维度</text>
+  <text x="180" y="670" font-size="18" font-weight="700" fill="#FFFFFF">Web 自动化</text>
+  <text x="406" y="670" font-size="18" font-weight="700" fill="#FFFFFF">API 自动化</text>
+  <text x="632" y="670" font-size="18" font-weight="700" fill="#FFFFFF">Android 自动化</text>
+  <text x="858" y="670" font-size="18" font-weight="700" fill="#FFFFFF">iOS 自动化</text>
+
+  <rect x="48" y="684" width="1024" height="64" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="722" font-size="16" font-weight="700" fill="#475569">被测对象</text>
+  <text x="180" y="712" font-size="16" fill="#0F172A">浏览器中的页面</text>
+  <text x="180" y="734" font-size="16" fill="#0F172A">与交互</text>
+  <text x="406" y="712" font-size="16" fill="#0F172A">HTTP 接口、业务规则、</text>
+  <text x="406" y="734" font-size="16" fill="#0F172A">契约</text>
+  <text x="632" y="722" font-size="16" fill="#0F172A">Android 原生/混合 App</text>
+  <text x="858" y="722" font-size="16" fill="#0F172A">iOS 原生/混合 App</text>
+
+  <rect x="48" y="748" width="1024" height="116" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="812" font-size="16" font-weight="700" fill="#475569">主流工具</text>
+  <text x="180" y="772" font-size="16" fill="#0F172A" class="mono">Playwright、</text>
+  <text x="180" y="793" font-size="16" fill="#0F172A" class="mono">Selenium 4</text>
+  <text x="406" y="772" font-size="16" fill="#0F172A" class="mono">Playwright</text>
+  <text x="406" y="793" font-size="16" fill="#0F172A" class="mono">APIRequestContext、</text>
+  <text x="406" y="814" font-size="16" fill="#0F172A" class="mono">pytest + requests、</text>
+  <text x="406" y="835" font-size="16" fill="#0F172A" class="mono">REST Assured、</text>
+  <text x="406" y="856" font-size="16" fill="#0F172A" class="mono">Postman + Newman</text>
+  <text x="632" y="772" font-size="16" fill="#0F172A" class="mono">Appium 2 +</text>
+  <text x="632" y="793" font-size="16" fill="#0F172A" class="mono">UiAutomator2、</text>
+  <text x="632" y="814" font-size="16" fill="#0F172A" class="mono">Espresso</text>
+  <text x="858" y="772" font-size="16" fill="#0F172A" class="mono">XCUITest、</text>
+  <text x="858" y="793" font-size="16" fill="#0F172A" class="mono">Appium +</text>
+  <text x="858" y="814" font-size="16" fill="#0F172A" class="mono">XCUITest driver</text>
+
+  <rect x="48" y="864" width="1024" height="48" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="884" font-size="16" font-weight="700" fill="#475569">单条用例</text>
+  <text x="60" y="904" font-size="16" font-weight="700" fill="#475569">耗时</text>
+  <text x="180" y="894" font-size="16" fill="#0F172A">秒级到十几秒</text>
+  <text x="406" y="894" font-size="16" fill="#0F172A">毫秒级到百毫秒级</text>
+  <text x="632" y="894" font-size="16" fill="#0F172A">十秒级到分钟级</text>
+  <text x="858" y="894" font-size="16" fill="#0F172A">十秒级到分钟级</text>
+
+  <rect x="48" y="912" width="1024" height="68" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="951" font-size="16" font-weight="700" fill="#475569">首次投入</text>
+  <text x="180" y="946" font-size="16" fill="#0F172A">中</text>
+  <text x="406" y="946" font-size="16" fill="#0F172A">低</text>
+  <text x="632" y="940" font-size="16" fill="#0F172A">高（环境、设备、</text>
+  <text x="632" y="964" font-size="16" fill="#0F172A">驱动）</text>
+  <text x="858" y="940" font-size="16" fill="#0F172A">很高（签名、WDA、</text>
+  <text x="858" y="964" font-size="16" fill="#0F172A">设备）</text>
+
+  <rect x="48" y="980" width="1024" height="68" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="1019" font-size="16" font-weight="700" fill="#475569">收益</text>
+  <text x="180" y="1006" font-size="16" fill="#0F172A">覆盖端到端</text>
+  <text x="180" y="1028" font-size="16" fill="#0F172A">用户路径</text>
+  <text x="406" y="1006" font-size="16" fill="#0F172A">覆盖业务规则与契约，</text>
+  <text x="406" y="1028" font-size="16" fill="#0F172A">最快定位</text>
+  <text x="632" y="1006" font-size="16" fill="#0F172A">覆盖 App 关键路径</text>
+  <text x="632" y="1028" font-size="16" fill="#0F172A">与兼容性</text>
+  <text x="858" y="1006" font-size="16" fill="#0F172A">覆盖 App 关键路径</text>
+  <text x="858" y="1028" font-size="16" fill="#0F172A">与系统交互</text>
+
+  <rect x="48" y="1048" width="1024" height="68" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="1087" font-size="16" font-weight="700" fill="#475569">维护成本</text>
+  <text x="180" y="1082" font-size="16" fill="#0F172A">中高（选择器、等待）</text>
+  <text x="406" y="1082" font-size="16" fill="#0F172A">低（接口稳定即可）</text>
+  <text x="632" y="1082" font-size="16" fill="#0F172A">高（版本、机型、弹窗）</text>
+  <text x="858" y="1074" font-size="16" fill="#0F172A">很高（系统版本、</text>
+  <text x="858" y="1096" font-size="16" fill="#0F172A">签名、动画）</text>
+
+  <rect x="48" y="1116" width="1024" height="46" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="1144" font-size="16" font-weight="700" fill="#475569">脆弱度</text>
+  <text x="180" y="1144" font-size="16" fill="#0F172A">中</text>
+  <text x="406" y="1144" font-size="16" fill="#0F172A">低</text>
+  <text x="632" y="1144" font-size="16" fill="#0F172A">高</text>
+  <text x="858" y="1144" font-size="16" fill="#0F172A">高</text>
+
+  <rect x="48" y="1162" width="1024" height="56" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="60" y="1198" font-size="16" font-weight="700" fill="#C2410C">建议占比</text>
+  <text x="180" y="1199" font-size="20" font-weight="700" fill="#2563EB">10%–20%</text>
+  <text x="406" y="1199" font-size="20" font-weight="700" fill="#EA580C">60%–70%</text>
+  <text x="632" y="1199" font-size="20" font-weight="700" fill="#2563EB">10%</text>
+  <text x="858" y="1199" font-size="20" font-weight="700" fill="#2563EB">5%–10%</text>
+
+  <text x="48" y="1258" font-size="16" fill="#475569">读法：最后一行的占比最重要。绝大多数团队的自动化投入应该压在 API 层：快、稳、定位准。</text>
+  <text x="48" y="1284" font-size="16" fill="#475569">UI 自动化只保留「用户真的会这么走」的关键路径。</text>
+</svg>
+

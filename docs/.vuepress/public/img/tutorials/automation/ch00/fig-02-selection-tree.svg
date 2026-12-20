@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 950" width="1120" height="950" role="img" aria-label="图 2 选型决策树：按原文四步顺序问自己，命中即停。第一问被测逻辑能否通过接口直接触达，能则走 API 自动化，除非路径价值就在于用户点击后确实能走通，否则不要下沉到 UI；不能则进入第二问，问题只出现在某个端上吗：只在浏览器走 Web 自动化（Playwright 优先，团队已有 Selenium 资产且迁移成本高则留 Selenium 4），只在 Android 走 Android 自动化（Appium 2 + UiAutomator2；纯原生且团队是 Kotlin/Java 可评估 Espresso），只在 iOS 走 iOS 自动化（XCUITest 主线；需要与 Android 共用一套脚本时用 Appium + XCUITest driver），多端都要则先做 API 层再对每端只保留 1–3 条主流程。第三问团队没有专职测试开发、只有业务测试同学时，优先 Playwright（自带报告、trace、代码生成）与 Postman/Newman（可视化编写、命令行执行）。第四问需要在 CI 里跑且要求并发时，Web 用 Playwright 的分片与多 worker 最省事，移动端先解决设备农场或本地模拟器并发再谈框架。">
+  <title>图 2 选型决策树</title>
+  <desc>依据原文「选型决策树」绘制四个顺序问题与分支结果：接口能否直接触达、问题是否只在某个端、团队是否有专职测试开发、是否需要在 CI 里并发运行；箭头标出「能」「不能」与按端分流的方向。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="950" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">选型决策树</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按顺序问自己，命中即停：先 API，再端，再团队，再 CI 并发</text>
+
+  <rect x="48" y="116" width="480" height="88" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="168" font-size="22" font-weight="700" fill="#2563EB">1. 被测逻辑能否通过接口直接触达？</text>
+
+  <line x1="528" y1="160" x2="592" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="544" y="148" font-size="16" font-weight="700" fill="#059669">能</text>
+
+  <rect x="600" y="116" width="472" height="104" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="624" y="152" font-size="22" font-weight="700" fill="#059669">能 → API 自动化</text>
+  <text x="624" y="180" font-size="16" fill="#0F172A">除非这条路径的价值就在于「用户点击后确实能走通」，</text>
+  <text x="624" y="204" font-size="16" fill="#0F172A">否则不要下沉到 UI。</text>
+
+  <line x1="288" y1="204" x2="288" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="228" font-size="16" font-weight="700" fill="#C2410C">不能</text>
+
+  <rect x="48" y="244" width="1024" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="286" font-size="22" font-weight="700" fill="#2563EB">2. 问题只出现在某个端上吗？</text>
+  <text x="72" y="322" font-size="16" fill="#475569">按问题出现的端分流；多端都要时先做 API 层，再对每端只保留 1–3 条主流程。</text>
+
+  <line x1="167" y1="348" x2="167" y2="376" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="429" y1="348" x2="429" y2="376" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="691" y1="348" x2="691" y2="376" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="953" y1="348" x2="953" y2="376" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="384" width="238" height="230" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="62" y="414" font-size="16" fill="#475569">只在浏览器</text>
+  <text x="62" y="446" font-size="22" font-weight="700" fill="#2563EB">Web 自动化</text>
+  <text x="62" y="476" font-size="16" fill="#0F172A">Playwright 优先；</text>
+  <text x="62" y="498" font-size="16" fill="#0F172A">团队已有 Selenium</text>
+  <text x="62" y="520" font-size="16" fill="#0F172A">资产且迁移成本高</text>
+  <text x="62" y="542" font-size="16" fill="#0F172A">则留 Selenium 4</text>
+
+  <rect x="310" y="384" width="238" height="230" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="324" y="414" font-size="16" fill="#475569">只在 Android</text>
+  <text x="324" y="446" font-size="22" font-weight="700" fill="#2563EB">Android 自动化</text>
+  <text x="324" y="476" font-size="16" fill="#0F172A">Appium 2 +</text>
+  <text x="324" y="498" font-size="16" fill="#0F172A">UiAutomator2；</text>
+  <text x="324" y="520" font-size="16" fill="#0F172A">纯原生且团队是</text>
+  <text x="324" y="542" font-size="16" fill="#0F172A">Kotlin/Java，</text>
+  <text x="324" y="564" font-size="16" fill="#0F172A">可评估 Espresso</text>
+
+  <rect x="572" y="384" width="238" height="230" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="586" y="414" font-size="16" fill="#475569">只在 iOS</text>
+  <text x="586" y="446" font-size="22" font-weight="700" fill="#2563EB">iOS 自动化</text>
+  <text x="586" y="476" font-size="16" fill="#0F172A">XCUITest 主线；</text>
+  <text x="586" y="498" font-size="16" fill="#0F172A">需要与 Android 共用</text>
+  <text x="586" y="520" font-size="16" fill="#0F172A">一套脚本时用</text>
+  <text x="586" y="542" font-size="16" fill="#0F172A">Appium +</text>
+  <text x="586" y="564" font-size="16" fill="#0F172A">XCUITest driver</text>
+
+  <rect x="834" y="384" width="238" height="230" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="848" y="414" font-size="16" fill="#475569">多端都要</text>
+  <text x="848" y="446" font-size="22" font-weight="700" fill="#EA580C">先做 API 层</text>
+  <text x="848" y="476" font-size="16" fill="#0F172A">再对每端只保留</text>
+  <text x="848" y="498" font-size="16" fill="#0F172A">1–3 条主流程</text>
+
+  <text x="48" y="658" font-size="22" font-weight="700" fill="#2563EB">继续问：团队与 CI（第 3、4 问）</text>
+
+  <rect x="48" y="676" width="486" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="714" font-size="22" font-weight="700" fill="#2563EB">3. 团队没有专职测试开发，</text>
+  <text x="72" y="742" font-size="22" font-weight="700" fill="#2563EB">只有业务测试同学？</text>
+  <text x="72" y="774" font-size="16" fill="#0F172A">优先 Playwright（自带报告、</text>
+  <text x="72" y="796" font-size="16" fill="#0F172A">trace、代码生成）与</text>
+  <text x="72" y="818" font-size="16" fill="#0F172A">Postman/Newman（可视化编写、</text>
+  <text x="72" y="840" font-size="16" fill="#0F172A">命令行执行）。</text>
+
+  <rect x="554" y="676" width="518" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="578" y="714" font-size="22" font-weight="700" fill="#2563EB">4. 需要在 CI 里跑、且要求并发？</text>
+  <text x="578" y="774" font-size="16" fill="#0F172A">Web：Playwright 的分片与</text>
+  <text x="578" y="796" font-size="16" fill="#0F172A">多 worker 最省事。</text>
+  <text x="578" y="818" font-size="16" fill="#0F172A">移动端：先解决设备农场或本地模拟器并发，</text>
+  <text x="578" y="840" font-size="16" fill="#0F172A">再谈框架。</text>
+
+  <text x="48" y="910" font-size="16" fill="#475569">顺序：1 接口可达 → 2 问题端 → 3 团队构成 → 4 CI 并发；命中即停。</text>
+</svg>
+
