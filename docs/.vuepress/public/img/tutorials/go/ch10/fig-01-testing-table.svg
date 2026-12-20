@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 904" width="1120" height="904" role="img" aria-label="图 1 测试文件与表驱动测试：测试文件以 _test.go 结尾、与被测包同目录同包名、go test 自动发现，测试函数签名固定为 func TestXxx(t *testing.T)；表驱动把输入与期望放进切片、循环执行并用 t.Run 创建子测试，新增用例只需加一行数据、失败时子测试名能直接定位；原文 TestAdd 三个用例为正数 2 3 得 5、负数 -2 3 得 1、零 0 0 得 0；t.Fatalf 立即终止、t.Errorf 继续收集、t.Parallel() 要求无共享可变状态；原文同文件给出 BenchmarkAdd 循环 b.N 次调用 Add(i, i)。">
+  <title>测试文件与表驱动测试</title>
+  <desc>按原文「测试文件与表驱动」绘制。测试文件以 _test.go 结尾，与被测包同目录、同包名，go test 会自动发现；测试函数签名固定为 func TestXxx(t *testing.T)。表驱动（table-driven）把输入与期望放进切片，循环执行并用 t.Run 创建子测试；新增用例只需加一行数据，失败时子测试名能直接定位。原文 Add 返回两个整数之和，TestAdd 的三个用例为：正数 2 3 期望 5、负数 -2 3 期望 1、零 0 0 期望 0。t.Fatalf 会立即终止当前测试；需要继续收集多个失败时用 t.Errorf。子测试内可调用 t.Parallel()，但要确保用例之间没有共享可变状态。原文同文件还给出 BenchmarkAdd，循环 b.N 次调用 Add(i, i)。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="904" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">测试文件与表驱动测试</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：_test.go 同目录同包名、测试函数签名、表驱动与 t.Run、t.Fatalf / t.Errorf、t.Parallel()、BenchmarkAdd。</text>
+
+  <rect x="48" y="124" width="496" height="304" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">测试文件与约定</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">测试文件以 _test.go 结尾</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">与被测包同目录、同包名</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">go test 会自动发现测试文件</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">测试函数签名固定为</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">func TestXxx(t *testing.T)</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">原文 Add 返回两个整数之和</text>
+
+  <rect x="576" y="124" width="496" height="304" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">表驱动与子测试</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">把输入与期望放进切片</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">循环执行并用 t.Run 创建子测试</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">新增用例只需加一行数据</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">失败时子测试名能直接定位</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">原文 cases：正数 / 负数 / 零</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">每个用例都在子测试里断言</text>
+
+  <rect x="48" y="456" width="496" height="236" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="494" font-size="22" fill="#EA580C" font-weight="700">原文 TestAdd 三个用例</text>
+  <text x="72" y="534" font-size="16" fill="#0F172A">{"正数", 2, 3, 5} → Add(2, 3) = 5</text>
+  <text x="72" y="564" font-size="16" fill="#0F172A">{"负数", -2, 3, 1} → Add(-2, 3) = 1</text>
+  <text x="72" y="594" font-size="16" fill="#0F172A">{"零", 0, 0, 0} → Add(0, 0) = 0</text>
+  <text x="72" y="624" font-size="16" fill="#0F172A">t.Run(tc.name, func(t *testing.T) { ... })</text>
+  <text x="72" y="654" font-size="16" fill="#0F172A">t.Fatalf("Add(%d, %d) = %d, want %d", ...)</text>
+
+  <rect x="576" y="456" width="496" height="236" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="494" font-size="22" fill="#2563EB" font-weight="700">断言、并行与基准</text>
+  <text x="600" y="534" font-size="16" fill="#0F172A">t.Fatalf：立即终止当前测试</text>
+  <text x="600" y="564" font-size="16" fill="#0F172A">t.Errorf：继续收集多个失败</text>
+  <text x="600" y="594" font-size="16" fill="#0F172A">子测试内可调用 t.Parallel()</text>
+  <text x="600" y="624" font-size="16" fill="#0F172A">但要确保用例之间没有共享可变状态</text>
+  <text x="600" y="654" font-size="16" fill="#0F172A">原文同文件还给出 BenchmarkAdd</text>
+  <text x="600" y="684" font-size="16" fill="#0F172A">for i := 0; i &lt; b.N; i++ { Add(i, i) }</text>
+
+  <rect x="48" y="720" width="1024" height="164" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="758" font-size="22" fill="#059669" font-weight="700">一句话记住</text>
+  <text x="72" y="794" font-size="16" fill="#0F172A">测试文件与被测包同目录同包名；表驱动把输入与期望放进切片，循环执行并用 t.Run 创建子测试</text>
+  <text x="72" y="824" font-size="16" fill="#0F172A">新增用例只需加一行数据，失败时子测试名能直接定位；t.Fatalf 立即终止，t.Errorf 继续收集</text>
+  <text x="72" y="854" font-size="16" fill="#0F172A">子测试可用于并行，但要确保用例之间没有共享可变状态</text>
+</svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 902" width="1120" height="902" role="img" aria-label="图 2 基准测试与 pprof 性能定位：基准函数以 BenchmarkXxx(b *testing.B) 命名、b.N 由框架动态调整且必须执行 b.N 次，准备数据放在循环外、必要时 b.ResetTimer()，-benchmem 观察分配次数与字节数、分配往往比 CPU 时间更值得优化；Go 1.18+ 模糊测试以 FuzzXxx 命名、用 f.Fuzz 接收输入、go test -fuzz=FuzzXxx 运行，崩溃输入写入 testdata/fuzz 成为回归用例，长集成测试可用 testing.Short() 配合 -short 跳过；runtime/pprof 或 net/http/pprof 采集 CPU、内存、goroutine 等剖面，常用 go test -bench . -cpuprofile cpu.out ./calc 与 go tool pprof -top cpu.out；先测量再优化、微优化前先确认热点，常见收益点依次是减少分配、避免不必要的序列化、缩小锁粒度、复用缓冲（sync.Pool）、批量 IO。">
+  <title>基准测试与 pprof 性能定位</title>
+  <desc>按原文「基准测试」与「pprof 与性能定位」绘制。基准函数以 BenchmarkXxx(b *testing.B) 命名，b.N 由框架动态调整，测试代码必须执行 b.N 次；准备数据放在循环外，必要时 b.ResetTimer()；用 -benchmem 观察每次操作的分配次数与字节数，分配往往比 CPU 时间更值得优化。Go 1.18+ 支持模糊测试（fuzzing）：函数以 FuzzXxx 命名，用 f.Fuzz 接收输入，go test -fuzz=FuzzXxx 运行；导致崩溃的输入会被写入 testdata/fuzz，成为回归用例。执行时间长的集成测试可以用 testing.Short() 配合 -short 跳过。标准库 runtime/pprof 或 net/http/pprof 可采集 CPU、内存、goroutine 等剖面，命令行程序常用 go test -bench . -cpuprofile cpu.out ./calc 与 go tool pprof -top cpu.out。先测量再优化，微优化前先确认热点，否则容易把复杂度花在 1% 的路径上；常见收益点依次是减少分配、避免不必要的序列化、缩小锁粒度、复用缓冲（sync.Pool）、批量 IO。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="902" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">基准测试与 pprof：性能定位</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：BenchmarkXxx / b.N / b.ResetTimer / -benchmem、模糊测试、testing.Short、runtime/pprof、先测量再优化。</text>
+
+  <rect x="48" y="124" width="496" height="336" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">基准测试要点</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">基准函数以 BenchmarkXxx(b *testing.B) 命名</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">b.N 由框架动态调整</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">测试代码必须执行 b.N 次</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">准备数据放在循环外</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">必要时调用 b.ResetTimer()</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">用 -benchmem 观察每次操作的</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">分配次数与字节数</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">分配往往比 CPU 时间更值得优化</text>
+
+  <rect x="576" y="124" width="496" height="336" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">模糊测试与 Short</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">Go 1.18+ 支持模糊测试（fuzzing）</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">函数以 FuzzXxx 命名</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">用 f.Fuzz 接收输入</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">go test -fuzz=FuzzXxx 运行</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">导致崩溃的输入写入 testdata/fuzz</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">成为回归用例</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">执行时间长的集成测试可用</text>
+  <text x="600" y="412" font-size="16" fill="#0F172A">testing.Short() 配合 -short 跳过</text>
+
+  <rect x="48" y="484" width="496" height="230" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="522" font-size="22" fill="#2563EB" font-weight="700">pprof 采集与查看</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">标准库 runtime/pprof 或 net/http/pprof</text>
+  <text x="72" y="592" font-size="16" fill="#0F172A">可采集 CPU、内存、goroutine 等剖面</text>
+  <text x="72" y="622" font-size="16" fill="#0F172A">命令行程序常用：</text>
+  <text x="72" y="652" font-size="16" fill="#0F172A">go test -bench . -cpuprofile cpu.out ./calc</text>
+  <text x="72" y="682" font-size="16" fill="#0F172A">go tool pprof -top cpu.out</text>
+
+  <rect x="576" y="484" width="496" height="230" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="522" font-size="22" fill="#EA580C" font-weight="700">微优化前先确认热点</text>
+  <text x="600" y="562" font-size="16" fill="#0F172A">先测量再优化</text>
+  <text x="600" y="592" font-size="16" fill="#0F172A">微优化前先确认热点</text>
+  <text x="600" y="622" font-size="16" fill="#0F172A">否则容易把复杂度花在</text>
+  <text x="600" y="652" font-size="16" fill="#C2410C">1% 的路径上</text>
+  <text x="600" y="682" font-size="16" fill="#0F172A">常见收益点见下方</text>
+
+  <rect x="48" y="738" width="1024" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="776" font-size="22" fill="#059669" font-weight="700">常见收益点（依次）</text>
+  <text x="72" y="812" font-size="16" fill="#0F172A">减少分配 → 避免不必要的序列化 → 缩小锁粒度 → 复用缓冲（sync.Pool）→ 批量 IO</text>
+  <text x="72" y="842" font-size="16" fill="#475569">原文：先测量再优化；微优化前先确认热点，否则容易把复杂度花在 1% 的路径上。</text>
+</svg>

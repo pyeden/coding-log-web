@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 934" width="1120" height="934" role="img" aria-label="图 3 工程化检查：gofmt -l . 保证格式统一，go vet ./... 检查可疑构造与格式字符串，staticcheck ./... 做更严格的静态分析（第三方工具），go test -race ./... 并发代码必跑，go build ./... 确保所有包可编译；CI 中固定 Go 版本、缓存模块目录、先跑格式与 vet（快）再跑测试与竞态（慢）；发布二进制用 -trimpath 并在构建信息中保留提交号便于回溯；测试辅助函数调用 t.Helper() 让失败报告调用方行号，benchstat 给出统计意义上的差异，-count=1 禁用测试结果缓存、避免没跑却显示通过。">
+  <title>工程化检查</title>
+  <desc>按原文「工程化检查」绘制。工程化检查包括：gofmt -l . 格式必须统一；go vet ./... 检查可疑构造与格式字符串；staticcheck ./... 做更严格的静态分析（第三方工具）；go test -race ./... 并发代码必跑；go build ./... 确保所有包可编译。CI 中固定 Go 版本，缓存模块目录，先跑格式与 vet（快），再跑测试与竞态（慢）。发布二进制用 -trimpath 并在构建信息中保留提交号，便于回溯。测试辅助函数应调用 t.Helper()，这样失败时报告的是调用方行号而不是辅助函数内部。多组基准结果对比可用 benchstat（golang.org/x/perf/cmd/benchstat），它给出统计意义上的差异，比肉眼比较纳秒数可靠。CI 中加 -count=1 可以禁用测试结果缓存，避免「没跑却显示通过」。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="934" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">工程化检查：质量门槛与 CI</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：gofmt、go vet、staticcheck、go test -race、go build、CI 顺序、-trimpath、t.Helper 等。</text>
+
+  <rect x="48" y="124" width="496" height="320" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">五项检查</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">gofmt -l .：格式必须统一</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">go vet ./...：可疑构造与格式字符串</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">staticcheck ./...：更严格的静态分析</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">（第三方工具）</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">go test -race ./...：并发代码必跑</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">go build ./...：确保所有包可编译</text>
+
+  <rect x="576" y="124" width="496" height="320" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">CI 与发布</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">CI 中固定 Go 版本</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">缓存模块目录</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">先跑格式与 vet（快）</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">再跑测试与竞态（慢）</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">发布二进制用 -trimpath</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">并在构建信息中保留提交号</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">便于回溯</text>
+
+  <rect x="48" y="472" width="496" height="286" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="510" font-size="22" fill="#2563EB" font-weight="700">测试辅助与基准对比</text>
+  <text x="72" y="550" font-size="16" fill="#0F172A">测试辅助函数应调用 t.Helper()</text>
+  <text x="72" y="580" font-size="16" fill="#0F172A">失败时报告的是调用方行号</text>
+  <text x="72" y="610" font-size="16" fill="#0F172A">而不是辅助函数内部</text>
+  <text x="72" y="640" font-size="16" fill="#0F172A">多组基准结果对比可用 benchstat</text>
+  <text x="72" y="670" font-size="16" fill="#0F172A">（golang.org/x/perf/cmd/benchstat）</text>
+  <text x="72" y="700" font-size="16" fill="#0F172A">它给出统计意义上的差异</text>
+  <text x="72" y="730" font-size="16" fill="#0F172A">比肉眼比较纳秒数可靠</text>
+
+  <rect x="576" y="472" width="496" height="286" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="510" font-size="22" fill="#EA580C" font-weight="700">CI 缓存陷阱</text>
+  <text x="600" y="550" font-size="16" fill="#0F172A">CI 中加 -count=1</text>
+  <text x="600" y="580" font-size="16" fill="#0F172A">可以禁用测试结果缓存</text>
+  <text x="600" y="610" font-size="16" fill="#C2410C">避免「没跑却显示通过」</text>
+
+  <rect x="48" y="786" width="1024" height="128" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="824" font-size="22" fill="#059669" font-weight="700">原文一句话</text>
+  <text x="72" y="860" font-size="16" fill="#0F172A">CI 中固定 Go 版本，缓存模块目录，先跑格式与 vet（快），再跑测试与竞态（慢）。</text>
+  <text x="72" y="890" font-size="16" fill="#0F172A">发布二进制用 -trimpath 并在构建信息中保留提交号，便于回溯。</text>
+</svg>
