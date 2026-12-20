@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 870" width="1120" height="870" role="img" aria-label="图 1 标准演进与编译期计算：C++ 每三年发布一版，C++11 是现代 C++ 的起点，C++14 补上泛型 lambda、返回类型推导、std::make_unique 与变量模板，C++17 是本书教学基准，包含结构化绑定、if constexpr、std::optional / variant / any、std::string_view、std::filesystem 与并行算法，C++20 带来 concepts、ranges、协程、modules、std::span、std::format、std::jthread 与三路比较 &lt;=&gt;，C++23 推进 std::expected、std::print、std::flat_map、std::mdspan 与 import std;；标准版本不是越新越好，要看编译器、平台与团队能力，教学与面试以 C++17 为共同基线最稳妥，新项目在工具链允许时可以上 C++20；编译期计算的手段有 constexpr 函数、constexpr 变量、static_assert、模板元编程与 C++20 的 consteval / constinit，好处是零运行时开销、错误提前暴露，代价是编译时间与报错可读性，示例用 factorial 生成阶乘表，static_assert(table[4] == 24, &quot;阶乘表错误&quot;) 通过，输出 table[3] 为 6。">
+  <title>图 1 标准演进与编译期计算</title>
+  <desc>按原文「标准演进」与「编译期计算」绘制：上半部分是从 C++11 到 C++23 的五个版本卡片与版本选择原则；下半部分是编译期计算的手段、好处与代价，以及阶乘表的原文代码示例。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="870" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">标准演进与编译期计算</text>
+  <text x="48" y="92" font-size="16" fill="#475569">C++ 每三年发布一版；现代 C++ 把工作从运行期移到编译期</text>
+
+  <rect x="48" y="112" width="1024" height="356" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">标准演进：C++11 → C++23</text>
+
+  <rect x="72" y="176" width="184" height="236" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="84" y="208" font-size="22" font-weight="700" fill="#2563EB">C++11</text>
+  <text x="84" y="240" font-size="16" fill="#0F172A">现代 C++ 的起点</text>
+  <text x="84" y="262" font-size="16" fill="#0F172A">auto、范围 for、</text>
+  <text x="84" y="284" font-size="16" fill="#0F172A">lambda</text>
+  <text x="84" y="306" font-size="16" fill="#0F172A">右值引用与移动语义</text>
+  <text x="84" y="328" font-size="16" fill="#0F172A">nullptr、</text>
+  <text x="84" y="350" font-size="16" fill="#0F172A">enum class</text>
+  <text x="84" y="372" font-size="16" fill="#0F172A" class="mono">std::thread</text>
+  <text x="84" y="394" font-size="16" fill="#0F172A" class="mono">std::unique_ptr</text>
+
+  <rect x="270" y="176" width="184" height="236" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="282" y="208" font-size="22" font-weight="700" fill="#2563EB">C++14</text>
+  <text x="282" y="240" font-size="16" fill="#0F172A">泛型 lambda</text>
+  <text x="282" y="267" font-size="16" fill="#0F172A">返回类型推导</text>
+  <text x="282" y="294" font-size="16" fill="#0F172A" class="mono">std::make_unique</text>
+  <text x="282" y="321" font-size="16" fill="#0F172A">变量模板</text>
+
+  <rect x="468" y="176" width="184" height="236" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="480" y="208" font-size="22" font-weight="700" fill="#EA580C">C++17（基准）</text>
+  <text x="480" y="240" font-size="16" fill="#0F172A">结构化绑定</text>
+  <text x="480" y="267" font-size="16" fill="#0F172A" class="mono">if constexpr</text>
+  <text x="480" y="294" font-size="16" fill="#0F172A">折叠表达式</text>
+  <text x="480" y="321" font-size="16" fill="#0F172A" class="mono">std::optional /</text>
+  <text x="480" y="348" font-size="16" fill="#0F172A" class="mono">variant / any</text>
+  <text x="480" y="375" font-size="16" fill="#0F172A" class="mono">string_view /</text>
+  <text x="480" y="402" font-size="16" fill="#0F172A" class="mono">filesystem</text>
+
+  <rect x="666" y="176" width="184" height="236" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="678" y="208" font-size="22" font-weight="700" fill="#2563EB">C++20</text>
+  <text x="678" y="240" font-size="16" fill="#0F172A">concepts、ranges</text>
+  <text x="678" y="267" font-size="16" fill="#0F172A">协程、modules</text>
+  <text x="678" y="294" font-size="16" fill="#0F172A" class="mono">std::span</text>
+  <text x="678" y="321" font-size="16" fill="#0F172A" class="mono">std::format</text>
+  <text x="678" y="348" font-size="16" fill="#0F172A" class="mono">std::jthread</text>
+  <text x="678" y="375" font-size="16" fill="#0F172A">三路比较 &lt;=&gt;</text>
+
+  <rect x="864" y="176" width="184" height="236" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="876" y="208" font-size="22" font-weight="700" fill="#2563EB">C++23</text>
+  <text x="876" y="240" font-size="16" fill="#0F172A" class="mono">std::expected</text>
+  <text x="876" y="267" font-size="16" fill="#0F172A" class="mono">std::print</text>
+  <text x="876" y="294" font-size="16" fill="#0F172A" class="mono">std::flat_map</text>
+  <text x="876" y="321" font-size="16" fill="#0F172A" class="mono">std::mdspan</text>
+  <text x="876" y="348" font-size="16" fill="#0F172A" class="mono">import std;</text>
+  <text x="876" y="375" font-size="16" fill="#0F172A">标准化推进</text>
+
+  <text x="72" y="432" font-size="16" fill="#C2410C">标准版本不是越新越好：要看编译器、平台与团队能力；</text>
+  <text x="72" y="456" font-size="16" fill="#C2410C">教学与面试以 C++17 为共同基线最稳妥，新项目在工具链允许时可以上 C++20。</text>
+
+  <rect x="48" y="484" width="1024" height="348" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="522" font-size="22" font-weight="700" fill="#EA580C">编译期计算：constexpr、static_assert 与 consteval / constinit</text>
+
+  <rect x="68" y="542" width="480" height="274" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="574" font-size="16" fill="#0F172A">手段：constexpr 函数、constexpr 变量</text>
+  <text x="88" y="602" font-size="16" fill="#0F172A">static_assert、模板元编程</text>
+  <text x="88" y="630" font-size="16" fill="#0F172A">C++20：consteval / constinit</text>
+  <text x="88" y="658" font-size="16" fill="#059669">好处：零运行时开销、错误提前暴露</text>
+  <text x="88" y="686" font-size="16" fill="#C2410C">代价：编译时间与报错可读性</text>
+  <text x="88" y="714" font-size="16" fill="#0F172A">consteval 强制函数只能在编译期求值</text>
+  <text x="88" y="742" font-size="16" fill="#0F172A">constinit 保证变量在静态初始化阶段完成初始化</text>
+  <text x="88" y="770" font-size="16" fill="#0F172A">避免静态初始化顺序问题</text>
+  <text x="88" y="798" font-size="16" fill="#C2410C">示例输出：table[3] 为 6</text>
+
+  <rect x="568" y="542" width="484" height="274" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="588" y="566" font-size="16" fill="#0F172A" class="mono">constexpr int factorial(int n) {</text>
+  <text x="588" y="588" font-size="16" fill="#0F172A" class="mono">    int result = 1;</text>
+  <text x="588" y="610" font-size="16" fill="#0F172A" class="mono">    for (int i = 2; i &lt;= n; ++i)</text>
+  <text x="588" y="632" font-size="16" fill="#0F172A" class="mono">        { result *= i; }</text>
+  <text x="588" y="654" font-size="16" fill="#0F172A" class="mono">    return result;</text>
+  <text x="588" y="676" font-size="16" fill="#0F172A" class="mono">}</text>
+  <text x="588" y="698" font-size="16" fill="#0F172A" class="mono">constexpr std::array&lt;int, 5&gt; table{</text>
+  <text x="588" y="720" font-size="16" fill="#0F172A" class="mono">    factorial(0), factorial(1), factorial(2),</text>
+  <text x="588" y="742" font-size="16" fill="#0F172A" class="mono">    factorial(3), factorial(4)};</text>
+  <text x="588" y="764" font-size="16" fill="#0F172A" class="mono">static_assert(table[4] == 24,</text>
+  <text x="588" y="786" font-size="16" fill="#0F172A" class="mono">              "阶乘表错误");</text>
+  <text x="588" y="808" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; table[3] &lt;&lt; '
+';</text>
+</svg>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 970" width="1120" height="970" role="img" aria-label="图 3 工具链、代码规范与学习路线：工具链六件事是构建用 CMake 并配合 CMakePresets.json 固化配置、不要在项目里提交 build/，依赖用 Conan 或 vcpkg、小项目可以直接用 FetchContent，格式化用 clang-format 统一风格并在提交前自动运行，静态检查用 clang-tidy 并配合 CI，动态检查用 AddressSanitizer、UndefinedBehaviorSanitizer、ThreadSanitizer 分别抓内存、UB 与数据竞争，编译器矩阵至少覆盖 Clang 与 GCC、有条件再加 MSVC；代码规范以 C++ Core Guidelines 为社区共识度最高的规范集合，重点是用 RAII 管理资源、避免裸 new / delete、优先 const 与不变式、按值/引用传递的规则、避免隐式转换、用 gsl::span 之类的视图类型（C++20 后用 std::span），团队规范应在此基础上做减法而不是另起一套；学习路线共 7 步：语言基础（第 1–3 章）、对象与资源（第 4–5 章）、泛型与标准库（第 6–7 章）、内存与错误处理（第 8–9 章）、并发（第 10 章）、工程化（第 11 章）、深入方向（性能优化与缓存友好、无锁数据结构、编译期编程、C++20 modules 与协程、领域库），练习方式是每个主题写一个不超过 200 行的小项目并用 sanitizer 与单元测试验证。">
+  <title>图 3 工具链、代码规范与学习路线</title>
+  <desc>按原文「工具链与依赖管理」「代码规范」「学习路线」绘制：左上蓝卡列出构建、依赖、格式化、静态检查、动态检查与编译器矩阵；右上绿卡列出 C++ Core Guidelines 的重点与团队规范做减法原则；底部橙卡是 7 步学习路线与练习建议。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="970" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">工具链、代码规范与学习路线</text>
+  <text x="48" y="92" font-size="16" fill="#475569">工程化配置、社区共识规范与后续学习路径</text>
+
+  <rect x="48" y="112" width="500" height="470" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">工具链与依赖管理</text>
+  <text x="72" y="190" font-size="16" fill="#0F172A">构建：CMake 是事实标准，</text>
+  <text x="72" y="216" font-size="16" fill="#0F172A">  配合 CMakePresets.json 固化配置；</text>
+  <text x="72" y="242" font-size="16" fill="#C2410C">  不要提交 build/。</text>
+  <text x="72" y="280" font-size="16" fill="#0F172A">依赖：Conan 或 vcpkg；小项目可以用</text>
+  <text x="72" y="306" font-size="16" fill="#0F172A">  FetchContent。</text>
+  <text x="72" y="344" font-size="16" fill="#0F172A">格式化：clang-format 统一风格，</text>
+  <text x="72" y="370" font-size="16" fill="#0F172A">  提交前自动运行。</text>
+  <text x="72" y="408" font-size="16" fill="#0F172A">静态检查：clang-tidy 发现现代 C++ 反模式，</text>
+  <text x="72" y="434" font-size="16" fill="#0F172A">  配合 CI 使用。</text>
+  <text x="72" y="472" font-size="16" fill="#0F172A">动态检查：AddressSanitizer、</text>
+  <text x="72" y="498" font-size="16" fill="#0F172A">  UndefinedBehaviorSanitizer、ThreadSanitizer</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">  分别抓内存、UB 与数据竞争。</text>
+
+  <text x="72" y="560" font-size="16" fill="#0F172A">编译器矩阵：至少 Clang 与 GCC，有条件加 MSVC。</text>
+
+  <rect x="572" y="112" width="500" height="470" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="150" font-size="22" font-weight="700" fill="#059669">代码规范：C++ Core Guidelines</text>
+  <text x="596" y="190" font-size="16" fill="#0F172A">C++ Core Guidelines（isocpp.org 维护）</text>
+  <text x="596" y="216" font-size="16" fill="#0F172A">是社区共识度最高的规范集合，重点：</text>
+  <text x="596" y="254" font-size="16" fill="#0F172A">用 RAII 管理资源</text>
+  <text x="596" y="282" font-size="16" fill="#0F172A">避免裸 new / delete</text>
+  <text x="596" y="310" font-size="16" fill="#0F172A">优先 const 与不变式</text>
+  <text x="596" y="338" font-size="16" fill="#0F172A">按值/引用传递的规则</text>
+  <text x="596" y="366" font-size="16" fill="#0F172A">避免隐式转换</text>
+  <text x="596" y="394" font-size="16" fill="#0F172A">用 gsl::span 之类的视图类型</text>
+  <text x="596" y="422" font-size="16" fill="#0F172A">  （C++20 后用 std::span）</text>
+  <text x="596" y="462" font-size="16" fill="#C2410C">团队规范应在此基础上做减法，</text>
+  <text x="596" y="488" font-size="16" fill="#C2410C">而不是另起一套。</text>
+
+  <rect x="48" y="606" width="1024" height="336" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="644" font-size="22" font-weight="700" fill="#EA580C">学习路线：7 步</text>
+
+  <rect x="68" y="662" width="624" height="264" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="674" font-size="16" fill="#0F172A">1. 语言基础（第 1–3 章）：编译模型、类型、控制流、函数。</text>
+  <text x="88" y="712" font-size="16" fill="#0F172A">2. 对象与资源（第 4–5 章）：类、RAII、继承与多态。</text>
+  <text x="88" y="750" font-size="16" fill="#0F172A">3. 泛型与标准库（第 6–7 章）：模板、容器、算法。</text>
+  <text x="88" y="788" font-size="16" fill="#0F172A">4. 内存与错误处理（第 8–9 章）：智能指针、异常安全。</text>
+  <text x="88" y="826" font-size="16" fill="#0F172A">5. 并发（第 10 章）：线程、锁、原子操作。</text>
+  <text x="88" y="864" font-size="16" fill="#0F172A">6. 工程化（第 11 章）：CMake、依赖管理、CI、代码规范。</text>
+
+  <rect x="708" y="662" width="344" height="264" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="728" y="692" font-size="16" font-weight="700" fill="#059669">7. 深入方向</text>
+  <text x="728" y="720" font-size="16" fill="#0F172A">性能优化与缓存友好、无锁数据结构、</text>
+  <text x="728" y="746" font-size="16" fill="#0F172A">编译期编程、C++20 modules 与协程、</text>
+  <text x="728" y="772" font-size="16" fill="#0F172A">领域库（图形、网络、量化）。</text>
+  <text x="728" y="808" font-size="16" font-weight="700" fill="#C2410C">练习建议</text>
+  <text x="728" y="836" font-size="16" fill="#0F172A">每个主题写一个不超过 200 行的</text>
+  <text x="728" y="862" font-size="16" fill="#0F172A">小项目（如 JSON 解析器、线程池、</text>
+  <text x="728" y="888" font-size="16" fill="#0F172A">简易容器），并用 sanitizer 与</text>
+  <text x="728" y="914" font-size="16" fill="#0F172A">单元测试验证。</text>
+</svg>
