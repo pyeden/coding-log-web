@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 3 原子操作与内存序 + 死锁与线程池：std::atomic&lt;T&gt; 提供不可分割的读改写、避免数据竞争；默认内存序是 memory_order_seq_cst（顺序一致），最直观也最慢；acquire / release 用于建立同步关系，relaxed 只保证原子性、不保证可见顺序，除非在实现无锁数据结构，否则不要用 relaxed 同步共享状态；示例 atomic&lt;int&gt; value{0} 经 fetch_add(1, relaxed) 与 load(relaxed) 输出 1，future.get() 只能调用一次，std::async 不指定 launch::async 可能延迟执行甚至在 future 析构时同步等待；死锁的四个必要条件里最容易控制的是「持有并等待」，规避手段是固定加锁顺序、std::scoped_lock（C++17）、缩小临界区、用 lock_guard / unique_lock 保证异常安全；线程池的核心是「任务队列 + 固定工作线程 + 条件变量」，生产优先成熟库（如 TBB、folly）；C++20 提供 std::jthread、std::stop_token、std::counting_semaphore、std::latch、std::barrier，C++17 项目需自行封装或用第三方库。">
+  <title>图 3 原子操作与内存序 + 死锁与线程池</title>
+  <desc>按原文「原子操作与内存序」「死锁与线程池」绘制：左上蓝卡是 std::atomic&lt;T&gt;、默认 memory_order_seq_cst、acquire / release、relaxed 边界与 std::async 示例；右上绿卡是死锁「持有并等待」与四种规避手段、C++20 jthread / stop_token；底部橙卡是线程池核心与 C++20 并发原语。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">原子操作与内存序 + 死锁与线程池</text>
+  <text x="48" y="92" font-size="16" fill="#475569">默认 seq_cst 最直观也最慢；死锁最易控制的是「持有并等待」；线程池靠任务队列与条件变量</text>
+
+  <rect x="48" y="112" width="496" height="380" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">原子操作与内存序</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">std::atomic&lt;T&gt; 提供不可分割的读改写</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">避免数据竞争</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">默认内存序 memory_order_seq_cst</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A">（顺序一致），最直观也最慢</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A">acquire / release 用于建立同步关系</text>
+  <text x="72" y="326" font-size="16" fill="#0F172A">relaxed 只保证原子性、不保证可见顺序</text>
+  <text x="72" y="354" font-size="16" fill="#0F172A">除非实现无锁数据结构</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">否则不要用 relaxed 同步共享状态</text>
+  <text x="72" y="410" font-size="16" fill="#0F172A" class="mono">atomic&lt;int&gt; value{0}</text>
+  <text x="72" y="438" font-size="16" fill="#0F172A" class="mono">async(launch::async) 中 fetch_add(1, relaxed)</text>
+  <text x="72" y="466" font-size="16" fill="#0F172A" class="mono">load(relaxed) 输出 1；future.get() 只能调一次</text>
+
+  <rect x="576" y="112" width="496" height="380" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#059669">死锁与规避</text>
+  <text x="600" y="186" font-size="16" fill="#0F172A">死锁的四个必要条件里</text>
+  <text x="600" y="214" font-size="16" fill="#0F172A">最容易控制的是「持有并等待」</text>
+  <text x="600" y="242" font-size="16" fill="#0F172A">规避手段：</text>
+  <text x="600" y="270" font-size="16" fill="#0F172A">· 固定加锁顺序，所有线程按同一顺序获取多个锁</text>
+  <text x="600" y="298" font-size="16" fill="#0F172A">· std::scoped_lock（C++17）一次锁定多个互斥量</text>
+  <text x="600" y="326" font-size="16" fill="#0F172A">  内部使用避免死锁的算法</text>
+  <text x="600" y="354" font-size="16" fill="#0F172A">· 缩小临界区，尽量不在持锁时调用外部代码</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">· 用 std::lock_guard / unique_lock 保证异常安全</text>
+  <text x="600" y="410" font-size="16" fill="#0F172A">C++20 引入 std::jthread，析构时自动 join</text>
+  <text x="600" y="438" font-size="16" fill="#0F172A">并支持 std::stop_token 协作式取消</text>
+
+  <rect x="48" y="512" width="1024" height="236" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="548" font-size="22" font-weight="700" fill="#EA580C">线程池与 C++20 并发原语</text>
+
+  <rect x="68" y="568" width="280" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="612" font-size="20" font-weight="700" fill="#2563EB">任务队列</text>
+
+  <text x="356" y="614" font-size="24" font-weight="700" fill="#EA580C">+</text>
+
+  <rect x="390" y="568" width="300" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="410" y="612" font-size="20" font-weight="700" fill="#059669">固定工作线程</text>
+
+  <text x="698" y="614" font-size="24" font-weight="700" fill="#EA580C">+</text>
+
+  <rect x="732" y="568" width="300" height="72" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="752" y="612" font-size="20" font-weight="700" fill="#EA580C">条件变量</text>
+
+  <text x="72" y="676" font-size="16" fill="#0F172A">核心：任务队列 + 固定工作线程 + 条件变量，避免为每个任务创建线程</text>
+  <text x="72" y="708" font-size="16" fill="#C2410C">生产优先成熟库（如 TBB、folly）；C++20 有 counting_semaphore、latch、barrier，C++17 需自行封装或第三方库</text>
+</svg>

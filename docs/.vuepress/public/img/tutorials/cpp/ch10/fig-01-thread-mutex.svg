@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-label="图 1 线程与互斥量：std::thread 在构造时启动线程，必须在销毁前 join()（等待结束）或 detach()（分离），否则析构会调用 std::terminate；多个线程访问同一非原子变量且至少一个写就是数据竞争，属于未定义行为；用 std::mutex 保护共享数据，用 RAII 的 std::lock_guard 自动加解锁，避免异常路径漏解锁；示例中 4 个线程各循环 1000 次、在 lock_guard 保护下 ++counter，全部 join() 后输出 4000；锁的粒度要权衡，锁内做 I/O 或长计算会严重串行化，锁外访问共享数据又会竞争，经验是「锁只保护数据，不保护逻辑」；CPU 密集任务线程数通常设为 std::thread::hardware_concurrency()，I/O 密集任务才考虑更高并发，上线前用 ThreadSanitizer 跑一遍测试。">
+  <title>图 1 线程与互斥量</title>
+  <desc>按原文「线程与互斥量」绘制：左侧蓝卡是 std::thread 的构造、join / detach 与析构终止规则；右侧绿卡是数据竞争、std::mutex 与 std::lock_guard 的 RAII 保护、锁粒度与线程数经验；底部橙卡是 4 线程各 1000 次自增示例主线与 ThreadSanitizer 提示。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="700" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">线程与互斥量</text>
+  <text x="48" y="92" font-size="16" fill="#475569">std::thread 启动后必须管理生命周期，std::mutex + RAII 保护共享数据</text>
+
+  <rect x="48" y="112" width="496" height="344" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">std::thread 的生命周期</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">构造时启动线程</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">销毁前必须 join()（等待结束）</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">或 detach()（分离）</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A">否则析构会调用 std::terminate</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A" class="mono">std::vector&lt;std::thread&gt; workers</text>
+  <text x="72" y="326" font-size="16" fill="#0F172A" class="mono">workers.emplace_back([&amp;] {</text>
+  <text x="72" y="354" font-size="16" fill="#0F172A" class="mono">  for (int k = 0; k &lt; 1000; ++k) {</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A" class="mono">    std::lock_guard&lt;std::mutex&gt; lock(m);</text>
+  <text x="72" y="410" font-size="16" fill="#0F172A" class="mono">    ++counter;</text>
+  <text x="72" y="438" font-size="16" fill="#0F172A" class="mono">  } }); 最后 t.join()</text>
+
+  <rect x="576" y="112" width="496" height="344" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#059669">数据竞争与互斥量</text>
+  <text x="600" y="186" font-size="16" fill="#0F172A">多线程访问同一非原子变量且至少一个写</text>
+  <text x="600" y="214" font-size="16" fill="#0F172A">就是数据竞争，属于未定义行为</text>
+  <text x="600" y="242" font-size="16" fill="#0F172A">用 std::mutex 保护共享数据</text>
+  <text x="600" y="270" font-size="16" fill="#0F172A">用 RAII 的 std::lock_guard 自动加解锁</text>
+  <text x="600" y="298" font-size="16" fill="#0F172A">避免异常路径漏解锁</text>
+  <text x="600" y="326" font-size="16" fill="#0F172A">锁的粒度要权衡：锁内做 I/O 或长计算</text>
+  <text x="600" y="354" font-size="16" fill="#0F172A">会严重串行化；锁外访问共享数据又会竞争</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">经验：「锁只保护数据，不保护逻辑」</text>
+  <text x="600" y="410" font-size="16" fill="#0F172A">线程数量不是越多越好：创建与切换有成本</text>
+  <text x="600" y="438" font-size="16" fill="#0F172A">CPU 密集设为 hardware_concurrency()</text>
+
+  <rect x="48" y="476" width="1024" height="196" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="512" font-size="22" font-weight="700" fill="#EA580C">示例主线与工程经验</text>
+
+  <rect x="68" y="532" width="200" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="78" y="564" font-size="16" fill="#0F172A" class="mono">4 个线程</text>
+  <text x="78" y="592" font-size="16" fill="#0F172A">各循环 1000 次</text>
+
+  <line x1="272" y1="572" x2="288" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="292" y="532" width="260" height="80" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="302" y="564" font-size="16" fill="#0F172A" class="mono">lock_guard&lt;std::mutex&gt;</text>
+  <text x="302" y="592" font-size="16" fill="#0F172A" class="mono">保护 ++counter</text>
+
+  <line x1="556" y1="572" x2="572" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="576" y="532" width="180" height="80" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="586" y="564" font-size="16" fill="#0F172A" class="mono">t.join()</text>
+  <text x="586" y="592" font-size="16" fill="#0F172A">等待全部结束</text>
+
+  <line x1="760" y1="572" x2="776" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="780" y="532" width="268" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="790" y="564" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; counter</text>
+  <text x="790" y="592" font-size="16" fill="#0F172A">输出 4000</text>
+
+  <text x="72" y="648" font-size="16" fill="#C2410C">锁内做 I/O 或长计算会严重串行化；上线前用 ThreadSanitizer 跑一遍测试</text>
+</svg>
