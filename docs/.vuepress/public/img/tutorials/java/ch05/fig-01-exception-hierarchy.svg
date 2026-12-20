@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="异常体系：Throwable 分 Error 与 Exception 两支；Exception 下再分受检异常与非受检异常，以及判断标准与异常设计主线。">
+  <title>异常体系：Throwable、Error、Exception 与受检/非受检异常</title>
+  <desc>按原文「核心概念」「常见坑」绘制。Throwable 体系分两支：Error（JVM 级严重问题，如 OutOfMemoryError，业务代码不应捕获）与 Exception。Exception 下又分受检异常（checked exception，继承 Exception 但不继承 RuntimeException，编译器强制处理）与非受检异常（unchecked，继承 RuntimeException）。判断标准不是「严不严」，而是「调用方能否合理地做补救」：文件不存在、网络超时这类可恢复情形适合受检异常；参数非法、状态错误、编程 bug 属于非受检异常，让程序尽早失败。异常设计主线：异常也是 API，自定义异常应继承合适的父类并提供稳定类型，保留原始 cause；业务异常可展示给用户，系统异常必须记录完整栈并触发告警。常见坑：catch (Exception e) {} 空吞异常；new RuntimeException(e.getMessage()) 丢失 cause；finally 里 return 或抛异常会覆盖 try 中的返回值与异常。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">异常体系：Throwable、Error 与 Exception 两支</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：Throwable 分 Error 与 Exception 两支；Exception 下再分受检异常与非受检异常。</text>
+  <rect x="820" y="76" width="12" height="12" rx="2" fill="#2563EB"/><text x="838" y="88" font-size="16" fill="#475569">异常</text>
+  <rect x="898" y="76" width="12" height="12" rx="2" fill="#059669"/><text x="916" y="88" font-size="16" fill="#475569">受检</text>
+  <rect x="976" y="76" width="12" height="12" rx="2" fill="#EA580C"/><text x="994" y="88" font-size="16" fill="#475569">Error</text>
+  <rect x="400" y="124" width="320" height="52" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="560" y="157" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">Throwable</text>
+  <path d="M560,176 V196 M280,196 H840 M280,196 V216 M840,196 V216" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="272,206 288,206 280,216" fill="#475569"/>
+  <polygon points="832,206 848,206 840,216" fill="#475569"/>
+  <rect x="48" y="216" width="464" height="148" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="250" font-size="22" font-weight="700" fill="#C2410C">Error</text>
+  <text x="72" y="280" font-size="16" fill="#475569">JVM 级严重问题，如 OutOfMemoryError</text>
+  <text x="72" y="308" font-size="16" fill="#475569">业务代码不应捕获</text>
+  <rect x="608" y="216" width="464" height="148" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="632" y="250" font-size="22" font-weight="700" fill="#1D4ED8">Exception</text>
+  <text x="632" y="280" font-size="16" fill="#475569">继承 Exception 的异常体系</text>
+  <text x="632" y="308" font-size="16" fill="#475569">下分受检异常与非受检异常</text>
+  <path d="M840,364 V384 M688,384 H972 M688,384 V404 M972,384 V404" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="680,394 696,394 688,404" fill="#475569"/>
+  <polygon points="964,394 980,394 972,404" fill="#475569"/>
+  <rect x="544" y="404" width="280" height="216" rx="12" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="568" y="438" font-size="22" font-weight="700" fill="#047857">受检异常</text>
+  <text x="568" y="464" font-size="16" fill="#047857">checked exception</text>
+  <text x="568" y="496" font-size="16" fill="#475569">继承 Exception 但不继承</text>
+  <text x="568" y="522" font-size="16" fill="#475569">RuntimeException</text>
+  <text x="568" y="550" font-size="16" fill="#475569">编译器强制处理</text>
+  <text x="568" y="576" font-size="16" fill="#475569">文件不存在、网络超时</text>
+  <text x="568" y="602" font-size="16" fill="#475569">可恢复情形适合</text>
+  <rect x="848" y="404" width="248" height="216" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="872" y="438" font-size="22" font-weight="700" fill="#C2410C">非受检异常</text>
+  <text x="872" y="464" font-size="16" fill="#C2410C">unchecked</text>
+  <text x="872" y="496" font-size="16" fill="#475569">继承 RuntimeException</text>
+  <text x="872" y="522" font-size="16" fill="#475569">参数非法、状态错误、</text>
+  <text x="872" y="548" font-size="16" fill="#475569">编程 bug</text>
+  <text x="872" y="576" font-size="16" fill="#475569">让程序尽早失败</text>
+  <text x="872" y="602" font-size="16" fill="#475569">IllegalArgumentException</text>
+  <rect x="48" y="640" width="1048" height="188" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="674" font-size="22" font-weight="700" fill="#0F172A">异常也是 API：判断标准与设计主线</text>
+  <text x="72" y="706" font-size="16" fill="#475569">判断标准不是「严不严」，而是「调用方能否合理地做补救」：文件不存在、网络超时等可恢复情形适合受检异常；</text>
+  <text x="72" y="734" font-size="16" fill="#475569">参数非法、状态错误、编程 bug 属于非受检异常，让程序尽早失败；业务异常可展示给用户，系统异常必须记录完整栈并告警。</text>
+  <text x="72" y="766" font-size="16" fill="#475569">自定义异常应继承合适的父类并提供稳定类型，保留原始 cause，而不是让调用方解析消息文本判断错误。</text>
+  <text x="72" y="798" font-size="16" fill="#C2410C">坑：catch (Exception e) {} 空吞；new RuntimeException(e.getMessage()) 丢失 cause；finally 里 return 或抛异常覆盖 try。</text>
+</svg>

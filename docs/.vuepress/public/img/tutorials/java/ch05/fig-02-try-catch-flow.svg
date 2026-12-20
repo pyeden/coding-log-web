@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="try / catch / finally 与 try-with-resources 执行路径：ResourceDemo 关闭顺序、抑制异常、ExceptionDemo 异常包装、multi-catch 与 finally 规则。">
+  <title>try / catch / finally 与 try-with-resources 执行路径</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。try-with-resources（Java 7）自动调用 AutoCloseable.close()，关闭顺序与声明顺序相反：ResourceDemo 打开 A、B，查询 A、B，关闭 B、A。若 try 块与 close() 都抛异常，后者作为抑制异常（suppressed）挂在主异常上，可用 getSuppressed() 查看，不再静默丢失。ExceptionDemo 的 parseQuantity 在 try 中调用 Integer.parseInt(raw)，qty 小于等于 0 抛 IllegalArgumentException，catch (IllegalArgumentException e)（NumberFormatException 是其子类）包装为 OrderException 并保留 cause；main 对输入 3、abc、-1 捕获 OrderException 后输出 e.getMessage() 加上左箭头与 e.getCause()。multi-catch 用竖线合并处理逻辑相同的分支，捕获的变量隐式为 final；finally 一定会执行（System.exit 除外），不要在 finally 里 return，它会吞掉异常；try 抛出异常、finally 又抛一个，后者会吞掉前者，资源释放应交给 try-with-resources。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">try / catch / finally 与 try-with-resources 执行路径</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：try-with-resources 自动调用 AutoCloseable.close()，关闭顺序与声明顺序相反；finally 一定会执行（System.exit 除外）。</text>
+  <rect x="48" y="120" width="504" height="592" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#047857">try-with-resources 执行顺序</text>
+  <text x="72" y="186" font-size="16" fill="#475569">ResourceDemo：Connection 实现 AutoCloseable</text>
+  <rect x="72" y="202" width="456" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="90" y="230" font-size="16" fill="#475569">try (Connection a = new Connection("A");</text>
+  <text x="90" y="256" font-size="16" fill="#475569">     Connection b = new Connection("B"))</text>
+  <path d="M300,274 V290" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="292,286 308,286 300,296" fill="#475569"/>
+  <rect x="72" y="300" width="456" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="90" y="328" font-size="16" fill="#475569">打开 A，打开 B（按声明顺序）</text>
+  <text x="90" y="354" font-size="16" fill="#475569">执行 a.query()、b.query()</text>
+  <path d="M300,372 V388" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="292,384 308,384 300,394" fill="#475569"/>
+  <rect x="72" y="398" width="456" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="90" y="426" font-size="16" fill="#475569">关闭 B，再关闭 A</text>
+  <text x="90" y="452" font-size="16" fill="#475569">close() 顺序与声明顺序相反</text>
+  <path d="M300,470 V486" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="292,482 308,482 300,492" fill="#475569"/>
+  <rect x="72" y="496" width="456" height="116" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="90" y="526" font-size="16" fill="#475569">若 try 块与 close() 都抛异常：</text>
+  <text x="90" y="556" font-size="16" fill="#475569">后者作为抑制异常（suppressed）挂在主异常上，</text>
+  <text x="90" y="586" font-size="16" fill="#475569">可用 getSuppressed() 查看，不再静默丢失。</text>
+  <text x="72" y="648" font-size="16" fill="#475569">关键：AutoCloseable.close() 由 try-with-resources 自动调用。</text>
+  <text x="72" y="676" font-size="16" fill="#475569">关闭顺序与声明顺序相反——先声明的后关闭。</text>
+  <rect x="576" y="120" width="520" height="592" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="600" y="158" font-size="22" font-weight="700" fill="#1D4ED8">try / catch / finally 与异常包装</text>
+  <text x="600" y="186" font-size="16" fill="#475569">ExceptionDemo：parseQuantity 抛出 OrderException</text>
+  <rect x="600" y="202" width="472" height="86" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="230" font-size="16" font-weight="700" fill="#1D4ED8">try</text>
+  <text x="620" y="256" font-size="16" fill="#475569">Integer.parseInt(raw)；qty &lt;= 0 抛</text>
+  <text x="620" y="282" font-size="16" fill="#475569">IllegalArgumentException("数量必须为正: " + qty)</text>
+  <path d="M836,288 V304" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="828,300 844,300 836,310" fill="#475569"/>
+  <rect x="600" y="314" width="472" height="116" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="342" font-size="16" font-weight="700" fill="#1D4ED8">catch (IllegalArgumentException e)</text>
+  <text x="620" y="368" font-size="16" fill="#475569">NumberFormatException 是其子类</text>
+  <text x="620" y="394" font-size="16" fill="#475569">throw new OrderException("数量解析失败: " +</text>
+  <text x="620" y="420" font-size="16" fill="#475569">    raw, e);  // 保留 cause</text>
+  <path d="M836,430 V448" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="828,444 844,444 836,454" fill="#475569"/>
+  <rect x="600" y="458" width="472" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="486" font-size="16" fill="#475569">finally 一定会执行（System.exit 除外）</text>
+  <text x="620" y="512" font-size="16" fill="#475569">不要在 finally 里 return，它会吞掉异常</text>
+  <path d="M836,534 V552" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="828,548 844,548 836,558" fill="#475569"/>
+  <rect x="600" y="562" width="472" height="120" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="590" font-size="16" fill="#475569">main：for (String input : inputs)</text>
+  <text x="620" y="616" font-size="16" fill="#475569">catch (OrderException e) 输出：</text>
+  <text x="620" y="642" font-size="16" fill="#475569">e.getMessage() + " &lt;- " + e.getCause()</text>
+  <text x="620" y="668" font-size="16" fill="#475569">输入 {"3", "abc", "-1"}</text>
+  <rect x="48" y="736" width="1048" height="132" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="72" y="770" font-size="22" font-weight="700" fill="#0F172A">三条规则与常见坑</text>
+  <text x="72" y="800" font-size="16" fill="#475569">multi-catch 用 | 合并处理逻辑相同的分支，但捕获的变量隐式为 final；finally 一定会执行（System.exit 除外）。</text>
+  <text x="72" y="826" font-size="16" fill="#475569">不要在 finally 里 return，它会吞掉异常；try 抛异常、finally 又抛一个，后者会吞掉前者——资源释放交给 try-with-resources。</text>
+  <text x="72" y="852" font-size="16" fill="#C2410C">坑：catch (Exception e) {} 空吞；e.printStackTrace() 当日志；丢失 cause；finally 里 return 或抛异常；包装异常时重复打印。</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="日志框架、级别语义与线上调试手段：ERROR/WARN/INFO/DEBUG/TRACE、System.Logger、调试三板斧、JFR 与 trace id。">
+  <title>日志框架、级别语义与线上调试手段</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。日志遵循「级别即语义」：ERROR 表示需要人介入，WARN 表示可自愈的异常，INFO 记录关键状态变迁，DEBUG/TRACE 只在排查时开启；日志内容要包含可检索的上下文（ID、关键参数），不要只写「失败了」。System.Logger（Java 9）是 JDK 内置门面，可对接 SLF4J 等实现；LoggingDemo 用 System.getLogger("demo.order") 与 Level.INFO、Level.ERROR 输出结构化上下文，无需第三方依赖。日志两条硬规则：不输出密码、令牌、完整证件号等敏感信息；不把大对象 toString() 直接打进日志，既慢又可能触发懒加载异常；参数化日志在级别未开启时不做字符串拼接。调试三板斧：读栈轨迹（stack trace）从最内层 Caused by 看起；用 jps 找进程、jstack 抓线程栈、jcmd 看堆与 GC；交互式用 jdb 或 IDE 断点。jcmd 之外 JDK 还自带 JFR（Java Flight Recorder），用 jcmd 加 pid 执行 JFR.start duration=60s filename=rec.jfr 可在生产低开销采样，再用 jfr print 或 JDK Mission Control 分析；线上排障还需要贯穿全链路的追踪 ID（trace id），在入口生成、写入日志上下文。排查线上问题顺序：jps -l 找到 PID，jstack 抓取全部线程栈，grep -A 30 BLOCKED 找锁竞争，最后 jcmd GC.heap_info 看内存分布。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">日志框架、级别语义与线上调试手段</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：日志遵循「级别即语义」；System.Logger（Java 9）是 JDK 内置门面，可对接 SLF4J 等实现。</text>
+  <rect x="48" y="120" width="504" height="304" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#0F172A">级别即语义</text>
+  <rect x="72" y="174" width="456" height="44" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="203" font-size="16" font-weight="700" fill="#C2410C">ERROR</text>
+  <text x="170" y="203" font-size="16" fill="#475569">需要人介入</text>
+  <rect x="72" y="226" width="456" height="44" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="255" font-size="16" font-weight="700" fill="#C2410C">WARN</text>
+  <text x="170" y="255" font-size="16" fill="#475569">可自愈的异常</text>
+  <rect x="72" y="278" width="456" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="307" font-size="16" font-weight="700" fill="#1D4ED8">INFO</text>
+  <text x="170" y="307" font-size="16" fill="#475569">记录关键状态变迁</text>
+  <rect x="72" y="330" width="456" height="44" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="88" y="359" font-size="16" font-weight="700" fill="#475569">DEBUG / TRACE</text>
+  <text x="232" y="359" font-size="16" fill="#475569">只在排查时开启</text>
+  <text x="72" y="404" font-size="16" fill="#475569">日志要包含可检索的上下文（ID、关键参数），不要只写「失败了」。</text>
+  <rect x="48" y="440" width="504" height="300" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="72" y="478" font-size="22" font-weight="700" fill="#1D4ED8">System.Logger（Java 9）</text>
+  <text x="72" y="508" font-size="16" fill="#475569">JDK 内置门面，可对接 SLF4J 等实现</text>
+  <text x="72" y="534" font-size="16" fill="#475569">private static final Logger LOG =</text>
+  <text x="72" y="560" font-size="16" fill="#475569">    System.getLogger("demo.order");</text>
+  <text x="72" y="588" font-size="16" fill="#475569">LOG.log(Level.INFO, "订单创建 orderId={0}", orderId);</text>
+  <text x="72" y="616" font-size="16" fill="#475569">LOG.log(Level.ERROR, "订单处理失败 orderId=" +</text>
+  <text x="72" y="642" font-size="16" fill="#475569">    orderId, e);</text>
+  <text x="72" y="670" font-size="16" fill="#475569">输出结构化上下文，无需第三方依赖</text>
+  <text x="72" y="702" font-size="16" fill="#C2410C">硬规则：不输出密码、令牌、完整证件号等敏感信息</text>
+  <rect x="572" y="120" width="524" height="304" rx="14" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="596" y="158" font-size="22" font-weight="700" fill="#047857">调试三板斧</text>
+  <rect x="596" y="174" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="616" y="202" font-size="16" font-weight="700" fill="#047857">① 读栈轨迹（stack trace）</text>
+  <text x="616" y="228" font-size="16" fill="#475569">从最内层 Caused by 看起</text>
+  <rect x="596" y="250" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="616" y="278" font-size="16" font-weight="700" fill="#047857">② jps 找进程、jstack 抓线程栈</text>
+  <text x="616" y="304" font-size="16" fill="#475569">jcmd 看堆与 GC</text>
+  <rect x="596" y="326" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="616" y="362" font-size="16" font-weight="700" fill="#047857">③ 交互式用 jdb 或 IDE 断点</text>
+  <rect x="572" y="440" width="524" height="300" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="596" y="478" font-size="22" font-weight="700" fill="#C2410C">JFR 与 trace id</text>
+  <text x="596" y="508" font-size="16" fill="#475569">JDK 还自带 JFR（Java Flight Recorder）</text>
+  <text x="596" y="534" font-size="16" fill="#475569">jcmd &lt;pid&gt; JFR.start duration=60s filename=rec.jfr</text>
+  <text x="596" y="560" font-size="16" fill="#475569">可在生产低开销采样，再用 jfr print 或</text>
+  <text x="596" y="586" font-size="16" fill="#475569">JDK Mission Control 分析，比事后猜测可靠得多</text>
+  <text x="596" y="616" font-size="16" fill="#475569">线上排障还需要贯穿全链路的追踪 ID（trace id）：</text>
+  <text x="596" y="642" font-size="16" fill="#475569">在入口生成、写入日志上下文，否则多线程</text>
+  <text x="596" y="668" font-size="16" fill="#475569">日志交错后无法还原一次请求的完整路径</text>
+  <text x="596" y="700" font-size="16" fill="#C2410C">e.printStackTrace()：输出到 stderr、无时间戳、无法分级</text>
+  <rect x="48" y="760" width="1048" height="156" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="792" font-size="22" font-weight="700" fill="#0F172A">排查线上问题与日志两条硬规则</text>
+  <text x="72" y="822" font-size="16" fill="#475569">排查线上：先 jps -l 找到 PID，再 jstack &lt;pid&gt; &gt; stack.txt 抓取全部线程栈，</text>
+  <text x="72" y="848" font-size="16" fill="#475569">用 grep -A 30 "BLOCKED" 找锁竞争，最后 jcmd &lt;pid&gt; GC.heap_info 看内存分布。</text>
+  <text x="72" y="874" font-size="16" fill="#475569">硬规则：不输出密码、令牌、完整证件号等敏感信息；不把大对象 toString() 直接打进日志，既慢又可能触发懒加载异常。</text>
+  <text x="72" y="900" font-size="16" fill="#C2410C">参数化日志在级别未开启时不做字符串拼接，这正是它的性能优势来源；生产环境必须用日志框架，而不是 e.printStackTrace()。</text>
+</svg>
