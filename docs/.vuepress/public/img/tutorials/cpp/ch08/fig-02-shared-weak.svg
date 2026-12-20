@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="图 2 shared_ptr 与 weak_ptr 的引用计数与循环引用：shared_ptr 共享所有权，内部维护强引用计数（strong count）与控制块（control block），计数归零时销毁对象，拷贝 shared_ptr 会增加原子操作开销，函数只观察对象时传 const T&amp; 或 T*，make_shared 一次分配同时容纳对象与控制块，shared_ptr&lt;T&gt;(new T) 在控制块分配失败时仍释放对象但两次分配更容易产生碎片，只要还有 weak_ptr 整块内存都无法归还；weak_ptr 观察但不增加强引用计数，用 lock() 获取临时 shared_ptr，两个用途是打破循环引用与实现缓存，lock() 返回空表示对象已销毁；示例中 a-&gt;next = b 是强引用、b-&gt;parent = a 是弱引用，a.use_count() 为 1、b.use_count() 为 2，b-&gt;parent.lock() 得到 name 为 a；如果 parent 也写成 shared_ptr，a 与 b 互相持有、计数永远不归零，形成循环引用泄漏；shared_ptr 在最后一个持有者销毁时释放，删除器捕获其他对象时注意销毁顺序，计数原子但对象本身不是线程安全的。">
+  <title>图 2 shared_ptr 与 weak_ptr 的引用计数与循环引用</title>
+  <desc>按原文「shared_ptr 与 weak_ptr」「对象生命周期与常见误区」绘制：左上蓝卡是 shared_ptr 的强引用计数、控制块与 make_shared 取舍；右上绿卡是 weak_ptr 的观察语义、lock() 与示例输出；底部橙卡是循环引用泄漏，灰卡是对象生命周期要点。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">shared_ptr 与 weak_ptr：引用计数与循环引用</text>
+  <text x="48" y="92" font-size="16" fill="#475569">shared_ptr 通过控制块共享所有权，weak_ptr 观察但不拥有，用于打破循环引用</text>
+
+  <rect x="48" y="116" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB" class="mono">std::shared_ptr&lt;T&gt;：共享所有权</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">内部维护强引用计数（strong count）与控制块</text>
+  <text x="72" y="216" font-size="16" fill="#0F172A">计数归零时销毁对象</text>
+  <text x="72" y="244" font-size="16" fill="#0F172A">拷贝会增加原子操作开销，不要无谓按值传递</text>
+  <text x="72" y="272" font-size="16" fill="#0F172A">函数只观察对象时传 const T&amp; 或 T*</text>
+  <text x="72" y="300" font-size="16" fill="#0F172A">make_shared 一次分配同时容纳对象与控制块</text>
+  <text x="72" y="328" font-size="16" fill="#0F172A">shared_ptr&lt;T&gt;(new T) 控制块分配失败时仍释放对象</text>
+  <text x="72" y="356" font-size="16" fill="#0F172A">但两次分配更容易产生碎片</text>
+  <text x="72" y="392" font-size="16" fill="#C2410C">只要还有 weak_ptr，整块内存都无法归还</text>
+
+  <rect x="576" y="116" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="152" font-size="22" font-weight="700" fill="#059669" class="mono">std::weak_ptr&lt;T&gt;：观察但不拥有</text>
+  <text x="600" y="188" font-size="16" fill="#0F172A">不增加强引用计数，用 lock() 获取临时 shared_ptr</text>
+  <text x="600" y="216" font-size="16" fill="#0F172A">两个用途：打破循环引用、实现缓存</text>
+  <text x="600" y="244" font-size="16" fill="#0F172A">lock() 返回空表示对象已销毁，使用前必须检查</text>
+  <text x="600" y="280" font-size="16" fill="#0F172A">示例：a-&gt;next = b（强引用）</text>
+  <text x="600" y="308" font-size="16" fill="#0F172A">b-&gt;parent = a（弱引用，打破循环）</text>
+  <text x="600" y="336" font-size="16" fill="#0F172A">a.use_count() 为 1，b.use_count() 为 2</text>
+  <text x="600" y="364" font-size="16" fill="#0F172A">b-&gt;parent.lock() 得到 name「a」</text>
+
+  <rect x="48" y="444" width="496" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="480" font-size="22" font-weight="700" fill="#EA580C">循环引用：如果 parent 也写成 shared_ptr</text>
+  <text x="72" y="516" font-size="16" fill="#0F172A">a 与 b 互相持有，计数永远不归零</text>
+  <text x="72" y="544" font-size="16" fill="#0F172A">形成循环引用泄漏</text>
+  <text x="72" y="572" font-size="16" fill="#0F172A">即使程序结束前没有崩溃，内存也不会释放</text>
+  <text x="72" y="612" font-size="16" fill="#C2410C">父子/双向关系用 weak_ptr 断开环</text>
+
+  <rect x="576" y="444" width="496" height="250" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="600" y="480" font-size="22" font-weight="700" fill="#475569">对象生命周期要点</text>
+  <text x="600" y="516" font-size="16" fill="#0F172A">shared_ptr 在最后一个持有者销毁时释放</text>
+  <text x="600" y="544" font-size="16" fill="#0F172A">若删除器捕获了其他对象，注意销毁顺序</text>
+  <text x="600" y="572" font-size="16" fill="#0F172A">计数是原子的，但对象本身不是线程安全的</text>
+  <text x="600" y="600" font-size="16" fill="#0F172A">多线程读写同一对象仍需同步</text>
+  <text x="600" y="628" font-size="16" fill="#0F172A">不要把 shared_ptr 当成「万能安全指针」</text>
+  <text x="600" y="656" font-size="16" fill="#0F172A">默认仍应用 unique_ptr</text>
+</svg>

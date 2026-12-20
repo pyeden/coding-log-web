@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 3 enable_shared_from_this 与对象生命周期常见误区：对象内部需要把自己的 shared_ptr 交给外部（例如注册回调、加入容器）时，不能写 shared_ptr&lt;T&gt;(this)，那会创建第二个独立控制块、导致二次析构；正确做法是继承 std::enable_shared_from_this&lt;T&gt; 并调用 shared_from_this()，前提是对象已经由 shared_ptr 管理，否则 C++17 起会抛 std::bad_weak_ptr；Session 示例的 self() 返回 shared_from_this()，输出 2 7；常见误区包括 make_shared 一次分配同时容纳对象与控制块、更异常安全，计数是原子的但对象本身不是线程安全的，不要把 shared_ptr 当成万能安全指针、默认仍应用 unique_ptr，从 unique_ptr 转到 shared_ptr 可以隐式移动构造而反向不行，删除器捕获其他对象时注意释放顺序，weak_ptr::lock() 返回空表示对象已销毁、使用前必须检查；默认 unique_ptr + make_unique，只在真正共享所有权时用 shared_ptr，数组用 unique_ptr&lt;T[]&gt; 或 std::vector。">
+  <title>图 3 enable_shared_from_this 与对象生命周期常见误区</title>
+  <desc>按原文「enable_shared_from_this」「对象生命周期与常见误区」「常见坑 / 最佳实践」绘制：左上蓝卡是 shared_from_this() 与 std::bad_weak_ptr；右上绿卡是对象生命周期常见误区；底部橙卡是默认选择与边界。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">enable_shared_from_this 与对象生命周期误区</text>
+  <text x="48" y="92" font-size="16" fill="#475569">不能写 shared_ptr&lt;T&gt;(this)：继承 enable_shared_from_this 并调用 shared_from_this()</text>
+
+  <rect x="48" y="116" width="496" height="330" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB" class="mono">std::enable_shared_from_this&lt;T&gt;</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">对象内部需要把自己的 shared_ptr 交给外部时</text>
+  <text x="72" y="216" font-size="16" fill="#0F172A">（例如注册回调、加入容器）</text>
+  <text x="72" y="244" font-size="16" fill="#0F172A">不能写 shared_ptr&lt;T&gt;(this)：会创建第二个独立控制块</text>
+  <text x="72" y="272" font-size="16" fill="#0F172A">导致二次析构</text>
+  <text x="72" y="300" font-size="16" fill="#0F172A">正确做法：继承 std::enable_shared_from_this&lt;T&gt;</text>
+  <text x="72" y="328" font-size="16" fill="#0F172A">调用 shared_from_this()</text>
+  <text x="72" y="356" font-size="16" fill="#0F172A">前提：对象已经由 shared_ptr 管理</text>
+  <text x="72" y="392" font-size="16" fill="#C2410C">否则 C++17 起会抛 std::bad_weak_ptr</text>
+  <text x="72" y="420" font-size="16" fill="#0F172A">示例：Session::self() 返回 shared_from_this()，输出 2 7</text>
+
+  <rect x="576" y="116" width="496" height="330" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="152" font-size="22" font-weight="700" fill="#059669">对象生命周期与常见误区</text>
+  <text x="600" y="188" font-size="16" fill="#0F172A">make_shared 一次分配同时容纳对象与控制块</text>
+  <text x="600" y="216" font-size="16" fill="#0F172A">比 shared_ptr&lt;T&gt;(new T) 少一次分配，也更异常安全</text>
+  <text x="600" y="244" font-size="16" fill="#0F172A">计数是原子的，但对象本身不是线程安全的</text>
+  <text x="600" y="272" font-size="16" fill="#0F172A">多线程读写同一对象仍需同步</text>
+  <text x="600" y="300" font-size="16" fill="#0F172A">不要把 shared_ptr 当成「万能安全指针」</text>
+  <text x="600" y="328" font-size="16" fill="#0F172A">滥用共享所有权会让生命周期难以推理</text>
+  <text x="600" y="356" font-size="16" fill="#0F172A">默认仍应用 unique_ptr</text>
+  <text x="600" y="392" font-size="16" fill="#0F172A">unique_ptr 转到 shared_ptr 可以隐式移动构造</text>
+  <text x="600" y="420" font-size="16" fill="#C2410C">反向不行；释放顺序与 lock() 返回空必须检查</text>
+
+  <rect x="48" y="474" width="1024" height="240" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="510" font-size="22" font-weight="700" fill="#EA580C">默认选择与边界（原文「常见坑 / 最佳实践」）</text>
+  <text x="72" y="546" font-size="16" fill="#0F172A">默认 unique_ptr + make_unique，只在真正共享所有权时用 shared_ptr</text>
+  <text x="72" y="574" font-size="16" fill="#0F172A">不要用 shared_ptr 保存 this，用 enable_shared_from_this</text>
+  <text x="72" y="602" font-size="16" fill="#0F172A">父子/双向关系用 weak_ptr 断开环</text>
+  <text x="72" y="630" font-size="16" fill="#0F172A">函数参数表达「借用」时用 T&amp; 或 T*，不要传 shared_ptr 增加计数</text>
+  <text x="72" y="658" font-size="16" fill="#0F172A">数组用 unique_ptr&lt;T[]&gt; 或 std::vector；C++17 没有数组版 shared_ptr，需自定义删除器</text>
+  <text x="72" y="690" font-size="16" fill="#C2410C">自定义删除器要可拷贝、不抛异常</text>
+</svg>

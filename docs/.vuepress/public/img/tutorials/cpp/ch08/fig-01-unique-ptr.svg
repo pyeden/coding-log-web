@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="图 1 裸指针的问题与 unique_ptr 独占所有权：裸指针不表达所有权，函数收到 T* 时无法从类型上判断该不该 delete，由此产生忘记释放（泄漏）、释放两次（double free）、释放后继续使用（悬空指针 / use-after-free）三类缺陷，异常或提前 return 会跳过手写的 delete，原则是用类型表达所有权、裸指针只用于观察且优先用引用；std::unique_ptr&lt;T&gt; 独占对象、不可拷贝、可移动、销毁时自动 delete，大小与裸指针相同（默认删除器为空类，可做空基类优化），没有运行时开销，应当作为默认选择，C++14 起用 std::make_unique 创建以避免 new 与构造顺序相关的异常泄漏；自定义删除器让 unique_ptr 也能管理 FILE*、socket、库句柄，删除器是类型的一部分，需要放进同一容器时用 std::function 包装或改用 shared_ptr。">
+  <title>图 1 裸指针的问题与 unique_ptr 独占所有权</title>
+  <desc>按原文「裸指针的问题」「unique_ptr：独占所有权」绘制：左上蓝卡是裸指针不表达所有权与三类缺陷；右上绿卡是 std::unique_ptr&lt;T&gt; 的独占语义与默认选择理由；底部橙卡是自定义删除器及其类型约束。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="680" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">裸指针的问题与 unique_ptr 独占所有权</text>
+  <text x="48" y="92" font-size="16" fill="#475569">用类型表达所有权：裸指针只用于观察且优先用引用，unique_ptr 作为默认选择</text>
+
+  <rect x="48" y="116" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" font-weight="700" fill="#2563EB">裸指针（raw pointer）不表达所有权</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">函数收到 T* 时无法从类型判断该不该 delete</text>
+  <text x="72" y="216" font-size="16" fill="#0F172A">三类缺陷：忘记释放（泄漏）</text>
+  <text x="72" y="244" font-size="16" fill="#0F172A">释放两次（double free）</text>
+  <text x="72" y="272" font-size="16" fill="#0F172A">释放后继续使用（悬空指针 / use-after-free）</text>
+  <text x="72" y="300" font-size="16" fill="#0F172A">异常或提前 return 会跳过手写的 delete</text>
+  <text x="72" y="336" font-size="16" fill="#0F172A">原则：用类型表达所有权</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">裸指针只用于「观察」，且优先用引用</text>
+
+  <rect x="576" y="116" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="152" font-size="22" font-weight="700" fill="#059669" class="mono">std::unique_ptr&lt;T&gt;：独占所有权</text>
+  <text x="600" y="188" font-size="16" fill="#0F172A">独占对象，不可拷贝、可移动</text>
+  <text x="600" y="216" font-size="16" fill="#0F172A">销毁时自动 delete</text>
+  <text x="600" y="244" font-size="16" fill="#0F172A">大小与裸指针相同（默认删除器为空类，</text>
+  <text x="600" y="272" font-size="16" fill="#0F172A">可做空基类优化），没有运行时开销</text>
+  <text x="600" y="300" font-size="16" fill="#0F172A">应当作为默认选择</text>
+  <text x="600" y="336" font-size="16" fill="#0F172A" class="mono">C++14 起用 std::make_unique 创建</text>
+  <text x="600" y="364" font-size="16" fill="#0F172A">避免 new 与构造顺序相关的异常泄漏</text>
+
+  <rect x="48" y="444" width="1024" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="480" font-size="22" font-weight="700" fill="#EA580C">自定义删除器（custom deleter）</text>
+  <text x="72" y="516" font-size="16" fill="#0F172A">让 unique_ptr 也能管理 FILE*、socket、库句柄（示例中的 FileCloser 用 std::fclose 关闭 std::FILE*）</text>
+  <text x="72" y="544" font-size="16" fill="#0F172A">删除器是类型的一部分，因此不同删除器的 unique_ptr 是不同类型</text>
+  <text x="72" y="572" font-size="16" fill="#0F172A">需要放进同一容器时，用 std::function 包装或改用 shared_ptr</text>
+  <text x="72" y="608" font-size="16" fill="#C2410C">自定义删除器要可拷贝、不抛异常</text>
+</svg>
