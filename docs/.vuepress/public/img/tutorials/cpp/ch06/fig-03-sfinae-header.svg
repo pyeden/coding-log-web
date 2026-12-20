@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 952" width="1120" height="952" role="img" aria-label="图 3 SFINAE / enable_if 与模板放头文件：SFINAE 指模板参数替换失败时该候选从重载集中移除而不是报错，经典用法是用 std::enable_if 根据类型特征约束重载，整型版本与浮点版本各自只在条件成立时存在，C++17 提供 std::enable_if_t 与 _v 变量模板；C++20 concepts 与 requires 把约束提到语法前台；模板定义必须对使用点可见，通常全部写在头文件里，定义放 .cpp 只能在链接期报未定义符号；显式实例化把常用类型固定在某个 .cpp 中，代价是不再支持任意类型。">
+  <title>图 3 SFINAE / enable_if 与模板放头文件</title>
+  <desc>按原文「SFINAE 与 enable_if」「模板与头文件」绘制：左上蓝卡是 SFINAE 定义与 enable_if 约束重载；右上绿卡是 C++20 concepts 与 requires 把约束提到语法前台；中部是头文件定义、使用点可见与定义放 .cpp 的后果，以及显式实例化；底部橙卡是多数业务代码不必显式实例化，模板定义放头文件。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="952" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">SFINAE / enable_if 与模板放头文件</text>
+  <text x="48" y="92" font-size="16" fill="#475569">替换失败从重载集移除；模板定义必须对使用点可见，通常全部写在头文件里</text>
+
+  <rect x="48" y="116" width="492" height="292" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">SFINAE 与 enable_if</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A" class="mono">SFINAE（Substitution Failure Is Not An Error）</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">模板参数替换失败时，该候选从重载集中</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">移除而不是报错</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A">经典用法：用 std::enable_if 根据类型特征</text>
+  <text x="72" y="296" font-size="16" fill="#0F172A">约束重载：整型版本与浮点版本各自只在</text>
+  <text x="72" y="324" font-size="16" fill="#0F172A">条件成立时存在</text>
+  <text x="72" y="352" font-size="16" fill="#059669">C++17 提供 std::enable_if_t 与 _v 变量模板</text>
+  <text x="72" y="380" font-size="16" fill="#059669">写法比 C++11 简洁很多</text>
+
+  <rect x="564" y="116" width="508" height="292" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">C++20 concepts 与 requires</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">SFINAE 的问题是错误信息难读、</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">约束意图藏在返回类型里</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A">C++20 的 concepts 与 requires 把约束</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A">提到语法前台，可以直接写</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A" class="mono">template &lt;std::integral T&gt;</text>
+  <text x="588" y="324" font-size="16" fill="#0F172A">并在不满足时给出清晰的诊断</text>
+  <text x="588" y="352" font-size="16" fill="#C2410C">这是 C++20 特性，C++17 项目</text>
+  <text x="588" y="380" font-size="16" fill="#C2410C">仍应使用 enable_if 或 if constexpr</text>
+
+  <rect x="48" y="432" width="1024" height="340" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="468" font-size="22" font-weight="700" fill="#2563EB">模板与头文件：定义必须对使用点可见</text>
+
+  <rect x="72" y="492" width="280" height="170" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="526" font-size="22" font-weight="700" fill="#0F172A">头文件定义</text>
+  <text x="92" y="560" font-size="16" fill="#0F172A" class="mono">template &lt;typename T&gt;</text>
+  <text x="92" y="586" font-size="16" fill="#0F172A" class="mono">T clamp_value(T v,</text>
+  <text x="92" y="612" font-size="16" fill="#0F172A" class="mono">T lo, T hi)</text>
+  <text x="92" y="642" font-size="16" fill="#059669">通常全部写在头文件里</text>
+
+  <line x1="352" y1="578" x2="404" y2="578" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="412" y="492" width="280" height="170" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="432" y="526" font-size="22" font-weight="700" fill="#475569">使用点</text>
+  <text x="432" y="560" font-size="16" fill="#0F172A">模板定义必须对使用点可见</text>
+  <text x="432" y="588" font-size="16" fill="#0F172A">因此通常全部写在头文件里</text>
+  <text x="432" y="616" font-size="16" fill="#059669">使用点能看到函数体</text>
+  <text x="432" y="644" font-size="16" fill="#0F172A">若把定义放 .cpp：</text>
+
+  <line x1="692" y1="578" x2="724" y2="578" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="732" y="492" width="316" height="170" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="752" y="526" font-size="22" font-weight="700" fill="#EA580C">定义放 .cpp</text>
+  <text x="752" y="560" font-size="16" fill="#0F172A">编译器在使用它的翻译单元里</text>
+  <text x="752" y="588" font-size="16" fill="#0F172A">看不到函数体</text>
+  <text x="752" y="616" font-size="16" fill="#C2410C">只能在链接期报未定义符号</text>
+  <text x="752" y="644" font-size="16" fill="#475569">模板定义必须对使用点可见</text>
+
+  <text x="72" y="700" font-size="16" fill="#C2410C">显式实例化（explicit instantiation）：把常用类型固定在某个 .cpp 中</text>
+  <text x="72" y="728" font-size="16" fill="#C2410C" class="mono">template int clamp_value&lt;int&gt;(int, int, int); 代价是该模板不再支持任意类型</text>
+
+  <rect x="48" y="796" width="1024" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="832" font-size="22" font-weight="700" fill="#EA580C">多数业务代码不必这么做</text>
+  <text x="72" y="866" font-size="16" fill="#0F172A">多数业务代码不必这么做，优先保证正确性与可维护性</text>
+  <text x="72" y="894" font-size="16" fill="#0F172A">模板定义放头文件；确需隐藏实现时用显式实例化</text>
+</svg>

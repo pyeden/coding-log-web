@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="图 2 可变参数模板与折叠表达式：可变参数模板用 typename... Args 接收任意个类型，用 args... 展开；C++17 折叠表达式把二元运算符应用到整个参数包上，(args + ...) 是右折叠，(... + args) 是左折叠，让求和与依次打印不再需要递归终止函数；原文示例 sum(1, 2, 3, 4) 输出 10，print_all(1, std::string(&quot;two&quot;), 3.0) 依次打印 1 two 3；sum() 空参数包时 (args + ...) 无法确定初值，需要写成 (args + ... + 0) 提供空包值。">
+  <title>图 2 可变参数模板与折叠表达式</title>
+  <desc>按原文「可变参数模板与折叠表达式」绘制：左上蓝卡是用 typename... Args 接收任意个类型、用 args... 展开；右上绿卡是 C++17 折叠表达式与左折叠、右折叠；中部是 sum(1, 2, 3, 4) 的右折叠展开与 print_all 的依次打印；底部橙卡是空参数包需要 (args + ... + 0) 提供空包值。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">可变参数模板与折叠表达式</text>
+  <text x="48" y="92" font-size="16" fill="#475569">typename... Args 接收任意个类型，args... 展开；C++17 折叠表达式把二元运算符应用到整个参数包上</text>
+
+  <rect x="48" y="116" width="492" height="250" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">可变参数模板（variadic template）</text>
+  <text x="72" y="184" font-size="16" fill="#0F172A">用 typename... Args 接收任意个类型</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">用 args... 展开</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">原文示例：</text>
+  <text x="72" y="268" font-size="16" fill="#0F172A" class="mono">auto sum(Args... args)</text>
+  <text x="72" y="296" font-size="16" fill="#0F172A" class="mono">void print_all(const Args&amp;... args)</text>
+  <text x="72" y="324" font-size="16" fill="#059669" class="mono">template &lt;typename... Args&gt;</text>
+
+  <rect x="564" y="116" width="508" height="250" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#059669">折叠表达式（fold expression）</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">C++17 引入，把二元运算符</text>
+  <text x="588" y="212" font-size="16" fill="#0F172A">应用到整个参数包上</text>
+  <text x="588" y="240" font-size="16" fill="#0F172A" class="mono">(args + ...) 是右折叠</text>
+  <text x="588" y="268" font-size="16" fill="#0F172A" class="mono">(... + args) 是左折叠</text>
+  <text x="588" y="296" font-size="16" fill="#0F172A">让「求和」「依次打印」不再需要</text>
+  <text x="588" y="324" font-size="16" fill="#C2410C">递归终止函数</text>
+
+  <rect x="48" y="390" width="1024" height="270" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="426" font-size="22" font-weight="700" fill="#2563EB">折叠表达式如何展开参数包</text>
+
+  <rect x="72" y="450" width="270" height="180" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="482" font-size="22" font-weight="700" fill="#0F172A">参数包</text>
+  <text x="92" y="520" font-size="16" fill="#0F172A" class="mono">args... = 1, 2, 3, 4</text>
+  <text x="92" y="548" font-size="16" fill="#0F172A" class="mono">sum(1, 2, 3, 4)</text>
+  <text x="92" y="580" font-size="16" fill="#059669" class="mono">(args + ...)</text>
+  <text x="92" y="608" font-size="16" fill="#475569">右折叠</text>
+
+  <line x1="342" y1="540" x2="384" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="392" y="450" width="370" height="180" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="412" y="482" font-size="22" font-weight="700" fill="#475569">右折叠展开</text>
+  <text x="412" y="520" font-size="16" fill="#0F172A" class="mono">1 + (2 + (3 + 4))</text>
+  <text x="412" y="548" font-size="16" fill="#059669" class="mono">= 10</text>
+  <text x="412" y="576" font-size="16" fill="#0F172A">sum 输出 10</text>
+  <text x="412" y="604" font-size="16" fill="#0F172A" class="mono">(args + ... + 0) 提供空包值</text>
+
+  <line x1="762" y1="540" x2="804" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="812" y="450" width="236" height="180" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="832" y="482" font-size="22" font-weight="700" fill="#059669">print_all</text>
+  <text x="832" y="520" font-size="16" fill="#0F172A" class="mono">((std::cout &lt;&lt; args</text>
+  <text x="832" y="548" font-size="16" fill="#0F172A" class="mono"> &lt;&lt; ' '), ...);</text>
+  <text x="832" y="576" font-size="16" fill="#0F172A">依次打印</text>
+  <text x="832" y="604" font-size="16" fill="#0F172A" class="mono">1 two 3</text>
+
+  <rect x="48" y="684" width="1024" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="720" font-size="22" font-weight="700" fill="#EA580C">空参数包</text>
+  <text x="72" y="754" font-size="16" fill="#0F172A">注意 sum() 空参数包时 (args + ...) 无法确定初值</text>
+  <text x="72" y="782" font-size="16" fill="#0F172A">需要写成 (args + ... + 0) 提供空包值</text>
+  <text x="72" y="810" font-size="16" fill="#0F172A" class="mono">print_all(1, std::string(&quot;two&quot;), 3.0) 依次打印 1 two 3</text>
+</svg>
