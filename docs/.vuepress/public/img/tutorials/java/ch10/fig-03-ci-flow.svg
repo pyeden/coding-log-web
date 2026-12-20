@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="CI 流程与工程质量清单。CI 至少应包含编译、单元测试、静态检查三步，并且失败必须阻断合并，没有阻断能力的检查等于没有；编译用 javac -Xlint:all 打开编译警告，单元测试用 JUnit 5 的断言与参数化测试，静态检查包含 SpotBugs、Error Prone、依赖漏洞扫描与格式化；工程质量清单包括单元测试毫秒级、无 IO，集成测试用真实数据库或 HTTP 桩，端到端测试跨进程、慢且脆，测试之间相互独立，不依赖执行顺序与共享可变状态；测试写法包括 JUnit 5 的 @Test、@BeforeEach、@ParameterizedTest 配 @CsvSource，断言具体、异常断言用 assertThrows，assert 需 java -ea 启动，优先用 stub 与 fake，mock 只在必须验证外部副作用时使用。">
+  <title>CI 流程与工程质量清单</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。上方是 CI 流程：编译（javac -Xlint:all 打开编译警告）、单元测试（JUnit 5 断言与参数化，毫秒级、无 IO）、静态检查（SpotBugs、Error Prone、依赖漏洞扫描），最后失败必须阻断合并——没有阻断能力的检查等于没有。左下框是工程质量清单：单元测试毫秒级、无 IO；集成测试真实数据库或 HTTP 桩；端到端测试跨进程、慢且脆；测试之间必须相互独立，不依赖执行顺序与共享可变状态；只测正常路径会漏掉边界值；覆盖率是发现「没测到」的工具；命名一致、方法短小；注释解释「为什么」而不是「做什么」。右下框是测试写法清单：JUnit 5 的 @Test 与 @BeforeEach；@ParameterizedTest 配 @CsvSource；assertEquals(expected, actual, "上下文")；异常断言用 assertThrows 并检查异常类型与消息；不要只 try/catch 后 fail()；assert 需 java -ea 启动；优先用 stub 与 fake；mock 只在必须验证外部副作用时使用。底部是 CI 三步与阻断提示。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">CI 流程与工程质量清单</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：CI 至少应包含编译、单元测试、静态检查三步，并且失败必须阻断合并——没有阻断能力的检查等于没有。</text>
+
+  <rect x="48" y="124" width="226" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="161" y="164" text-anchor="middle" font-size="22" fill="#1D4ED8" font-weight="700">编译</text>
+  <text x="161" y="202" text-anchor="middle" font-size="16" fill="#0F172A">javac -Xlint:all</text>
+  <text x="161" y="230" text-anchor="middle" font-size="16" fill="#0F172A">打开编译警告</text>
+  <text x="161" y="258" text-anchor="middle" font-size="16" fill="#475569">编译期发现问题</text>
+
+  <line x1="274" y1="219" x2="310" y2="219" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="314" y="124" width="226" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="427" y="164" text-anchor="middle" font-size="22" fill="#1D4ED8" font-weight="700">单元测试</text>
+  <text x="427" y="202" text-anchor="middle" font-size="16" fill="#0F172A">JUnit 5</text>
+  <text x="427" y="230" text-anchor="middle" font-size="16" fill="#0F172A">断言与参数化</text>
+  <text x="427" y="258" text-anchor="middle" font-size="16" fill="#475569">毫秒级、无 IO</text>
+
+  <line x1="540" y1="219" x2="576" y2="219" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="580" y="124" width="226" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="693" y="164" text-anchor="middle" font-size="22" fill="#1D4ED8" font-weight="700">静态检查</text>
+  <text x="693" y="202" text-anchor="middle" font-size="16" fill="#0F172A">SpotBugs</text>
+  <text x="693" y="230" text-anchor="middle" font-size="16" fill="#0F172A">Error Prone</text>
+  <text x="693" y="258" text-anchor="middle" font-size="16" fill="#475569">依赖漏洞扫描</text>
+
+  <line x1="806" y1="219" x2="842" y2="219" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="846" y="124" width="226" height="190" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="959" y="164" text-anchor="middle" font-size="22" fill="#C2410C" font-weight="700">阻断合并</text>
+  <text x="959" y="202" text-anchor="middle" font-size="16" fill="#0F172A">失败必须阻断合并</text>
+  <text x="959" y="230" text-anchor="middle" font-size="16" fill="#0F172A">没有阻断能力</text>
+  <text x="959" y="258" text-anchor="middle" font-size="16" fill="#C2410C">等于没有</text>
+
+  <rect x="48" y="342" width="500" height="450" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="382" font-size="22" fill="#059669" font-weight="700">工程质量清单</text>
+  <text x="72" y="424" font-size="16" fill="#0F172A">单元测试：毫秒级、无 IO</text>
+  <text x="72" y="462" font-size="16" fill="#0F172A">集成测试：真实数据库或 HTTP 桩</text>
+  <text x="72" y="500" font-size="16" fill="#0F172A">端到端测试：跨进程、慢且脆</text>
+  <text x="72" y="538" font-size="16" fill="#0F172A">测试之间必须相互独立</text>
+  <text x="72" y="576" font-size="16" fill="#0F172A">不依赖执行顺序与共享可变状态</text>
+  <text x="72" y="614" font-size="16" fill="#0F172A">只测正常路径会漏掉边界值</text>
+  <text x="72" y="652" font-size="16" fill="#0F172A">覆盖率是发现「没测到」的工具</text>
+  <text x="72" y="690" font-size="16" fill="#0F172A">命名一致、方法短小</text>
+  <text x="72" y="728" font-size="16" fill="#0F172A">注释解释「为什么」而不是「做什么」</text>
+
+  <rect x="580" y="342" width="492" height="450" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="604" y="382" font-size="22" fill="#1D4ED8" font-weight="700">测试写法清单</text>
+  <text x="604" y="424" font-size="16" fill="#0F172A">JUnit 5：@Test 与 @BeforeEach</text>
+  <text x="604" y="462" font-size="16" fill="#0F172A">@ParameterizedTest 配 @CsvSource</text>
+  <text x="604" y="500" font-size="16" fill="#0F172A">assertEquals(expected, actual, "上下文")</text>
+  <text x="604" y="538" font-size="16" fill="#0F172A">异常断言用 assertThrows</text>
+  <text x="604" y="576" font-size="16" fill="#0F172A">并检查异常类型与消息</text>
+  <text x="604" y="614" font-size="16" fill="#0F172A">不要只 try/catch 后 fail()</text>
+  <text x="604" y="652" font-size="16" fill="#0F172A">assert 需 java -ea 启动</text>
+  <text x="604" y="690" font-size="16" fill="#0F172A">优先用 stub 与 fake</text>
+  <text x="604" y="728" font-size="16" fill="#0F172A">mock 只在必须验证外部副作用时用</text>
+
+  <rect x="48" y="816" width="1024" height="96" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="856" font-size="16" fill="#0F172A" font-weight="700">CI 三步：编译 → 单元测试 → 静态检查；失败必须阻断合并</text>
+  <text x="72" y="886" font-size="16" fill="#C2410C" font-weight="700">没有阻断能力的检查等于没有</text>
+</svg>

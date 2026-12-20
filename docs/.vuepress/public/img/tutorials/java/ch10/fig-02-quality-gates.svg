@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="质量门禁：静态检查与覆盖率。质量门禁还包括 javac -Xlint:all 打开编译警告、静态分析（SpotBugs、Error Prone）、依赖漏洞扫描、格式化与 CI 强制检查；覆盖率是发现没测到的工具而不是目标，把覆盖率当 KPI 只会催生无断言的空测试，覆盖率 100% 的幻觉是 getter/setter 撑起数字而关键分支仍未覆盖；JDK 自带的 assert 默认关闭，只在 -ea 时生效，适用于内部不变量检查，不能替代测试也不能用于校验外部输入，参数校验应用 Objects.requireNonNull 与显式抛 IllegalArgumentException；工程质量还包括可读性，命名一致、方法短小、注释解释为什么而不是做什么；CI 至少应包含编译、单元测试、静态检查三步，并且失败必须阻断合并。">
+  <title>质量门禁：静态检查与覆盖率</title>
+  <desc>按原文「核心概念」「常见坑」绘制。左上框是质量门禁清单：javac -Xlint:all 打开编译警告、静态分析（SpotBugs、Error Prone）、依赖漏洞扫描、格式化与 CI 强制检查。右上框是覆盖率：覆盖率是发现「没测到」的工具而不是目标，把覆盖率当 KPI 只会催生无断言的空测试，覆盖率 100% 的幻觉是 getter/setter 撑起数字、关键分支仍未覆盖。左下框是 assert 关键字与参数校验：JDK 自带的 assert 默认关闭，只在 -ea 时生效，适用于内部不变量检查，不能替代测试，也不能用于校验外部输入，参数校验应用 Objects.requireNonNull 与显式抛 IllegalArgumentException。右下框是工程质量与可读性：命名一致、方法短小，注释解释「为什么」而不是「做什么」，测试数据用 builder 或工厂方法构造，只写与当前用例相关的字段，其余给默认值，否则新增字段会让几十个测试同时编译失败。底部框是 CI 强制检查与阻断：CI 至少应包含编译、单元测试、静态检查三步，失败必须阻断合并，没有阻断能力的检查等于没有。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">质量门禁：静态检查与覆盖率</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：javac -Xlint:all、静态分析、依赖漏洞扫描、格式化与 CI 强制检查；覆盖率是发现「没测到」的工具而不是目标。</text>
+
+  <rect x="48" y="124" width="500" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">质量门禁清单</text>
+  <rect x="72" y="182" width="452" height="46" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="211" font-size="16" fill="#0F172A">javac -Xlint:all：打开编译警告</text>
+  <rect x="72" y="238" width="452" height="46" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="267" font-size="16" fill="#0F172A">静态分析：SpotBugs、Error Prone</text>
+  <rect x="72" y="294" width="452" height="46" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="323" font-size="16" fill="#0F172A">依赖漏洞扫描</text>
+  <rect x="72" y="350" width="452" height="46" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="379" font-size="16" fill="#0F172A">格式化与 CI 强制检查</text>
+
+  <rect x="580" y="124" width="492" height="300" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="604" y="162" font-size="22" fill="#C2410C" font-weight="700">覆盖率（coverage）</text>
+  <text x="604" y="204" font-size="16" fill="#0F172A">覆盖率是发现「没测到」的工具</text>
+  <text x="604" y="232" font-size="16" fill="#0F172A">而不是目标</text>
+  <text x="604" y="272" font-size="16" fill="#C2410C" font-weight="700">把覆盖率当 KPI</text>
+  <text x="604" y="300" font-size="16" fill="#0F172A">只会催生无断言的空测试</text>
+  <text x="604" y="340" font-size="16" fill="#0F172A">覆盖率 100% 的幻觉：</text>
+  <text x="604" y="368" font-size="16" fill="#0F172A">getter/setter 撑起数字，</text>
+  <text x="604" y="396" font-size="16" fill="#0F172A">关键分支仍未覆盖</text>
+
+  <rect x="48" y="456" width="500" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="494" font-size="22" fill="#1D4ED8" font-weight="700">assert 关键字与参数校验</text>
+  <text x="72" y="532" font-size="16" fill="#0F172A">JDK 自带的 assert 默认关闭</text>
+  <text x="72" y="560" font-size="16" fill="#0F172A">只在 -ea 时生效</text>
+  <text x="72" y="596" font-size="16" fill="#0F172A">适用于内部不变量（invariant）检查</text>
+  <text x="72" y="624" font-size="16" fill="#0F172A">不能替代测试</text>
+  <text x="72" y="652" font-size="16" fill="#0F172A">不能用于校验外部输入</text>
+  <text x="72" y="692" font-size="16" fill="#C2410C" font-weight="700">参数校验应用 Objects.requireNonNull</text>
+  <text x="72" y="720" font-size="16" fill="#C2410C" font-weight="700">与显式抛 IllegalArgumentException</text>
+
+  <rect x="580" y="456" width="492" height="280" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="604" y="494" font-size="22" fill="#059669" font-weight="700">工程质量与可读性</text>
+  <text x="604" y="532" font-size="16" fill="#0F172A">命名一致、方法短小</text>
+  <text x="604" y="560" font-size="16" fill="#0F172A">注释解释「为什么」而不是「做什么」</text>
+  <text x="604" y="596" font-size="16" fill="#0F172A">测试数据用 builder 或工厂方法构造</text>
+  <text x="604" y="624" font-size="16" fill="#0F172A">只写与当前用例相关的字段</text>
+  <text x="604" y="652" font-size="16" fill="#0F172A">其余给默认值</text>
+  <text x="604" y="692" font-size="16" fill="#0F172A">否则新增字段会让几十个测试</text>
+  <text x="604" y="720" font-size="16" fill="#0F172A">同时编译失败</text>
+
+  <rect x="48" y="760" width="1024" height="160" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="798" font-size="22" fill="#059669" font-weight="700">CI 强制检查与阻断</text>
+  <text x="72" y="834" font-size="16" fill="#0F172A">CI 至少应包含编译、单元测试、静态检查三步</text>
+  <text x="72" y="864" font-size="16" fill="#0F172A">失败必须阻断合并——没有阻断能力的检查等于没有</text>
+  <text x="72" y="894" font-size="16" fill="#475569">静态检查、格式化与依赖漏洞扫描都纳入 CI 强制检查</text>
+</svg>
