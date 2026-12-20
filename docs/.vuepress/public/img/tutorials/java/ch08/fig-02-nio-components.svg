@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1044" width="1120" height="1044" role="img" aria-label="NIO 三件套 Channel、Buffer 与 Selector：java.nio 引入缓冲区 ByteBuffer 与通道 Channel，支持非阻塞与多路复用 Selector，是 Netty 等框架的基础；ByteBuffer 有三个状态量 position（读写位置）、limit（读写边界）、capacity（容量），写完后 flip() 把 limit 设为 position、position 归零才能开始读，读完用 clear() 或 compact() 复位，顺序写错是 NIO 最常见的 bug，坑：把 flip() 忘了写完直接读会得到空数据；日常文件操作首选 java.nio.file（NIO.2，Java 7），Path 表示路径、Files 提供静态工具方法，Files.readString/writeString（Java 11）、Files.readAllLines、Files.lines、Files.walk、Files.copy/move 覆盖绝大多数需求，Files.walk 返回的流持有打开的目录句柄，忘记关闭在长跑服务里会句柄泄漏；同文件系统内 Files.move(src, dst, StandardCopyOption.ATOMIC_MOVE) 是原子的，适合写临时文件再替换；一个连接一个线程时阻塞 IO 配合虚拟线程已经足够，单线程管理上万连接时才需要 Selector 与非阻塞通道，不要为了高级提前引入 Reactor 模型。">
+  <title>NIO 三件套：Channel、Buffer 与 Selector</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。顶部三框给出 java.nio 引入的缓冲区 ByteBuffer 与通道 Channel，支持非阻塞与多路复用 Selector，Selector 用于单线程管理上万连接，是 Netty 等框架的基础，不要为了高级提前引入 Reactor 模型。中部框给出 ByteBuffer 的三个状态量 position、limit、capacity，以及写完 flip()、读完 clear() 或 compact() 的读写顺序，并标出忘记 flip() 的常见坑。底部左框给出阻塞与非阻塞的并发模型取舍，底部右框给出 java.nio.file（NIO.2，Java 7）的 Path、Files、readString/writeString、readAllLines、lines、walk、copy/move，Files.walk 的流必须关闭，以及同文件系统内 Files.move 的 ATOMIC_MOVE 原子替换。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1044" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">NIO 三件套：Channel、Buffer 与 Selector</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：java.nio 引入缓冲区 ByteBuffer 与通道 Channel，支持非阻塞与多路复用 Selector。</text>
+
+  <rect x="48" y="124" width="322" height="292" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="70" y="162" font-size="22" fill="#1D4ED8" font-weight="700">Channel（通道）</text>
+  <text x="70" y="200" font-size="16" fill="#0F172A">java.nio 引入的通道</text>
+  <text x="70" y="232" font-size="16" fill="#0F172A">支持非阻塞与多路复用</text>
+  <text x="70" y="264" font-size="16" fill="#0F172A">是 Netty 等框架的基础</text>
+  <text x="70" y="304" font-size="16" fill="#475569">java.nio 引入缓冲区</text>
+  <text x="70" y="332" font-size="16" fill="#475569">（ByteBuffer）与通道</text>
+  <text x="70" y="360" font-size="16" fill="#475569">（Channel）</text>
+
+  <rect x="398" y="124" width="324" height="292" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="162" font-size="22" fill="#047857" font-weight="700">ByteBuffer（缓冲区）</text>
+  <text x="420" y="198" font-size="16" fill="#0F172A">java.nio 引入的缓冲区</text>
+  <text x="420" y="230" font-size="16" fill="#0F172A">三个状态量：</text>
+  <text x="420" y="262" font-size="16" fill="#0F172A">position：读写位置</text>
+  <text x="420" y="294" font-size="16" fill="#0F172A">limit：读写边界</text>
+  <text x="420" y="326" font-size="16" fill="#0F172A">capacity：容量</text>
+
+  <rect x="750" y="124" width="322" height="292" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="772" y="162" font-size="22" fill="#C2410C" font-weight="700">Selector（多路复用）</text>
+  <text x="772" y="200" font-size="16" fill="#0F172A">支持非阻塞与多路复用</text>
+  <text x="772" y="232" font-size="16" fill="#0F172A">单线程管理上万连接时</text>
+  <text x="772" y="264" font-size="16" fill="#0F172A">才需要 Selector 与非阻塞通道</text>
+  <text x="772" y="304" font-size="16" fill="#C2410C">不要为了「高级」提前引入</text>
+  <text x="772" y="332" font-size="16" fill="#C2410C">Reactor 模型</text>
+  <text x="772" y="360" font-size="16" fill="#475569">复杂度会成倍上升</text>
+
+  <rect x="48" y="444" width="1024" height="272" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="482" font-size="22" fill="#0F172A" font-weight="700">ByteBuffer 的读写顺序：写完先 flip() 再读</text>
+  <text x="72" y="514" font-size="16" fill="#0F172A">三个状态量：position（读写位置）、limit（读写边界）、capacity（容量）</text>
+  <rect x="72" y="534" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="174" y="562" font-size="16" fill="#0F172A" text-anchor="middle">写数据</text>
+  <text x="174" y="588" font-size="16" fill="#0F172A" text-anchor="middle">position 前进</text>
+  <line x1="276" y1="568" x2="314" y2="568" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="322" y="534" width="280" height="68" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="462" y="562" font-size="16" fill="#0F172A" text-anchor="middle">flip()</text>
+  <text x="462" y="588" font-size="16" fill="#0F172A" text-anchor="middle">limit=position，position=0</text>
+  <line x1="602" y1="568" x2="640" y2="568" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="648" y="534" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="750" y="562" font-size="16" fill="#0F172A" text-anchor="middle">读数据</text>
+  <text x="750" y="588" font-size="16" fill="#0F172A" text-anchor="middle">position → limit</text>
+  <line x1="852" y1="568" x2="890" y2="568" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="898" y="534" width="150" height="68" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="973" y="562" font-size="16" fill="#0F172A" text-anchor="middle">clear() 或</text>
+  <text x="973" y="588" font-size="16" fill="#0F172A" text-anchor="middle">compact() 复位</text>
+  <text x="72" y="636" font-size="16" fill="#0F172A">写完后 flip() 把 limit 设为 position、position 归零，才能开始读</text>
+  <text x="72" y="668" font-size="16" fill="#0F172A">读完用 clear() 或 compact() 复位；顺序写错是 NIO 最常见的 bug</text>
+  <text x="72" y="694" font-size="16" fill="#C2410C">坑：把 flip() 忘了，写完直接读会读到位置 0 之后，得到空数据</text>
+
+  <rect x="48" y="744" width="500" height="240" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="782" font-size="22" fill="#1D4ED8" font-weight="700">阻塞与非阻塞：按并发模型选</text>
+  <text x="72" y="818" font-size="16" fill="#0F172A">一个连接一个线程：阻塞 IO 配合虚拟线程已经足够</text>
+  <text x="72" y="848" font-size="16" fill="#0F172A">单线程管理上万连接：才需要 Selector 与非阻塞通道</text>
+  <text x="72" y="882" font-size="16" fill="#0F172A">不要为了「高级」提前引入 Reactor 模型</text>
+  <text x="72" y="916" font-size="16" fill="#C2410C">复杂度会成倍上升</text>
+
+  <rect x="572" y="744" width="500" height="240" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="782" font-size="22" fill="#047857" font-weight="700">NIO.2：日常文件操作首选</text>
+  <text x="596" y="814" font-size="16" fill="#0F172A">java.nio.file（NIO.2，Java 7）</text>
+  <text x="596" y="844" font-size="16" fill="#0F172A">Path 表示路径、Files 提供静态工具方法</text>
+  <text x="596" y="874" font-size="16" fill="#0F172A">Files.readString/writeString（Java 11）</text>
+  <text x="596" y="904" font-size="16" fill="#0F172A">Files.readAllLines、Files.lines、Files.walk</text>
+  <text x="596" y="934" font-size="16" fill="#0F172A">Files.walk 返回惰性 Stream，必须关闭</text>
+  <text x="596" y="962" font-size="16" fill="#0F172A">Files.move 的 ATOMIC_MOVE 同文件系统内原子</text>
+</svg>
