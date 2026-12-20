@@ -50,7 +50,7 @@
   <text x="612" y="418" font-size="16" fill="#0F172A">地址、账号、设备名从环境变量读，</text>
   <text x="612" y="440" font-size="16" fill="#0F172A">绝不硬编码。</text>
 
-  <rect x="596" y="460" width="452" height="102" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <rect x="596" y="460" width="452" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
   <text x="612" y="488" font-size="18" font-weight="700" fill="#C2410C">分层不是教条</text>
   <text x="612" y="514" font-size="16" fill="#0F172A">没有可用接口（例如第三方黑盒页面），</text>
   <text x="612" y="536" font-size="16" fill="#0F172A">或风险集中在渲染与交互（可视化编辑器、拖拽布局），</text>
