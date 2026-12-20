@@ -84,7 +84,7 @@
 83,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/04.集合框架与泛型.md,/pages/35c5915acb9ba8f6/,集合框架与泛型,0,1306,已上线,pm,7097034,2026-12-20-tutorial-java-ch04-7097034,2026-12-20,3新图(集合框架/MapSet/泛型)+教程骨架; 原文5节逐字保留; 泛型尖括号转义实体; ui PASS改fig2/3(7097034); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/71688c4d30148560/ 200
 84,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/05.异常、日志与调试.md,/pages/71688c4d30148560/,异常、日志与调试,0,1275,已上线,pm,1e1a8e9,2026-12-20-tutorial-java-ch05-1e1a8e9,2026-12-20,3新图(异常体系/try执行路径/日志调试)+教程骨架; 原文5节逐字保留; details正文非空; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/64ed5e1a645e1284/ 200
 85,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/06.函数式编程与Stream.md,/pages/64ed5e1a645e1284/,函数式编程与Stream,0,1354,已上线,pm,b65a2b1,2026-12-20-tutorial-java-ch06-b65a2b1,2026-12-20,3新图(Lambda函数式接口/Stream流水线/CollectorsOptional)+教程骨架; 原文5节逐字保留; ui PASS改fig1(717d555); QA首轮FAIL(Optional<T>未转义致整页空白)退回coder转义b65a2b1后复验PASS; 线上200/5details/3SVG 200
-86,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/07.并发编程.md,/pages/80ca86233ef514cf/,并发编程,0,1274,待改造,,,,,
+86,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/07.并发编程.md,/pages/80ca86233ef514cf/,并发编程,0,1274,开发中,coder,,,,
 87,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/08.IO、NIO与网络.md,/pages/533f9ef797b75039/,IO、NIO与网络,0,1287,待改造,,,,,
 88,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/09.模块化与构建工具.md,/pages/79b7b4d81b48989f/,模块化与构建工具,0,1318,待改造,,,,,
 89,P2,编程/03.Java学习笔记,docs/09.编程/03.Java学习笔记/10.测试与工程质量.md,/pages/d6d7693fe370b5bf/,测试与工程质量,0,1187,待改造,,,,,
