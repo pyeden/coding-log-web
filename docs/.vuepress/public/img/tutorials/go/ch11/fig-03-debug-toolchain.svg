@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 3 排错与提问 + 推荐工具链：排错五步是读完整错误信息（编译错误通常直接指出文件、行号与期望类型），用 go build ./... 确认是编译问题还是运行问题、编译错误优先修最早的一条，运行期问题加 -race、并发 bug 先用竞态检测器排除，性能问题先 pprof、不要凭直觉改代码，提问附上最小可复现代码、go version、go env GOOS GOARCH 与完整错误输出；推荐工具链是编辑器 VS Code + Go 扩展或 GoLand 并在保存时 gofmt + goimports，静态检查 go vet + staticcheck，测试用标准库 testing、需要断言库时选轻量的 testify，依赖用 Go Modules、定期 go list -m -u all 检查更新，CI 固定 Go 版本、缓存模块、跑格式、vet、测试、-race。">
+  <title>图 3 排错与提问 + 推荐工具链</title>
+  <desc>按原文「排错与提问」「推荐工具链」绘制：左侧列出排错五步，右侧列出提问附上的最小可复现代码、go version、go env GOOS GOARCH 与完整错误输出，底部列出编辑器、静态检查、测试、依赖、CI 五条工具链及关键动作。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">排错与提问 + 推荐工具链</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文「排错与提问」「推荐工具链」：先分清编译还是运行问题，提问带齐附件，工具链固定版本与检查顺序</text>
+
+  <rect x="48" y="124" width="620" height="340" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" font-weight="700" fill="#2563EB">排错五步</text>
+  <text x="72" y="208" font-size="16" fill="#0F172A">1. 读完整错误信息，Go 的编译错误通常直接指出</text>
+  <text x="72" y="236" font-size="16" fill="#0F172A">   文件、行号与期望类型</text>
+  <text x="72" y="272" font-size="16" fill="#0F172A">2. 用 go build ./... 确认是编译问题还是运行问题</text>
+  <text x="72" y="300" font-size="16" fill="#0F172A">   编译错误优先修最早的一条</text>
+  <text x="72" y="336" font-size="16" fill="#0F172A">3. 运行期问题加 -race，并发 bug 先用竞态检测器排除</text>
+  <text x="72" y="372" font-size="16" fill="#0F172A">4. 性能问题先 pprof，不要凭直觉改代码</text>
+  <text x="72" y="408" font-size="16" fill="#0F172A">5. 提问附上最小可复现代码、go version、</text>
+  <text x="72" y="436" font-size="16" fill="#0F172A">   go env GOOS GOARCH 与完整错误输出</text>
+
+  <rect x="692" y="124" width="380" height="340" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="716" y="164" font-size="22" font-weight="700" fill="#059669">提问附上</text>
+  <text x="716" y="208" font-size="16" fill="#0F172A">最小可复现代码</text>
+  <text x="716" y="252" font-size="16" fill="#0F172A">go version</text>
+  <text x="716" y="296" font-size="16" fill="#0F172A">go env GOOS GOARCH</text>
+  <text x="716" y="340" font-size="16" fill="#0F172A">完整错误输出</text>
+  <text x="716" y="384" font-size="16" fill="#475569">原文「排错与提问」第 5 步</text>
+
+  <rect x="48" y="488" width="1024" height="348" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="528" font-size="22" font-weight="700" fill="#EA580C">推荐工具链</text>
+
+  <rect x="72" y="548" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="579" font-size="16" fill="#0F172A">编辑器：VS Code + Go 扩展，或 GoLand；保存时 gofmt + goimports</text>
+
+  <rect x="72" y="600" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="631" font-size="16" fill="#0F172A">静态检查：go vet + staticcheck</text>
+
+  <rect x="72" y="652" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="683" font-size="16" fill="#0F172A">测试：标准库 testing，需要断言库时选轻量的 testify</text>
+
+  <rect x="72" y="704" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="735" font-size="16" fill="#0F172A">依赖：Go Modules，定期 go list -m -u all 检查更新</text>
+
+  <rect x="72" y="756" width="976" height="48" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1"/>
+  <text x="92" y="787" font-size="16" fill="#0F172A">CI：固定 Go 版本，缓存模块，跑格式、vet、测试、-race</text>
+</svg>

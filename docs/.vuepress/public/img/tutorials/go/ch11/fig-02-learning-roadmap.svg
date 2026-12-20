@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 2 四周学习路线：第 1 周基础语法、切片与映射，交付物是写命令行工具；第 2 周结构体与接口、错误处理，交付物是拆包并加错误处理；第 3 周并发、泛型与标准库，交付物是并发抓取或 HTTP 服务；第 4 周测试与性能、小项目，交付物是补测试、基准与 CI；每周配一个交付物，没有产出的学习很难转化为能力；原文 plan 是 map[string][]string，第1周到第4周分别为基础语法与切片与映射、结构体与接口与错误处理、并发与泛型与标准库、测试与性能与小项目；程序把 key 收集到 weeks，用 sort.Strings(weeks) 排序后逐周 fmt.Println(week, plan[week])。">
+  <title>图 2 四周学习路线</title>
+  <desc>按原文「四周学习路线」绘制：四张周卡分别列出第 1 周至第 4 周的主题与交付物；底部代码卡给出原文 plan 的 map[string][]string 四个条目，以及 weeks 收集、sort.Strings(weeks) 排序、fmt.Println(week, plan[week]) 逐周输出的代码，并强调没有产出的学习很难转化为能力。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .code { font-family: ui-monospace, Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">四周学习路线</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文 plan：第1周到第4周，每周主题 + 一个交付物；没有产出的学习很难转化为能力</text>
+
+  <rect x="48" y="124" width="496" height="180" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" font-weight="700" fill="#2563EB">第 1 周 · 基础语法、切片与映射</text>
+  <text x="72" y="204" font-size="16" fill="#0F172A">主题：基础语法、切片与映射</text>
+  <text x="72" y="240" font-size="16" fill="#0F172A">交付物：写命令行工具</text>
+  <text x="72" y="276" font-size="16" fill="#475569">每周配一个交付物</text>
+
+  <rect x="576" y="124" width="496" height="180" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" font-weight="700" fill="#059669">第 2 周 · 结构体与接口、错误处理</text>
+  <text x="600" y="204" font-size="16" fill="#0F172A">主题：结构体与接口、错误处理</text>
+  <text x="600" y="240" font-size="16" fill="#0F172A">交付物：拆包并加错误处理</text>
+  <text x="600" y="276" font-size="16" fill="#475569">每周配一个交付物</text>
+
+  <rect x="48" y="328" width="496" height="180" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="366" font-size="22" font-weight="700" fill="#EA580C">第 3 周 · 并发、泛型与标准库</text>
+  <text x="72" y="408" font-size="16" fill="#0F172A">主题：并发、泛型与标准库</text>
+  <text x="72" y="444" font-size="16" fill="#0F172A">交付物：并发抓取或 HTTP 服务</text>
+  <text x="72" y="480" font-size="16" fill="#475569">每周配一个交付物</text>
+
+  <rect x="576" y="328" width="496" height="180" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="600" y="366" font-size="22" font-weight="700" fill="#475569">第 4 周 · 测试与性能、小项目</text>
+  <text x="600" y="408" font-size="16" fill="#0F172A">主题：测试与性能、小项目</text>
+  <text x="600" y="444" font-size="16" fill="#0F172A">交付物：补测试、基准与 CI</text>
+  <text x="600" y="480" font-size="16" fill="#475569">每周配一个交付物</text>
+
+  <rect x="48" y="536" width="1024" height="324" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="576" font-size="22" font-weight="700" fill="#059669">原文 plan 与输出顺序</text>
+  <text x="76" y="620" font-size="16" class="code" fill="#0F172A">plan := map[string][]string{</text>
+  <text x="76" y="648" font-size="16" class="code" fill="#0F172A">    "第1周": {"基础语法", "切片与映射"},</text>
+  <text x="76" y="676" font-size="16" class="code" fill="#0F172A">    "第2周": {"结构体与接口", "错误处理"},</text>
+  <text x="76" y="704" font-size="16" class="code" fill="#0F172A">    "第3周": {"并发", "泛型与标准库"},</text>
+  <text x="76" y="732" font-size="16" class="code" fill="#0F172A">    "第4周": {"测试与性能", "小项目"},</text>
+  <text x="76" y="760" font-size="16" class="code" fill="#0F172A">}</text>
+  <text x="76" y="788" font-size="16" class="code" fill="#0F172A">weeks := make([]string, 0, len(plan))</text>
+  <text x="76" y="816" font-size="16" class="code" fill="#0F172A">sort.Strings(weeks)</text>
+  <text x="76" y="844" font-size="16" class="code" fill="#475569">fmt.Println(week, plan[week])  // 按第1周到第4周输出</text>
+</svg>

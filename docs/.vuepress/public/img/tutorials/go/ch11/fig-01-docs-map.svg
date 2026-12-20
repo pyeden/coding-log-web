@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="图 1 文档地图与本地文档工具：六个官方入口 Tour of Go（go.dev/tour）交互式入门覆盖语法、方法与并发，Effective Go（go.dev/doc/effective_go）是官方风格指南解释为什么这样写、不是 API 手册，Language Spec（go.dev/ref/spec）是语言语义的最终依据、边界行为以它为准，pkg.go.dev 是标准库与第三方包的 API 文档、含示例与版本信息，Go Blog（go.dev/blog）讲版本特性、设计决策与实战文章、1.21/1.22 的变更说明都在这里，go.dev/doc 覆盖安装、模块、教程与常见问题；查 API 用 pkg.go.dev、查能不能这样写用 Spec、查应该怎么写用 Effective Go，三者职责不同、混用会浪费时间；文档默认展示最新稳定版，查旧版本注意页面顶部版本选择器，升级前先读 Release Notes（go.dev/doc/devel/release）；go doc 在终端查看包文档、go doc fmt.Println 看单个符号，godoc 可启动本地文档服务（旧版本工具，现多用 pkg.go.dev），标准库源码在 GOROOT/src，包注释写在 package 前、导出符号注释以符号名开头、go doc 据此生成可读文档，注释是 API 的一部分、修改行为时同步更新。">
+  <title>图 1 文档地图与本地文档工具</title>
+  <desc>按原文「文档地图」「本地文档与工具」绘制：六个官方入口 Tour of Go、Effective Go、Language Spec、pkg.go.dev、Go Blog、go.dev/doc 的内容与用途；底部左卡说明查 API 用 pkg.go.dev、查能不能这样写用 Spec、查应该怎么写用 Effective Go，以及文档默认展示最新稳定版、查旧版本看版本选择器、升级前读 Release Notes；底部右卡给出 go doc、go doc fmt.Println、godoc、GOROOT/src 与包注释、导出符号注释规范。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">文档地图与本地文档工具</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文「文档地图」「本地文档与工具」：六个入口各司其职，查旧版本看版本选择器，升级前先读 Release Notes</text>
+
+  <rect x="48" y="124" width="496" height="140" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#2563EB">Tour of Go</text>
+  <text x="72" y="192" font-size="16" fill="#0F172A">go.dev/tour · 交互式入门</text>
+  <text x="72" y="220" font-size="16" fill="#0F172A">覆盖语法、方法与并发</text>
+  <text x="72" y="248" font-size="16" fill="#475569">适合第一遍建立直觉</text>
+
+  <rect x="576" y="124" width="496" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="158" font-size="22" font-weight="700" fill="#059669">Effective Go</text>
+  <text x="600" y="192" font-size="16" fill="#0F172A">go.dev/doc/effective_go</text>
+  <text x="600" y="220" font-size="16" fill="#0F172A">官方风格指南，解释「为什么这样写」</text>
+  <text x="600" y="248" font-size="16" fill="#475569">不是 API 手册</text>
+
+  <rect x="48" y="276" width="496" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="310" font-size="22" font-weight="700" fill="#EA580C">Language Spec</text>
+  <text x="72" y="344" font-size="16" fill="#0F172A">go.dev/ref/spec</text>
+  <text x="72" y="372" font-size="16" fill="#0F172A">语言语义的最终依据</text>
+  <text x="72" y="400" font-size="16" fill="#C2410C">边界行为以它为准</text>
+
+  <rect x="576" y="276" width="496" height="140" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="600" y="310" font-size="22" font-weight="700" fill="#2563EB">pkg.go.dev</text>
+  <text x="600" y="344" font-size="16" fill="#0F172A">标准库与第三方包的 API 文档</text>
+  <text x="600" y="372" font-size="16" fill="#0F172A">含示例与版本信息</text>
+  <text x="600" y="400" font-size="16" fill="#475569">查 API 用 pkg.go.dev</text>
+
+  <rect x="48" y="428" width="496" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="462" font-size="22" font-weight="700" fill="#059669">Go Blog</text>
+  <text x="72" y="496" font-size="16" fill="#0F172A">go.dev/blog</text>
+  <text x="72" y="524" font-size="16" fill="#0F172A">版本特性、设计决策与实战文章</text>
+  <text x="72" y="552" font-size="16" fill="#475569">1.21/1.22 的变更说明都在这里</text>
+
+  <rect x="576" y="428" width="496" height="140" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="600" y="462" font-size="22" font-weight="700" fill="#475569">go.dev/doc</text>
+  <text x="600" y="496" font-size="16" fill="#0F172A">安装、模块、教程与常见问题</text>
+  <text x="600" y="524" font-size="16" fill="#475569">官方文档入口</text>
+
+  <rect x="48" y="588" width="580" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="628" font-size="22" font-weight="700" fill="#2563EB">三者职责不同，混用会浪费时间</text>
+  <text x="72" y="668" font-size="16" fill="#0F172A">查 API：用 pkg.go.dev</text>
+  <text x="72" y="700" font-size="16" fill="#0F172A">查「能不能这样写」：用 Language Spec</text>
+  <text x="72" y="732" font-size="16" fill="#0F172A">查「应该怎么写」：用 Effective Go</text>
+  <text x="72" y="772" font-size="16" fill="#475569">文档默认展示最新稳定版</text>
+  <text x="72" y="804" font-size="16" fill="#475569">查旧版本：注意页面顶部的版本选择器</text>
+  <text x="72" y="836" font-size="16" fill="#C2410C">升级前：先读 Release Notes（go.dev/doc/devel/release）</text>
+
+  <rect x="648" y="588" width="424" height="300" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="672" y="628" font-size="22" font-weight="700" fill="#EA580C">本地文档与工具</text>
+  <text x="672" y="668" font-size="16" fill="#0F172A">go doc 在终端查看包文档</text>
+  <text x="672" y="694" font-size="16" fill="#0F172A">go doc fmt.Println 看单个符号</text>
+  <text x="672" y="720" font-size="16" fill="#0F172A">godoc 可启动本地文档服务（旧工具）</text>
+  <text x="672" y="746" font-size="16" fill="#0F172A">现多用 pkg.go.dev；源码在 GOROOT/src</text>
+  <text x="672" y="772" font-size="16" fill="#0F172A">包注释写在 package 前</text>
+  <text x="672" y="798" font-size="16" fill="#0F172A">导出符号注释以符号名开头</text>
+  <text x="672" y="824" font-size="16" fill="#0F172A">go doc 据此生成可读文档</text>
+  <text x="672" y="850" font-size="16" fill="#475569">注释是 API 的一部分，改行为同步更新</text>
+</svg>
