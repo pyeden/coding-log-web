@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 3 引用、指针与左右值 / 类型转换：引用（reference）是已有对象的别名，必须初始化且不能重新绑定；指针（pointer）本身是对象，可以为空、可以改变指向；函数参数用 const T&amp; 传递只读大对象，用 T&amp; 表达输出参数，用 T* 表达「可能为空」；左值（lvalue）有稳定地址，右值（rvalue）是临时值，std::move 只是把表达式转成右值引用，本身不移动任何东西；C++17 的 std::byte 用于表达「原始字节」而非字符，只支持位运算，需要数值时必须显式转换；五种显式转换是 static_cast（相关类型间的合理转换）、dynamic_cast（多态类型的安全向下转换）、const_cast（去 const，慎用）、reinterpret_cast（重新解释位模式，几乎总是错的）与 C 风格转换 (T)x（语义模糊，应避免）；隐式转换中最危险的是窄化（narrowing），double 转 int 会截断小数，C++17 的列表初始化 int x{3.9}; 会直接编译报错，这是好事；std::string_view 是 C++17 引入的只读视图，构造开销极小、适合函数参数，但不拥有字符内存，不能返回指向局部字符串的 string_view，否则会悬空。">
+  <title>图 3 引用、指针与左右值 / 类型转换</title>
+  <desc>按原文「引用、指针与左右值」「类型转换」绘制：引用（reference）是已有对象的别名、必须初始化且不能重新绑定；指针（pointer）本身是对象、可以为空、可以改变指向；函数参数 const T&amp; 传递只读大对象、T&amp; 表达输出参数、T* 表达「可能为空」；左值有稳定地址、右值是临时值，std::move 只是把表达式转成右值引用、本身不移动任何东西；C++17 的 std::byte 表达原始字节、只支持位运算、需要数值时必须显式转换；五种显式转换与窄化示例；std::string_view 是只读视图、不拥有字符内存、不能返回指向局部字符串的 string_view。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">引用、指针与左右值 / 类型转换</text>
+  <text x="48" y="92" font-size="16" fill="#475569">引用是已有对象的别名；指针可以为空、可以改变指向；左值有稳定地址，右值是临时值</text>
+
+  <rect x="48" y="116" width="492" height="174" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">引用（reference）</text>
+  <text x="72" y="182" font-size="16" fill="#0F172A">已有对象的别名</text>
+  <text x="72" y="212" font-size="16" fill="#0F172A">必须初始化且不能重新绑定</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">函数参数 const T&amp; 传递只读大对象</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A">用 T&amp; 表达输出参数</text>
+
+  <rect x="48" y="302" width="492" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="336" font-size="22" font-weight="700" fill="#059669">指针（pointer）</text>
+  <text x="72" y="368" font-size="16" fill="#0F172A">本身是对象</text>
+  <text x="72" y="396" font-size="16" fill="#0F172A">可以为空、可以改变指向</text>
+  <text x="72" y="424" font-size="16" fill="#0F172A">函数参数 T* 表达「可能为空」</text>
+
+  <rect x="48" y="454" width="492" height="196" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="488" font-size="22" font-weight="700" fill="#EA580C">左值与右值</text>
+  <text x="72" y="520" font-size="16" fill="#0F172A">左值（lvalue）有稳定地址</text>
+  <text x="72" y="548" font-size="16" fill="#0F172A">右值（rvalue）是临时值</text>
+  <text x="72" y="578" font-size="16" font-weight="700" fill="#C2410C">std::move 只是把表达式转成右值引用</text>
+  <text x="72" y="606" font-size="16" fill="#0F172A">本身不移动任何东西</text>
+
+  <rect x="48" y="662" width="492" height="110" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="694" font-size="22" font-weight="700" fill="#2563EB">std::byte</text>
+  <text x="72" y="726" font-size="16" fill="#0F172A">C++17：表达「原始字节」而非字符</text>
+  <text x="72" y="754" font-size="16" fill="#0F172A">只支持位运算，需要数值时必须显式转换</text>
+
+  <rect x="564" y="116" width="508" height="336" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="588" y="150" font-size="22" font-weight="700" fill="#EA580C">五种显式转换</text>
+  <text x="588" y="184" font-size="16" fill="#0F172A">static_cast（相关类型间的合理转换）</text>
+  <text x="588" y="216" font-size="16" fill="#0F172A">dynamic_cast（多态类型的安全向下转换）</text>
+  <text x="588" y="248" font-size="16" fill="#0F172A">const_cast（去 const，慎用）</text>
+  <text x="588" y="280" font-size="16" fill="#0F172A">reinterpret_cast（重新解释位模式，几乎总是错的）</text>
+  <text x="588" y="312" font-size="16" fill="#0F172A">C 风格转换 (T)x（语义模糊，应避免）</text>
+  <rect x="588" y="328" width="460" height="108" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="604" y="354" font-size="16" fill="#0F172A" class="mono">double d = 3.9;</text>
+  <text x="604" y="380" font-size="16" fill="#0F172A" class="mono">int truncated = static_cast&lt;int&gt;(d);</text>
+  <text x="604" y="406" font-size="16" fill="#C2410C">// 明确表达截断意图</text>
+
+  <rect x="564" y="464" width="508" height="308" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="588" y="498" font-size="22" font-weight="700" fill="#2563EB">窄化（narrowing）与列表初始化</text>
+  <text x="588" y="532" font-size="16" fill="#0F172A">隐式转换中最危险的是窄化（narrowing）</text>
+  <text x="588" y="564" font-size="16" fill="#0F172A">例如 double 转 int 会截断小数</text>
+  <text x="588" y="596" font-size="16" fill="#0F172A">C++17 的列表初始化</text>
+  <text x="588" y="628" font-size="16" fill="#0F172A">int x{3.9}; 会直接编译报错，这是好事</text>
+  <text x="588" y="668" font-size="16" font-weight="700" fill="#C2410C">优先列表初始化 {}，它能阻止窄化转换</text>
+
+  <rect x="48" y="786" width="1024" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="818" font-size="20" font-weight="700" fill="#059669">std::string_view（C++17）</text>
+  <text x="72" y="850" font-size="16" fill="#0F172A">构造开销极小，适合函数参数；不拥有字符内存，不能返回指向局部字符串的 string_view，否则会悬空</text>
+</svg>

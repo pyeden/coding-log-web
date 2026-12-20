@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="图 1 内置类型与 sizeof：C++ 的内置类型（fundamental types）包括布尔、字符、整数与浮点；标准只规定了相对大小与最小范围，例如 1 == sizeof(char) &lt;= sizeof(short) &lt;= sizeof(int) &lt;= sizeof(long)，具体字节数依赖平台（data model）；字符类型有 char、signed char、unsigned char 三种，char 是否有符号由实现决定，不要把它当小整数做算术；要精确宽度就用 &lt;cstdint&gt; 的 std::int32_t、std::uint64_t，要查范围用 std::numeric_limits，不要硬编码 2147483647；注意 sizeof 返回 std::size_t，是无符号类型，把它和有符号整数比较会产生隐式转换，这是常见的告警来源。">
+  <title>图 1 内置类型与 sizeof</title>
+  <desc>按原文「内置类型与 sizeof」绘制：顶部给出标准约束 1 == sizeof(char) &lt;= sizeof(short) &lt;= sizeof(int) &lt;= sizeof(long) 与平台 data model；中部左右两卡分别列出内置类型（布尔、字符、整数与浮点）、三种字符类型与固定宽度类型 std::int32_t、std::uint64_t、std::numeric_limits；底部展示原文示例的四个 sizeof 与 numeric_limits 输出，并强调 sizeof 返回无符号的 std::size_t、与有符号整数比较会产生隐式转换。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="620" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">内置类型与 sizeof</text>
+  <text x="48" y="92" font-size="16" fill="#475569">标准只规定相对大小与最小范围，具体字节数依赖平台（data model）</text>
+
+  <rect x="48" y="116" width="1024" height="104" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">标准约束：相对大小与最小范围</text>
+  <text x="72" y="190" font-size="16" fill="#0F172A" class="mono">1 == sizeof(char) &lt;= sizeof(short) &lt;= sizeof(int) &lt;= sizeof(long)</text>
+
+  <rect x="48" y="236" width="492" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="270" font-size="22" font-weight="700" fill="#2563EB">内置类型（fundamental types）</text>
+  <text x="72" y="306" font-size="16" fill="#0F172A">布尔、字符、整数与浮点</text>
+  <text x="72" y="338" font-size="16" fill="#0F172A">字符类型有 char、signed char、unsigned char</text>
+  <text x="72" y="370" font-size="16" fill="#0F172A">char 是否有符号由实现决定</text>
+  <text x="72" y="402" font-size="16" fill="#0F172A">不要把它当小整数做算术</text>
+
+  <rect x="564" y="236" width="508" height="190" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="588" y="270" font-size="22" font-weight="700" fill="#059669">固定宽度与范围</text>
+  <text x="588" y="306" font-size="16" fill="#0F172A">要精确宽度就用 &lt;cstdint&gt; 的</text>
+  <text x="588" y="338" font-size="16" fill="#0F172A" class="mono">std::int32_t、std::uint64_t</text>
+  <text x="588" y="370" font-size="16" fill="#0F172A">要查范围用 std::numeric_limits</text>
+  <text x="588" y="402" font-size="16" fill="#0F172A">不要硬编码 2147483647</text>
+
+  <rect x="48" y="452" width="560" height="148" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="486" font-size="22" font-weight="700" fill="#EA580C">原文示例输出</text>
+  <text x="72" y="522" font-size="16" fill="#0F172A" class="mono">sizeof(char)  sizeof(int)</text>
+  <text x="72" y="552" font-size="16" fill="#0F172A" class="mono">sizeof(double)  sizeof(void*)</text>
+  <text x="72" y="582" font-size="16" fill="#0F172A" class="mono">std::numeric_limits&lt;int&gt;::min() / max()</text>
+
+  <rect x="632" y="452" width="440" height="148" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="656" y="486" font-size="22" font-weight="700" fill="#2563EB">sizeof 返回 std::size_t</text>
+  <text x="656" y="522" font-size="16" fill="#0F172A">是无符号类型</text>
+  <text x="656" y="552" font-size="16" fill="#0F172A">与有符号整数比较会产生隐式转换</text>
+  <text x="656" y="582" font-size="16" fill="#C2410C">这是常见的告警来源</text>
+</svg>
