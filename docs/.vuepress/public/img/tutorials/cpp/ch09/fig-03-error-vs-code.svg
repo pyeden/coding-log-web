@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="图 3 异常 vs 错误码与契约：异常的优点错误无法被忽略、不污染返回值、可跨层传播，缺点是控制流不直观，某些环境（嵌入式、禁用 RTTI/异常的构建）不可用；错误码适合高频、可预期的失败，例如解析用户输入、网络超时，但调用方容易忘记检查；C++17 的 std::optional 表达可能没有值，std::error_code 表达系统错误；C++23 的 std::expected&lt;T, E&gt; 把值或错误放进同一个返回类型，兼顾显式检查与无异常构建，需 &lt;expected&gt;；选择原则是真正的异常状况用异常，可预期的失败用返回值类型；示例中 ParseError 继承 std::runtime_error，to_int(&quot;42&quot;) 输出 42，to_int(&quot;x&quot;) 输出 invalid，ec 由 std::make_error_code(std::errc::invalid_argument) 构造。">
+  <title>图 3 异常 vs 错误码与契约</title>
+  <desc>按原文「异常 vs 错误码」绘制：左上蓝卡与右上绿卡对比异常与错误码的优缺点和适用场景；中部三张卡是 std::optional、std::error_code 与 std::expected&lt;T, E&gt;；底部橙卡是选择原则与示例。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="740" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">异常 vs 错误码：按失败性质选择契约</text>
+  <text x="48" y="92" font-size="16" fill="#475569">真正的异常状况用异常，可预期的失败用返回值类型</text>
+
+  <rect x="48" y="112" width="496" height="228" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">异常（exception）</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">优点：错误无法被忽略、不污染返回值</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">可跨层传播</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">缺点：控制流不直观</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A">某些环境不可用：嵌入式、禁用</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A">RTTI / 异常的构建</text>
+  <text x="72" y="326" font-size="16" fill="#0F172A">示例：ParseError 继承 std::runtime_error</text>
+
+  <rect x="576" y="112" width="496" height="228" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#059669">错误码</text>
+  <text x="600" y="186" font-size="16" fill="#0F172A">适合高频、可预期的失败</text>
+  <text x="600" y="214" font-size="16" fill="#0F172A">例如：解析用户输入、网络超时</text>
+  <text x="600" y="242" font-size="16" fill="#0F172A">但调用方容易忘记检查</text>
+  <text x="600" y="270" font-size="16" fill="#0F172A" class="mono">std::error_code ec =</text>
+  <text x="600" y="298" font-size="16" fill="#0F172A" class="mono">std::make_error_code(</text>
+  <text x="600" y="326" font-size="16" fill="#0F172A" class="mono">std::errc::invalid_argument);</text>
+
+  <rect x="48" y="358" width="320" height="176" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="394" font-size="22" font-weight="700" fill="#2563EB" class="mono">std::optional</text>
+  <text x="68" y="430" font-size="16" fill="#0F172A">表达「可能没有值」</text>
+  <text x="68" y="458" font-size="16" fill="#0F172A">to_int(&quot;42&quot;) 输出 42</text>
+  <text x="68" y="486" font-size="16" fill="#0F172A">to_int(&quot;x&quot;) 输出 invalid</text>
+  <text x="68" y="514" font-size="16" fill="#0F172A">无效输入返回 std::nullopt</text>
+
+  <rect x="400" y="358" width="320" height="176" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="394" font-size="22" font-weight="700" fill="#059669" class="mono">std::error_code</text>
+  <text x="420" y="430" font-size="16" fill="#0F172A">表达系统错误</text>
+  <text x="420" y="458" font-size="16" fill="#0F172A" class="mono">std::make_error_code(</text>
+  <text x="420" y="486" font-size="16" fill="#0F172A" class="mono">std::errc::invalid_argument</text>
+  <text x="420" y="514" font-size="16" fill="#0F172A">ec.message() 输出信息</text>
+
+  <rect x="752" y="358" width="320" height="176" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="772" y="394" font-size="22" font-weight="700" fill="#EA580C" class="mono">std::expected&lt;T, E&gt;</text>
+  <text x="772" y="430" font-size="16" fill="#0F172A">把「值或错误」放进同一个返回类型</text>
+  <text x="772" y="458" font-size="16" fill="#0F172A">兼顾显式检查与无异常构建</text>
+  <text x="772" y="486" font-size="16" fill="#0F172A">需 &lt;expected&gt;，C++23 起标准</text>
+
+  <rect x="48" y="552" width="1024" height="156" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="588" font-size="22" font-weight="700" fill="#EA580C">选择原则</text>
+  <text x="72" y="620" font-size="16" font-weight="700" fill="#0F172A">真正的异常状况用异常，可预期的失败用返回值类型</text>
+  <text x="72" y="648" font-size="16" fill="#0F172A">C++17：std::optional 表达「可能没有值」，std::error_code 表达系统错误</text>
+  <text x="72" y="676" font-size="16" fill="#0F172A">C++23：std::expected&lt;T, E&gt; 把「值或错误」放进同一个返回类型，需 &lt;expected&gt;，兼顾显式检查与无异常构建</text>
+</svg>

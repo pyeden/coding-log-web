@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-label="图 1 抛出、捕获与栈展开（RAII）：throw 抛出后沿调用栈向上寻找匹配 catch，匹配基于类型并允许派生类到基类转换，自定义异常应继承 std::exception 或 std::runtime_error；捕获时按 const 引用，按值捕获会切片并可能再次抛出，按非 const 引用无法捕获临时对象，catch (...) 捕获所有异常但拿不到信息、只适合在最外层兜底与日志；栈展开依次销毁作用域内的自动对象并调用析构函数，RAII 让锁、文件、内存无需手写清理、异常路径与正常路径共用一套释放逻辑；析构函数在展开过程中再次抛出且未被捕获会让程序直接 std::terminate，因此析构函数必须 noexcept（C++11 起默认如此）；示例中 ParseError 在 v 小于等于 0 时抛出 value must be positive，Guard 析构 noexcept 将 flag_ 置 0，append 先复制再 swap 提交修改以提供强异常安全。">
+  <title>图 1 抛出、捕获与栈展开 / RAII</title>
+  <desc>按原文「抛出与捕获」「栈展开与 RAII」绘制：左上蓝卡是 throw / catch 的匹配与按 const 引用捕获规则；右上绿卡是栈展开销毁自动对象、RAII 与析构函数 noexcept；底部橙卡是 ParseError / Guard / append 示例主线。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="700" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">抛出、捕获与栈展开（RAII）</text>
+  <text x="48" y="92" font-size="16" fill="#475569">异常从检测点沿调用栈传播到处理点，栈展开保证自动对象按 RAII 释放</text>
+
+  <rect x="48" y="112" width="496" height="344" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">抛出与捕获（throw / catch）</text>
+  <text x="72" y="186" font-size="16" fill="#0F172A">throw 抛出，沿调用栈向上寻找匹配 catch</text>
+  <text x="72" y="214" font-size="16" fill="#0F172A">匹配基于类型，允许派生类到基类转换</text>
+  <text x="72" y="242" font-size="16" fill="#0F172A">自定义异常应继承 std::exception 或</text>
+  <text x="72" y="270" font-size="16" fill="#0F172A" class="mono">std::runtime_error</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A">捕获时按 const 引用：</text>
+  <text x="72" y="326" font-size="16" fill="#0F172A" class="mono">catch (const MyError&amp; e)</text>
+  <text x="72" y="354" font-size="16" fill="#0F172A">按值捕获会切片并可能再次抛出</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">按非 const 引用无法捕获临时对象</text>
+  <text x="72" y="410" font-size="16" fill="#0F172A">catch (...) 捕获所有异常，但拿不到信息</text>
+  <text x="72" y="438" font-size="16" fill="#0F172A">只适合在最外层做兜底与日志</text>
+
+  <rect x="576" y="112" width="496" height="344" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="150" font-size="22" font-weight="700" fill="#059669">栈展开与 RAII</text>
+  <text x="600" y="186" font-size="16" fill="#0F172A">栈展开（stack unwinding）依次销毁</text>
+  <text x="600" y="214" font-size="16" fill="#0F172A">作用域内的自动对象，调用它们的析构函数</text>
+  <text x="600" y="242" font-size="16" fill="#0F172A">RAII：锁、文件、内存无需手写清理</text>
+  <text x="600" y="270" font-size="16" fill="#0F172A">异常路径与正常路径共用一套释放逻辑</text>
+  <text x="600" y="298" font-size="16" fill="#0F172A">析构函数在展开过程中再次抛出异常</text>
+  <text x="600" y="326" font-size="16" fill="#0F172A">且未被捕获，程序会直接 std::terminate</text>
+  <text x="600" y="354" font-size="16" fill="#0F172A">所以析构函数必须 noexcept</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">（C++11 起默认如此）</text>
+  <text x="600" y="410" font-size="16" fill="#0F172A" class="mono">Guard::~Guard() noexcept</text>
+  <text x="600" y="438" font-size="16" fill="#0F172A">析构时不抛异常，把 flag_ 置 0</text>
+
+  <rect x="48" y="476" width="1024" height="196" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="512" font-size="22" font-weight="700" fill="#EA580C">示例主线：ParseError 抛出、栈展开与 RAII 释放</text>
+
+  <rect x="68" y="532" width="205" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="78" y="564" font-size="16" fill="#0F172A" class="mono">parse_positive(-1)</text>
+  <text x="78" y="592" font-size="16" fill="#0F172A">v 小于等于 0 时抛出</text>
+
+  <line x1="276" y1="572" x2="292" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="297" y="532" width="235" height="80" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="307" y="564" font-size="16" fill="#0F172A" class="mono">throw ParseError</text>
+  <text x="307" y="592" font-size="16" fill="#0F172A" class="mono">value must be positive</text>
+
+  <line x1="535" y1="572" x2="551" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="556" y="532" width="170" height="80" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="566" y="564" font-size="16" fill="#0F172A">栈展开</text>
+  <text x="566" y="592" font-size="16" fill="#0F172A">销毁自动对象</text>
+
+  <line x1="729" y1="572" x2="745" y2="572" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="750" y="532" width="302" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="760" y="564" font-size="16" fill="#0F172A" class="mono">catch (const ParseError&amp; e)</text>
+  <text x="760" y="592" font-size="16" fill="#0F172A">输出 caught: value must be positive</text>
+
+  <text x="72" y="648" font-size="16" fill="#C2410C">Guard::~Guard() noexcept 将 flag_ 置 0；append 先复制再 swap 提交修改，提供强异常安全</text>
+</svg>

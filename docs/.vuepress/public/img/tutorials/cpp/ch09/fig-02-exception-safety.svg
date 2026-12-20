@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" aria-label="图 2 异常安全等级与 noexcept：异常安全分基本、强、不抛三级保证；基本保证是异常后对象仍有效、可析构，但状态可能改变；强保证是操作要么成功、要么对象保持原状（提交或回滚语义）；不抛保证承诺不抛异常，通常用于析构、swap、移动操作；实现强保证的常用手法是 copy-and-swap，先在副本上完成可能失败的操作，再用不抛的 swap 提交，标准库容器的 push_back 一般提供强保证，前提是元素类型的移动构造不抛；noexcept 是编译期契约，函数承诺不抛异常，违反时调用 std::terminate，同时影响优化与泛型行为；std::vector 扩容时，只有元素移动构造为 noexcept 时才使用移动，否则退回拷贝以维持强保证，因此移动构造、移动赋值、swap 都应标记 noexcept；不要为了性能给可能失败的函数乱加 noexcept，一旦抛出就是进程终止，代价远大于收益。">
+  <title>图 2 异常安全等级与 noexcept 契约</title>
+  <desc>按原文「异常安全等级」「noexcept」绘制：顶部三张卡是基本保证、强保证与不抛保证；中部绿卡是 copy-and-swap 与 push_back 的强保证前提；底部左右两张卡是 noexcept 作为编译期契约及其对 vector 扩容的影响，以及不要乱加 noexcept 的提醒。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="690" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">异常安全等级与 noexcept 契约</text>
+  <text x="48" y="92" font-size="16" fill="#475569">异常安全分基本、强、不抛三级；noexcept 是编译期契约，违反即终止进程</text>
+
+  <rect x="48" y="112" width="320" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="152" font-size="22" font-weight="700" fill="#2563EB">基本保证</text>
+  <text x="68" y="178" font-size="16" fill="#475569">basic guarantee</text>
+  <text x="68" y="208" font-size="16" fill="#0F172A">异常后对象仍有效、可析构</text>
+  <text x="68" y="236" font-size="16" fill="#0F172A">但状态可能改变</text>
+
+  <rect x="400" y="112" width="320" height="170" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="152" font-size="22" font-weight="700" fill="#059669">强保证</text>
+  <text x="420" y="178" font-size="16" fill="#475569">strong guarantee</text>
+  <text x="420" y="208" font-size="16" fill="#0F172A">操作要么成功</text>
+  <text x="420" y="236" font-size="16" fill="#0F172A">要么对象保持原状</text>
+  <text x="420" y="264" font-size="16" fill="#0F172A">（提交或回滚语义）</text>
+
+  <rect x="752" y="112" width="320" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="772" y="152" font-size="22" font-weight="700" fill="#EA580C">不抛保证</text>
+  <text x="772" y="178" font-size="16" fill="#475569">nothrow guarantee</text>
+  <text x="772" y="208" font-size="16" fill="#0F172A">承诺不抛异常，通常用于析构、</text>
+  <text x="772" y="236" font-size="16" fill="#0F172A">swap、移动操作</text>
+
+  <rect x="48" y="300" width="1024" height="112" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="336" font-size="22" font-weight="700" fill="#059669">copy-and-swap：实现强保证的常用手法</text>
+  <text x="72" y="368" font-size="16" fill="#0F172A">先在副本上完成可能失败的操作，再用不抛的 swap 提交</text>
+  <text x="72" y="396" font-size="16" fill="#0F172A">标准库容器的 push_back 一般提供强保证，前提是元素类型的移动构造不抛。</text>
+
+  <rect x="48" y="428" width="600" height="232" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="464" font-size="22" font-weight="700" fill="#2563EB">noexcept 是编译期契约</text>
+  <text x="72" y="498" font-size="16" fill="#0F172A">函数承诺不抛异常，违反时调用 std::terminate</text>
+  <text x="72" y="526" font-size="16" fill="#0F172A">同时影响优化与泛型行为</text>
+  <text x="72" y="554" font-size="16" fill="#0F172A">std::vector 扩容时，只有元素移动构造为 noexcept</text>
+  <text x="72" y="582" font-size="16" fill="#0F172A">时才使用移动，否则退回拷贝以维持强保证</text>
+  <text x="72" y="610" font-size="16" fill="#0F172A">因此移动构造、移动赋值、swap 都应标记 noexcept</text>
+  <text x="72" y="638" font-size="16" fill="#0F172A" class="mono">示例：Guard::~Guard() noexcept</text>
+
+  <rect x="672" y="428" width="400" height="232" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="696" y="464" font-size="22" font-weight="700" fill="#EA580C">不要乱加 noexcept</text>
+  <text x="696" y="498" font-size="16" fill="#0F172A">不要为了「性能」给可能失败的函数</text>
+  <text x="696" y="526" font-size="16" fill="#0F172A">乱加 noexcept；一旦抛出就是进程终止，</text>
+  <text x="696" y="554" font-size="16" fill="#0F172A">代价远大于收益。</text>
+  <text x="696" y="600" font-size="16" fill="#C2410C">只在确实不抛时标记 noexcept</text>
+</svg>
