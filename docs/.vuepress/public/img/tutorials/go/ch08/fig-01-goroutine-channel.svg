@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="Goroutine 与缓冲/非缓冲 channel：在函数调用前加 go 启动 goroutine，由运行时调度到操作系统线程；初始栈很小，但无界创建会耗尽内存与下游资源；main 返回时程序立即退出，需要 sync.WaitGroup、channel 或 context 协调生命周期；只有发送方关闭 channel；非缓冲发送与接收必须同时就绪，缓冲未满时发送不阻塞，worker pool 用固定数量 goroutine 消费 jobs 并写入 results。">
+  <title>Goroutine 与缓冲/非缓冲 channel</title>
+  <desc>按原文「Goroutine」「缓冲与非缓冲」绘制。在函数调用前加 go 就启动一个 goroutine，由运行时调度到操作系统线程上；goroutine 初始栈很小，可以轻松创建成千上万个，但轻量不等于免费，无界创建仍会耗尽内存与下游资源；main 返回时程序立即退出，不会等待其他 goroutine，因此需要 sync.WaitGroup、channel 或 context 来协调生命周期。channel 的方向类型（接收方向 chan、发送方向 chan）能在编译期约束读写，推荐在函数签名中使用；只有发送方关闭 channel，接收方关闭会 panic，向已关闭的 channel 发送也会 panic。非缓冲 channel 的发送与接收必须同时就绪，天然形成同步点；缓冲 channel 在缓冲未满时发送不阻塞，适合解耦生产与消费，缓冲大小应来自实际背压需求。worker pool 用固定数量 goroutine 消费同一个 jobs channel，结果写入 results，主协程负责关闭与收集；任一任务失败就取消全部时用 context.WithCancel 配合 errgroup（官方扩展库 golang.org/x/sync/errgroup）。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Goroutine 与缓冲 / 非缓冲 channel</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：go 启动、运行时调度、main 返回即退出、WaitGroup/channel/context、方向类型与关闭规则。</text>
+
+  <rect x="48" y="124" width="496" height="360" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">Goroutine 与生命周期</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">在函数调用前加 go 就启动一个 goroutine</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">由运行时调度到操作系统线程上</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">初始栈很小，可以轻松创建成千上万个</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">「轻量」不等于「免费」</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">无界创建仍会耗尽内存与下游资源</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">main 返回时程序立即退出</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">不会等待其他 goroutine</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">用 sync.WaitGroup、channel 或 context 协调</text>
+  <text x="72" y="442" font-size="16" fill="#0F172A">原文：go worker(i, jobs, results, &amp;wg)</text>
+
+  <rect x="576" y="124" width="496" height="360" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">channel 方向与关闭</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">channel 方向类型能在编译期约束读写</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">&lt;-chan、chan&lt;- 推荐在函数签名中使用</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">只有发送方关闭 channel</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">接收方关闭会 panic</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">向已关闭的 channel 发送也会 panic</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">原文示例：jobs := make(chan int, 3)</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">results := make(chan int, 3)</text>
+  <text x="600" y="412" font-size="16" fill="#0F172A">close(jobs) → wg.Wait() → close(results)</text>
+  <text x="600" y="442" font-size="16" fill="#0F172A">sum := 0; for r := range results { sum += r }</text>
+
+  <rect x="48" y="508" width="320" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="546" font-size="22" fill="#2563EB" font-weight="700">非缓冲 channel</text>
+  <text x="72" y="584" font-size="16" fill="#0F172A">发送与接收必须同时就绪</text>
+  <text x="72" y="614" font-size="16" fill="#0F172A">天然形成同步点</text>
+
+  <rect x="388" y="508" width="320" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="412" y="546" font-size="22" fill="#059669" font-weight="700">缓冲 channel</text>
+  <text x="412" y="584" font-size="16" fill="#0F172A">缓冲未满时发送不阻塞</text>
+  <text x="412" y="614" font-size="16" fill="#0F172A">适合解耦生产与消费</text>
+  <text x="412" y="644" font-size="16" fill="#0F172A">缓冲大小应来自实际背压需求</text>
+  <text x="412" y="674" font-size="16" fill="#0F172A">而不是随意写一个大数</text>
+
+  <rect x="728" y="508" width="344" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="752" y="546" font-size="22" fill="#EA580C" font-weight="700">worker pool</text>
+  <text x="752" y="584" font-size="16" fill="#0F172A">固定数量 goroutine</text>
+  <text x="752" y="614" font-size="16" fill="#0F172A">消费同一个 jobs channel</text>
+  <text x="752" y="644" font-size="16" fill="#0F172A">结果写入 results</text>
+  <text x="752" y="674" font-size="16" fill="#0F172A">主协程负责关闭与收集</text>
+
+  <rect x="48" y="732" width="1024" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="770" font-size="22" fill="#EA580C" font-weight="700">背压与失败取消</text>
+  <text x="72" y="808" font-size="16" fill="#0F172A">任一任务失败就取消全部：context.WithCancel 配合 errgroup</text>
+  <text x="72" y="838" font-size="16" fill="#0F172A">官方扩展库 golang.org/x/sync/errgroup，比手写 channel 更不容易泄漏</text>
+  <text x="72" y="868" font-size="16" fill="#C2410C">缓冲大小应来自实际背压需求，而不是随意写一个大数</text>
+</svg>

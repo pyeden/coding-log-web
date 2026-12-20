@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="共享内存与锁 / 竞态与循环变量：多个 goroutine 访问同一变量时读改写不是原子操作；用 sync.Mutex 保护临界区，或用 channel 传递所有权；sync.RWMutex 适合读多写少；atomic 适合简单计数但不要替代对复杂不变量的加锁；go test -race 或 go run -race 检测数据竞争，CI 应至少跑一次；sync.Once 保证单次初始化只执行一次；Go 1.22 起 for 循环迭代变量每轮独立，1.21 及更早共享同一个变量，需要 v := v 固定。">
+  <title>共享内存与锁 / 竞态与循环变量</title>
+  <desc>按原文「共享内存与锁」「竞态与循环变量」绘制。多个 goroutine 访问同一变量时，读改写不是原子操作；用 sync.Mutex 保护临界区，或用 channel 传递所有权；sync.RWMutex 适合读多写少；atomic 适合简单计数，但不要用它替代对复杂不变量的加锁。Go 的口号是不要通过共享内存来通信，而要通过通信来共享内存，但锁并非禁忌，关键是明确哪一小段状态需要保护，避免锁粒度过大。原文示例用 100 个 goroutine 分别 mu.Lock()、counter++、mu.Unlock()，wg.Wait() 后输出 100。go test -race 或 go run -race 会在运行时检测数据竞争，CI 应至少跑一次；竞态可能偶发，不能靠本地没复现判断不存在。单次初始化用 sync.Once，保证函数在多协程下只执行一次，常见于懒加载配置或单例；简单计数可用 sync/atomic，但原子操作只保证单个变量，无法维护多个字段之间的不变量。Go 1.22 起 for 循环的迭代变量每轮独立，闭包捕获的是当前轮的值；1.21 及更早版本所有迭代共享同一个变量，需要在循环体内 v := v 固定；这个变更只影响新语义编译的模块，升级时要留意 go.mod 的 go 版本。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">共享内存与锁 / 竞态与循环变量</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：读改写不是原子操作；sync.Mutex 保护临界区；go test -race 检测竞态；Go 1.22 起循环变量每轮独立。</text>
+
+  <rect x="48" y="124" width="496" height="500" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">共享内存与锁</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">多个 goroutine 访问同一变量时</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">读改写不是原子操作</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">sync.Mutex 保护临界区</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">或用 channel 传递所有权</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">sync.RWMutex 适合读多写少</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">atomic 适合简单计数</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">不要用它替代对复杂不变量的加锁</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">原文示例：100 个 goroutine 各自加锁</text>
+  <text x="72" y="442" font-size="16" fill="#0F172A">mu.Lock(); counter++; mu.Unlock()</text>
+  <text x="72" y="472" font-size="16" fill="#0F172A">wg.Wait(); fmt.Println(counter) → 100</text>
+  <text x="72" y="502" font-size="16" fill="#0F172A">Go 口号：不要通过共享内存来通信</text>
+  <text x="72" y="532" font-size="16" fill="#0F172A">而要通过通信来共享内存</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">关键是明确哪一小段状态需要保护</text>
+  <text x="72" y="592" font-size="16" fill="#0F172A">避免锁粒度过大</text>
+
+  <rect x="576" y="124" width="496" height="240" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#EA580C" font-weight="700">竞态检测</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">go test -race 或 go run -race</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">运行时检测数据竞争</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">CI 应至少跑一次</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">竞态可能偶发</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">不能靠「本地没复现」判断不存在</text>
+
+  <rect x="576" y="384" width="496" height="240" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="422" font-size="22" fill="#059669" font-weight="700">sync.Once 与 atomic</text>
+  <text x="600" y="462" font-size="16" fill="#0F172A">单次初始化用 sync.Once</text>
+  <text x="600" y="492" font-size="16" fill="#0F172A">保证函数在多协程下只执行一次</text>
+  <text x="600" y="522" font-size="16" fill="#0F172A">常见于懒加载配置或单例</text>
+  <text x="600" y="552" font-size="16" fill="#0F172A">sync/atomic 只保证单个变量</text>
+  <text x="600" y="582" font-size="16" fill="#0F172A">无法维护多个字段之间的不变量</text>
+
+  <rect x="48" y="644" width="1024" height="270" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="682" font-size="22" fill="#2563EB" font-weight="700">循环变量语义（Go 1.22 起）</text>
+  <rect x="72" y="700" width="470" height="130" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="96" y="732" font-size="22" fill="#059669" font-weight="700">Go 1.22 起</text>
+  <text x="96" y="768" font-size="16" fill="#0F172A">for 循环的迭代变量每轮独立</text>
+  <text x="96" y="798" font-size="16" fill="#0F172A">闭包捕获的是当前轮的值</text>
+  <rect x="570" y="700" width="470" height="130" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="594" y="732" font-size="22" fill="#EA580C" font-weight="700">Go 1.21 及更早</text>
+  <text x="594" y="768" font-size="16" fill="#0F172A">所有迭代共享同一个变量</text>
+  <text x="594" y="798" font-size="16" fill="#0F172A">需要在循环体内 v := v 固定</text>
+  <text x="72" y="876" font-size="16" fill="#C2410C">这个变更只影响新语义编译的模块，升级时要留意 go.mod 的 go 版本</text>
+</svg>

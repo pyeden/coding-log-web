@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="select 与超时：select 同时等待多个 channel 操作，哪个就绪执行哪个，多个同时就绪时随机选择，default 分支让 select 非阻塞；context 传递取消信号与截止时间，应作为函数的第一个参数且不要存进结构体；原文示例 50ms 超时先于 100ms 完成，输出超时: context deadline exceeded；关闭 channel 后仍可接收剩余缓冲值，接收完毕后得到零值，v, ok 的 ok 为 false 可判断已关闭。">
+  <title>select 与超时</title>
+  <desc>按原文「select 与超时」绘制。select 同时等待多个 channel 操作，哪个就绪执行哪个；多个同时就绪时随机选择。default 分支让 select 非阻塞，常用于尝试发送、失败就丢弃。context 用于传递取消信号与截止时间，应作为函数的第一个参数，且不要存进结构体；收到取消后要尽快清理并返回，长时间忽略 ctx.Done() 会让上游一直等待。原文示例用 context.WithTimeout(context.Background(), 50*time.Millisecond) 创建 50ms 超时，done := make(chan string, 1)，goroutine 在 time.Sleep(100 * time.Millisecond) 后执行 done 发送完成；select 同时等待 done 与 ctx.Done()，50ms 超时先就绪，输出超时: context deadline exceeded。关闭 channel 后仍可接收剩余缓冲值，接收完毕后得到零值，v, ok := 接收操作的 ok 为 false 可用来判断是否已关闭。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">select 与超时</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：select 等待多个 channel 操作，default 非阻塞；context 传取消与截止时间；50ms 超时先于 100ms 完成。</text>
+
+  <rect x="48" y="124" width="496" height="390" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">select 语义</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">同时等待多个 channel 操作</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">哪个就绪执行哪个</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">多个同时就绪时随机选择</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">default 分支让 select 非阻塞</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">常用于「尝试发送，失败就丢弃」</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">原文 select：case msg := &lt;-done</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">case &lt;-ctx.Done()</text>
+  <text x="72" y="412" font-size="16" fill="#0F172A">ctx, cancel := context.WithTimeout(</text>
+  <text x="72" y="442" font-size="16" fill="#0F172A">context.Background(), 50*time.Millisecond)</text>
+  <text x="72" y="472" font-size="16" fill="#0F172A">done := make(chan string, 1)</text>
+
+  <rect x="576" y="124" width="496" height="390" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">context 与超时</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">context 传递取消信号与截止时间</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">应作为函数的第一个参数</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">不要存进结构体</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">收到取消后要尽快清理并返回</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">长时间忽略 ctx.Done() 会让上游一直等待</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">原文示例：50ms 超时 vs 100ms 完成</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">time.Sleep(100 * time.Millisecond)</text>
+  <text x="600" y="412" font-size="16" fill="#0F172A">done &lt;- "完成"</text>
+  <text x="600" y="442" font-size="16" fill="#0F172A">输出：超时: context deadline exceeded</text>
+
+  <rect x="48" y="544" width="496" height="180" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="582" font-size="22" fill="#059669" font-weight="700">关闭 channel 之后</text>
+  <text x="72" y="620" font-size="16" fill="#0F172A">关闭 channel 后仍可接收剩余缓冲值</text>
+  <text x="72" y="650" font-size="16" fill="#0F172A">接收完毕后得到零值</text>
+  <text x="72" y="680" font-size="16" fill="#0F172A">v, ok := &lt;-ch 的 ok 为 false</text>
+  <text x="72" y="710" font-size="16" fill="#0F172A">可用来判断是否已关闭</text>
+
+  <rect x="576" y="544" width="496" height="180" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="600" y="582" font-size="22" fill="#EA580C" font-weight="700">原文示例输出判定</text>
+  <text x="600" y="620" font-size="16" fill="#0F172A">50ms：ctx.Done() 就绪</text>
+  <text x="600" y="650" font-size="16" fill="#0F172A">100ms：done 才发送「完成」</text>
+  <text x="600" y="680" font-size="16" fill="#0F172A">select 选择 &lt;-ctx.Done() 分支</text>
+  <text x="600" y="710" font-size="16" fill="#C2410C">输出「超时: context deadline exceeded」</text>
+
+  <rect x="48" y="744" width="1024" height="160" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="782" font-size="22" fill="#2563EB" font-weight="700">时间线：50ms 超时先于 100ms 完成</text>
+  <line x1="96" y1="842" x2="1024" y2="842" stroke="#475569" stroke-width="3"/>
+  <circle cx="180" cy="842" r="8" fill="#2563EB"/>
+  <text x="120" y="822" font-size="16" fill="#2563EB">t=0 启动</text>
+  <circle cx="520" cy="842" r="8" fill="#EA580C"/>
+  <text x="420" y="822" font-size="16" fill="#EA580C">50ms context 超时</text>
+  <circle cx="880" cy="842" r="8" fill="#059669"/>
+  <text x="760" y="822" font-size="16" fill="#059669">100ms 发送「完成」</text>
+  <text x="72" y="880" font-size="16" fill="#C2410C">select 在 50ms 选择 &lt;-ctx.Done() 分支，输出「超时: context deadline exceeded」</text>
+</svg>
