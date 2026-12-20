@@ -48,10 +48,10 @@
   <text x="724" y="440" font-size="16" fill="#0F172A">包含时又会触发重复定义</text>
   <text x="724" y="472" font-size="16" font-weight="700" fill="#C2410C">（ODR 违规）</text>
 
-  <rect x="700" y="504" width="372" height="160" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="724" y="540" font-size="22" font-weight="700" fill="#2563EB">四阶段产出速记</text>
-  <text x="724" y="574" font-size="16" fill="#0F172A">预处理 → 翻译单元</text>
-  <text x="724" y="602" font-size="16" fill="#0F172A">编译 → 汇编或目标文件</text>
-  <text x="724" y="630" font-size="16" fill="#0F172A">汇编 → .o 目标文件</text>
-  <text x="724" y="656" font-size="16" fill="#0F172A">链接 → 可执行文件</text>
+  <rect x="700" y="494" width="372" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="724" y="530" font-size="22" font-weight="700" fill="#2563EB">四阶段产出速记</text>
+  <text x="724" y="564" font-size="16" fill="#0F172A">预处理 → 翻译单元</text>
+  <text x="724" y="592" font-size="16" fill="#0F172A">编译 → 汇编或目标文件</text>
+  <text x="724" y="620" font-size="16" fill="#0F172A">汇编 → .o 目标文件</text>
+  <text x="724" y="646" font-size="16" fill="#0F172A">链接 → 可执行文件</text>
 </svg>
