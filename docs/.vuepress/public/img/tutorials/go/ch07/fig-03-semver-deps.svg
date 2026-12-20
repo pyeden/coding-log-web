@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="语义化版本与依赖管理 / 可复现构建：vMAJOR.MINOR.PATCH；主版本号大于 1 时模块路径必须带 /v2 后缀；升级前读 release notes；go get、go list -m all、go mod tidy、go mod vendor、go mod verify、go mod graph；最小版本选择（MVS）取所有依赖要求的最低版本中的最高者；-mod=vendor 或存在 vendor 时用本地副本；可复现构建固定 Go 版本、提交 go.mod 与 go.sum、锁定依赖、避免构建时联网，CI 用 go build -trimpath，toolchain 指令（Go 1.21+）。">
+  <title>语义化版本与依赖管理 / 可复现构建</title>
+  <desc>按原文「语义化版本与依赖管理」与「可复现构建」绘制。Go 模块使用语义化版本 vMAJOR.MINOR.PATCH。主版本号大于 1 时，模块路径必须带 /v2 后缀（Go Modules 的规则），否则不同主版本无法共存。升级依赖前先读目标版本的 release notes，主版本跃迁往往包含不兼容变更。原文命令：go get example.com/lib@v1.4.2 升级到指定版本；go get example.com/lib@latest 升级到最新；go list -m all 查看当前模块图；go mod tidy 整理依赖；go mod vendor 复制依赖到 vendor/；go mod verify 校验缓存。默认构建从模块缓存读取依赖，-mod=vendor 或存在 vendor/ 时改用本地副本，适合离线或强审计环境。go mod graph 可排查为什么这个版本被选中，Go 采用最小版本选择（MVS），最终版本是所有依赖要求的最低版本中的最高者。可复现的核心是固定 Go 版本、提交 go.mod/go.sum、锁定依赖、避免构建时联网。CI 中用 go build -trimpath 去掉本地路径，配合固定工具链版本，能让不同机器产出接近一致的二进制。toolchain 指令（Go 1.21+）可以声明建议的工具链版本，但不要依赖它替代 CI 的显式版本管理。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+<text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">语义化版本与依赖管理 / 可复现构建</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文线索：vMAJOR.MINOR.PATCH；最小版本选择（MVS）；固定版本与离线可复现。</text>
+  <rect x="48" y="124" width="496" height="260" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">语义化版本</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">Go 模块使用语义化版本 vMAJOR.MINOR.PATCH</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">主版本号大于 1 时模块路径必须带 /v2 后缀</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">否则不同主版本无法共存</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">升级前先读目标版本的 release notes</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">主版本跃迁往往包含不兼容变更</text>
+  <rect x="576" y="124" width="496" height="260" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">依赖管理命令</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">go get example.com/lib@v1.4.2 指定版本</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">go get example.com/lib@latest 最新</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">go list -m all 查看当前模块图</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">go mod tidy 整理依赖</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">go mod vendor 复制依赖到 vendor/</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">go mod verify 校验缓存</text>
+  <rect x="48" y="412" width="1024" height="250" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="450" font-size="22" fill="#2563EB" font-weight="700">最小版本选择（MVS）与 vendor</text>
+  <text x="72" y="490" font-size="16" fill="#0F172A">默认构建从模块缓存读取依赖</text>
+  <text x="72" y="522" font-size="16" fill="#0F172A">-mod=vendor 或存在 vendor/ 时改用本地副本</text>
+  <text x="72" y="554" font-size="16" fill="#0F172A">适合离线或强审计环境</text>
+  <text x="72" y="586" font-size="16" fill="#0F172A">go mod graph 排查「为什么这个版本被选中」</text>
+  <text x="72" y="618" font-size="16" fill="#0F172A">Go 采用最小版本选择（MVS），最终版本是所有依赖要求的最低版本中的最高者</text>
+  <rect x="48" y="690" width="1024" height="270" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="728" font-size="22" fill="#EA580C" font-weight="700">可复现构建</text>
+  <text x="72" y="768" font-size="16" fill="#0F172A">核心：固定 Go 版本、提交 go.mod/go.sum、锁定依赖、避免构建时联网</text>
+  <text x="72" y="800" font-size="16" fill="#0F172A">CI 用 go build -trimpath 去掉本地路径</text>
+  <text x="72" y="832" font-size="16" fill="#0F172A">配合固定工具链版本，不同机器产出接近一致的二进制</text>
+  <text x="72" y="864" font-size="16" fill="#0F172A">toolchain 指令（Go 1.21+）可声明建议的工具链版本</text>
+  <text x="72" y="896" font-size="16" fill="#C2410C">但不要依赖它替代 CI 的显式版本管理</text>
+</svg>

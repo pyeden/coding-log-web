@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="模块与 internal 可见性：模块是版本化的一组包，由 go.mod 定义；模块路径是导入前缀，不一定真实但应全局唯一；go.mod 记录模块路径、Go 版本与直接依赖，go.sum 记录校验和并防止篡改，两者都应提交；internal 只有父目录为根的子树可以导入，是编译器强制的边界；Hello 首字母大写可被其他包导入，internalHelper 仅包内可见。">
+  <title>模块与 internal 可见性</title>
+  <desc>按原文「模块」与「internal 与可见性」绘制。模块（module）是版本化的一组包，由 go.mod 定义。模块路径是导入前缀，不一定是真实网址，但应保证全局唯一，常见做法是仓库地址。go.mod 记录模块路径、Go 版本与直接依赖；go.sum 记录所有模块的校验和，防止下载内容被篡改。两者都应提交。go mod tidy 会补齐缺失依赖并移除未使用项。原文目录 example.com/shop 下包含 go.mod、main.go、internal/auth/auth.go、catalog/catalog.go。目录名 internal 有特殊含义：只有其父目录为根的子树可以导入它，这是编译器强制的边界，比文档约定可靠。greet 包片段中 Hello 首字母大写可被其他包导入，internalHelper 仅包内可见；包注释写在 package 前，go doc 会把它作为包说明。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+<text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">模块与 internal 可见性</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文线索：模块由 go.mod 定义；go.sum 记录校验和；internal 是编译器强制的边界。</text>
+  <rect x="48" y="124" width="496" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#2563EB" font-weight="700">模块（module）</text>
+  <text x="72" y="202" font-size="16" fill="#0F172A">模块（module）是版本化的一组包</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">由 go.mod 定义</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A">模块路径是导入前缀，不一定是真实网址</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">但应保证全局唯一，常见做法是仓库地址</text>
+  <text x="72" y="322" font-size="16" fill="#0F172A">go.mod 记录模块路径、Go 版本与直接依赖</text>
+  <text x="72" y="352" font-size="16" fill="#0F172A">go.sum 记录所有模块的校验和，防止篡改</text>
+  <text x="72" y="382" font-size="16" fill="#0F172A">两者都应提交；go mod tidy 补齐并移除未用项</text>
+  <rect x="576" y="124" width="496" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="162" font-size="22" fill="#059669" font-weight="700">internal 与可见性</text>
+  <text x="600" y="202" font-size="16" fill="#0F172A">目录名 internal 有特殊含义</text>
+  <text x="600" y="232" font-size="16" fill="#0F172A">只有其父目录为根的子树可以导入它</text>
+  <text x="600" y="262" font-size="16" fill="#0F172A">这是编译器强制的边界，比文档约定可靠</text>
+  <text x="600" y="292" font-size="16" fill="#0F172A">Hello 首字母大写可被其他包导入</text>
+  <text x="600" y="322" font-size="16" fill="#0F172A">internalHelper 仅包内可见</text>
+  <text x="600" y="352" font-size="16" fill="#0F172A">包注释写在 package 前</text>
+  <text x="600" y="382" font-size="16" fill="#0F172A">go doc 会把它作为包说明</text>
+  <rect x="48" y="452" width="496" height="380" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="490" font-size="22" fill="#EA580C" font-weight="700">原文目录：example.com/shop/</text>
+  <text x="72" y="530" font-size="16" fill="#0F172A">example.com/shop/</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">  go.mod</text>
+  <text x="72" y="594" font-size="16" fill="#0F172A">  main.go</text>
+  <text x="72" y="626" font-size="16" fill="#0F172A">  internal/auth/auth.go</text>
+  <text x="72" y="658" font-size="16" fill="#0F172A">  catalog/catalog.go</text>
+  <text x="72" y="690" font-size="16" fill="#0F172A">go.mod 定义模块；导入路径含目录</text>
+  <text x="72" y="722" font-size="16" fill="#0F172A">internal 只允许父目录为根的子树导入</text>
+  <text x="72" y="754" font-size="16" fill="#0F172A">catalog 与 internal 同级</text>
+  <rect x="576" y="452" width="496" height="380" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="600" y="490" font-size="22" fill="#059669" font-weight="700">原文 greet 包片段（可见性）</text>
+  <text x="600" y="530" font-size="16" fill="#0F172A">// Package greet 提供简单的问候文本。</text>
+  <text x="600" y="562" font-size="16" fill="#0F172A">package greet</text>
+  <text x="600" y="594" font-size="16" fill="#0F172A">import &quot;fmt&quot;</text>
+  <text x="600" y="626" font-size="16" fill="#0F172A">// Hello 返回面向 name 的问候语。</text>
+  <text x="600" y="658" font-size="16" fill="#0F172A">func Hello(name string) string { ... }</text>
+  <text x="600" y="690" font-size="16" fill="#0F172A">func internalHelper() string { return &quot;internal&quot; }</text>
+  <text x="600" y="722" font-size="16" fill="#0F172A">Hello 首字母大写：可被其他包导入</text>
+  <text x="600" y="754" font-size="16" fill="#0F172A">internalHelper 小写：仅包内可见</text>
+  <text x="600" y="786" font-size="16" fill="#0F172A">包注释写在 package 前，go doc 作为包说明</text>
+</svg>
