@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1024" width="1120" height="1024" role="img" aria-label="图 3 真机与 CI 及设备矩阵与用例筛选：CI 上的两种形态是自建设备与云设备农场；本地 CI 跑模拟器的关键命令依次为 emulator 启动无头模拟器、adb wait-for-device、轮询 sys.boot_completed 为 1、adb install -r app-debug.apk、pytest android/tests -q --junitxml=report.xml，sys.boot_completed 轮询不能省；设备矩阵三层为冒烟、回归、兼容，设备敏感的用例必须在真机上跑，纯 UI 流程用模拟器即可，低端机这一层不能省。">
+  <title>图 3 真机与 CI / 设备矩阵与用例筛选</title>
+  <desc>依据原文「真机与 CI」与「设备矩阵与用例筛选」绘制：顶部为 CI 两种形态卡片，中部为本地 CI 跑模拟器的关键命令与 sys.boot_completed 轮询提醒，底部为设备矩阵三层与用例筛选原则。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1024" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">真机与 CI：两种形态、模拟器轮询与设备矩阵</text>
+  <text x="48" y="92" font-size="16" fill="#475569">本地调试用模拟器足够，回归建议真机 + 模拟器混合：模拟器跑主流程，真机跑关键路径与兼容性</text>
+
+  <text x="48" y="136" font-size="22" font-weight="700" fill="#2563EB">CI 上的两种形态</text>
+
+  <rect x="48" y="152" width="500" height="164" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="190" font-size="22" font-weight="700" fill="#2563EB">自建设备</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">一台 Linux/macOS runner 接多台真机</text>
+  <text x="72" y="250" font-size="16" fill="#0F172A">（USB 或无线 adb），用 appium:udid</text>
+  <text x="72" y="276" font-size="16" fill="#0F172A">分配任务。适合设备固定的团队。</text>
+  <text x="72" y="302" font-size="16" fill="#475569">每台设备独立端口与独立会话</text>
+
+  <rect x="572" y="152" width="500" height="164" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="596" y="190" font-size="22" font-weight="700" fill="#059669">云设备农场</text>
+  <text x="596" y="224" font-size="16" fill="#0F172A">把 apk 上传，由平台提供设备矩阵。</text>
+  <text x="596" y="250" font-size="16" fill="#0F172A">优点是省维护，缺点是成本与网络延迟。</text>
+  <text x="596" y="276" font-size="16" fill="#475569">省维护 / 成本与网络延迟</text>
+
+  <text x="48" y="360" font-size="22" font-weight="700" fill="#2563EB">本地 CI 跑模拟器的关键命令</text>
+  <rect x="48" y="376" width="1024" height="226" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="410" font-size="16" class="mono" fill="#0F172A">emulator -avd test_api34 -no-window -no-audio -no-snapshot &amp;</text>
+  <text x="72" y="440" font-size="16" class="mono" fill="#0F172A">adb wait-for-device</text>
+  <text x="72" y="470" font-size="16" class="mono" fill="#0F172A">until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done</text>
+  <text x="72" y="500" font-size="16" class="mono" fill="#0F172A">adb install -r app-debug.apk</text>
+  <text x="72" y="530" font-size="16" class="mono" fill="#0F172A">pytest android/tests -q --junitxml=report.xml</text>
+  <text x="72" y="566" font-size="16" fill="#C2410C"># sys.boot_completed 这个轮询不能省：模拟器进程启动不等于系统可用。</text>
+
+  <text x="48" y="646" font-size="22" font-weight="700" fill="#2563EB">设备矩阵与用例筛选</text>
+  <text x="64" y="682" font-size="16" font-weight="700" fill="#475569">层级</text>
+  <text x="180" y="682" font-size="16" font-weight="700" fill="#475569">设备范围</text>
+  <text x="520" y="682" font-size="16" font-weight="700" fill="#475569">用例范围</text>
+  <text x="780" y="682" font-size="16" font-weight="700" fill="#475569">触发时机</text>
+  <rect x="48" y="694" width="1024" height="60" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="730" font-size="16" font-weight="700" fill="#059669">冒烟</text>
+  <text x="180" y="730" font-size="16" fill="#0F172A">一台主流机型 + 一台低端机</text>
+  <text x="520" y="730" font-size="16" fill="#0F172A">登录、核心下单、支付</text>
+  <text x="780" y="730" font-size="16" fill="#0F172A">每次提测</text>
+  <rect x="48" y="754" width="1024" height="60" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="790" font-size="16" font-weight="700" fill="#2563EB">回归</text>
+  <text x="180" y="790" font-size="16" fill="#0F172A">三种屏幕尺寸 + 两种系统版本</text>
+  <text x="520" y="790" font-size="16" fill="#0F172A">全部 P1 用例</text>
+  <text x="780" y="790" font-size="16" fill="#0F172A">每周或发布前</text>
+  <rect x="48" y="814" width="1024" height="60" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="850" font-size="16" font-weight="700" fill="#EA580C">兼容</text>
+  <text x="180" y="850" font-size="16" fill="#0F172A">厂商 ROM 抽样（含深度定制）</text>
+  <text x="520" y="850" font-size="16" fill="#0F172A">关键路径 + 已知差异点</text>
+  <text x="780" y="850" font-size="16" fill="#0F172A">大版本发布前</text>
+
+  <rect x="48" y="890" width="1024" height="112" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="72" y="920" font-size="16" fill="#C2410C">用例筛选：给每条用例打上「设备敏感」标签——涉及相机、定位、推送、生物识别的用例</text>
+  <text x="72" y="946" font-size="16" fill="#C2410C">必须在真机上跑，模拟器上的结果不可信；纯 UI 流程的用例用模拟器即可。</text>
+  <text x="72" y="976" font-size="16" fill="#475569">低端机这一层不能省：很多问题只在内存紧张、CPU 较慢的设备上暴露。</text>
+</svg>

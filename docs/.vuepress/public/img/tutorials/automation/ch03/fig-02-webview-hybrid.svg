@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 2 WebView 与混合应用：顶部为上下文切换代码，print(driver.contexts) 查看上下文，切到 WEBVIEW_com.example.shop 后用 CSS 定位 button.submit，再切回 NATIVE_APP；中间是三个前提缺一不可：App 打开 WebView 调试开关 setWebContentsDebuggingEnabled(true)、测试机装匹配的 Chromedriver、capability 配置 chromeOptions，contexts 只有一项时 99% 是调试开关没开；底部是混合应用的坑：直接 switch_to.context 可能抛 NoSuchContextException，稳妥做法是轮询 driver.contexts 直到目标上下文出现再切换。">
+  <title>图 2 WebView 与混合应用</title>
+  <desc>依据原文「WebView 与混合应用」绘制：上下文切换代码、三个前提卡片、contexts 只有一项的排查提示，以及轮询上下文再切换的稳妥做法。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">WebView 与混合应用</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原生壳里嵌 H5 页面时，元素不在原生层级树中，必须切换到 WebView 上下文才能用 CSS/XPath 定位</text>
+
+  <text x="48" y="136" font-size="22" font-weight="700" fill="#2563EB">上下文切换（原文示例）</text>
+  <rect x="48" y="152" width="1024" height="204" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="186" font-size="16" class="mono" fill="#0F172A">print(driver.contexts)   # ['NATIVE_APP', 'WEBVIEW_com.example.shop']</text>
+  <text x="72" y="216" font-size="16" class="mono" fill="#0F172A">driver.switch_to.context("WEBVIEW_com.example.shop")</text>
+  <text x="72" y="246" font-size="16" class="mono" fill="#0F172A">driver.find_element("css selector", "button.submit").click()</text>
+  <text x="72" y="276" font-size="16" class="mono" fill="#0F172A">driver.switch_to.context("NATIVE_APP")</text>
+  <text x="72" y="306" font-size="16" fill="#059669"># 切回原生继续操作</text>
+
+  <text x="48" y="400" font-size="22" font-weight="700" fill="#2563EB">三个前提缺一不可</text>
+
+  <rect x="48" y="416" width="328" height="152" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="72" y="452" font-size="22" font-weight="700" fill="#2563EB">① 调试开关</text>
+  <text x="72" y="486" font-size="16" fill="#0F172A">App 打开 WebView</text>
+  <text x="72" y="512" font-size="16" fill="#0F172A">调试开关</text>
+  <text x="72" y="538" font-size="16" fill="#475569">切换的前提</text>
+
+  <rect x="396" y="416" width="328" height="152" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="420" y="452" font-size="22" font-weight="700" fill="#059669">② 匹配的 Chromedriver</text>
+  <text x="420" y="486" font-size="16" fill="#0F172A">测试机上装了与 WebView</text>
+  <text x="420" y="512" font-size="16" fill="#0F172A">版本匹配的 Chromedriver</text>
+  <text x="420" y="538" font-size="16" fill="#475569">三个前提缺一不可</text>
+
+  <rect x="744" y="416" width="328" height="152" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="768" y="452" font-size="22" font-weight="700" fill="#EA580C">③ chromeOptions</text>
+  <text x="768" y="486" font-size="16" fill="#0F172A">capability 里配置了</text>
+  <text x="768" y="512" font-size="16" fill="#0F172A">chromeOptions</text>
+  <text x="768" y="538" font-size="16" fill="#C2410C">缺一不可</text>
+
+  <rect x="48" y="584" width="1024" height="84" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="72" y="614" font-size="16" fill="#C2410C">如果 contexts 只有一项，99% 是调试开关没开；切换的前提是 App 开启了 WebView 调试</text>
+  <text x="72" y="642" font-size="16" fill="#C2410C">（setWebContentsDebuggingEnabled(true)），并装好匹配的 Chromedriver、配置 chromeOptions。</text>
+
+  <text x="48" y="712" font-size="22" font-weight="700" fill="#2563EB">混合应用的坑：轮询上下文再切换</text>
+  <rect x="48" y="728" width="1024" height="136" rx="12" fill="#F8FAFC" stroke="#059669" stroke-width="1.5"/>
+  <text x="72" y="762" font-size="16" fill="#0F172A">H5 与原生之间的跳转需要等待上下文切换完成，直接 switch_to.context</text>
+  <text x="72" y="788" font-size="16" fill="#0F172A">可能抛 NoSuchContextException。</text>
+  <text x="72" y="820" font-size="16" fill="#059669">稳妥做法：轮询 driver.contexts 直到目标上下文出现，再切换。</text>
+  <text x="72" y="846" font-size="16" fill="#475569">如果 contexts 只有一项，99% 是调试开关没开。</text>
+</svg>
