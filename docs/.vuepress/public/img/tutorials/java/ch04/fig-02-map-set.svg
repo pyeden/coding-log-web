@@ -5,7 +5,7 @@
   <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
   <rect width="1120" height="900" fill="#FFFFFF"/>
 <text x="48" y="56" font-size="26" font-weight="700" fill="#0F172A">Map / Set 实现与行为要点：HashMap 结构与 fail-fast</text>
-<text x="48" y="92" font-size="16" fill="#475569">原文：HashMap 内部是数组 + 链表 + 红黑树；HashSet / HashMap 查找、插入均摊 O(1)，代价是无序且依赖 hashCode 质量。</text>
+<text x="48" y="92" font-size="16" fill="#475569">原文：HashMap 内部是数组 + 链表 + 红黑树；HashSet / HashMap 均摊 O(1)，无序且依赖 hashCode 质量。</text>
 <rect x="882" y="74" width="12" height="12" rx="2" fill="#2563EB"/><text x="900" y="86" font-size="16" fill="#475569">结构</text>
 <rect x="962" y="74" width="12" height="12" rx="2" fill="#059669"/><text x="980" y="86" font-size="16" fill="#475569">性能</text>
 <rect x="1042" y="74" width="12" height="12" rx="2" fill="#EA580C"/><text x="1060" y="86" font-size="16" fill="#475569">风险</text>
