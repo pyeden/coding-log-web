@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 1 模拟器与真机及环境与签名：模拟器与真机在启动速度、并行能力、签名要求、硬件能力、性能表现和适用场景 6 个维度的对照；日常回归全部跑模拟器，每周或发布前在真机跑核心路径；原文的 simctl 与 xcodebuild test 命令；WDA 首次构建命令；签名三件事 Team ID（xcodeOrgId）、签名身份（xcodeSigningId，通常是 iPhone Developer）与 WDA 的 Bundle ID（updatedWDABundleId）三者任一不匹配，WDA 就装不上。">
+  <title>图 1 模拟器与真机、环境与签名</title>
+  <desc>依据原文「模拟器与真机」「环境与签名」绘制：上半部分为 6 维对照表与务实分工提醒，中部为模拟器测试与 WDA 首次构建命令，底部为签名三件事。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1340" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">模拟器与真机、环境与签名</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">日常回归全部跑模拟器，每周或发布前在真机跑核心路径；签名三件事必须对齐</text>
+  <text x="48" y="136" font-size="22" font-weight="700" fill="#2563EB">模拟器与真机（原文 6 个维度）</text>
+  <text x="64" y="172" font-size="16" font-weight="700" fill="#475569">维度</text>
+  <text x="250" y="172" font-size="16" font-weight="700" fill="#475569">模拟器</text>
+  <text x="650" y="172" font-size="16" font-weight="700" fill="#475569">真机</text>
+  <rect x="48" y="184" width="1024" height="40" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="210" font-size="16" font-weight="400" fill="#0F172A">启动速度</text>
+  <text x="250" y="210" font-size="16" font-weight="400" fill="#2563EB">快（秒级）</text>
+  <text x="650" y="210" font-size="16" font-weight="400" fill="#059669">慢（安装 + 签名）</text>
+  <rect x="48" y="224" width="1024" height="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="250" font-size="16" font-weight="400" fill="#0F172A">并行能力</text>
+  <text x="250" y="250" font-size="16" font-weight="400" fill="#2563EB">强（可同时开多个）</text>
+  <text x="650" y="250" font-size="16" font-weight="400" fill="#059669">受设备数量限制</text>
+  <rect x="48" y="264" width="1024" height="40" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="290" font-size="16" font-weight="400" fill="#0F172A">签名要求</text>
+  <text x="250" y="290" font-size="16" font-weight="400" fill="#2563EB">无</text>
+  <text x="650" y="290" font-size="16" font-weight="400" fill="#059669">必须有开发者证书与描述文件</text>
+  <rect x="48" y="304" width="1024" height="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="330" font-size="16" font-weight="400" fill="#0F172A">硬件能力</text>
+  <text x="250" y="330" font-size="16" font-weight="400" fill="#2563EB">无相机、蓝牙、蜂窝</text>
+  <text x="650" y="330" font-size="16" font-weight="400" fill="#059669">完整</text>
+  <rect x="48" y="344" width="1024" height="40" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="370" font-size="16" font-weight="400" fill="#0F172A">性能表现</text>
+  <text x="250" y="370" font-size="16" font-weight="400" fill="#2563EB">与真机差异大</text>
+  <text x="650" y="370" font-size="16" font-weight="400" fill="#059669">真实</text>
+  <rect x="48" y="384" width="1024" height="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="410" font-size="16" font-weight="400" fill="#0F172A">适用</text>
+  <text x="250" y="410" font-size="16" font-weight="400" fill="#2563EB">日常回归、CI 主干</text>
+  <text x="650" y="410" font-size="16" font-weight="400" fill="#059669">发布前验证、硬件相关功能</text>
+  <rect x="48" y="444" width="1024" height="76" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="64" y="472" font-size="16" font-weight="400" fill="#C2410C">务实的分工：日常回归全部跑模拟器，把反馈速度做上来；每周或发布前在真机上跑一遍核心路径。</text>
+  <text x="64" y="498" font-size="16" font-weight="400" fill="#C2410C">不要试图用模拟器验证「耗电」「流畅度」「推送到达」这类只有真机才成立的东西。</text>
+  <text x="48" y="568" font-size="22" font-weight="700" fill="#2563EB">环境与签名（原文命令与签名三件事）</text>
+  <rect x="48" y="584" width="1024" height="300" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+  <text x="64" y="612" font-size="16" font-weight="400" fill="#475569" class="mono"># 1. 查看可用模拟器</text>
+  <text x="64" y="637" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcrun simctl list devices available</text>
+  <text x="64" y="662" font-size="16" font-weight="400" fill="#475569" class="mono"># 2. 启动指定模拟器</text>
+  <text x="64" y="687" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcrun simctl boot "iPhone 15"</text>
+  <text x="64" y="712" font-size="16" font-weight="400" fill="#475569" class="mono"># 3. 直接跑 XCUITest（最简路径，无需 Appium）</text>
+  <text x="64" y="737" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcodebuild test \</text>
+  <text x="64" y="762" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -project Shop.xcodeproj \</text>
+  <text x="64" y="787" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -scheme ShopUITests \</text>
+  <text x="64" y="812" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -destination 'platform=iOS Simulator,name=iPhone 15,OS=17.5' \</text>
+  <text x="64" y="837" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -resultBundlePath results.xcresult</text>
+  <text x="48" y="920" font-size="16" font-weight="700" fill="#475569">真机 + Appium 的 WDA 首次构建：</text>
+  <rect x="48" y="936" width="1024" height="184" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+  <text x="64" y="964" font-size="16" font-weight="400" fill="#475569" class="mono"># WDA 工程随 Appium 的 XCUITest driver 一起提供，先找到它的路径</text>
+  <text x="64" y="989" font-size="16" font-weight="400" fill="#0F172A" class="mono">appium driver install xcuitest</text>
+  <text x="64" y="1014" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcodebuild -project WebDriverAgent.xcodeproj \</text>
+  <text x="64" y="1039" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -scheme WebDriverAgentRunner \</text>
+  <text x="64" y="1064" font-size="16" font-weight="400" fill="#0F172A" class="mono">  -destination 'platform=iOS,name=我的 iPhone' \</text>
+  <text x="64" y="1089" font-size="16" font-weight="400" fill="#0F172A" class="mono">  test</text>
+  <text x="48" y="1156" font-size="22" font-weight="700" fill="#2563EB">签名三件事必须对齐</text>
+  <rect x="48" y="1172" width="330" height="100" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="64" y="1200" font-size="16" font-weight="700" fill="#2563EB">Team ID</text>
+  <text x="64" y="1228" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcodeOrgId</text>
+  <text x="64" y="1252" font-size="16" font-weight="400" fill="#475569">真机签名必需</text>
+  <rect x="395" y="1172" width="330" height="100" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="411" y="1200" font-size="16" font-weight="700" fill="#2563EB">签名身份</text>
+  <text x="411" y="1228" font-size="16" font-weight="400" fill="#0F172A" class="mono">xcodeSigningId</text>
+  <text x="411" y="1252" font-size="16" font-weight="400" fill="#475569">通常是 iPhone Developer</text>
+  <rect x="742" y="1172" width="330" height="100" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="758" y="1200" font-size="16" font-weight="700" fill="#2563EB">WDA 的 Bundle ID</text>
+  <text x="758" y="1228" font-size="16" font-weight="400" fill="#0F172A" class="mono">updatedWDABundleId</text>
+  <text x="758" y="1252" font-size="16" font-weight="400" fill="#475569">需与描述文件匹配</text>
+  <text x="48" y="1304" font-size="16" font-weight="700" fill="#C2410C">三者任一不匹配，WDA 就装不上。</text>
+</svg>
