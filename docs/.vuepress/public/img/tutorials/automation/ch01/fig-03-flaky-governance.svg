@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1180" width="1120" height="1180" role="img" aria-label="图 3 失败分析与 flaky 治理：用例变红时先分类再动手，否则很容易陷入重跑一次就绿了的自我欺骗。四类原因对应四种处理方式：每次都红、报错稳定是产品缺陷或断言写错，提缺陷或修断言；偶发红、trace 里元素未出现是等待不足或接口慢，换成等待业务信号，不用固定延时；偶发红、点击落空或点错元素是动画、遮挡、多匹配，禁用动画、加 scroll_into_view_if_needed、收紧定位器；只在 CI 红、本地绿是环境差异、并发争抢、资源不足，对齐环境变量、隔离数据、提高超时上限。flaky 治理靠统计而不是感觉：给每条用例记录最近若干次的通过率，低于阈值的自动打上标记并隔离到一个单独的观察集，不阻塞主流水线，但每周必须有人处理：要么修好，要么删掉。失败信息要自解释：例如订单状态应为已创建，实际为待支付，比一句 assert failed 省下十分钟排查。工程化底座：等待只用自动等待、显式等待状态、业务信号三种手段，禁止 time.sleep 与 page.wait_for_timeout 作为常规手段；固定视口与设备、固定时区与语言、禁用动画、数据自造自清；登录态用 storageState，业务数据用 API 造，globalSetup 写入 auth.json；报告与 trace、并行与分片。">
+  <title>图 3 失败分析与 flaky 治理</title>
+  <desc>依据原文「失败分析与 flaky 治理」与「工程化」绘制四类失败现象的原因与处理方式、flaky 治理的四步统计流程，以及等待、环境与数据、登录态与造数、报告与并行分片四张工程化底座卡片。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1180" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">失败分析与 flaky 治理：先分类，再动手</text>
+  <text x="48" y="92" font-size="16" fill="#475569">用例变红时先分类再动手，否则很容易陷入「重跑一次就绿了」的自我欺骗</text>
+
+  <text x="48" y="134" font-size="22" font-weight="700" fill="#2563EB">四类原因对应四种处理方式</text>
+
+  <text x="64" y="164" font-size="16" font-weight="700" fill="#475569">现象</text>
+  <text x="350" y="164" font-size="16" font-weight="700" fill="#475569">常见原因</text>
+  <text x="596" y="164" font-size="16" font-weight="700" fill="#475569">处理方式</text>
+
+  <rect x="48" y="176" width="1024" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="64" y="220" font-size="16" fill="#0F172A">每次都红，报错稳定</text>
+  <text x="350" y="220" font-size="16" fill="#0F172A">产品缺陷或断言写错</text>
+  <text x="596" y="220" font-size="16" fill="#0F172A">提缺陷或修断言，最省事的一类</text>
+
+  <rect x="48" y="260" width="1024" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="64" y="304" font-size="16" fill="#0F172A">偶发红，trace 里元素未出现</text>
+  <text x="350" y="304" font-size="16" fill="#0F172A">等待不足或接口慢</text>
+  <text x="596" y="304" font-size="16" fill="#0F172A">换成等待业务信号，不用固定延时</text>
+
+  <rect x="48" y="344" width="1024" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="64" y="370" font-size="16" fill="#0F172A">偶发红，点击落空或点错元素</text>
+  <text x="64" y="396" font-size="16" fill="#475569">（动画、遮挡、多匹配）</text>
+  <text x="350" y="388" font-size="16" fill="#0F172A">动画、遮挡、多匹配</text>
+  <text x="596" y="374" font-size="16" fill="#0F172A">禁用动画、加</text>
+  <text x="596" y="400" font-size="16" fill="#0F172A">scroll_into_view_if_needed、收紧定位器</text>
+
+  <rect x="48" y="428" width="1024" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="64" y="472" font-size="16" fill="#0F172A">只在 CI 红，本地绿</text>
+  <text x="350" y="472" font-size="16" fill="#0F172A">环境差异、并发争抢、资源不足</text>
+  <text x="596" y="472" font-size="16" fill="#0F172A">对齐环境变量、隔离数据、提高超时上限</text>
+
+  <text x="48" y="548" font-size="22" font-weight="700" fill="#2563EB">flaky 治理：靠统计，而不是感觉</text>
+
+  <rect x="48" y="566" width="238" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="600" font-size="18" font-weight="700" fill="#2563EB">1. 记录通过率</text>
+  <text x="64" y="630" font-size="16" fill="#0F172A">给每条用例记录最近</text>
+  <text x="64" y="656" font-size="16" fill="#0F172A">若干次的通过率</text>
+
+  <line x1="290" y1="626" x2="306" y2="626" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="310" y="566" width="238" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="326" y="600" font-size="18" font-weight="700" fill="#2563EB">2. 低于阈值</text>
+  <text x="326" y="630" font-size="16" fill="#0F172A">自动打上标记</text>
+
+  <line x1="552" y1="626" x2="568" y2="626" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="572" y="566" width="238" height="120" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="588" y="600" font-size="18" font-weight="700" fill="#C2410C">3. 隔离到观察集</text>
+  <text x="588" y="630" font-size="16" fill="#0F172A">不阻塞主流水线</text>
+
+  <line x1="814" y1="626" x2="830" y2="626" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="834" y="566" width="238" height="120" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="850" y="600" font-size="18" font-weight="700" fill="#059669">4. 每周处理</text>
+  <text x="850" y="630" font-size="16" fill="#0F172A">要么修好，要么删掉</text>
+
+  <text x="48" y="720" font-size="16" fill="#C2410C">放任不管的代价是团队逐渐无视红色告警，那时自动化就只剩下心理安慰的作用。</text>
+  <text x="48" y="750" font-size="16" fill="#0F172A">失败信息要自解释：例如「订单状态应为已创建，实际为待支付」，比一句 assert failed 省下十分钟排查。</text>
+  <text x="48" y="778" font-size="16" fill="#0F172A">Playwright 的 expect 失败信息已经包含期望值与实际值，自定义断言时也请保持这个习惯。</text>
+
+  <text x="48" y="826" font-size="22" font-weight="700" fill="#2563EB">工程化底座：把不确定性挡在用例之外</text>
+
+  <rect x="48" y="844" width="244" height="300" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="878" font-size="18" font-weight="700" fill="#2563EB">等待：只用三种手段</text>
+  <text x="64" y="908" font-size="16" fill="#0F172A">自动等待</text>
+  <text x="64" y="934" font-size="16" fill="#0F172A">显式等待状态</text>
+  <text x="64" y="960" font-size="16" class="mono" fill="#0F172A">wait_for_load_state</text>
+  <text x="64" y="986" font-size="16" fill="#0F172A">业务信号</text>
+  <text x="64" y="1012" font-size="16" class="mono" fill="#0F172A">wait_for_response</text>
+  <text x="64" y="1038" font-size="16" fill="#0F172A">禁止 time.sleep 与</text>
+  <text x="64" y="1064" font-size="16" class="mono" fill="#0F172A">page.wait_for_timeout</text>
+  <text x="64" y="1090" font-size="16" fill="#0F172A">作为常规手段。</text>
+
+  <rect x="308" y="844" width="244" height="300" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="324" y="878" font-size="18" font-weight="700" fill="#2563EB">环境：固定与禁用</text>
+  <text x="324" y="908" font-size="16" fill="#0F172A">固定视口与设备</text>
+  <text x="324" y="934" font-size="16" fill="#0F172A">固定时区与语言</text>
+  <text x="324" y="960" font-size="16" class="mono" fill="#0F172A">timezone_id / locale</text>
+  <text x="324" y="986" font-size="16" fill="#0F172A">禁用动画</text>
+  <text x="324" y="1012" font-size="16" fill="#0F172A">animation 与 transition</text>
+  <text x="324" y="1038" font-size="16" fill="#0F172A">或加 URL 参数</text>
+  <text x="324" y="1064" font-size="16" fill="#0F172A">数据自造自清</text>
+
+  <rect x="568" y="844" width="244" height="300" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="584" y="878" font-size="18" font-weight="700" fill="#2563EB">数据与登录态</text>
+  <text x="584" y="908" font-size="16" fill="#0F172A">登录态用 storageState</text>
+  <text x="584" y="934" font-size="16" fill="#0F172A">业务数据用 API 造</text>
+  <text x="584" y="960" font-size="16" class="mono" fill="#0F172A">globalSetup</text>
+  <text x="584" y="986" font-size="16" fill="#0F172A">调登录接口写 auth.json</text>
+  <text x="584" y="1012" font-size="16" fill="#0F172A">用接口造数据，而不</text>
+  <text x="584" y="1038" font-size="16" fill="#0F172A">是点界面造数据</text>
+  <text x="584" y="1064" font-size="16" fill="#0F172A">用最快的通道准备</text>
+  <text x="584" y="1090" font-size="16" fill="#0F172A">前提，用最真实的</text>
+  <text x="584" y="1116" font-size="16" fill="#0F172A">通道验证结论</text>
+
+  <rect x="828" y="844" width="244" height="300" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="844" y="878" font-size="18" font-weight="700" fill="#2563EB">报告、并行与交互</text>
+  <text x="844" y="908" font-size="16" class="mono" fill="#0F172A">--trace</text>
+  <text x="844" y="934" font-size="16" class="mono" fill="#0F172A">retain-on-failure</text>
+  <text x="844" y="960" font-size="16" class="mono" fill="#0F172A">playwright-report/</text>
+  <text x="844" y="986" font-size="16" fill="#0F172A">作为 artifact 上传</text>
+  <text x="844" y="1012" font-size="16" fill="#0F172A">并行 --workers=4</text>
+  <text x="844" y="1038" font-size="16" fill="#0F172A">分片 --shard=1/4</text>
+  <text x="844" y="1064" font-size="16" fill="#0F172A">前提：用例互相独立</text>
+  <text x="844" y="1090" font-size="16" fill="#0F172A">上传 set_input_files</text>
+  <text x="844" y="1116" font-size="16" fill="#0F172A">下载 expect_download()</text>
+</svg>

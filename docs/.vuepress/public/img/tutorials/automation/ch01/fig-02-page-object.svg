@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 2 页面对象结构：把元素在哪、怎么点收进页面对象，用例只表达业务动作。一个页面对象至少承担三件事：暴露业务方法（login_as、create_order）、封装定位器（外部拿不到选择器字符串）、收敛等待（等什么状态算页面就绪由页面对象决定）。最小示例 OrderPage：初始化定位器封装 new_order 与 status，open() 打开 /orders 并等待就绪，create(name, qty) 完成操作并断言 to_have_text(已创建)；用例只剩两行 OrderPage(page).open().create(测试商品, 2)。判断标准：前端改版时，你需要改的文件应该只有一个；如果一次改版要动五个测试文件，说明选择器泄漏到用例里了。反面：不要写成页面上每个元素一个属性的机械映射，只暴露用例真正用到的动作与状态，其余留白。">
+  <title>图 2 页面对象结构</title>
+  <desc>依据原文「页面对象：让用例读起来像业务」绘制页面对象的三项职责、OrderPage 最小示例与两行用例，以及「前端改版时只需改一个文件」的判断标准和机械映射的反面提醒。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">页面对象：让用例读起来像业务</text>
+  <text x="48" y="92" font-size="16" fill="#475569">把「元素在哪、怎么点」收进页面对象，用例只表达业务动作</text>
+
+  <text x="48" y="134" font-size="22" font-weight="700" fill="#2563EB">一个页面对象至少承担三件事</text>
+
+  <rect x="48" y="150" width="326" height="112" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="68" y="184" font-size="20" font-weight="700" fill="#2563EB">暴露业务方法</text>
+  <text x="68" y="214" font-size="16" class="mono" fill="#0F172A">login_as、create_order</text>
+  <text x="68" y="242" font-size="16" fill="#0F172A">用例只表达业务动作</text>
+
+  <rect x="397" y="150" width="326" height="112" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="417" y="184" font-size="20" font-weight="700" fill="#2563EB">封装定位器</text>
+  <text x="417" y="214" font-size="16" fill="#0F172A">外部拿不到选择器字符串</text>
+  <text x="417" y="242" font-size="16" fill="#0F172A">选择器不泄漏到用例里</text>
+
+  <rect x="746" y="150" width="326" height="112" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="766" y="184" font-size="20" font-weight="700" fill="#2563EB">收敛等待</text>
+  <text x="766" y="214" font-size="16" fill="#0F172A">等什么状态算「页面就绪」</text>
+  <text x="766" y="242" font-size="16" fill="#0F172A">由页面对象决定</text>
+
+  <text x="48" y="298" font-size="22" font-weight="700" fill="#2563EB">最小示例：OrderPage 与两行用例</text>
+
+  <rect x="48" y="314" width="512" height="352" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="348" font-size="20" font-weight="700" fill="#2563EB">class OrderPage（最小示例）</text>
+  <text x="72" y="384" font-size="18" font-weight="700" fill="#2563EB">① 初始化定位器（封装定位器）</text>
+  <text x="72" y="410" font-size="16" class="mono" fill="#0F172A">self.new_order = page.get_by_test_id("new-order")</text>
+  <text x="72" y="436" font-size="16" class="mono" fill="#0F172A">self.status = page.get_by_test_id("order-status")</text>
+  <text x="72" y="472" font-size="18" font-weight="700" fill="#2563EB">② open()：打开并等待就绪（收敛等待）</text>
+  <text x="72" y="498" font-size="16" class="mono" fill="#0F172A">self.page.goto("/orders")</text>
+  <text x="72" y="524" font-size="16" class="mono" fill="#0F172A">expect(self.new_order).to_be_enabled()</text>
+  <text x="72" y="550" font-size="16" class="mono" fill="#0F172A">return self</text>
+  <text x="72" y="586" font-size="18" font-weight="700" fill="#2563EB">③ create(name, qty)：操作 + 可重试断言</text>
+  <text x="72" y="612" font-size="16" fill="#0F172A">new_order.click() → 填「商品名称」「数量」→ 点「提交」</text>
+  <text x="72" y="638" font-size="16" class="mono" fill="#0F172A">expect(self.status).to_have_text("已创建")</text>
+
+  <line x1="564" y1="490" x2="579" y2="490" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="584" y="314" width="488" height="352" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="608" y="348" font-size="20" font-weight="700" fill="#059669">用例只剩两行</text>
+  <text x="608" y="374" font-size="16" fill="#475569">用例只表达业务动作</text>
+  <rect x="600" y="390" width="456" height="108" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="612" y="424" font-size="16" class="mono" fill="#0F172A">def test_create_order(page):</text>
+  <text x="636" y="454" font-size="16" class="mono" fill="#0F172A">OrderPage(page).open().create("测试商品", 2)</text>
+  <text x="608" y="528" font-size="16" fill="#0F172A">页面对象封装定位器、收敛等待，</text>
+  <text x="608" y="554" font-size="16" fill="#0F172A">用例只表达业务动作。</text>
+
+  <rect x="48" y="690" width="512" height="142" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="724" font-size="20" font-weight="700" fill="#059669">判断页面对象写得好不好</text>
+  <text x="72" y="756" font-size="16" fill="#0F172A">前端改版时，你需要改的文件应该只有一个。</text>
+  <text x="72" y="782" font-size="16" fill="#0F172A">如果一次改版要动五个测试文件，说明选择器</text>
+  <text x="72" y="808" font-size="16" fill="#0F172A">泄漏到用例里了。</text>
+
+  <rect x="584" y="690" width="488" height="142" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="608" y="724" font-size="20" font-weight="700" fill="#C2410C">反面：不要写成机械映射</text>
+  <text x="608" y="756" font-size="16" fill="#0F172A">不要把它写成「页面上每个元素一个属性」的</text>
+  <text x="608" y="782" font-size="16" fill="#0F172A">机械映射，那只是把定位器搬了个家。只暴露</text>
+  <text x="608" y="808" font-size="16" fill="#0F172A">用例真正用到的动作与状态，其余留白。</text>
+</svg>

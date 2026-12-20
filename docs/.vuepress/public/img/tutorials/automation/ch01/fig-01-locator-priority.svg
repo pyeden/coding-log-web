@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 1 定位器优先级：定位器的稳定性直接决定用例寿命，按顺序选越靠前越抗改版。第 1 档无障碍角色 + 名称 get_by_role(button, name=提交)，与真实用户和读屏软件一致，改样式不影响；第 2 档表单标签 get_by_label(用户名)，依赖 label 与输入框的关联，语义强；第 3 档专供测试的 id get_by_test_id(order-submit)，需要研发配合加 data-testid，最稳定；第 4 档占位符/文本 get_by_placeholder(请输入手机号)，文案改动会失效，可接受；第 5 档 CSS 选择器 locator(.order-list > li:nth-child(2))，结构一变就碎；第 6 档 XPath locator(//div[@class=x]/span)，最后手段，可读性与稳定性都差。实践建议：把 1–3 作为默认选项；遇到确实没有语义锚点的元素（图表、画布、第三方组件），先推动研发补 data-testid，再考虑 CSS。禁忌：永远不要用 nth-child 这类位置选择器做主定位，列表一排序就全错。">
+  <title>图 1 定位器优先级</title>
+  <desc>依据原文「定位器优先级」绘制 6 档优先级、定位方式、Playwright 写法、说明与使用建议；1–3 为默认选项，4 可接受，5 慎用，6 最后手段；底部给出实践建议与禁忌。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">定位器优先级：越靠前越抗改版</text>
+  <text x="48" y="92" font-size="16" fill="#475569">定位器的稳定性直接决定用例寿命，按下面的顺序选</text>
+
+  <text x="64" y="124" font-size="16" font-weight="700" fill="#475569">优先级</text>
+  <text x="128" y="124" font-size="16" font-weight="700" fill="#475569">定位方式</text>
+  <text x="348" y="124" font-size="16" font-weight="700" fill="#475569">Playwright 写法</text>
+  <text x="756" y="124" font-size="16" font-weight="700" fill="#475569">说明</text>
+
+  <rect x="48" y="136" width="1024" height="86" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="86" cy="179" r="20" fill="#059669"/>
+  <text x="86" y="185" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="128" y="170" font-size="18" font-weight="700" fill="#0F172A">无障碍角色 + 名称</text>
+  <text x="128" y="200" font-size="16" fill="#059669">默认选项</text>
+  <text x="348" y="186" font-size="16" class="mono" fill="#0F172A">get_by_role("button", name="提交")</text>
+  <text x="756" y="172" font-size="16" fill="#0F172A">与真实用户和读屏软件一致，</text>
+  <text x="756" y="196" font-size="16" fill="#0F172A">改样式不影响</text>
+
+  <rect x="48" y="232" width="1024" height="86" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="86" cy="275" r="20" fill="#059669"/>
+  <text x="86" y="281" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="128" y="266" font-size="18" font-weight="700" fill="#0F172A">表单标签</text>
+  <text x="128" y="296" font-size="16" fill="#059669">默认选项</text>
+  <text x="348" y="282" font-size="16" class="mono" fill="#0F172A">get_by_label("用户名")</text>
+  <text x="756" y="268" font-size="16" fill="#0F172A">依赖 label 与输入框的关联，</text>
+  <text x="756" y="292" font-size="16" fill="#0F172A">语义强</text>
+
+  <rect x="48" y="328" width="1024" height="86" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="86" cy="371" r="20" fill="#059669"/>
+  <text x="86" y="377" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="128" y="362" font-size="18" font-weight="700" fill="#0F172A">专供测试的 id</text>
+  <text x="128" y="392" font-size="16" fill="#059669">默认选项</text>
+  <text x="348" y="378" font-size="16" class="mono" fill="#0F172A">get_by_test_id("order-submit")</text>
+  <text x="756" y="364" font-size="16" fill="#0F172A">需要研发配合加 data-testid，</text>
+  <text x="756" y="388" font-size="16" fill="#0F172A">最稳定</text>
+
+  <rect x="48" y="424" width="1024" height="86" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="86" cy="467" r="20" fill="#2563EB"/>
+  <text x="86" y="473" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="128" y="458" font-size="18" font-weight="700" fill="#0F172A">占位符/文本</text>
+  <text x="128" y="488" font-size="16" fill="#2563EB">可接受</text>
+  <text x="348" y="474" font-size="16" class="mono" fill="#0F172A">get_by_placeholder("请输入手机号")</text>
+  <text x="756" y="474" font-size="16" fill="#0F172A">文案改动会失效，可接受</text>
+
+  <rect x="48" y="520" width="1024" height="86" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <circle cx="86" cy="563" r="20" fill="#EA580C"/>
+  <text x="86" y="569" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="128" y="554" font-size="18" font-weight="700" fill="#0F172A">CSS 选择器</text>
+  <text x="128" y="584" font-size="16" fill="#C2410C">慎用</text>
+  <text x="348" y="570" font-size="16" class="mono" fill="#0F172A">locator(".order-list &gt; li:nth-child(2)")</text>
+  <text x="756" y="570" font-size="16" fill="#0F172A">结构一变就碎</text>
+
+  <rect x="48" y="616" width="1024" height="86" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <circle cx="86" cy="659" r="20" fill="#EA580C"/>
+  <text x="86" y="665" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="128" y="650" font-size="18" font-weight="700" fill="#0F172A">XPath</text>
+  <text x="128" y="680" font-size="16" fill="#C2410C">最后手段</text>
+  <text x="348" y="666" font-size="16" class="mono" fill="#0F172A">locator("//div[@class='x']/span")</text>
+  <text x="756" y="666" font-size="16" fill="#0F172A">最后手段，可读性与稳定性都差</text>
+
+  <rect x="48" y="724" width="592" height="132" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="758" font-size="20" font-weight="700" fill="#2563EB">实践建议</text>
+  <text x="72" y="790" font-size="16" fill="#0F172A">把 1–3 作为默认选项；遇到确实没有语义锚点的元素</text>
+  <text x="72" y="814" font-size="16" fill="#0F172A">（图表、画布、第三方组件），先推动研发补 data-testid，</text>
+  <text x="72" y="838" font-size="16" fill="#0F172A">再考虑 CSS。</text>
+
+  <rect x="660" y="724" width="412" height="132" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="684" y="758" font-size="20" font-weight="700" fill="#C2410C">禁忌</text>
+  <text x="684" y="790" font-size="16" fill="#0F172A">永远不要用 nth-child 这类位置</text>
+  <text x="684" y="814" font-size="16" fill="#0F172A">选择器做主定位，列表一排序就全错。</text>
+</svg>
