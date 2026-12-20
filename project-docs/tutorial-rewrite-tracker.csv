@@ -115,7 +115,7 @@
 114,P2,编程/09.自动化学习笔记,docs/09.编程/09.自动化学习笔记/01.Web自动化教程.md,/note/automation/web/,Web自动化教程,0,3888,已上线,pm,446a95c,2026-12-20-tutorial-automation-ch01-446a95c,2026-12-20,3新图(定位器优先级/页面对象/flaky治理)+教程骨架; 原文10节逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/automation/api/ 200
 115,P2,编程/09.自动化学习笔记,docs/09.编程/09.自动化学习笔记/02.API自动化教程.md,/note/automation/api/,API自动化教程,0,3761,已上线,pm,ab5d4e1,2026-12-20-tutorial-automation-ch02-ab5d4e1,2026-12-20,3新图(断言基线/鉴权清理/契约CI门禁)+教程骨架; 原文16节逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/automation/android/ 200
 116,P2,编程/09.自动化学习笔记,docs/09.编程/09.自动化学习笔记/03.Android自动化教程.md,/note/automation/android/,Android自动化教程,0,3747,已上线,pm,220e71a,2026-12-20-tutorial-automation-ch03-220e71a,2026-12-20,3新图(capabilities与定位/WebView混合/真机与CI)+教程骨架; 原文15节逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/automation/ios/ 200
-117,P2,编程/09.自动化学习笔记,docs/09.编程/09.自动化学习笔记/04.iOS自动化教程.md,/note/automation/ios/,iOS自动化教程,0,3898,待改造,,,,,
+117,P2,编程/09.自动化学习笔记,docs/09.编程/09.自动化学习笔记/04.iOS自动化教程.md,/note/automation/ios/,iOS自动化教程,0,3898,开发中,coder,,,,
 118,P3,汽车开发/01.EEA整车电子电气架构学习笔记,docs/10.汽车开发/01.EEA整车电子电气架构学习笔记/00.导读.md,/pages/7c1f4a2b9d3e6058/,导读：为什么架构师要先看约束,0,1141,待改造,,,,,
 119,P3,汽车开发/01.EEA整车电子电气架构学习笔记,docs/10.汽车开发/01.EEA整车电子电气架构学习笔记/01.架构总览与核心术语.md,/pages/3a8e5c7d1b4f9026/,架构总览与核心术语,0,1111,待改造,,,,,
 120,P3,汽车开发/01.EEA整车电子电气架构学习笔记,docs/10.汽车开发/01.EEA整车电子电气架构学习笔记/02.架构演进：从分布式到中央计算.md,/pages/9d2c6f8a4e1b7053/,架构演进：从分布式到中央计算,0,1194,待改造,,,,,
