@@ -19,14 +19,12 @@
   <text x="72" y="352" font-size="16" fill="#0F172A" class="mono">}</text>
   <text x="72" y="380" font-size="16" fill="#0F172A" class="mono">std::map&lt;std::string, int&gt; ids{{"cpp", 17}};</text>
   <text x="72" y="408" font-size="16" fill="#0F172A" class="mono">if (auto id = find_id(ids, "cpp"); id) {</text>
-  <text x="72" y="436" font-size="16" fill="#0F172A" class="mono">    std::cout &lt;&lt; *id &lt;&lt; '
-';</text>
+  <text x="72" y="436" font-size="16" fill="#0F172A" class="mono">    std::cout &lt;&lt; *id &lt;&lt; '\n';</text>
   <text x="72" y="464" font-size="16" fill="#0F172A" class="mono">}</text>
   <text x="72" y="492" font-size="16" fill="#0F172A" class="mono">auto [key, value] = *ids.begin();</text>
   <text x="72" y="520" font-size="16" fill="#C2410C" class="mono">std::filesystem::path p = "/tmp/demo.txt";</text>
   <text x="72" y="548" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; p.filename().string() &lt;&lt; ' '</text>
-  <text x="72" y="576" font-size="16" fill="#0F172A" class="mono">          &lt;&lt; p.extension().string() &lt;&lt; '
-';</text>
+  <text x="72" y="576" font-size="16" fill="#0F172A" class="mono">          &lt;&lt; p.extension().string() &lt;&lt; '\n';</text>
 
   <rect x="692" y="112" width="380" height="520" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="716" y="150" font-size="22" font-weight="700" fill="#059669">C++17 特性拆解</text>

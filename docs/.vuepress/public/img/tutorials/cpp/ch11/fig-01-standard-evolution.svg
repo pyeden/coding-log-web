@@ -86,6 +86,5 @@
   <text x="588" y="742" font-size="16" fill="#0F172A" class="mono">    factorial(3), factorial(4)};</text>
   <text x="588" y="764" font-size="16" fill="#0F172A" class="mono">static_assert(table[4] == 24,</text>
   <text x="588" y="786" font-size="16" fill="#0F172A" class="mono">              "阶乘表错误");</text>
-  <text x="588" y="808" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; table[3] &lt;&lt; '
-';</text>
+  <text x="588" y="808" font-size="16" fill="#0F172A" class="mono">std::cout &lt;&lt; table[3] &lt;&lt; '\n';</text>
 </svg>
