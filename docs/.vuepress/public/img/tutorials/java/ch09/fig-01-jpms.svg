@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="JPMS 模块与 module-info：类路径没有边界，所有 jar 平铺在一个命名空间里，缺依赖到运行时才报 NoClassDefFoundError，两个 jar 含同名包会静默覆盖；module-info.java 用 requires、exports、opens 三个声明划清边界，模块路径上的代码必须显式声明依赖，编译器在编译期发现缺失模块，未 exports 的包对其他模块不可见；模块分具名模块、自动模块与未命名模块，未命名模块可读所有模块但不能被具名模块 requires；jlink 裁剪运行时镜像，jdeps 分析依赖并给出模块化建议，--add-opens 是反射框架的临时后门；迁移路径先补 Automatic-Module-Name，再收敛内部包、只 exports 必要 API，最后拆出真正的 module-info.java，类路径与模块路径可以共存。">
+  <title>JPMS 模块与 module-info：类路径边界、三个声明、三类模块与迁移路径</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。左上框给出类路径的问题：没有边界，所有 jar 平铺在一个命名空间里，缺依赖到运行时才报 NoClassDefFoundError，两个 jar 含同名包会静默覆盖，类路径上的代码都是未命名模块。右上框给出 module-info.java 的三个声明 requires、exports、opens，模块路径上的代码必须显式声明依赖，编译器在编译期就能发现缺失模块，未 exports 的包对其他模块不可见。中部三框给出具名模块（有 module-info.class）、自动模块（普通 jar 放在模块路径上，模块名由 Automatic-Module-Name 或文件名推导）、未命名模块（类路径上的所有代码，可以读所有模块，但不能被具名模块 requires，是迁移期的过渡态）。底部左框给出 jlink 基于模块图裁剪只含所需模块的运行时镜像、jdeps 分析依赖并给出模块化建议、--add-opens 是反射框架的临时后门，以及迁移三步：先补 Automatic-Module-Name，再收敛内部包并只 exports 必要的 API，最后拆出真正的 module-info.java，类路径与模块路径可以共存。底部右框给出常见坑：模块项目里混用类路径、忘了 exports 导致 package is not visible、反射框架报 InaccessibleObjectException 需要 opens。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">JPMS 模块与 module-info：类路径边界、声明与迁移</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：classpath 没有边界；JPMS 用 requires、exports、opens 在编译期划清模块边界。</text>
+
+  <rect x="48" y="124" width="492" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">类路径的问题：没有边界</text>
+  <text x="72" y="200" font-size="16" fill="#0F172A">所有 jar 平铺在一个命名空间里</text>
+  <text x="72" y="232" font-size="16" fill="#0F172A">缺依赖到运行时才报</text>
+  <text x="72" y="258" font-size="16" fill="#C2410C" font-weight="700">NoClassDefFoundError</text>
+  <text x="72" y="292" font-size="16" fill="#0F172A">两个 jar 含同名包会静默覆盖</text>
+  <text x="72" y="324" font-size="16" fill="#0F172A">类路径上的代码都是未命名模块</text>
+  <text x="72" y="354" font-size="16" fill="#0F172A">未命名模块可以读所有模块</text>
+  <text x="72" y="382" font-size="16" fill="#C2410C">但不能被具名模块 requires</text>
+
+  <line x1="548" y1="264" x2="572" y2="264" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="580" y="124" width="492" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="604" y="162" font-size="22" fill="#1D4ED8" font-weight="700">module-info.java：三个声明</text>
+  <rect x="604" y="184" width="444" height="40" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="624" y="211" font-size="16" fill="#0F172A">requires：依赖哪些模块</text>
+  <rect x="604" y="232" width="444" height="40" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="624" y="259" font-size="16" fill="#0F172A">exports：哪些包对外可见</text>
+  <rect x="604" y="280" width="444" height="40" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="624" y="307" font-size="16" fill="#0F172A">opens：哪些包允许反射访问</text>
+  <text x="604" y="352" font-size="16" fill="#0F172A">必须显式声明依赖；未 exports 的包不可见</text>
+  <text x="604" y="382" font-size="16" fill="#0F172A">编译器在编译期就能发现缺失模块</text>
+
+  <rect x="48" y="436" width="328" height="250" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="474" font-size="22" fill="#1D4ED8" font-weight="700">具名模块</text>
+  <text x="72" y="512" font-size="16" fill="#0F172A">有 module-info.class</text>
+  <text x="72" y="544" font-size="16" fill="#0F172A">显式声明 requires</text>
+  <text x="72" y="576" font-size="16" fill="#0F172A">只暴露 exports 的包</text>
+  <text x="72" y="608" font-size="16" fill="#0F172A">实现真正的封装</text>
+
+  <rect x="396" y="436" width="328" height="250" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="474" font-size="22" fill="#047857" font-weight="700">自动模块</text>
+  <text x="420" y="512" font-size="16" fill="#0F172A">普通 jar 放在模块路径上</text>
+  <text x="420" y="544" font-size="16" fill="#0F172A">模块名由</text>
+  <text x="420" y="574" font-size="16" fill="#0F172A" font-weight="700">Automatic-Module-Name</text>
+  <text x="420" y="604" font-size="16" fill="#0F172A">或文件名推导</text>
+
+  <rect x="744" y="436" width="328" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="768" y="474" font-size="22" fill="#C2410C" font-weight="700">未命名模块</text>
+  <text x="768" y="512" font-size="16" fill="#0F172A">类路径上的所有代码</text>
+  <text x="768" y="544" font-size="16" fill="#0F172A">可以读所有模块</text>
+  <text x="768" y="576" font-size="16" fill="#C2410C">不能被具名模块 requires</text>
+  <text x="768" y="608" font-size="16" fill="#0F172A">这是迁移期的过渡态</text>
+
+  <rect x="48" y="718" width="492" height="250" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="756" font-size="22" fill="#0F172A" font-weight="700">工具与迁移路径</text>
+  <text x="72" y="792" font-size="16" fill="#0F172A">jlink：基于模块图裁剪只含所需模块的运行时镜像</text>
+  <text x="72" y="824" font-size="16" fill="#0F172A">jdeps：分析依赖并给出模块化建议</text>
+  <text x="72" y="856" font-size="16" fill="#0F172A">--add-opens：反射框架的临时后门，避免长期使用</text>
+  <text x="72" y="888" font-size="16" fill="#0F172A">迁移：先补 Automatic-Module-Name</text>
+  <text x="72" y="920" font-size="16" fill="#0F172A">再收敛内部包、只 exports 必要 API</text>
+  <text x="72" y="952" font-size="16" fill="#0F172A">最后拆出 module-info.java；类路径与模块路径可共存</text>
+
+  <rect x="580" y="718" width="492" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="604" y="756" font-size="22" fill="#C2410C" font-weight="700">迁移步骤与常见坑</text>
+  <text x="604" y="792" font-size="16" fill="#0F172A">① 给 jar 补 Automatic-Module-Name</text>
+  <text x="604" y="824" font-size="16" fill="#0F172A">② 收敛内部包，只 exports 必要的 API</text>
+  <text x="604" y="856" font-size="16" fill="#0F172A">③ 最后拆出真正的 module-info.java</text>
+  <text x="604" y="888" font-size="16" fill="#C2410C">坑：模块项目里混用类路径</text>
+  <text x="604" y="920" font-size="16" fill="#C2410C">坑：忘了 exports → package is not visible</text>
+  <text x="604" y="952" font-size="16" fill="#C2410C">坑：反射报 InaccessibleObjectException → 用 opens</text>
+</svg>

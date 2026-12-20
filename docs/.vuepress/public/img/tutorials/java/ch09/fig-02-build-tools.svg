@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1044" width="1120" height="1044" role="img" aria-label="Maven 与 Gradle 构建工具与生命周期：Maven 用约定优于配置的目录结构与生命周期 validate、compile、test、package、verify、install、deploy，依赖坐标是 groupId:artifactId:version，多模块用父 POM 的 dependencyManagement 统一版本与插件配置，子模块只声明用什么，排查冲突用 mvn dependency:tree；Gradle 用 Kotlin/Groovy DSL 描述任务图，增量构建更快，开启配置缓存与构建缓存后未变化模块不重复编译，但配置阶段做 IO 或读环境变量会让缓存失效；可复现构建要锁定依赖版本、固定插件版本、统一 maven.compiler.release，不用 source/target 代替 release；常用命令有 mvn -q clean verify、gradle build、mvn -o、jdeps、jlink、jar --describe-module。">
+  <title>Maven 与 Gradle：构建工具、生命周期与可复现构建</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。左框给出 Maven 用约定优于配置的目录结构与生命周期 validate、compile、test、package、verify、install、deploy，依赖坐标是 groupId:artifactId:version，多模块项目用父 POM 的 dependencyManagement 统一版本与插件配置，子模块只声明用什么，排查依赖冲突用 mvn dependency:tree -Dincludes=groupId:artifactId，编译目标用 maven.compiler.release 21。右框给出 Gradle 用 Kotlin/Groovy DSL 描述任务图，增量构建更快，开启配置缓存与构建缓存后未变化模块不会重复编译，代价是构建脚本必须避免在配置阶段做 IO 与读取环境变量，否则缓存会失效，示例包括 application.mainModule、tasks.test useJUnitPlatform、toolchain languageVersion 21 与 testImplementation junit-jupiter 5.10.2。中部给出可复现构建的三个关键：锁定依赖版本（Maven 的 dependencyManagement 或 BOM，Gradle 的 version catalog 或 lockfile）、固定插件版本（父 POM 统一插件配置）、统一编译目标 maven.compiler.release 而不是 source/target，并提示构建脚本也纳入评审与格式化。底部给出常用命令 mvn -q clean verify、gradle build、mvn -o 验证本地仓库是否完整、mvn dependency:tree、jdeps --module-path mods --print-module-deps、jlink --add-modules com.example.app --output runtime、jar --describe-module。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1044" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Maven 与 Gradle：构建工具、生命周期与可复现构建</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：Maven 约定优于配置；Gradle 用 DSL 描述任务图，增量构建更快；可复现构建靠锁版本、固定插件、统一 release。</text>
+
+  <rect x="48" y="124" width="492" height="360" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">Maven：约定优于配置</text>
+  <text x="72" y="198" font-size="16" fill="#0F172A">目录结构 + 生命周期是一套约定</text>
+  <text x="72" y="230" font-size="16" fill="#0F172A" font-weight="700">validate → compile → test → package</text>
+  <text x="72" y="262" font-size="16" fill="#0F172A" font-weight="700">→ verify → install → deploy</text>
+  <text x="72" y="298" font-size="16" fill="#0F172A">依赖坐标：groupId:artifactId:version</text>
+  <text x="72" y="330" font-size="16" fill="#0F172A">多模块：父 POM 用 dependencyManagement</text>
+  <text x="72" y="362" font-size="16" fill="#0F172A">统一版本与插件配置，子模块只声明「用什么」</text>
+  <text x="72" y="398" font-size="16" fill="#0F172A">排查冲突：mvn dependency:tree -Dincludes=...</text>
+  <text x="72" y="430" font-size="16" fill="#0F172A">编译目标：maven.compiler.release（21）</text>
+
+  <rect x="580" y="124" width="492" height="360" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="604" y="162" font-size="22" fill="#047857" font-weight="700">Gradle：DSL 任务图与增量构建</text>
+  <text x="604" y="198" font-size="16" fill="#0F172A">Kotlin/Groovy DSL 描述任务图</text>
+  <text x="604" y="230" font-size="16" fill="#0F172A">增量构建更快：未变化模块不重复编译</text>
+  <text x="604" y="262" font-size="16" fill="#0F172A">开启配置缓存与构建缓存</text>
+  <text x="604" y="294" font-size="16" fill="#C2410C">代价：配置阶段避免 IO 与读取环境变量</text>
+  <text x="604" y="326" font-size="16" fill="#C2410C">否则缓存会失效</text>
+  <text x="604" y="362" font-size="16" fill="#0F172A">application.mainModule = com.example.app</text>
+  <text x="604" y="394" font-size="16" fill="#0F172A">tasks.test { useJUnitPlatform() }</text>
+  <text x="604" y="426" font-size="16" fill="#0F172A">toolchain languageVersion = 21</text>
+  <text x="604" y="458" font-size="16" fill="#0F172A">testImplementation junit-jupiter:5.10.2</text>
+
+  <rect x="48" y="516" width="1024" height="270" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="554" font-size="22" fill="#0F172A" font-weight="700">可复现构建（reproducible build）的三个关键</text>
+
+  <rect x="72" y="578" width="312" height="184" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="92" y="612" font-size="22" fill="#1D4ED8" font-weight="700">① 锁定依赖版本</text>
+  <text x="92" y="646" font-size="16" fill="#0F172A">Maven：dependencyManagement</text>
+  <text x="92" y="678" font-size="16" fill="#0F172A">或 BOM</text>
+  <text x="92" y="710" font-size="16" fill="#0F172A">Gradle：version catalog</text>
+  <text x="92" y="742" font-size="16" fill="#0F172A">/ lockfile；升级只改一处</text>
+
+  <rect x="404" y="578" width="312" height="184" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="424" y="612" font-size="22" fill="#047857" font-weight="700">② 固定插件版本</text>
+  <text x="424" y="646" font-size="16" fill="#0F172A">父 POM 统一插件配置</text>
+  <text x="424" y="678" font-size="16" fill="#0F172A">子模块只声明「用什么」</text>
+  <text x="424" y="710" font-size="16" fill="#0F172A">依赖治理：版本集中写在一处</text>
+  <text x="424" y="742" font-size="16" fill="#0F172A">BOM 或 version catalog</text>
+
+  <rect x="736" y="578" width="312" height="184" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="756" y="612" font-size="22" fill="#C2410C" font-weight="700">③ 统一编译目标</text>
+  <text x="756" y="646" font-size="16" fill="#0F172A">maven.compiler.release</text>
+  <text x="756" y="678" font-size="16" fill="#0F172A">不要用 source/target 代替</text>
+  <text x="756" y="710" font-size="16" fill="#0F172A">编译与运行行为一致</text>
+  <text x="756" y="742" font-size="16" fill="#0F172A">构建脚本纳入评审与格式化</text>
+
+  <rect x="48" y="816" width="1024" height="200" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="852" font-size="22" fill="#0F172A" font-weight="700">常用命令与离线验证</text>
+  <text x="72" y="888" font-size="16" fill="#0F172A">mvn -q clean verify；gradle build；mvn -o 验证本地仓库是否完整</text>
+  <text x="72" y="920" font-size="16" fill="#0F172A">mvn dependency:tree -Dincludes=groupId:artifactId</text>
+  <text x="72" y="952" font-size="16" fill="#0F172A">jdeps --module-path mods --print-module-deps</text>
+  <text x="72" y="984" font-size="16" fill="#0F172A">jlink --add-modules com.example.app --output runtime；jar --describe-module</text>
+</svg>

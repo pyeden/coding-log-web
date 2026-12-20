@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="依赖坐标、依赖治理与构建流程：依赖坐标是 groupId:artifactId:version，原文示例 com.example:app:0.1.0，测试依赖 org.junit.jupiter:junit-jupiter:5.10.2，scope 为 test；Maven 用 dependencyManagement 或 BOM 锁定版本，Gradle 用 version catalog 或 lockfile，多模块用父 POM 统一版本与插件配置，子模块只声明用什么，升级只改一个地方，排查冲突用 mvn dependency:tree -Dincludes=groupId:artifactId；构建流程从源码与 module-info.java 经过 compile、test、package、install/deploy；可复现检查清单锁定依赖版本、固定插件版本、统一 maven.compiler.release，构建脚本纳入评审与格式化，不提交 target/ 或 build/。">
+  <title>依赖坐标、依赖治理与构建流程：坐标、版本集中管理与可复现检查清单</title>
+  <desc>按原文「核心概念」「代码示例」「常见坑」绘制。左上框给出依赖坐标 groupId:artifactId:version，原文示例 com.example:app:0.1.0，以及测试依赖 org.junit.jupiter:junit-jupiter:5.10.2 与作用域 test。右上框给出依赖治理：Maven 用 dependencyManagement 或 BOM，Gradle 用 version catalog 或 lockfile，多模块项目用父 POM 统一版本与插件配置，子模块只声明用什么，升级时只改一个地方，比散落在各模块可靠，排查依赖冲突用 mvn dependency:tree -Dincludes=groupId:artifactId。中部给出从源码到构建产物的流程：源码与 module-info.java 经过 compile、test、package、install/deploy，常用命令包括 mvn -q clean verify、gradle build、mvn -o 离线验证本地仓库，模块工具 jdeps 看依赖、jlink 裁剪运行时、jar --describe-module 看描述符，并提醒不要把 target/ 或 build/ 提交进仓库，用 .gitignore 排除。底部给出可复现构建检查清单：锁定依赖版本（BOM、version catalog、lockfile），固定插件版本（父 POM 统一配置），统一 maven.compiler.release 而不是 source/target，构建脚本纳入评审与格式化，并用 mvn -o 验证离线。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">依赖坐标、依赖治理与构建流程</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文：依赖坐标是 groupId:artifactId:version；版本集中写在一处；可复现构建靠锁定依赖版本、固定插件版本、统一 release。</text>
+
+  <rect x="48" y="124" width="492" height="260" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">依赖坐标：groupId:artifactId:version</text>
+
+  <rect x="72" y="188" width="142" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="82" y="212" font-size="16" fill="#475569">groupId</text>
+  <text x="82" y="240" font-size="18" fill="#0F172A" font-weight="700">com.example</text>
+
+  <rect x="230" y="188" width="124" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="240" y="212" font-size="16" fill="#475569">artifactId</text>
+  <text x="240" y="240" font-size="18" fill="#0F172A" font-weight="700">app</text>
+
+  <rect x="370" y="188" width="146" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="380" y="212" font-size="16" fill="#475569">version</text>
+  <text x="380" y="240" font-size="18" fill="#0F172A" font-weight="700">0.1.0</text>
+
+  <text x="72" y="290" font-size="16" fill="#0F172A">Maven 坐标：com.example:app:0.1.0</text>
+  <text x="72" y="324" font-size="16" fill="#0F172A">测试依赖：org.junit.jupiter:junit-jupiter:5.10.2</text>
+  <text x="72" y="356" font-size="16" fill="#0F172A">作用域：test</text>
+
+  <rect x="580" y="124" width="492" height="260" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="604" y="162" font-size="22" fill="#047857" font-weight="700">依赖治理：版本集中写在一处</text>
+  <text x="604" y="198" font-size="16" fill="#0F172A">Maven：dependencyManagement 或 BOM</text>
+  <text x="604" y="230" font-size="16" fill="#0F172A">多模块：父 POM 统一版本与插件配置</text>
+  <text x="604" y="262" font-size="16" fill="#0F172A">子模块只声明「用什么」</text>
+  <text x="604" y="294" font-size="16" fill="#0F172A">Gradle：version catalog / lockfile</text>
+  <text x="604" y="326" font-size="16" fill="#0F172A">升级时只改一个地方，比散落各模块可靠</text>
+  <text x="604" y="358" font-size="16" fill="#0F172A">排查冲突：mvn dependency:tree -Dincludes=...</text>
+
+  <rect x="48" y="414" width="1024" height="260" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="452" font-size="22" fill="#0F172A" font-weight="700">从源码到构建产物：流程与命令</text>
+
+  <rect x="72" y="472" width="176" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="160" y="508" font-size="16" fill="#0F172A" text-anchor="middle">源码 + module-info</text>
+  <line x1="251" y1="502" x2="268" y2="502" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="272" y="472" width="140" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="342" y="508" font-size="16" fill="#0F172A" text-anchor="middle">compile</text>
+  <line x1="415" y1="502" x2="436" y2="502" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="440" y="472" width="124" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="502" y="508" font-size="16" fill="#0F172A" text-anchor="middle">test</text>
+  <line x1="567" y1="502" x2="584" y2="502" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="588" y="472" width="140" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="658" y="508" font-size="16" fill="#0F172A" text-anchor="middle">package</text>
+  <line x1="731" y1="502" x2="752" y2="502" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="756" y="472" width="168" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="840" y="508" font-size="16" fill="#0F172A" text-anchor="middle">install / deploy</text>
+
+  <text x="72" y="576" font-size="16" fill="#0F172A">常用命令：mvn -q clean verify；gradle build；mvn -o 离线验证本地仓库</text>
+  <text x="72" y="608" font-size="16" fill="#0F172A">模块工具：jdeps 看依赖；jlink 裁剪运行时；jar --describe-module 看描述符</text>
+  <text x="72" y="640" font-size="16" fill="#C2410C">坑：不要把 target/ 或 build/ 提交进仓库，用 .gitignore 排除</text>
+
+  <rect x="48" y="704" width="1024" height="220" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="742" font-size="22" fill="#C2410C" font-weight="700">可复现构建检查清单</text>
+
+  <rect x="72" y="758" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="92" y="796" font-size="16" fill="#0F172A">① 锁定依赖版本（BOM / version catalog / lockfile）</text>
+
+  <rect x="572" y="758" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="592" y="796" font-size="16" fill="#0F172A">② 固定插件版本（父 POM 统一配置）</text>
+
+  <rect x="72" y="836" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="92" y="874" font-size="16" fill="#0F172A">③ 统一 maven.compiler.release，而非 source/target</text>
+
+  <rect x="572" y="836" width="476" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="592" y="874" font-size="16" fill="#0F172A">④ 构建脚本纳入评审与格式化；mvn -o 验证离线</text>
+</svg>
