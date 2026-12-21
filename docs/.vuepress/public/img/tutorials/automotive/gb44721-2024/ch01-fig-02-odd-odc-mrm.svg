@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="980" viewBox="0 0 1120 980" role="img" aria-label="图 2 ODD、ODC、驾驶自动化等级、后援用户、MRM 与 MRC、接管请求、DSSAD：ODD 是设计运行范围，是系统设计时确定的适用外部环境条件，比如道路类型、天气、光照、交通流、车速范围；ODC 是设计运行条件，比 ODD 更宽，包含 ODD、车辆状态、驾乘人员状态以及其他必要条件；驾驶自动化等级按 GB/T 40429—2021 的定义，L0–L5 对应不同的人机分工，标准语境里的 L3/L4 有严格定义，不是营销术语；后援用户 fallback user 指 L3 在系统发出接管请求后需要由人接管，这个人就是后援用户，L4 在 ODD 内不需要后援用户；MRM 是最小风险策略，系统在无法继续执行 DDT 时采取的动作，MRC 是最小风险状态，MRM 结束时车辆达到的相对安全状态；接管请求是系统判断需要人接管时向用户发出的提示，其时机、方式和提前量直接影响接管是否成功；DSSAD 是自动驾驶数据记录系统，用于记录系统状态、事件和关键数据，支撑事故调查和监管" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 ODD、ODC、驾驶自动化等级、后援用户、MRM 与 MRC、接管请求、DSSAD</title>
+<desc>ODD 是设计运行范围，是系统设计时确定的适用外部环境条件，比如道路类型、天气、光照、交通流、车速范围。ODC 是设计运行条件，比 ODD 更宽，包含 ODD、车辆状态、驾乘人员状态以及其他必要条件。驾驶自动化等级按 GB/T 40429—2021 的定义，L0–L5 对应不同的人机分工，标准语境里的 L3/L4 有严格定义，不是营销术语。后援用户 fallback user：L3 在系统发出接管请求后需要由人接管，这个人就是后援用户；L4 在 ODD 内不需要后援用户。MRM 是最小风险策略，是系统在无法继续执行 DDT 时采取的动作；MRC 是最小风险状态，是 MRM 结束时车辆达到的相对安全状态。接管请求是系统判断需要人接管时向用户发出的提示，时机、方式和提前量直接影响接管是否成功。DSSAD 是自动驾驶数据记录系统，用于记录系统状态、事件和关键数据，支撑事故调查和监管。</desc>
+<rect width="1120" height="980" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 ODD / ODC、驾驶自动化等级、后援用户、MRM / MRC、接管请求、DSSAD</text>
+<text x="40" y="88" font-size="16" fill="#475569">把边界词一次对齐：ODD 是外部环境，ODC 更宽；MRM 是过程，MRC 是结果。</text>
+<rect x="40" y="120" width="500" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="160" font-size="22" fill="#2563EB" font-weight="700">ODD（设计运行范围）</text>
+<text x="60" y="198" font-size="16" fill="#475569">系统设计时确定的适用外部环境条件：</text>
+<text x="60" y="234" font-size="16" fill="#475569">道路类型 / 天气 / 光照 / 交通流 / 车速范围</text>
+<text x="60" y="278" font-size="16" fill="#2563EB">ODD 关注的是外部环境条件。</text>
+<rect x="580" y="120" width="500" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="600" y="160" font-size="22" fill="#059669" font-weight="700">ODC（设计运行条件）</text>
+<text x="600" y="198" font-size="16" fill="#475569">比 ODD 更宽，包含：</text>
+<text x="600" y="234" font-size="16" fill="#475569">ODD、车辆状态、驾乘人员状态</text>
+<text x="600" y="266" font-size="16" fill="#475569">以及其他必要条件。</text>
+<rect x="40" y="340" width="1040" height="130" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="380" font-size="22" fill="#2563EB" font-weight="700">驾驶自动化等级</text>
+<text x="60" y="416" font-size="16" fill="#475569">按 GB/T 40429—2021 的定义，L0–L5 对应不同的人机分工。</text>
+<text x="60" y="446" font-size="16" fill="#475569">标准语境里的 L3/L4 有严格定义，不是营销术语。</text>
+<rect x="720" y="368" width="50" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="745" y="392" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">L0</text>
+<rect x="778" y="368" width="50" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="803" y="392" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">L1</text>
+<rect x="836" y="368" width="50" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="861" y="392" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">L2</text>
+<rect x="894" y="368" width="50" height="36" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="919" y="392" font-size="16" fill="#EA580C" font-weight="700" text-anchor="middle">L3</text>
+<rect x="952" y="368" width="50" height="36" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="977" y="392" font-size="16" fill="#EA580C" font-weight="700" text-anchor="middle">L4</text>
+<rect x="1010" y="368" width="50" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1035" y="392" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">L5</text>
+<rect x="40" y="490" width="500" height="180" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="530" font-size="22" fill="#EA580C" font-weight="700">后援用户（fallback user）</text>
+<text x="60" y="568" font-size="16" fill="#475569">L3 在系统发出接管请求后，需要由人接管；</text>
+<text x="60" y="600" font-size="16" fill="#475569">这个人就是后援用户。</text>
+<text x="60" y="638" font-size="16" fill="#C2410C" font-weight="700">L4 在 ODD 内不需要后援用户。</text>
+<rect x="580" y="490" width="500" height="180" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="600" y="530" font-size="22" fill="#2563EB" font-weight="700">MRM / MRC</text>
+<text x="600" y="568" font-size="16" fill="#475569">MRM：最小风险策略，系统在无法继续</text>
+<text x="600" y="596" font-size="16" fill="#475569">执行 DDT 时采取的动作。</text>
+<text x="600" y="628" font-size="16" fill="#475569">MRC：最小风险状态，MRM 结束时车辆</text>
+<text x="600" y="654" font-size="16" fill="#475569">达到的相对安全状态。</text>
+<rect x="40" y="690" width="500" height="150" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="730" font-size="22" fill="#EA580C" font-weight="700">接管请求</text>
+<text x="60" y="766" font-size="16" fill="#475569">系统判断需要人接管时，向用户发出的提示。</text>
+<text x="60" y="796" font-size="16" fill="#475569">接管请求的时机、方式和提前量，直接影响</text>
+<text x="60" y="822" font-size="16" fill="#475569">接管是否成功。</text>
+<rect x="580" y="690" width="500" height="150" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="600" y="730" font-size="22" fill="#2563EB" font-weight="700">DSSAD</text>
+<text x="600" y="766" font-size="16" fill="#475569">自动驾驶数据记录系统，用于记录系统状态、</text>
+<text x="600" y="796" font-size="16" fill="#475569">事件和关键数据，支撑事故调查和监管。</text>
+<rect x="40" y="860" width="1040" height="88" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="894" font-size="16" fill="#475569">MRM 是过程，MRC 是结果；ODC 比 ODD 更宽；L4 在 ODD 内不需要后援用户。</text>
+<text x="60" y="926" font-size="16" fill="#C2410C">接管请求的时机、方式和提前量，直接影响接管是否成功。</text>
+</svg>

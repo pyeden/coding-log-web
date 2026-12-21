@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-label="图 3 容易混淆的三组词对照：自动驾驶 vs 辅助驾驶，分界线是谁在执行全部 DDT，L2 组合驾驶辅助由驾驶人持续执行部分 DDT、系统只是辅助，L3/L4 自动驾驶由系统在 ODD 内执行全部 DDT；ODD vs ODC，ODD 是外部环境，ODC 还包括车辆和人员状态，ODC 比 ODD 更宽，包含 ODD、车辆状态、驾乘人员状态以及其他必要条件；MRM vs 安全状态，MRM 是过程，MRC 是结果，MRM 是最小风险策略，系统在无法继续执行 DDT 时采取的动作，MRC 是最小风险状态，MRM 结束时车辆达到的相对安全状态，安全状态可以是 MRC，也可以是其他定义好的状态" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 容易混淆的三组词对照</title>
+<desc>三组容易混淆的词。第一组：自动驾驶 vs 辅助驾驶，谁在执行全部 DDT，是分界线；L2 组合驾驶辅助由驾驶人持续执行部分 DDT，系统只是辅助；L3/L4 自动驾驶由系统在 ODD 内执行全部 DDT。第二组：ODD vs ODC，ODD 是外部环境，比如道路类型、天气、光照、交通流、车速范围；ODC 还包括车辆和人员状态，比 ODD 更宽，包含 ODD、车辆状态、驾乘人员状态以及其他必要条件。第三组：MRM vs 安全状态，MRM 是过程，MRC 是结果；MRM 是最小风险策略，系统在无法继续执行 DDT 时采取的动作；MRC 是最小风险状态，MRM 结束时车辆达到的相对安全状态；安全状态可以是 MRC，也可以是其他定义好的状态。</desc>
+<rect width="1120" height="940" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 容易混淆的三组词对照</text>
+<text x="40" y="88" font-size="16" fill="#475569">三句话分清：谁执行全部 DDT、外部环境与运行条件、过程与结果。</text>
+<rect x="40" y="120" width="1040" height="220" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="160" font-size="22" fill="#EA580C" font-weight="700">1. 自动驾驶 vs 辅助驾驶</text>
+<text x="60" y="202" font-size="18" fill="#C2410C" font-weight="700">分界线：谁在执行全部 DDT。</text>
+<text x="60" y="238" font-size="16" fill="#475569">L2 组合驾驶辅助：驾驶人持续执行部分 DDT，系统只是辅助。</text>
+<text x="60" y="268" font-size="16" fill="#475569">L3/L4 自动驾驶：系统在 ODD 内执行全部 DDT。</text>
+<text x="60" y="304" font-size="16" fill="#475569">不要把 L2 组合驾驶辅助和 L3/L4 自动驾驶当成一回事。</text>
+<rect x="40" y="360" width="1040" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="400" font-size="22" fill="#2563EB" font-weight="700">2. ODD vs ODC</text>
+<text x="60" y="442" font-size="16" fill="#475569">ODD 是外部环境：道路类型、天气、光照、交通流、车速范围。</text>
+<text x="60" y="476" font-size="16" fill="#475569">ODC 比 ODD 更宽：ODD、车辆状态、驾乘人员状态以及其他必要条件。</text>
+<text x="60" y="512" font-size="16" fill="#2563EB">一句话：ODD 是外部环境，ODC 还包括车辆和人员状态。</text>
+<rect x="40" y="580" width="1040" height="220" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="620" font-size="22" fill="#059669" font-weight="700">3. MRM vs 安全状态</text>
+<text x="60" y="662" font-size="18" fill="#047857" font-weight="700">MRM 是过程，MRC 是结果。</text>
+<text x="60" y="698" font-size="16" fill="#475569">MRM 是最小风险策略，系统在无法继续执行 DDT 时采取的动作。</text>
+<text x="60" y="728" font-size="16" fill="#475569">MRC 是最小风险状态，MRM 结束时车辆达到的相对安全状态。</text>
+<text x="60" y="764" font-size="16" fill="#475569">安全状态可以是 MRC，也可以是其他定义好的状态。</text>
+<rect x="40" y="820" width="1040" height="90" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="856" font-size="16" fill="#475569">术语不是文字游戏：后面所有激活条件、接管逻辑、测试场景，都建立在这些定义上。</text>
+<text x="60" y="888" font-size="16" fill="#C2410C">下一章看 ADS 的状态机。</text>
+</svg>

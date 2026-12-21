@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" role="img" aria-label="图 1 适用范围要点与关键术语三组：标准面向道路车辆上的自动驾驶系统 ADS，讨论系统在特定条件下执行全部动态驾驶任务的能力与安全要求；ADS 由硬件和软件组成，具备在特定条件下持续执行全部 DDT 的能力；DDT 是驾驶所需的感知、决策和执行控制，包括车辆运动控制、目标与事件检测、响应、规划等；L2 组合驾驶辅助由驾驶人持续执行部分 DDT，系统只是辅助，L3/L4 自动驾驶由系统在 ODD 内执行全部 DDT" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 适用范围要点与关键术语三组</title>
+<desc>适用范围：标准面向道路车辆上的自动驾驶系统 ADS，讨论系统在特定条件下执行全部动态驾驶任务的能力与安全要求；具体车型范围、适用条件和排除项，以标准原文和主管部门解释为准。关键术语三组：ADS 由硬件和软件组成，具备在特定条件下持续执行全部动态驾驶任务的能力；DDT 是驾驶所需的感知、决策和执行控制，包括车辆运动控制、目标与事件检测、响应、规划等，简单说是看、想、动；L2 组合驾驶辅助由驾驶人持续执行部分 DDT，系统只是辅助，L3/L4 自动驾驶由系统在 ODD 内执行全部 DDT。</desc>
+<rect width="1120" height="780" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 适用范围要点与关键术语三组</text>
+<text x="40" y="88" font-size="16" fill="#475569">先对齐词：ADS、DDT，以及 L2 组合驾驶辅助与 L3/L4 自动驾驶的分界。</text>
+<rect x="40" y="120" width="1040" height="140" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="158" font-size="22" fill="#2563EB" font-weight="700">适用范围</text>
+<text x="60" y="194" font-size="16" fill="#475569">标准面向道路车辆上的自动驾驶系统（ADS），讨论的是系统在特定条件下执行全部动态驾驶任务的能力与安全要求。</text>
+<text x="60" y="226" font-size="16" fill="#475569">具体车型范围、适用条件和排除项，以标准原文和主管部门解释为准。</text>
+<rect x="40" y="290" width="330" height="340" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="332" font-size="22" fill="#2563EB" font-weight="700">ADS（自动驾驶系统）</text>
+<text x="60" y="376" font-size="16" fill="#475569">由硬件和软件组成，</text>
+<text x="60" y="404" font-size="16" fill="#475569">具备在特定条件下</text>
+<text x="60" y="432" font-size="16" fill="#475569">持续执行全部动态驾驶</text>
+<text x="60" y="460" font-size="16" fill="#475569">任务的能力。</text>
+<line x1="60" y1="494" x2="350" y2="494" stroke="#BFDBFE" stroke-width="2"/>
+<text x="60" y="532" font-size="16" fill="#2563EB" font-weight="700">关键词：硬件 + 软件</text>
+<text x="60" y="562" font-size="16" fill="#475569">持续执行全部 DDT</text>
+<rect x="395" y="290" width="330" height="340" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+<text x="415" y="332" font-size="22" fill="#059669" font-weight="700">DDT（动态驾驶任务）</text>
+<text x="415" y="376" font-size="16" fill="#475569">驾驶所需的感知、决策</text>
+<text x="415" y="404" font-size="16" fill="#475569">和执行控制，包括车辆</text>
+<text x="415" y="432" font-size="16" fill="#475569">运动控制、目标与事件</text>
+<text x="415" y="460" font-size="16" fill="#475569">检测、响应、规划等。</text>
+<line x1="415" y1="494" x2="705" y2="494" stroke="#A7F3D0" stroke-width="2"/>
+<text x="415" y="536" font-size="18" fill="#059669" font-weight="700">看、想、动</text>
+<text x="415" y="566" font-size="16" fill="#475569">开车这件事的三件事</text>
+<rect x="750" y="290" width="330" height="340" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+<text x="770" y="332" font-size="22" fill="#EA580C" font-weight="700">谁在执行全部 DDT？</text>
+<text x="770" y="376" font-size="18" fill="#EA580C" font-weight="700">L2 组合驾驶辅助</text>
+<text x="770" y="406" font-size="16" fill="#475569">驾驶人持续执行部分</text>
+<text x="770" y="434" font-size="16" fill="#475569">DDT，系统只是辅助。</text>
+<line x1="770" y1="462" x2="1060" y2="462" stroke="#FED7AA" stroke-width="2"/>
+<text x="770" y="500" font-size="18" fill="#2563EB" font-weight="700">L3/L4 自动驾驶</text>
+<text x="770" y="530" font-size="16" fill="#475569">系统在 ODD 内执行</text>
+<text x="770" y="558" font-size="16" fill="#475569">全部 DDT。</text>
+<rect x="40" y="660" width="1040" height="100" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="696" font-size="16" fill="#475569" font-weight="700">记住：L2 组合驾驶辅助和 L3/L4 自动驾驶不是一回事。</text>
+<text x="60" y="730" font-size="16" fill="#C2410C">分界线是谁在执行全部 DDT：L2 驾驶人持续执行部分 DDT，系统只是辅助；L3/L4 系统在 ODD 内执行全部 DDT。</text>
+</svg>
