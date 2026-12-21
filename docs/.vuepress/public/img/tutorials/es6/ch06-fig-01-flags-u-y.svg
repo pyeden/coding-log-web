@@ -5,7 +5,7 @@
   <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
   <rect width="1120" height="1706" fill="#FFFFFF"/>
   <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">RegExp 构造函数、字符串的正则方法、u / y 修饰符与 flags 属性</text>
-  <text x="48" y="92" font-size="16" fill="#475569">按原文「RegExp 构造函数」「字符串的正则方法」「u 修饰符」「RegExp.prototype.unicode」「y 修饰符」「sticky」「flags」绘制；示例与输出取自原文</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「RegExp 构造函数」「字符串的正则方法」「u 修饰符」「unicode / y / sticky / flags 属性」绘制；示例与输出取自原文</text>
   <rect x="48" y="124" width="1024" height="514" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、RegExp 构造函数与字符串的正则方法</text>
   <text x="72" y="194" font-size="16" fill="#0F172A">ES5 中 RegExp 构造函数的参数有两种情况：参数是字符串时，第二个参数表示修饰符（flag）。</text>
