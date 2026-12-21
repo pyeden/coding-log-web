@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 3038" width="1120" height="3038" role="img" aria-label="函数的扩展（一）：参数默认值、rest 参数、严格模式、name 与尾逗号。对应原文「函数参数的默认值」「rest 参数」「严格模式」「name 属性」「函数参数的尾逗号」；示例与输出取自原文。示例与输出取自原文。">
+  <title>函数的扩展（一）：参数默认值、rest 参数、严格模式、name 与尾逗号</title>
+  <desc>对应原文「函数参数的默认值」「rest 参数」「严格模式」「name 属性」「函数参数的尾逗号」；示例与输出取自原文。图中名词与数字均来自原文，按原文顺序整理。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="3038" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">函数的扩展（一）：参数默认值、rest 参数、严格模式、name 与尾逗号</text>
+  <text x="48" y="92" font-size="16" fill="#475569">对应原文「函数参数的默认值」「rest 参数」「严格模式」「name 属性」「函数参数的尾逗号」；示例与输出取自原文</text>
+  <rect x="48" y="128" width="1024" height="342" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#1D4ED8" font-weight="700">一、函数参数的默认值：基本用法</text>
+  <text class="" x="88" y="200" font-size="17" fill="#1D4ED8" font-weight="700">写法与好处</text>
+  <text class="mono" x="72" y="230" font-size="16" fill="#0F172A">function log(x, y = &#x27;World&#x27;) { console.log(x, y); }</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">log(&#x27;Hello&#x27;) // Hello World；log(&#x27;Hello&#x27;, &#x27;China&#x27;) // Hello China；log(&#x27;Hello&#x27;, &#x27;&#x27;) // Hello</text>
+  <text class="" x="72" y="286" font-size="16" fill="#475569">ES6 之前只能变通：y = y || &#x27;World&#x27;，参数对应布尔值为 false 时赋值不起作用（log(&#x27;Hello&#x27;, &#x27;&#x27;) 得 Hello World）。</text>
+  <text class="" x="72" y="314" font-size="16" fill="#475569">参数默认值直接写在参数定义后面；参数变量是默认声明的，函数体中不能用 let 或 const</text>
+  <text class="" x="72" y="342" font-size="16" fill="#475569">再次声明；使用参数默认值时函数不能有同名参数。</text>
+  <text class="" x="72" y="370" font-size="16" fill="#475569">默认值不是传值的，而是每次都重新计算默认值表达式的值（惰性求值）。</text>
+  <text class="mono" x="72" y="398" font-size="16" fill="#0F172A">let x = 99; function foo(p = x + 1) { console.log(p); }</text>
+  <text class="mono" x="72" y="426" font-size="16" fill="#0F172A">foo() // 100；x = 100；foo() // 101</text>
+  <text class="mono" x="72" y="454" font-size="16" fill="#0F172A">function Point(x = 0, y = 0) { this.x = x; this.y = y; }；new Point() // { x: 0, y: 0 }</text>
+  <rect x="48" y="494" width="1024" height="454" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="530" font-size="22" fill="#047857" font-weight="700">二、与解构赋值默认值结合</text>
+  <text class="mono" x="72" y="566" font-size="16" fill="#0F172A">function foo({x, y = 5}) { console.log(x, y); }</text>
+  <text class="mono" x="72" y="594" font-size="16" fill="#0F172A">foo({}) // undefined 5；foo({x: 1}) // 1 5；foo({x: 1, y: 2}) // 1 2</text>
+  <text class="mono" x="72" y="622" font-size="16" fill="#0F172A">foo() // TypeError: Cannot read property &#x27;x&#x27; of undefined</text>
+  <text class="mono" x="72" y="650" font-size="16" fill="#0F172A">function foo({x, y = 5} = {}) { console.log(x, y); }；foo() // undefined 5</text>
+  <text class="mono" x="72" y="678" font-size="16" fill="#0F172A">function fetch(url, { body = &#x27;&#x27;, method = &#x27;GET&#x27;, headers = {} } = {}) { console.log(method); }</text>
+  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">fetch(&#x27;http://example.com&#x27;) // &quot;GET&quot;</text>
+  <text class="" x="88" y="734" font-size="17" fill="#047857" font-weight="700">m1 与 m2 的差别</text>
+  <text class="mono" x="72" y="764" font-size="16" fill="#0F172A">function m1({x = 0, y = 0} = {}) { return [x, y]; }</text>
+  <text class="mono" x="72" y="792" font-size="16" fill="#0F172A">function m2({x, y} = { x: 0, y: 0 }) { return [x, y]; }</text>
+  <text class="mono" x="72" y="820" font-size="16" fill="#0F172A">m1() // [0, 0]；m2() // [0, 0]；m1({x: 3}) // [3, 0]；m2({x: 3}) // [3, undefined]</text>
+  <text class="mono" x="72" y="848" font-size="16" fill="#0F172A">m1({}) // [0, 0]；m2({}) // [undefined, undefined]；m1({z: 3}) // [0, 0]；m2({z: 3}) // [undefined,</text>
+  <text class="mono" x="72" y="876" font-size="16" fill="#0F172A">undefined]</text>
+  <text class="" x="72" y="904" font-size="16" fill="#475569">写法一的函数参数默认值是空对象，但设置了对象解构赋值的默认值；写法二的函数参数默认值是一个有具体属性的对象，但没有设置对</text>
+  <text class="" x="72" y="932" font-size="16" fill="#475569">象解构赋值的默认值。</text>
+  <rect x="48" y="972" width="1024" height="398" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1008" font-size="22" fill="#C2410C" font-weight="700">三、参数默认值的位置与应用</text>
+  <text class="" x="72" y="1044" font-size="16" fill="#475569">通常情况下，定义了默认值的参数应该是函数的尾参数；如果非尾部的参数设置默认值，实际上这个参数是没法省略的，除非显式输入</text>
+  <text class="" x="72" y="1072" font-size="16" fill="#475569">undefined。</text>
+  <text class="mono" x="72" y="1100" font-size="16" fill="#0F172A">function f(x = 1, y) { return [x, y]; }；f() // [1, undefined]；f(2) // [2, undefined]；f(undefined, 1) // [1,</text>
+  <text class="mono" x="72" y="1128" font-size="16" fill="#0F172A">1]</text>
+  <text class="mono" x="72" y="1156" font-size="16" fill="#0F172A">function f(x, y = 5, z) { return [x, y, z]; }；f() // [undefined, 5, undefined]；f(1, undefined, 2) // [1, 5, 2]</text>
+  <text class="mono" x="72" y="1184" font-size="16" fill="#0F172A">function foo(x = 5, y = 6) { console.log(x, y); }；foo(undefined, null) // 5 null</text>
+  <text class="" x="72" y="1212" font-size="16" fill="#475569">如果传入 undefined，将触发该参数等于默认值，null 则没有这个效果。</text>
+  <text class="mono" x="72" y="1240" font-size="16" fill="#0F172A">function throwIfMissing() { throw new Error(&#x27;Missing parameter&#x27;); }</text>
+  <text class="mono" x="72" y="1268" font-size="16" fill="#0F172A">function foo(mustBeProvided = throwIfMissing()) { return mustBeProvided; }；foo() // Error: Missing</text>
+  <text class="mono" x="72" y="1296" font-size="16" fill="#0F172A">parameter</text>
+  <text class="" x="72" y="1324" font-size="16" fill="#475569">默认值在运行时执行（函数名 throwIfMissing 之后有一对圆括号）；如果参数已经赋值，默认值中的函数就不会运行；optional =</text>
+  <text class="" x="72" y="1352" font-size="16" fill="#475569">undefined 表示参数可以省略。</text>
+  <rect x="48" y="1394" width="1024" height="482" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1430" font-size="22" fill="#1D4ED8" font-weight="700">四、函数的 length 属性与参数作用域</text>
+  <text class="" x="72" y="1466" font-size="16" fill="#475569">指定了默认值以后，函数的 length 属性将返回没有指定默认值的参数个数；length</text>
+  <text class="" x="72" y="1494" font-size="16" fill="#475569">属性的含义是该函数预期传入的参数个数，指定默认值后 length 属性将失真。</text>
+  <text class="mono" x="72" y="1522" font-size="16" fill="#0F172A">(function (a) {}).length // 1；(function (a = 5) {}).length // 0；(function (a, b, c = 5) {}).length // 2</text>
+  <text class="mono" x="72" y="1550" font-size="16" fill="#0F172A">(function(...args) {}).length // 0；rest 参数也不会计入 length 属性</text>
+  <text class="" x="72" y="1578" font-size="16" fill="#475569">如果设置了默认值的参数不是尾参数，那么 length 属性也不再计入后面的参数。</text>
+  <text class="mono" x="72" y="1606" font-size="16" fill="#0F172A">(function (a = 0, b, c) {}).length // 0；(function (a, b = 1, c) {}).length // 1</text>
+  <text class="" x="72" y="1634" font-size="16" fill="#475569">一旦设置了参数的默认值，函数进行声明初始化时，参数会形成一个单独的作用域（context），等到初始化结束，这个作用域就会消失</text>
+  <text class="" x="72" y="1662" font-size="16" fill="#475569">。</text>
+  <text class="mono" x="72" y="1690" font-size="16" fill="#0F172A">var x = 1; function f(x, y = x) { console.log(y); }；f(2) // 2</text>
+  <text class="mono" x="72" y="1718" font-size="16" fill="#0F172A">let x = 1; function f(y = x) { let x = 2; console.log(y); }；f() // 1</text>
+  <text class="mono" x="72" y="1746" font-size="16" fill="#0F172A">function f(y = x) { let x = 2; console.log(y); }；f() // ReferenceError: x is not defined</text>
+  <text class="mono" x="72" y="1774" font-size="16" fill="#0F172A">var x = 1; function foo(x = x) {}；foo() // ReferenceError: x is not defined（暂时性死区）</text>
+  <text class="mono" x="72" y="1802" font-size="16" fill="#0F172A">let foo = &#x27;outer&#x27;; function bar(func = () =&gt; foo) { let foo = &#x27;inner&#x27;; console.log(func()); }；bar() // outer</text>
+  <text class="mono" x="72" y="1830" font-size="16" fill="#0F172A">var x = 1; function foo(x, y = function() { x = 2; }) { var x = 3; y(); console.log(x); }；foo() // 3；x // 1</text>
+  <text class="mono" x="72" y="1858" font-size="16" fill="#0F172A">去掉 var x = 3 中的 var 后：foo() // 2；x // 1</text>
+  <rect x="48" y="1900" width="1024" height="314" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1936" font-size="22" fill="#047857" font-weight="700">五、rest 参数</text>
+  <text class="" x="72" y="1972" font-size="16" fill="#475569">ES6 引入 rest 参数（形式为 ...变量名），用于获取函数的多余参数，这样就不需要使用 arguments</text>
+  <text class="" x="72" y="2000" font-size="16" fill="#475569">对象了；搭配的变量是一个数组，该变量将多余的参数放入数组中。</text>
+  <text class="mono" x="72" y="2028" font-size="16" fill="#0F172A">function add(...values) { let sum = 0; for (var val of values) { sum += val; } return sum; }；add(2, 5, 3) // 10</text>
+  <text class="mono" x="72" y="2056" font-size="16" fill="#0F172A">function sortNumbers() { return Array.prototype.slice.call(arguments).sort(); }</text>
+  <text class="mono" x="72" y="2084" font-size="16" fill="#0F172A">const sortNumbers = (...numbers) =&gt; numbers.sort();</text>
+  <text class="" x="72" y="2112" font-size="16" fill="#475569">arguments 对象不是数组，而是一个类似数组的对象；rest 参数就是一个真正的数组，数组特有的方法都可以使用。</text>
+  <text class="" x="72" y="2140" font-size="16" fill="#475569">rest 参数之后不能再有其他参数（即只能是最后一个参数），否则会报错。</text>
+  <text class="mono" x="72" y="2168" font-size="16" fill="#0F172A">function f(a, ...b, c) { // 报错 }</text>
+  <text class="mono" x="72" y="2196" font-size="16" fill="#0F172A">(function(a) {}).length // 1；(function(...a) {}).length // 0；(function(a, ...b) {}).length // 1</text>
+  <rect x="48" y="2238" width="1024" height="342" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="2274" font-size="22" fill="#C2410C" font-weight="700">六、严格模式</text>
+  <text class="" x="72" y="2310" font-size="16" fill="#475569">从 ES5 开始，函数内部可以设定为严格模式：function doSomething(a, b) { &#x27;use strict&#x27;; // code }</text>
+  <text class="" x="72" y="2338" font-size="16" fill="#475569">ES2016 规定：只要函数参数使用了默认值、解构赋值、或者扩展运算符，那么函数内部就不能显式设定为严格模式，否则会报错。</text>
+  <text class="mono" x="72" y="2366" font-size="16" fill="#0F172A">function doSomething(a, b = a) { &#x27;use strict&#x27;; } // 报错</text>
+  <text class="mono" x="72" y="2394" font-size="16" fill="#0F172A">const doSomething = function ({a, b}) { &#x27;use strict&#x27;; } // 报错</text>
+  <text class="mono" x="72" y="2422" font-size="16" fill="#0F172A">const doSomething = (...a) =&gt; { &#x27;use strict&#x27;; } // 报错</text>
+  <text class="mono" x="72" y="2450" font-size="16" fill="#0F172A">const obj = { doSomething({a, b}) { &#x27;use strict&#x27;; } } // 报错</text>
+  <text class="" x="72" y="2478" font-size="16" fill="#475569">原因：函数内部的严格模式同时适用于函数体和函数参数；函数执行时先执行函数参数，然后再执行函数体，只有从函数体之中才能知道</text>
+  <text class="" x="72" y="2506" font-size="16" fill="#475569">参数是否应该以严格模式执行。</text>
+  <text class="mono" x="72" y="2534" font-size="16" fill="#0F172A">function doSomething(value = 070) { &#x27;use strict&#x27;; return value; } // 报错</text>
+  <text class="" x="72" y="2562" font-size="16" fill="#475569">规避方法：第一种是设定全局性的严格模式（合法）；第二种是把函数包在一个无参数的立即执行函数里面。</text>
+  <rect x="48" y="2604" width="1024" height="342" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="2640" font-size="22" fill="#1D4ED8" font-weight="700">七、name 属性与函数参数的尾逗号</text>
+  <text class="" x="72" y="2676" font-size="16" fill="#475569">函数的 name 属性返回该函数的函数名；这个属性早就被浏览器广泛支持，但是直到 ES6，才将其写入了标准。</text>
+  <text class="mono" x="72" y="2704" font-size="16" fill="#0F172A">function foo() {}；foo.name // &quot;foo&quot;</text>
+  <text class="mono" x="72" y="2732" font-size="16" fill="#0F172A">var f = function () {}; ES5：f.name // &quot;&quot;；ES6：f.name // &quot;f&quot;</text>
+  <text class="mono" x="72" y="2760" font-size="16" fill="#0F172A">const bar = function baz() {}; bar.name // &quot;baz&quot;（ES5 和 ES6 都返回 &quot;baz&quot;）</text>
+  <text class="mono" x="72" y="2788" font-size="16" fill="#0F172A">(new Function).name // &quot;anonymous&quot;</text>
+  <text class="mono" x="72" y="2816" font-size="16" fill="#0F172A">function foo() {}; foo.bind({}).name // &quot;bound foo&quot;；(function(){}).bind({}).name // &quot;bound &quot;</text>
+  <text class="" x="88" y="2844" font-size="17" fill="#1D4ED8" font-weight="700">函数参数的尾逗号（ES2017）</text>
+  <text class="" x="72" y="2874" font-size="16" fill="#475569">ES2017 允许函数的最后一个参数有尾逗号（trailing comma）；此前，函数定义和调用时，都不允许最后一个参数后面出现逗号。</text>
+  <text class="mono" x="72" y="2902" font-size="16" fill="#0F172A">function clownsEverywhere(param1, param2,) { /* ... */ }；clownsEverywhere(&#x27;foo&#x27;, &#x27;bar&#x27;,);</text>
+  <text class="" x="72" y="2930" font-size="16" fill="#475569">这样的规定也使得，函数参数与数组和对象的尾逗号规则，保持一致了。</text>
+  <text x="48" y="2976" font-size="16" fill="#475569">图 1 读图提示：参数默认值每次调用重新计算；undefined 触发默认值而 null 不触发；length 只计没有默认值的参数；rest</text>
+  <text x="48" y="3002" font-size="16" fill="#475569">参数是真正的数组且只能放在最后；ES2016 限制参数含默认值等时函数内不能显式设严格模式；ES2017 允许函数参数尾逗号。</text>
+</svg>
