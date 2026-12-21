@@ -17,16 +17,16 @@
   <text x="92" y="234" font-size="18" font-weight="700" fill="#2563EB">第一级：0x10 会话控制</text>
 
   <rect x="92" y="248" width="332" height="54" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
-  <text x="108" y="272" font-size="18" font-weight="700" fill="#2563EB">默认会话</text>
-  <text x="108" y="292" font-size="16" font-weight="400" fill="#475569">只允许读</text>
+  <text x="108" y="270" font-size="18" font-weight="700" fill="#2563EB">默认会话</text>
+  <text x="108" y="294" font-size="16" font-weight="400" fill="#475569">只允许读</text>
 
   <rect x="92" y="310" width="332" height="54" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
-  <text x="108" y="334" font-size="18" font-weight="700" fill="#2563EB">扩展会话</text>
-  <text x="108" y="354" font-size="16" font-weight="400" fill="#475569">开放例程与写入</text>
+  <text x="108" y="332" font-size="18" font-weight="700" fill="#2563EB">扩展会话</text>
+  <text x="108" y="356" font-size="16" font-weight="400" fill="#475569">开放例程与写入</text>
 
   <rect x="92" y="372" width="332" height="54" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
-  <text x="108" y="396" font-size="18" font-weight="700" fill="#2563EB">编程会话</text>
-  <text x="108" y="416" font-size="16" font-weight="400" fill="#475569">用于刷写</text>
+  <text x="108" y="394" font-size="18" font-weight="700" fill="#2563EB">编程会话</text>
+  <text x="108" y="418" font-size="16" font-weight="400" fill="#475569">用于刷写</text>
 
   <rect x="72" y="472" width="372" height="128" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
   <text x="92" y="502" font-size="18" font-weight="700" fill="#059669">第二级：0x27 安全访问</text>
