@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 3 常见误用 5 条、防误用 5 手段与 L4 的人机交互 4 项：常见误用为把 L2 当 L3 手离开方向盘、在非 ODD 场景强行激活、接管请求后继续玩手机、退出后以为系统还在控制、把自动驾驶当无人驾驶；防误用 5 手段为激活限制、状态提示、驾驶员监控、接管确认、培训告知，不能只靠用户自觉；L4 在 ODD 内不需要后援用户，但仍要给乘客/运营方状态提示、说明能力边界和退出策略、定义远程协助/运营监控角色、处理乘客误操作；无人接管不等于无需交互设计。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 常见误用 5 条、防误用 5 手段与 L4 的人机交互 4 项</title>
+<desc>常见误用 5 条：把 L2 当 L3，手离开方向盘；在非 ODD 场景强行激活；接管请求后继续玩手机；退出后以为系统还在控制；把“自动驾驶”当“无人驾驶”。防误用 5 手段：激活限制、状态提示、驾驶员监控、接管确认、培训告知，而不是只靠用户自觉。L4 在 ODD 内不需要后援用户，但仍要：给乘客/运营方状态提示；说明能力边界和退出策略；定义远程协助/运营监控角色；处理乘客误操作。“无人接管”不等于“无需交互设计”。</desc>
+<rect width="1120" height="900" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 常见误用 5 条、防误用 5 手段与 L4 的人机交互 4 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">防误用不能只靠用户自觉；“无人接管”不等于“无需交互设计”。</text>
+<text x="40" y="140" font-size="22" fill="#EA580C" font-weight="700">常见误用：5 条</text>
+<text x="560" y="140" font-size="22" fill="#059669" font-weight="700">防误用：5 手段</text>
+<rect x="40" y="158" width="520" height="58" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="70" cy="187" r="13" fill="#EA580C"/>
+<text x="70" y="192" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="98" y="193" font-size="17" fill="#475569">把 L2 当 L3，手离开方向盘</text>
+<rect x="40" y="226" width="520" height="58" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="70" cy="255" r="13" fill="#EA580C"/>
+<text x="70" y="260" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="98" y="261" font-size="17" fill="#475569">在非 ODD 场景强行激活</text>
+<rect x="40" y="294" width="520" height="58" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="70" cy="323" r="13" fill="#EA580C"/>
+<text x="70" y="328" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="98" y="329" font-size="17" fill="#475569">接管请求后继续玩手机</text>
+<rect x="40" y="362" width="520" height="58" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="70" cy="391" r="13" fill="#EA580C"/>
+<text x="70" y="396" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="98" y="397" font-size="17" fill="#475569">退出后以为系统还在控制</text>
+<rect x="40" y="430" width="520" height="58" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="70" cy="459" r="13" fill="#EA580C"/>
+<text x="70" y="464" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="98" y="465" font-size="17" fill="#475569">把“自动驾驶”当“无人驾驶”</text>
+<rect x="560" y="158" width="520" height="58" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="590" cy="187" r="13" fill="#059669"/>
+<text x="590" y="192" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="618" y="193" font-size="17" fill="#475569">激活限制</text>
+<rect x="560" y="226" width="520" height="58" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="590" cy="255" r="13" fill="#059669"/>
+<text x="590" y="260" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="618" y="261" font-size="17" fill="#475569">状态提示</text>
+<rect x="560" y="294" width="520" height="58" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="590" cy="323" r="13" fill="#059669"/>
+<text x="590" y="328" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="618" y="329" font-size="17" fill="#475569">驾驶员监控</text>
+<rect x="560" y="362" width="520" height="58" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="590" cy="391" r="13" fill="#059669"/>
+<text x="590" y="396" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="618" y="397" font-size="17" fill="#475569">接管确认</text>
+<rect x="560" y="430" width="520" height="58" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="590" cy="459" r="13" fill="#059669"/>
+<text x="590" y="464" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="618" y="465" font-size="17" fill="#475569">培训告知</text>
+<rect x="40" y="512" width="1040" height="56" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="546" font-size="17" fill="#C2410C">防误用靠激活限制、状态提示、驾驶员监控、接管确认、培训告知，而不是只靠用户自觉。</text>
+<text x="40" y="622" font-size="22" fill="#2563EB" font-weight="700">L4 的人机交互：4 项</text>
+<rect x="40" y="638" width="1040" height="46" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="64" y="668" font-size="17" fill="#475569">L4 在 ODD 内不需要后援用户，但仍要：</text>
+<rect x="40" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="730" r="14" fill="#2563EB"/>
+<text x="70" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="56" y="772" font-size="16" fill="#475569">给乘客/运营方</text>
+<text x="56" y="794" font-size="16" fill="#475569">状态提示</text>
+<rect x="305" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="335" cy="730" r="14" fill="#2563EB"/>
+<text x="335" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="321" y="772" font-size="16" fill="#475569">说明能力边界</text>
+<text x="321" y="794" font-size="16" fill="#475569">和退出策略</text>
+<rect x="570" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="600" cy="730" r="14" fill="#2563EB"/>
+<text x="600" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="586" y="772" font-size="16" fill="#475569">定义远程协助/</text>
+<text x="586" y="794" font-size="16" fill="#475569">运营监控角色</text>
+<rect x="835" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="865" cy="730" r="14" fill="#2563EB"/>
+<text x="865" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="851" y="786" font-size="16" fill="#475569">处理乘客误操作</text>
+<rect x="40" y="816" width="1040" height="62" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="853" font-size="18" fill="#2563EB" font-weight="700">“无人接管”不等于“无需交互设计”。</text>
+</svg>

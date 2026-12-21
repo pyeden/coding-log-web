@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图 2 L3 接管能力监测 5 项与用户告知 7 项：L3 接管能力监测至少覆盖驾驶人是否在驾驶位、系安全带，视线/注意力是否在合理区域，是否分心、疲劳、使用手机，是否响应接管请求，接管后是否真正控制车辆；附录 A 对接管能力监测提出技术要求，技术路线可用摄像头、方向盘、座椅、生物信号等，但要有证据证明有效，不能只做手扶方向盘检测；用户告知 7 项为驾驶自动化等级、能力范围与 ODD、局限性、控制策略、用户角色转换、接管责任、使用说明/培训，渠道包括说明书、官网、车载显示终端等，只写在厚手册里不算有效告知。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 L3 接管能力监测 5 项与用户告知 7 项</title>
+<desc>L3 接管能力监测至少覆盖 5 项：驾驶人是否在驾驶位、系安全带；视线/注意力是否在合理区域；是否分心、疲劳、使用手机；是否响应接管请求；接管后是否真正控制车辆。附录 A 对接管能力监测提出技术要求；技术路线可以是摄像头、方向盘、座椅、生物信号等，但要有证据证明有效，不能只做“手扶方向盘”检测。用户告知 7 项：驾驶自动化等级、能力范围与 ODD、局限性、控制策略、用户角色转换、接管责任、使用说明/培训；渠道包括说明书、官网、车载显示终端等，只写在厚手册里不算有效告知。</desc>
+<rect width="1120" height="760" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 L3 接管能力监测 5 项与用户告知 7 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">L3 必须监测驾驶人接管能力；车辆制造商要清晰告知用户。</text>
+<text x="40" y="140" font-size="22" fill="#2563EB" font-weight="700">L3 接管能力监测：至少覆盖 5 项</text>
+<rect x="40" y="158" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="190" r="15" fill="#2563EB"/>
+<text x="72" y="195" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="100" y="196" font-size="17" fill="#475569">驾驶人是否在驾驶位、系安全带</text>
+<rect x="560" y="158" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="592" cy="190" r="15" fill="#2563EB"/>
+<text x="592" y="195" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="620" y="196" font-size="17" fill="#475569">视线/注意力是否在合理区域</text>
+<rect x="40" y="232" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="264" r="15" fill="#2563EB"/>
+<text x="72" y="269" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="100" y="270" font-size="17" fill="#475569">是否分心、疲劳、使用手机</text>
+<rect x="560" y="232" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="592" cy="264" r="15" fill="#2563EB"/>
+<text x="592" y="269" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="620" y="270" font-size="17" fill="#475569">是否响应接管请求</text>
+<rect x="40" y="306" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="338" r="15" fill="#2563EB"/>
+<text x="72" y="343" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="100" y="344" font-size="17" fill="#475569">接管后是否真正控制车辆</text>
+<rect x="40" y="390" width="1040" height="86" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="422" font-size="18" fill="#EA580C" font-weight="700">附录 A 对接管能力监测提出技术要求</text>
+<text x="64" y="450" font-size="16" fill="#475569">技术路线可用摄像头、方向盘、座椅、生物信号等，但要有证据证明有效；不能只做“手扶方向盘”检测。</text>
+<text x="40" y="532" font-size="22" fill="#059669" font-weight="700">用户告知：7 项</text>
+<rect x="40" y="550" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="68" cy="578" r="14" fill="#059669"/>
+<text x="68" y="583" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="56" y="616" font-size="17" fill="#475569">驾驶自动化等级</text>
+<rect x="250" y="550" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="278" cy="578" r="14" fill="#059669"/>
+<text x="278" y="583" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="266" y="616" font-size="17" fill="#475569">能力范围与 ODD</text>
+<rect x="460" y="550" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="488" cy="578" r="14" fill="#059669"/>
+<text x="488" y="583" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="476" y="616" font-size="17" fill="#475569">局限性</text>
+<rect x="670" y="550" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="698" cy="578" r="14" fill="#059669"/>
+<text x="698" y="583" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="686" y="616" font-size="17" fill="#475569">控制策略</text>
+<rect x="880" y="550" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="908" cy="578" r="14" fill="#059669"/>
+<text x="908" y="583" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="896" y="616" font-size="17" fill="#475569">用户角色转换</text>
+<rect x="40" y="650" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="68" cy="678" r="14" fill="#059669"/>
+<text x="68" y="683" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="56" y="716" font-size="17" fill="#475569">接管责任</text>
+<rect x="250" y="650" width="200" height="84" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="278" cy="678" r="14" fill="#059669"/>
+<text x="278" y="683" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+<text x="266" y="716" font-size="17" fill="#475569">使用说明/培训</text>
+<rect x="470" y="650" width="610" height="84" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="492" y="686" font-size="16" fill="#475569">告知渠道：说明书、官网、车载显示终端等。</text>
+<text x="492" y="714" font-size="16" fill="#C2410C">只写在厚手册里不算有效告知。</text>
+</svg>
