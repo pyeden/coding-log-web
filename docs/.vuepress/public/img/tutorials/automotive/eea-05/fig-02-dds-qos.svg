@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 2 DDS 以数据为中心的发布订阅与 QoS，以及与 RPC 的对比：SOME/IP 是面向服务的 RPC 风格协议，适合我要调用一个能力；DDS 是以数据为中心的发布订阅模型，由 OMG 标准化，不强调调用某个方法，而强调某个 Topic 上的数据样本，QoS 策略可靠性、持久性、时限、所有权是其核心表达力，同一个 Topic 可靠性可以按需选择，天然适合传感器数据流与分布式状态共享；DDS 适合我要持续获得一类数据，选择依据是通信模式而不是供应商熟悉度。">
+  <title>图 2 DDS 以数据为中心的发布订阅与 QoS，以及与 RPC 的对比</title>
+  <desc>依据原文「核心概念」与「小结与参考」绘制：左侧为 SOME/IP 的 RPC 调用式，客户端发请求、服务端回响应，适合我要调用一个能力；右侧为 DDS 以数据为中心的发布订阅模型，由 OMG 标准化，发布者与订阅者围绕某个 Topic 上的数据样本，天然适合传感器数据流与分布式状态共享；下方为 QoS 策略可靠性、持久性、时限、所有权，同一个 Topic 可靠性可以按需选择；底部为按通信模式选型的结论。</desc>
+  <defs>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 DDS 以数据为中心的发布订阅与 QoS</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">RPC 调用式与数据流式的对比（文字与数字均取自原文）</text>
+
+  <rect x="48" y="126" width="496" height="360" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="496" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">SOME/IP：RPC 调用式</text>
+  <text x="68" y="204" font-size="20" font-weight="700" fill="#0F172A">「我要调用一个能力」</text>
+
+  <rect x="68" y="234" width="150" height="76" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="143" y="278" font-size="20" font-weight="700" fill="#0F172A" text-anchor="middle">客户端</text>
+  <rect x="354" y="234" width="170" height="76" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="439" y="278" font-size="20" font-weight="700" fill="#2563EB" text-anchor="middle">服务端</text>
+  <line x1="222" y1="258" x2="346" y2="258" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="286" y="250" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">请求</text>
+  <line x1="350" y1="288" x2="226" y2="288" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="286" y="306" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">响应</text>
+
+  <text x="68" y="344" font-size="16" font-weight="400" fill="#0F172A">客户端发请求、服务端回响应，</text>
+  <text x="68" y="370" font-size="16" font-weight="400" fill="#0F172A">也支持单向通知与事件订阅。</text>
+
+  <rect x="68" y="388" width="456" height="78" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="84" y="420" font-size="18" font-weight="700" fill="#2563EB">面向服务的 RPC 风格协议</text>
+  <text x="84" y="448" font-size="16" font-weight="400" fill="#0F172A">Service ID 标识服务，Method ID 标识方法</text>
+
+  <rect x="560" y="126" width="512" height="360" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="560" y="126" width="512" height="6" fill="#059669" rx="3"/>
+  <text x="580" y="166" font-size="22" font-weight="700" fill="#059669">DDS：以数据为中心</text>
+  <text x="580" y="204" font-size="16" font-weight="400" fill="#0F172A">由 OMG（Object Management Group）标准化</text>
+
+  <rect x="580" y="234" width="130" height="76" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="645" y="278" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">发布者</text>
+  <rect x="736" y="234" width="160" height="76" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="816" y="268" font-size="20" font-weight="700" fill="#2563EB" text-anchor="middle">Topic</text>
+  <text x="816" y="294" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">数据样本</text>
+  <rect x="922" y="234" width="130" height="76" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="987" y="278" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">订阅者</text>
+  <line x1="712" y1="272" x2="732" y2="272" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="898" y1="272" x2="918" y2="272" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="645" y="332" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">发布</text>
+  <text x="987" y="332" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">订阅</text>
+
+  <text x="580" y="366" font-size="16" font-weight="400" fill="#0F172A">不强调「调用某个方法」，而强调</text>
+  <text x="580" y="392" font-size="16" font-weight="400" fill="#0F172A">「某个 Topic 上的数据样本」。</text>
+  <text x="580" y="424" font-size="16" font-weight="400" fill="#059669">天然适合传感器数据流与分布式状态共享</text>
+  <text x="580" y="450" font-size="16" font-weight="400" fill="#475569">以数据为中心的发布订阅模型</text>
+
+  <rect x="48" y="502" width="1024" height="178" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="502" width="1024" height="6" fill="#059669" rx="3"/>
+  <text x="68" y="542" font-size="22" font-weight="700" fill="#059669">QoS 策略：DDS 的核心表达力</text>
+  <rect x="68" y="560" width="234" height="64" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="185" y="600" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">可靠性</text>
+  <rect x="318" y="560" width="234" height="64" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="435" y="600" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">持久性</text>
+  <rect x="568" y="560" width="234" height="64" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="685" y="600" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">时限</text>
+  <rect x="818" y="560" width="234" height="64" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="935" y="600" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">所有权</text>
+  <text x="560" y="658" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">同一个 Topic，可靠性可以按需选择</text>
+
+  <rect x="48" y="704" width="1024" height="58" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="72" y="740" font-size="18" font-weight="400" fill="#C2410C">SOME/IP 适合「我要调用一个能力」；DDS 适合「我要持续获得一类数据」——选择依据是通信模式，而不是供应商熟悉度</text>
+</svg>
