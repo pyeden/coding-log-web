@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 810" width="1120" height="810" role="img" aria-label="图 1 CAN 仲裁与错误处理：多个节点同时发送时靠标识符逐位比较决定优先级，显性位压过隐性位，输的一方自动转为接收并重试，标识符数值越小优先级越高，低优先级报文在高负载下会被持续推迟；错误处理依赖计数器与错误帧，节点发送错误计数超过阈值先进入被动错误，再进入 Bus-Off，主动断开总线以保护网络，架构上必须为 Bus-Off 设计恢复策略。">
+  <title>图 1 CAN 仲裁与错误处理</title>
+  <desc>依据原文「核心概念」绘制：上半部分为逐位仲裁，多个节点同时发送时显性位压过隐性位，标识符数值越小优先级越高，低优先级报文在高负载下会被持续推迟；下半部分为错误计数到被动错误再到 Bus-Off 的链路，底部说明必须为 Bus-Off 设计恢复策略，否则一个节点的收发器故障可能让整车某个功能永久沉默。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="810" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 CAN 仲裁与错误处理</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">逐位仲裁、错误计数与 Bus-Off：文字与结论均取自原文「核心概念」</text>
+
+  <rect x="48" y="126" width="1024" height="332" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="1024" height="6" fill="#2563EB" rx="3"/>
+  <text x="72" y="170" font-size="22" font-weight="700" fill="#2563EB">① 仲裁：显性位压过隐性位，标识符逐位比较</text>
+  <text x="72" y="202" font-size="16" font-weight="400" fill="#475569">多个节点同时发送时，靠标识符逐位比较决定优先级；输的一方自动转为接收并重试。</text>
+
+  <rect x="72" y="226" width="296" height="92" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="220" y="264" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">多个节点同时发送</text>
+  <text x="220" y="294" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">靠标识符逐位比较</text>
+  <line x1="374" y1="272" x2="402" y2="272" stroke="#475569" stroke-width="2"/>
+  <polygon points="401,264 412,272 401,280" fill="#475569"/>
+  <rect x="412" y="226" width="296" height="92" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="560" y="264" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">显性位压过隐性位</text>
+  <text x="560" y="294" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">决定优先级</text>
+  <line x1="714" y1="272" x2="742" y2="272" stroke="#475569" stroke-width="2"/>
+  <polygon points="741,264 752,272 741,280" fill="#475569"/>
+  <rect x="752" y="226" width="296" height="92" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="900" y="264" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">输的一方自动转为接收</text>
+  <text x="900" y="294" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">并重试</text>
+
+  <rect x="72" y="340" width="460" height="94" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="92" y="378" font-size="16" font-weight="700" fill="#1D4ED8">标识符数值越小 → 优先级越高</text>
+  <text x="92" y="410" font-size="16" font-weight="400" fill="#0F172A">数值越大 → 优先级越低</text>
+  <rect x="556" y="340" width="492" height="94" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="576" y="378" font-size="16" font-weight="700" fill="#C2410C">低优先级报文在高负载下会被持续推迟</text>
+  <text x="576" y="410" font-size="16" font-weight="400" fill="#C2410C">这是 CAN 最容易被忽视的实时性风险</text>
+
+  <rect x="48" y="478" width="1024" height="302" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="478" width="1024" height="6" fill="#EA580C" rx="3"/>
+  <text x="72" y="524" font-size="22" font-weight="700" fill="#EA580C">② 错误处理：错误计数 → 被动错误 → Bus-Off</text>
+  <text x="72" y="556" font-size="16" font-weight="400" fill="#475569">错误处理依赖计数器与错误帧；节点发送错误计数超过阈值会先进入被动错误，再进入 Bus-Off。</text>
+
+  <rect x="72" y="578" width="300" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="222" y="614" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">错误计数 + 错误帧</text>
+  <text x="222" y="644" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">节点发送错误计数超过阈值</text>
+  <line x1="378" y1="626" x2="406" y2="626" stroke="#475569" stroke-width="2"/>
+  <polygon points="405,618 416,626 405,634" fill="#475569"/>
+  <rect x="416" y="578" width="236" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="534" y="614" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">被动错误</text>
+  <text x="534" y="644" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">先进入</text>
+  <line x1="658" y1="626" x2="686" y2="626" stroke="#475569" stroke-width="2"/>
+  <polygon points="685,618 696,626 685,634" fill="#475569"/>
+  <rect x="696" y="578" width="352" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="872" y="614" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">Bus-Off</text>
+  <text x="872" y="644" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">主动断开总线以保护网络</text>
+
+  <rect x="72" y="696" width="976" height="66" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="92" y="724" font-size="16" font-weight="700" fill="#C2410C">架构上必须为 Bus-Off 设计恢复策略</text>
+  <text x="92" y="750" font-size="16" font-weight="400" fill="#475569">否则一个节点的收发器故障可能让整车某个功能永久沉默</text>
+</svg>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 810" width="1120" height="810" role="img" aria-label="图 2 经典 CAN、CAN FD 与 LIN 对照：经典 CAN 一帧最多 8 字节、仲裁段与数据段同速、显性位压过隐性位并靠标识符逐位比较；CAN FD 载荷扩到 64 字节、数据段提速、引入新的 CRC 机制，按 ISO 11898-1 数据段速率上限 5 Mbit/s；LIN 单线、单主多从、速率通常 20 kbit/s 以内，靠主节点调度表轮询，适合车门、座椅、后视镜这类对时延不敏感的执行器。">
+  <title>图 2 经典 CAN、CAN FD 与 LIN 对照</title>
+  <desc>依据原文「核心概念」与「关键设计与示例：总线负载与 LIN 调度」绘制：三列对照经典 CAN、CAN FD 与 LIN 的载荷、速率、机制与适用场景，底部说明 CAN FD 通过提高数据段速率降低大载荷报文的占用时间，但仲裁段仍按原速率，短报文可能因额外开销变慢，这是选型时最常见的误算。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="810" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 经典 CAN、CAN FD 与 LIN 对照</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">三列对照载荷、速率、机制与适用场景（文字与数字均取自原文）</text>
+
+  <rect x="48" y="126" width="320" height="590" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="320" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">经典 CAN</text>
+  <line x1="68" y1="182" x2="348" y2="182" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <rect x="64" y="198" width="288" height="94" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="226" font-size="16" font-weight="700" fill="#475569">载荷</text>
+  <text x="80" y="258" font-size="16" font-weight="400" fill="#0F172A">一帧最多 8 字节</text>
+  <rect x="64" y="304" width="288" height="112" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="332" font-size="16" font-weight="700" fill="#475569">速率</text>
+  <text x="80" y="364" font-size="16" font-weight="400" fill="#0F172A">仲裁段与数据段同速</text>
+  <rect x="64" y="430" width="288" height="112" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="458" font-size="16" font-weight="700" fill="#475569">仲裁</text>
+  <text x="80" y="490" font-size="16" font-weight="400" fill="#0F172A">显性位压过隐性位</text>
+  <text x="80" y="518" font-size="16" font-weight="400" fill="#0F172A">标识符逐位比较</text>
+  <rect x="64" y="548" width="288" height="152" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="576" font-size="16" font-weight="700" fill="#475569">选型</text>
+  <text x="80" y="604" font-size="16" font-weight="400" fill="#0F172A">判断一条新链路该不该用</text>
+  <text x="80" y="630" font-size="16" font-weight="400" fill="#0F172A">CAN，看的是它对确定性的</text>
+  <text x="80" y="656" font-size="16" font-weight="400" fill="#0F172A">要求与载荷规模，而不是</text>
+  <text x="80" y="682" font-size="16" font-weight="400" fill="#0F172A">「是否先进」</text>
+
+  <rect x="400" y="126" width="320" height="590" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="400" y="126" width="320" height="6" fill="#059669" rx="3"/>
+  <text x="420" y="166" font-size="22" font-weight="700" fill="#059669">CAN FD</text>
+  <line x1="420" y1="182" x2="700" y2="182" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <rect x="416" y="198" width="288" height="94" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="432" y="226" font-size="16" font-weight="700" fill="#475569">载荷</text>
+  <text x="432" y="258" font-size="16" font-weight="400" fill="#0F172A">载荷扩到 64 字节</text>
+  <rect x="416" y="304" width="288" height="112" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="432" y="332" font-size="16" font-weight="700" fill="#475569">速率</text>
+  <text x="432" y="364" font-size="16" font-weight="400" fill="#0F172A">数据段提速</text>
+  <text x="432" y="392" font-size="16" font-weight="400" fill="#0F172A">仲裁段仍按原速率</text>
+  <rect x="416" y="430" width="288" height="112" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="432" y="458" font-size="16" font-weight="700" fill="#475569">CRC</text>
+  <text x="432" y="490" font-size="16" font-weight="400" fill="#0F172A">引入新的 CRC 机制</text>
+  <rect x="416" y="548" width="288" height="152" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="432" y="576" font-size="16" font-weight="700" fill="#475569">边界</text>
+  <text x="432" y="604" font-size="16" font-weight="400" fill="#0F172A">按 ISO 11898-1，数据段速率</text>
+  <text x="432" y="630" font-size="16" font-weight="400" fill="#0F172A">上限为 5 Mbit/s；更高的速率</text>
+  <text x="432" y="656" font-size="16" font-weight="400" fill="#0F172A">属于非标实现，需按具体</text>
+  <text x="432" y="682" font-size="16" font-weight="400" fill="#0F172A">控制器与收发器能力评估</text>
+
+  <rect x="752" y="126" width="320" height="590" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="752" y="126" width="320" height="6" fill="#EA580C" rx="3"/>
+  <text x="772" y="166" font-size="22" font-weight="700" fill="#EA580C">LIN</text>
+  <line x1="772" y1="182" x2="1052" y2="182" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <rect x="768" y="198" width="288" height="94" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="784" y="226" font-size="16" font-weight="700" fill="#475569">拓扑</text>
+  <text x="784" y="258" font-size="16" font-weight="400" fill="#0F172A">单线、单主多从的低速总线</text>
+  <rect x="768" y="304" width="288" height="112" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="784" y="332" font-size="16" font-weight="700" fill="#475569">速率</text>
+  <text x="784" y="364" font-size="16" font-weight="400" fill="#0F172A">通常 20 kbit/s 以内</text>
+  <rect x="768" y="430" width="288" height="112" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="784" y="458" font-size="16" font-weight="700" fill="#475569">调度</text>
+  <text x="784" y="490" font-size="16" font-weight="400" fill="#0F172A">靠主节点的调度表轮询</text>
+  <text x="784" y="518" font-size="16" font-weight="400" fill="#0F172A">从节点只在被点名时发言</text>
+  <rect x="768" y="548" width="288" height="152" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="784" y="576" font-size="16" font-weight="700" fill="#475569">场景</text>
+  <text x="784" y="604" font-size="16" font-weight="400" fill="#C2410C">成本极低，适合车门、座椅、</text>
+  <text x="784" y="630" font-size="16" font-weight="400" fill="#C2410C">后视镜这类对时延不敏感的</text>
+  <text x="784" y="656" font-size="16" font-weight="400" fill="#C2410C">执行器</text>
+
+  <text x="48" y="754" font-size="16" font-weight="400" fill="#475569">CAN FD 通过提高数据段速率降低大载荷报文的占用时间，但仲裁段仍按原速率，</text>
+  <text x="48" y="782" font-size="16" font-weight="400" fill="#475569">短报文可能因额外开销变慢——这是选型时最常见的误算。</text>
+</svg>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 890" width="1120" height="890" role="img" aria-label="图 3 一条 DBC 片段、总线负载粗算与 LIN 调度表：上方为 BO_ 256 VCU_Status 与 BO_ 272 BCM_Cmd 及四条 SG_ 信号行；左下为总线负载粗算，所有报文帧长除以周期之和除以波特率，500 kbit/s 经典 CAN、平均帧长 130 bit、满载余量 30% 以上；右下为 LIN 调度表时隙 1 到 4，MasterReq、DoorStatus、MirrorPos 与 DiagFrame。">
+  <title>图 3 一条 DBC 片段、总线负载粗算与 LIN 调度表</title>
+  <desc>依据原文「关键设计与示例：一条 DBC 片段」与「关键设计与示例：总线负载与 LIN 调度」绘制：DBC 代码块逐字保留；总线负载粗算为所有报文「帧长除以周期」之和除以波特率，500 kbit/s 经典 CAN 平均帧长按 130 bit 估算、满载余量应留到 30% 以上，CAN FD 数据段提速但仲裁段仍按原速率，短报文可能因额外开销变慢；LIN 调度表依据原文时隙 1 到 4 的帧、方向、周期与说明绘制，调度表决定最坏响应时间而不是平均响应时间。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="890" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 一条 DBC 片段、总线负载粗算与 LIN 调度表</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">信号定义、负载算式与调度时隙：文字、代码与数字均取自原文</text>
+
+  <rect x="48" y="126" width="1024" height="300" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="1024" height="6" fill="#2563EB" rx="3"/>
+  <text x="72" y="166" font-size="22" font-weight="700" fill="#2563EB">① 一条 DBC 片段：信号定义的业界通用格式</text>
+  <text x="72" y="198" font-size="16" font-weight="400" fill="#475569">架构交付给软件团队的第一份可执行合同通常就是它；以下代码块按原文逐字保留</text>
+  <rect x="72" y="214" width="976" height="192" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="92" y="244" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve">BO_ 256 VCU_Status: 8 VCU</text>
+  <text x="92" y="270" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve"> SG_ VehSpeed : 0|16@1+ (0.01,0) [0|250] "km/h" BCM,IC</text>
+  <text x="92" y="296" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve"> SG_ GearPos : 16|4@1+ (1,0) [0|8] "" IC</text>
+  <text x="92" y="322" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve"> SG_ DriveMode : 20|2@1+ (1,0) [0|3] "" IC</text>
+  <text x="92" y="348" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve">BO_ 272 BCM_Cmd: 8 BCM</text>
+  <text x="92" y="374" class="code" font-size="16" font-weight="400" fill="#0F172A" xml:space="preserve"> SG_ DoorLockReq : 0|1@1+ (1,0) [0|1] "" VCU</text>
+
+  <rect x="48" y="450" width="488" height="400" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="450" width="488" height="6" fill="#059669" rx="3"/>
+  <text x="72" y="490" font-size="22" font-weight="700" fill="#059669">② 总线负载粗算</text>
+  <rect x="72" y="508" width="440" height="84" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="92" y="540" font-size="16" font-weight="700" fill="#047857">所有报文「帧长 ÷ 周期」之和</text>
+  <text x="92" y="568" font-size="16" font-weight="700" fill="#047857">÷ 波特率</text>
+  <text x="72" y="628" font-size="16" font-weight="400" fill="#0F172A">一条 500 kbit/s 的经典 CAN</text>
+  <text x="72" y="658" font-size="16" font-weight="400" fill="#0F172A">平均帧长按 130 bit 估算</text>
+  <text x="72" y="688" font-size="16" font-weight="700" fill="#C2410C">满载余量应留到 30% 以上</text>
+  <line x1="72" y1="712" x2="512" y2="712" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="72" y="742" font-size="16" font-weight="400" fill="#475569">CAN FD 通过提高数据段速率降低</text>
+  <text x="72" y="768" font-size="16" font-weight="400" fill="#475569">大载荷报文的占用时间，但仲裁段</text>
+  <text x="72" y="794" font-size="16" font-weight="400" fill="#475569">仍按原速率，短报文可能因额外</text>
+  <text x="72" y="820" font-size="16" font-weight="400" fill="#C2410C">开销变慢——这是选型时最常见的误算。</text>
+
+  <rect x="560" y="450" width="512" height="400" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="560" y="450" width="512" height="6" fill="#EA580C" rx="3"/>
+  <text x="584" y="490" font-size="22" font-weight="700" fill="#EA580C">③ LIN 调度表</text>
+  <text x="584" y="520" font-size="16" font-weight="400" fill="#475569">靠主节点的调度表轮询，从节点只在被点名时发言</text>
+  <rect x="584" y="536" width="464" height="40" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+  <text x="615" y="562" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">时隙</text>
+  <text x="712" y="562" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">帧</text>
+  <text x="821" y="562" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">方向</text>
+  <text x="910" y="562" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">周期</text>
+  <text x="1002" y="562" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">说明</text>
+  <rect x="584" y="576" width="464" height="42" fill="#FFFFFF" stroke="#EA580C" stroke-width="0.8"/>
+  <text x="615" y="603" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">1</text>
+  <text x="712" y="603" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">MasterReq</text>
+  <text x="821" y="603" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">主→从</text>
+  <text x="910" y="603" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">20 ms</text>
+  <text x="1002" y="603" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">广播命令</text>
+  <rect x="584" y="618" width="464" height="42" fill="#FFF7ED" stroke="#EA580C" stroke-width="0.8"/>
+  <text x="615" y="645" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">2</text>
+  <text x="712" y="645" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">DoorStatus</text>
+  <text x="821" y="645" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">从→主</text>
+  <text x="910" y="645" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">20 ms</text>
+  <text x="1002" y="645" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">状态回读</text>
+  <rect x="584" y="660" width="464" height="42" fill="#FFFFFF" stroke="#EA580C" stroke-width="0.8"/>
+  <text x="615" y="687" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">3</text>
+  <text x="712" y="687" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">MirrorPos</text>
+  <text x="821" y="687" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">从→主</text>
+  <text x="910" y="687" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">50 ms</text>
+  <text x="1002" y="687" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">位置反馈</text>
+  <rect x="584" y="702" width="464" height="42" fill="#FFF7ED" stroke="#EA580C" stroke-width="0.8"/>
+  <text x="615" y="729" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">4</text>
+  <text x="712" y="729" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">DiagFrame</text>
+  <text x="821" y="729" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">双向</text>
+  <text x="910" y="729" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">事件触发</text>
+  <text x="1002" y="729" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">诊断与配置</text>
+  <text x="584" y="780" font-size="16" font-weight="400" fill="#0F172A">调度表决定了最坏响应时间，而不是平均响应时间。</text>
+  <text x="584" y="806" font-size="16" font-weight="400" fill="#475569">把关键状态放进 50 ms 时隙，再抱怨「反应慢」，</text>
+  <text x="584" y="832" font-size="16" font-weight="400" fill="#475569">是需求没写清而不是总线不行。</text>
+</svg>
