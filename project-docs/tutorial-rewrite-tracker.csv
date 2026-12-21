@@ -132,7 +132,7 @@
 131,P3,汽车开发/01.EEA整车电子电气架构学习笔记,docs/10.汽车开发/01.EEA整车电子电气架构学习笔记/13.开发流程、工具链与学习路线.md,/pages/2b8f6e4d9c1a7530/,开发流程、工具链与学习路线,0,1159,已上线,pm,f6a5b01,2026-12-21-tutorial-automotive-eea13-f6a5b01,2026-12-21,3新图(V模型/交付物与验证层次/四阶段学习路线)+教程骨架; 原文6节+交付物表+学习路线块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/vehicle-dev/ 200; EEA全书14篇收官
 132,P3,汽车开发/02.整车开发流程与项目管理.md,docs/10.汽车开发/02.整车开发流程与项目管理.md,/note/vehicle-dev/,整车开发流程与项目管理,0,3586,已上线,pm,c76c8d4,2026-12-21-tutorial-automotive-vehicle-dev-c76c8d4,2026-12-21,3新图(门禁阶段链路/变更成本曲线/三类证据与变更影响面)+教程骨架; 原文9节+4表+8条清单+6内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/vehicle-integration/ 200
 133,P3,汽车开发/03.整车集成与性能属性.md,docs/10.汽车开发/03.整车集成与性能属性.md,/note/vehicle-integration/,整车集成与性能属性,0,3228,已上线,pm,5a929b3,2026-12-21-tutorial-automotive-vehicle-integration-5a929b3,2026-12-21,3新图(属性目标分解/验证链条与方案取舍/交付物与余量预算)+教程骨架; 原文9节+4表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/body-interior/ 200
-134,P3,汽车开发/04.车身与内外饰.md,docs/10.汽车开发/04.车身与内外饰.md,/note/body-interior/,车身与内外饰,0,3199,待改造,,,,,
+134,P3,汽车开发/04.车身与内外饰.md,docs/10.汽车开发/04.车身与内外饰.md,/note/body-interior/,车身与内外饰,0,3199,开发中,coder,,,,
 135,P3,汽车开发/05.底盘系统.md,docs/10.汽车开发/05.底盘系统.md,/note/chassis/,底盘系统,0,3253,待改造,,,,,
 136,P3,汽车开发/06.动力总成与三电.md,docs/10.汽车开发/06.动力总成与三电.md,/note/powertrain/,动力总成与三电,0,4777,待改造,,,,,
 137,P3,汽车开发/07.热管理.md,docs/10.汽车开发/07.热管理.md,/note/thermal/,热管理,0,3958,待改造,,,,,
