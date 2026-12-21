@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-label="图 2 GB 44721—2026 时间表：2024-09-29 GB/T 44721-2024 推荐性标准实施，2026-07-30 GB 44721-2026 强制性标准发布，2027-07-01 GB 44721-2026 正式实施；标准发布到实施之间只有约一年，留给整改的时间并不宽裕；2027-07-01 前，企业要做完差距分析、安全档案、确认性试验和准入准备。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 GB 44721—2026 时间表</title>
+<desc>三个时间节点组成的标准时间表：2024-09-29 GB/T 44721-2024 推荐性标准实施；2026-07-30 GB 44721-2026 强制性标准发布；2027-07-01 GB 44721-2026 正式实施。发布与实施之间只有约一年。2027-07-01 前，企业要做完差距分析、安全档案、确认性试验和准入准备，留给整改的时间并不宽裕。</desc>
+<rect width="1120" height="660" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 GB 44721—2026 时间表</text>
+<text x="40" y="88" font-size="16" fill="#475569">三个节点看清：2024 推荐性实施 → 2026 强制发布 → 2027 正式实施。</text>
+<rect x="50" y="110" width="300" height="160" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="70" y="144" font-size="16" fill="#475569">节点 1</text>
+<text x="70" y="184" font-size="22" fill="#2563EB" font-weight="700">2024-09-29</text>
+<text x="70" y="218" font-size="18" fill="#2563EB">GB/T 44721-2024</text>
+<text x="70" y="248" font-size="16" fill="#475569">推荐性标准实施</text>
+<rect x="390" y="110" width="330" height="160" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="410" y="144" font-size="16" fill="#475569">节点 2</text>
+<text x="410" y="184" font-size="22" fill="#EA580C" font-weight="700">2026-07-30</text>
+<text x="410" y="218" font-size="18" fill="#2563EB">GB 44721-2026</text>
+<text x="410" y="248" font-size="16" fill="#C2410C">强制性标准发布</text>
+<rect x="760" y="110" width="310" height="160" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="780" y="144" font-size="16" fill="#475569">节点 3</text>
+<text x="780" y="184" font-size="22" fill="#059669" font-weight="700">2027-07-01</text>
+<text x="780" y="218" font-size="18" fill="#2563EB">GB 44721-2026</text>
+<text x="780" y="248" font-size="16" fill="#475569">正式实施</text>
+<text x="735" y="312" font-size="16" fill="#C2410C" font-weight="700" text-anchor="middle">约一年</text>
+<line x1="565" y1="326" x2="905" y2="326" stroke="#EA580C" stroke-width="2"/>
+<line x1="565" y1="326" x2="565" y2="338" stroke="#EA580C" stroke-width="2"/>
+<line x1="905" y1="326" x2="905" y2="338" stroke="#EA580C" stroke-width="2"/>
+<line x1="70" y1="350" x2="1040" y2="350" stroke="#475569" stroke-width="3"/>
+<circle cx="200" cy="350" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="555" cy="350" r="10" fill="#EA580C" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="915" cy="350" r="10" fill="#059669" stroke="#FFFFFF" stroke-width="3"/>
+<text x="200" y="386" font-size="16" fill="#475569" text-anchor="middle">实施</text>
+<text x="555" y="386" font-size="16" fill="#475569" text-anchor="middle">发布</text>
+<text x="915" y="386" font-size="16" fill="#475569" text-anchor="middle">正式实施</text>
+<rect x="40" y="410" width="1040" height="190" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="70" y="452" font-size="20" fill="#EA580C" font-weight="700">整改提醒</text>
+<text x="70" y="494" font-size="18" fill="#475569">2027-07-01 前，企业要做完差距分析、安全档案、确认性试验和准入准备。</text>
+<text x="70" y="534" font-size="18" fill="#C2410C" font-weight="700">标准发布到实施之间只有约一年，留给整改的时间并不宽裕。</text>
+<text x="70" y="574" font-size="16" fill="#475569">时间表三节点来自原文「时间表」；发布 2026-07-30，实施 2027-07-01。</text>
+</svg>
