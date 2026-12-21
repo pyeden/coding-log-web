@@ -31,7 +31,7 @@
   <text class="mono" x="72" y="684" font-size="16" fill="#059669">tag(['Hello ', ' world ', ''], 15, 50)</text>
   <text x="72" y="714" font-size="16" fill="#475569">原文运行结果："Hello "、" world "、""、15、50、"OK"（tag 函数的一种写法返回 "OK"）。</text>
 
-  <rect x="48" y="790" width="1024" height="420" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="48" y="790" width="1024" height="400" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="72" y="828" font-size="22" fill="#C2410C" font-weight="700">三、应用与 raw 属性</text>
   <text x="72" y="854" font-size="16" fill="#0F172A">“标签模板”的一个重要应用，就是过滤 HTML 字符串，防止用户输入恶意内容（SaferHTML 示例）。</text>
   <text x="72" y="882" font-size="16" fill="#0F172A">另一个应用是多语言转换（国际化处理）：</text>

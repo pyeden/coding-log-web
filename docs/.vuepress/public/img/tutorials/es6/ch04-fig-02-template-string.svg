@@ -39,7 +39,7 @@
   <text class="mono" x="72" y="736" font-size="16" fill="#0F172A">JSON.stringify('\uDF06\uD834')</text>
   <text class="mono" x="660" y="736" font-size="16" fill="#059669">// ""\\udf06\\ud834""</text>
 
-  <rect x="48" y="790" width="1024" height="560" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="48" y="790" width="1024" height="540" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="828" font-size="22" fill="#1D4ED8" font-weight="700">三、模板字符串：反引号、多行、嵌入变量与表达式</text>
   <text x="72" y="854" font-size="16" fill="#0F172A">模板字符串是增强版的字符串，用反引号标识，可作普通字符串、定义多行字符串或嵌入变量。</text>
   <text class="mono" x="72" y="884" font-size="16" fill="#0F172A">`In JavaScript '\n' is a line-feed.`</text>
