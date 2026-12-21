@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1398" width="1120" height="1398" role="img" aria-label="图 2 正则的扩展后半部分：s 修饰符 dotAll 模式、后行断言与 Unicode 属性类。点（.）代表任意单个字符，两个例外是四个字节的 UTF-16 字符（可用 u 修饰符解决）与行终止符（line terminator character）。四个行终止符：U+000A 换行符、U+000D 回车符、U+2028 行分隔符、U+2029 段分隔符。/foo.bar/.test(&#x27;foo\nbar&#x27;) 为 false，/foo[^]bar/.test(&#x27;foo\nbar&#x27;) 为 true；ES2018 引入 s 修饰符，/foo.bar/s.test(&#x27;foo\nbar&#x27;) 为 true，这被称为 dotAll 模式，即点（dot）代表一切字符。dotAll 属性返回布尔值，表示该正则表达式是否处在 dotAll 模式：const re = /foo.bar/s 时 re.test(&#x27;foo\nbar&#x27;) 为 true、re.dotAll 为 true、re.flags 为 s；/s 与多行修饰符 /m 不冲突，一起使用时 . 匹配所有字符而 ^ 和 $ 匹配每一行的行首和行尾。JavaScript 只支持先行断言与先行否定断言；ES2018 引入后行断言，V8 引擎 4.9 版（Chrome 62）已经支持。先行断言 x(?=y) 表示 x 只有在 y 前面才匹配，/\d+(?=%)/.exec(&#x27;100% of US presidents have been male&#x27;) 得 [&quot;100&quot;]；先行否定断言 x(?!y) 写成 /x(?!y)/，/\d+(?!%)/.exec(&#x27;that’s all 44 of them&#x27;) 得 [&quot;44&quot;]；括号之中的部分不计入返回结果。后行断言 (?&lt;=y)x 表示 x 只有在 y 后面才匹配，/(?&lt;=\$)\d+/.exec(&#x27;Benjamin Franklin is on the $100 bill&#x27;) 得 [&quot;100&quot;]；后行否定断言 (?&lt;!y)x 写成 /(?&lt;!y)x/，/(?&lt;!\$)\d+/.exec(&#x27;it’s is worth about €90&#x27;) 得 [&quot;90&quot;]；括号中的部分也不计入返回结果。替换示例 const RE_DOLLAR_PREFIX = /(?&lt;=\$)foo/g，&#x27;$foo %foo foo&#x27;.replace(RE_DOLLAR_PREFIX, &#x27;bar&#x27;) 得 &#x27;$bar %foo foo&#x27;。后行断言的实现需要先匹配 x 再回到左边匹配 y 的部分，这种先右后左的执行顺序与所有其他正则操作相反；组匹配示例 /(?&lt;=(\d+)(\d+))$/.exec(&#x27;1053&#x27;) 得 [&quot;&quot;, &quot;1&quot;, &quot;053&quot;]，而 /^(\d+)(\d+)$/.exec(&#x27;1053&#x27;) 得 [&quot;1053&quot;, &quot;105&quot;, &quot;3&quot;]；反斜杠引用顺序相反，必须放在对应的那个括号之前，/(?&lt;=(o)d\1)r/.exec(&#x27;hodor&#x27;) 为 null，/(?&lt;=\1d(o))r/.exec(&#x27;hodor&#x27;) 得 [&quot;r&quot;, &quot;o&quot;]。Unicode 属性类 ES2018 引入 \p{...} 和 \P{...}，允许正则表达式匹配符合 Unicode 某种属性的所有字符；const regexGreekSymbol = /\p{Script=Greek}/u 测试 π 为 true。Unicode 属性类要指定属性名和属性值 \p{UnicodePropertyName=UnicodePropertyValue}，某些属性可只写属性名或只写属性值；\P{…} 是 \p{…} 的反向匹配。这两种类只对 Unicode 有效，使用一定要加 u 修饰符，不加 u 使用 \p 和 \P 会报错，ECMAScript 预留了这两个类。/^\p{Decimal_Number}+$/u 测试各种十进制字符为 true；\p{Number} 能匹配罗马数字，/^\p{Number}+$/u 测试 ²³¹¼½¾、㉛㉜㉝、ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ 都为 true；其他例子还有 \p{White_Space}、Emoji、/^\p{Block=Arrows}+$/u 匹配箭头字符。">
+  <title>s 修饰符 dotAll 模式、后行断言与 Unicode 属性类</title>
+  <desc>按原文 s 修饰符 dotAll 模式、后行断言、Unicode 属性类绘制：四个行终止符、点字符与 s 修饰符、dotAll 属性、先行断言与后行断言示例、先右后左的组匹配与反斜杠引用、Unicode 属性类写法与示例。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1398" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">s 修饰符 dotAll 模式、后行断言与 Unicode 属性类</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「s 修饰符：dotAll 模式」「后行断言」「Unicode 属性类」绘制；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="318" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、s 修饰符：dotAll 模式</text>
+  <text x="72" y="194" font-size="16" fill="#0F172A">正则表达式中，点（.）是特殊字符，代表任意的单个字符，但是有两个例外：</text>
+  <text x="72" y="222" font-size="16" fill="#0F172A">一个是四个字节的 UTF-16 字符（可以用 u 修饰符解决）；另一个是行终止符（line terminator character）。</text>
+  <text x="72" y="250" font-size="16" fill="#0F172A">四个行终止符：U+000A 换行符（\n）、U+000D 回车符（\r）、U+2028 行分隔符、U+2029 段分隔符。</text>
+  <text class="mono" x="72" y="278" font-size="16" fill="#0F172A">/foo.bar/.test('foo\nbar')</text>
+  <text class="mono" x="330" y="278" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="419" y="278" font-size="16" fill="#0F172A">   /foo[^]bar/.test('foo\nbar')</text>
+  <text class="mono" x="727" y="278" font-size="16" fill="#059669"> // true</text>
+  <text x="72" y="306" font-size="16" fill="#0F172A">ES2018 引入 s 修饰符，使得 . 可以匹配任意单个字符：</text>
+  <text class="mono" x="72" y="334" font-size="16" fill="#0F172A">/foo.bar/s.test('foo\nbar')</text>
+  <text class="mono" x="340" y="334" font-size="16" fill="#059669"> // true</text>
+  <text x="72" y="362" font-size="16" fill="#0F172A">这被称为 dotAll 模式，即点（dot）代表一切字符；dotAll 属性返回布尔值，表示是否处在 dotAll 模式。</text>
+  <text class="mono" x="72" y="390" font-size="16" fill="#0F172A">const re = /foo.bar/s; re.test('foo\nbar')</text>
+  <text class="mono" x="489" y="390" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="568" y="390" font-size="16" fill="#0F172A">   re.dotAll</text>
+  <text class="mono" x="687" y="390" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="766" y="390" font-size="16" fill="#0F172A">   re.flags</text>
+  <text class="mono" x="876" y="390" font-size="16" fill="#059669"> // 's'</text>
+  <text x="72" y="418" font-size="16" fill="#0F172A">/s 修饰符和多行修饰符 /m 不冲突：两者一起使用时 . 匹配所有字符，^ 和 $ 匹配每一行的行首和行尾。</text>
+  <rect x="48" y="464" width="1024" height="570" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="500" font-size="22" fill="#059669" font-weight="700">二、后行断言（lookbehind）</text>
+  <text x="72" y="534" font-size="16" fill="#0F172A">JavaScript 只支持先行断言（lookahead）和先行否定断言（negative lookahead）；</text>
+  <text x="72" y="562" font-size="16" fill="#0F172A">ES2018 引入后行断言，V8 引擎 4.9 版（Chrome 62）已经支持。</text>
+  <text x="72" y="590" font-size="16" fill="#0F172A">先行断言 x(?=y)：x 只有在 y 前面才匹配，写成 /x(?=y)/，括号之中的部分不计入返回结果：</text>
+  <text class="mono" x="72" y="618" font-size="16" fill="#0F172A">/\d+(?=%)/.exec('100% of US presidents have been male')</text>
+  <text class="mono" x="618" y="618" font-size="16" fill="#059669"> // ["100"]</text>
+  <text x="72" y="646" font-size="16" fill="#0F172A">先行否定断言 x(?!y)：x 只有不在 y 前面才匹配，写成 /x(?!y)/：</text>
+  <text class="mono" x="72" y="674" font-size="16" fill="#0F172A">/\d+(?!%)/.exec('that’s all 44 of them')</text>
+  <text class="mono" x="469" y="674" font-size="16" fill="#059669"> // ["44"]</text>
+  <text x="72" y="702" font-size="16" fill="#0F172A">后行断言 (?&lt;=y)x：x 只有在 y 后面才匹配，写成 /(?&lt;=y)x/，括号之中的部分也不计入返回结果：</text>
+  <text class="mono" x="72" y="730" font-size="16" fill="#0F172A">/(?&lt;=\$)\d+/.exec('Benjamin Franklin is on the $100 bill')</text>
+  <text class="mono" x="647" y="730" font-size="16" fill="#059669"> // ["100"]</text>
+  <text x="72" y="758" font-size="16" fill="#0F172A">后行否定断言 (?&lt;!y)x：x 只有不在 y 后面才匹配，写成 /(?&lt;!y)x/：</text>
+  <text class="mono" x="72" y="786" font-size="16" fill="#0F172A">/(?&lt;!\$)\d+/.exec('it’s is worth about €90')</text>
+  <text class="mono" x="508" y="786" font-size="16" fill="#059669"> // ["90"]</text>
+  <text x="72" y="814" font-size="16" fill="#0F172A">字符串替换：只有在美元符号后面的 foo 才会被替换：</text>
+  <text class="mono" x="72" y="842" font-size="16" fill="#0F172A">const RE_DOLLAR_PREFIX = /(?&lt;=\$)foo/g;</text>
+  <text class="mono" x="72" y="870" font-size="16" fill="#0F172A">'$foo %foo foo'.replace(RE_DOLLAR_PREFIX, 'bar')</text>
+  <text class="mono" x="548" y="870" font-size="16" fill="#059669"> // '$bar %foo foo'</text>
+  <text x="72" y="898" font-size="16" fill="#0F172A">实现：先匹配 /(?&lt;=y)x/ 的 x，然后再回到左边匹配 y 的部分——“先右后左”的执行顺序与其他正则操作相反。</text>
+  <text class="mono" x="72" y="926" font-size="16" fill="#0F172A">/(?&lt;=(\d+)(\d+))$/.exec('1053') // ["", "1", "053"]</text>
+  <text class="mono" x="72" y="954" font-size="16" fill="#0F172A">/^(\d+)(\d+)$/.exec('1053') // ["1053","105","3"]</text>
+  <text class="mono" x="72" y="982" font-size="16" fill="#0F172A">/(?&lt;=(o)d\1)r/.exec('hodor') // null</text>
+  <text class="mono" x="72" y="1010" font-size="16" fill="#0F172A">/(?&lt;=\1d(o))r/.exec('hodor') // ["r", "o"]</text>
+  <rect x="48" y="1056" width="1024" height="318" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1092" font-size="22" fill="#C2410C" font-weight="700">三、Unicode 属性类</text>
+  <text x="72" y="1126" font-size="16" fill="#0F172A">ES2018 引入一种新的类的写法 \p{...} 和 \P{...}，允许正则表达式匹配符合 Unicode 某种属性的所有字符。</text>
+  <text class="mono" x="72" y="1154" font-size="16" fill="#0F172A">const regexGreekSymbol = /\p{Script=Greek}/u; regexGreekSymbol.test('π')</text>
+  <text class="mono" x="786" y="1154" font-size="16" fill="#059669"> // true</text>
+  <text x="72" y="1182" font-size="16" fill="#0F172A">Unicode 属性类要指定属性名和属性值：\p{UnicodePropertyName=UnicodePropertyValue}。</text>
+  <text x="72" y="1210" font-size="16" fill="#0F172A">对于某些属性，可以只写属性名，或者只写属性值：\p{UnicodePropertyName}、\p{UnicodePropertyValue}。</text>
+  <text x="72" y="1238" font-size="16" fill="#0F172A">\P{…} 是 \p{…} 的反向匹配，即匹配不满足条件的字符。</text>
+  <text x="72" y="1266" font-size="16" fill="#0F172A">这两种类只对 Unicode 有效，使用时一定要加 u 修饰符；不加 u 使用 \p 和 \P 会报错，ECMAScript 预留了这两个类。</text>
+  <text class="mono" x="72" y="1294" font-size="16" fill="#0F172A">const regex = /^\p{Decimal_Number}+$/u; regex.test('𝟏𝟐𝟑𝟜𝟝𝟞𝟩𝟪𝟫𝟬𝟭𝟮𝟯𝟺𝟻𝟼')</text>
+  <text class="mono" x="766" y="1294" font-size="16" fill="#059669"> // true</text>
+  <text x="72" y="1322" font-size="16" fill="#0F172A">\p{Number} 甚至能匹配罗马数字：/^\p{Number}+$/u 测试 '²³¹¼½¾'、'㉛㉜㉝'、'ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ' 都为 true。</text>
+  <text x="72" y="1350" font-size="16" fill="#0F172A">其他例子：\p{White_Space}、[\p{Alphabetic}...]、Emoji，以及 /^\p{Block=Arrows}+$/u 匹配箭头字符。</text>
+</svg>

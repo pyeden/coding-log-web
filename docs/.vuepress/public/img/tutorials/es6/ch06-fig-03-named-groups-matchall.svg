@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1374" width="1120" height="1374" role="img" aria-label="图 3 正则的扩展收尾部分：具名组匹配与 String.prototype.matchAll()。正则表达式使用圆括号进行组匹配：const RE_DATE = /(\d{4})-(\d{2})-(\d{2})/，exec(&#x27;1999-12-31&#x27;) 得 matchObj[1] 为 1999、matchObj[2] 为 12、matchObj[3] 为 31。组匹配的问题是每一组含义不容易看出来，只能用数字序号引用，组的顺序变了就必须修改序号。ES2018 引入具名组匹配（Named Capture Groups），允许为每一个组匹配指定一个名字：/(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/；在圆括号内部、模式的头部添加问号 + 尖括号 + 组名（?&lt;year&gt;），在 exec 返回结果的 groups 属性上引用，matchObj.groups.year 为 1999、groups.month 为 12、groups.day 为 31；数字序号依然有效。如果具名组没有匹配，对应的 groups 对象属性会是 undefined：/^(?&lt;as&gt;a+)?$/ exec(&#x27;&#x27;) 得 matchObj.groups.as 为 undefined，&#x27;as&#x27; in matchObj.groups 为 true。解构赋值：let {groups: {one, two}} = /^(?&lt;one&gt;.*):(?&lt;two&gt;.*)$/u.exec(&#x27;foo:bar&#x27;) 得 one 为 foo、two 为 bar。字符串替换时使用 $&lt;组名&gt; 引用具名组：let re = /(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/u，&#x27;2015-01-02&#x27;.replace(re, &#x27;$&lt;day&gt;/$&lt;month&gt;/$&lt;year&gt;&#x27;) 得 &#x27;02/01/2015&#x27;。replace 的第二个参数也可以是函数，参数序列为 matched、capture1、capture2、capture3、position、S、groups；具名组匹配新增最后一个函数参数，即具名组构成的对象，函数内部可以直接解构赋值。引用：正则表达式内部引用具名组使用 \k&lt;组名&gt;，/^(?&lt;word&gt;[a-z]+)!\k&lt;word&gt;$/ 测试 &#x27;abc!abc&#x27; 为 true、&#x27;abc!ab&#x27; 为 false；数字引用 \1 依然有效；两种引用语法可以同时使用，/^(?&lt;word&gt;[a-z]+)!\k&lt;word&gt;!\1$/ 测试 &#x27;abc!abc!abc&#x27; 为 true、&#x27;abc!abc!ab&#x27; 为 false。多个匹配一般使用 g 或 y 修饰符在循环里面逐一取出：var regex = /t(e)(st(\d?))/g、var string = &#x27;test1test2test3&#x27;，while (match = regex.exec(string)) 共三轮，结果为 index 0、5、10 的三个数组。ES2020 增加 String.prototype.matchAll()，可以一次性取出所有匹配；返回遍历器（Iterator），而不是数组；for...of 可取出，匹配结果很大时遍历器比较节省资源；转为数组用 [...] 或 Array.from()。">
+  <title>具名组匹配与 String.prototype.matchAll()</title>
+  <desc>按原文具名组匹配与 matchAll 绘制：旧版组匹配、具名组匹配语法与 groups 属性、未匹配的 undefined、解构赋值、$&lt;组名&gt; 替换与 replace 函数参数、\k&lt;组名&gt; 与 \1 引用、matchAll 的遍历器返回与转数组。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1374" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">具名组匹配与 String.prototype.matchAll()</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「具名组匹配」（简介 / 解构赋值和替换 / 引用）与「String.prototype.matchAll()」绘制；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="318" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、具名组匹配（Named Capture Groups）</text>
+  <text x="72" y="194" font-size="16" fill="#0F172A">正则表达式使用圆括号进行组匹配：const RE_DATE = /(\d{4})-(\d{2})-(\d{2})/;</text>
+  <text x="72" y="222" font-size="16" fill="#0F172A">exec('1999-12-31') 得 matchObj[1] // 1999、matchObj[2] // 12、matchObj[3] // 31。</text>
+  <text x="72" y="250" font-size="16" fill="#0F172A">问题：每一组的匹配含义不容易看出来，只能用数字序号（如 matchObj[1]）引用；组顺序变了就得修改序号。</text>
+  <text x="72" y="278" font-size="16" fill="#0F172A">ES2018 引入具名组匹配，允许为每一个组匹配指定一个名字：/(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/</text>
+  <text x="72" y="306" font-size="16" fill="#0F172A">在圆括号内部、模式的头部添加“问号 + 尖括号 + 组名”（?&lt;year&gt;），在 exec 返回结果的 groups 属性上引用该组名。</text>
+  <text class="mono" x="72" y="334" font-size="16" fill="#0F172A">matchObj.groups.year</text>
+  <text class="mono" x="270" y="334" font-size="16" fill="#059669"> // 1999</text>
+  <text class="mono" x="350" y="334" font-size="16" fill="#0F172A">   .month</text>
+  <text class="mono" x="439" y="334" font-size="16" fill="#059669"> // 12</text>
+  <text class="mono" x="499" y="334" font-size="16" fill="#0F172A">   .day</text>
+  <text class="mono" x="568" y="334" font-size="16" fill="#059669"> // 31</text>
+  <text x="72" y="362" font-size="16" fill="#0F172A">数字序号（matchObj[1]）依然有效；具名组匹配等于为每一组匹配加上了 ID，便于描述匹配的目的。</text>
+  <text x="72" y="390" font-size="16" fill="#0F172A">如果具名组没有匹配，对应的 groups 对象属性会是 undefined：/^(?&lt;as&gt;a+)?$/ exec('') 得 groups.as // undefined。</text>
+  <text class="mono" x="72" y="418" font-size="16" fill="#0F172A">'as' in matchObj.groups</text>
+  <text class="mono" x="300" y="418" font-size="16" fill="#059669"> // true</text>
+  <text x="380" y="418" font-size="16" fill="#0F172A">（键名 as 在 groups 中始终存在）</text>
+  <rect x="48" y="464" width="1024" height="262" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="500" font-size="22" fill="#059669" font-weight="700">二、解构赋值和替换</text>
+  <text x="72" y="534" font-size="16" fill="#0F172A">有了具名组匹配以后，可以使用解构赋值直接从匹配结果上为变量赋值：</text>
+  <text class="mono" x="72" y="562" font-size="16" fill="#0F172A">let {groups: {one, two}} = /^(?&lt;one&gt;.*):(?&lt;two&gt;.*)$/u.exec('foo:bar');</text>
+  <text class="mono" x="766" y="562" font-size="16" fill="#059669"> // one: foo, two: bar</text>
+  <text x="72" y="590" font-size="16" fill="#0F172A">字符串替换时，使用 $&lt;组名&gt; 引用具名组：</text>
+  <text class="mono" x="72" y="618" font-size="16" fill="#0F172A">let re = /(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/u;</text>
+  <text class="mono" x="72" y="646" font-size="16" fill="#0F172A">'2015-01-02'.replace(re, '$&lt;day&gt;/$&lt;month&gt;/$&lt;year&gt;')</text>
+  <text class="mono" x="578" y="646" font-size="16" fill="#059669"> // '02/01/2015'</text>
+  <text x="72" y="674" font-size="16" fill="#0F172A">replace 方法的第二个参数也可以是函数，参数序列：matched、capture1、capture2、capture3、position、S、groups。</text>
+  <text x="72" y="702" font-size="16" fill="#0F172A">具名组匹配新增最后一个函数参数：具名组构成的一个对象；函数内部可直接解构赋值：let {day, month, year} = groups;</text>
+  <rect x="48" y="748" width="1024" height="206" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="784" font-size="22" fill="#C2410C" font-weight="700">三、引用</text>
+  <text x="72" y="818" font-size="16" fill="#0F172A">如果要在正则表达式内部引用某个具名组匹配，可以使用 \k&lt;组名&gt; 的写法：</text>
+  <text class="mono" x="72" y="846" font-size="16" fill="#0F172A">const RE_TWICE = /^(?&lt;word&gt;[a-z]+)!\k&lt;word&gt;$/;</text>
+  <text class="mono" x="72" y="874" font-size="16" fill="#0F172A">RE_TWICE.test('abc!abc')</text>
+  <text class="mono" x="310" y="874" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="389" y="874" font-size="16" fill="#0F172A">   .test('abc!ab')</text>
+  <text class="mono" x="568" y="874" font-size="16" fill="#C2410C"> // false</text>
+  <text x="72" y="902" font-size="16" fill="#0F172A">数字引用（\1）依然有效：/^(?&lt;word&gt;[a-z]+)!\1$/ 测试 'abc!abc' 为 true、'abc!ab' 为 false。</text>
+  <text x="72" y="930" font-size="16" fill="#0F172A">两种引用语法还可以同时使用：/^(?&lt;word&gt;[a-z]+)!\k&lt;word&gt;!\1$/ 测试 'abc!abc!abc' 为 true、'abc!abc!ab' 为 false。</text>
+  <rect x="48" y="976" width="1024" height="374" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="72" y="1012" font-size="22" fill="#334155" font-weight="700">四、String.prototype.matchAll()</text>
+  <text x="72" y="1046" font-size="16" fill="#0F172A">如果一个正则表达式在字符串里面有多个匹配，现在一般使用 g 修饰符或 y 修饰符，在循环里面逐一取出：</text>
+  <text class="mono" x="72" y="1074" font-size="16" fill="#0F172A">var regex = /t(e)(st(\d?))/g; var string = 'test1test2test3';</text>
+  <text class="mono" x="72" y="1102" font-size="16" fill="#0F172A">var matches = []; while (match = regex.exec(string)) { matches.push(match); }</text>
+  <text x="72" y="1130" font-size="16" fill="#0F172A">while 循环取出每一轮的正则匹配，一共三轮，结果分别为 index 0、index 5、index 10 的三个数组：</text>
+  <text class="mono" x="72" y="1158" font-size="16" fill="#0F172A">["test1", "e", "st1", "1", index: 0]</text>
+  <text class="mono" x="72" y="1186" font-size="16" fill="#0F172A">["test2", "e", "st2", "2", index: 5]</text>
+  <text class="mono" x="72" y="1214" font-size="16" fill="#0F172A">["test3", "e", "st3", "3", index: 10]</text>
+  <text x="72" y="1242" font-size="16" fill="#0F172A">ES2020 增加了 String.prototype.matchAll() 方法，可以一次性取出所有匹配；返回一个遍历器（Iterator），而不是数组。</text>
+  <text class="mono" x="72" y="1270" font-size="16" fill="#0F172A">for (const match of string.matchAll(regex)) { console.log(match); }</text>
+  <text class="mono" x="737" y="1270" font-size="16" fill="#059669"> // 输出上面三行</text>
+  <text x="72" y="1298" font-size="16" fill="#0F172A">因为返回的是遍历器，所以可以用 for...of 循环取出；匹配结果很大时，返回遍历器比较节省资源。</text>
+  <text class="mono" x="72" y="1326" font-size="16" fill="#0F172A">[...string.matchAll(regex)]</text>
+  <text class="mono" x="340" y="1326" font-size="16" fill="#059669"> // 转为数组方法一</text>
+  <text class="mono" x="492" y="1326" font-size="16" fill="#0F172A">   Array.from(string.matchAll(regex))</text>
+  <text class="mono" x="859" y="1326" font-size="16" fill="#059669"> // 方法二</text>
+</svg>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1706" width="1120" height="1706" role="img" aria-label="图 1 正则的扩展前半部分：RegExp 构造函数、字符串的正则方法、u 修饰符、unicode 属性、y 修饰符、sticky 属性与 flags 属性。ES5 中 RegExp 构造函数：参数是字符串时第二个参数为修饰符，new RegExp(&#x27;xyz&#x27;,&#x27;i&#x27;) 等价于 /xyz/i；参数是正则表达式时返回原有正则表达式的拷贝，new RegExp(/xyz/i) 等价于 /xyz/i；ES5 不允许此时使用第二个参数添加修饰符，new RegExp(/xyz/, &#x27;i&#x27;) 报 Uncaught TypeError。ES6 允许第一个参数为正则对象时用第二个参数指定修饰符，返回的正则表达式忽略原有修饰符，只使用新指定的修饰符，new RegExp(/abc/ig, &#x27;i&#x27;).flags 得 i。字符串对象共有 4 个方法可以使用正则表达式：match()、replace()、search()、split()；ES6 将这 4 个方法在语言内部全部调用 RegExp 的实例方法，分别调用 RegExp.prototype[Symbol.match]、[Symbol.replace]、[Symbol.search]、[Symbol.split]。u 修饰符含义为 Unicode 模式，用来正确处理大于 uFFFF 的 Unicode 字符与四个字节的 UTF-16 编码；/^\uD83D/u.test(&#x27;\uD83D\uDC2A&#x27;) 为 false，不加 u 为 true。加 u 后修改行为：点字符 /^.$/.test(&#x27;𠮷&#x27;) 为 false、/^.$/u 为 true；Unicode 字符表示法 /\u{61}/.test(&#x27;a&#x27;) 为 false、/\u{61}/u 为 true、/\u{20BB7}/u.test(&#x27;𠮷&#x27;) 为 true；量词 /𠮷{2}/ 为 false、加 u 为 true；预定义模式 /^\S$/ 为 false、加 u 为 true，codePointLength(&#x27;𠮷𠮷&#x27;) 得 2；i 修饰符 /[a-z]/i.test(&#x27;\u212A&#x27;) 为 false、/[a-z]/iu 为 true；转义 /\,/ 有效而 /\,/u 报错。unicode 属性表示是否设置了 u 修饰符：r1 为 /hello/ 时 r1.unicode 为 false，r2 为 /hello/u 时 r2.unicode 为 true。y 修饰符叫粘连（sticky）修饰符，与 g 类似也是全局匹配，后一次匹配从上一次匹配成功的下一个位置开始；g 只要剩余位置存在匹配就可，y 确保匹配必须从剩余第一个位置开始。s 为 aaa_aa_a 时 /a+/g 两次 exec 得 [&quot;aaa&quot;]、[&quot;aa&quot;]，/a+/y 得 [&quot;aaa&quot;]、null；/a+_/y 得 [&quot;aaa_&quot;]、[&quot;aa_&quot;]；y 遵守 lastIndex 且必须在指定位置发现匹配；y 隐含头部匹配标志 ^，/b/y.exec(&#x27;aba&#x27;) 为 null；/a/gy 替换 &#x27;aaxa&#x27; 得 &#x27;--xa&#x27;；&#x27;a1a2a3&#x27;.match(/a\d/y) 得 [&quot;a1&quot;]、/a\d/gy 得 [&quot;a1&quot;, &quot;a2&quot;, &quot;a3&quot;]；提取 token 时出现非法字符，y 得 [ &#x27;3&#x27; ] 而 g 得 [ &#x27;3&#x27;, &#x27;+&#x27;, &#x27;4&#x27; ]。sticky 属性表示是否设置了 y 修饰符，/hello\d/y 的 sticky 为 true；flags 属性返回修饰符，/abc/ig.source 得 abc、/abc/ig.flags 得 gi。">
+  <title>RegExp 构造函数、u 修饰符、y 修饰符与 flags 属性</title>
+  <desc>按原文 RegExp 构造函数、字符串的正则方法、u 修饰符、unicode 属性、y 修饰符、sticky 属性、flags 属性绘制：ES5/ES6 构造函数差异、4 个字符串正则方法的内部调用、u 修饰符的六项行为变化与 unicode 属性、y 的粘连匹配示例、lastIndex、替换与 token 提取、sticky 与 flags 属性。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1706" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">RegExp 构造函数、字符串的正则方法、u / y 修饰符与 flags 属性</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「RegExp 构造函数」「字符串的正则方法」「u 修饰符」「RegExp.prototype.unicode」「y 修饰符」「sticky」「flags」绘制；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="514" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、RegExp 构造函数与字符串的正则方法</text>
+  <text x="72" y="194" font-size="16" fill="#0F172A">ES5 中 RegExp 构造函数的参数有两种情况：参数是字符串时，第二个参数表示修饰符（flag）。</text>
+  <text class="mono" x="72" y="222" font-size="16" fill="#0F172A">new RegExp('xyz', 'i')</text>
+  <text class="mono" x="290" y="222" font-size="16" fill="#059669">  // 等价于 /xyz/i</text>
+  <text x="72" y="250" font-size="16" fill="#0F172A">参数是一个正则表达式时，返回一个原有正则表达式的拷贝：</text>
+  <text class="mono" x="72" y="278" font-size="16" fill="#0F172A">new RegExp(/xyz/i)</text>
+  <text class="mono" x="251" y="278" font-size="16" fill="#059669">  // 等价于 /xyz/i</text>
+  <text x="72" y="306" font-size="16" fill="#0F172A">ES5 不允许此时使用第二个参数添加修饰符，否则会报错：</text>
+  <text class="mono" x="72" y="334" font-size="16" fill="#0F172A">new RegExp(/xyz/, 'i')</text>
+  <text class="mono" x="290" y="334" font-size="16" fill="#C2410C">  // Uncaught TypeError: Cannot supply flags when</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#C2410C">                              // constructing one RegExp from another</text>
+  <text x="72" y="390" font-size="16" fill="#0F172A">ES6 改变了这种行为：第一个参数是正则对象时，第二个参数可以指定修饰符；</text>
+  <text x="72" y="418" font-size="16" fill="#0F172A">返回的正则表达式会忽略原有的修饰符，只使用新指定的修饰符：</text>
+  <text class="mono" x="72" y="446" font-size="16" fill="#0F172A">new RegExp(/abc/ig, 'i').flags</text>
+  <text class="mono" x="370" y="446" font-size="16" fill="#059669">  // "i"</text>
+  <text x="72" y="474" font-size="16" fill="#0F172A">字符串对象共有 4 个方法可以使用正则表达式：match()、replace()、search() 和 split()。</text>
+  <text x="72" y="502" font-size="16" fill="#0F172A">ES6 将这 4 个方法在语言内部全部调用 RegExp 的实例方法，全都定义在 RegExp 对象上：</text>
+  <text class="mono" x="72" y="530" font-size="16" fill="#0F172A">String.prototype.match   调用 RegExp.prototype[Symbol.match]</text>
+  <text class="mono" x="72" y="558" font-size="16" fill="#0F172A">String.prototype.replace 调用 RegExp.prototype[Symbol.replace]</text>
+  <text class="mono" x="72" y="586" font-size="16" fill="#0F172A">String.prototype.search  调用 RegExp.prototype[Symbol.search]</text>
+  <text class="mono" x="72" y="614" font-size="16" fill="#0F172A">String.prototype.split   调用 RegExp.prototype[Symbol.split]</text>
+  <rect x="48" y="660" width="1024" height="486" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="696" font-size="22" fill="#059669" font-weight="700">二、u 修饰符与 RegExp.prototype.unicode 属性</text>
+  <text x="72" y="730" font-size="16" fill="#0F172A">ES6 对正则表达式添加 u 修饰符，含义为“Unicode 模式”，用来正确处理大于 \uFFFF 的 Unicode 字符。</text>
+  <text x="72" y="758" font-size="16" fill="#0F172A">也就是说，会正确处理四个字节的 UTF-16 编码：\uD83D\uDC2A 是四个字节的 UTF-16 编码，代表一个字符。</text>
+  <text class="mono" x="72" y="786" font-size="16" fill="#0F172A">/^\uD83D/u.test('\uD83D\uDC2A')</text>
+  <text class="mono" x="380" y="786" font-size="16" fill="#059669"> // false</text>
+  <text class="mono" x="72" y="814" font-size="16" fill="#0F172A">/^\uD83D/.test('\uD83D\uDC2A')</text>
+  <text class="mono" x="370" y="814" font-size="16" fill="#C2410C">  // true</text>
+  <text x="72" y="842" font-size="16" fill="#0F172A">一旦加上 u 修饰符，就会修改下面这些正则表达式的行为：</text>
+  <text class="mono" x="72" y="870" font-size="16" fill="#0F172A">（1）点字符  /^.$/.test('𠮷') // false   /^.$/u.test('𠮷') // true</text>
+  <text x="72" y="898" font-size="16" fill="#0F172A">（2）Unicode 字符表示法（大括号表示法必须加 u 修饰符，否则会被解读为量词）：</text>
+  <text class="mono" x="72" y="926" font-size="16" fill="#0F172A">/\u{61}/.test('a')</text>
+  <text class="mono" x="251" y="926" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="340" y="926" font-size="16" fill="#0F172A">   /\u{61}/u.test('a')</text>
+  <text class="mono" x="558" y="926" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="637" y="926" font-size="16" fill="#0F172A">   /\u{20BB7}/u.test('𠮷')</text>
+  <text class="mono" x="892" y="926" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="72" y="954" font-size="16" fill="#0F172A">（3）量词  /𠮷{2}/.test('𠮷𠮷')</text>
+  <text class="mono" x="353" y="954" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="442" y="954" font-size="16" fill="#0F172A">   /𠮷{2}/u.test('𠮷𠮷')</text>
+  <text class="mono" x="668" y="954" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="72" y="982" font-size="16" fill="#0F172A">（4）预定义模式  /^\S$/.test('𠮷')</text>
+  <text class="mono" x="379" y="982" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="468" y="982" font-size="16" fill="#0F172A">   /^\S$/u.test('𠮷')</text>
+  <text class="mono" x="672" y="982" font-size="16" fill="#059669"> // true</text>
+  <text x="72" y="1010" font-size="16" fill="#0F172A">利用这一点可以写出正确返回字符串长度的函数：s = '𠮷𠮷' 的 s.length // 4，codePointLength(s) // 2。</text>
+  <text class="mono" x="72" y="1038" font-size="16" fill="#0F172A">（5）i 修饰符  /[a-z]/i.test('\u212A')</text>
+  <text class="mono" x="430" y="1038" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="519" y="1038" font-size="16" fill="#0F172A">   /[a-z]/iu.test('\u212A')</text>
+  <text class="mono" x="787" y="1038" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="72" y="1066" font-size="16" fill="#0F172A">（6）转义  /\,/ // /\,/，而 /\,/u</text>
+  <text class="mono" x="376" y="1066" font-size="16" fill="#C2410C"> // 报错</text>
+  <text x="72" y="1094" font-size="16" fill="#0F172A">正则实例对象新增 unicode 属性，表示是否设置了 u 修饰符：</text>
+  <text class="mono" x="72" y="1122" font-size="16" fill="#0F172A">const r1 = /hello/;  const r2 = /hello/u;  r1.unicode</text>
+  <text class="mono" x="598" y="1122" font-size="16" fill="#C2410C"> // false</text>
+  <text class="mono" x="687" y="1122" font-size="16" fill="#0F172A">   r2.unicode</text>
+  <text class="mono" x="816" y="1122" font-size="16" fill="#059669"> // true</text>
+  <rect x="48" y="1168" width="1024" height="514" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1204" font-size="22" fill="#C2410C" font-weight="700">三、y 修饰符、sticky 属性与 flags 属性</text>
+  <text x="72" y="1238" font-size="16" fill="#0F172A">ES6 还添加 y 修饰符，叫做“粘连”（sticky）修饰符；作用与 g 修饰符类似，也是全局匹配。</text>
+  <text x="72" y="1266" font-size="16" fill="#0F172A">后一次匹配都从上一次匹配成功的下一个位置开始。</text>
+  <text x="72" y="1294" font-size="16" fill="#0F172A">不同：g 只要剩余位置中存在匹配就可；y 确保匹配必须从剩余的第一个位置开始，这就是“粘连”的涵义。</text>
+  <text class="mono" x="72" y="1322" font-size="16" fill="#0F172A">var s = 'aaa_aa_a'; var r1 = /a+/g; var r2 = /a+/y;</text>
+  <text class="mono" x="72" y="1350" font-size="16" fill="#0F172A">r1.exec(s)</text>
+  <text class="mono" x="171" y="1350" font-size="16" fill="#059669"> // ["aaa"]</text>
+  <text class="mono" x="280" y="1350" font-size="16" fill="#0F172A">   r2.exec(s)</text>
+  <text class="mono" x="409" y="1350" font-size="16" fill="#059669"> // ["aaa"]</text>
+  <text class="mono" x="72" y="1378" font-size="16" fill="#0F172A">r1.exec(s)</text>
+  <text class="mono" x="171" y="1378" font-size="16" fill="#059669"> // ["aa"]</text>
+  <text class="mono" x="270" y="1378" font-size="16" fill="#0F172A">    r2.exec(s)</text>
+  <text class="mono" x="409" y="1378" font-size="16" fill="#C2410C"> // null</text>
+  <text x="72" y="1406" font-size="16" fill="#0F172A">如果改一下正则表达式保证每次都能头部匹配：var r = /a+_/y; r.exec(s) // ["aaa_"]；r.exec(s) // ["aa_"]</text>
+  <text x="72" y="1434" font-size="16" fill="#0F172A">lastIndex 属性：g 从指定位置开始向后搜索直到发现匹配；y 要求必须在 lastIndex 指定的位置发现匹配。</text>
+  <text class="mono" x="72" y="1462" font-size="16" fill="#0F172A">const REGEX = /a/y; REGEX.lastIndex = 2; REGEX.exec('xaya')</text>
+  <text class="mono" x="657" y="1462" font-size="16" fill="#C2410C"> // null</text>
+  <text class="mono" x="72" y="1490" font-size="16" fill="#0F172A">REGEX.lastIndex = 3; const match = REGEX.exec('xaya'); match.index</text>
+  <text class="mono" x="727" y="1490" font-size="16" fill="#059669"> // 3</text>
+  <text class="mono" x="776" y="1490" font-size="16" fill="#0F172A">  REGEX.lastIndex</text>
+  <text class="mono" x="945" y="1490" font-size="16" fill="#059669"> // 4</text>
+  <text class="mono" x="72" y="1518" font-size="16" fill="#0F172A">y 修饰符隐含了头部匹配的标志 ^：/b/y.exec('aba')</text>
+  <text class="mono" x="494" y="1518" font-size="16" fill="#C2410C"> // null</text>
+  <text class="mono" x="72" y="1546" font-size="16" fill="#0F172A">const REGEX = /a/gy; 'aaxa'.replace(REGEX, '-')</text>
+  <text class="mono" x="538" y="1546" font-size="16" fill="#059669"> // '--xa'</text>
+  <text class="mono" x="72" y="1574" font-size="16" fill="#0F172A">'a1a2a3'.match(/a\d/y)</text>
+  <text class="mono" x="290" y="1574" font-size="16" fill="#059669"> // ["a1"]</text>
+  <text class="mono" x="389" y="1574" font-size="16" fill="#0F172A">   .match(/a\d/gy)</text>
+  <text class="mono" x="568" y="1574" font-size="16" fill="#059669"> // ["a1", "a2", "a3"]</text>
+  <text x="72" y="1602" font-size="16" fill="#0F172A">应用：从字符串提取 token（词元），y 确保匹配之间不会有漏掉的字符；出现非法字符时两者行为不同。</text>
+  <text class="mono" x="72" y="1630" font-size="16" fill="#0F172A">tokenize(TOKEN_Y, '3x + 4')</text>
+  <text class="mono" x="340" y="1630" font-size="16" fill="#C2410C"> // [ '3' ]</text>
+  <text class="mono" x="449" y="1630" font-size="16" fill="#0F172A">   tokenize(TOKEN_G, '3x + 4')</text>
+  <text class="mono" x="747" y="1630" font-size="16" fill="#059669"> // [ '3', '+', '4' ]</text>
+  <text class="mono" x="72" y="1658" font-size="16" fill="#0F172A">var r = /hello\d/y; r.sticky</text>
+  <text class="mono" x="350" y="1658" font-size="16" fill="#059669"> // true</text>
+  <text class="mono" x="429" y="1658" font-size="16" fill="#0F172A">   /abc/ig.source</text>
+  <text class="mono" x="598" y="1658" font-size="16" fill="#059669"> // "abc"</text>
+  <text class="mono" x="687" y="1658" font-size="16" fill="#0F172A">   /abc/ig.flags</text>
+  <text class="mono" x="846" y="1658" font-size="16" fill="#059669"> // 'gi'</text>
+</svg>
