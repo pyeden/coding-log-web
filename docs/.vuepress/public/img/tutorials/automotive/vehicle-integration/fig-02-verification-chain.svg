@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 910" width="1120" height="910" role="img" aria-label="图 2 验证链条与方案取舍：仿真（CAE 置信度）、台架（边界条件）、整车路试（最真实）、主观评价（体感）构成相关性链条，下方列出竞品反推加经验系数、仿真驱动的前置优化、台架加整车迭代调校、主观评价主导四类方案的适用场景与代价。">
+  <title>图 2 验证链条与方案取舍</title>
+  <desc>依据原文第 4 节绘制：CAE 便宜但置信度依赖模型标定，尤其碰撞与 NVH 的内饰件建模误差很大；台架可控但边界条件与实车不同；整车路试最真实但贵且受天气与场地限制；主观评价能捕捉仪器测不到的东西，却无法在供应商之间传递。成熟做法是建立「仿真—台架—整车」的相关性链条，用实测反标模型，让三者互为校验而不是互相替代。四方案为竞品反推加经验系数、仿真驱动的前置优化、台架加整车迭代调校、主观评价主导，并标注各自适用场景与代价。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="910" fill="#FFFFFF"/>
+
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#2563EB">图 2 验证链条与方案取舍</text>
+  <text x="40" y="90" font-size="17" fill="#475569">仿真—台架—整车建立相关性链条，用实测反标模型，让三者互为校验而不是互相替代</text>
+
+  <text x="40" y="128" font-size="18" font-weight="700" fill="#2563EB">验证手段：各自的边界与相关性链条</text>
+
+  <rect x="40" y="140" width="240" height="160" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="56" y="174" font-size="19" font-weight="700" fill="#2563EB">仿真：CAE 置信度</text>
+  <text x="56" y="206" font-size="16" fill="#475569">便宜，但置信度依赖</text>
+  <text x="56" y="230" font-size="16" fill="#475569">模型标定</text>
+  <text x="56" y="254" font-size="16" fill="#475569">碰撞与 NVH 的内饰件</text>
+  <text x="56" y="278" font-size="16" fill="#475569">建模误差很大</text>
+
+  <polygon points="282,216 296,216 289,224" fill="#2563EB"/>
+
+  <rect x="300" y="140" width="240" height="160" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="316" y="174" font-size="19" font-weight="700" fill="#059669">台架：边界条件</text>
+  <text x="316" y="206" font-size="16" fill="#475569">台架可控，但边界</text>
+  <text x="316" y="230" font-size="16" fill="#475569">条件与实车不同</text>
+
+  <polygon points="542,216 556,216 549,224" fill="#059669"/>
+
+  <rect x="560" y="140" width="240" height="160" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="576" y="174" font-size="19" font-weight="700" fill="#C2410C">整车路试：最真实</text>
+  <text x="576" y="206" font-size="16" fill="#475569">整车路试最真实，但</text>
+  <text x="576" y="230" font-size="16" fill="#475569">贵且受天气与场地</text>
+  <text x="576" y="254" font-size="16" fill="#475569">限制</text>
+
+  <polygon points="802,216 816,216 809,224" fill="#EA580C"/>
+
+  <rect x="820" y="140" width="240" height="160" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="10"/>
+  <text x="836" y="174" font-size="19" font-weight="700" fill="#475569">主观评价：体感</text>
+  <text x="836" y="206" font-size="16" fill="#475569">能捕捉仪器测不到</text>
+  <text x="836" y="230" font-size="16" fill="#475569">的东西，却无法在供</text>
+  <text x="836" y="254" font-size="16" fill="#475569">应商之间传递</text>
+
+  <rect x="40" y="316" width="1040" height="106" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="60" y="344" font-size="16" font-weight="700" fill="#2563EB">成熟做法：建立「仿真—台架—整车」的相关性链条，用实测反标模型，让三者互为校验而不是互相替代。</text>
+  <text x="60" y="368" font-size="16" fill="#475569">同一份报告里必须同时给出客观数据与主观评分；</text>
+  <text x="60" y="392" font-size="16" fill="#475569">客观数据用于判是否越线，主观评价用于判是否有高级感，两者都不能单独作为放行依据。</text>
+
+  <text x="40" y="452" font-size="18" font-weight="700" fill="#059669">四方案取舍：什么时候花多少钱买确定性</text>
+
+  <rect x="40" y="466" width="1040" height="44" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="56" y="494" font-size="17" font-weight="700" fill="#2563EB">方案</text>
+  <text x="296" y="494" font-size="17" font-weight="700" fill="#059669">适用场景</text>
+  <text x="636" y="494" font-size="17" font-weight="700" fill="#C2410C">代价</text>
+
+  <rect x="40" y="510" width="1040" height="64" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="548" font-size="17" font-weight="700" fill="#2563EB">竞品反推加经验系数</text>
+  <text x="296" y="548" font-size="16" fill="#475569">改款车、成熟平台、时间紧</text>
+  <text x="636" y="548" font-size="16" fill="#475569">创新上限低，容易继承竞品缺陷</text>
+
+  <rect x="40" y="574" width="1040" height="64" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="612" font-size="17" font-weight="700" fill="#2563EB">仿真驱动的前置优化</text>
+  <text x="296" y="612" font-size="16" fill="#475569">全新平台、新能源车型</text>
+  <text x="636" y="612" font-size="16" fill="#475569">建模与算力投入大，模型置信度需标定</text>
+
+  <rect x="40" y="638" width="1040" height="64" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="676" font-size="17" font-weight="700" fill="#2563EB">台架加整车迭代调校</text>
+  <text x="296" y="676" font-size="16" fill="#475569">底盘、NVH、热管理</text>
+  <text x="636" y="676" font-size="16" fill="#475569">样车与试验场资源占用高，周期长</text>
+
+  <rect x="40" y="702" width="1040" height="64" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="740" font-size="17" font-weight="700" fill="#2563EB">主观评价主导</text>
+  <text x="296" y="740" font-size="16" fill="#475569">感知质量、驾驶性</text>
+  <text x="636" y="740" font-size="16" fill="#475569">依赖评价员水平，难量化难复现</text>
+
+  <rect x="40" y="784" width="1040" height="90" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="60" y="814" font-size="16" font-weight="700" fill="#059669">实际项目是四者叠加：先用竞品数据定基线，再用仿真做方案筛选，然后用台架与样车收敛，最后用主观评价验收。</text>
+  <text x="60" y="842" font-size="16" fill="#475569">比例随项目成熟度变化——新平台仿真占比高，改款车主观评价占比高。</text>
+</svg>

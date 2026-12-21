@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="图 3 关键交付物、余量预算与边界条件：属性目标书、属性分解表、冲突矩阵、仿真报告、试验报告、主观评价表六项交付物的内容与评审要点，余量预算的整车留多少、系统分多少、谁批准超支，以及满载与空载、冷胎与热胎、20 度与 35 度三组边界条件。">
+  <title>图 3 关键交付物、余量预算与边界条件</title>
+  <desc>依据原文第 5 节绘制：六项关键交付物为属性目标书、属性分解表、冲突矩阵、仿真报告、试验报告、主观评价表，每项列出内容与评审要点；余量要当成预算来管，写清整车留多少、系统分多少、谁批准超支，全部写进文件；边界条件包括满载与空载、冷胎与热胎、20 度与 35 度，报告不写清边界数据就没有比较意义；客观数据与主观评分都不能单独作为放行依据。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#2563EB">图 3 关键交付物、余量预算与边界条件</text>
+  <text x="40" y="90" font-size="17" fill="#475569">评审最该盯的是「余量」与「边界条件」</text>
+
+  <text x="40" y="126" font-size="18" font-weight="700" fill="#2563EB">关键交付物：6 项交付物与评审要点</text>
+
+  <rect x="40" y="140" width="1040" height="44" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="56" y="168" font-size="17" font-weight="700" fill="#2563EB">交付物</text>
+  <text x="266" y="168" font-size="17" font-weight="700" fill="#059669">内容</text>
+  <text x="686" y="168" font-size="17" font-weight="700" fill="#C2410C">评审要点</text>
+
+  <rect x="40" y="184" width="1040" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="220" font-size="17" font-weight="700" fill="#2563EB">属性目标书</text>
+  <text x="266" y="220" font-size="16" fill="#475569">十几项属性的目标值、竞品值、权重</text>
+  <text x="686" y="220" font-size="16" fill="#475569">目标是否可达、是否与定位一致</text>
+
+  <rect x="40" y="242" width="1040" height="58" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="278" font-size="17" font-weight="700" fill="#2563EB">属性分解表</text>
+  <text x="266" y="278" font-size="16" fill="#475569">系统级指标与责任人</text>
+  <text x="686" y="278" font-size="16" fill="#475569">分解是否闭合，余量分配是否合理</text>
+
+  <rect x="40" y="300" width="1040" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="336" font-size="17" font-weight="700" fill="#2563EB">冲突矩阵</text>
+  <text x="266" y="336" font-size="16" fill="#475569">属性两两影响的方向与量级</text>
+  <text x="686" y="336" font-size="16" fill="#475569">关键冲突是否都有裁决记录</text>
+
+  <rect x="40" y="358" width="1040" height="58" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="394" font-size="17" font-weight="700" fill="#2563EB">仿真报告</text>
+  <text x="266" y="394" font-size="16" fill="#475569">工况、模型、边界条件、结论</text>
+  <text x="686" y="394" font-size="16" fill="#475569">模型是否经过实测标定</text>
+
+  <rect x="40" y="416" width="1040" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="452" font-size="17" font-weight="700" fill="#2563EB">试验报告</text>
+  <text x="266" y="452" font-size="16" fill="#475569">场地、天气、胎压、载荷、数据</text>
+  <text x="686" y="452" font-size="16" fill="#475569">边界条件是否可复现</text>
+
+  <rect x="40" y="474" width="1040" height="58" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="510" font-size="17" font-weight="700" fill="#2563EB">主观评价表</text>
+  <text x="266" y="510" font-size="16" fill="#475569">评分项、权重、评价员</text>
+  <text x="686" y="510" font-size="16" fill="#475569">评价员是否受训、样本量是否足够</text>
+
+  <rect x="40" y="556" width="600" height="230" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="60" y="590" font-size="20" font-weight="700" fill="#2563EB">余量预算：把余量当成预算来管</text>
+
+  <rect x="60" y="608" width="156" height="46" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="138" y="637" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">整车留多少</text>
+  <line x1="218" y1="631" x2="250" y2="631" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="250,625 260,631 250,637" fill="#2563EB"/>
+
+  <rect x="262" y="608" width="156" height="46" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="340" y="637" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">系统分多少</text>
+  <line x1="420" y1="631" x2="452" y2="631" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="452,625 462,631 452,637" fill="#2563EB"/>
+
+  <rect x="464" y="608" width="156" height="46" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="542" y="637" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">谁批准超支</text>
+
+  <text x="60" y="686" font-size="16" fill="#475569">每个系统都倾向于多要余量，整车总量就会崩。</text>
+  <text x="60" y="712" font-size="16" fill="#475569">有效做法是把余量当成预算来管：整车留多少、系统分</text>
+  <text x="60" y="736" font-size="16" fill="#475569">多少、谁批准超支，全部写进文件。</text>
+  <text x="60" y="764" font-size="16" font-weight="700" fill="#C2410C">调校能补偿的余量通常只有一到两成。</text>
+
+  <rect x="660" y="556" width="420" height="230" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="680" y="590" font-size="20" font-weight="700" fill="#059669">边界条件：报告必须写清</text>
+
+  <rect x="680" y="606" width="120" height="44" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="8"/>
+  <text x="740" y="634" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">满载 / 空载</text>
+  <rect x="810" y="606" width="120" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="870" y="634" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle">冷胎 / 热胎</text>
+  <rect x="940" y="606" width="120" height="44" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="1000" y="634" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">20 度 / 35 度</text>
+
+  <text x="680" y="678" font-size="16" fill="#475569">同一台车在满载与空载、冷胎与热胎、20 度与</text>
+  <text x="680" y="702" font-size="16" fill="#475569">35 度环境下的表现差异可能超过方案之间的</text>
+  <text x="680" y="726" font-size="16" fill="#475569">差异，报告不写清边界，数据就没有比较意义。</text>
+  <text x="680" y="754" font-size="16" font-weight="700" fill="#059669">试验报告写清：场地、天气、胎压、载荷、数据</text>
+
+  <rect x="40" y="806" width="1040" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="60" y="836" font-size="16" font-weight="700" fill="#C2410C">数据与体感对齐：同一份报告里必须同时给出客观数据与主观评分。</text>
+  <text x="60" y="862" font-size="16" fill="#475569">客观数据用于判是否越线，主观评价用于判是否有高级感，两者都不能单独作为放行依据。</text>
+</svg>
