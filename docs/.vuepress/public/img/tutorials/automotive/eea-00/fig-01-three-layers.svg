@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1024" width="1120" height="1024" role="img" aria-label="图 1 三层视角：通信、供电与物理、软件与流程。通信层讨论 CAN、LIN、车载以太网与 TSN 以及几十毫秒控制、几毫秒闭环、微秒级同步采样的确定性；供电与物理层讨论配电、搭铁、连接器、线束走向，软件可以 OTA 而线束不能，返工成本通常是软件的数倍；软件与流程层讨论 AUTOSAR 经典平台与自适应平台、SOA、诊断与刷写、功能安全与信息安全，架构定的是哪些能力由谁提供、以什么接口暴露。">
+  <title>图 1 三层视角：通信、供电与物理、软件与流程</title>
+  <desc>依据原文「核心概念：三层视角」绘制三张纵向卡片，分别概括通信、供电与物理、软件与流程三层的职责、原文关键词与关键取舍。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="1024" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 三层视角：通信、供电与物理、软件与流程</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">架构的本质不是零件表，而是在成本、带宽、时延、供电、安全与可维护性之间做的一组受约束的取舍</text>
+
+  <rect x="48" y="124" width="1024" height="272" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="68" y="160" font-size="22" font-weight="700" fill="#2563EB">第一层 · 通信：报文与服务的可达性</text>
+  <text x="68" y="198" font-size="16" font-weight="400" fill="#0F172A">整车所有功能都建立在报文与服务的可达性上。</text>
+  <text x="68" y="234" font-size="16" font-weight="400" fill="#0F172A">CAN（控制器局域网） / LIN（本地互联网络） / 车载以太网与 TSN（时间敏感网络）</text>
+  <text x="68" y="268" font-size="16" font-weight="400" fill="#0F172A">解决不同量级的确定性：几十毫秒的控制、几毫秒的闭环、微秒级的同步采样</text>
+  <text x="68" y="302" font-size="16" font-weight="400" fill="#0F172A">选错层级：功能能跑通，但会留下抖动与延迟的隐患</text>
+  <rect x="68" y="324" width="984" height="52" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="84" y="357" font-size="16" font-weight="400" fill="#C2410C">选高了层级：线束和交换芯片的成本会吃掉项目利润。</text>
+
+  <rect x="48" y="420" width="1024" height="272" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="68" y="456" font-size="22" font-weight="700" fill="#059669">第二层 · 供电与物理：后期最难改的一层</text>
+  <text x="68" y="494" font-size="16" font-weight="400" fill="#0F172A">配电（Power Distribution）、搭铁、连接器、线束走向</text>
+  <text x="68" y="528" font-size="16" font-weight="400" fill="#0F172A">最容易在后期被迫改动；软件可以 OTA（空中升级），线束不能。</text>
+  <text x="68" y="562" font-size="16" font-weight="400" fill="#0F172A">所以配电与拓扑必须在架构阶段就把冗余、失效降级和维修可达性算进去。</text>
+  <rect x="68" y="588" width="984" height="52" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="84" y="621" font-size="16" font-weight="400" fill="#C2410C">这一层的返工成本通常是软件的数倍。</text>
+
+  <rect x="48" y="716" width="1024" height="284" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="68" y="752" font-size="22" font-weight="700" fill="#EA580C">第三层 · 软件与流程：决定硬件能不能长期演进</text>
+  <text x="68" y="790" font-size="16" font-weight="400" fill="#0F172A">AUTOSAR（经典平台与自适应平台）、SOA（面向服务架构）、诊断与刷写、功能安全与信息安全。</text>
+  <text x="68" y="824" font-size="16" font-weight="400" fill="#0F172A">决定这套硬件能不能被长期演进。</text>
+  <text x="68" y="860" font-size="16" font-weight="400" fill="#0F172A">架构定的是「哪些能力由谁提供、以什么接口暴露」，而不是某个 ECU 里写了多少行代码。</text>
+  <rect x="68" y="896" width="984" height="64" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="84" y="922" font-size="16" font-weight="400" fill="#C2410C">ISO 26262（道路车辆功能安全）与 ISO/SAE 21434（道路车辆网络安全工程）</text>
+  <text x="84" y="948" font-size="16" font-weight="400" fill="#C2410C">要求的活动贯穿概念、设计、验证，架构阶段不做，后面只能靠文档补。</text>
+</svg>

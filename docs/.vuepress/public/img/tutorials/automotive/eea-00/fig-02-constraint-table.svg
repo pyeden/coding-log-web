@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="图 2 一张约束表胜过一张拓扑图：原文 5 行约束表，包含约束、典型量级、主要影响与常见误判四列，依次为控制周期 10 到 100 毫秒选 CAN 或 LIN 足够、闭环采样 1 到 10 毫秒选 CAN FD 或分区以太网、音视频大数据数十 Mbps 起选车载以太网、失效降级选双路供电与环网冗余、生命周期 10 年以上要求可刷写可扩展可诊断；下方为压成约束表、填项目自己的数字、据此选拓扑三步，并提醒填不出数字说明需求还没收敛。">
+  <title>图 2 一张约束表胜过一张拓扑图</title>
+  <desc>依据原文「关键设计与示例：一张约束表胜过一张拓扑图」绘制 5 行约束表与三步使用方法，量级、选择与常见误判均取自原文。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 一张约束表胜过一张拓扑图</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">评审时先把需求压成一张约束表，再据此选拓扑；约束变了，正确的架构就变了</text>
+
+  <rect x="48" y="124" width="1024" height="44" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="153" font-size="16" font-weight="700" fill="#475569">约束</text>
+  <text x="214" y="153" font-size="16" font-weight="700" fill="#475569">典型量级</text>
+  <text x="404" y="153" font-size="16" font-weight="700" fill="#475569">主要影响（选择）</text>
+  <text x="704" y="153" font-size="16" font-weight="700" fill="#475569">常见误判</text>
+
+  <rect x="48" y="168" width="1024" height="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="208" font-size="16" font-weight="600" fill="#0F172A">控制周期</text>
+  <text x="214" y="208" font-size="16" font-weight="400" fill="#2563EB">10–100 ms</text>
+  <text x="404" y="208" font-size="16" font-weight="400" fill="#059669">选 CAN 或 LIN 足够</text>
+  <text x="704" y="208" font-size="16" font-weight="400" fill="#C2410C">盲目上以太网，成本翻倍</text>
+
+  <rect x="48" y="232" width="1024" height="64" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="272" font-size="16" font-weight="600" fill="#0F172A">闭环/采样</text>
+  <text x="214" y="272" font-size="16" font-weight="400" fill="#2563EB">1–10 ms</text>
+  <text x="404" y="272" font-size="16" font-weight="400" fill="#059669">CAN FD 或分区以太网</text>
+  <text x="704" y="272" font-size="16" font-weight="400" fill="#C2410C">用经典 CAN 硬扛，总线负载逼近 80%</text>
+
+  <rect x="48" y="296" width="1024" height="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="336" font-size="16" font-weight="600" fill="#0F172A">音视频/大数据</text>
+  <text x="214" y="336" font-size="16" font-weight="400" fill="#2563EB">数十 Mbps 起</text>
+  <text x="404" y="336" font-size="16" font-weight="400" fill="#059669">车载以太网</text>
+  <text x="704" y="336" font-size="16" font-weight="400" fill="#C2410C">用多路 CAN 拼凑，诊断与刷写被拖慢</text>
+
+  <rect x="48" y="360" width="1024" height="64" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="400" font-size="16" font-weight="600" fill="#0F172A">失效降级</text>
+  <text x="214" y="400" font-size="16" font-weight="400" fill="#2563EB">单点失效不可接受</text>
+  <text x="404" y="400" font-size="16" font-weight="400" fill="#059669">双路供电、环网冗余</text>
+  <text x="704" y="400" font-size="16" font-weight="400" fill="#C2410C">只做主备控制器，忽略共因失效</text>
+
+  <rect x="48" y="424" width="1024" height="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64" y="464" font-size="16" font-weight="600" fill="#0F172A">生命周期</text>
+  <text x="214" y="464" font-size="16" font-weight="400" fill="#2563EB">10 年以上</text>
+  <text x="404" y="464" font-size="16" font-weight="400" fill="#059669">可刷写、可扩展、可诊断</text>
+  <text x="704" y="464" font-size="16" font-weight="400" fill="#C2410C">把功能焊死在不可更新的节点里</text>
+
+  <text x="48" y="548" font-size="22" font-weight="700" fill="#2563EB">怎么用这张表：三步</text>
+
+  <rect x="48" y="564" width="320" height="150" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="64" y="596" font-size="18" font-weight="700" fill="#2563EB">1. 压成约束表</text>
+  <text x="64" y="628" font-size="16" font-weight="400" fill="#475569">成本、带宽、时延、供电、</text>
+  <text x="64" y="654" font-size="16" font-weight="400" fill="#475569">安全与可维护性之间</text>
+  <text x="64" y="680" font-size="16" font-weight="400" fill="#475569">做一组受约束的取舍</text>
+
+  <rect x="400" y="564" width="320" height="150" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="416" y="596" font-size="18" font-weight="700" fill="#059669">2. 填项目自己的数字</text>
+  <text x="416" y="628" font-size="16" font-weight="400" fill="#475569">控制周期 / 闭环采样 /</text>
+  <text x="416" y="654" font-size="16" font-weight="400" fill="#475569">音视频大数据 / 失效降级 /</text>
+  <text x="416" y="680" font-size="16" font-weight="400" fill="#475569">生命周期 10 年以上</text>
+
+  <rect x="752" y="564" width="320" height="150" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.2" rx="10"/>
+  <text x="768" y="596" font-size="18" font-weight="700" fill="#EA580C">3. 据此选拓扑</text>
+  <text x="768" y="628" font-size="16" font-weight="400" fill="#475569">选 CAN 或 LIN / CAN FD /</text>
+  <text x="768" y="654" font-size="16" font-weight="400" fill="#475569">分区以太网 / 车载以太网 /</text>
+  <text x="768" y="680" font-size="16" font-weight="400" fill="#475569">双路供电、环网冗余</text>
+
+  <rect x="48" y="738" width="1024" height="56" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="64" y="772" font-size="16" font-weight="400" fill="#C2410C">填不出来，说明需求还没收敛，此时画的拓扑图只是美术作品。</text>
+</svg>

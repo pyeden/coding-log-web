@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="图 3 本套笔记阅读路线：9 个阶段对应 01 到 13 章。总览对应 01 架构总览与核心术语，演进对应 02 架构演进：从分布式到中央计算，网络对应 03 车载网络：CAN、CAN FD 与 LIN 和 04 车载以太网与 TSN，中间件对应 05 通信中间件：SOME-IP 与 DDS，控制器对应 06 ECU、域控制器与区域控制器，供电与物理对应 07 电源与配电架构和 08 线束、连接器与拓扑设计，软件平台对应 09 AUTOSAR 经典平台与自适应平台和 10 面向服务架构与软件平台，诊断与安全对应 11 诊断、刷写与整车 OTA 和 12 功能安全与信息安全，流程对应 13 开发流程、工具链与学习路线；建议先读 01、02 建立坐标系，再按项目需要跳读网络与平台部分。">
+  <title>图 3 本套笔记阅读路线：9 个阶段对应 01–13 章</title>
+  <desc>依据原文「小结与参考」的 9 个阶段顺序绘制纵向路线图，右侧映射本目录 01 到 13 章的真实章节名。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="980" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 本套笔记阅读路线：9 个阶段对应 01–13 章</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">本套笔记按「总览 → 演进 → 网络 → 中间件 → 控制器 → 供电与物理 → 软件平台 → 诊断与安全 → 流程」的顺序展开</text>
+  <text x="48" y="118" font-size="16" font-weight="400" fill="#475569">每章都尽量给出取舍理由而不是结论清单</text>
+
+  <rect x="48" y="148" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="184" r="16" fill="#2563EB"/>
+  <text x="76" y="190" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="102" y="190" font-size="18" font-weight="700" fill="#2563EB">总览</text>
+  <line x1="284" y1="184" x2="322" y2="184" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,178 334,184 322,190" fill="#475569"/>
+  <rect x="344" y="154" width="724" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="190" font-size="16" font-weight="400" fill="#059669">01 架构总览与核心术语</text>
+  <rect x="48" y="230" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="266" r="16" fill="#2563EB"/>
+  <text x="76" y="272" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="102" y="272" font-size="18" font-weight="700" fill="#2563EB">演进</text>
+  <line x1="284" y1="266" x2="322" y2="266" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,260 334,266 322,272" fill="#475569"/>
+  <rect x="344" y="236" width="724" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="272" font-size="16" font-weight="400" fill="#059669">02 架构演进：从分布式到中央计算</text>
+  <rect x="48" y="312" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="348" r="16" fill="#2563EB"/>
+  <text x="76" y="354" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="102" y="354" font-size="18" font-weight="700" fill="#2563EB">网络</text>
+  <line x1="284" y1="348" x2="322" y2="348" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,342 334,348 322,354" fill="#475569"/>
+  <rect x="344" y="318" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="354" font-size="16" font-weight="400" fill="#059669">03 车载网络：CAN、CAN FD 与 LIN</text>
+  <rect x="712" y="318" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="728" y="354" font-size="16" font-weight="400" fill="#059669">04 车载以太网与 TSN</text>
+  <rect x="48" y="394" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="430" r="16" fill="#2563EB"/>
+  <text x="76" y="436" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="102" y="436" font-size="18" font-weight="700" fill="#2563EB">中间件</text>
+  <line x1="284" y1="430" x2="322" y2="430" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,424 334,430 322,436" fill="#475569"/>
+  <rect x="344" y="400" width="724" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="436" font-size="16" font-weight="400" fill="#059669">05 通信中间件：SOME-IP 与 DDS</text>
+  <rect x="48" y="476" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="512" r="16" fill="#2563EB"/>
+  <text x="76" y="518" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="102" y="518" font-size="18" font-weight="700" fill="#2563EB">控制器</text>
+  <line x1="284" y1="512" x2="322" y2="512" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,506 334,512 322,518" fill="#475569"/>
+  <rect x="344" y="482" width="724" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="518" font-size="16" font-weight="400" fill="#059669">06 ECU、域控制器与区域控制器</text>
+  <rect x="48" y="558" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="594" r="16" fill="#2563EB"/>
+  <text x="76" y="600" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="102" y="600" font-size="18" font-weight="700" fill="#2563EB">供电与物理</text>
+  <line x1="284" y1="594" x2="322" y2="594" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,588 334,594 322,600" fill="#475569"/>
+  <rect x="344" y="564" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="600" font-size="16" font-weight="400" fill="#059669">07 电源与配电架构</text>
+  <rect x="712" y="564" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="728" y="600" font-size="16" font-weight="400" fill="#059669">08 线束、连接器与拓扑设计</text>
+  <rect x="48" y="640" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="676" r="16" fill="#2563EB"/>
+  <text x="76" y="682" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="102" y="682" font-size="18" font-weight="700" fill="#2563EB">软件平台</text>
+  <line x1="284" y1="676" x2="322" y2="676" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,670 334,676 322,682" fill="#475569"/>
+  <rect x="344" y="646" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="682" font-size="16" font-weight="400" fill="#059669">09 AUTOSAR 经典平台与自适应平台</text>
+  <rect x="712" y="646" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="728" y="682" font-size="16" font-weight="400" fill="#059669">10 面向服务架构与软件平台</text>
+  <rect x="48" y="722" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="758" r="16" fill="#2563EB"/>
+  <text x="76" y="764" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="102" y="764" font-size="18" font-weight="700" fill="#2563EB">诊断与安全</text>
+  <line x1="284" y1="758" x2="322" y2="758" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,752 334,758 322,764" fill="#475569"/>
+  <rect x="344" y="728" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="764" font-size="16" font-weight="400" fill="#059669">11 诊断、刷写与整车 OTA</text>
+  <rect x="712" y="728" width="356" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="728" y="764" font-size="16" font-weight="400" fill="#059669">12 功能安全与信息安全</text>
+  <rect x="48" y="804" width="230" height="72" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <circle cx="76" cy="840" r="16" fill="#2563EB"/>
+  <text x="76" y="846" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="102" y="846" font-size="18" font-weight="700" fill="#2563EB">流程</text>
+  <line x1="284" y1="840" x2="322" y2="840" stroke="#475569" stroke-width="2"/>
+  <polygon points="322,834 334,840 322,846" fill="#475569"/>
+  <rect x="344" y="810" width="724" height="60" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" rx="8"/>
+  <text x="360" y="846" font-size="16" font-weight="400" fill="#059669">13 开发流程、工具链与学习路线</text>
+  <rect x="48" y="896" width="1024" height="56" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="64" y="930" font-size="16" font-weight="400" fill="#C2410C">建议先读 01、02 建立坐标系，再按项目需要跳读网络与平台部分。</text>
+</svg>
