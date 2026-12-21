@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图 1 三块检验与确认性试验依据：企业保障能力检验看安全方针、风险管理、安全保证、安全提升是否建立并运行；安全档案检验看安全证据是否完整、可追溯、可核查；确认性试验由第三方检测机构按配套试验方法标准开展仿真、场地、道路试验；三块不是替代关系，而是互相印证；配套标准为 GB/T 41798 场地、GB/T 44719 道路、GB/T 47025 仿真；三类试验分别为仿真的大规模场景、边界、故障注入，场地的可控、可重复的危险场景，道路的真实交通、天气、光照、道路结构。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 三块检验与确认性试验依据：互相印证，不是替代</title>
+<desc>三块检验：企业保障能力检验，安全方针、风险管理、安全保证、安全提升是否建立并运行；安全档案检验，安全证据是否完整、可追溯、可核查；确认性试验，由第三方检测机构按配套试验方法标准开展仿真、场地、道路试验。这三块不是替代关系，而是互相印证。确认性试验依据 GB/T 41798 场地试验、GB/T 44719 道路试验、GB/T 47025 仿真试验；通常组合为仿真、场地、道路三类。</desc>
+<rect width="1120" height="800" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 三块检验与确认性试验依据：互相印证，不是替代</text>
+<text x="40" y="88" font-size="16" fill="#475569">企业保障能力检验、安全档案检验、确认性试验，以及配套试验方法标准与三类试验组合。</text>
+<text x="40" y="136" font-size="22" fill="#2563EB" font-weight="700">三块检验：各自看什么</text>
+<rect x="40" y="154" width="330" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="184" r="15" fill="#2563EB"/>
+<text x="70" y="189" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="190" font-size="18" fill="#2563EB" font-weight="700">企业保障能力检验</text>
+<text x="64" y="230" font-size="16" fill="#475569">安全方针、风险管理、安全保证、</text>
+<text x="64" y="256" font-size="16" fill="#475569">安全提升是否建立并运行</text>
+<rect x="395" y="154" width="330" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="425" cy="184" r="15" fill="#2563EB"/>
+<text x="425" y="189" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="449" y="190" font-size="18" fill="#2563EB" font-weight="700">安全档案检验</text>
+<text x="419" y="230" font-size="16" fill="#475569">安全证据是否完整、</text>
+<text x="419" y="256" font-size="16" fill="#475569">可追溯、可核查</text>
+<rect x="750" y="154" width="330" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="780" cy="184" r="15" fill="#2563EB"/>
+<text x="780" y="189" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="804" y="190" font-size="18" fill="#2563EB" font-weight="700">确认性试验</text>
+<text x="774" y="230" font-size="16" fill="#475569">由第三方检测机构按配套试验方法标准</text>
+<text x="774" y="256" font-size="16" fill="#475569">开展仿真、场地、道路试验</text>
+<rect x="40" y="320" width="1040" height="54" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="354" font-size="18" fill="#EA580C" font-weight="700">这三块不是替代关系，而是互相印证。</text>
+<text x="40" y="424" font-size="22" fill="#059669" font-weight="700">确认性试验依据：三个配套试验方法标准</text>
+<rect x="40" y="442" width="330" height="92" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="478" font-size="18" fill="#059669" font-weight="700">GB/T 41798</text>
+<text x="64" y="512" font-size="16" fill="#475569">自动驾驶功能场地试验方法及要求</text>
+<rect x="395" y="442" width="330" height="92" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="419" y="478" font-size="18" fill="#059669" font-weight="700">GB/T 44719</text>
+<text x="419" y="512" font-size="16" fill="#475569">自动驾驶功能道路试验方法及要求</text>
+<rect x="750" y="442" width="330" height="92" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="774" y="478" font-size="18" fill="#059669" font-weight="700">GB/T 47025</text>
+<text x="774" y="512" font-size="16" fill="#475569">自动驾驶功能仿真试验方法及要求</text>
+<text x="40" y="582" font-size="22" fill="#059669" font-weight="700">确认性试验通常组合：仿真、场地、道路</text>
+<rect x="40" y="600" width="330" height="96" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="638" font-size="18" fill="#059669" font-weight="700">仿真</text>
+<text x="64" y="670" font-size="16" fill="#475569">大规模场景、边界、故障注入</text>
+<rect x="395" y="600" width="330" height="96" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="419" y="638" font-size="18" fill="#059669" font-weight="700">场地</text>
+<text x="419" y="670" font-size="16" fill="#475569">可控、可重复的危险场景</text>
+<rect x="750" y="600" width="330" height="96" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="774" y="638" font-size="18" fill="#059669" font-weight="700">道路</text>
+<text x="774" y="670" font-size="16" fill="#475569">真实交通、天气、光照、道路结构</text>
+<rect x="40" y="712" width="1040" height="54" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="64" y="746" font-size="16" fill="#475569">具体试验项目、场景和通过准则以标准与试验方法原文为准。</text>
+</svg>

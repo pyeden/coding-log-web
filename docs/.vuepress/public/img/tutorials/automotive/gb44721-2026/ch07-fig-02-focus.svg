@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="692" viewBox="0 0 1120 692" role="img" aria-label="图 2 检验重点：企业保障能力检验 6 项，安全组织、职责、资源，风险管理流程和记录，安全保证/评审/验证，安全提升/字段数据，供应商管理，变更/OTA 控制；安全档案检验 4 项，完整性、一致性、追溯性，安全目标到测试证据的链条，版本/配置一致性，问题闭环；确认性试验 4 项，系统实际能力是否与档案一致，接管/MRM/故障场景，状态提示/人机交互，L3 接管监测。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 检验重点：三块检验各自会看什么</title>
+<desc>企业保障能力检验 6 项：安全组织、职责、资源；风险管理流程和记录；安全保证/评审/验证；安全提升/字段数据；供应商管理；变更/OTA 控制。安全档案检验 4 项：完整性、一致性、追溯性；安全目标到测试证据的链条；版本/配置一致性；问题闭环。确认性试验 4 项：系统实际能力是否与档案一致；接管/MRM/故障场景；状态提示/人机交互；L3 接管监测。</desc>
+<rect width="1120" height="692" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 检验重点：三块检验各自会看什么</text>
+<text x="40" y="88" font-size="16" fill="#475569">企业保障能力检验 6 项、安全档案检验 4 项、确认性试验 4 项。</text>
+<rect x="40" y="120" width="330" height="58" rx="14" fill="#2563EB"/>
+<text x="64" y="156" font-size="20" fill="#FFFFFF" font-weight="700">企业保障能力检验（6 项）</text>
+<rect x="395" y="120" width="330" height="58" rx="14" fill="#059669"/>
+<text x="419" y="156" font-size="20" fill="#FFFFFF" font-weight="700">安全档案检验（4 项）</text>
+<rect x="750" y="120" width="330" height="58" rx="14" fill="#EA580C"/>
+<text x="774" y="156" font-size="20" fill="#FFFFFF" font-weight="700">确认性试验（4 项）</text>
+<rect x="40" y="194" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="222" r="15" fill="#2563EB"/>
+<text x="70" y="228" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="96" y="228" font-size="17" fill="#475569">安全组织、职责、资源</text>
+<rect x="40" y="260" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="288" r="15" fill="#2563EB"/>
+<text x="70" y="294" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="96" y="294" font-size="17" fill="#475569">风险管理流程和记录</text>
+<rect x="40" y="326" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="354" r="15" fill="#2563EB"/>
+<text x="70" y="360" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="360" font-size="17" fill="#475569">安全保证/评审/验证</text>
+<rect x="40" y="392" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="420" r="15" fill="#2563EB"/>
+<text x="70" y="426" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="96" y="426" font-size="17" fill="#475569">安全提升/字段数据</text>
+<rect x="40" y="458" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="486" r="15" fill="#2563EB"/>
+<text x="70" y="492" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="96" y="492" font-size="17" fill="#475569">供应商管理</text>
+<rect x="40" y="524" width="330" height="56" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="552" r="15" fill="#2563EB"/>
+<text x="70" y="558" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="96" y="558" font-size="17" fill="#475569">变更/OTA 控制</text>
+<rect x="395" y="194" width="330" height="56" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="425" cy="222" r="15" fill="#059669"/>
+<text x="425" y="228" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="451" y="228" font-size="17" fill="#475569">完整性、一致性、追溯性</text>
+<rect x="395" y="260" width="330" height="56" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="425" cy="288" r="15" fill="#059669"/>
+<text x="425" y="294" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="451" y="294" font-size="17" fill="#475569">安全目标到测试证据的链条</text>
+<rect x="395" y="326" width="330" height="56" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="425" cy="354" r="15" fill="#059669"/>
+<text x="425" y="360" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="451" y="360" font-size="17" fill="#475569">版本/配置一致性</text>
+<rect x="395" y="392" width="330" height="56" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="425" cy="420" r="15" fill="#059669"/>
+<text x="425" y="426" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="451" y="426" font-size="17" fill="#475569">问题闭环</text>
+<rect x="750" y="194" width="330" height="56" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="222" r="15" fill="#EA580C"/>
+<text x="780" y="228" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="806" y="228" font-size="17" fill="#475569">系统实际能力是否与档案一致</text>
+<rect x="750" y="260" width="330" height="56" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="288" r="15" fill="#EA580C"/>
+<text x="780" y="294" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="806" y="294" font-size="17" fill="#475569">接管/MRM/故障场景</text>
+<rect x="750" y="326" width="330" height="56" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="354" r="15" fill="#EA580C"/>
+<text x="780" y="360" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="806" y="360" font-size="17" fill="#475569">状态提示/人机交互</text>
+<rect x="750" y="392" width="330" height="56" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="420" r="15" fill="#EA580C"/>
+<text x="780" y="426" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="806" y="426" font-size="17" fill="#475569">L3 接管监测</text>
+<rect x="40" y="602" width="1040" height="52" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="64" y="634" font-size="16" fill="#475569">原文口径：三块检验各自会看的要点；具体试验项目、场景和通过准则以标准与试验方法原文为准。</text>
+</svg>
