@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="626" viewBox="0 0 1120 626" role="img" aria-label="图 2 接管请求与 MRM 的关系：两条链路与时间预算：L3 的典型链路是系统判断需要接管、发出接管请求（视觉听觉触觉）、驾驶人接管、系统退出控制权移交；如果驾驶人没有接管，接管请求升级、驾驶人仍未接管、触发 MRM、达到 MRC；接管请求和 MRM 之间要有时间预算，不能同时发生，接管请求太晚，MRM 也来不及。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 接管请求与 MRM 的关系：两条链路与时间预算</title>
+<desc>L3 的典型链路：系统判断需要接管，发出接管请求（视觉/听觉/触觉），驾驶人接管，系统退出，控制权移交。如果驾驶人没有接管：接管请求升级，驾驶人仍未接管，触发 MRM，达到 MRC。接管请求和 MRM 之间要有时间预算，不能同时发生。接管请求太晚，MRM 也来不及。</desc>
+<rect width="1120" height="626" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 接管请求与 MRM 的关系：两条链路与时间预算</text>
+<text x="40" y="88" font-size="16" fill="#475569">L3 的典型链路与驾驶人未接管时的升级链路；两条链路都要留出时间预算。</text>
+<text x="40" y="126" font-size="20" fill="#2563EB" font-weight="700">L3 的典型链路</text>
+<text x="580" y="126" font-size="20" fill="#C2410C" font-weight="700">如果驾驶人没有接管</text>
+<rect x="40" y="144" width="500" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="176" r="14" fill="#2563EB"/>
+<text x="68" y="182" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="183" font-size="18" fill="#1E3A8A">系统判断需要接管</text>
+<text x="290" y="228" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">↓</text>
+<rect x="40" y="234" width="500" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="266" r="14" fill="#2563EB"/>
+<text x="68" y="272" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="94" y="273" font-size="18" fill="#1E3A8A">发出接管请求（视觉/听觉/触觉）</text>
+<text x="290" y="318" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">↓</text>
+<rect x="40" y="324" width="500" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="356" r="14" fill="#2563EB"/>
+<text x="68" y="362" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="94" y="363" font-size="18" fill="#1E3A8A">驾驶人接管</text>
+<text x="290" y="408" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">↓</text>
+<rect x="40" y="414" width="500" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="446" r="14" fill="#2563EB"/>
+<text x="68" y="452" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="94" y="453" font-size="18" fill="#1E3A8A">系统退出，控制权移交</text>
+<rect x="580" y="144" width="500" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="608" cy="176" r="14" fill="#EA580C"/>
+<text x="608" y="182" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="634" y="183" font-size="18" fill="#C2410C">接管请求升级</text>
+<text x="830" y="228" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">↓</text>
+<rect x="580" y="234" width="500" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="608" cy="266" r="14" fill="#EA580C"/>
+<text x="608" y="272" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="634" y="273" font-size="18" fill="#C2410C">驾驶人仍未接管</text>
+<text x="830" y="318" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">↓</text>
+<rect x="580" y="324" width="500" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="608" cy="356" r="14" fill="#EA580C"/>
+<text x="608" y="362" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="634" y="363" font-size="18" fill="#C2410C">触发 MRM</text>
+<text x="830" y="408" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">↓</text>
+<rect x="580" y="414" width="500" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="608" cy="446" r="14" fill="#EA580C"/>
+<text x="608" y="452" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="634" y="453" font-size="18" fill="#C2410C">达到 MRC</text>
+<rect x="40" y="506" width="1040" height="90" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="544" font-size="20" fill="#C2410C" font-weight="700">接管请求和 MRM 之间要有时间预算，不能同时发生。</text>
+<text x="64" y="576" font-size="17" fill="#C2410C">接管请求太晚，MRM 也来不及。</text>
+</svg>

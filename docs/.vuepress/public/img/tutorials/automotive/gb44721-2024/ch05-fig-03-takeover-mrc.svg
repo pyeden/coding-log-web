@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="662" viewBox="0 0 1120 662" role="img" aria-label="图 3 接管安全、MRC 的选择与 MRM 的终止：接管安全要确认驾驶人已在驾驶位状态可接管、接管提示清晰驾驶人知道发生了什么、控制权移交平顺不产生突变、退出后不会自动激活其他辅助功能、接管后系统不再偷偷控制车辆；L3 需要驾驶员监控，L4 在 ODD 内不需要后援用户但出 ODD 故障时仍要 MRM；MRC 选择要考虑高速突然停车可能被追尾、靠边停车要考虑路肩施工隧道、不能停在弯道坡顶视线盲区、要开危险报警灯必要时鸣笛提示；MRM 终止通常要满足 ADS 已退出或驾驶人已接管、车辆处于安全状态、故障已处理或条件恢复、不会因为终止 MRM 重新进入危险。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 接管安全、MRC 的选择与 MRM 的终止</title>
+<desc>接管不是“把方向盘还回去”这么简单。接管安全要确认 5 项：驾驶人已在驾驶位、状态可接管；接管提示清晰，驾驶人知道发生了什么；控制权移交平顺，不产生突变；退出后不会自动激活其他辅助功能；接管后系统不再偷偷控制车辆。L3 需要驾驶员监控；L4 在 ODD 内不需要后援用户，但出 ODD/故障时仍要 MRM。MRC 的选择 4 项：高速上突然停车可能被追尾；靠边停车要考虑路肩、施工、隧道；不能停在弯道、坡顶、视线盲区；要开危险报警灯，必要时鸣笛/提示。MRC 策略要和道路类型、交通流、车辆状态结合，不能只写“靠边停车”。MRM 的终止 4 条件：ADS 已退出，或驾驶人已接管；车辆处于安全状态；故障已处理或条件恢复；不会因为终止 MRM 重新进入危险。终止逻辑要有明确条件和记录，避免“MRM 自己取消，车辆突然恢复行驶”。</desc>
+<rect width="1120" height="662" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 接管安全、MRC 的选择与 MRM 的终止</text>
+<text x="40" y="88" font-size="16" fill="#475569">接管不是“把方向盘还回去”这么简单。三栏分别对应接管安全、MRC 的选择与 MRM 的终止。</text>
+<text x="40" y="126" font-size="20" fill="#2563EB" font-weight="700">接管安全：要确认 5 项</text>
+<text x="396" y="126" font-size="20" fill="#059669" font-weight="700">MRC 的选择：4 项</text>
+<text x="752" y="126" font-size="20" fill="#C2410C" font-weight="700">MRM 的终止：4 条件</text>
+<rect x="40" y="142" width="328" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="175" r="14" fill="#2563EB"/>
+<text x="68" y="181" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="92" y="171" font-size="17" fill="#1E3A8A">驾驶人已在驾驶位、</text>
+<text x="92" y="194" font-size="17" fill="#1E3A8A">状态可接管。</text>
+<rect x="40" y="216" width="328" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="249" r="14" fill="#2563EB"/>
+<text x="68" y="255" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="92" y="245" font-size="17" fill="#1E3A8A">接管提示清晰，</text>
+<text x="92" y="268" font-size="17" fill="#1E3A8A">驾驶人知道发生了什么。</text>
+<rect x="40" y="290" width="328" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="323" r="14" fill="#2563EB"/>
+<text x="68" y="329" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="92" y="319" font-size="17" fill="#1E3A8A">控制权移交平顺，</text>
+<text x="92" y="342" font-size="17" fill="#1E3A8A">不产生突变。</text>
+<rect x="40" y="364" width="328" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="397" r="14" fill="#2563EB"/>
+<text x="68" y="403" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="92" y="393" font-size="17" fill="#1E3A8A">退出后不会自动激活</text>
+<text x="92" y="416" font-size="17" fill="#1E3A8A">其他辅助功能。</text>
+<rect x="40" y="438" width="328" height="66" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="471" r="14" fill="#2563EB"/>
+<text x="68" y="477" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="92" y="467" font-size="17" fill="#1E3A8A">接管后系统不再</text>
+<text x="92" y="490" font-size="17" fill="#1E3A8A">偷偷控制车辆。</text>
+<rect x="396" y="142" width="328" height="66" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="424" cy="175" r="14" fill="#059669"/>
+<text x="424" y="181" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="448" y="171" font-size="17" fill="#065F46">高速上突然停车</text>
+<text x="448" y="194" font-size="17" fill="#065F46">可能被追尾。</text>
+<rect x="396" y="216" width="328" height="66" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="424" cy="249" r="14" fill="#059669"/>
+<text x="424" y="255" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="448" y="245" font-size="17" fill="#065F46">靠边停车要考虑</text>
+<text x="448" y="268" font-size="17" fill="#065F46">路肩、施工、隧道。</text>
+<rect x="396" y="290" width="328" height="66" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="424" cy="323" r="14" fill="#059669"/>
+<text x="424" y="329" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="448" y="319" font-size="17" fill="#065F46">不能停在弯道、坡顶、</text>
+<text x="448" y="342" font-size="17" fill="#065F46">视线盲区。</text>
+<rect x="396" y="364" width="328" height="66" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="424" cy="397" r="14" fill="#059669"/>
+<text x="424" y="403" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="448" y="393" font-size="17" fill="#065F46">要开危险报警灯，</text>
+<text x="448" y="416" font-size="17" fill="#065F46">必要时鸣笛/提示。</text>
+<rect x="752" y="142" width="328" height="66" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="175" r="14" fill="#EA580C"/>
+<text x="780" y="181" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="804" y="171" font-size="17" fill="#C2410C">ADS 已退出，</text>
+<text x="804" y="194" font-size="17" fill="#C2410C">或驾驶人已接管。</text>
+<rect x="752" y="216" width="328" height="66" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="249" r="14" fill="#EA580C"/>
+<text x="780" y="255" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="804" y="256" font-size="17" fill="#C2410C">车辆处于安全状态。</text>
+<rect x="752" y="290" width="328" height="66" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="323" r="14" fill="#EA580C"/>
+<text x="780" y="329" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="804" y="330" font-size="17" fill="#C2410C">故障已处理或条件恢复。</text>
+<rect x="752" y="364" width="328" height="66" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="780" cy="397" r="14" fill="#EA580C"/>
+<text x="780" y="403" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="804" y="393" font-size="17" fill="#C2410C">不会因为终止 MRM</text>
+<text x="804" y="416" font-size="17" fill="#C2410C">重新进入危险。</text>
+<rect x="40" y="520" width="328" height="112" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="556" font-size="16" fill="#475569">L3 需要驾驶员监控；</text>
+<text x="60" y="582" font-size="16" fill="#475569">L4 在 ODD 内不需要后援用户，</text>
+<text x="60" y="608" font-size="16" fill="#475569">但出 ODD/故障时仍要 MRM。</text>
+<rect x="396" y="446" width="328" height="186" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="416" y="488" font-size="16" fill="#475569">MRC 要尽量降低风险，</text>
+<text x="416" y="516" font-size="16" fill="#475569">同时避免制造新风险：</text>
+<text x="416" y="544" font-size="16" fill="#475569">MRC 策略要和道路类型、</text>
+<text x="416" y="572" font-size="16" fill="#475569">交通流、车辆状态结合，</text>
+<text x="416" y="600" font-size="16" fill="#475569">不能只写“靠边停车”。</text>
+<rect x="752" y="446" width="328" height="186" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="772" y="486" font-size="16" fill="#475569">MRM 不能随意终止。</text>
+<text x="772" y="516" font-size="16" fill="#475569">终止逻辑要有明确条件和记录，</text>
+<text x="772" y="546" font-size="16" fill="#475569">避免“MRM 自己取消，车辆</text>
+<text x="772" y="576" font-size="16" fill="#475569">突然恢复行驶”。</text>
+</svg>

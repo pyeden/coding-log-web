@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="图 1 MRM 定义、5 种触发与不是急刹：MRM（Minimum Risk Manoeuvre）是 ADS 在无法继续执行 DDT 时采取的动作，目标是让车辆进入最小风险状态（MRC），而不是把控制权直接丢给驾驶人；触发 MRM 的 5 种典型情况是驶出 ODD、关键传感器或执行器故障、接管请求超时驾驶人未接管、系统能力不足无法安全继续、通信地图定位不可信；MRM 不是急刹，可以是减速、靠边、维持车道、在安全位置停车，具体取决于场景和车辆能力。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 MRM 定义、5 种触发与不是急刹</title>
+<desc>MRM（Minimum Risk Manoeuvre）是 ADS 在无法继续执行 DDT 时采取的动作，目标是让车辆进入最小风险状态（MRC），而不是把控制权直接丢给驾驶人。触发 MRM 的典型情况有 5 种：驶出 ODD；关键传感器/执行器故障；接管请求超时，驾驶人未接管；系统能力不足，无法安全继续；通信/地图/定位不可信。MRM 不是急刹，它可以是减速、靠边、维持车道、在安全位置停车，具体取决于场景和车辆能力。</desc>
+<rect width="1120" height="620" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 MRM 定义、5 种触发与“不是急刹”</text>
+<text x="40" y="90" font-size="16" fill="#475569">MRM（Minimum Risk Manoeuvre）是 ADS 在无法继续执行 DDT 时采取的动作，</text>
+<text x="40" y="118" font-size="16" fill="#475569">目标是让车辆进入最小风险状态（MRC），而不是把控制权直接丢给驾驶人。</text>
+<text x="40" y="162" font-size="20" fill="#2563EB" font-weight="700">触发 MRM 的典型情况：5 种</text>
+<rect x="40" y="178" width="620" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="207" r="14" fill="#2563EB"/>
+<text x="68" y="213" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="214" font-size="18" fill="#1E3A8A">驶出 ODD。</text>
+<rect x="40" y="246" width="620" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="275" r="14" fill="#2563EB"/>
+<text x="68" y="281" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="94" y="282" font-size="18" fill="#1E3A8A">关键传感器/执行器故障。</text>
+<rect x="40" y="314" width="620" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="343" r="14" fill="#2563EB"/>
+<text x="68" y="349" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="94" y="350" font-size="18" fill="#1E3A8A">接管请求超时，驾驶人未接管。</text>
+<rect x="40" y="382" width="620" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="411" r="14" fill="#2563EB"/>
+<text x="68" y="417" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="94" y="418" font-size="18" fill="#1E3A8A">系统能力不足，无法安全继续。</text>
+<rect x="40" y="450" width="620" height="58" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="479" r="14" fill="#2563EB"/>
+<text x="68" y="485" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="94" y="486" font-size="18" fill="#1E3A8A">通信/地图/定位不可信。</text>
+<rect x="700" y="178" width="380" height="330" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="724" y="216" font-size="21" fill="#C2410C" font-weight="700">MRM 不是“急刹”</text>
+<text x="724" y="254" font-size="16" fill="#475569">它可以是：</text>
+<text x="724" y="290" font-size="18" fill="#475569">· 减速</text>
+<text x="724" y="326" font-size="18" fill="#475569">· 靠边</text>
+<text x="724" y="362" font-size="18" fill="#475569">· 维持车道</text>
+<text x="724" y="398" font-size="18" fill="#475569">· 在安全位置停车</text>
+<text x="724" y="444" font-size="16" fill="#475569">具体取决于场景和车辆能力。</text>
+<rect x="40" y="532" width="1040" height="62" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="570" font-size="20" fill="#2563EB" font-weight="700">记住：MRM 是 ADS 采取的动作，目标是进入 MRC，而不是把控制权直接丢给驾驶人。</text>
+</svg>
