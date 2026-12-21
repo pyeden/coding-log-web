@@ -136,7 +136,7 @@
 135,P3,汽车开发/05.底盘系统.md,docs/10.汽车开发/05.底盘系统.md,/note/chassis/,底盘系统,0,3253,已上线,pm,75715ed,2026-12-21-tutorial-automotive-chassis-75715ed,2026-12-21,3新图(底盘组成与接地印迹/悬架转向方案取舍/硬点冻结与K&C)+教程骨架; 原文9节+4表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/powertrain/ 200
 136,P3,汽车开发/06.动力总成与三电.md,docs/10.汽车开发/06.动力总成与三电.md,/note/powertrain/,动力总成与三电,0,4777,已上线,pm,a626733,2026-12-21-tutorial-automotive-powertrain-a626733,2026-12-21,3新图(能量链与四节点/方案取舍/阶段与两个提前锁)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS并调图2布局; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/thermal/ 200
 137,P3,汽车开发/07.热管理.md,docs/10.汽车开发/07.热管理.md,/note/thermal/,热管理,0,3958,已上线,pm,1881620,2026-12-21-tutorial-automotive-thermal-1881620,2026-12-21,3新图(三类热负荷/冷却方案取舍/阶段与模式矩阵)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/vehicle-safety/ 200
-138,P3,汽车开发/08.整车安全与法规.md,docs/10.汽车开发/08.整车安全与法规.md,/note/vehicle-safety/,整车安全与法规,0,3973,开发中,coder,,,,
+138,P3,汽车开发/08.整车安全与法规.md,docs/10.汽车开发/08.整车安全与法规.md,/note/vehicle-safety/,整车安全与法规,0,3973,已上线,pm,81abd6c,2026-12-21-tutorial-automotive-vehicle-safety-81abd6c,2026-12-21,3新图(安全三线索/阶段与交付物/取舍与评审三问)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS并修图3 fill=null黑块; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/autosar/ 200
 139,P3,汽车开发/09.汽车软件与AUTOSAR.md,docs/10.汽车开发/09.汽车软件与AUTOSAR.md,/note/autosar/,汽车软件与AUTOSAR,0,3789,待改造,,,,,
 140,P3,汽车开发/10.智能座舱.md,docs/10.汽车开发/10.智能座舱.md,/note/cockpit/,智能座舱,0,4010,待改造,,,,,
 141,P3,汽车开发/11.智能驾驶.md,docs/10.汽车开发/11.智能驾驶.md,/note/adas/,智能驾驶,0,4296,待改造,,,,,
