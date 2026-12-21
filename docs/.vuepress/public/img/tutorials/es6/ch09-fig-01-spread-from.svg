@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1652" width="1120" height="1652" role="img" aria-label="数组的扩展（一）：扩展运算符、Array.from() 与 Array.of()。对应原文扩展运算符、Array.from()、Array.of()；示例与输出取自原文。">
+  <title>数组的扩展（一）：扩展运算符、Array.from() 与 Array.of()</title>
+  <desc>对应原文「扩展运算符」「Array.from()」「Array.of() 总是返回参数值组成的数组」；图中名词与数字均来自原文，按原文顺序整理。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1652" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">数组的扩展（一）：扩展运算符、Array.from() 与 Array.of()</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「扩展运算符」「Array.from()」「Array.of() 总是返回参数值组成的数组」；示例与输出取自原文</text>
+  <rect x="48" y="116" width="1024" height="396" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、扩展运算符：含义、函数调用与替代 apply</text>
+  <text class="mono" x="72" y="180" font-size="16" fill="#0F172A">console.log(...[1, 2, 3]) // 1 2 3</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">console.log(1, ...[2, 3, 4], 5) // 1 2 3 4 5</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">function add(x, y) { return x + y; }；const numbers = [4, 38]; add(...numbers) // 42</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">function f(v, w, x, y, z) { }；const args = [0, 1]; f(-1, ...args, 2, ...[3]);</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">[...[], 1] // [1]；const arr = [...(x &gt; 0 ? ['a'] : []), 'b'];</text>
+  <text x="72" y="310" font-size="16" fill="#475569">只有函数调用时，扩展运算符才可以放在圆括号中，否则会报错：</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">(...[1, 2]) // Uncaught SyntaxError: Unexpected number</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#0F172A">console.log(...[1, 2]) // 1 2</text>
+  <text x="88" y="388" font-size="17" fill="#1D4ED8" font-weight="700">替代函数的 apply 方法</text>
+  <text class="mono" x="72" y="414" font-size="16" fill="#0F172A">var args = [0, 1, 2]; f.apply(null, args);  →  let args = [0, 1, 2]; f(...args);</text>
+  <text class="mono" x="72" y="440" font-size="16" fill="#0F172A">Math.max.apply(null, [14, 3, 77])  →  Math.max(...[14, 3, 77])  // 77</text>
+  <text class="mono" x="72" y="466" font-size="16" fill="#0F172A">Array.prototype.push.apply(arr1, arr2);  →  arr1.push(...arr2);</text>
+  <text class="mono" x="72" y="492" font-size="16" fill="#0F172A">new (Date.bind.apply(Date, [null, 2015, 1, 1]))  →  new Date(...[2015, 1, 1]);</text>
+  <rect x="48" y="536" width="1024" height="474" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="572" font-size="22" fill="#047857" font-weight="700">二、扩展运算符的应用</text>
+  <text x="88" y="600" font-size="17" fill="#047857" font-weight="700">复制数组 / 合并数组 / 与解构赋值结合</text>
+  <text class="mono" x="72" y="626" font-size="16" fill="#0F172A">const a2 = [...a1]; 或 const [...a2] = a1;  // a2 都是 a1 的克隆</text>
+  <text class="mono" x="72" y="652" font-size="16" fill="#0F172A">[...arr1, ...arr2, ...arr3] // [ 'a', 'b', 'c', 'd', 'e' ]</text>
+  <text class="mono" x="72" y="678" font-size="16" fill="#0F172A">a3[0] === a1[0] // true；a4[0] === a1[0] // true  // 都是浅拷贝</text>
+  <text class="mono" x="72" y="704" font-size="16" fill="#0F172A">const [first, ...rest] = [1, 2, 3, 4, 5]; // first 1, rest [2, 3, 4, 5]</text>
+  <text class="mono" x="72" y="730" font-size="16" fill="#0F172A">const [...butLast, last] = [1, 2, 3, 4, 5]; // 报错（只能放最后一位）</text>
+  <text x="88" y="756" font-size="17" fill="#047857" font-weight="700">字符串与 Iterator 接口</text>
+  <text class="mono" x="72" y="782" font-size="16" fill="#0F172A">[...'hello'] // [ "h", "e", "l", "l", "o" ]</text>
+  <text class="mono" x="72" y="808" font-size="16" fill="#0F172A">'x\uD83D\uDE80y'.length // 4；[...'x\uD83D\uDE80y'].length // 3</text>
+  <text class="mono" x="72" y="834" font-size="16" fill="#0F172A">let nodeList = document.querySelectorAll('div'); let array = [...nodeList];</text>
+  <text class="mono" x="72" y="860" font-size="16" fill="#0F172A">[...5] // [0, 1, 2, 3, 4]  （Number.prototype[Symbol.iterator] 示例）</text>
+  <text class="mono" x="72" y="886" font-size="16" fill="#0F172A">let arr = [...arrayLike]; // TypeError: Cannot spread non-iterable object.</text>
+  <text x="88" y="912" font-size="17" fill="#047857" font-weight="700">Map、Set 与 Generator 函数</text>
+  <text class="mono" x="72" y="938" font-size="16" fill="#0F172A">let arr = [...map.keys()]; // [1, 2, 3]</text>
+  <text class="mono" x="72" y="964" font-size="16" fill="#0F172A">const go = function*(){ yield 1; yield 2; yield 3; }; [...go()] // [1, 2, 3]</text>
+  <text class="mono" x="72" y="990" font-size="16" fill="#0F172A">const obj = {a: 1, b: 2}; let arr = [...obj]; // TypeError: Cannot spread non-iterable object</text>
+  <rect x="48" y="1034" width="1024" height="500" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1070" font-size="22" fill="#C2410C" font-weight="700">三、Array.from() 与 Array.of()</text>
+  <text x="88" y="1098" font-size="17" fill="#C2410C" font-weight="700">Array.from()：将两类对象转为真正的数组</text>
+  <text x="72" y="1124" font-size="16" fill="#475569">类似数组的对象（array-like object）与可遍历（iterable）的对象（包括 ES6 新增的数据结构 Set 和 Map）</text>
+  <text class="mono" x="72" y="1150" font-size="16" fill="#0F172A">let arrayLike = { '0': 'a', '1': 'b', '2': 'c', length: 3 };</text>
+  <text class="mono" x="72" y="1176" font-size="16" fill="#0F172A">Array.from(arrayLike) // ['a', 'b', 'c']；Array.from('hello') // ['h', 'e', 'l', 'l', 'o']</text>
+  <text class="mono" x="72" y="1202" font-size="16" fill="#0F172A">let namesSet = new Set(['a', 'b']); Array.from(namesSet) // ['a', 'b']</text>
+  <text class="mono" x="72" y="1228" font-size="16" fill="#0F172A">Array.from([1, 2, 3]) // [1, 2, 3]；Array.from({ length: 3 }) // [undefined, undefined, undefined]</text>
+  <text x="72" y="1254" font-size="16" fill="#475569">任何有 length 属性的对象，都可以通过 Array.from 转为数组，而此时扩展运算符无法转换</text>
+  <text x="88" y="1280" font-size="17" fill="#C2410C" font-weight="700">第二个参数映射函数 / 第三个参数绑定 this</text>
+  <text class="mono" x="72" y="1306" font-size="16" fill="#0F172A">Array.from([1, 2, 3], (x) =&gt; x * x) // [1, 4, 9]</text>
+  <text class="mono" x="72" y="1332" font-size="16" fill="#0F172A">Array.from([1, , 2, , 3], (n) =&gt; n || 0) // [1, 0, 2, 0, 3]</text>
+  <text class="mono" x="72" y="1358" font-size="16" fill="#0F172A">function typesOf () { return Array.from(arguments, value =&gt; typeof value) }</text>
+  <text class="mono" x="72" y="1384" font-size="16" fill="#0F172A">typesOf(null, [], NaN) // ['object', 'object', 'number']</text>
+  <text class="mono" x="72" y="1410" font-size="16" fill="#0F172A">Array.from({ length: 2 }, () =&gt; 'jack') // ['jack', 'jack']</text>
+  <text x="88" y="1436" font-size="17" fill="#C2410C" font-weight="700">Array.of()：总是返回参数值组成的数组</text>
+  <text class="mono" x="72" y="1462" font-size="16" fill="#0F172A">Array.of(3, 11, 8) // [3,11,8]；Array.of(3) // [3]；Array.of(3).length // 1</text>
+  <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">Array() // []；Array(3) // [, , ,]；Array(3, 11, 8) // [3, 11, 8]</text>
+  <text class="mono" x="72" y="1514" font-size="16" fill="#0F172A">Array.of() // []；Array.of(undefined) // [undefined]；Array.of(1, 2) // [1, 2]</text>
+  <text x="48" y="1568" font-size="16" fill="#475569">图 1 读图提示：扩展运算符将数组转为用逗号分隔的参数序列，主要用于函数调用并可替代 apply；无 Iterator 接口的 arrayLike 报错</text>
+  <text x="48" y="1592" font-size="16" fill="#475569">，而 Array.from 可以转换。</text>
+  <text x="48" y="1616" font-size="16" fill="#475569">Array.from 接受第二个映射函数与第三个 this 绑定参数；Array.of 总是返回参数值组成的数组，行为比 Array() 统一。</text>
+</svg>

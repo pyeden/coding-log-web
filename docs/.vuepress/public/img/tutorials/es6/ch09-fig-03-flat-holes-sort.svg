@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1366" width="1120" height="1366" role="img" aria-label="数组的扩展（三）：flat() 与 flatMap()、数组的空位、Array.prototype.sort() 的排序稳定性；示例与输出取自原文。">
+  <title>数组的扩展（三）：flat()/flatMap()、数组的空位与 sort() 的排序稳定性</title>
+  <desc>对应原文「数组实例的 flat()，flatMap()」「数组的空位」「Array.prototype.sort() 的排序稳定性」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1366" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">数组的扩展（三）：flat()/flatMap()、数组的空位与 sort() 的排序稳定性</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「数组实例的 flat()，flatMap()」「数组的空位」「Array.prototype.sort() 的排序稳定性」；示例与输出取自原文</text>
+  <rect x="48" y="116" width="1024" height="318" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、flat() 与 flatMap()</text>
+  <text x="72" y="180" font-size="16" fill="#475569">flat() 将嵌套的数组“拉平”，变成一维的数组，返回新数组，对原数据没有影响；默认只拉平一层</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">[1, 2, [3, 4]].flat() // [1, 2, 3, 4]</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">[1, 2, [3, [4, 5]]].flat() // [1, 2, 3, [4, 5]]</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">[1, 2, [3, [4, 5]]].flat(2) // [1, 2, 3, 4, 5]</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">[1, [2, [3]]].flat(Infinity) // [1, 2, 3]</text>
+  <text class="mono" x="72" y="310" font-size="16" fill="#0F172A">[1, 2, , 4, 5].flat() // [1, 2, 4, 5]  // 跳过空位</text>
+  <text x="72" y="336" font-size="16" fill="#475569">flatMap() 对原数组每个成员执行函数（相当于 map），再对返回值组成的数组执行 flat()；返回新数组，不改变原数组</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#0F172A">[2, 3, 4].flatMap((x) =&gt; [x, x * 2]) // [2, 4, 3, 6, 4, 8]</text>
+  <text class="mono" x="72" y="388" font-size="16" fill="#0F172A">[1, 2, 3, 4].flatMap(x =&gt; [[x * 2]]) // [[2], [4], [6], [8]]  // 只能展开一层</text>
+  <text x="72" y="414" font-size="16" fill="#475569">遍历函数接受当前成员、位置（从零开始）、原数组三个参数；第二个参数用来绑定遍历函数里面的 this</text>
+  <rect x="48" y="458" width="1024" height="448" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="494" font-size="22" fill="#047857" font-weight="700">二、数组的空位</text>
+  <text x="72" y="522" font-size="16" fill="#475569">空位指数组的某一个位置没有任何值：Array(3) // [, , ,]；空位不是 undefined，一个位置的值等于 undefined 依然是有值的</text>
+  <text class="mono" x="72" y="548" font-size="16" fill="#0F172A">0 in [undefined, undefined, undefined] // true；0 in [, , ,] // false</text>
+  <text x="88" y="574" font-size="17" fill="#047857" font-weight="700">ES5 对空位的处理：大多数情况下会忽略空位</text>
+  <text x="72" y="600" font-size="16" fill="#475569">forEach()、filter()、reduce()、every() 和 some() 都会跳过空位；map() 会跳过空位，但会保留这个值</text>
+  <text x="72" y="626" font-size="16" fill="#475569">join() 和 toString() 会将空位视为 undefined，而 undefined 和 null 会被处理成空字符串</text>
+  <text class="mono" x="72" y="652" font-size="16" fill="#0F172A">[,'a'].forEach((x,i) =&gt; console.log(i)); // 1；['a',,'b'].filter(x =&gt; true) // ['a','b']</text>
+  <text class="mono" x="72" y="678" font-size="16" fill="#0F172A">[1,,2].reduce((x,y) =&gt; x+y) // 3；[,'a'].map(x =&gt; 1) // [,1]</text>
+  <text class="mono" x="72" y="704" font-size="16" fill="#0F172A">[,'a',undefined,null].join('#') // "#a##"；[,'a',undefined,null].toString() // ",a,,"</text>
+  <text x="88" y="730" font-size="17" fill="#047857" font-weight="700">ES6 明确将空位转为 undefined</text>
+  <text class="mono" x="72" y="756" font-size="16" fill="#0F172A">Array.from(['a',,'b']) // [ "a", undefined, "b" ]；[...['a',,'b']] // [ "a", undefined, "b" ]</text>
+  <text class="mono" x="72" y="782" font-size="16" fill="#0F172A">[,'a','b',,].copyWithin(2,0) // [,"a",,"a"]；new Array(3).fill('a') // ["a","a","a"]</text>
+  <text x="72" y="808" font-size="16" fill="#475569">for...of 循环也会遍历空位（arr = [, ,] 打印两次 1）；entries()、keys()、values()、find() 和 findIndex() 会将空位处</text>
+  <text x="72" y="834" font-size="16" fill="#475569">理成 undefined</text>
+  <text class="mono" x="72" y="860" font-size="16" fill="#0F172A">[...[,'a'].entries()] // [[0,undefined], [1,"a"]]；[...[,'a'].keys()] // [0,1]</text>
+  <text class="mono" x="72" y="886" font-size="16" fill="#0F172A">[...[,'a'].values()] // [undefined,"a"]；[,'a'].find(x =&gt; true) // undefined；findIndex // 0</text>
+  <rect x="48" y="930" width="1024" height="318" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="966" font-size="22" fill="#C2410C" font-weight="700">三、Array.prototype.sort() 的排序稳定性</text>
+  <text x="72" y="994" font-size="16" fill="#475569">排序稳定性（stable sorting）：排序关键字相同的项目，排序前后的顺序不变</text>
+  <text class="mono" x="72" y="1020" font-size="16" fill="#0F172A">const arr = ['peach', 'straw', 'apple', 'spork'];</text>
+  <text class="mono" x="72" y="1046" font-size="16" fill="#0F172A">const stableSorting = (s1, s2) =&gt; { if (s1[0] &lt; s2[0]) return -1; return 1; };</text>
+  <text class="mono" x="72" y="1072" font-size="16" fill="#0F172A">arr.sort(stableSorting) // ["apple", "peach", "straw", "spork"]</text>
+  <text x="72" y="1098" font-size="16" fill="#475569">排序结果中 straw 在 spork 的前面，跟原始顺序一致，所以 stableSorting 是稳定排序</text>
+  <text class="mono" x="72" y="1124" font-size="16" fill="#0F172A">const unstableSorting = (s1, s2) =&gt; { if (s1[0] &lt;= s2[0]) return -1; return 1; };</text>
+  <text class="mono" x="72" y="1150" font-size="16" fill="#0F172A">arr.sort(unstableSorting) // ["apple", "peach", "spork", "straw"]</text>
+  <text x="72" y="1176" font-size="16" fill="#475569">排序结果中 spork 在 straw 前面，跟原始顺序相反，所以 unstableSorting 是不稳定的</text>
+  <text x="72" y="1202" font-size="16" fill="#475569">插入排序、合并排序、冒泡排序等都是稳定的，堆排序、快速排序等是不稳定的</text>
+  <text x="72" y="1228" font-size="16" fill="#475569">早先的 ECMAScript 没有规定 Array.prototype.sort() 的默认排序算法是否稳定；ES2019 明确规定必须稳定</text>
+  <text x="48" y="1282" font-size="16" fill="#475569">图 3 读图提示：flat() 默认只拉平一层，Infinity 可拉平所有层，且会跳过空位；flatMap() 先 map 后 flat，只能展开一层。</text>
+  <text x="48" y="1306" font-size="16" fill="#475569">空位不是 undefined（in 运算符可区分），ES5 对空位处理不一致，ES6 明确将空位转为 undefined；ES2019 规定 sort() 的默认排序算</text>
+  <text x="48" y="1330" font-size="16" fill="#475569">法必须稳定。</text>
+</svg>
