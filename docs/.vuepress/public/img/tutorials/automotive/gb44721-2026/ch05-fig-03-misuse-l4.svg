@@ -51,22 +51,22 @@
 <text x="40" y="622" font-size="22" fill="#2563EB" font-weight="700">L4 的人机交互：4 项</text>
 <rect x="40" y="638" width="1040" height="46" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
 <text x="64" y="668" font-size="17" fill="#475569">L4 在 ODD 内不需要后援用户，但仍要：</text>
-<rect x="40" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<rect x="40" y="700" width="245" height="106" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
 <circle cx="70" cy="730" r="14" fill="#2563EB"/>
 <text x="70" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
-<text x="56" y="772" font-size="16" fill="#475569">给乘客/运营方</text>
-<text x="56" y="794" font-size="16" fill="#475569">状态提示</text>
-<rect x="305" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="768" font-size="16" fill="#475569">给乘客/运营方</text>
+<text x="56" y="790" font-size="16" fill="#475569">状态提示</text>
+<rect x="305" y="700" width="245" height="106" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
 <circle cx="335" cy="730" r="14" fill="#2563EB"/>
 <text x="335" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
-<text x="321" y="772" font-size="16" fill="#475569">说明能力边界</text>
-<text x="321" y="794" font-size="16" fill="#475569">和退出策略</text>
-<rect x="570" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="321" y="768" font-size="16" fill="#475569">说明能力边界</text>
+<text x="321" y="790" font-size="16" fill="#475569">和退出策略</text>
+<rect x="570" y="700" width="245" height="106" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
 <circle cx="600" cy="730" r="14" fill="#2563EB"/>
 <text x="600" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
-<text x="586" y="772" font-size="16" fill="#475569">定义远程协助/</text>
-<text x="586" y="794" font-size="16" fill="#475569">运营监控角色</text>
-<rect x="835" y="700" width="245" height="96" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="586" y="768" font-size="16" fill="#475569">定义远程协助/</text>
+<text x="586" y="790" font-size="16" fill="#475569">运营监控角色</text>
+<rect x="835" y="700" width="245" height="106" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
 <circle cx="865" cy="730" r="14" fill="#2563EB"/>
 <text x="865" y="735" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
 <text x="851" y="786" font-size="16" fill="#475569">处理乘客误操作</text>
