@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="TC39 提案五阶段与 ECMAScript 历史。任何人都可以向 TC39 委员会提案，每个阶段的变动都需要由 TC39 委员会批准。五个阶段依次是 Stage 0 Strawman 展示阶段、Stage 1 Proposal 征求意见阶段、Stage 2 Draft 草案阶段、Stage 3 Candidate 候选人阶段、Stage 4 Finished 定案阶段。一个提案只要能进入 Stage 2，就差不多肯定会包括在以后的正式标准里面。所有提案可在 GitHub.com/tc39/ecma262 查看。历史关键年份：1997 年 ECMAScript 1.0 发布，1998 年 6 月 ECMAScript 2.0，1999 年 12 月 ECMAScript 3.0，2000 年 ECMAScript 4.0 开始酝酿，2007 年 10 月 ECMAScript 4.0 草案发布，2008 年 7 月中止 ECMAScript 4.0 开发并起项目代号 Harmony，之后 ECMAScript 3.1 改名 ECMAScript 5，2009 年 12 月 ECMAScript 5.0 正式发布，2011 年 6 月 ECMAScript 5.1 发布并成为 ISO 国际标准，2013 年 3 月 ECMAScript 6 草案冻结，2013 年 12 月 ECMAScript 6 草案发布，2015 年 6 月 ECMAScript 6 正式通过成为国际标准。从 2000 年算起已经过去 15 年。">
+  <title>TC39 提案五阶段与 ECMAScript 历史时间线</title>
+  <desc>按原文「语法提案的批准流程」「ECMAScript 的历史」绘制。五阶段：Stage 0 - Strawman 展示阶段、Stage 1 - Proposal 征求意见阶段、Stage 2 - Draft 草案阶段、Stage 3 - Candidate 候选人阶段、Stage 4 - Finished 定案阶段；每个阶段变动需 TC39 批准，进入 Stage 2 差不多肯定进入正式标准。关键年份：1997 ES1.0、1998-06 ES2.0、1999-12 ES3.0、2000 ES4 开始酝酿、2007-10 ES4 草案、2008-07 中止 ES4 转 Harmony、2009-12 ES5.0、2011-06 ES5.1 成为 ISO 标准、2013-03 草案冻结、2013-12 草案发布、2015-06 ES6 正式通过；ES6 从 2000 算起整整 15 年。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1000" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">TC39 提案五阶段与 ECMAScript 历史</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：任何人都可向 TC39 提案；每个阶段变动需 TC39 批准；ES6 从 2000 年算起整整 15 年。</text>
+
+  <rect x="48" y="124" width="1024" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">从提案到正式标准：五个阶段</text>
+
+  <rect x="72" y="190" width="168" height="116" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="84" y="218" font-size="16" fill="#1D4ED8" font-weight="700">Stage 0</text>
+  <text x="84" y="246" font-size="16" fill="#0F172A" font-weight="700">Strawman</text>
+  <text x="84" y="276" font-size="16" fill="#475569">展示阶段</text>
+
+  <line x1="243" y1="248" x2="260" y2="248" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="264" y="190" width="168" height="116" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="276" y="218" font-size="16" fill="#1D4ED8" font-weight="700">Stage 1</text>
+  <text x="276" y="246" font-size="16" fill="#0F172A" font-weight="700">Proposal</text>
+  <text x="276" y="276" font-size="16" fill="#475569">征求意见阶段</text>
+
+  <line x1="435" y1="248" x2="452" y2="248" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="456" y="190" width="168" height="116" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="468" y="218" font-size="16" fill="#059669" font-weight="700">Stage 2</text>
+  <text x="468" y="246" font-size="16" fill="#0F172A" font-weight="700">Draft</text>
+  <text x="468" y="276" font-size="16" fill="#475569">草案阶段</text>
+
+  <line x1="627" y1="248" x2="644" y2="248" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="648" y="190" width="168" height="116" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="660" y="218" font-size="16" fill="#1D4ED8" font-weight="700">Stage 3</text>
+  <text x="660" y="246" font-size="16" fill="#0F172A" font-weight="700">Candidate</text>
+  <text x="660" y="276" font-size="16" fill="#475569">候选人阶段</text>
+
+  <line x1="819" y1="248" x2="836" y2="248" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="840" y="190" width="168" height="116" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="852" y="218" font-size="16" fill="#1D4ED8" font-weight="700">Stage 4</text>
+  <text x="852" y="246" font-size="16" fill="#0F172A" font-weight="700">Finished</text>
+  <text x="852" y="276" font-size="16" fill="#475569">定案阶段</text>
+
+  <text x="72" y="340" font-size="16" fill="#0F172A">每个阶段的变动都需要由 TC39 委员会批准；任何人都可以向标准委员会提案。</text>
+  <text x="72" y="368" font-size="16" fill="#059669" font-weight="700">一个提案只要能进入 Stage 2，就差不多肯定会包括在以后的正式标准里面。</text>
+  <text x="72" y="396" font-size="16" fill="#475569">ECMAScript 当前的所有提案，可以在 TC39 的官方网站 GitHub.com/tc39/ecma262 查看。</text>
+
+  <rect x="48" y="444" width="1024" height="520" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="482" font-size="22" fill="#059669" font-weight="700">ECMAScript 历史：从 2000 年算起整整 15 年</text>
+
+  <text x="72" y="520" font-size="16" fill="#1D4ED8" font-weight="700">1997</text>
+  <text x="176" y="520" font-size="16" fill="#0F172A">ECMAScript 1.0 发布</text>
+  <text x="176" y="544" font-size="16" fill="#475569">第一版标准</text>
+
+  <text x="72" y="584" font-size="16" fill="#1D4ED8" font-weight="700">1998-06</text>
+  <text x="176" y="584" font-size="16" fill="#0F172A">ECMAScript 2.0 发布</text>
+  <text x="176" y="608" font-size="16" fill="#475569">接下来的两年连续发布</text>
+
+  <text x="72" y="648" font-size="16" fill="#1D4ED8" font-weight="700">1999-12</text>
+  <text x="176" y="648" font-size="16" fill="#0F172A">ECMAScript 3.0 发布</text>
+  <text x="176" y="672" font-size="16" fill="#475569">成为通行标准，奠定 JavaScript 基础语法</text>
+
+  <text x="72" y="712" font-size="16" fill="#1D4ED8" font-weight="700">2000</text>
+  <text x="176" y="712" font-size="16" fill="#0F172A">ECMAScript 4.0 开始酝酿</text>
+  <text x="176" y="736" font-size="16" fill="#475569">大部分内容被 ES6 继承，ES6 起点</text>
+
+  <text x="72" y="776" font-size="16" fill="#1D4ED8" font-weight="700">2007-10</text>
+  <text x="176" y="776" font-size="16" fill="#0F172A">ECMAScript 4.0 草案发布</text>
+  <text x="176" y="800" font-size="16" fill="#475569">原预计次年 8 月发布正式版本</text>
+
+  <text x="72" y="840" font-size="16" fill="#1D4ED8" font-weight="700">2008-07</text>
+  <text x="176" y="840" font-size="16" fill="#0F172A">中止 ECMAScript 4.0 开发</text>
+  <text x="176" y="864" font-size="16" fill="#475569">激进设想放入 Harmony；ES3.1 改名 ES5</text>
+
+  <text x="580" y="520" font-size="16" fill="#1D4ED8" font-weight="700">2009-12</text>
+  <text x="688" y="520" font-size="16" fill="#0F172A">ECMAScript 5.0 正式发布</text>
+  <text x="688" y="544" font-size="16" fill="#475569">JavaScript.next 后来演变成 ES6</text>
+
+  <text x="580" y="584" font-size="16" fill="#1D4ED8" font-weight="700">2011-06</text>
+  <text x="688" y="584" font-size="16" fill="#0F172A">ECMAScript 5.1 发布</text>
+  <text x="688" y="608" font-size="16" fill="#475569">成为 ISO 国际标准（ISO/IEC 16262:2011）</text>
+
+  <text x="580" y="648" font-size="16" fill="#1D4ED8" font-weight="700">2013-03</text>
+  <text x="688" y="648" font-size="16" fill="#0F172A">ECMAScript 6 草案冻结</text>
+  <text x="688" y="672" font-size="16" fill="#475569">不再添加新功能，新设想放到 ES7</text>
+
+  <text x="580" y="712" font-size="16" fill="#1D4ED8" font-weight="700">2013-12</text>
+  <text x="688" y="712" font-size="16" fill="#0F172A">ECMAScript 6 草案发布</text>
+  <text x="688" y="736" font-size="16" fill="#475569">然后是 12 个月的讨论期，听取反馈</text>
+
+  <text x="580" y="776" font-size="16" fill="#1D4ED8" font-weight="700">2015-06</text>
+  <text x="688" y="776" font-size="16" fill="#059669" font-weight="700">ECMAScript 6 正式通过</text>
+  <text x="688" y="800" font-size="16" fill="#475569">成为国际标准；从 2000 年算起 15 年</text>
+
+  <text x="72" y="920" font-size="16" fill="#C2410C" font-weight="700">ES6 从开始制定到最后发布，整整用了 15 年；ES4 未通过，但大部分内容被 ES6 继承。</text>
+</svg>

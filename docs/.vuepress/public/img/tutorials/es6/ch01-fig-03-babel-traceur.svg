@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1320" width="1120" height="1320" role="img" aria-label="部署进度、Babel 与 Traceur 转码。各大浏览器最新版本对 ES6 的支持可查看 kangax 兼容表，超过 90% 的 ES6 语法特性都实现了；Node 是 JavaScript 的服务器运行环境，对 ES6 支持度更高，可用 node --v8-options 加 grep harmony 查看已实现特性，Windows 用 findstr harmony；ES-Checker 输出示例 Passes 24 feature Detections 与 Your runtime supports 57% of ECMAScript 6。Babel 是广泛使用的 ES6 转码器，可以把 ES6 代码转为 ES5 代码：input.map(item 箭头 item + 1) 转为 input.map(function (item) { return item + 1; })；配置文件是项目根目录的 .babelrc，设置 presets 与 plugins；官方规则集有 @babel/preset-env 和 @babel/preset-react；@babel/cli 提供命令行转码；@babel/node 的 babel-node 提供支持 ES6 的 REPL 并可运行 ES6 脚本；@babel/register 改写 require 并加钩子，实时转码只适合开发环境；@babel/core 提供 babel API，包括 transform 等方法；@babel/polyfill 提供垫片，因为 Babel 只转新句法不转新 API，如 Array.from；@babel/standalone 是浏览器版本，实时转码影响性能，生产环境需要加载已转码完成的脚本。Traceur 是 Google 公司的转码器，也可以把 ES6 转为 ES5；直接插入网页需要 4 个 script 标签，第 4 个 type 为 module；还提供在线转换、命令行转换与 Node 环境用法，命令行最好加 --experimental。">
+  <title>部署进度、Babel 转码器与 Traceur 转码器</title>
+  <desc>按原文「部署进度」「Babel 转码器」「Traceur 转码器」绘制。浏览器最新版本超过 90% 的 ES6 语法特性已实现；Node 支持度更高，node --v8-options 加 grep harmony 查看已实现特性；ES-Checker 输出 Passes 24 feature Detections 与 Your runtime supports 57% of ECMAScript 6。Babel 转码示例：input.map 箭头函数转为 function (item) { return item + 1; }；npm install --save-dev @babel/core；.babelrc 设置 presets 与 plugins；@babel/preset-env 与 @babel/preset-react；@babel/cli 命令行；babel-node 的 REPL；@babel/register 钩子；babel API 的 transform、transformFile、transformFileSync、transformFromAst；@babel/polyfill 垫片与 Array.from；@babel/standalone 浏览器环境，生产环境加载已转码脚本。Traceur 直接插入网页需 4 个 script 标签且第 4 个 type 为 module；在线转换、命令行与 Node 环境用法；命令行最好加 --experimental。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1320" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">部署进度、Babel 与 Traceur 转码</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：浏览器超过 90% 特性已实现；Babel 只转语法不转 API；Traceur 也把 ES6 转为 ES5。</text>
+
+  <rect x="48" y="124" width="1024" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">部署进度：浏览器、Node 与 ES-Checker</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">浏览器：kangax 兼容表显示</text>
+  <text x="72" y="222" font-size="16" fill="#0F172A">超过 90% 的 ES6 语法特性都已实现</text>
+  <text x="72" y="248" font-size="16" fill="#0F172A">Node：对 ES6 支持度更高；查看已实现特性：</text>
+  <text x="72" y="274" font-size="16" fill="#0F172A">node --v8-options 加 grep harmony（Windows 用 findstr）</text>
+
+  <rect x="648" y="184" width="400" height="116" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="664" y="210" font-size="16" fill="#0F172A" font-weight="700">ES-Checker 输出示例</text>
+  <text x="664" y="236" font-size="16" fill="#0F172A">Passes 24 feature Detections</text>
+  <text x="664" y="262" font-size="16" fill="#0F172A">Your runtime supports 57% of ECMAScript 6</text>
+  <text x="664" y="288" font-size="16" fill="#475569">npm install -g es-checker; es-checker</text>
+
+  <rect x="48" y="334" width="1024" height="644" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="372" font-size="22" fill="#059669" font-weight="700">Babel 转码器：把 ES6 代码转为 ES5 代码</text>
+
+  <rect x="72" y="390" width="480" height="270" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="422" font-size="22" fill="#059669" font-weight="700">转码示例与 .babelrc</text>
+  <text x="88" y="454" font-size="16" fill="#0F172A">转码前：input.map(item =&gt; item + 1);</text>
+  <text x="88" y="480" font-size="16" fill="#0F172A">转码后：input.map(function (item) {</text>
+  <text x="88" y="506" font-size="16" fill="#0F172A">  return item + 1;</text>
+  <text x="88" y="532" font-size="16" fill="#0F172A">});</text>
+  <text x="88" y="562" font-size="16" fill="#0F172A">npm install --save-dev @babel/core</text>
+  <text x="88" y="588" font-size="16" fill="#0F172A">.babelrc：项目根目录，设置 presets 与 plugins</text>
+  <text x="88" y="614" font-size="16" fill="#0F172A">presets：@babel/preset-env / @babel/preset-react</text>
+  <text x="88" y="640" font-size="16" fill="#C2410C">先写好 .babelrc，再使用所有 Babel 工具和模块</text>
+
+  <rect x="568" y="390" width="480" height="270" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="422" font-size="22" fill="#059669" font-weight="700">命令行与 babel-node</text>
+  <text x="584" y="454" font-size="16" fill="#0F172A">@babel/cli：npx babel example.js</text>
+  <text x="584" y="480" font-size="16" fill="#0F172A">npx babel example.js --out-file compiled.js</text>
+  <text x="584" y="506" font-size="16" fill="#0F172A">npx babel src --out-dir lib</text>
+  <text x="584" y="532" font-size="16" fill="#0F172A">npx babel src -d lib -s（生成 source map）</text>
+  <text x="584" y="562" font-size="16" fill="#0F172A">@babel/node 的 babel-node：支持 ES6 的 REPL</text>
+  <text x="584" y="588" font-size="16" fill="#0F172A">npx babel-node</text>
+  <text x="584" y="614" font-size="16" fill="#0F172A">&gt; (x =&gt; x * 2)(1)   输出 2</text>
+  <text x="584" y="640" font-size="16" fill="#0F172A">npx babel-node es6.js   输出 2</text>
+
+  <rect x="72" y="676" width="480" height="286" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="708" font-size="22" fill="#059669" font-weight="700">@babel/register 与 babel API</text>
+  <text x="88" y="740" font-size="16" fill="#0F172A">@babel/register 改写 require，加上钩子</text>
+  <text x="88" y="766" font-size="16" fill="#0F172A">加载 .js、.jsx、.es、.es6 时先用 Babel 转码</text>
+  <text x="88" y="792" font-size="16" fill="#0F172A">require('@babel/register'); require('./es6.js');</text>
+  <text x="88" y="818" font-size="16" fill="#0F172A">只对 require 加载的文件转码</text>
+  <text x="88" y="844" font-size="16" fill="#0F172A">实时转码只适合在开发环境使用</text>
+  <text x="88" y="874" font-size="16" fill="#0F172A">babel API：require('@babel/core')</text>
+  <text x="88" y="900" font-size="16" fill="#0F172A">transform / transformFile / transformFileSync</text>
+  <text x="88" y="926" font-size="16" fill="#0F172A">transformFromAst；返回 { code, map, ast }</text>
+
+  <rect x="568" y="676" width="480" height="286" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="708" font-size="22" fill="#059669" font-weight="700">@babel/polyfill 与浏览器环境</text>
+  <text x="584" y="740" font-size="16" fill="#0F172A">Babel 只转新句法，不转新 API</text>
+  <text x="584" y="766" font-size="16" fill="#0F172A">Iterator、Generator、Set、Map、Proxy、Reflect、</text>
+  <text x="584" y="792" font-size="16" fill="#0F172A">Symbol、Promise、Object.assign、Array.from</text>
+  <text x="584" y="818" font-size="16" fill="#0F172A">npm install --save-dev @babel/polyfill</text>
+  <text x="584" y="844" font-size="16" fill="#0F172A">import '@babel/polyfill'; 或 require(...)</text>
+  <text x="584" y="874" font-size="16" fill="#0F172A">@babel/standalone 浏览器版本插入网页</text>
+  <text x="584" y="900" font-size="16" fill="#C2410C">实时转码影响性能；生产环境加载已转码脚本</text>
+  <text x="584" y="926" font-size="16" fill="#0F172A">Babel 还提供 REPL 在线编译器</text>
+
+  <rect x="48" y="998" width="1024" height="280" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1036" font-size="22" fill="#C2410C" font-weight="700">Traceur 转码器：Google 公司的 ES6 转 ES5 方案</text>
+  <text x="72" y="1068" font-size="16" fill="#0F172A">Google 公司的 Traceur 转码器，也可以将 ES6 代码转为 ES5 代码</text>
+  <text x="72" y="1102" font-size="16" fill="#0F172A">直接插入网页：4 个 script 标签</text>
+  <text x="72" y="1128" font-size="16" fill="#0F172A">第 4 个 type 为 module，编译器自动编译为 ES5</text>
+  <text x="72" y="1154" font-size="16" fill="#0F172A">在线转换：Traceur 在线编译器</text>
+  <text x="72" y="1180" font-size="16" fill="#0F172A">转换后的代码可直接作为 ES5 插入网页运行</text>
+  <text x="580" y="1102" font-size="16" fill="#0F172A">命令行：npm install -g traceur</text>
+  <text x="580" y="1128" font-size="16" fill="#0F172A">traceur calc.js  →  Calc constructor / 9</text>
+  <text x="580" y="1154" font-size="16" fill="#0F172A">traceur --script calc.es6.js --out calc.es5.js</text>
+  <text x="580" y="1180" font-size="16" fill="#0F172A">  --experimental（防止有些特性编译不成功）</text>
+  <text x="580" y="1206" font-size="16" fill="#0F172A">Node：traceur.compile(contents, {...})</text>
+  <text x="580" y="1232" font-size="16" fill="#0F172A">result.js 是 ES5 代码；result.sourceMap 对应 map</text>
+</svg>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="ECMAScript 与 JavaScript 关系及 ES6 与 ES2015。1996 年 11 月 Netscape 决定将 JavaScript 提交给 ECMA，1997 年 ECMA 发布 ECMA-262 第一版，称为 ECMAScript 1.0。不叫 JavaScript 有两个原因：一是商标，Java 是 Sun 公司的商标，只有 Netscape 可合法使用 JavaScript，且 JavaScript 已注册为商标；二是体现制定者是 ECMA 而非 Netscape，有利于开放性和中立性。ECMAScript 是 JavaScript 的规格，JavaScript 是 ECMAScript 的一种实现，其他方言有 JScript 和 ActionScript，日常场合两个词可以互换。2011 年 ES5.1 后开始制定 6.0 版，ES6 原意是下一个版本；标准委员会决定标准每年 6 月正式发布一次，用年份标记版本；2015 年 6 月 ES6 第一个版本正式名称为 ECMAScript 2015 标准，简称 ES2015；2016 年 6 月 ES2016 可看作 ES6.1，差异非常小，只新增数组实例的 includes 方法和指数运算符；按计划 2017 年 6 月发布 ES2017 标准；ES6 是历史名词也是泛指，涵盖 ES2015、ES2016、ES2017 等，本书一般指 ES2015。">
+  <title>ECMAScript、JavaScript 与 ES6 / ES2015 的关系</title>
+  <desc>按原文「ECMAScript 和 JavaScript 的关系」「ES6 与 ECMAScript 2015 的关系」绘制：1996 年 11 月 Netscape 将 JavaScript 提交给 ECMA，1997 年 ECMA-262 第一版称为 ECMAScript 1.0；ECMAScript 是规格，JavaScript 是实现之一，另有 JScript、ActionScript 方言；2011 年 ES5.1 后开始制定 6.0，标准每年 6 月发布一次；2015 年 6 月 ES2015 是 ES6 第一个版本，2016 年 6 月 ES2016 可看作 ES6.1 且只新增 includes 与指数运算符，2017 年 6 月计划 ES2017；ES6 是历史名词与泛指。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">ECMAScript、JavaScript 与 ES6 / ES2015 的关系</text>
+  <text x="48" y="92" font-size="16" fill="#475569">原文线索：ECMAScript 是规格，JavaScript 是一种实现；ES2015 是 ES6 的第一个版本。</text>
+
+  <rect x="48" y="124" width="1024" height="330" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">规格与实现：ECMAScript 和 JavaScript</text>
+
+  <rect x="72" y="188" width="280" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="216" font-size="18" fill="#1D4ED8" font-weight="700">1996-11</text>
+  <text x="88" y="246" font-size="16" fill="#0F172A">Netscape 决定将 JavaScript</text>
+  <text x="88" y="274" font-size="16" fill="#0F172A">提交给标准化组织 ECMA</text>
+
+  <line x1="356" y1="252" x2="404" y2="252" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="412" y="188" width="310" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="428" y="216" font-size="18" fill="#1D4ED8" font-weight="700">1997</text>
+  <text x="428" y="244" font-size="16" fill="#0F172A">ECMA 发布 262 号标准文件</text>
+  <text x="428" y="270" font-size="16" fill="#0F172A">（ECMA-262）第一版，称为</text>
+  <text x="428" y="296" font-size="16" fill="#0F172A">ECMAScript，即 1.0 版</text>
+
+  <text x="742" y="208" font-size="16" fill="#C2410C" font-weight="700">为什么不叫 JavaScript？</text>
+  <text x="742" y="236" font-size="16" fill="#0F172A">一是商标：Java 是 Sun 公司的商标，</text>
+  <text x="742" y="262" font-size="16" fill="#0F172A">只有 Netscape 可合法使用 JavaScript，</text>
+  <text x="742" y="288" font-size="16" fill="#0F172A">且 JavaScript 已注册为商标</text>
+  <text x="742" y="314" font-size="16" fill="#0F172A">二是体现制定者是 ECMA 而非 Netscape，</text>
+  <text x="742" y="340" font-size="16" fill="#0F172A">有利于保证开放性和中立性</text>
+
+  <text x="72" y="352" font-size="16" fill="#0F172A" font-weight="700">关系：ECMAScript 是规格，JavaScript 是 ECMAScript 的一种实现</text>
+  <text x="72" y="380" font-size="16" fill="#475569">其他 ECMAScript 方言：JScript、ActionScript；日常场合两个词可以互换。</text>
+  <text x="72" y="408" font-size="16" fill="#475569">ECMA-262 第一版规定了浏览器脚本语言的标准，这就是 ECMAScript 1.0。</text>
+
+  <rect x="48" y="474" width="1024" height="390" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="512" font-size="22" fill="#059669" font-weight="700">ES6 与 ES2015：标准每年 6 月发布一次</text>
+
+  <rect x="72" y="532" width="480" height="94" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="562" font-size="16" fill="#059669" font-weight="700">2011：ES5.1 发布后开始制定 6.0 版</text>
+  <text x="88" y="588" font-size="16" fill="#0F172A">ES6 原意：JavaScript 语言的下一个版本</text>
+  <text x="88" y="612" font-size="16" fill="#475569">不可能在一个版本里包括所有要引入的功能</text>
+
+  <rect x="568" y="532" width="480" height="94" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="562" font-size="16" fill="#059669" font-weight="700">标准委员会最终决定：每年 6 月发布一次</text>
+  <text x="584" y="588" font-size="16" fill="#0F172A">作为当年的正式版本，用年份标记版本</text>
+  <text x="584" y="612" font-size="16" fill="#475569">不再需要以前的版本号</text>
+
+  <rect x="72" y="642" width="300" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="674" font-size="18" fill="#1D4ED8" font-weight="700">2015-06</text>
+  <text x="88" y="702" font-size="16" fill="#0F172A" font-weight="700">ES2015（ES6 第一个版本）</text>
+  <text x="88" y="728" font-size="16" fill="#0F172A">《ECMAScript 2015 标准》</text>
+  <text x="88" y="754" font-size="16" fill="#475569">正式名称，简称 ES2015</text>
+
+  <rect x="390" y="642" width="330" height="140" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="406" y="674" font-size="18" fill="#059669" font-weight="700">2016-06</text>
+  <text x="406" y="702" font-size="16" fill="#0F172A" font-weight="700">ES2016 可看作 ES6.1 版</text>
+  <text x="406" y="728" font-size="16" fill="#0F172A">差异非常小：只新增数组实例</text>
+  <text x="406" y="754" font-size="16" fill="#0F172A">includes 方法和指数运算符</text>
+
+  <rect x="738" y="642" width="310" height="140" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="754" y="674" font-size="18" fill="#C2410C" font-weight="700">2017-06（计划）</text>
+  <text x="754" y="702" font-size="16" fill="#0F172A" font-weight="700">ES2017 标准</text>
+  <text x="754" y="728" font-size="16" fill="#0F172A">按计划 2017 年 6 月</text>
+  <text x="754" y="754" font-size="16" fill="#0F172A">发布 ES2017 标准</text>
+
+  <text x="72" y="818" font-size="16" fill="#0F172A" font-weight="700">ES6 既是历史名词也是泛指：涵盖 ES2015、ES2016、ES2017 等等</text>
+  <text x="72" y="848" font-size="16" fill="#475569">ES2015 是正式名称，特指该年发布的正式版本的语言标准；本书一般指 ES2015。</text>
+</svg>
