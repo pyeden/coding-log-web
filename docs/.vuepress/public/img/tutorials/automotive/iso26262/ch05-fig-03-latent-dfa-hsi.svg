@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="912" viewBox="0 0 1120 912" role="img" aria-label="图 3 潜伏故障、DFA 4 检查与 HSI 5 项：潜伏故障是已经坏了但系统还没发现的故障，冗余一路已坏未被发现、另一路正常、驾驶员毫无感知，第二路也失效后系统失去冗余；降低潜伏故障靠周期性自检、上电自检、故障注入、诊断覆盖率分析、维修策略和字段监控；DFA 4 检查是共因失效、级联失效、共享资源、开发过程独立性；HSI 5 项是软件能读哪些诊断寄存器、故障如何上报和多久上报、安全状态由谁执行、启动/关闭顺序、诊断测试的周期和条件。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 潜伏故障、DFA 4 检查与 HSI 5 项</title>
+<desc>潜伏故障是“已经坏了，但系统还没发现”的故障。比如冗余通道的一路已经失效，但另一路正常，驾驶员毫无感知；等第二路也失效，系统就直接失去冗余。降低潜伏故障靠：周期性自检、上电自检、故障注入、诊断覆盖率分析、维修策略和字段监控。冗余不是天然独立，DFA 要检查：共因失效（同一电源、时钟、温度、振动、软件 bug）、级联失效（一个通道故障拖垮另一个通道）、共享资源（总线、内存、DMA、看门狗）、开发过程独立性（同一团队、同一工具、同一需求误解）。ASIL 分解和冗余架构没有 DFA，基本站不住。硬件安全机制需要软件配合，HSI 文档要写：软件能读哪些诊断寄存器；故障如何上报、多久上报；安全状态由谁执行；启动/关闭顺序；诊断测试的周期和条件。HSI 不清，硬件设计了安全机制，软件却不知道何时读取，等于没有。</desc>
+<rect width="1120" height="912" fill="#FFFFFF"/>
+<defs>
+<marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 潜伏故障、DFA 4 检查与 HSI 5 项</text>
+<text x="40" y="84" font-size="16" fill="#475569">硬件安全机制需要软件配合；冗余不是天然独立。</text>
+
+<rect x="40" y="108" width="1040" height="184" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="142" font-size="21" fill="#2563EB" font-weight="700">潜伏故障：“已经坏了，但系统还没发现”的故障</text>
+<text x="64" y="172" font-size="16" fill="#475569">比如冗余通道的一路已经失效，但另一路正常，驾驶员毫无感知；等第二路也失效，系统就直接失去冗余。</text>
+<rect x="64" y="190" width="290" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="209" y="224" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">冗余通道一路已失效</text>
+<text x="209" y="252" font-size="16" fill="#475569" text-anchor="middle">但系统还没发现</text>
+<line x1="358" y1="232" x2="394" y2="232" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="400" y="190" width="290" height="84" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="545" y="224" font-size="17" fill="#475569" font-weight="700" text-anchor="middle">另一路正常</text>
+<text x="545" y="252" font-size="16" fill="#475569" text-anchor="middle">驾驶员毫无感知</text>
+<line x1="694" y1="232" x2="730" y2="232" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="736" y="190" width="290" height="84" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="881" y="224" font-size="17" fill="#EA580C" font-weight="700" text-anchor="middle">第二路也失效</text>
+<text x="881" y="252" font-size="16" fill="#C2410C" text-anchor="middle">系统失去冗余</text>
+
+<text x="40" y="328" font-size="22" fill="#2563EB" font-weight="700">降低潜伏故障的 5 项</text>
+<rect x="40" y="344" width="510" height="236" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="376" r="13" fill="#2563EB"/>
+<text x="70" y="382" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="96" y="382" font-size="17" fill="#475569">周期性自检。</text>
+<circle cx="70" cy="414" r="13" fill="#2563EB"/>
+<text x="70" y="420" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="96" y="420" font-size="17" fill="#475569">上电自检。</text>
+<circle cx="70" cy="452" r="13" fill="#2563EB"/>
+<text x="70" y="458" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="458" font-size="17" fill="#475569">故障注入。</text>
+<circle cx="70" cy="490" r="13" fill="#2563EB"/>
+<text x="70" y="496" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="96" y="496" font-size="17" fill="#475569">诊断覆盖率分析。</text>
+<circle cx="70" cy="528" r="13" fill="#2563EB"/>
+<text x="70" y="534" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="96" y="534" font-size="17" fill="#475569">维修策略和字段监控。</text>
+
+<text x="570" y="328" font-size="22" fill="#2563EB" font-weight="700">DFA 4 检查（冗余不是天然独立）</text>
+<rect x="570" y="344" width="510" height="236" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="596" y="366" width="8" height="8" fill="#2563EB"/>
+<text x="614" y="378" font-size="16" fill="#475569">共因失效：同一电源、时钟、温度、振动、软件 bug。</text>
+<rect x="596" y="398" width="8" height="8" fill="#2563EB"/>
+<text x="614" y="410" font-size="16" fill="#475569">级联失效：一个通道故障拖垮另一个通道。</text>
+<rect x="596" y="430" width="8" height="8" fill="#2563EB"/>
+<text x="614" y="442" font-size="16" fill="#475569">共享资源：总线、内存、DMA、看门狗。</text>
+<rect x="596" y="462" width="8" height="8" fill="#2563EB"/>
+<text x="614" y="474" font-size="16" fill="#475569">开发过程独立性：同一团队、同一工具、同一需求误解。</text>
+<text x="596" y="526" font-size="16" fill="#C2410C">ASIL 分解和冗余架构没有 DFA，基本站不住。</text>
+
+<text x="40" y="616" font-size="22" fill="#2563EB" font-weight="700">HSI 5 项：硬件安全机制需要软件配合</text>
+<rect x="40" y="632" width="1040" height="196" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="668" r="13" fill="#2563EB"/>
+<text x="72" y="674" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="98" y="674" font-size="17" fill="#475569">软件能读哪些诊断寄存器。</text>
+<circle cx="72" cy="702" r="13" fill="#2563EB"/>
+<text x="72" y="708" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="98" y="708" font-size="17" fill="#475569">故障如何上报、多久上报。</text>
+<circle cx="72" cy="736" r="13" fill="#2563EB"/>
+<text x="72" y="742" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="98" y="742" font-size="17" fill="#475569">安全状态由谁执行。</text>
+<circle cx="72" cy="770" r="13" fill="#2563EB"/>
+<text x="72" y="776" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="98" y="776" font-size="17" fill="#475569">启动/关闭顺序。</text>
+<circle cx="72" cy="804" r="13" fill="#2563EB"/>
+<text x="72" y="810" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="98" y="810" font-size="17" fill="#475569">诊断测试的周期和条件。</text>
+
+<rect x="40" y="848" width="1040" height="40" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="874" font-size="16" fill="#C2410C">HSI 不清，硬件设计了安全机制，软件却不知道何时读取，等于没有。</text>
+</svg>

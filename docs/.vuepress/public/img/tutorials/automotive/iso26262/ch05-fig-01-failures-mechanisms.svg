@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="920" viewBox="0 0 1120 920" role="img" aria-label="图 1 两类硬件失效与 6 类硬件安全机制：系统性失效是设计或工艺缺陷，如电容选型错误、PCB 布线错误，靠设计评审、验证、过程控制降低，不能只用概率描述；随机硬件失效是器件在使用中随机损坏，如 MOS 短路、电阻开路，靠安全机制和定量分析控制；6 类机制是双通道与冗余传感器交叉比较、看门狗与独立监控芯片、锁步核与 ECC 内存与 CRC 总线、电源监控与时钟监控、安全继电器与切断路径、诊断电路与故障注入；每个机制要写清检测什么故障、检测覆盖率、故障反应时间、进入什么安全状态。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 两类硬件失效与 6 类硬件安全机制</title>
+<desc>系统性失效是设计或工艺缺陷，比如电容选型错误、PCB 布线错误，靠设计评审、验证、过程控制降低，不能只用概率描述。随机硬件失效是器件在使用中随机损坏，比如 MOS 短路、电阻开路，靠安全机制和定量分析控制。功能安全同时管两类，但硬件度量的重点是随机失效。常见硬件安全机制有 6 类：双通道/冗余传感器交叉比较；看门狗、独立监控芯片；锁步核、ECC 内存、CRC 总线；电源监控、时钟监控；安全继电器/切断路径；诊断电路、故障注入。每个机制要写清：检测什么故障、检测覆盖率、故障反应时间、进入什么安全状态。</desc>
+<rect width="1120" height="920" fill="#FFFFFF"/>
+<defs>
+<marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 两类硬件失效与 6 类硬件安全机制</text>
+<text x="40" y="84" font-size="16" fill="#475569">两类失效的控制手段不同；每个安全机制要写清四项。</text>
+
+<rect x="40" y="108" width="510" height="214" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="146" font-size="20" fill="#2563EB" font-weight="700">系统性失效</text>
+<text x="64" y="180" font-size="17" fill="#475569">设计或工艺缺陷</text>
+<text x="64" y="208" font-size="16" fill="#475569"><tspan fill="#059669" font-weight="700">例：</tspan>电容选型错误、PCB 布线错误</text>
+<text x="64" y="238" font-size="16" fill="#475569">靠设计评审、验证、过程控制降低，</text>
+<text x="64" y="264" font-size="16" fill="#475569">不能只用概率描述。</text>
+
+<rect x="570" y="108" width="510" height="214" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="594" y="146" font-size="20" fill="#EA580C" font-weight="700">随机硬件失效</text>
+<text x="594" y="180" font-size="17" fill="#475569">器件在使用中随机损坏</text>
+<text x="594" y="208" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">例：</tspan>MOS 短路、电阻开路</text>
+<text x="594" y="238" font-size="16" fill="#475569">靠安全机制和定量分析控制。</text>
+<text x="594" y="270" font-size="16" fill="#C2410C">硬件度量的重点是随机失效。</text>
+
+<text x="40" y="354" font-size="16" fill="#C2410C">功能安全同时管两类，但硬件度量的重点是随机失效。</text>
+<text x="40" y="398" font-size="22" fill="#2563EB" font-weight="700">6 类常见硬件安全机制</text>
+
+<rect x="40" y="414" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="446" font-size="18" fill="#2563EB" font-weight="700">1 双通道/冗余传感器</text>
+<text x="64" y="472" font-size="16" fill="#475569">交叉比较。</text>
+<text x="64" y="500" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="64" y="524" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="570" y="414" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="594" y="446" font-size="18" fill="#2563EB" font-weight="700">2 看门狗、独立监控芯片</text>
+<text x="594" y="472" font-size="16" fill="#475569">原文列出的监控机制。</text>
+<text x="594" y="500" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="594" y="524" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="40" y="546" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="578" font-size="18" fill="#2563EB" font-weight="700">3 锁步核、ECC 内存、CRC 总线</text>
+<text x="64" y="604" font-size="16" fill="#475569">原文列出的核、内存与总线机制。</text>
+<text x="64" y="632" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="64" y="656" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="570" y="546" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="594" y="578" font-size="18" fill="#2563EB" font-weight="700">4 电源监控、时钟监控</text>
+<text x="594" y="604" font-size="16" fill="#475569">原文列出的电源与时钟监控机制。</text>
+<text x="594" y="632" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="594" y="656" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="40" y="678" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="710" font-size="18" fill="#2563EB" font-weight="700">5 安全继电器/切断路径</text>
+<text x="64" y="736" font-size="16" fill="#475569">原文列出的切断路径机制。</text>
+<text x="64" y="764" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="64" y="788" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="570" y="678" width="510" height="120" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="594" y="710" font-size="18" fill="#2563EB" font-weight="700">6 诊断电路、故障注入</text>
+<text x="594" y="736" font-size="16" fill="#475569">原文列出的诊断与注入机制。</text>
+<text x="594" y="764" font-size="16" fill="#475569">四项：检测什么故障 · 检测覆盖率</text>
+<text x="594" y="788" font-size="16" fill="#475569">　　　故障反应时间 · 进入什么安全状态</text>
+
+<rect x="40" y="816" width="1040" height="70" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="846" font-size="17" fill="#C2410C" font-weight="700">每个机制要写清四项：检测什么故障、检测覆盖率、</text>
+<text x="64" y="872" font-size="17" fill="#C2410C" font-weight="700">故障反应时间、进入什么安全状态。</text>
+</svg>

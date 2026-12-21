@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图 2 FMEDA 4 步与 ASIL 度量目标表：FMEDA 4 步是列出器件和失效模式、估算失效率、判断失效是否安全及是否被安全机制覆盖、计算残余失效率和度量指标；ASIL 目标表为 D 的 SPFM 大于等于 99%、LFM 大于等于 90%、PMHF 小于 10 的负 8 次方每小时，C 为 97%、80%、小于 10 的负 7 次方每小时，B 为 90%、60%、小于 10 的负 7 次方每小时，A 通常不要求 SPFM/LFM 目标、PMHF 小于 10 的负 6 次方每小时。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 FMEDA 4 步与 ASIL 度量目标表</title>
+<desc>FMEDA（Failure Mode Effects and Diagnostic Analysis）是硬件定量分析的核心工作：1. 列出器件和失效模式。2. 估算失效率（来自数据库、厂商数据或现场数据）。3. 判断失效是否安全、是否被安全机制覆盖。4. 计算残余失效率和度量指标。FMEDA 不是“填一张 Excel”，而是要能解释每个失效模式的分类和覆盖率假设。常见目标值（仅作工程理解，具体以标准原文和项目安全计划为准）：ASIL D 的 SPFM 大于等于 99%、LFM 大于等于 90%、PMHF 小于 10^-8 每小时；C 为 97%、80%、小于 10^-7 每小时；B 为 90%、60%、小于 10^-7 每小时；A 通常不要求 SPFM/LFM 目标、PMHF 小于 10^-6 每小时。不同版本/应用场景可能调整，项目必须锁定引用版本。</desc>
+<rect width="1120" height="760" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 FMEDA 4 步与 ASIL 度量目标表</text>
+<text x="40" y="84" font-size="16" fill="#475569">FMEDA（Failure Mode Effects and Diagnostic Analysis）是硬件定量分析的核心工作。</text>
+
+<text x="40" y="128" font-size="22" fill="#2563EB" font-weight="700">FMEDA 4 步</text>
+<rect x="40" y="144" width="470" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="66" cy="178" r="14" fill="#2563EB"/>
+<text x="66" y="184" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="184" font-size="18" fill="#2563EB" font-weight="700">列出器件和失效模式</text>
+<text x="90" y="214" font-size="16" fill="#475569">列出器件和失效模式。</text>
+
+<rect x="40" y="260" width="470" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="66" cy="294" r="14" fill="#2563EB"/>
+<text x="66" y="300" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="90" y="300" font-size="18" fill="#2563EB" font-weight="700">估算失效率</text>
+<text x="90" y="330" font-size="16" fill="#475569">估算失效率</text>
+<text x="90" y="354" font-size="16" fill="#475569">（来自数据库、厂商数据或现场数据）。</text>
+
+<rect x="40" y="376" width="470" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="66" cy="410" r="14" fill="#2563EB"/>
+<text x="66" y="416" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="90" y="416" font-size="18" fill="#2563EB" font-weight="700">判断安全性与覆盖</text>
+<text x="90" y="448" font-size="16" fill="#475569">判断失效是否安全、是否被安全机制覆盖。</text>
+
+<rect x="40" y="492" width="470" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="66" cy="526" r="14" fill="#2563EB"/>
+<text x="66" y="532" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="90" y="532" font-size="18" fill="#2563EB" font-weight="700">计算残余失效率和度量</text>
+<text x="90" y="564" font-size="16" fill="#475569">计算残余失效率和度量指标。</text>
+
+<text x="40" y="632" font-size="16" fill="#C2410C">FMEDA 不是“填一张 Excel”，</text>
+<text x="40" y="660" font-size="16" fill="#C2410C">而是要能解释每个失效模式的分类和覆盖率假设。</text>
+
+<text x="540" y="128" font-size="22" fill="#2563EB" font-weight="700">ASIL 度量目标表（原文）</text>
+<rect x="540" y="144" width="540" height="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="575" y="174" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">ASIL</text>
+<text x="690" y="174" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">SPFM</text>
+<text x="810" y="174" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">LFM</text>
+<text x="965" y="174" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">PMHF</text>
+
+<rect x="540" y="192" width="540" height="66" fill="#FFFFFF" stroke="#2563EB" stroke-width="1"/>
+<text x="575" y="232" font-size="17" fill="#475569" font-weight="700" text-anchor="middle">D</text>
+<text x="690" y="232" font-size="17" fill="#059669" font-weight="700" text-anchor="middle">≥ 99%</text>
+<text x="810" y="232" font-size="17" fill="#059669" font-weight="700" text-anchor="middle">≥ 90%</text>
+<text x="965" y="232" font-size="17" fill="#475569" text-anchor="middle">&lt; 10⁻⁸ /h</text>
+
+<rect x="540" y="258" width="540" height="66" fill="#F8FAFC" stroke="#2563EB" stroke-width="1"/>
+<text x="575" y="298" font-size="17" fill="#475569" font-weight="700" text-anchor="middle">C</text>
+<text x="690" y="298" font-size="17" fill="#475569" text-anchor="middle">≥ 97%</text>
+<text x="810" y="298" font-size="17" fill="#475569" text-anchor="middle">≥ 80%</text>
+<text x="965" y="298" font-size="17" fill="#475569" text-anchor="middle">&lt; 10⁻⁷ /h</text>
+
+<rect x="540" y="324" width="540" height="66" fill="#FFFFFF" stroke="#2563EB" stroke-width="1"/>
+<text x="575" y="364" font-size="17" fill="#475569" font-weight="700" text-anchor="middle">B</text>
+<text x="690" y="364" font-size="17" fill="#475569" text-anchor="middle">≥ 90%</text>
+<text x="810" y="364" font-size="17" fill="#475569" text-anchor="middle">≥ 60%</text>
+<text x="965" y="364" font-size="17" fill="#475569" text-anchor="middle">&lt; 10⁻⁷ /h</text>
+
+<rect x="540" y="390" width="540" height="66" fill="#F8FAFC" stroke="#2563EB" stroke-width="1"/>
+<text x="575" y="430" font-size="17" fill="#475569" font-weight="700" text-anchor="middle">A</text>
+<text x="690" y="416" font-size="16" fill="#475569" text-anchor="middle">通常不要求</text>
+<text x="690" y="440" font-size="16" fill="#475569" text-anchor="middle">SPFM/LFM 目标</text>
+<text x="810" y="430" font-size="17" fill="#475569" text-anchor="middle">—</text>
+<text x="965" y="430" font-size="17" fill="#475569" text-anchor="middle">&lt; 10⁻⁶ /h</text>
+
+<text x="540" y="492" font-size="16" fill="#C2410C">常见目标值（仅作工程理解，</text>
+<text x="540" y="518" font-size="16" fill="#C2410C">具体以标准原文和项目安全计划为准）。</text>
+<text x="540" y="550" font-size="16" fill="#475569">不同版本/应用场景可能调整，项目必须锁定引用版本。</text>
+
+<rect x="40" y="696" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="724" font-size="16" fill="#2563EB">三个度量：SPFM 单点故障度量 · LFM 潜伏故障度量 · PMHF 随机硬件失效概率度量</text>
+</svg>
