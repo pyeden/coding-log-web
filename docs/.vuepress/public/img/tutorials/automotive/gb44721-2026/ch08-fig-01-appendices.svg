@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-label="图 1 四个规范性附录：附录 A（规范性）接管能力监测技术要求，L3 驾驶人接管监测的具体要求；附录 B（规范性）高速公路和/或城市快速路 3 级自动驾驶功能具体技术要求，L3 在高速/快速路的场景与能力要求；附录 C（规范性）4 级自动驾驶功能具体技术要求，L4 的具体要求；附录 D（规范性）安全档案，安全档案的结构/内容要求。附录是规范性文件的一部分，不是“参考资料”。做 L3/L4 准入必须逐项对照。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 四个规范性附录：不是参考资料，必须逐项对照</title>
+<desc>四个附录均为规范性：附录 A 接管能力监测技术要求，L3 驾驶人接管监测的具体要求；附录 B 高速公路和/或城市快速路 3 级自动驾驶功能具体技术要求，L3 在高速/快速路的场景与能力要求；附录 C 4 级自动驾驶功能具体技术要求，L4 的具体要求；附录 D 安全档案，安全档案的结构/内容要求。提醒：附录是规范性文件的一部分，不是“参考资料”。做 L3/L4 准入必须逐项对照。</desc>
+<rect width="1120" height="660" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 四个规范性附录：不是参考资料，必须逐项对照</text>
+<text x="40" y="88" font-size="16" fill="#475569">附录 A 接管能力监测技术要求、附录 B 高速公路和/或城市快速路 3 级自动驾驶功能具体技术要求、</text>
+<text x="40" y="112" font-size="16" fill="#475569">附录 C 4 级自动驾驶功能具体技术要求、附录 D 安全档案。</text>
+<text x="40" y="146" font-size="22" fill="#2563EB" font-weight="700">四个附录：均为“（规范性）”</text>
+<rect x="40" y="164" width="510" height="165" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="202" r="18" fill="#2563EB"/>
+<text x="70" y="208" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">A</text>
+<text x="102" y="204" font-size="18" fill="#2563EB" font-weight="700">附录 A（规范性）</text>
+<text x="102" y="230" font-size="18" fill="#2563EB" font-weight="700">接管能力监测技术要求</text>
+<text x="64" y="284" font-size="16" fill="#475569">L3 驾驶人接管监测的具体要求。</text>
+<rect x="570" y="164" width="510" height="165" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="600" cy="202" r="18" fill="#2563EB"/>
+<text x="600" y="208" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">B</text>
+<text x="632" y="202" font-size="18" fill="#2563EB" font-weight="700">附录 B（规范性）</text>
+<text x="632" y="226" font-size="18" fill="#2563EB" font-weight="700">高速公路和/或城市快速路</text>
+<text x="632" y="250" font-size="18" fill="#2563EB" font-weight="700">3 级自动驾驶功能具体技术要求</text>
+<text x="594" y="284" font-size="16" fill="#475569">L3 在高速/快速路的场景与能力要求。</text>
+<rect x="40" y="347" width="510" height="165" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="70" cy="385" r="18" fill="#2563EB"/>
+<text x="70" y="391" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">C</text>
+<text x="102" y="387" font-size="18" fill="#2563EB" font-weight="700">附录 C（规范性）</text>
+<text x="102" y="413" font-size="18" fill="#2563EB" font-weight="700">4 级自动驾驶功能具体技术要求</text>
+<text x="64" y="467" font-size="16" fill="#475569">L4 的具体要求。</text>
+<rect x="570" y="347" width="510" height="165" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="600" cy="385" r="18" fill="#2563EB"/>
+<text x="600" y="391" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+<text x="632" y="387" font-size="18" fill="#2563EB" font-weight="700">附录 D（规范性）</text>
+<text x="632" y="413" font-size="18" fill="#2563EB" font-weight="700">安全档案</text>
+<text x="594" y="467" font-size="16" fill="#475569">安全档案的结构/内容要求。</text>
+<rect x="40" y="540" width="1040" height="64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="579" font-size="18" fill="#EA580C" font-weight="700">附录是规范性文件的一部分，不是“参考资料”。做 L3/L4 准入必须逐项对照。</text>
+</svg>
