@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="图 3 连接器可靠性与屏蔽双绞。连接器的可靠性由端子结构、锁止方式与密封等级决定；整车环境下要考虑温度循环、振动、插拔次数与防水；一个便宜但锁止不可靠的连接器，会在售后表现为间歇性故障，排查成本远超采购差价。CAN 差分对依靠双绞抑制共模干扰；高速信号需要屏蔽层并单点接地，接地方式错误会把屏蔽层变成天线；屏蔽层两端接地会形成地环路，干扰反而增强，正确做法需按信号类型与项目规范确定。">
+  <title>图 3 连接器可靠性与屏蔽双绞</title>
+  <desc>依据原文「核心概念」与「常见坑」绘制：左上为连接器可靠性三要素（端子结构、锁止方式、密封等级）与整车环境四项因素（温度循环、振动、插拔次数、防水）及售后排查成本提示；右上为 CAN 差分对双绞抑制共模干扰与屏蔽层单点接地；下方为屏蔽层两端接地形成地环路与按信号类型和项目规范确定的正确做法。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 连接器可靠性与屏蔽双绞</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">连接器决定可不可靠，屏蔽与双绞针对干扰；正确做法需按信号类型与项目规范确定</text>
+
+  <rect x="56" y="120" width="492" height="340" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="120" width="492" height="6" fill="#2563EB" rx="3"/>
+  <text x="76" y="164" font-size="22" font-weight="700" fill="#2563EB">连接器可靠性</text>
+  <rect x="76" y="188" width="132" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="21"/>
+  <text x="142" y="215" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">端子结构</text>
+  <rect x="220" y="188" width="132" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="21"/>
+  <text x="286" y="215" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">锁止方式</text>
+  <rect x="364" y="188" width="132" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="21"/>
+  <text x="430" y="215" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">密封等级</text>
+
+  <text x="76" y="264" font-size="18" font-weight="700" fill="#0F172A">整车环境要考虑</text>
+  <rect x="76" y="280" width="150" height="40" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="151" y="306" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">温度循环</text>
+  <rect x="238" y="280" width="150" height="40" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="313" y="306" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">振动</text>
+  <rect x="76" y="328" width="150" height="40" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="151" y="354" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">插拔次数</text>
+  <rect x="238" y="328" width="150" height="40" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="313" y="354" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">防水</text>
+
+  <rect x="72" y="384" width="460" height="60" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="84" y="410" font-size="16" font-weight="400" fill="#0F172A">一个便宜但锁止不可靠的连接器，会在售后表现为</text>
+  <text x="84" y="434" font-size="16" font-weight="400" fill="#0F172A">间歇性故障，排查成本远超采购差价。</text>
+
+  <rect x="572" y="120" width="492" height="340" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="572" y="120" width="492" height="6" fill="#059669" rx="3"/>
+  <text x="592" y="164" font-size="22" font-weight="700" fill="#059669">屏蔽与双绞</text>
+  <text x="592" y="202" font-size="20" font-weight="700" fill="#2563EB">CAN 差分对</text>
+  <path d="M 592 238 C 616 210, 640 210, 664 238 S 712 266, 736 238 S 784 210, 808 238 S 856 266, 880 238" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M 592 238 C 616 266, 640 266, 664 238 S 712 210, 736 238 S 784 266, 808 238 S 856 210, 880 238" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <text x="592" y="294" font-size="16" font-weight="400" fill="#0F172A">依靠双绞抑制共模干扰</text>
+  <line x1="592" y1="312" x2="1044" y2="312" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="592" y="344" font-size="18" font-weight="700" fill="#059669">高速信号需要屏蔽层并单点接地</text>
+  <text x="592" y="370" font-size="16" font-weight="400" fill="#0F172A">接地方式错误会把屏蔽层变成天线</text>
+  <rect x="592" y="384" width="230" height="40" fill="#F8FAFC" stroke="#475569" stroke-width="2" rx="20"/>
+  <text x="707" y="410" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">屏蔽层</text>
+  <line x1="822" y1="404" x2="856" y2="404" stroke="#475569" stroke-width="2"/>
+  <line x1="856" y1="404" x2="856" y2="430" stroke="#475569" stroke-width="2"/>
+  <line x1="840" y1="430" x2="872" y2="430" stroke="#475569" stroke-width="2"/>
+  <line x1="846" y1="436" x2="866" y2="436" stroke="#475569" stroke-width="2"/>
+  <line x1="851" y1="442" x2="861" y2="442" stroke="#475569" stroke-width="2"/>
+  <text x="884" y="400" font-size="18" font-weight="700" fill="#2563EB">单点接地</text>
+  <text x="884" y="426" font-size="16" font-weight="400" fill="#475569">屏蔽层</text>
+
+  <rect x="56" y="484" width="1008" height="236" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="484" width="1008" height="6" fill="#EA580C" rx="3"/>
+  <text x="76" y="528" font-size="22" font-weight="700" fill="#C2410C">屏蔽层两端接地会形成地环路</text>
+  <rect x="76" y="552" width="480" height="136" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="96" y="588" font-size="20" font-weight="700" fill="#C2410C">屏蔽层两端接地</text>
+  <text x="96" y="622" font-size="18" font-weight="400" fill="#0F172A">屏蔽层两端接地。</text>
+  <text x="96" y="654" font-size="18" font-weight="400" fill="#0F172A">形成地环路后，干扰反而增强。</text>
+  <rect x="568" y="552" width="480" height="136" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="588" y="588" font-size="20" font-weight="700" fill="#059669">正确做法</text>
+  <text x="588" y="622" font-size="18" font-weight="400" fill="#0F172A">需按信号类型与项目规范确定。</text>
+  <text x="588" y="654" font-size="18" font-weight="400" fill="#0F172A">高速信号需要屏蔽层并单点接地。</text>
+</svg>

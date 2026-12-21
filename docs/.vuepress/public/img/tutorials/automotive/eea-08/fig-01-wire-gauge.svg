@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 1 截面积-载流-用途对照与压降算例。工程上常用的量级参考，实际取值必须以导线规格书与项目规范为准。0.35 mm² 数安级，信号线、传感器，机械强度下限常被约束；0.75 mm² 十安以内，灯光、小功率执行器，需核算压降；2.5 mm² 二十安量级，座椅、风扇，注意温升；6 mm² 及以上大电流，起动、主配电，端子与压接工艺关键。压降核算示例：一条 0.75 mm²、往返 6 m 的支路，负载 5 A，按 20 ℃ 铜电阻率估算，R 约等于 0.0175 × 6 / 0.75 约等于 0.14 Ω，ΔU 约等于 0.7 V，对 12 V 系统已接近 6%，若负载对电压敏感，就必须升截面或缩短路径。">
+  <title>图 1 截面积-载流-用途对照与压降算例</title>
+  <desc>依据原文截面积对照表与压降核算示例绘制：上方为四档截面积的典型持续载流、用途与备注；左下为 0.75 mm²、往返 6 m、负载 5 A 的压降计算；右下为 12 V 系统接近 6% 的判断与升截面或缩短路径的结论。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 截面积-载流-用途对照与压降算例</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">工程上常用的量级参考，实际取值必须以导线规格书与项目规范为准</text>
+
+  <rect x="56" y="120" width="1008" height="300" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="120" width="1008" height="46" fill="#2563EB" rx="12"/>
+  <rect x="56" y="150" width="1008" height="16" fill="#2563EB"/>
+  <text x="76" y="150" font-size="18" font-weight="700" fill="#FFFFFF">截面积</text>
+  <text x="270" y="150" font-size="18" font-weight="700" fill="#FFFFFF">典型持续载流（参考）</text>
+  <text x="470" y="150" font-size="18" font-weight="700" fill="#FFFFFF">用途</text>
+  <text x="710" y="150" font-size="18" font-weight="700" fill="#FFFFFF">备注</text>
+  <line x1="56" y1="166" x2="1064" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="166" width="1006" height="64" fill="#F8FAFC"/>
+  <text x="76" y="204" font-size="18" font-weight="700" fill="#2563EB">0.35 mm²</text>
+  <text x="270" y="204" font-size="18" font-weight="400" fill="#0F172A">数安级</text>
+  <text x="470" y="204" font-size="18" font-weight="400" fill="#0F172A">信号线、传感器</text>
+  <text x="710" y="204" font-size="18" font-weight="400" fill="#0F172A">机械强度下限常被约束</text>
+  <line x1="56" y1="230" x2="1064" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="230" width="1006" height="64" fill="#FFFFFF"/>
+  <text x="76" y="268" font-size="18" font-weight="700" fill="#2563EB">0.75 mm²</text>
+  <text x="270" y="268" font-size="18" font-weight="400" fill="#0F172A">十安以内</text>
+  <text x="470" y="268" font-size="18" font-weight="400" fill="#0F172A">灯光、小功率执行器</text>
+  <text x="710" y="268" font-size="18" font-weight="400" fill="#0F172A">需核算压降</text>
+  <line x1="56" y1="294" x2="1064" y2="294" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="294" width="1006" height="64" fill="#F8FAFC"/>
+  <text x="76" y="332" font-size="18" font-weight="700" fill="#2563EB">2.5 mm²</text>
+  <text x="270" y="332" font-size="18" font-weight="400" fill="#0F172A">二十安量级</text>
+  <text x="470" y="332" font-size="18" font-weight="400" fill="#0F172A">座椅、风扇</text>
+  <text x="710" y="332" font-size="18" font-weight="400" fill="#0F172A">注意温升</text>
+  <line x1="56" y1="358" x2="1064" y2="358" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="358" width="1006" height="61" fill="#FFFFFF"/>
+  <text x="76" y="395" font-size="18" font-weight="700" fill="#2563EB">6 mm² 及以上</text>
+  <text x="270" y="395" font-size="18" font-weight="400" fill="#0F172A">大电流</text>
+  <text x="470" y="395" font-size="18" font-weight="400" fill="#0F172A">起动、主配电</text>
+  <text x="710" y="395" font-size="18" font-weight="400" fill="#0F172A">端子与压接工艺关键</text>
+
+  <rect x="56" y="456" width="492" height="270" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="456" width="492" height="6" fill="#059669" rx="3"/>
+  <text x="76" y="498" font-size="22" font-weight="700" fill="#059669">压降核算示例</text>
+  <text x="76" y="536" font-size="18" font-weight="400" fill="#0F172A">一条 0.75 mm²、往返 6 m 的支路，</text>
+  <text x="76" y="566" font-size="18" font-weight="400" fill="#0F172A">负载 5 A，按 20 ℃ 铜电阻率估算</text>
+  <text x="76" y="612" font-size="20" font-weight="700" fill="#2563EB">R ≈ 0.0175 × 6 / 0.75 ≈ 0.14 Ω</text>
+  <text x="76" y="650" font-size="22" font-weight="700" fill="#EA580C">ΔU ≈ 0.7 V</text>
+  <text x="76" y="686" font-size="18" font-weight="400" fill="#0F172A">对 12 V 系统已接近 6%</text>
+
+  <rect x="572" y="456" width="492" height="270" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="572" y="456" width="492" height="6" fill="#2563EB" rx="3"/>
+  <text x="592" y="498" font-size="22" font-weight="700" fill="#2563EB">判断</text>
+  <text x="592" y="544" font-size="24" font-weight="700" fill="#EA580C">ΔU ≈ 0.7 V</text>
+  <text x="592" y="580" font-size="18" font-weight="400" fill="#0F172A">对 12 V 系统已接近 6%</text>
+  <line x1="592" y1="602" x2="1044" y2="602" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="592" y="642" font-size="18" font-weight="400" fill="#0F172A">若负载对电压敏感，</text>
+  <text x="592" y="674" font-size="18" font-weight="400" fill="#0F172A">就必须升截面或缩短路径。</text>
+  <text x="592" y="708" font-size="16" font-weight="400" fill="#475569">截面积同时影响载流与压降。</text>
+</svg>

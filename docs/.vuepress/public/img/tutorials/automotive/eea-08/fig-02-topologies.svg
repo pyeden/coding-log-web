@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 2 星型、菊花链与区域混合拓扑比较。拓扑决定线束长度与故障传播路径。星型：[网关] 分支连接三个 ECU，线束长、故障隔离好，星型便于隔离但线束长。菊花链：[网关]-ECU-ECU-ECU，省线、中间断则后端全失，菊花链省线但串联失效风险高。区域混合：[中央] 分到 [区域L] 与 [区域R]，每个区域再各接两个 ECU，按区域汇聚，关键指标是单段线束长度与过孔数量，而不是总线数量；缩短单段长度能显著降低装配难度与故障率，这也是区域化在成本上真正回本的地方。">
+  <title>图 2 星型、菊花链与区域混合拓扑比较</title>
+  <desc>依据原文 text 拓扑示意块与「关键设计与示例：拓扑比较」绘制：上排星型由网关分支到三个 ECU，中排菊花链由网关串接三个 ECU，下排区域混合由中央分到区域L与区域R后再各接两个 ECU；每排右侧给出原文标注与代价。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 星型、菊花链与区域混合拓扑比较</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">拓扑决定线束长度与故障传播路径；混合拓扑按区域汇聚，是当前区域化架构的主流选择</text>
+
+  <rect x="56" y="120" width="1008" height="188" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="120" width="1008" height="6" fill="#2563EB" rx="3"/>
+  <text x="76" y="162" font-size="22" font-weight="700" fill="#2563EB">星型</text>
+  <text x="680" y="162" font-size="20" font-weight="700" fill="#2563EB">线束长、故障隔离好</text>
+  <text x="680" y="198" font-size="16" font-weight="400" fill="#475569">星型便于隔离但线束长</text>
+  <text x="680" y="226" font-size="16" font-weight="400" fill="#475569">拓扑决定线束长度与故障传播路径</text>
+  <rect x="300" y="176" width="96" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="348" y="204" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">网关</text>
+  <line x1="348" y1="220" x2="171" y2="258" stroke="#475569" stroke-width="2"/>
+  <line x1="348" y1="220" x2="348" y2="258" stroke="#475569" stroke-width="2"/>
+  <line x1="348" y1="220" x2="525" y2="258" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="258" width="86" height="40" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="171" y="284" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <rect x="305" y="258" width="86" height="40" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="348" y="284" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <rect x="482" y="258" width="86" height="40" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="525" y="284" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+
+  <rect x="56" y="328" width="1008" height="176" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="328" width="1008" height="6" fill="#059669" rx="3"/>
+  <text x="76" y="370" font-size="22" font-weight="700" fill="#059669">菊花链</text>
+  <text x="680" y="370" font-size="20" font-weight="700" fill="#C2410C">省线、中间断则后端全失</text>
+  <text x="680" y="406" font-size="16" font-weight="400" fill="#475569">菊花链省线但串联失效风险高</text>
+  <text x="680" y="434" font-size="16" font-weight="400" fill="#475569">中间断则后端全失</text>
+  <rect x="84" y="406" width="92" height="42" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="130" y="433" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">网关</text>
+  <line x1="176" y1="427" x2="224" y2="427" stroke="#475569" stroke-width="2"/>
+  <rect x="224" y="406" width="86" height="42" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="267" y="433" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <line x1="310" y1="427" x2="364" y2="427" stroke="#475569" stroke-width="2"/>
+  <rect x="364" y="406" width="86" height="42" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="407" y="433" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <line x1="450" y1="427" x2="504" y2="427" stroke="#475569" stroke-width="2"/>
+  <rect x="504" y="406" width="86" height="42" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="547" y="433" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+
+  <rect x="56" y="524" width="1008" height="236" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="524" width="1008" height="6" fill="#EA580C" rx="3"/>
+  <text x="76" y="566" font-size="22" font-weight="700" fill="#EA580C">区域混合</text>
+  <text x="680" y="566" font-size="20" font-weight="700" fill="#2563EB">按区域汇聚</text>
+  <text x="680" y="602" font-size="16" font-weight="400" fill="#475569">关键指标：单段线束长度与过孔数量，</text>
+  <text x="680" y="628" font-size="16" font-weight="400" fill="#475569">而不是总线数量。</text>
+  <text x="680" y="664" font-size="16" font-weight="400" fill="#475569">缩短单段长度能显著降低装配难度与故障率，</text>
+  <text x="680" y="690" font-size="16" font-weight="400" fill="#475569">这也是区域化在成本上真正回本的地方。</text>
+
+  <rect x="290" y="578" width="100" height="40" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="8"/>
+  <text x="340" y="604" font-size="18" font-weight="700" fill="#EA580C" text-anchor="middle">中央</text>
+  <line x1="340" y1="618" x2="340" y2="634" stroke="#475569" stroke-width="2"/>
+  <line x1="170" y1="634" x2="510" y2="634" stroke="#475569" stroke-width="2"/>
+  <line x1="170" y1="634" x2="170" y2="646" stroke="#475569" stroke-width="2"/>
+  <line x1="510" y1="634" x2="510" y2="646" stroke="#475569" stroke-width="2"/>
+  <rect x="115" y="646" width="110" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="170" y="672" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">区域L</text>
+  <rect x="455" y="646" width="110" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="510" y="672" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">区域R</text>
+  <line x1="170" y1="686" x2="170" y2="700" stroke="#475569" stroke-width="2"/>
+  <line x1="122" y1="700" x2="254" y2="700" stroke="#475569" stroke-width="2"/>
+  <line x1="122" y1="700" x2="122" y2="712" stroke="#475569" stroke-width="2"/>
+  <line x1="254" y1="700" x2="254" y2="712" stroke="#475569" stroke-width="2"/>
+  <rect x="86" y="712" width="72" height="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="122" y="735" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <rect x="218" y="712" width="72" height="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="254" y="735" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <line x1="510" y1="686" x2="510" y2="700" stroke="#475569" stroke-width="2"/>
+  <line x1="462" y1="700" x2="594" y2="700" stroke="#475569" stroke-width="2"/>
+  <line x1="462" y1="700" x2="462" y2="712" stroke="#475569" stroke-width="2"/>
+  <line x1="594" y1="700" x2="594" y2="712" stroke="#475569" stroke-width="2"/>
+  <rect x="426" y="712" width="72" height="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="462" y="735" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+  <rect x="558" y="712" width="72" height="34" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="594" y="735" font-size="18" font-weight="400" fill="#0F172A" text-anchor="middle">ECU</text>
+</svg>
