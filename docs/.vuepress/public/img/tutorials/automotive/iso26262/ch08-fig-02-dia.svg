@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="692" viewBox="0 0 1120 692" role="img" aria-label="图 2 供应商接口 DIA 7 项覆盖与 OEM 责任：DIA 至少覆盖工作范围与责任边界；安全目标与需求的分配；ASIL 和分解假设；交付物与验证证据；变更通知和问题处理；确认措施与审核权；量产一致性和字段监控责任。提醒：OEM 不能把功能安全整体外包后就不管，整车安全论证仍要由 OEM 汇总。对照常见坑：DIA 只写交付物，不写验证责任。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 供应商接口（DIA）7 项覆盖与 OEM 责任</title>
+<desc>DIA 至少覆盖 7 项：工作范围与责任边界；安全目标/需求的分配；ASIL 和分解假设；交付物与验证证据；变更通知和问题处理；确认措施与审核权；量产一致性和字段监控责任。提醒：OEM 不能把“功能安全”整体外包后就不管；整车安全论证仍要由 OEM 汇总。对照常见坑：DIA 只写交付物，不写验证责任。</desc>
+<rect width="1120" height="692" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 供应商接口（DIA）7 项覆盖与 OEM 责任</text>
+<text x="40" y="84" font-size="16" fill="#475569">DIA 至少覆盖 7 项；内容均来自原文「供应商接口（DIA）」与「常见坑」。</text>
+<rect x="40" y="106" width="1040" height="442" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="142" font-size="22" fill="#2563EB" font-weight="700">DIA 至少覆盖 7 项（原文「供应商接口（DIA）」）</text>
+<rect x="64" y="160" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="211" font-size="17" fill="#2563EB" font-weight="700">1 工作范围与责任边界</text>
+<rect x="568" y="160" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="211" font-size="17" fill="#2563EB" font-weight="700">5 变更通知和问题处理</text>
+<rect x="64" y="254" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="305" font-size="17" fill="#2563EB" font-weight="700">2 安全目标/需求的分配</text>
+<rect x="568" y="254" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="305" font-size="17" fill="#2563EB" font-weight="700">6 确认措施与审核权</text>
+<rect x="64" y="348" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="399" font-size="17" fill="#2563EB" font-weight="700">3 ASIL 和分解假设</text>
+<rect x="568" y="348" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="399" font-size="17" fill="#2563EB" font-weight="700">7 量产一致性和字段监控责任</text>
+<rect x="64" y="442" width="488" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="493" font-size="17" fill="#2563EB" font-weight="700">4 交付物与验证证据</text>
+<rect x="568" y="442" width="488" height="84" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="478" font-size="16" fill="#C2410C" font-weight="700">对照常见坑</text>
+<text x="588" y="506" font-size="16" fill="#475569">DIA 只写交付物，不写验证责任。</text>
+<rect x="40" y="572" width="1040" height="88" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="608" font-size="17" fill="#C2410C" font-weight="700">提醒（原文「供应商接口（DIA）」）</text>
+<text x="64" y="638" font-size="16" fill="#475569">OEM 不能把“功能安全”整体外包后就不管；整车安全论证仍要由 OEM 汇总。</text>
+</svg>

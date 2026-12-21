@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1112" viewBox="0 0 1120 1112" role="img" aria-label="图 3 工具置信度 TCL、软件组件鉴定与安全文化：工具置信度 TCL 4 个评估问题包括工具输出是否直接进入安全相关产物；工具错误是否会被后续验证发现；工具复杂度、使用范围、成熟度；是否需要工具鉴定 qualification。TCL 越高，越需要鉴定证据；用 Excel 做 FMEDA 也要看模板公式是否会错，不是只有编译器才需要工具鉴定。软件组件鉴定 5 项证明包括组件满足哪些安全需求；原验证证据是否覆盖当前使用场景；配置、编译选项、OS 硬件环境是否一致；缺陷历史和维护状态；是否有未解决的已知问题。成熟组件不等于在当前项目安全相关配置下已验证。安全文化 5 个失效现象包括进度压过安全评审；问题记录不透明；安全经理没有独立权限；供应商问题被商务解决；量产后变更绕过安全流程。安全文化不是口号，是发现问题的人不会被惩罚，签字的人真的看过证据。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 工具置信度（TCL）、软件组件鉴定与安全文化</title>
+<desc>工具置信度（TCL）4 个评估问题：工具输出是否直接进入安全相关产物；工具错误是否会被后续验证发现；工具复杂度、使用范围、成熟度；是否需要工具鉴定（qualification）。提醒：TCL 越高，越需要鉴定证据；用 Excel 做 FMEDA 也要看模板公式是否会错；不是只有编译器才需要工具鉴定。软件组件鉴定 5 项证明：组件满足哪些安全需求；原验证证据是否覆盖当前使用场景；配置、编译选项、OS/硬件环境是否一致；缺陷历史和维护状态；是否有未解决的已知问题。提醒：“成熟组件”不等于“在当前项目安全相关配置下已验证”。安全文化 5 个失效现象：进度压过安全评审；问题记录不透明；安全经理没有独立权限；供应商问题被“商务解决”；量产后变更绕过安全流程。安全文化不是口号，是“发现问题的人不会被惩罚，签字的人真的看过证据”。</desc>
+<rect width="1120" height="1112" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 工具置信度（TCL）、软件组件鉴定与安全文化</text>
+<text x="40" y="84" font-size="16" fill="#475569">依次检查 TCL 4 问、组件鉴定 5 项证明与安全文化 5 个失效现象。</text>
+<rect x="40" y="106" width="1040" height="308" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="142" font-size="22" fill="#2563EB" font-weight="700">工具置信度（TCL）4 个评估问题（原文「工具置信度（TCL）」）</text>
+<rect x="64" y="160" width="488" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="209" font-size="17" fill="#2563EB" font-weight="700">1 工具输出是否直接进入安全相关产物。</text>
+<rect x="568" y="160" width="488" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="209" font-size="17" fill="#2563EB" font-weight="700">2 工具错误是否会被后续验证发现。</text>
+<rect x="64" y="252" width="488" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="301" font-size="17" fill="#2563EB" font-weight="700">3 工具复杂度、使用范围、成熟度。</text>
+<rect x="568" y="252" width="488" height="80" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="301" font-size="17" fill="#2563EB" font-weight="700">4 是否需要工具鉴定（qualification）。</text>
+<text x="64" y="368" font-size="16" fill="#C2410C" font-weight="700">TCL 越高，越需要鉴定证据。用 Excel 做 FMEDA 也要看模板公式是否会错；</text>
+<text x="64" y="394" font-size="16" fill="#C2410C" font-weight="700">不是只有编译器才需要工具鉴定。</text>
+<rect x="40" y="434" width="1040" height="306" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="470" font-size="22" fill="#059669" font-weight="700">软件组件鉴定 5 项证明（原文「软件组件鉴定」）</text>
+<rect x="64" y="486" width="488" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="84" y="529" font-size="16" fill="#059669" font-weight="700">1 组件满足哪些安全需求。</text>
+<rect x="568" y="486" width="488" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="588" y="529" font-size="16" fill="#059669" font-weight="700">4 缺陷历史和维护状态。</text>
+<rect x="64" y="566" width="488" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="84" y="609" font-size="16" fill="#059669" font-weight="700">2 原验证证据是否覆盖当前使用场景。</text>
+<rect x="568" y="566" width="488" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="588" y="609" font-size="16" fill="#059669" font-weight="700">5 是否有未解决的已知问题。</text>
+<rect x="64" y="646" width="488" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="84" y="689" font-size="16" fill="#059669" font-weight="700">3 配置、编译选项、OS/硬件环境是否一致。</text>
+<rect x="568" y="646" width="488" height="72" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="677" font-size="16" fill="#C2410C" font-weight="700">“成熟组件”不等于</text>
+<text x="588" y="703" font-size="16" fill="#C2410C" font-weight="700">“在当前项目安全相关配置下已验证”。</text>
+<rect x="40" y="760" width="1040" height="320" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="796" font-size="22" fill="#C2410C" font-weight="700">安全文化 5 个失效现象（原文「安全文化」）</text>
+<rect x="64" y="812" width="488" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="852" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">1 </tspan>进度压过安全评审。</text>
+<rect x="568" y="812" width="488" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="852" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">4 </tspan>供应商问题被“商务解决”。</text>
+<rect x="64" y="884" width="488" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="924" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">2 </tspan>问题记录不透明。</text>
+<rect x="568" y="884" width="488" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="924" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">5 </tspan>量产后变更绕过安全流程。</text>
+<rect x="64" y="956" width="488" height="64" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="996" font-size="16" fill="#475569"><tspan fill="#C2410C" font-weight="700">3 </tspan>安全经理没有独立权限。</text>
+<text x="64" y="1056" font-size="17" fill="#C2410C" font-weight="700">安全文化不是口号，是“发现问题的人不会被惩罚，签字的人真的看过证据”。</text>
+</svg>
