@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1090" width="1120" height="1090" role="img" aria-label="图 3 padStart() / padEnd()、trimStart() / trimEnd() 与 matchAll()。ES2017 引入字符串补全长度的功能：如果某个字符串不够指定长度，会在头部或尾部补全，padStart() 用于头部补全，padEnd() 用于尾部补全。两个方法一共接受两个参数，第一个参数是字符串补全生效的最大长度，第二个参数是用来补全的字符串。'x'.padStart(5, 'ab') 得 ababx，'x'.padStart(4, 'ab') 得 abax，'x'.padEnd(5, 'ab') 得 xabab，'x'.padEnd(4, 'ab') 得 xaba。如果原字符串的长度等于或大于最大长度，则字符串补全不生效，返回原字符串：'xxx'.padStart(2, 'ab') 得 xxx，'xxx'.padEnd(2, 'ab') 得 xxx。如果用来补全的字符串与原字符串长度之和超过最大长度，则会截去超出位数的补全字符串：'abc'.padStart(10, '0123456789') 得 0123456abc。如果省略第二个参数，默认使用空格补全长度：'x'.padStart(4) 得三个空格加 x，'x'.padEnd(4) 得 x 加三个空格。padStart() 的常见用途是为数值补全指定位数，生成 10 位的数值字符串：'1'.padStart(10, '0') 得 0000000001，'12'.padStart(10, '0') 得 0000000012，'123456'.padStart(10, '0') 得 0000123456；另一个用途是提示字符串格式：'12'.padStart(10, 'YYYY-MM-DD') 得 YYYY-MM-12，'09-12'.padStart(10, 'YYYY-MM-DD') 得 YYYY-09-12。trimStart() / trimEnd() 方面：ES2019 对字符串实例新增了 trimStart() 和 trimEnd() 这两个方法，它们的行为与 trim() 一致，trimStart() 消除字符串头部的空格，trimEnd() 消除尾部的空格，返回的都是新字符串，不会修改原始字符串。const s 为两个空格加 abc 加两个空格时，s.trim() 得 abc，s.trimStart() 得 abc 加两个空格，s.trimEnd() 得两个空格加 abc。除了空格键，这两个方法对字符串头部或尾部的 tab 键、换行符等不可见的空白符号也有效。浏览器还部署了额外的两个方法，trimLeft() 是 trimStart() 的别名，trimRight() 是 trimEnd() 的别名。matchAll() 方面：matchAll() 方法返回一个正则表达式在当前字符串的所有匹配，原文说明详见《正则的扩展》一章。">
+  <title>padStart() / padEnd()、trimStart() / trimEnd() 与 matchAll()</title>
+  <desc>按原文「实例方法：padStart() 补全头部，padEnd() 补全末尾」「实例方法：trimStart() 修剪头部，trimEnd() 修剪末尾」「实例方法：matchAll()」三小节绘制：补全的最大长度与补全串截断、默认空格补全、数值补全与字符串格式提示、trimStart 与 trimEnd 的原文示例与别名、matchAll 的返回说明。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1090" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">补全、修剪与匹配：padStart()、trimStart()、matchAll()</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文 padStart() / padEnd()、trimStart() / trimEnd()、matchAll() 三小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="514" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、padStart() / padEnd()：头尾补全（ES2017）</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">ES2017 引入字符串补全长度的功能：padStart() 用于头部补全，padEnd() 用于尾部补全。</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">第一个参数是字符串补全生效的最大长度，第二个参数是用来补全的字符串：</text>
+  <text class="mono" x="72" y="252" font-size="16" fill="#0F172A">'x'.padStart(5, 'ab') // 'ababx'</text>
+  <text class="mono" x="440" y="252" font-size="16" fill="#0F172A">'x'.padStart(4, 'ab') // 'abax'</text>
+  <text class="mono" x="72" y="280" font-size="16" fill="#0F172A">'x'.padEnd(5, 'ab') // 'xabab'</text>
+  <text class="mono" x="440" y="280" font-size="16" fill="#0F172A">'x'.padEnd(4, 'ab') // 'xaba'</text>
+  <text x="72" y="308" font-size="16" fill="#0F172A">如果原字符串的长度，等于或大于最大长度，则字符串补全不生效，返回原字符串：</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">'xxx'.padStart(2, 'ab') // 'xxx'</text>
+  <text class="mono" x="440" y="336" font-size="16" fill="#0F172A">'xxx'.padEnd(2, 'ab') // 'xxx'</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">如果用来补全的字符串与原字符串长度之和超过最大长度，则会截去超出位数的补全字符串：</text>
+  <text class="mono" x="72" y="392" font-size="16" fill="#0F172A">'abc'.padStart(10, '0123456789') // '0123456abc'</text>
+  <text x="72" y="420" font-size="16" fill="#0F172A">如果省略第二个参数，默认使用空格补全长度：</text>
+  <text class="mono" x="72" y="448" font-size="16" fill="#0F172A">'x'.padStart(4) // '   x'</text>
+  <text class="mono" x="440" y="448" font-size="16" fill="#0F172A">'x'.padEnd(4) // 'x   '</text>
+  <text x="72" y="476" font-size="16" fill="#0F172A">padStart() 的常见用途是为数值补全指定位数，下面代码生成 10 位的数值字符串：</text>
+  <text class="mono" x="72" y="504" font-size="16" fill="#0F172A">'1'.padStart(10, '0') // "0000000001"</text>
+  <text class="mono" x="520" y="504" font-size="16" fill="#0F172A">'12'.padStart(10, '0') // "0000000012"</text>
+  <text class="mono" x="72" y="532" font-size="16" fill="#0F172A">'123456'.padStart(10, '0') // "0000123456"</text>
+  <text x="72" y="560" font-size="16" fill="#0F172A">另一个用途是提示字符串格式：</text>
+  <text class="mono" x="72" y="588" font-size="16" fill="#0F172A">'12'.padStart(10, 'YYYY-MM-DD') // "YYYY-MM-12"</text>
+  <text class="mono" x="72" y="616" font-size="16" fill="#0F172A">'09-12'.padStart(10, 'YYYY-MM-DD') // "YYYY-09-12"</text>
+
+  <rect x="48" y="678" width="1024" height="234" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="716" font-size="22" fill="#059669" font-weight="700">二、trimStart() / trimEnd()：修剪头尾空白（ES2019）</text>
+  <text x="72" y="750" font-size="16" fill="#0F172A">ES2019 对字符串实例新增 trimStart() 和 trimEnd()，行为与 trim() 一致，返回的都是新字符串，不会修改原始字符串。</text>
+  <text class="mono" x="72" y="778" font-size="16" fill="#0F172A">const s = '  abc  ';</text>
+  <text class="mono" x="72" y="806" font-size="16" fill="#0F172A">s.trim() // "abc"</text>
+  <text class="mono" x="420" y="806" font-size="16" fill="#0F172A">s.trimStart() // "abc  "</text>
+  <text class="mono" x="760" y="806" font-size="16" fill="#0F172A">s.trimEnd() // "  abc"</text>
+  <text x="72" y="834" font-size="16" fill="#0F172A">trimStart() 只消除头部的空格，保留尾部的空格；trimEnd() 也是类似行为。</text>
+  <text x="72" y="862" font-size="16" fill="#0F172A">除了空格键，这两个方法对字符串头部（或尾部）的 tab 键、换行符等不可见的空白符号也有效。</text>
+  <text x="72" y="890" font-size="16" fill="#0F172A">浏览器还部署了额外的两个方法：trimLeft() 是 trimStart() 的别名，trimRight() 是 trimEnd() 的别名。</text>
+
+  <rect x="48" y="952" width="1024" height="122" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="990" font-size="22" fill="#C2410C" font-weight="700">三、matchAll()：返回所有匹配</text>
+  <text x="72" y="1024" font-size="16" fill="#0F172A">matchAll() 方法返回一个正则表达式在当前字符串的所有匹配，详见《正则的扩展》一章。</text>
+  <text x="72" y="1052" font-size="16" fill="#475569">原文在本章只给出这一句结论，没有展开示例；具体用法见下一章《正则的扩展》。</text>
+</svg>

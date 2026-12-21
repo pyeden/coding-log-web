@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1258" width="1120" height="1258" role="img" aria-label="图 2 normalize()、includes() / startsWith() / endsWith() 与 repeat()。normalize() 方面：许多欧洲语言有语调符号和重音符号，Unicode 提供两种表示方法，直接提供带重音符号的字符如 Ǒ（\u01D1），或用合成符号，即原字符与重音符号的合成，如 O（\u004F）和 ˇ（\u030C）合成 Ǒ（\u004F\u030C）。这两种表示方法在视觉和语义上都等价，但是 JavaScript 不能识别：'\u01D1' 与 '\u004F\u030C' 严格比较为 false，长度分别为 1 和 2。ES6 提供字符串实例的 normalize() 方法，把字符的不同表示方法统一为同样的形式，称为 Unicode 正规化，两者 normalize() 后相等为 true。参数四个可选值：NFC 为默认参数，标准等价合成，返回多个简单字符的合成字符；NFD 为标准等价分解，返回合成字符分解的多个简单字符；NFKC 为兼容等价合成，语义上等价但视觉上不等价，比如 囍 和 喜喜，原文注明 normalize 不能识别中文；NFKD 为兼容等价分解。'\u004F\u030C'.normalize('NFC').length 为 1，normalize('NFD').length 为 2。normalize 方法目前不能识别三个或三个以上字符的合成，只能使用正则表达式通过 Unicode 编号区间判断。includes() / startsWith() / endsWith() 方面：includes() 返回布尔值，表示是否找到了参数字符串；startsWith() 表示参数字符串是否在原字符串的头部；endsWith() 表示参数字符串是否在原字符串的尾部。let s 为 Hello world! 时，startsWith('Hello') 为 true、endsWith('!') 为 true、includes('o') 为 true。三个方法都支持第二个参数，表示开始搜索的位置：startsWith('world', 6) 为 true、endsWith('Hello', 5) 为 true、includes('Hello', 6) 为 false；使用第二个参数 n 时，endsWith 针对前 n 个字符，而其他两个方法针对从第 n 个位置直到字符串结束。repeat() 方面：返回一个新字符串，表示将原字符串重复 n 次；'x'.repeat(3) 得 xxx、'hello'.repeat(2) 得 hellohello、'na'.repeat(0) 得空字符串；参数是小数会被取整，'na'.repeat(2.9) 得 nana；参数是负数或者 Infinity 会报 RangeError；参数是 0 到 -1 之间的小数则等同于 0，取整以后等于 -0，repeat 视同为 0，'na'.repeat(-0.9) 得空字符串；参数 NaN 等同于 0；参数是字符串则先转换成数字，'na'.repeat('na') 得空字符串、'na'.repeat('3') 得 nanana。">
+  <title>normalize()、三个包含方法与 repeat()</title>
+  <desc>按原文「实例方法：normalize()」「实例方法：includes() 包含, startsWith() 头部包含, endsWith() 末尾包含」「实例方法：repeat() 重复」三小节绘制：Unicode 正规化与 NFC / NFD / NFKC / NFKD 四个参数、三种包含方法与第二个参数的位置语义、repeat 的重复与参数边界。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1258" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Unicode 正规化、包含判断与重复字符串</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文 normalize()、includes() / startsWith() / endsWith()、repeat() 三小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="430" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、normalize()：Unicode 正规化与四个参数</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">许多欧洲语言有语调符号和重音符号；Unicode 提供两种表示方法，视觉和语义上都等价，但 JavaScript 不能识别。</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">一种是直接提供带重音符号的字符，比如 Ǒ（\u01D1）；另一种是提供合成符号（combining character）：</text>
+  <text x="72" y="252" font-size="16" fill="#0F172A">原字符与重音符号的合成，比如 O（\u004F）和 ˇ（\u030C）合成 Ǒ（\u004F\u030C）。</text>
+  <text class="mono" x="72" y="280" font-size="16" fill="#0F172A">'\u01D1' === '\u004F\u030C' // false</text>
+  <text class="mono" x="520" y="280" font-size="16" fill="#0F172A">'\u01D1'.length // 1</text>
+  <text class="mono" x="800" y="280" font-size="16" fill="#0F172A">'\u004F\u030C'.length // 2</text>
+  <text x="72" y="308" font-size="16" fill="#0F172A">ES6 提供字符串实例的 normalize() 方法，将字符的不同表示方法统一为同样的形式，称为 Unicode 正规化：</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">'\u01D1'.normalize() === '\u004F\u030C'.normalize()</text>
+  <text class="mono" x="660" y="336" font-size="16" fill="#059669">// true</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">normalize 方法可以接受一个参数指定方式，四个可选值如下：</text>
+  <text x="72" y="392" font-size="16" fill="#0F172A">NFC（默认）：标准等价合成（Normalization Form Canonical Composition），返回多个简单字符的合成字符。</text>
+  <text x="72" y="420" font-size="16" fill="#0F172A">NFD：标准等价分解（Canonical Decomposition），在标准等价的前提下返回合成字符分解的多个简单字符。</text>
+  <text x="72" y="448" font-size="16" fill="#0F172A">NFKC：兼容等价合成（Compatibility Composition），语义上等价、视觉上不等价，如“囍”和“喜喜”（不识别中文）。</text>
+  <text x="72" y="476" font-size="16" fill="#0F172A">NFKD：兼容等价分解（Compatibility Decomposition），在兼容等价的前提下返回合成字符分解的多个简单字符。</text>
+  <text class="mono" x="72" y="504" font-size="16" fill="#0F172A">'\u004F\u030C'.normalize('NFC').length // 1</text>
+  <text class="mono" x="560" y="504" font-size="16" fill="#0F172A">'\u004F\u030C'.normalize('NFD').length // 2</text>
+  <text x="72" y="532" font-size="16" fill="#475569">不过 normalize 方法目前不能识别三个或三个以上字符的合成，只能使用正则表达式，通过 Unicode 编号区间判断。</text>
+
+  <rect x="48" y="594" width="1024" height="290" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="632" font-size="22" fill="#059669" font-weight="700">二、includes() / startsWith() / endsWith()：包含判断</text>
+  <text x="72" y="666" font-size="16" fill="#0F172A">includes()：返回布尔值，表示是否找到了参数字符串。</text>
+  <text x="72" y="694" font-size="16" fill="#0F172A">startsWith()：返回布尔值，表示参数字符串是否在原字符串的头部。</text>
+  <text x="72" y="722" font-size="16" fill="#0F172A">endsWith()：返回布尔值，表示参数字符串是否在原字符串的尾部。</text>
+  <text class="mono" x="72" y="750" font-size="16" fill="#0F172A">let s = 'Hello world!';</text>
+  <text class="mono" x="72" y="778" font-size="16" fill="#0F172A">s.startsWith('Hello') // true</text>
+  <text class="mono" x="420" y="778" font-size="16" fill="#0F172A">s.endsWith('!') // true</text>
+  <text class="mono" x="720" y="778" font-size="16" fill="#0F172A">s.includes('o') // true</text>
+  <text x="72" y="806" font-size="16" fill="#0F172A">这三个方法都支持第二个参数，表示开始搜索的位置：</text>
+  <text class="mono" x="72" y="834" font-size="16" fill="#0F172A">s.startsWith('world', 6) // true</text>
+  <text class="mono" x="420" y="834" font-size="16" fill="#0F172A">s.endsWith('Hello', 5) // true</text>
+  <text class="mono" x="760" y="834" font-size="16" fill="#0F172A">s.includes('Hello', 6) // false</text>
+  <text x="72" y="862" font-size="16" fill="#C2410C">使用第二个参数 n 时，endsWith 针对前 n 个字符，而其他两个方法针对从第 n 个位置直到字符串结束。</text>
+
+  <rect x="48" y="924" width="1024" height="318" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="962" font-size="22" fill="#C2410C" font-weight="700">三、repeat()：重复 n 次与参数边界</text>
+  <text class="mono" x="72" y="996" font-size="16" fill="#0F172A">'x'.repeat(3) // "xxx"</text>
+  <text class="mono" x="360" y="996" font-size="16" fill="#0F172A">'hello'.repeat(2) // "hellohello"</text>
+  <text class="mono" x="780" y="996" font-size="16" fill="#0F172A">'na'.repeat(0) // ""</text>
+  <text x="72" y="1024" font-size="16" fill="#0F172A">参数如果是小数，会被取整：</text>
+  <text class="mono" x="72" y="1052" font-size="16" fill="#0F172A">'na'.repeat(2.9) // "nana"</text>
+  <text x="72" y="1080" font-size="16" fill="#0F172A">如果 repeat 的参数是负数或者 Infinity，会报错：</text>
+  <text class="mono" x="72" y="1108" font-size="16" fill="#C2410C">'na'.repeat(Infinity) // RangeError</text>
+  <text class="mono" x="520" y="1108" font-size="16" fill="#C2410C">'na'.repeat(-1) // RangeError</text>
+  <text x="72" y="1136" font-size="16" fill="#0F172A">参数是 0 到 -1 之间的小数，则等同于 0：取整以后等于 -0，repeat 视同为 0。</text>
+  <text class="mono" x="72" y="1164" font-size="16" fill="#0F172A">'na'.repeat(-0.9) // ""</text>
+  <text x="72" y="1192" font-size="16" fill="#0F172A">参数 NaN 等同于 0；参数是字符串，则会先转换成数字：</text>
+  <text class="mono" x="72" y="1220" font-size="16" fill="#0F172A">'na'.repeat(NaN) // ""</text>
+  <text class="mono" x="360" y="1220" font-size="16" fill="#0F172A">'na'.repeat('na') // ""</text>
+  <text class="mono" x="680" y="1220" font-size="16" fill="#0F172A">'na'.repeat('3') // "nanana"</text>
+</svg>

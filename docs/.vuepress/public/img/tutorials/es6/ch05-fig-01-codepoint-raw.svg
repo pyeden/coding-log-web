@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1290" width="1120" height="1290" role="img" aria-label="图 1 String.fromCodePoint()、String.raw() 与 codePointAt()。ES5 的 String.fromCharCode(0x20BB7) 不能识别大于 0xFFFF 的码点，0x20BB7 发生溢出，最高位 2 被舍弃，返回码点 U+0BB7 对应的字符 ஷ。ES6 的 String.fromCodePoint(0x20BB7) 正确返回 𠮷；多个参数会被合并成一个字符串返回，String.fromCodePoint(0x78, 0x1f680, 0x79) 与 'x\uD83D\uDE80y' 严格相等为 true；fromCodePoint 定义在 String 对象上，codePointAt 定义在字符串的实例对象上。String.raw() 返回一个斜杠都被转义的字符串，往往用于模板字符串的处理方法；String.raw 模板 Hi\n 加 2+3 的结果实际返回 Hi\\n5!，显示的是转义后的结果 Hi\n5!；String.raw 模板 Hi\u000A! 实际返回 Hi\\u000A!；原字符串斜杠已转义时会再次转义，String.raw 模板 Hi\\n 返回 Hi\\\\n 且与 Hi\\\\n 严格相等为 true；写成正常函数时第一个参数应是具有 raw 属性的对象，String.raw({ raw: ['foo', 'bar'] }, 1 + 2) 得 foo3bar。codePointAt() 方面：JavaScript 内部字符以 UTF-16 格式储存，每个字符固定 2 个字节，需要 4 个字节储存的字符被 JavaScript 认为两个字符；var s 为 𠮷 时 s.length 为 2，s.charAt(0) 和 s.charAt(1) 读不出完整字符，s.charCodeAt(0) 为 55362、s.charCodeAt(1) 为 57271；let s 为 𠮷a 时 s.codePointAt(0) 得 134071、s.codePointAt(1) 得 57271、s.codePointAt(2) 得 97；参数是字符在字符串中的位置（从 0 开始）但不正确，字符 a 的正确序号是 1 却必须传 2，使用 for...of 循环或扩展运算符展开可以正确识别 32 位的 UTF-16 字符。">
+  <title>String.fromCodePoint()、String.raw() 与 codePointAt()</title>
+  <desc>按原文「String.fromCodePoint()」「String.raw()」「实例方法：codePointAt()」三小节绘制：0x20BB7 溢出与正确结果、多参数合并、定义位置、raw 的转义与再次转义、普通函数形式的 raw 属性、UTF-16 与 4 个字节储存的字符、codePointAt 的原文示例与参数序号问题。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1290" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">String.fromCodePoint()、String.raw() 与 codePointAt()</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文 String.fromCodePoint()、String.raw()、codePointAt() 三小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="290" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、String.fromCodePoint()：0x20BB7 的溢出与正确结果</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">ES5 提供 String.fromCharCode()，用于从 Unicode 码点返回对应字符，但不能识别码点大于 0xFFFF 的字符。</text>
+  <text x="72" y="224" font-size="16" fill="#0F172A">String.fromCharCode(0x20BB7) 中 0x20BB7 发生溢出，最高位 2 被舍弃，最后返回码点 U+0BB7 对应的字符。</text>
+  <text class="mono" x="72" y="252" font-size="16" fill="#0F172A">String.fromCharCode(0x20BB7)</text>
+  <text class="mono" x="660" y="252" font-size="16" fill="#C2410C">// "ஷ"</text>
+  <text x="72" y="280" font-size="16" fill="#0F172A">ES6 提供 String.fromCodePoint()，可以识别大于 0xFFFF 的字符，正好与下面的 codePointAt() 作用相反：</text>
+  <text class="mono" x="72" y="308" font-size="16" fill="#0F172A">String.fromCodePoint(0x20BB7)</text>
+  <text class="mono" x="660" y="308" font-size="16" fill="#059669">// "𠮷"</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">String.fromCodePoint(0x78, 0x1f680, 0x79) === 'x\uD83D\uDE80y'</text>
+  <text class="mono" x="760" y="336" font-size="16" fill="#059669">// true</text>
+  <text x="72" y="364" font-size="16" fill="#0F172A">多个参数会被合并成一个字符串返回。</text>
+  <text x="72" y="392" font-size="16" fill="#C2410C">注意：fromCodePoint 方法定义在 String 对象上，而 codePointAt 方法定义在字符串的实例对象上。</text>
+
+  <rect x="48" y="454" width="1024" height="402" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="492" font-size="22" fill="#059669" font-weight="700">二、String.raw()：模板字符串的处理方法</text>
+  <text x="72" y="526" font-size="16" fill="#0F172A">String.raw() 返回一个斜杠都被转义（即斜杠前面再加一个斜杠）的字符串，往往用于模板字符串的处理方法。</text>
+  <text class="mono" x="72" y="554" font-size="16" fill="#0F172A">String.raw`Hi\n${2+3}!`</text>
+  <text x="72" y="582" font-size="16" fill="#059669">// 实际返回 "Hi\\n5!"，显示的是转义后的结果 "Hi\n5!"</text>
+  <text class="mono" x="72" y="610" font-size="16" fill="#0F172A">String.raw`Hi\u000A!`</text>
+  <text x="72" y="638" font-size="16" fill="#059669">// 实际返回 "Hi\\u000A!"，显示的是转义后的结果 "Hi\u000A!"</text>
+  <text x="72" y="666" font-size="16" fill="#0F172A">如果原字符串的斜杠已经转义，那么 String.raw() 会进行再次转义：</text>
+  <text class="mono" x="72" y="694" font-size="16" fill="#0F172A">String.raw`Hi\\n`</text>
+  <text class="mono" x="420" y="694" font-size="16" fill="#059669">// 返回 "Hi\\\\n"</text>
+  <text class="mono" x="72" y="722" font-size="16" fill="#0F172A">String.raw`Hi\\n` === "Hi\\\\n"</text>
+  <text class="mono" x="660" y="722" font-size="16" fill="#059669">// true</text>
+  <text x="72" y="750" font-size="16" fill="#0F172A">String.raw() 本质上是一个正常的函数，只是专用于模板字符串的标签函数。</text>
+  <text x="72" y="778" font-size="16" fill="#0F172A">写成正常函数形式时，第一个参数应该是一个具有 raw 属性的对象，且 raw 属性的值应该是一个数组：</text>
+  <text class="mono" x="72" y="806" font-size="16" fill="#0F172A">String.raw({ raw: ['foo', 'bar'] }, 1 + 2)</text>
+  <text class="mono" x="600" y="806" font-size="16" fill="#059669">// "foo3bar"</text>
+  <text x="72" y="834" font-size="16" fill="#475569">它的 raw 属性等同于原始的模板字符串解析后得到的数组。</text>
+
+  <rect x="48" y="896" width="1024" height="374" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="934" font-size="22" fill="#C2410C" font-weight="700">三、codePointAt()：正确处理 4 个字节储存的字符</text>
+  <text x="72" y="968" font-size="16" fill="#0F172A">JavaScript 内部，字符以 UTF-16 的格式储存，每个字符固定为 2 个字节；需要 4 个字节储存的字符会被认为两个字符。</text>
+  <text class="mono" x="72" y="996" font-size="16" fill="#0F172A">var s = "𠮷";  s.length // 2</text>
+  <text class="mono" x="72" y="1024" font-size="16" fill="#0F172A">s.charAt(0) // ''</text>
+  <text class="mono" x="420" y="1024" font-size="16" fill="#0F172A">s.charAt(1) // ''</text>
+  <text class="mono" x="760" y="1024" font-size="16" fill="#0F172A">s.charCodeAt(0) // 55362</text>
+  <text class="mono" x="72" y="1052" font-size="16" fill="#0F172A">s.charCodeAt(1) // 57271</text>
+  <text x="72" y="1080" font-size="16" fill="#475569">charAt() 无法读取整个字符，charCodeAt() 只能分别返回前两个字节和后两个字节的值。</text>
+  <text class="mono" x="72" y="1108" font-size="16" fill="#0F172A">let s = '𠮷a';  s.codePointAt(0) // 134071</text>
+  <text class="mono" x="600" y="1108" font-size="16" fill="#0F172A">s.codePointAt(1) // 57271</text>
+  <text class="mono" x="72" y="1136" font-size="16" fill="#0F172A">s.codePointAt(2) // 97</text>
+  <text x="72" y="1164" font-size="16" fill="#0F172A">参数是字符在字符串中的位置（从 0 开始）；JavaScript 将“𠮷a”视为三个字符，字符 a 的正确序号是 1 却必须传 2。</text>
+  <text x="72" y="1192" font-size="16" fill="#0F172A">解决办法：使用 for...of 循环，或使用扩展运算符（...）展开运算，它们会正确识别 32 位的 UTF-16 字符。</text>
+  <text class="mono" x="72" y="1220" font-size="16" fill="#0F172A">s.codePointAt(0).toString(16) // "20bb7"</text>
+  <text class="mono" x="600" y="1220" font-size="16" fill="#0F172A">s.codePointAt(2).toString(16) // "61"</text>
+  <text x="72" y="1248" font-size="16" fill="#475569">codePointAt() 是测试一个字符由两个字节还是由四个字节组成的最简单方法。</text>
+</svg>
