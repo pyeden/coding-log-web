@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 2080" width="1120" height="2080" role="img" aria-label="图 2 对象的解构赋值：按属性名匹配、模式与变量、嵌套结构、父属性不存在报错、继承属性、默认值与注意点。数组元素按次序排列，对象属性没有次序，变量必须与属性同名；let { foo, bar } = { foo: 'aaa', bar: 'bbb' } 得 foo aaa、bar bbb；let { baz } 得 undefined；let { foo: baz } 中 foo 是模式、baz 才是变量；嵌套结构中 p 是模式不是变量；let {foo: {bar}} = {baz: 'baz'} 报错；对象解构可以取到继承属性；默认值只在属性值严格等于 undefined 时生效，null 不生效；已声明变量解构必须整体加圆括号，否则报 SyntaxError: syntax error；模式中可不放变量名；数组可以按对象属性解构。">
+  <title>对象的解构赋值：按属性名匹配、模式与变量、嵌套、默认值与注意点</title>
+  <desc>按原文「对象的解构赋值」的简介、默认值、注意点三小节绘制：按属性名匹配、变量名与属性名不一致、嵌套结构、嵌套赋值、父属性不存在报错、继承属性、默认值严格等于 undefined、已声明变量解构加圆括号、模式中不放置变量名、数组的按对象属性解构。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="2080" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">对象的解构赋值：按属性名匹配、默认值与注意点</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「对象的解构赋值」各小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="288" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、简介：对象的属性没有次序，变量必须与属性同名</text>
+  <text class="mono" x="72" y="192" font-size="16" fill="#0F172A">let { foo, bar } = { foo: 'aaa', bar: 'bbb' };</text>
+  <text class="mono" x="72" y="216" font-size="16" fill="#059669">foo // "aaa"    bar // "bbb"</text>
+  <text class="mono" x="72" y="240" font-size="16" fill="#0F172A">let { bar, foo } = { foo: 'aaa', bar: 'bbb' };</text>
+  <text class="mono" x="72" y="264" font-size="16" fill="#059669">foo // "aaa"    bar // "bbb"</text>
+  <text class="mono" x="72" y="288" font-size="16" fill="#C2410C">let { baz } = { foo: 'aaa', bar: 'bbb' };  // baz // undefined</text>
+  <text class="mono" x="72" y="312" font-size="16" fill="#C2410C">let {foo} = {bar: 'baz'};  // 解构失败，foo // undefined</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">let { log, sin, cos } = Math;  // 将现有对象的方法赋值到变量</text>
+  <text class="mono" x="72" y="360" font-size="16" fill="#0F172A">const { log } = console;  log('hello') // hello</text>
+  <text x="72" y="388" font-size="16" fill="#475569">例一将 Math 的对数、正弦、余弦三个方法赋值到对应的变量上，例二将 console.log 赋值到 log 变量。</text>
+
+  <rect x="48" y="432" width="1024" height="264" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="470" font-size="22" fill="#059669" font-weight="700">二、变量名与属性名不一致：foo 是模式，baz 才是变量</text>
+  <text class="mono" x="72" y="500" font-size="16" fill="#0F172A">let { foo: baz } = { foo: 'aaa', bar: 'bbb' };</text>
+  <text class="mono" x="72" y="524" font-size="16" fill="#059669">baz // "aaa"</text>
+  <text class="mono" x="72" y="548" font-size="16" fill="#0F172A">let obj = { first: 'hello', last: 'world' };</text>
+  <text class="mono" x="72" y="572" font-size="16" fill="#0F172A">let { first: f, last: l } = obj;  // f // 'hello', l // 'world'</text>
+  <text class="mono" x="72" y="596" font-size="16" fill="#0F172A">let { foo: foo, bar: bar } = { foo: 'aaa', bar: 'bbb' };</text>
+  <text class="mono" x="72" y="620" font-size="16" fill="#0F172A">let { foo: baz } = { foo: 'aaa', bar: 'bbb' };</text>
+  <text class="mono" x="72" y="644" font-size="16" fill="#C2410C">baz // "aaa"    foo // error: foo is not defined</text>
+  <text x="72" y="672" font-size="16" fill="#475569">内部机制：先找到同名属性，然后再赋给对应的变量；真正被赋值的是后者，而不是前者。</text>
+
+  <rect x="48" y="716" width="1024" height="340" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="754" font-size="22" fill="#C2410C" font-weight="700">三、嵌套结构的对象与嵌套赋值</text>
+  <text class="mono" x="72" y="784" font-size="16" fill="#0F172A">let obj = { p: ['Hello', { y: 'World' }] };</text>
+  <text class="mono" x="72" y="808" font-size="16" fill="#0F172A">let { p: [x, { y }] } = obj;  // x // "Hello", y // "World"</text>
+  <text class="mono" x="72" y="832" font-size="16" fill="#0F172A">let { p, p: [x, { y }] } = obj;</text>
+  <text class="mono" x="72" y="856" font-size="16" fill="#059669">p // ["Hello", {y: "World"}]</text>
+  <text class="mono" x="72" y="880" font-size="16" fill="#0F172A">const node = { loc: { start: { line: 1, column: 5 } } };</text>
+  <text class="mono" x="72" y="904" font-size="16" fill="#0F172A">let { loc, loc: { start }, loc: { start: { line }} } = node;</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#059669">line // 1    start // Object {line: 1, column: 5}</text>
+  <text class="mono" x="72" y="952" font-size="16" fill="#0F172A">({ foo: obj.prop, bar: arr[0] } = { foo: 123, bar: true });</text>
+  <text class="mono" x="72" y="976" font-size="16" fill="#059669">obj // {prop:123}    arr // [true]</text>
+  <text x="72" y="1002" font-size="16" fill="#475569">注意：p 是模式，不是变量，因此不会被赋值；最后一次对 line 的解构中，</text>
+  <text x="72" y="1026" font-size="16" fill="#475569">只有 line 是变量，loc 和 start 都是模式，不是变量。</text>
+
+  <rect x="48" y="1076" width="1024" height="276" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1114" font-size="22" fill="#1D4ED8" font-weight="700">四、父属性不存在时报错；可以取到继承的属性</text>
+  <text class="mono" x="72" y="1144" font-size="16" fill="#C2410C">// 报错</text>
+  <text class="mono" x="72" y="1168" font-size="16" fill="#C2410C">let {foo: {bar}} = {baz: 'baz'};</text>
+  <text x="72" y="1192" font-size="16" fill="#475569">等号左边对象的 foo 属性对应一个子对象；此时 foo 等于 undefined，再取子属性就会报错。</text>
+  <text class="mono" x="72" y="1222" font-size="16" fill="#0F172A">const obj1 = {};</text>
+  <text class="mono" x="72" y="1246" font-size="16" fill="#0F172A">const obj2 = { foo: 'bar' };</text>
+  <text class="mono" x="72" y="1270" font-size="16" fill="#0F172A">Object.setPrototypeOf(obj1, obj2);</text>
+  <text class="mono" x="72" y="1294" font-size="16" fill="#0F172A">const { foo } = obj1;  // foo // "bar"</text>
+  <text x="72" y="1320" font-size="16" fill="#475569">foo 属性不是 obj1 自身的属性，而是继承自 obj2 的属性，解构赋值可以取到这个属性。</text>
+
+  <rect x="48" y="1372" width="1024" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1410" font-size="22" fill="#059669" font-weight="700">五、默认值：对象的属性值严格等于 undefined 时才生效</text>
+  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">var {x = 3} = {};  // x // 3</text>
+  <text class="mono" x="72" y="1464" font-size="16" fill="#0F172A">var {x, y = 5} = {x: 1};  // x // 1, y // 5</text>
+  <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">var {x: y = 3} = {};  // y // 3</text>
+  <text class="mono" x="72" y="1512" font-size="16" fill="#0F172A">var {x: y = 3} = {x: 5};  // y // 5</text>
+  <text class="mono" x="72" y="1536" font-size="16" fill="#0F172A">var { message: msg = 'Something went wrong' } = {};</text>
+  <text class="mono" x="72" y="1560" font-size="16" fill="#059669">msg // "Something went wrong"</text>
+  <text class="mono" x="72" y="1584" font-size="16" fill="#0F172A">var {x = 3} = {x: undefined};  // x // 3</text>
+  <text class="mono" x="72" y="1608" font-size="16" fill="#C2410C">var {x = 3} = {x: null};  // x // null</text>
+  <text x="72" y="1634" font-size="16" fill="#475569">属性 x 等于 null，因为 null 与 undefined 不严格相等，所以是个有效的赋值，导致默认值 3 不会生效。</text>
+
+  <rect x="48" y="1692" width="1024" height="364" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1730" font-size="22" fill="#C2410C" font-weight="700">六、注意点：已声明变量加圆括号、古怪表达式、数组的按对象属性解构</text>
+  <text class="mono" x="72" y="1760" font-size="16" fill="#C2410C">// 错误的写法</text>
+  <text class="mono" x="72" y="1784" font-size="16" fill="#0F172A">let x;</text>
+  <text class="mono" x="72" y="1808" font-size="16" fill="#0F172A">{x} = {x: 1};</text>
+  <text class="mono" x="72" y="1832" font-size="16" fill="#C2410C">// SyntaxError: syntax error</text>
+  <text class="mono" x="72" y="1858" font-size="16" fill="#059669">// 正确的写法</text>
+  <text class="mono" x="72" y="1882" font-size="16" fill="#0F172A">let x;</text>
+  <text class="mono" x="72" y="1906" font-size="16" fill="#0F172A">({x} = {x: 1});</text>
+  <text class="mono" x="72" y="1932" font-size="16" fill="#0F172A">({} = [true, false]);  ({} = 'abc');  ({} = []);</text>
+  <text class="mono" x="72" y="1958" font-size="16" fill="#0F172A">let arr = [1, 2, 3];</text>
+  <text class="mono" x="72" y="1982" font-size="16" fill="#0F172A">let {0 : first, [arr.length - 1] : last} = arr;  // first // 1, last // 3</text>
+  <text x="72" y="2008" font-size="16" fill="#475569">JavaScript 引擎会将 {x} 理解成一个代码块，从而发生语法错误；只有不将大括号写在行首，</text>
+  <text x="72" y="2032" font-size="16" fill="#475569">避免 JavaScript 将其解释为代码块，才能解决这个问题；整个赋值语句放在圆括号里就可以正确执行。</text>
+</svg>
+
