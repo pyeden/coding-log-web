@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="图 1 ODD/ODC 定义 7 项与激活前确认 5 项：ODD/ODC 要定义道路类型、车道、曲率、坡度，交通流、施工、事故，天气、光照、能见度，车速范围，地理范围，车辆状态、传感器清洁度，驾乘人员状态（L3 接管能力）共 7 项；系统要能判断是否在 ODD/ODC 内，并在边界前采取行动；激活前要确认 ODD/ODC 满足、系统自检通过、驾驶员状态满足（L3）、用户明确操作、没有影响安全的故障共 5 项；激活过程要安全，不能一按键就突然接管车辆，要有状态确认和提示。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 ODD/ODC 定义 7 项与激活前确认 5 项</title>
+<desc>ODD/ODC 要定义 7 项：道路类型、车道、曲率、坡度；交通流、施工、事故；天气、光照、能见度；车速范围；地理范围；车辆状态、传感器清洁度；驾乘人员状态（L3 接管能力）。系统要能判断是否在 ODD/ODC 内，并在边界前采取行动。激活前要确认 5 项：ODD/ODC 满足、系统自检通过、驾驶员状态满足（L3）、用户明确操作、没有影响安全的故障。激活过程要安全：不能一按键就突然接管车辆；要有状态确认和提示。</desc>
+<rect width="1120" height="840" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 ODD/ODC 定义 7 项与激活前确认 5 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">理解 2026 版对 ODD/ODC、激活、退出、状态提示的强制要求。</text>
+<text x="40" y="140" font-size="22" fill="#2563EB" font-weight="700">ODD/ODC 要定义：7 项</text>
+<rect x="40" y="158" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="190" r="15" fill="#2563EB"/>
+<text x="72" y="195" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="100" y="196" font-size="18" fill="#475569">道路类型、车道、曲率、坡度</text>
+<rect x="560" y="158" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="592" cy="190" r="15" fill="#2563EB"/>
+<text x="592" y="195" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="620" y="196" font-size="18" fill="#475569">交通流、施工、事故</text>
+<rect x="40" y="232" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="264" r="15" fill="#2563EB"/>
+<text x="72" y="269" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="100" y="270" font-size="18" fill="#475569">天气、光照、能见度</text>
+<rect x="560" y="232" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="592" cy="264" r="15" fill="#2563EB"/>
+<text x="592" y="269" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="620" y="270" font-size="18" fill="#475569">车速范围</text>
+<rect x="40" y="306" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="338" r="15" fill="#2563EB"/>
+<text x="72" y="343" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="100" y="344" font-size="18" fill="#475569">地理范围</text>
+<rect x="560" y="306" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="592" cy="338" r="15" fill="#2563EB"/>
+<text x="592" y="343" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="620" y="344" font-size="18" fill="#475569">车辆状态、传感器清洁度</text>
+<rect x="40" y="380" width="520" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="72" cy="412" r="15" fill="#2563EB"/>
+<text x="72" y="417" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+<text x="100" y="418" font-size="18" fill="#475569">驾乘人员状态（L3 接管能力）</text>
+<rect x="40" y="460" width="1040" height="58" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="494" font-size="17" fill="#2563EB">系统要能判断是否在 ODD/ODC 内，并在边界前采取行动。</text>
+<text x="40" y="560" font-size="22" fill="#059669" font-weight="700">激活前要确认：5 项</text>
+<rect x="40" y="578" width="200" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="68" cy="606" r="14" fill="#059669"/>
+<text x="68" y="611" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="56" y="650" font-size="16" fill="#475569">ODD/ODC 满足</text>
+<rect x="250" y="578" width="200" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="278" cy="606" r="14" fill="#059669"/>
+<text x="278" y="611" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="266" y="650" font-size="16" fill="#475569">系统自检通过</text>
+<rect x="460" y="578" width="200" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="488" cy="606" r="14" fill="#059669"/>
+<text x="488" y="611" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="476" y="642" font-size="16" fill="#475569">驾驶员状态</text>
+<text x="476" y="666" font-size="16" fill="#475569">满足（L3）</text>
+<rect x="670" y="578" width="200" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="698" cy="606" r="14" fill="#059669"/>
+<text x="698" y="611" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="686" y="650" font-size="16" fill="#475569">用户明确操作</text>
+<rect x="880" y="578" width="200" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="908" cy="606" r="14" fill="#059669"/>
+<text x="908" y="611" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="896" y="650" font-size="16" fill="#475569">没有影响安全的故障</text>
+<rect x="40" y="712" width="1040" height="88" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="746" font-size="18" fill="#EA580C" font-weight="700">激活过程要安全</text>
+<text x="64" y="776" font-size="16" fill="#475569">不能一按键就突然接管车辆；要有状态确认和提示。</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="图 2 退出触发、5 项要求与 5 类状态提示：退出可能由用户、出 ODD、故障、接管请求、MRM 触发；退出要求为退出过程安全、控制权移交明确、退出后不自动激活其他辅助功能造成混淆、提示驾驶人现在由你控制、记录退出原因和关键数据共 5 项；状态提示 5 类为就绪、激活、退出、接管请求、故障降级；提示要直观、持续、可区分，不能只靠小图标或隐藏菜单。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 退出触发、5 项要求与 5 类状态提示</title>
+<desc>退出可能由用户、出 ODD、故障、接管请求、MRM 触发。退出的 5 项要求：退出过程安全；控制权移交明确；退出后不自动激活其他辅助功能造成混淆；提示驾驶人“现在由你控制”；记录退出原因和关键数据。状态提示 5 类：就绪（功能可用，未激活）、激活（系统正在执行 DDT）、退出（系统不再控制）、接管请求（需要人接管）、故障/降级（能力受限）。提示要直观、持续、可区分，不能只靠小图标或隐藏菜单。</desc>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 退出触发、5 项要求与 5 类状态提示</text>
+<text x="40" y="88" font-size="16" fill="#475569">退出可能由用户、出 ODD、故障、接管请求、MRM 触发。</text>
+<text x="40" y="114" font-size="16" fill="#475569">标准要求就绪、激活、退出等状态信息和信号清晰。</text>
+<text x="40" y="160" font-size="22" fill="#EA580C" font-weight="700">退出可能由以下 5 类触发</text>
+<rect x="40" y="176" width="196" height="56" rx="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="138" y="211" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">用户</text>
+<rect x="251" y="176" width="196" height="56" rx="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="349" y="211" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">出 ODD</text>
+<rect x="462" y="176" width="196" height="56" rx="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="560" y="211" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">故障</text>
+<rect x="673" y="176" width="196" height="56" rx="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="771" y="211" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">接管请求</text>
+<rect x="884" y="176" width="196" height="56" rx="28" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="982" y="211" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">MRM</text>
+<text x="40" y="278" font-size="22" fill="#2563EB" font-weight="700">退出的 5 项要求</text>
+<rect x="40" y="294" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="323" font-size="18" fill="#475569">退出过程安全。</text>
+<rect x="40" y="346" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="375" font-size="18" fill="#475569">控制权移交明确。</text>
+<rect x="40" y="398" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="427" font-size="18" fill="#475569">退出后不自动激活其他辅助功能造成混淆。</text>
+<rect x="40" y="450" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="479" font-size="18" fill="#475569">提示驾驶人“现在由你控制”。</text>
+<rect x="40" y="502" width="1040" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="531" font-size="18" fill="#475569">记录退出原因和关键数据。</text>
+<text x="40" y="594" font-size="22" fill="#059669" font-weight="700">状态提示：5 类</text>
+<rect x="40" y="610" width="196" height="126" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="652" font-size="22" fill="#059669" font-weight="700">就绪</text>
+<text x="56" y="686" font-size="16" fill="#475569">功能可用，</text>
+<text x="56" y="710" font-size="16" fill="#475569">未激活。</text>
+<rect x="251" y="610" width="196" height="126" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="267" y="652" font-size="22" fill="#059669" font-weight="700">激活</text>
+<text x="267" y="686" font-size="16" fill="#475569">系统正在</text>
+<text x="267" y="710" font-size="16" fill="#475569">执行 DDT。</text>
+<rect x="462" y="610" width="196" height="126" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="478" y="652" font-size="22" fill="#059669" font-weight="700">退出</text>
+<text x="478" y="686" font-size="16" fill="#475569">系统不再</text>
+<text x="478" y="710" font-size="16" fill="#475569">控制。</text>
+<rect x="673" y="610" width="196" height="126" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="689" y="652" font-size="22" fill="#059669" font-weight="700">接管请求</text>
+<text x="689" y="698" font-size="16" fill="#475569">需要人接管。</text>
+<rect x="884" y="610" width="196" height="126" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="900" y="652" font-size="22" fill="#059669" font-weight="700">故障/降级</text>
+<text x="900" y="698" font-size="16" fill="#475569">能力受限。</text>
+<rect x="40" y="752" width="1040" height="76" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="782" font-size="18" fill="#EA580C" font-weight="700">提示要直观、持续、可区分</text>
+<text x="64" y="808" font-size="16" fill="#475569">不能只靠小图标或隐藏菜单。</text>
+</svg>

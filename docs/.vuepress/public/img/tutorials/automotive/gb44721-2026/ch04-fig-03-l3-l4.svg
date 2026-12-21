@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-label="图 3 L3 接管能力监测 5 项与 L4 的状态设计 4 项：L3 接管能力监测至少考虑在驾驶位、系安全带，视线/注意力，分心/疲劳，对请求的响应，接管后的控制确认，技术路线可以不同但要有证据证明有效，附录 A 有具体要求；L4 在 ODD 内不需要后援用户，但仍要状态提示给乘客/运营方，出 ODD/故障要自行 MRM，远程协助/运营监控的角色要定义，不能把无人接管误解为无需安全策略。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 L3 接管能力监测 5 项与 L4 的状态设计 4 项</title>
+<desc>L3 必须监测驾驶人是否具备接管能力，至少考虑 5 项：在驾驶位、系安全带；视线/注意力；分心/疲劳；对请求的响应；接管后的控制确认。技术路线可以不同，但要有证据证明有效；附录 A 对接管能力监测有具体要求。L4 在 ODD 内不需要后援用户，但仍有 4 项要求：仍要状态提示（给乘客/运营方）；出 ODD/故障要自行 MRM；远程协助/运营监控的角色要定义；不能把“无人接管”误解为“无需安全策略”。</desc>
+<rect width="1120" height="640" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 L3 接管能力监测 5 项与 L4 的状态设计 4 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">L3 必须监测驾驶人是否具备接管能力，至少考虑：</text>
+<text x="40" y="114" font-size="16" fill="#475569">L4 在 ODD 内不需要后援用户，但仍有下列要求。</text>
+<text x="40" y="160" font-size="22" fill="#2563EB" font-weight="700">L3 接管能力监测：5 项</text>
+<rect x="40" y="176" width="196" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="214" font-size="17" fill="#475569">在驾驶位、</text>
+<text x="56" y="238" font-size="17" fill="#475569">系安全带。</text>
+<rect x="251" y="176" width="196" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="267" y="230" font-size="17" fill="#475569">视线/注意力。</text>
+<rect x="462" y="176" width="196" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="478" y="230" font-size="17" fill="#475569">分心/疲劳。</text>
+<rect x="673" y="176" width="196" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="689" y="230" font-size="17" fill="#475569">对请求的响应。</text>
+<rect x="884" y="176" width="196" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="900" y="230" font-size="17" fill="#475569">接管后的控制确认。</text>
+<rect x="40" y="280" width="1040" height="56" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="314" font-size="16" fill="#C2410C">技术路线可以不同，但要有证据证明有效；附录 A 对接管能力监测有具体要求。</text>
+<text x="40" y="382" font-size="22" fill="#059669" font-weight="700">L4 的状态设计：4 项</text>
+<rect x="40" y="398" width="1040" height="48" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="64" y="428" font-size="17" fill="#475569">L4 在 ODD 内不需要后援用户，但：</text>
+<rect x="40" y="460" width="248" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="500" font-size="17" fill="#475569">仍要状态提示</text>
+<text x="56" y="528" font-size="17" fill="#475569">（给乘客/运营方）。</text>
+<rect x="304" y="460" width="248" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="320" y="500" font-size="17" fill="#475569">出 ODD/故障</text>
+<text x="320" y="528" font-size="17" fill="#475569">要自行 MRM。</text>
+<rect x="568" y="460" width="248" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="584" y="500" font-size="17" fill="#475569">远程协助/运营监控</text>
+<text x="584" y="528" font-size="17" fill="#475569">的角色要定义。</text>
+<rect x="832" y="460" width="248" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="848" y="500" font-size="17" fill="#475569">不能把“无人接管”</text>
+<text x="848" y="528" font-size="17" fill="#475569">误解为“无需安全策略”。</text>
+</svg>
