@@ -58,7 +58,7 @@
   <text class="mono" x="72" y="1462" font-size="16" fill="#0F172A">Array.of(3, 11, 8) // [3,11,8]；Array.of(3) // [3]；Array.of(3).length // 1</text>
   <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">Array() // []；Array(3) // [, , ,]；Array(3, 11, 8) // [3, 11, 8]</text>
   <text class="mono" x="72" y="1514" font-size="16" fill="#0F172A">Array.of() // []；Array.of(undefined) // [undefined]；Array.of(1, 2) // [1, 2]</text>
-  <text x="48" y="1568" font-size="16" fill="#475569">图 1 读图提示：扩展运算符将数组转为用逗号分隔的参数序列，主要用于函数调用并可替代 apply；无 Iterator 接口的 arrayLike 报错</text>
-  <text x="48" y="1592" font-size="16" fill="#475569">，而 Array.from 可以转换。</text>
-  <text x="48" y="1616" font-size="16" fill="#475569">Array.from 接受第二个映射函数与第三个 this 绑定参数；Array.of 总是返回参数值组成的数组，行为比 Array() 统一。</text>
+  <text x="48" y="1568" font-size="16" fill="#475569">图 1 读图提示：扩展运算符将数组转为用逗号分隔的参数序列，主要用于函数调用并可替代 apply；</text>
+  <text x="48" y="1592" font-size="16" fill="#475569">无 Iterator 接口的 arrayLike 报错，而 Array.from 可以转换。Array.from 接受第二个映射函数与第三个 this 绑定参数；</text>
+  <text x="48" y="1616" font-size="16" fill="#475569">Array.of 总是返回参数值组成的数组，行为比 Array() 统一。</text>
 </svg>

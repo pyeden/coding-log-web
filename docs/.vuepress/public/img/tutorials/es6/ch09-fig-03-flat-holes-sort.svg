@@ -48,6 +48,6 @@
   <text x="72" y="1202" font-size="16" fill="#475569">插入排序、合并排序、冒泡排序等都是稳定的，堆排序、快速排序等是不稳定的</text>
   <text x="72" y="1228" font-size="16" fill="#475569">早先的 ECMAScript 没有规定 Array.prototype.sort() 的默认排序算法是否稳定；ES2019 明确规定必须稳定</text>
   <text x="48" y="1282" font-size="16" fill="#475569">图 3 读图提示：flat() 默认只拉平一层，Infinity 可拉平所有层，且会跳过空位；flatMap() 先 map 后 flat，只能展开一层。</text>
-  <text x="48" y="1306" font-size="16" fill="#475569">空位不是 undefined（in 运算符可区分），ES5 对空位处理不一致，ES6 明确将空位转为 undefined；ES2019 规定 sort() 的默认排序算</text>
-  <text x="48" y="1330" font-size="16" fill="#475569">法必须稳定。</text>
+  <text x="48" y="1306" font-size="16" fill="#475569">空位不是 undefined（in 运算符可区分），ES5 对空位处理不一致，ES6 明确将空位转为 undefined；</text>
+  <text x="48" y="1330" font-size="16" fill="#475569">ES2019 规定 sort() 的默认排序算法必须稳定。</text>
 </svg>

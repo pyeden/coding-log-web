@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1496" width="1120" height="1496" role="img" aria-label="数组的扩展（二）：数组实例的 copyWithin()、find() 和 findIndex()、fill()、entries()/keys()/values()、includes()；示例与输出取自原文。">
-  <title>数组的扩展（二）：copyWithin()、find()/findIndex()、fill()、entries()/keys()/values()、includes()</title>
+  <title>数组的扩展（二）：copyWithin()、find()、fill()、entries()、includes()</title>
   <desc>对应原文「数组实例的 copyWithin()」「数组实例的 find() 和 findIndex()」「数组实例的 fill()」「数组实例的 entries()，keys() 和 values()」「数组实例的 includes()」；图中名词与数字均来自原文。</desc>
   <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
   <rect width="1120" height="1496" fill="#FFFFFF"/>
-  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">数组的扩展（二）：copyWithin()、find()/findIndex()、fill()、entries()/keys()/values()、includes()</text>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">数组的扩展（二）：copyWithin()、find()、fill()、entries()、includes()</text>
   <text x="48" y="88" font-size="16" fill="#475569">对应原文五个数组实例方法小节；示例与输出取自原文</text>
   <rect x="48" y="116" width="1024" height="318" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、copyWithin()：在数组内部复制成员</text>
@@ -53,6 +53,6 @@
   <text x="72" y="1332" font-size="16" fill="#475569">Map 的 has 查找键名（Map.prototype.has(key)、WeakMap.prototype.has(key)、Reflect.has），</text>
   <text x="72" y="1358" font-size="16" fill="#475569">Set 的 has 查找值（Set.prototype.has(value)、WeakSet.prototype.has(value)）</text>
   <text x="48" y="1412" font-size="16" fill="#475569">图 2 读图提示：copyWithin() 会修改当前数组，负值参数表示倒数；fill() 会抹去已有元素，填充对象时多个位置共享同一内存地址。</text>
-  <text x="48" y="1436" font-size="16" fill="#475569">find()/findIndex() 可用第二个参数绑定 this，并可发现 NaN；entries()/keys()/values() 返回遍历器对象；includes() 用不一样</text>
-  <text x="48" y="1460" font-size="16" fill="#475569">的判断算法，不会像 indexOf 那样误判 NaN。</text>
+  <text x="48" y="1436" font-size="16" fill="#475569">find()/findIndex() 可用第二个参数绑定 this，并可发现 NaN；entries()/keys()/values() 返回遍历器对象；includes()</text>
+  <text x="48" y="1460" font-size="16" fill="#475569">使用不一样的判断算法，不会像 indexOf 那样误判 NaN。</text>
 </svg>
