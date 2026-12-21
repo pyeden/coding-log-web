@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-label="图 1 ISO 26262:2018 的 12 个部分与乘用车核心 Part 2–9：Part 1 词汇、Part 2 功能安全管理、Part 3 概念阶段、Part 4 系统层产品开发、Part 5 硬件层产品开发、Part 6 软件层产品开发、Part 7 生产运行服务报废、Part 8 支持过程、Part 9 ASIL 导向与安全导向分析、Part 10 指南、Part 11 摩托车应用指南、Part 12 卡车客车应用指南；乘用车核心通常为 Part 2–9，Part 10–12 是应用指南。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 ISO 26262:2018 的 12 个部分与乘用车核心 Part 2–9</title>
+<desc>ISO 26262:2018 由 12 个部分组成：Part 1 词汇（统一术语，避免安全目标和安全需求混着说）、Part 2 功能安全管理（组织、角色、安全计划、确认措施）、Part 3 概念阶段（item 定义、HARA、功能安全概念）、Part 4 系统层产品开发（技术安全需求、系统架构、集成与验证）、Part 5 硬件层产品开发（硬件安全需求、FMEDA、硬件度量）、Part 6 软件层产品开发（软件安全需求、架构、单元、集成、验证）、Part 7 生产、运行、服务与报废（生产线、售后、字段监控）、Part 8 支持过程（配置、变更、文档、工具、供应商接口）、Part 9 ASIL 导向与安全导向分析（分解、依赖失效分析、安全分析）、Part 10 指南（应用说明）、Part 11 摩托车应用指南（摩托车场景）、Part 12 卡车/客车应用指南（商用车场景）。做乘用车项目，核心工作通常在 Part 2–9；Part 10–12 是应用指南。</desc>
+<rect width="1120" height="940" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 ISO 26262:2018 的 12 个部分与乘用车核心 Part 2–9</text>
+<text x="40" y="88" font-size="16" fill="#475569">ISO 26262:2018 由 12 个部分组成；做乘用车项目，核心工作通常在 Part 2–9，Part 10–12 是应用指南。</text>
+<text x="40" y="114" font-size="16" fill="#475569">每张卡片是原文表格的一部分：部分、主题与“你可以把它理解成”；蓝色为核心，橙色为应用指南。</text>
+<rect x="40" y="150" width="248" height="128" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="180" font-size="18" fill="#475569" font-weight="700">Part 1</text>
+<text x="56" y="208" font-size="17" fill="#475569" font-weight="700">词汇</text>
+<text x="56" y="236" font-size="16" fill="#475569">统一术语，避免“安全目标”</text>
+<text x="56" y="258" font-size="16" fill="#475569">和“安全需求”混着说</text>
+<rect x="304" y="150" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="320" y="180" font-size="18" fill="#2563EB" font-weight="700">Part 2</text>
+<text x="320" y="208" font-size="17" fill="#2563EB" font-weight="700">功能安全管理</text>
+<text x="320" y="236" font-size="16" fill="#475569">组织、角色、安全计划、</text>
+<text x="320" y="258" font-size="16" fill="#475569">确认措施</text>
+<rect x="568" y="150" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="584" y="180" font-size="18" fill="#2563EB" font-weight="700">Part 3</text>
+<text x="584" y="208" font-size="17" fill="#2563EB" font-weight="700">概念阶段</text>
+<text x="584" y="236" font-size="16" fill="#475569">item 定义、HARA、</text>
+<text x="584" y="258" font-size="16" fill="#475569">功能安全概念</text>
+<rect x="832" y="150" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="848" y="180" font-size="18" fill="#2563EB" font-weight="700">Part 4</text>
+<text x="848" y="208" font-size="17" fill="#2563EB" font-weight="700">系统层产品开发</text>
+<text x="848" y="236" font-size="16" fill="#475569">技术安全需求、系统架构、</text>
+<text x="848" y="258" font-size="16" fill="#475569">集成与验证</text>
+<rect x="40" y="292" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="322" font-size="18" fill="#2563EB" font-weight="700">Part 5</text>
+<text x="56" y="350" font-size="17" fill="#2563EB" font-weight="700">硬件层产品开发</text>
+<text x="56" y="378" font-size="16" fill="#475569">硬件安全需求、FMEDA、</text>
+<text x="56" y="400" font-size="16" fill="#475569">硬件度量</text>
+<rect x="304" y="292" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="320" y="322" font-size="18" fill="#2563EB" font-weight="700">Part 6</text>
+<text x="320" y="350" font-size="17" fill="#2563EB" font-weight="700">软件层产品开发</text>
+<text x="320" y="378" font-size="16" fill="#475569">软件安全需求、架构、单元、</text>
+<text x="320" y="400" font-size="16" fill="#475569">集成、验证</text>
+<rect x="568" y="292" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="584" y="322" font-size="18" fill="#2563EB" font-weight="700">Part 7</text>
+<text x="584" y="350" font-size="17" fill="#2563EB" font-weight="700">生产、运行、服务与报废</text>
+<text x="584" y="378" font-size="16" fill="#475569">生产线、售后、字段监控</text>
+<rect x="832" y="292" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="848" y="322" font-size="18" fill="#2563EB" font-weight="700">Part 8</text>
+<text x="848" y="350" font-size="17" fill="#2563EB" font-weight="700">支持过程</text>
+<text x="848" y="378" font-size="16" fill="#475569">配置、变更、文档、工具、</text>
+<text x="848" y="400" font-size="16" fill="#475569">供应商接口</text>
+<rect x="40" y="434" width="248" height="128" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="464" font-size="18" fill="#2563EB" font-weight="700">Part 9</text>
+<text x="56" y="492" font-size="17" fill="#2563EB" font-weight="700">ASIL 导向与安全导向分析</text>
+<text x="56" y="520" font-size="16" fill="#475569">分解、依赖失效分析、</text>
+<text x="56" y="542" font-size="16" fill="#475569">安全分析</text>
+<rect x="304" y="434" width="248" height="128" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="320" y="464" font-size="18" fill="#EA580C" font-weight="700">Part 10</text>
+<text x="320" y="492" font-size="17" fill="#EA580C" font-weight="700">指南</text>
+<text x="320" y="520" font-size="16" fill="#475569">应用说明</text>
+<rect x="568" y="434" width="248" height="128" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="584" y="464" font-size="18" fill="#EA580C" font-weight="700">Part 11</text>
+<text x="584" y="492" font-size="17" fill="#EA580C" font-weight="700">摩托车应用指南</text>
+<text x="584" y="520" font-size="16" fill="#475569">摩托车场景</text>
+<rect x="832" y="434" width="248" height="128" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="848" y="464" font-size="18" fill="#EA580C" font-weight="700">Part 12</text>
+<text x="848" y="492" font-size="17" fill="#EA580C" font-weight="700">卡车/客车应用指南</text>
+<text x="848" y="520" font-size="16" fill="#475569">商用车场景</text>
+<rect x="40" y="588" width="1040" height="206" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="622" font-size="22" fill="#2563EB" font-weight="700">乘用车核心 Part 2–9</text>
+<text x="1060" y="622" font-size="16" fill="#475569" text-anchor="end">做乘用车项目，核心工作通常在 Part 2–9；Part 10–12 是应用指南。</text>
+<rect x="60" y="642" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="179" y="674" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 2 功能安全管理</text>
+<rect x="314" y="642" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="433" y="674" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 3 概念阶段</text>
+<rect x="568" y="642" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="687" y="674" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 4 系统层产品开发</text>
+<rect x="822" y="642" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="941" y="674" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 5 硬件层产品开发</text>
+<rect x="60" y="704" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="179" y="736" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 6 软件层产品开发</text>
+<rect x="314" y="704" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="328" y="726" font-size="16" fill="#2563EB" font-weight="700">Part 7</text>
+<text x="328" y="747" font-size="16" fill="#2563EB" font-weight="700">生产、运行、服务与报废</text>
+<rect x="568" y="704" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="687" y="736" font-size="17" fill="#2563EB" text-anchor="middle" font-weight="700">Part 8 支持过程</text>
+<rect x="822" y="704" width="238" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="836" y="726" font-size="16" fill="#2563EB" font-weight="700">Part 9</text>
+<text x="836" y="747" font-size="16" fill="#2563EB" font-weight="700">ASIL 导向与安全导向分析</text>
+<rect x="40" y="812" width="1040" height="96" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="846" font-size="20" fill="#EA580C" font-weight="700">Part 10–12 是应用指南</text>
+<text x="60" y="874" font-size="16" fill="#C2410C">Part 10 指南（应用说明） · Part 11 摩托车应用指南（摩托车场景） · Part 12 卡车/客车应用指南（商用车场景）</text>
+</svg>

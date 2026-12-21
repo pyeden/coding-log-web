@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 3 安全计划 5 项、确认措施三类与 DIA 4 项。安全计划 5 项：项目范围、item 边界、ASIL 等级；安全角色与职责，安全经理是否有独立权限；安全活动、交付物、时间点；确认措施怎么安排；供应商接口 DIA 怎么约定。确认措施三类：确认评审检查工作产物是否符合要求，功能安全审核检查过程是否按计划执行，功能安全评估判断安全论证是否充分；独立性要跟 ASIL 匹配。DIA 4 项：谁负责 HARA、安全目标、安全需求；谁负责硬件/软件安全活动；交付物、验证证据、变更通知；安全责任如何随 ASIL 分配。最常见的失败不是技术，而是双方都以为对方负责某个安全机制。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 安全计划 5 项、确认措施三类与 DIA 4 项</title>
+<desc>项目启动时要有安全计划（Safety Plan），至少说明：项目范围、item 边界、ASIL 等级；安全角色与职责，安全经理是否有独立权限；安全活动、交付物、时间点；确认措施怎么安排；供应商接口（DIA）怎么约定。安全计划不是一次性文档，需求、架构、供应商变化时要更新。标准要求对安全活动做确认，常见三类：确认评审（confirmation review）检查工作产物是否符合要求；功能安全审核（functional safety audit）检查过程是否按计划执行；功能安全评估（functional safety assessment）判断安全论证是否充分。确认人员的独立性要跟 ASIL 匹配，ASIL 越高，越不能自己开发、自己签字。开发接口协议（DIA）要写清：谁负责 HARA、安全目标、安全需求；谁负责硬件/软件安全活动；交付物、验证证据、变更通知；安全责任如何随 ASIL 分配。最常见的失败不是技术，而是双方都以为对方负责某个安全机制。</desc>
+<rect width="1120" height="900" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 安全计划 5 项、确认措施三类与 DIA 4 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">安全计划说清 5 项；确认措施常见三类，独立性要跟 ASIL 匹配；DIA 要把供应商接口写清 4 项。</text>
+<rect x="40" y="130" width="380" height="660" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="58" y="166" font-size="22" fill="#2563EB" font-weight="700">安全计划 5 项（Safety Plan）</text>
+<rect x="54" y="190" width="352" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="70" y="220" font-size="17" fill="#2563EB" font-weight="700">① 范围、item 边界、ASIL</text>
+<text x="70" y="246" font-size="16" fill="#475569">项目范围、item 边界、</text>
+<text x="70" y="268" font-size="16" fill="#475569">ASIL 等级</text>
+<rect x="54" y="300" width="352" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="70" y="330" font-size="17" fill="#2563EB" font-weight="700">② 角色与职责</text>
+<text x="70" y="356" font-size="16" fill="#475569">安全角色与职责，</text>
+<text x="70" y="378" font-size="16" fill="#475569">安全经理是否有独立权限</text>
+<rect x="54" y="410" width="352" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="70" y="440" font-size="17" fill="#2563EB" font-weight="700">③ 活动、交付物、时间点</text>
+<text x="70" y="466" font-size="16" fill="#475569">安全活动、交付物、时间点</text>
+<rect x="54" y="520" width="352" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="70" y="550" font-size="17" fill="#2563EB" font-weight="700">④ 确认措施</text>
+<text x="70" y="576" font-size="16" fill="#475569">确认措施（confirmation</text>
+<text x="70" y="598" font-size="16" fill="#475569">measures）怎么安排</text>
+<rect x="54" y="630" width="352" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="70" y="660" font-size="17" fill="#2563EB" font-weight="700">⑤ 供应商接口（DIA）</text>
+<text x="70" y="686" font-size="16" fill="#475569">供应商接口（DIA）怎么约定</text>
+<text x="58" y="754" font-size="16" fill="#C2410C" font-weight="700">不是一次性文档：</text>
+<text x="58" y="776" font-size="16" fill="#C2410C">需求、架构、供应商变化时要更新</text>
+<rect x="440" y="130" width="310" height="660" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="458" y="166" font-size="22" fill="#059669" font-weight="700">确认措施 3 类</text>
+<rect x="456" y="190" width="278" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="470" y="222" font-size="18" fill="#059669" font-weight="700">确认评审</text>
+<text x="470" y="248" font-size="16" fill="#059669">confirmation review</text>
+<text x="470" y="278" font-size="16" fill="#475569">检查工作产物是否符合要求</text>
+<rect x="456" y="352" width="278" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="470" y="384" font-size="18" fill="#059669" font-weight="700">功能安全审核</text>
+<text x="470" y="410" font-size="16" fill="#059669">functional safety audit</text>
+<text x="470" y="440" font-size="16" fill="#475569">检查过程是否按计划执行</text>
+<rect x="456" y="514" width="278" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="470" y="546" font-size="18" fill="#059669" font-weight="700">功能安全评估</text>
+<text x="470" y="572" font-size="16" fill="#059669">functional safety assessment</text>
+<text x="470" y="602" font-size="16" fill="#475569">判断安全论证是否充分</text>
+<rect x="456" y="680" width="278" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="470" y="708" font-size="17" fill="#EA580C" font-weight="700">独立性要跟 ASIL 匹配</text>
+<text x="470" y="734" font-size="16" fill="#C2410C">ASIL 越高，越不能</text>
+<text x="470" y="756" font-size="16" fill="#C2410C">“自己开发、自己签字”</text>
+<rect x="770" y="130" width="310" height="660" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="788" y="166" font-size="22" fill="#EA580C" font-weight="700">供应商接口 DIA 4 项</text>
+<rect x="786" y="190" width="278" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="800" y="236" font-size="17" fill="#C2410C" font-weight="700">① 谁负责 HARA、安全目标、</text>
+<text x="800" y="264" font-size="17" fill="#C2410C" font-weight="700">安全需求</text>
+<rect x="786" y="310" width="278" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="800" y="374" font-size="17" fill="#C2410C" font-weight="700">② 谁负责硬件/软件安全活动</text>
+<rect x="786" y="430" width="278" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="800" y="494" font-size="17" fill="#C2410C" font-weight="700">③ 交付物、验证证据、变更通知</text>
+<rect x="786" y="550" width="278" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="800" y="614" font-size="17" fill="#C2410C" font-weight="700">④ 安全责任如何随 ASIL 分配</text>
+<rect x="786" y="676" width="278" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="800" y="704" font-size="16" fill="#C2410C">最常见的失败不是技术，</text>
+<text x="800" y="728" font-size="16" fill="#C2410C">而是“双方都以为对方</text>
+<text x="800" y="752" font-size="16" fill="#C2410C">负责某个安全机制”</text>
+<text x="40" y="832" font-size="16" fill="#475569">安全计划不是一次性文档，需求、架构、供应商变化时要更新。</text>
+<text x="40" y="864" font-size="16" fill="#475569">确认人员的独立性要跟 ASIL 匹配；ASIL 越高，越不能“自己开发、自己签字”。</text>
+</svg>
