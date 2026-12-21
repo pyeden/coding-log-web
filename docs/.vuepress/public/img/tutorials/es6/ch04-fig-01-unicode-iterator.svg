@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1256" width="1120" height="1256" role="img" aria-label="图 1 Unicode 表示法与字符串的遍历器接口。ES6 允许采用 \uxxxx 形式表示一个字符，xxxx 表示字符的 Unicode 码点，\u0061 得到 a；表示法只限于 \u0000 到 \uFFFF，超出范围的字符必须用两个双字节表示，\uD842\uDFB7 得到 𠮷；\u20BB7 被理解成 \u20BB 加 7，只显示空格加 7；ES6 允许将码点放入大括号：\u{20BB7} 得到 𠮷，\u{41}\u{42}\u{43} 得到 ABC，hell\u{6F} 得到 123，\u{1F680} 与 \uD83D\uDE80 严格相等为 true，大括号表示法与四字节 UTF-16 编码等价；JavaScript 共有 6 种方法可以表示一个字符；for...of 按码点遍历字符串，for (let codePoint of 'foo') 输出 f、o、o；String.fromCodePoint(0x20BB7) 生成的 text 只有一个字符，传统 for 循环按 text.length 认为它包含两个不可打印字符，for...of 正确识别出 𠮷，因为遍历器能识别大于 0xFFFF 的码点。">
+  <title>Unicode 表示法与字符串的遍历器接口</title>
+  <desc>按原文「字符的 Unicode 表示法」与「字符串的遍历器接口」两小节绘制：\uxxxx 的范围、代理对、超出 0xFFFF 的误解、大括号表示法、6 种表示一个字符的方法、for...of 按码点遍历与传统的 for 循环对比。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1256" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">Unicode 表示法与字符串的遍历器接口</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「字符的 Unicode 表示法」「字符串的遍历器接口」两小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="252" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、\uxxxx 表示法与代理对</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">ES6 允许采用 \uxxxx 形式表示一个字符，其中 xxxx 表示字符的 Unicode 码点；这种表示法只限于 \u0000~\uFFFF。</text>
+  <text class="mono" x="72" y="216" font-size="16" fill="#0F172A">"\u0061"</text>
+  <text class="mono" x="740" y="216" font-size="16" fill="#059669">// "a"</text>
+  <text class="mono" x="72" y="244" font-size="16" fill="#0F172A">"\uD842\uDFB7"</text>
+  <text class="mono" x="740" y="244" font-size="16" fill="#059669">// "𠮷"</text>
+  <text class="mono" x="72" y="272" font-size="16" fill="#0F172A">"\u20BB7"</text>
+  <text class="mono" x="740" y="272" font-size="16" fill="#C2410C">// " 7"</text>
+  <text x="72" y="302" font-size="16" fill="#475569">超出 0xFFFF 的字符必须用两个双字节（代理对）表示；若直接在 \u 后跟上超过 0xFFFF 的数值，</text>
+  <text x="72" y="326" font-size="16" fill="#475569">JavaScript 会理解成 \u20BB+7：\u20BB 是不可打印字符，所以只显示一个空格，后面跟着一个 7。</text>
+
+  <rect x="48" y="404" width="1024" height="228" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="442" font-size="22" fill="#059669" font-weight="700">二、ES6 改进：将码点放入大括号，就能正确解读该字符</text>
+  <text class="mono" x="72" y="472" font-size="16" fill="#0F172A">"\u{20BB7}"</text>
+  <text class="mono" x="740" y="472" font-size="16" fill="#059669">// "𠮷"</text>
+  <text class="mono" x="72" y="498" font-size="16" fill="#0F172A">"\u{41}\u{42}\u{43}"</text>
+  <text class="mono" x="740" y="498" font-size="16" fill="#059669">// "ABC"</text>
+  <text class="mono" x="72" y="524" font-size="16" fill="#0F172A">let hello = 123;  hell\u{6F}</text>
+  <text class="mono" x="740" y="524" font-size="16" fill="#059669">// 123</text>
+  <text class="mono" x="72" y="550" font-size="16" fill="#0F172A">'\u{1F680}' === '\uD83D\uDE80'</text>
+  <text class="mono" x="740" y="550" font-size="16" fill="#059669">// true</text>
+  <text x="72" y="582" font-size="16" fill="#475569">最后一个例子表明，大括号表示法与四字节的 UTF-16 编码是等价的。</text>
+
+  <rect x="48" y="660" width="1024" height="248" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="698" font-size="22" fill="#C2410C" font-weight="700">三、共有 6 种方法可以表示一个字符（原文示例）</text>
+  <text x="72" y="724" font-size="16" fill="#0F172A">下面每个表达式都与 'z' 严格相等：</text>
+  <text class="mono" x="72" y="754" font-size="16" fill="#0F172A">'\z' === 'z'</text>
+  <text class="mono" x="740" y="754" font-size="16" fill="#059669">// true</text>
+  <text class="mono" x="72" y="779" font-size="16" fill="#0F172A">'\172' === 'z'</text>
+  <text class="mono" x="740" y="779" font-size="16" fill="#059669">// true</text>
+  <text class="mono" x="72" y="804" font-size="16" fill="#0F172A">'\x7A' === 'z'</text>
+  <text class="mono" x="740" y="804" font-size="16" fill="#059669">// true</text>
+  <text class="mono" x="72" y="829" font-size="16" fill="#0F172A">'\u007A' === 'z'</text>
+  <text class="mono" x="740" y="829" font-size="16" fill="#059669">// true</text>
+  <text class="mono" x="72" y="854" font-size="16" fill="#0F172A">'\u{7A}' === 'z'</text>
+  <text class="mono" x="740" y="854" font-size="16" fill="#059669">// true</text>
+  <text x="72" y="884" font-size="16" fill="#475569">有了这种表示法之后，JavaScript 共有 6 种方法可以表示一个字符。</text>
+
+  <rect x="48" y="936" width="1024" height="280" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="974" font-size="22" fill="#1D4ED8" font-weight="700">四、字符串的遍历器接口：for...of 按码点遍历</text>
+  <text x="72" y="1000" font-size="16" fill="#0F172A">ES6 为字符串添加了遍历器接口，使得字符串可以被 for...of 循环遍历。</text>
+  <text class="mono" x="72" y="1028" font-size="16" fill="#0F172A">for (let codePoint of 'foo') { console.log(codePoint) }</text>
+  <text class="mono" x="740" y="1028" font-size="16" fill="#059669">// "f" "o" "o"</text>
+  <text class="mono" x="72" y="1056" font-size="16" fill="#0F172A">let text = String.fromCodePoint(0x20BB7);</text>
+  <text class="mono" x="72" y="1084" font-size="16" fill="#0F172A">for (let i = 0; i &lt; text.length; i++) { console.log(text[i]); }</text>
+  <text class="mono" x="740" y="1084" font-size="16" fill="#C2410C">// " " " "</text>
+  <text class="mono" x="72" y="1112" font-size="16" fill="#0F172A">for (let i of text) { console.log(i); }</text>
+  <text class="mono" x="740" y="1112" font-size="16" fill="#059669">// "𠮷"</text>
+  <text x="72" y="1144" font-size="16" fill="#475569">遍历器最大的优点是可以识别大于 0xFFFF 的码点，传统的 for 循环无法识别这样的码点。</text>
+  <text x="72" y="1170" font-size="16" fill="#475569">text 只有一个字符：for 循环认为它包含两个字符（都不可打印），for...of 循环会正确识别出这一个字符。</text>
+</svg>

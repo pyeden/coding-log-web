@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1640" width="1120" height="1640" role="img" aria-label="图 3 标签模板与模板字符串的限制。模板字符串紧跟在一个函数名后面，该函数被调用来处理这个模板字符串，这被称为标签模板功能，alert 反引号 123 反引号 等同于 alert(123)；标签模板其实不是模板，而是函数调用的一种特殊形式，标签指的就是函数；如果模板字符里面有变量，会先将模板字符串处理成多个参数，再调用函数：tag 反引号 Hello ${ a + b } world ${ a * b } 反引号 等同于 tag(['Hello ', ' world ', ''], 15, 50)；tag 函数的第一个参数是一个数组，成员是模板字符串中没有变量替换的部分，实际值为 ['Hello ', ' world ', ''], 15, 50；tag 依次接收 stringArr、value1、value2，或 stringArr 与 rest 形式的 values；应用包括用 SaferHTML 过滤 HTML 字符串防止恶意内容、i18n 多语言转换、hashTemplate 与 jsx 与 java 嵌入其他语言；模板处理函数的第一个参数还有一个 raw 属性，保存转义后的原字符串，tag 反引号 First line 反斜杠 n Second line 反引号 中 strings.raw[0] 为两个引号包住的 First line 双反斜杠 n Second line，raw 数组会把换行转义视为反斜杠和 n 两个字符而不是换行符；模板字符串默认会将字符串转义，LaTEX 示例里的 unicode 与 xerxes 与 u{h}ere 会报错，ES2018 放松了标签模板里字符串转义的限制，遇到不合法转义返回 undefined 而不是报错，tag 反引号 unicode and u{55} 反引号 的 strs[0] 为 undefined、strs.raw[0] 为原始字符串，这种放松只在标签模板解析字符串时生效，非标签模板的坏转义依然报错。">
+  <title>标签模板与模板字符串的限制</title>
+  <desc>按原文「标签模板」与「模板字符串的限制」两小节绘制：tag 函数的调用形式、strings 数组与其余参数、实际值示例、SaferHTML 与 i18n 等应用、raw 属性、LaTEX 示例的转义报错与 ES2018 的放松限制。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1640" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">标签模板与模板字符串的限制</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「标签模板」「模板字符串的限制」两小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="162" font-size="22" fill="#1D4ED8" font-weight="700">一、标签模板：函数调用的一种特殊形式</text>
+  <text x="72" y="188" font-size="16" fill="#0F172A">模板字符串可以紧跟在一个函数名后面，该函数将被调用来处理这个模板字符串，这被称为“标签模板”功能。</text>
+  <text class="mono" x="72" y="216" font-size="16" fill="#0F172A">alert`123`</text>
+  <text class="mono" x="620" y="216" font-size="16" fill="#059669">// 等同于 alert(123)</text>
+  <text x="72" y="246" font-size="16" fill="#0F172A">标签模板其实不是模板，而是函数调用的一种特殊形式；“标签”指的就是函数，紧跟在后面的模板字符串就是它的参数。</text>
+  <text x="72" y="274" font-size="16" fill="#0F172A">如果模板字符里面有变量，会先将模板字符串处理成多个参数，再调用函数：</text>
+  <text class="mono" x="72" y="302" font-size="16" fill="#0F172A">let a = 5;  let b = 10;</text>
+  <text class="mono" x="72" y="330" font-size="16" fill="#0F172A">tag`Hello ${ a + b } world ${ a * b }`;</text>
+  <text class="mono" x="72" y="358" font-size="16" fill="#059669">// 等同于 tag(['Hello ', ' world ', ''], 15, 50);</text>
+
+  <rect x="48" y="452" width="1024" height="310" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="490" font-size="22" fill="#059669" font-weight="700">二、tag 函数接收的参数：strings 数组与各个变量的值</text>
+  <text x="72" y="516" font-size="16" fill="#0F172A">函数 tag 依次会接收到多个参数：</text>
+  <text class="mono" x="72" y="544" font-size="16" fill="#0F172A">function tag(stringArr, value1, value2){ ... }</text>
+  <text class="mono" x="72" y="572" font-size="16" fill="#0F172A">function tag(stringArr, ...values){ ... }</text>
+  <text class="mono" x="620" y="572" font-size="16" fill="#059669">// 等同于上面</text>
+  <text x="72" y="600" font-size="16" fill="#0F172A">第一个参数是一个数组，成员是模板字符串中没有变量替换的部分；变量替换只发生在数组的相邻成员之间。</text>
+  <text x="72" y="628" font-size="16" fill="#0F172A">其他参数都是模板字符串各个变量被替换后的值（本例中为 15 和 50）。</text>
+  <text x="72" y="656" font-size="16" fill="#0F172A">tag 函数实际上以下面的形式调用：</text>
+  <text class="mono" x="72" y="684" font-size="16" fill="#059669">tag(['Hello ', ' world ', ''], 15, 50)</text>
+  <text x="72" y="714" font-size="16" fill="#475569">原文运行结果："Hello "、" world "、""、15、50、"OK"（tag 函数的一种写法返回 "OK"）。</text>
+
+  <rect x="48" y="790" width="1024" height="420" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="828" font-size="22" fill="#C2410C" font-weight="700">三、应用与 raw 属性</text>
+  <text x="72" y="854" font-size="16" fill="#0F172A">“标签模板”的一个重要应用，就是过滤 HTML 字符串，防止用户输入恶意内容（SaferHTML 示例）。</text>
+  <text x="72" y="882" font-size="16" fill="#0F172A">另一个应用是多语言转换（国际化处理）：</text>
+  <text class="mono" x="72" y="910" font-size="16" fill="#0F172A">i18n`Welcome to ${siteName}, you are visitor number ${visitorNumber}!`</text>
+  <text x="72" y="938" font-size="16" fill="#0F172A">除此之外，你甚至可以使用标签模板，在 JavaScript 语言之中嵌入其他语言（hashTemplate、jsx、java）。</text>
+  <text x="72" y="966" font-size="16" fill="#0F172A">模板处理函数的第一个参数（模板字符串数组）还有一个 raw 属性，保存的是转义后的原字符串：</text>
+  <text class="mono" x="72" y="994" font-size="16" fill="#0F172A">console.log`123`</text>
+  <text class="mono" x="560" y="994" font-size="16" fill="#059669">// ["123", raw: Array[1]]</text>
+  <text class="mono" x="72" y="1022" font-size="16" fill="#0F172A">tag`First line\nSecond line`</text>
+  <text class="mono" x="72" y="1050" font-size="16" fill="#475569">// strings.raw[0] 为 "First line\\nSecond line"</text>
+  <text x="72" y="1080" font-size="16" fill="#0F172A">strings 数组是 ["First line\nSecond line"]，strings.raw 数组是 ["First line\\nSecond line"]；</text>
+  <text x="72" y="1108" font-size="16" fill="#475569">两者唯一的区别，就是字符串里面的斜杠都被转义了：raw 数组会将 \n 视为 \ 和 n 两个字符，而不是换行符，</text>
+  <text x="72" y="1136" font-size="16" fill="#475569">这是为了方便取得转义之前的原始模板而设计的。</text>
+
+  <rect x="48" y="1218" width="1024" height="380" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1256" font-size="22" fill="#1D4ED8" font-weight="700">四、模板字符串的限制（ES2018 放松转义限制）</text>
+  <text x="72" y="1282" font-size="16" fill="#0F172A">模板字符串默认会将字符串转义，导致无法嵌入其他语言。标签模板里面可以嵌入 LaTEX 语言：</text>
+  <text class="mono" x="72" y="1310" font-size="16" fill="#0F172A">\newcommand{\fun}{\textbf{Fun!}}</text>
+  <text class="mono" x="500" y="1310" font-size="16" fill="#059669">// 正常工作</text>
+  <text class="mono" x="72" y="1338" font-size="16" fill="#0F172A">\newcommand{\unicode}{\textbf{Unicode!}}</text>
+  <text class="mono" x="500" y="1338" font-size="16" fill="#C2410C">// 报错</text>
+  <text class="mono" x="72" y="1366" font-size="16" fill="#0F172A">\newcommand{\xerxes}{\textbf{King!}}</text>
+  <text class="mono" x="500" y="1366" font-size="16" fill="#C2410C">// 报错</text>
+  <text class="mono" x="72" y="1394" font-size="16" fill="#0F172A">Breve over the h goes \u{h}ere</text>
+  <text class="mono" x="500" y="1394" font-size="16" fill="#C2410C">// 报错</text>
+  <text x="72" y="1424" font-size="16" fill="#0F172A">原因：\u00FF 和 \u{42} 被当作 Unicode 字符转义，\x56 被当作十六进制字符串转义。</text>
+  <text x="72" y="1452" font-size="16" fill="#0F172A">ES2018 放松了对标签模板里面字符串转义的限制：遇到不合法的字符串转义返回 undefined，而不是报错，</text>
+  <text x="72" y="1476" font-size="16" fill="#475569">并且从 raw 属性上面可以得到原始字符串。</text>
+  <text class="mono" x="72" y="1504" font-size="16" fill="#0F172A">tag`\unicode and \u{55}`  →  strs[0] === undefined；strs.raw[0] === "\\unicode and \\u{55}"</text>
+  <text x="72" y="1534" font-size="16" fill="#475569">这种对字符串转义的放松，只在标签模板解析字符串时生效，不是标签模板的场合，依然会报错：</text>
+  <text class="mono" x="72" y="1562" font-size="16" fill="#0F172A">let bad = `bad escape sequence: \unicode`; // 报错</text>
+</svg>
