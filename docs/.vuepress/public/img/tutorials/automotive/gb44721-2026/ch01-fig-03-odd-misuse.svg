@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图 3 ODD/ODC 要求、同一型式判定与常见误解：标准要求明确 ODD/ODC、能判断是否在 ODD 内、出 ODD 时有安全策略、用户知道能力边界；同一型式判定会考虑系统配置、传感器、软件版本、ODD 等因素，不要以为同一车壳就是同一型式；常见误解有 L3 所有高速都能开、L4 哪里都能跑、L2 加摄像头就是 L3、自动泊车归 44721-2026 管。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 ODD/ODC 要求、同一型式判定与常见误解</title>
+<desc>ODD/ODC 要求 4 项：明确 ODD/ODC；能判断是否在 ODD 内；出 ODD 时有安全策略；用户知道能力边界。L3/L4 都必须在 ODD 内运行，ODC 比 ODD 更宽，还包括车辆状态、驾乘人员状态、必要条件。同一型式判定会考虑系统配置、传感器、软件版本、ODD 等因素；不要以为同一车壳就是同一型式。常见误解 4 条：L3 就是高速自动驾驶，所有高速都能开，不对，ODD 可能只覆盖部分高速/快速路；L4 就是无人驾驶，哪里都能跑，不对，L4 仍有 ODD；L2 加个摄像头就是 L3，不对，责任和 DDT 分工没变；自动泊车也归 44721-2026 管，标准明确不适用自动泊车。</desc>
+<rect width="1120" height="800" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 ODD/ODC 要求、同一型式判定与常见误解</text>
+<text x="40" y="88" font-size="16" fill="#475569">ODD/ODC、同一型式判定与 4 条常见误解。</text>
+<rect x="40" y="108" width="1040" height="184" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="70" y="146" font-size="20" fill="#2563EB" font-weight="700">ODD/ODC 要求</text>
+<text x="70" y="180" font-size="16" fill="#475569">L3/L4 都必须在 ODD 内运行。ODC 比 ODD 更宽，还包括车辆状态、驾乘人员状态、必要条件。</text>
+<circle cx="80" cy="212" r="4" fill="#2563EB"/>
+<text x="96" y="218" font-size="17" fill="#475569">明确 ODD/ODC。</text>
+<circle cx="80" cy="248" r="4" fill="#2563EB"/>
+<text x="96" y="254" font-size="17" fill="#475569">能判断是否在 ODD 内。</text>
+<circle cx="570" cy="212" r="4" fill="#2563EB"/>
+<text x="586" y="218" font-size="17" fill="#475569">出 ODD 时有安全策略。</text>
+<circle cx="570" cy="248" r="4" fill="#2563EB"/>
+<text x="586" y="254" font-size="17" fill="#475569">用户知道能力边界。</text>
+<rect x="40" y="310" width="1040" height="196" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="70" y="348" font-size="20" fill="#2563EB" font-weight="700">同一型式判定考虑因素</text>
+<text x="70" y="382" font-size="16" fill="#475569">同一型式判定会考虑系统配置、传感器、软件版本、ODD 等因素。</text>
+<rect x="70" y="398" width="200" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="170" y="426" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">系统配置</text>
+<rect x="290" y="398" width="200" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="390" y="426" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">传感器</text>
+<rect x="510" y="398" width="200" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="610" y="426" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">软件版本</text>
+<rect x="730" y="398" width="200" height="44" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="830" y="426" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">ODD</text>
+<text x="70" y="482" font-size="16" fill="#C2410C" font-weight="700">不要以为“同一车壳”就是同一型式。</text>
+<rect x="40" y="524" width="1040" height="224" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="70" y="562" font-size="20" fill="#EA580C" font-weight="700">常见误解 4 条</text>
+<circle cx="80" cy="594" r="4" fill="#EA580C"/>
+<text x="96" y="600" font-size="16" fill="#475569">“L3 就是高速自动驾驶，所有高速都能开。”不对，ODD 可能只覆盖部分高速/快速路。</text>
+<circle cx="80" cy="632" r="4" fill="#EA580C"/>
+<text x="96" y="638" font-size="16" fill="#475569">“L4 就是无人驾驶，哪里都能跑。”不对，L4 仍有 ODD。</text>
+<circle cx="80" cy="670" r="4" fill="#EA580C"/>
+<text x="96" y="676" font-size="16" fill="#475569">“L2 加个摄像头就是 L3。”不对，责任和 DDT 分工没变。</text>
+<circle cx="80" cy="708" r="4" fill="#EA580C"/>
+<text x="96" y="714" font-size="16" fill="#475569">“自动泊车也归 44721-2026 管。”标准明确不适用自动泊车。</text>
+</svg>

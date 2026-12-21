@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="880" viewBox="0 0 1120 880" role="img" aria-label="图 1 适用范围与 L3/L4 定义：标准适用于装备 L3 和/或 L4 驾驶自动化系统的 M 类、N 类车辆，不适用于自动泊车系统；L3 的 5 个要点是有明确的 ODD、系统在 ODD 内持续执行全部 DDT、系统会发出接管请求、需要后援用户（fallback user）在请求后接管、退出和接管过程必须安全；L4 的 4 个要点是有明确的 ODD、系统在 ODD 内持续执行全部 DDT、不需要后援用户、系统能自行处理故障/退出 ODD 达到最小风险状态。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 适用范围与 L3/L4 定义</title>
+<desc>适用对象是装备 L3 和/或 L4 驾驶自动化系统的 M 类、N 类车辆，不适用于自动泊车系统。L3 的定义要点有 5 条：有明确的 ODD；系统在 ODD 内持续执行全部 DDT；系统会发出接管请求；需要后援用户（fallback user）在请求后接管；退出和接管过程必须安全。L3 的关键不是手可以离开方向盘，而是系统在 ODD 内负责，但随时可能把责任交还给人。L4 的定义要点有 4 条：有明确的 ODD；系统在 ODD 内持续执行全部 DDT；不需要后援用户；系统能自行处理故障/退出 ODD，达到最小风险状态。L4 仍然受 ODD 限制，只是 ODD 内不需要人接管。</desc>
+<rect width="1120" height="880" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 适用范围与 L3/L4 定义</text>
+<text x="40" y="88" font-size="16" fill="#475569">分清 L3 和 L4 的责任边界，知道哪些车适用、哪些不适用。</text>
+<rect x="40" y="110" width="1040" height="150" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="70" y="146" font-size="20" fill="#2563EB" font-weight="700">适用对象</text>
+<text x="70" y="180" font-size="18" fill="#475569">装备 L3 和/或 L4 驾驶自动化系统的 M 类、N 类车辆。</text>
+<text x="70" y="210" font-size="18" fill="#C2410C" font-weight="700">不适用于自动泊车系统。</text>
+<text x="70" y="238" font-size="16" fill="#475569">自动泊车有自己的标准和场景，不能套用这部道路自动驾驶标准。</text>
+<rect x="40" y="278" width="1040" height="292" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="70" y="320" font-size="22" fill="#2563EB" font-weight="700">L3：有条件自动驾驶</text>
+<circle cx="80" cy="354" r="4" fill="#2563EB"/>
+<text x="96" y="360" font-size="17" fill="#475569">有明确的 ODD。</text>
+<circle cx="80" cy="390" r="4" fill="#2563EB"/>
+<text x="96" y="396" font-size="17" fill="#475569">系统在 ODD 内持续执行全部 DDT。</text>
+<circle cx="80" cy="426" r="4" fill="#2563EB"/>
+<text x="96" y="432" font-size="17" fill="#475569">系统会发出接管请求。</text>
+<circle cx="80" cy="462" r="4" fill="#2563EB"/>
+<text x="96" y="468" font-size="17" fill="#475569">需要后援用户（fallback user）在请求后接管。</text>
+<circle cx="80" cy="498" r="4" fill="#2563EB"/>
+<text x="96" y="504" font-size="17" fill="#475569">退出和接管过程必须安全。</text>
+<text x="70" y="548" font-size="16" fill="#C2410C" font-weight="700">L3 的关键不是“手可以离开方向盘”，而是“系统在 ODD 内负责，但随时可能把责任交还给人”。</text>
+<rect x="40" y="588" width="1040" height="260" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="70" y="630" font-size="22" fill="#059669" font-weight="700">L4：高度自动驾驶</text>
+<circle cx="80" cy="664" r="4" fill="#059669"/>
+<text x="96" y="670" font-size="17" fill="#475569">有明确的 ODD。</text>
+<circle cx="80" cy="700" r="4" fill="#059669"/>
+<text x="96" y="706" font-size="17" fill="#475569">系统在 ODD 内持续执行全部 DDT。</text>
+<circle cx="80" cy="736" r="4" fill="#059669"/>
+<text x="96" y="742" font-size="17" fill="#475569">不需要后援用户。</text>
+<circle cx="80" cy="772" r="4" fill="#059669"/>
+<text x="96" y="778" font-size="17" fill="#475569">系统能自行处理故障/退出 ODD，达到最小风险状态。</text>
+<text x="70" y="818" font-size="16" fill="#C2410C" font-weight="700">L4 不是“任何道路都能开”。它仍然受 ODD 限制，只是 ODD 内不需要人接管。</text>
+</svg>
