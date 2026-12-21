@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1716" width="1120" height="1716" role="img" aria-label="对象的扩展（二）：super 关键字与对象的扩展运算符（解构赋值、扩展运算符）；示例与输出取自原文。">
+  <title>对象的扩展（二）：super 关键字与对象的扩展运算符</title>
+  <desc>对应原文「super 关键字」「对象的扩展运算符」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1716" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">对象的扩展（二）：super 关键字与对象的扩展运算符</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「super 关键字」「对象的扩展运算符」；示例与输出取自原文</text>
+  <rect x="48" y="116" width="1024" height="424" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、super 关键字</text>
+  <text x="72" y="180" font-size="16" fill="#475569">super 指向当前对象的原型对象；this 总是指向函数所在的当前对象</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">const proto = { foo: 'hello' };</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">const obj = { foo: 'world', find() { return super.foo; } };</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">Object.setPrototypeOf(obj, proto); obj.find() // "hello"</text>
+  <text x="72" y="284" font-size="16" fill="#475569">super 只能用在对象的方法之中，用在其他地方都会报错</text>
+  <text class="mono" x="72" y="310" font-size="16" fill="#0F172A">const obj = { foo: super.foo } // 报错</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">const obj = { foo: () =&gt; super.foo } // 报错</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#0F172A">const obj = { foo: function () { return super.foo } } // 报错</text>
+  <text x="72" y="388" font-size="16" fill="#475569">JavaScript 引擎内部：super.foo 等同于 Object.getPrototypeOf(this).foo（属性）</text>
+  <text x="72" y="414" font-size="16" fill="#475569">或 Object.getPrototypeOf(this).foo.call(this)（方法）</text>
+  <text class="mono" x="72" y="440" font-size="16" fill="#0F172A">const proto = { x: 'hello', foo() { console.log(this.x); } };</text>
+  <text class="mono" x="72" y="466" font-size="16" fill="#0F172A">const obj = { x: 'world', foo() { super.foo(); } };</text>
+  <text class="mono" x="72" y="492" font-size="16" fill="#0F172A">Object.setPrototypeOf(obj, proto); obj.foo() // "world"</text>
+  <text x="72" y="518" font-size="16" fill="#475569">super.foo 指向原型对象 proto 的 foo 方法，但绑定的 this 还是当前对象 obj</text>
+  <rect x="48" y="564" width="1024" height="554" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="600" font-size="22" fill="#047857" font-weight="700">二、对象的扩展运算符：解构赋值</text>
+  <text x="72" y="628" font-size="16" fill="#475569">ES2018 将扩展运算符引入对象；对象解构赋值取自身所有可遍历、尚未被读取的属性</text>
+  <text class="mono" x="72" y="654" font-size="16" fill="#0F172A">let { x, y, ...z } = { x: 1, y: 2, a: 3, b: 4 };</text>
+  <text class="mono" x="72" y="680" font-size="16" fill="#0F172A">x // 1; y // 2; z // { a: 3, b: 4 }</text>
+  <text x="72" y="706" font-size="16" fill="#475569">等号右边是 undefined 或 null 会报错；解构赋值必须是最后一个参数，否则报错</text>
+  <text class="mono" x="72" y="732" font-size="16" fill="#0F172A">let { ...z } = null; // 运行时错误; let { ...z } = undefined; // 运行时错误</text>
+  <text class="mono" x="72" y="758" font-size="16" fill="#0F172A">let { ...x, y, z } = someObject; // 句法错误</text>
+  <text class="mono" x="72" y="784" font-size="16" fill="#0F172A">let { x, ...y, ...z } = someObject; // 句法错误</text>
+  <text x="72" y="810" font-size="16" fill="#475569">解构赋值的拷贝是浅拷贝：键的值是复合类型时拷贝的是引用，而不是副本</text>
+  <text class="mono" x="72" y="836" font-size="16" fill="#0F172A">let obj = { a: { b: 1 } }; let { ...x } = obj; obj.a.b = 2; x.a.b // 2</text>
+  <text x="72" y="862" font-size="16" fill="#475569">扩展运算符的解构赋值不能复制继承自原型对象的属性</text>
+  <text class="mono" x="72" y="888" font-size="16" fill="#0F172A">let o1 = { a: 1 }; let o2 = { b: 2 }; o2.__proto__ = o1;</text>
+  <text class="mono" x="72" y="914" font-size="16" fill="#0F172A">let { ...o3 } = o2; o3 // { b: 2 }; o3.a // undefined</text>
+  <text class="mono" x="72" y="940" font-size="16" fill="#0F172A">const o = Object.create({ x: 1, y: 2 }); o.z = 3;</text>
+  <text class="mono" x="72" y="966" font-size="16" fill="#0F172A">let { x, ...newObj } = o; let { y, z } = newObj; x // 1; y // undefined; z // 3</text>
+  <text x="72" y="992" font-size="16" fill="#475569">变量 x 是单纯的解构赋值可读继承属性；y 和 z 只能读自身属性；扩展运算符后必须是变量名</text>
+  <text class="mono" x="72" y="1018" font-size="16" fill="#0F172A">let { x, ...{ y, z } } = o;</text>
+  <text class="mono" x="72" y="1044" font-size="16" fill="#0F172A">// SyntaxError: ... must be followed by an identifier in declaration contexts</text>
+  <text x="72" y="1070" font-size="16" fill="#475569">解构赋值的一个用处是扩展某个函数的参数，引入其他操作</text>
+  <text class="mono" x="72" y="1096" font-size="16" fill="#0F172A">function wrapperFunction({ x, y, ...restConfig }) { return baseFunction(restConfig); }</text>
+  <rect x="48" y="1142" width="1024" height="450" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1178" font-size="22" fill="#C2410C" font-weight="700">三、对象的扩展运算符：扩展运算符</text>
+  <text x="72" y="1206" font-size="16" fill="#475569">取出参数对象的所有可遍历属性，拷贝到当前对象之中</text>
+  <text class="mono" x="72" y="1232" font-size="16" fill="#0F172A">let z = { a: 3, b: 4 }; let n = { ...z }; n // { a: 3, b: 4 }</text>
+  <text class="mono" x="72" y="1258" font-size="16" fill="#0F172A">let foo = { ...['a', 'b', 'c'] }; foo // {0: "a", 1: "b", 2: "c"}</text>
+  <text x="72" y="1284" font-size="16" fill="#475569">空对象没有任何效果；不是对象则自动转为对象；字符串会转成类似数组的对象</text>
+  <text class="mono" x="72" y="1310" font-size="16" fill="#0F172A">{...{}, a: 1} // { a: 1 }; {...1} // {}; {...true} // {}; {...undefined} // {}; {...null} // {}</text>
+  <text class="mono" x="72" y="1336" font-size="16" fill="#0F172A">{...'hello'} // {0: "h", 1: "e", 2: "l", 3: "l", 4: "o"}</text>
+  <text x="72" y="1362" font-size="16" fill="#475569">对象的扩展运算符等同于使用 Object.assign() 方法；可以与合并、覆盖和默认值配合</text>
+  <text class="mono" x="72" y="1388" font-size="16" fill="#0F172A">let aClone = { ...a }; // 等同于 let aClone = Object.assign({}, a);</text>
+  <text class="mono" x="72" y="1414" font-size="16" fill="#0F172A">let ab = { ...a, ...b }; // 等同于 let ab = Object.assign({}, a, b);</text>
+  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">let aWithOverrides = { ...a, x: 1, y: 2 }; // 后面的同名属性覆盖前面的</text>
+  <text class="mono" x="72" y="1466" font-size="16" fill="#0F172A">let aWithDefaults = { x: 1, y: 2, ...a }; // 自定义属性放在扩展运算符前面</text>
+  <text x="72" y="1492" font-size="16" fill="#475569">扩展运算符后面可以跟表达式；参数对象中有取值函数 get 时，这个函数会执行</text>
+  <text class="mono" x="72" y="1518" font-size="16" fill="#0F172A">const obj = { ...(x &gt; 1 ? {a: 1} : {}), b: 2, };</text>
+  <text class="mono" x="72" y="1544" font-size="16" fill="#0F172A">let runtimeError = { ...a, ...{ get x() { throw new Error('throw now'); } } };</text>
+  <text x="72" y="1570" font-size="16" fill="#475569">上述写法不会报错：x 属性只是被定义但没执行；展开 get x() 时属性被执行，会抛出错误</text>
+  <text x="48" y="1640" font-size="16" fill="#475569">图 2 读图提示：super 指向当前对象的原型对象，只能用在对象的方法之中；方法调用时 this 仍指向当前对象；</text>
+  <text x="48" y="1666" font-size="16" fill="#475569">扩展运算符的解构赋值取自身可枚举属性，必须是最后一个参数，是浅拷贝，不复制继承属性；</text>
+  <text x="48" y="1692" font-size="16" fill="#475569">对象的扩展运算符等同于 Object.assign()，可以合并对象与覆盖属性，空对象无效果，字符串会转成类似数组的对象。</text>
+</svg>

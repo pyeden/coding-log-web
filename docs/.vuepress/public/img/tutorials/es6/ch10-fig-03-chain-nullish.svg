@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1534" width="1120" height="1534" role="img" aria-label="对象的扩展（三）：链判断运算符 ?. 与 Null 判断运算符 ??；示例与输出取自原文。">
+  <title>对象的扩展（三）：链判断运算符 ?. 与 Null 判断运算符 ??</title>
+  <desc>对应原文「链判断运算符」「Null 判断运算符」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1534" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">对象的扩展（三）：链判断运算符 ?. 与 Null 判断运算符 ??</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「链判断运算符」「Null 判断运算符」；示例与输出取自原文</text>
+  <rect x="48" y="116" width="1024" height="424" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、链判断运算符 ?. 的用法</text>
+  <text x="72" y="180" font-size="16" fill="#475569">ES2020 引入链判断运算符 ?.（optional chaining operator），简化层层判断</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">const firstName = (message &amp;&amp; message.body</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">  &amp;&amp; message.body.user &amp;&amp; message.body.user.firstName) || 'default';</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">const firstName = message?.body?.user?.firstName || 'default';</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">const fooValue = myForm.querySelector('input[name=foo]')?.value</text>
+  <text x="72" y="310" font-size="16" fill="#475569">左侧对象是 null 或 undefined 时不再往下运算，返回 undefined；有三种用法</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">obj?.prop // 对象属性</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#0F172A">obj?.[expr] // 同上</text>
+  <text class="mono" x="72" y="388" font-size="16" fill="#0F172A">func?.(...args) // 函数或对象方法的调用</text>
+  <text class="mono" x="72" y="414" font-size="16" fill="#0F172A">iterator.return?.() // 如果有定义就调用，否则返回 undefined</text>
+  <text class="mono" x="72" y="440" font-size="16" fill="#0F172A">if (myForm.checkValidity?.() === false) { return; }</text>
+  <text x="72" y="466" font-size="16" fill="#475569">常见等价形式：a?.b 等同于 a == null ? undefined : a.b；a?.[x] 等同于 a == null ? undefined : a[x]</text>
+  <text class="mono" x="72" y="492" font-size="16" fill="#0F172A">a?.b() 等同于 a == null ? undefined : a.b()；a?.() 等同于 a == null ? undefined : a()</text>
+  <text x="72" y="518" font-size="16" fill="#475569">注意：a?.b() 里 a.b 不是函数会报错；a?.() 里 a 不是 null/undefined 也不是函数会报错</text>
+  <rect x="48" y="564" width="1024" height="320" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="600" font-size="22" fill="#047857" font-weight="700">二、?. 的注意点</text>
+  <text x="72" y="628" font-size="16" fill="#475569">（1）短路机制：链判断运算符一旦为真，右侧的表达式就不再求值</text>
+  <text class="mono" x="72" y="654" font-size="16" fill="#0F172A">a?.[++x] // 等同于 a == null ? undefined : a[++x]；a 是 null/undefined 时 x 不递增</text>
+  <text x="72" y="680" font-size="16" fill="#475569">（2）delete 运算符：a 是 null 或 undefined 时直接返回 undefined，不会 delete 运算</text>
+  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">delete a?.b // 等同于 a == null ? undefined : delete a.b</text>
+  <text x="72" y="732" font-size="16" fill="#475569">（3）括号的影响：?. 对圆括号外部没有影响，只对圆括号内部有影响</text>
+  <text class="mono" x="72" y="758" font-size="16" fill="#0F172A">(a?.b).c // 等价于 (a == null ? undefined : a.b).c；.c 总是会执行</text>
+  <text x="72" y="784" font-size="16" fill="#475569">（4）报错场合：new a?.()；new a?.b()；右侧有模板字符串；左侧是 super；用于赋值运算符左侧</text>
+  <text class="mono" x="72" y="810" font-size="16" fill="#0F172A">a?.b = c // 禁止；super?.() 与 super?.foo 也禁止</text>
+  <text x="72" y="836" font-size="16" fill="#475569">（5）右侧不得为十进制数值：foo?.3:0 会被解析成 foo ? .3 : 0</text>
+  <text class="mono" x="72" y="862" font-size="16" fill="#0F172A">// ?. 后紧跟十进制数字时按三元运算符处理，小数点归属于后面的十进制数字</text>
+  <rect x="48" y="908" width="1024" height="502" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="944" font-size="22" fill="#C2410C" font-weight="700">三、Null 判断运算符 ??</text>
+  <text x="72" y="972" font-size="16" fill="#475569">ES2020 引入 Null 判断运算符 ??；行为类似 ||，但只有左侧为 null 或 undefined 时返回右侧的值</text>
+  <text class="mono" x="72" y="998" font-size="16" fill="#0F172A">const headerText = response.settings.headerText || 'Hello, world!';</text>
+  <text class="mono" x="72" y="1024" font-size="16" fill="#0F172A">const animationDuration = response.settings.animationDuration || 300;</text>
+  <text class="mono" x="72" y="1050" font-size="16" fill="#0F172A">const showSplashScreen = response.settings.showSplashScreen || true;</text>
+  <text x="72" y="1076" font-size="16" fill="#475569">上面写法是错的：属性值为空字符串、false 或 0 时，|| 的默认值也会生效</text>
+  <text class="mono" x="72" y="1102" font-size="16" fill="#0F172A">const headerText = response.settings.headerText ?? 'Hello, world!';</text>
+  <text class="mono" x="72" y="1128" font-size="16" fill="#0F172A">const animationDuration = response.settings.animationDuration ?? 300;</text>
+  <text class="mono" x="72" y="1154" font-size="16" fill="#0F172A">const showSplashScreen = response.settings.showSplashScreen ?? true;</text>
+  <text x="72" y="1180" font-size="16" fill="#475569">?? 常与 ?. 配合，为 null 或 undefined 的值设置默认值</text>
+  <text class="mono" x="72" y="1206" font-size="16" fill="#0F172A">const animationDuration = response.settings?.animationDuration ?? 300;</text>
+  <text class="mono" x="72" y="1232" font-size="16" fill="#0F172A">function Component(props) { const enable = props.enabled ?? true; }</text>
+  <text x="72" y="1258" font-size="16" fill="#475569">用来判断函数参数是否赋值；也等同于解构写法 const { enabled: enable = true, } = props;</text>
+  <text x="72" y="1284" font-size="16" fill="#475569">优先级问题：多个逻辑运算符一起使用必须用括号表明优先级，否则报错</text>
+  <text class="mono" x="72" y="1310" font-size="16" fill="#0F172A">lhs &amp;&amp; middle ?? rhs; // 报错；lhs ?? middle &amp;&amp; rhs; // 报错</text>
+  <text class="mono" x="72" y="1336" font-size="16" fill="#0F172A">lhs || middle ?? rhs; // 报错；lhs ?? middle || rhs; // 报错</text>
+  <text class="mono" x="72" y="1362" font-size="16" fill="#0F172A">(lhs &amp;&amp; middle) ?? rhs; lhs &amp;&amp; (middle ?? rhs); // 正确</text>
+  <text class="mono" x="72" y="1388" font-size="16" fill="#0F172A">(lhs ?? middle) || rhs; lhs ?? (middle || rhs); // 正确</text>
+  <text x="48" y="1458" font-size="16" fill="#475569">图 3 读图提示：?. 在左侧为 null 或 undefined 时短路返回 undefined；注意 delete、括号与禁止写法；</text>
+  <text x="48" y="1484" font-size="16" fill="#475569">?? 只在左侧为 null 或 undefined 时返回右侧值，空字符串、false 与 0 不会触发默认值；</text>
+  <text x="48" y="1510" font-size="16" fill="#475569">?? 与 &amp;&amp;、|| 混用必须用括号表明优先级；?. 后紧跟十进制数字按三元运算符处理。</text>
+</svg>

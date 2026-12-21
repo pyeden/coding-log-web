@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1826" width="1120" height="1826" role="img" aria-label="对象的扩展（一）：属性的简洁表示法、属性名表达式、方法的 name 属性、属性的可枚举性和遍历；示例与输出取自原文。">
+  <title>对象的扩展（一）：简洁表示法、属性名表达式、name 属性与属性遍历</title>
+  <desc>对应原文「属性的简洁表示法」「属性名表达式」「方法的 name 属性」「属性的可枚举性和遍历」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1826" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">对象的扩展（一）：简洁表示法、属性名表达式、name 属性与属性遍历</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「属性的简洁表示法」「属性名表达式」「方法的 name 属性」「属性的可枚举性和遍历」；示例与输出取自原文</text>
+  <rect x="48" y="116" width="1024" height="424" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、属性的简洁表示法</text>
+  <text x="72" y="180" font-size="16" fill="#475569">简洁表示法：ES6 允许在大括号里面，直接写入变量和函数，作为对象的属性和方法</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">const foo = 'bar'; const baz = {foo}; baz // {foo: "bar"}</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">// 等同于 const baz = {foo: foo};</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">function f(x, y) { return {x, y}; }  // f(1, 2) // Object {x: 1, y: 2}</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">function getPoint() { const x = 1; const y = 10; return {x, y}; }</text>
+  <text class="mono" x="72" y="310" font-size="16" fill="#0F172A">getPoint() // {x:1, y:10}</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">const o = { method() { return "Hello!"; } };</text>
+  <text x="72" y="362" font-size="16" fill="#475569">方法也可以简写：等同于 method: function() { return "Hello!"; }；用于函数返回值与 CommonJS 模块输出</text>
+  <text class="mono" x="72" y="388" font-size="16" fill="#0F172A">module.exports = { getItem, setItem, clear };</text>
+  <text x="72" y="414" font-size="16" fill="#475569">取值器 getter 和赋值器 setter 也采用这种写法；console.log({user, foo}) 会打印对象名</text>
+  <text class="mono" x="72" y="440" font-size="16" fill="#0F172A">const cart = { _wheels: 4, get wheels () { ... }, set wheels (value) { ... } }</text>
+  <text class="mono" x="72" y="466" font-size="16" fill="#0F172A">console.log({user, foo}) // {user: {name: "test"}, foo: {bar: "baz"}}</text>
+  <text x="72" y="492" font-size="16" fill="#475569">注意：简写的对象方法不能用作构造函数，会报错</text>
+  <text class="mono" x="72" y="518" font-size="16" fill="#0F172A">new obj.f() // 报错</text>
+  <rect x="48" y="564" width="1024" height="372" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="600" font-size="22" fill="#047857" font-weight="700">二、属性名表达式</text>
+  <text x="72" y="628" font-size="16" fill="#475569">ES6 允许字面量定义对象时，用表达式作为对象的属性名，即把表达式放在方括号内</text>
+  <text class="mono" x="72" y="654" font-size="16" fill="#0F172A">obj.foo = true; obj['a' + 'bc'] = 123;</text>
+  <text class="mono" x="72" y="680" font-size="16" fill="#0F172A">let propKey = 'foo'; let obj = { [propKey]: true, ['a' + 'bc']: 123 };</text>
+  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">let lastWord = 'last word'; const a = { 'first word': 'hello', [lastWord]: 'world' };</text>
+  <text class="mono" x="72" y="732" font-size="16" fill="#0F172A">a['first word'] // "hello"; a[lastWord] // "world"; a['last word'] // "world"</text>
+  <text x="72" y="758" font-size="16" fill="#475569">表达式还可以用于定义方法名</text>
+  <text class="mono" x="72" y="784" font-size="16" fill="#0F172A">let obj = { ['h' + 'ello']() { return 'hi'; } }; obj.hello() // hi</text>
+  <text x="72" y="810" font-size="16" fill="#475569">属性名表达式与简洁表示法不能同时使用，会报错</text>
+  <text class="mono" x="72" y="836" font-size="16" fill="#0F172A">const baz = { [foo] }; // 报错;  const baz = { [foo]: 'abc'}; // 正确</text>
+  <text x="72" y="862" font-size="16" fill="#475569">属性名表达式如果是一个对象，默认情况下会自动将对象转为字符串 [object Object]</text>
+  <text class="mono" x="72" y="888" font-size="16" fill="#0F172A">const myObject = { [keyA]: 'valueA', [keyB]: 'valueB' };</text>
+  <text class="mono" x="72" y="914" font-size="16" fill="#0F172A">myObject // Object {[object Object]: "valueB"}  // [keyB] 覆盖 [keyA]</text>
+  <rect x="48" y="960" width="1024" height="294" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="996" font-size="22" fill="#C2410C" font-weight="700">三、方法的 name 属性</text>
+  <text x="72" y="1024" font-size="16" fill="#475569">函数的 name 属性返回函数名；对象方法也是函数，因此也有 name 属性</text>
+  <text class="mono" x="72" y="1050" font-size="16" fill="#0F172A">const person = { sayName() { console.log('hello!'); } };</text>
+  <text class="mono" x="72" y="1076" font-size="16" fill="#0F172A">person.sayName.name // "sayName"</text>
+  <text x="72" y="1102" font-size="16" fill="#475569">取值函数 getter 和存值函数 setter 的 name 在描述对象的 get 和 set 属性上</text>
+  <text class="mono" x="72" y="1128" font-size="16" fill="#0F172A">obj.foo.name // TypeError: Cannot read property 'name' of undefined</text>
+  <text class="mono" x="72" y="1154" font-size="16" fill="#0F172A">descriptor.get.name // "get foo"; descriptor.set.name // "set foo"</text>
+  <text class="mono" x="72" y="1180" font-size="16" fill="#0F172A">(new Function()).name // "anonymous"; doSomething.bind().name // "bound doSomething"</text>
+  <text x="72" y="1206" font-size="16" fill="#475569">方法名是 Symbol 值时，name 返回该 Symbol 值的描述</text>
+  <text class="mono" x="72" y="1232" font-size="16" fill="#0F172A">obj[key1].name // "[description]"; obj[key2].name // ""</text>
+  <rect x="48" y="1278" width="1024" height="424" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1314" font-size="22" fill="#1D4ED8" font-weight="700">四、属性的可枚举性和遍历</text>
+  <text x="72" y="1342" font-size="16" fill="#475569">描述对象 Descriptor 的 enumerable 属性称为可枚举性；enumerable 为 false 时某些操作会忽略该属性</text>
+  <text class="mono" x="72" y="1368" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(obj, 'foo')</text>
+  <text class="mono" x="72" y="1394" font-size="16" fill="#0F172A">// { value: 123, writable: true, enumerable: true, configurable: true }</text>
+  <text x="72" y="1420" font-size="16" fill="#475569">四个操作会忽略 enumerable 为 false 的属性：for...in（自身和继承的可枚举属性）</text>
+  <text x="72" y="1446" font-size="16" fill="#475569">Object.keys()、JSON.stringify()、Object.assign()（只处理自身可枚举属性；Object.assign() 为 ES6 新增）</text>
+  <text class="mono" x="72" y="1472" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(Object.prototype, 'toString').enumerable // false</text>
+  <text class="mono" x="72" y="1498" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor([], 'length').enumerable // false</text>
+  <text x="72" y="1524" font-size="16" fill="#475569">ES6 规定，所有 Class 的原型的方法都是不可枚举的</text>
+  <text class="mono" x="72" y="1550" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(class {foo() {}}.prototype, 'foo').enumerable // false</text>
+  <text x="72" y="1576" font-size="16" fill="#475569">5 种遍历方法：for...in；Object.keys(obj)；Object.getOwnPropertyNames(obj)</text>
+  <text x="72" y="1602" font-size="16" fill="#475569">Object.getOwnPropertySymbols(obj)；Reflect.ownKeys(obj)</text>
+  <text x="72" y="1628" font-size="16" fill="#475569">遍历次序：数值键按数值升序 → 字符串键按加入时间升序 → Symbol 键按加入时间升序</text>
+  <text class="mono" x="72" y="1654" font-size="16" fill="#0F172A">Reflect.ownKeys({ [Symbol()]:0, b:0, 10:0, 2:0, a:0 })</text>
+  <text class="mono" x="72" y="1680" font-size="16" fill="#0F172A">// ['2', '10', 'b', 'a', Symbol()]</text>
+  <text x="48" y="1750" font-size="16" fill="#475569">图 1 读图提示：简洁表示法把变量和函数直接写进大括号；属性名表达式放在方括号内，与简洁表示法不能同时使用；</text>
+  <text x="48" y="1776" font-size="16" fill="#475569">对象键会转成字符串 [object Object] 而互相覆盖；方法的 name 返回方法名，getter/setter 在描述对象的 get / set 上；</text>
+  <text x="48" y="1802" font-size="16" fill="#475569">可枚举性由 enumerable 控制，四个操作会忽略 false 属性；5 种遍历方法都遵守「数值键 → 字符串键 → Symbol 键」的次序。</text>
+</svg>
