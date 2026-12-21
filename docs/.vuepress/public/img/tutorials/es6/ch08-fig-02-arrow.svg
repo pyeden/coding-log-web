@@ -6,73 +6,74 @@
   <rect width="1120" height="2252" fill="#FFFFFF"/>
   <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">函数的扩展（二）：箭头函数与函数接口细节</text>
   <text x="48" y="92" font-size="16" fill="#475569">对应原文「箭头函数」「Function.prototype.toString()」「catch 命令的参数省略」；示例与输出取自原文</text>
-  <rect x="48" y="128" width="1024" height="482" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="72" y="164" font-size="22" fill="#1D4ED8" font-weight="700">一、箭头函数的基本用法</text>
-  <text class="mono" x="72" y="200" font-size="16" fill="#0F172A">var f = v =&gt; v; // 等同于 var f = function (v) { return v; };</text>
-  <text class="mono" x="72" y="228" font-size="16" fill="#0F172A">var f = () =&gt; 5; // 等同于 var f = function () { return 5 };</text>
-  <text class="mono" x="72" y="256" font-size="16" fill="#0F172A">var sum = (num1, num2) =&gt; num1 + num2;</text>
-  <text class="" x="72" y="284" font-size="16" fill="#475569">如果箭头函数的代码块部分多于一条语句，就要使用大括号将它们括起来，并且使用 return 语句返回。</text>
-  <text class="mono" x="72" y="312" font-size="16" fill="#0F172A">var sum = (num1, num2) =&gt; { return num1 + num2; }</text>
-  <text class="" x="72" y="340" font-size="16" fill="#475569">由于大括号被解释为代码块，所以如果箭头函数直接返回一个对象，必须在对象外面加上括号，否则会报错。</text>
-  <text class="mono" x="72" y="368" font-size="16" fill="#0F172A">let getTempItem = id =&gt; { id: id, name: &quot;Temp&quot; }; // 报错</text>
-  <text class="mono" x="72" y="396" font-size="16" fill="#0F172A">let getTempItem = id =&gt; ({ id: id, name: &quot;Temp&quot; }); // 不报错</text>
-  <text class="mono" x="72" y="424" font-size="16" fill="#0F172A">let foo = () =&gt; { a: 1 };；foo() // undefined（a: 被解释为语句的标签，实际执行 1;）</text>
-  <text class="mono" x="72" y="452" font-size="16" fill="#0F172A">let fn = () =&gt; void doesNotReturn(); // 只有一行语句且不需要返回值</text>
-  <text class="mono" x="72" y="480" font-size="16" fill="#0F172A">const full = ({ first, last }) =&gt; first + &#x27; &#x27; + last;</text>
-  <text class="mono" x="72" y="508" font-size="16" fill="#0F172A">const isEven = n =&gt; n % 2 === 0;；const square = n =&gt; n * n;</text>
-  <text class="mono" x="72" y="536" font-size="16" fill="#0F172A">[1,2,3].map(x =&gt; x * x);；values.sort((a, b) =&gt; a - b);</text>
-  <text class="mono" x="72" y="564" font-size="16" fill="#0F172A">const numbers = (...nums) =&gt; nums;；numbers(1, 2, 3, 4, 5) // [1,2,3,4,5]</text>
-  <text class="mono" x="72" y="592" font-size="16" fill="#0F172A">const headAndTail = (head, ...tail) =&gt; [head, tail];；headAndTail(1, 2, 3, 4, 5) // [1,[2,3,4,5]]</text>
-  <rect x="48" y="634" width="1024" height="538" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="72" y="670" font-size="22" fill="#047857" font-weight="700">二、四个使用注意点</text>
-  <text class="" x="72" y="706" font-size="16" fill="#475569">（1）函数体内的 this 对象，就是定义时所在的对象，而不是使用时所在的对象。</text>
-  <text class="" x="72" y="734" font-size="16" fill="#475569">（2）不可以当作构造函数，也就是说，不可以使用 new 命令，否则会抛出一个错误。</text>
-  <text class="" x="72" y="762" font-size="16" fill="#475569">（3）不可以使用 arguments 对象，该对象在函数体内不存在；如果要用，可以用 rest 参数代替。</text>
-  <text class="" x="72" y="790" font-size="16" fill="#475569">（4）不可以使用 yield 命令，因此箭头函数不能用作 Generator 函数。</text>
-  <text class="mono" x="72" y="818" font-size="16" fill="#0F172A">function foo() { setTimeout(() =&gt; { console.log(&#x27;id:&#x27;, this.id); }, 100); }；var id = 21；foo.call({ id: 42 }); //</text>
-  <text class="mono" x="72" y="846" font-size="16" fill="#0F172A">id: 42</text>
-  <text class="mono" x="72" y="874" font-size="16" fill="#0F172A">function Timer() { this.s1 = 0; this.s2 = 0; setInterval(() =&gt; this.s1++, 1000); setInterval(function () {</text>
-  <text class="mono" x="72" y="902" font-size="16" fill="#0F172A">this.s2++; }, 1000); }</text>
-  <text class="mono" x="72" y="930" font-size="16" fill="#0F172A">var timer = new Timer(); // 3100 毫秒之后：s1: 3；s2: 0</text>
-  <text class="" x="72" y="958" font-size="16" fill="#475569">箭头函数内部根本没有自己的 this，导致内部的 this 就是外层代码块的 this；转成 ES5 时用 var _this = this 保存外层 this。</text>
-  <text class="mono" x="72" y="986" font-size="16" fill="#0F172A">function foo() { setTimeout(() =&gt; { console.log(&#x27;args:&#x27;, arguments); }, 100); }；foo(2, 4, 6, 8) // args: [2, 4,</text>
-  <text class="mono" x="72" y="1014" font-size="16" fill="#0F172A">6, 8]</text>
-  <text class="" x="72" y="1042" font-size="16" fill="#475569">除了 this，arguments、super、new.target 这三个变量在箭头函数之中也是不存在的，指向外层函数的对应变量。</text>
-  <text class="mono" x="72" y="1070" font-size="16" fill="#0F172A">(function() { return [ (() =&gt; this.x).bind({ x: &#x27;inner&#x27; })() ]; }).call({ x: &#x27;outer&#x27; }); // [&#x27;outer&#x27;]</text>
-  <text class="mono" x="72" y="1098" font-size="16" fill="#0F172A">var f = foo.call({id: 1});；f.call({id: 2})()(); // id: 1；f().call({id: 3})(); // id: 1；f()().call({id: 4}); // id: 1</text>
-  <text class="" x="72" y="1126" font-size="16" fill="#475569">嵌套三层箭头函数中只有一个 this，就是函数 foo 的 this；由于箭头函数没有自己的 this，所以不能用 call()、apply()、bind()</text>
-  <text class="" x="72" y="1154" font-size="16" fill="#475569">改变 this 的指向。</text>
-  <rect x="48" y="1196" width="1024" height="258" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="72" y="1232" font-size="22" fill="#C2410C" font-weight="700">三、不适用场合</text>
-  <text class="" x="72" y="1268" font-size="16" fill="#475569">第一个场合是定义对象的方法，且该方法内部包括 this：const cat = { lives: 9, jumps: () =&gt; { this.lives--; } } 是错误的。</text>
-  <text class="" x="72" y="1296" font-size="16" fill="#475569">原因是对象不构成单独的作用域，导致 jumps 箭头函数定义时的作用域就是全局作用域，this 指向全局对象。</text>
-  <text class="" x="72" y="1324" font-size="16" fill="#475569">第二个场合是需要动态 this 的时候，也不应使用箭头函数。</text>
-  <text class="mono" x="72" y="1352" font-size="16" fill="#0F172A">var button = document.getElementById(&#x27;press&#x27;); button.addEventListener(&#x27;click&#x27;, () =&gt; {</text>
-  <text class="mono" x="72" y="1380" font-size="16" fill="#0F172A">this.classList.toggle(&#x27;on&#x27;); });</text>
-  <text class="" x="72" y="1408" font-size="16" fill="#475569">点击按钮会报错，因为监听函数是箭头函数，里面的 this 就是全局对象；改成普通函数，this 就会动态指向被点击的按钮对象。</text>
-  <text class="" x="72" y="1436" font-size="16" fill="#475569">如果函数体很复杂、有许多行，或者函数内部有大量读写操作，不单纯是为了计算值，这时也不应该使用箭头函数，而应使用普通函数。</text>
-  <rect x="48" y="1478" width="1024" height="286" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="72" y="1514" font-size="22" fill="#1D4ED8" font-weight="700">四、嵌套的箭头函数</text>
-  <text class="mono" x="72" y="1550" font-size="16" fill="#0F172A">let insert = (value) =&gt; ({into: (array) =&gt; ({after: (afterValue) =&gt; {</text>
-  <text class="mono" x="72" y="1578" font-size="16" fill="#0F172A">array.splice(array.indexOf(afterValue) + 1, 0, value); return array; }})});</text>
-  <text class="mono" x="72" y="1606" font-size="16" fill="#0F172A">insert(2).into([1, 3]).after(1); //[1, 2, 3]</text>
-  <text class="mono" x="72" y="1634" font-size="16" fill="#0F172A">const pipeline = (...funcs) =&gt; val =&gt; funcs.reduce((a, b) =&gt; b(a), val);</text>
-  <text class="mono" x="72" y="1662" font-size="16" fill="#0F172A">const plus1 = a =&gt; a + 1; const mult2 = a =&gt; a * 2; const addThenMult = pipeline(plus1,</text>
-  <text class="mono" x="72" y="1690" font-size="16" fill="#0F172A">mult2);；addThenMult(5) // 12</text>
-  <text class="mono" x="72" y="1718" font-size="16" fill="#0F172A">mult2(plus1(5)) // 12</text>
-  <text class="mono" x="72" y="1746" font-size="16" fill="#0F172A">var fix = f =&gt; (x =&gt; f(v =&gt; x(x)(v)))(x =&gt; f(v =&gt; x(x)(v))); // ES6 的写法（λ演算）</text>
-  <rect x="48" y="1788" width="1024" height="174" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="72" y="1824" font-size="22" fill="#047857" font-weight="700">后文：Function.prototype.toString()（ES2019）</text>
-  <text class="" x="72" y="1860" font-size="16" fill="#475569">ES2019 对函数实例的 toString() 方法做出了修改；修改后的 toString() 方法明确要求返回一模一样的原始代码。</text>
-  <text class="mono" x="72" y="1888" font-size="16" fill="#0F172A">function /* foo comment */ foo () {}</text>
-  <text class="mono" x="72" y="1916" font-size="16" fill="#0F172A">foo.toString() // &quot;function /* foo comment */ foo () {}&quot;</text>
-  <text class="" x="72" y="1944" font-size="16" fill="#475569">以前会省略注释和空格：foo.toString() // function foo() {}</text>
-  <rect x="48" y="1986" width="1024" height="174" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="72" y="2022" font-size="22" fill="#C2410C" font-weight="700">后文：catch 命令的参数省略（ES2019）</text>
-  <text class="" x="72" y="2058" font-size="16" fill="#475569">以前 try...catch 结构明确要求 catch 命令后面必须跟参数，接受 try 代码块抛出的错误对象：catch (err) { // 处理错误 }</text>
-  <text class="" x="72" y="2086" font-size="16" fill="#475569">很多时候 catch 代码块可能用不到这个参数，但是为了保证语法正确，还是必须写。</text>
-  <text class="" x="72" y="2114" font-size="16" fill="#475569">ES2019 做出了改变，允许 catch 语句省略参数。</text>
-  <text class="mono" x="72" y="2142" font-size="16" fill="#0F172A">try { // ... } catch { // ... }</text>
+  <rect x="48" y="128.0" width="1024" height="474.16" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164.0" font-size="22" fill="#1D4ED8" font-weight="700">一、箭头函数的基本用法</text>
+  <text class="mono" x="72" y="200.00" font-size="16" fill="#0F172A">var f = v =&gt; v; // 等同于 var f = function (v) { return v; };</text>
+  <text class="mono" x="72" y="227.44" font-size="16" fill="#0F172A">var f = () =&gt; 5; // 等同于 var f = function () { return 5 };</text>
+  <text class="mono" x="72" y="254.88" font-size="16" fill="#0F172A">var sum = (num1, num2) =&gt; num1 + num2;</text>
+  <text class="" x="72" y="282.32" font-size="16" fill="#475569">如果箭头函数的代码块部分多于一条语句，就要使用大括号将它们括起来，并且使用 return 语句返回。</text>
+  <text class="mono" x="72" y="309.76" font-size="16" fill="#0F172A">var sum = (num1, num2) =&gt; { return num1 + num2; }</text>
+  <text class="" x="72" y="337.20" font-size="16" fill="#475569">由于大括号被解释为代码块，所以如果箭头函数直接返回一个对象，必须在对象外面加上括号，否则会报错。</text>
+  <text class="mono" x="72" y="364.64" font-size="16" fill="#0F172A">let getTempItem = id =&gt; { id: id, name: &quot;Temp&quot; }; // 报错</text>
+  <text class="mono" x="72" y="392.08" font-size="16" fill="#0F172A">let getTempItem = id =&gt; ({ id: id, name: &quot;Temp&quot; }); // 不报错</text>
+  <text class="mono" x="72" y="419.52" font-size="16" fill="#0F172A">let foo = () =&gt; { a: 1 };；foo() // undefined（a: 被解释为语句的标签，实际执行 1;）</text>
+  <text class="mono" x="72" y="446.96" font-size="16" fill="#0F172A">let fn = () =&gt; void doesNotReturn(); // 只有一行语句且不需要返回值</text>
+  <text class="mono" x="72" y="474.40" font-size="16" fill="#0F172A">const full = ({ first, last }) =&gt; first + &#x27; &#x27; + last;</text>
+  <text class="mono" x="72" y="501.84" font-size="16" fill="#0F172A">const isEven = n =&gt; n % 2 === 0;；const square = n =&gt; n * n;</text>
+  <text class="mono" x="72" y="529.28" font-size="16" fill="#0F172A">[1,2,3].map(x =&gt; x * x);；values.sort((a, b) =&gt; a - b);</text>
+  <text class="mono" x="72" y="556.72" font-size="16" fill="#0F172A">const numbers = (...nums) =&gt; nums;；numbers(1, 2, 3, 4, 5) // [1,2,3,4,5]</text>
+  <text class="mono" x="72" y="584.16" font-size="16" fill="#0F172A">const headAndTail = (head, ...tail) =&gt; [head, tail];；headAndTail(1, 2, 3, 4, 5) // [1,[2,3,4,5]]</text>
+  <rect x="48" y="626.2" width="1024" height="556.48" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="662.2" font-size="22" fill="#047857" font-weight="700">二、四个使用注意点</text>
+  <text class="" x="72" y="698.16" font-size="16" fill="#475569">（1）函数体内的 this 对象，就是定义时所在的对象，而不是使用时所在的对象。</text>
+  <text class="" x="72" y="725.60" font-size="16" fill="#475569">（2）不可以当作构造函数，也就是说，不可以使用 new 命令，否则会抛出一个错误。</text>
+  <text class="" x="72" y="753.04" font-size="16" fill="#475569">（3）不可以使用 arguments 对象，该对象在函数体内不存在；如果要用，可以用 rest 参数代替。</text>
+  <text class="" x="72" y="780.48" font-size="16" fill="#475569">（4）不可以使用 yield 命令，因此箭头函数不能用作 Generator 函数。</text>
+  <text class="mono" x="72" y="807.92" font-size="16" fill="#0F172A">function foo() { setTimeout(() =&gt; { console.log(&#x27;id:&#x27;, this.id); }, 100); }；</text>
+  <text class="mono" x="72" y="835.36" font-size="16" fill="#0F172A">var id = 21；foo.call({ id: 42 }); // id: 42</text>
+  <text class="mono" x="72" y="862.80" font-size="16" fill="#0F172A">function Timer() { this.s1 = 0; this.s2 = 0; setInterval(() =&gt; this.s1++, 1000);</text>
+  <text class="mono" x="72" y="890.24" font-size="16" fill="#0F172A">setInterval(function () { this.s2++; }, 1000); }</text>
+  <text class="mono" x="72" y="917.68" font-size="16" fill="#0F172A">var timer = new Timer(); // 3100 毫秒之后：s1: 3；s2: 0</text>
+  <text class="" x="72" y="945.12" font-size="16" fill="#475569">箭头函数内部根本没有自己的 this，导致内部的 this 就是外层代码块的 this；转成 ES5 时用 var _this = this 保存外层 this。</text>
+  <text class="mono" x="72" y="972.56" font-size="16" fill="#0F172A">function foo() { setTimeout(() =&gt; { console.log(&#x27;args:&#x27;, arguments); }, 100); }；</text>
+  <text class="mono" x="72" y="1000.00" font-size="16" fill="#0F172A">foo(2, 4, 6, 8) // args: [2, 4, 6, 8]</text>
+  <text class="" x="72" y="1027.44" font-size="16" fill="#475569">除了 this，arguments、super、new.target 这三个变量在箭头函数之中也是不存在的，指向外层函数的对应变量。</text>
+  <text class="mono" x="72" y="1054.88" font-size="16" fill="#0F172A">(function() { return [ (() =&gt; this.x).bind({ x: &#x27;inner&#x27; })() ]; }).call({ x: &#x27;outer&#x27; }); // [&#x27;outer&#x27;]</text>
+  <text class="mono" x="72" y="1082.32" font-size="16" fill="#0F172A">var f = foo.call({id: 1});；f.call({id: 2})()(); // id: 1；</text>
+  <text class="mono" x="72" y="1109.76" font-size="16" fill="#0F172A">f().call({id: 3})(); // id: 1；f()().call({id: 4}); // id: 1</text>
+  <text class="" x="72" y="1137.20" font-size="16" fill="#475569">嵌套三层箭头函数中只有一个 this，就是函数 foo 的 this；由于箭头函数没有自己的 this，</text>
+  <text class="" x="72" y="1164.64" font-size="16" fill="#475569">所以不能用 call()、apply()、bind() 改变 this 的指向。</text>
+  <rect x="48" y="1206.6" width="1024" height="254.64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1242.6" font-size="22" fill="#C2410C" font-weight="700">三、不适用场合</text>
+  <text class="" x="72" y="1278.64" font-size="16" fill="#475569">第一个场合是定义对象的方法，且该方法内部包括 this：const cat = { lives: 9, jumps: () =&gt; { this.lives--; } } 是错误的。</text>
+  <text class="" x="72" y="1306.08" font-size="16" fill="#475569">原因是对象不构成单独的作用域，导致 jumps 箭头函数定义时的作用域就是全局作用域，this 指向全局对象。</text>
+  <text class="" x="72" y="1333.52" font-size="16" fill="#475569">第二个场合是需要动态 this 的时候，也不应使用箭头函数。</text>
+  <text class="mono" x="72" y="1360.96" font-size="16" fill="#0F172A">var button = document.getElementById(&#x27;press&#x27;); button.addEventListener(&#x27;click&#x27;, () =&gt; {</text>
+  <text class="mono" x="72" y="1388.40" font-size="16" fill="#0F172A">this.classList.toggle(&#x27;on&#x27;); });</text>
+  <text class="" x="72" y="1415.84" font-size="16" fill="#475569">点击按钮会报错，因为监听函数是箭头函数，里面的 this 就是全局对象；改成普通函数，this 就会动态指向被点击的按钮对象。</text>
+  <text class="" x="72" y="1443.28" font-size="16" fill="#475569">如果函数体很复杂、有许多行，或者函数内部有大量读写操作，不单纯是为了计算值，这时也不应该使用箭头函数，而应使用普通函数。</text>
+  <rect x="48" y="1485.3" width="1024" height="282.08" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1521.3" font-size="22" fill="#1D4ED8" font-weight="700">四、嵌套的箭头函数</text>
+  <text class="mono" x="72" y="1557.28" font-size="16" fill="#0F172A">let insert = (value) =&gt; ({into: (array) =&gt; ({after: (afterValue) =&gt; {</text>
+  <text class="mono" x="72" y="1584.72" font-size="16" fill="#0F172A">array.splice(array.indexOf(afterValue) + 1, 0, value); return array; }})});</text>
+  <text class="mono" x="72" y="1612.16" font-size="16" fill="#0F172A">insert(2).into([1, 3]).after(1); //[1, 2, 3]</text>
+  <text class="mono" x="72" y="1639.60" font-size="16" fill="#0F172A">const pipeline = (...funcs) =&gt; val =&gt; funcs.reduce((a, b) =&gt; b(a), val);</text>
+  <text class="mono" x="72" y="1667.04" font-size="16" fill="#0F172A">const plus1 = a =&gt; a + 1; const mult2 = a =&gt; a * 2; const addThenMult =</text>
+  <text class="mono" x="72" y="1694.48" font-size="16" fill="#0F172A">pipeline(plus1, mult2);；addThenMult(5) // 12</text>
+  <text class="mono" x="72" y="1721.92" font-size="16" fill="#0F172A">mult2(plus1(5)) // 12</text>
+  <text class="mono" x="72" y="1749.36" font-size="16" fill="#0F172A">var fix = f =&gt; (x =&gt; f(v =&gt; x(x)(v)))(x =&gt; f(v =&gt; x(x)(v))); // ES6 的写法（λ演算）</text>
+  <rect x="48" y="1791.4" width="1024" height="172.32" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1827.4" font-size="22" fill="#047857" font-weight="700">后文：Function.prototype.toString()（ES2019）</text>
+  <text class="" x="72" y="1863.36" font-size="16" fill="#475569">ES2019 对函数实例的 toString() 方法做出了修改；修改后的 toString() 方法明确要求返回一模一样的原始代码。</text>
+  <text class="mono" x="72" y="1890.80" font-size="16" fill="#0F172A">function /* foo comment */ foo () {}</text>
+  <text class="mono" x="72" y="1918.24" font-size="16" fill="#0F172A">foo.toString() // &quot;function /* foo comment */ foo () {}&quot;</text>
+  <text class="" x="72" y="1945.68" font-size="16" fill="#475569">以前会省略注释和空格：foo.toString() // function foo() {}</text>
+  <rect x="48" y="1987.7" width="1024" height="172.32" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="2023.7" font-size="22" fill="#C2410C" font-weight="700">后文：catch 命令的参数省略（ES2019）</text>
+  <text class="" x="72" y="2059.68" font-size="16" fill="#475569">以前 try...catch 结构明确要求 catch 命令后面必须跟参数，接受 try 代码块抛出的错误对象：catch (err) { // 处理错误 }</text>
+  <text class="" x="72" y="2087.12" font-size="16" fill="#475569">很多时候 catch 代码块可能用不到这个参数，但是为了保证语法正确，还是必须写。</text>
+  <text class="" x="72" y="2114.56" font-size="16" fill="#475569">ES2019 做出了改变，允许 catch 语句省略参数。</text>
+  <text class="mono" x="72" y="2142.00" font-size="16" fill="#0F172A">try { // ... } catch { // ... }</text>
   <text x="48" y="2190" font-size="16" fill="#475569">图 2 读图提示：箭头函数的 this 是定义时所在的对象；不能 new，没有 arguments、super、new.target，不能 yield；call/apply/bind</text>
   <text x="48" y="2216" font-size="16" fill="#475569">无法改变 this；对象方法与需要动态 this 的场合不适用；ES2019 的 toString() 返回原始代码，catch 可省略参数。</text>
 </svg>

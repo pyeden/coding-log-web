@@ -6,78 +6,81 @@
   <rect width="1120" height="2392" fill="#FFFFFF"/>
   <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">函数的扩展（三）：尾调用优化、尾递归与蹦床函数</text>
   <text x="48" y="92" font-size="16" fill="#475569">对应原文「尾调用优化」全部六个三级小节；示例与输出取自原文</text>
-  <rect x="48" y="128" width="1024" height="286" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="72" y="164" font-size="22" fill="#1D4ED8" font-weight="700">一、什么是尾调用？</text>
-  <text class="" x="72" y="200" font-size="16" fill="#475569">尾调用（Tail Call）是函数式编程的一个重要概念，指某个函数的最后一步是调用另一个函数。</text>
-  <text class="mono" x="72" y="228" font-size="16" fill="#0F172A">function f(x){ return g(x); }</text>
-  <text class="" x="72" y="256" font-size="16" fill="#475569">以下三种情况，都不属于尾调用：</text>
-  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">function f(x){ let y = g(x); return y; } // 情况一</text>
-  <text class="mono" x="72" y="312" font-size="16" fill="#0F172A">function f(x){ return g(x) + 1; } // 情况二</text>
-  <text class="mono" x="72" y="340" font-size="16" fill="#0F172A">function f(x){ g(x); } // 情况三，等同于 g(x); return undefined;</text>
-  <text class="" x="72" y="368" font-size="16" fill="#475569">尾调用不一定出现在函数尾部，只要是最后一步操作即可。</text>
-  <text class="mono" x="72" y="396" font-size="16" fill="#0F172A">function f(x) { if (x &gt; 0) { return m(x) } return n(x); } // m 和 n 都属于尾调用</text>
-  <rect x="48" y="438" width="1024" height="314" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="72" y="474" font-size="22" fill="#047857" font-weight="700">二、尾调用优化</text>
-  <text class="" x="72" y="510" font-size="16" fill="#475569">函数调用会在内存形成一个“调用记录”，又称“调用帧”（call frame），保存调用位置和内部变量等信息；所有调用帧就形成一个“调</text>
-  <text class="" x="72" y="538" font-size="16" fill="#475569">用栈”（call stack）。</text>
-  <text class="" x="72" y="566" font-size="16" fill="#475569">尾调用由于是函数的最后一步操作，不需要保留外层函数的调用帧，只要直接用内层函数的调用帧取代外层函数的调用帧。</text>
-  <text class="mono" x="72" y="594" font-size="16" fill="#0F172A">function f() { let m = 1; let n = 2; return g(m + n); }；// 等同于 function f() { return g(3); }；// 等同于 g(3);</text>
-  <text class="" x="72" y="622" font-size="16" fill="#475569">这就是“尾调用优化”（Tail call optimization），即只保留内层函数的调用帧；每次执行时调用帧只有一项，将大大节省内存。</text>
-  <text class="" x="72" y="650" font-size="16" fill="#475569">条件：只有不再用到外层函数的内部变量，内层函数的调用帧才会取代外层函数的调用帧，否则就无法进行“尾调用优化”。</text>
-  <text class="mono" x="72" y="678" font-size="16" fill="#0F172A">function addOne(a){ var one = 1; function inner(b){ return b + one; } return inner(a); } // 不会优化（inner</text>
-  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">用到了 one）</text>
-  <text class="" x="72" y="734" font-size="16" fill="#475569">注意，目前只有 Safari 浏览器支持尾调用优化，Chrome 和 Firefox 都不支持。</text>
-  <rect x="48" y="776" width="1024" height="426" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="72" y="812" font-size="22" fill="#1D4ED8" font-weight="700">三、尾递归</text>
-  <text class="" x="72" y="848" font-size="16" fill="#475569">函数调用自身，称为递归；如果尾调用自身，就称为尾递归。递归容易发生“栈溢出”错误（stack</text>
-  <text class="" x="72" y="876" font-size="16" fill="#475569">overflow）；尾递归只存在一个调用帧，永远不会发生“栈溢出”错误。</text>
-  <text class="mono" x="72" y="904" font-size="16" fill="#0F172A">function factorial(n) { if (n === 1) return 1; return n * factorial(n - 1); }；factorial(5) // 120（最多保存 n</text>
-  <text class="mono" x="72" y="932" font-size="16" fill="#0F172A">个调用记录，复杂度 O(n)）</text>
-  <text class="mono" x="72" y="960" font-size="16" fill="#0F172A">function factorial(n, total) { if (n === 1) return total; return factorial(n - 1, n * total); }；factorial(5, 1)</text>
-  <text class="mono" x="72" y="988" font-size="16" fill="#0F172A">// 120（复杂度 O(1)）</text>
-  <text class="mono" x="72" y="1016" font-size="16" fill="#0F172A">function Fibonacci (n) { if ( n &lt;= 1 ) {return 1}; return Fibonacci(n - 1) + Fibonacci(n - 2); }</text>
-  <text class="mono" x="72" y="1044" font-size="16" fill="#0F172A">Fibonacci(10) // 89；Fibonacci(100) // 超时；Fibonacci(500) // 超时</text>
-  <text class="mono" x="72" y="1072" font-size="16" fill="#0F172A">function Fibonacci2 (n , ac1 = 1 , ac2 = 1) { if( n &lt;= 1 ) {return ac2}; return Fibonacci2 (n - 1, ac2, ac1 +</text>
-  <text class="mono" x="72" y="1100" font-size="16" fill="#0F172A">ac2); }</text>
-  <text class="mono" x="72" y="1128" font-size="16" fill="#0F172A">Fibonacci2(100) // 573147844013817200000；Fibonacci2(1000) //</text>
-  <text class="mono" x="72" y="1156" font-size="16" fill="#0F172A">7.0330367711422765e+208；Fibonacci2(10000) // Infinity</text>
-  <text class="" x="72" y="1184" font-size="16" fill="#475569">ES6 第一次明确规定，所有 ECMAScript 的实现都必须部署“尾调用优化”；ES6 中只要使用尾递归，就不会发生栈溢出。</text>
-  <rect x="48" y="1226" width="1024" height="314" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="72" y="1262" font-size="22" fill="#C2410C" font-weight="700">四、递归函数的改写</text>
-  <text class="" x="72" y="1298" font-size="16" fill="#475569">尾递归的实现，往往需要改写递归函数，确保最后一步只调用自身；方法就是把所有用到的内部变量改写成函数的参数（如阶乘需要中间</text>
-  <text class="" x="72" y="1326" font-size="16" fill="#475569">变量 total）。</text>
-  <text class="mono" x="72" y="1354" font-size="16" fill="#0F172A">function tailFactorial(n, total) { if (n === 1) return total; return tailFactorial(n - 1, n * total); }</text>
-  <text class="mono" x="72" y="1382" font-size="16" fill="#0F172A">function factorial(n) { return tailFactorial(n, 1); }；factorial(5) // 120</text>
-  <text class="mono" x="72" y="1410" font-size="16" fill="#0F172A">function currying(fn, n) { return function (m) { return fn.call(this, m, n); }; }；const factorial =</text>
-  <text class="mono" x="72" y="1438" font-size="16" fill="#0F172A">currying(tailFactorial, 1);；factorial(5) // 120</text>
-  <text class="mono" x="72" y="1466" font-size="16" fill="#0F172A">function factorial(n, total = 1) { if (n === 1) return total; return factorial(n - 1, n * total);</text>
-  <text class="mono" x="72" y="1494" font-size="16" fill="#0F172A">}；factorial(5) // 120</text>
-  <text class="" x="72" y="1522" font-size="16" fill="#475569">柯里化（currying）：将多参数的函数转换成单参数的形式。递归本质上是一种循环操作；一旦使用递归，就最好使用尾递归。</text>
-  <rect x="48" y="1564" width="1024" height="230" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="72" y="1600" font-size="22" fill="#047857" font-weight="700">五、严格模式</text>
-  <text class="" x="72" y="1636" font-size="16" fill="#475569">ES6 的尾调用优化只在严格模式下开启，正常模式是无效的。</text>
-  <text class="" x="72" y="1664" font-size="16" fill="#475569">正常模式下函数内部有两个变量可以跟踪函数的调用栈：func.arguments 返回调用时函数的参数；func.caller</text>
-  <text class="" x="72" y="1692" font-size="16" fill="#475569">返回调用当前函数的那个函数。</text>
-  <text class="" x="72" y="1720" font-size="16" fill="#475569">尾调用优化发生时，函数的调用栈会改写，上面两个变量就会失真；严格模式禁用这两个变量，所以尾调用模式仅在严格模式下生效。</text>
-  <text class="mono" x="72" y="1748" font-size="16" fill="#0F172A">function restricted() { &#x27;use strict&#x27;; restricted.caller; // 报错；restricted.arguments; // 报错</text>
-  <text class="mono" x="72" y="1776" font-size="16" fill="#0F172A">}；restricted();</text>
-  <rect x="48" y="1818" width="1024" height="482" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="72" y="1854" font-size="22" fill="#C2410C" font-weight="700">六、尾递归优化的实现</text>
-  <text class="" x="72" y="1890" font-size="16" fill="#475569">原理非常简单：尾递归之所以需要优化，原因是调用栈太多造成溢出；只要减少调用栈就不会溢出，就是采用“循环”换掉“递归”。</text>
-  <text class="mono" x="72" y="1918" font-size="16" fill="#0F172A">function sum(x, y) { if (y &gt; 0) { return sum(x + 1, y - 1); } else { return x; } }</text>
-  <text class="mono" x="72" y="1946" font-size="16" fill="#0F172A">sum(1, 100000) // Uncaught RangeError: Maximum call stack size exceeded(…)</text>
-  <text class="" x="72" y="1974" font-size="16" fill="#475569">蹦床函数（trampoline）可以将递归执行转为循环执行：只要 f 执行后返回一个函数，就继续执行。</text>
-  <text class="mono" x="72" y="2002" font-size="16" fill="#0F172A">function trampoline(f) { while (f &amp;&amp; f instanceof Function) { f = f(); } return f; }</text>
-  <text class="mono" x="72" y="2030" font-size="16" fill="#0F172A">function sum(x, y) { if (y &gt; 0) { return sum.bind(null, x + 1, y - 1); } else { return x; } }；trampoline(sum(1,</text>
-  <text class="mono" x="72" y="2058" font-size="16" fill="#0F172A">100000)) // 100001</text>
-  <text class="" x="72" y="2086" font-size="16" fill="#475569">蹦床函数并不是真正的尾递归优化，下面的实现才是。</text>
-  <text class="mono" x="72" y="2114" font-size="16" fill="#0F172A">function tco(f) { var value; var active = false; var accumulated = []; return function accumulator() {</text>
-  <text class="mono" x="72" y="2142" font-size="16" fill="#0F172A">accumulated.push(arguments); if (!active) { active = true; while (accumulated.length) { value =</text>
-  <text class="mono" x="72" y="2170" font-size="16" fill="#0F172A">f.apply(this, accumulated.shift()); } active = false; return value; } }; }</text>
-  <text class="mono" x="72" y="2198" font-size="16" fill="#0F172A">var sum = tco(function(x, y) { if (y &gt; 0) { return sum(x + 1, y - 1) } else { return x } });；sum(1, 100000) //</text>
-  <text class="mono" x="72" y="2226" font-size="16" fill="#0F172A">100001</text>
-  <text class="" x="72" y="2254" font-size="16" fill="#475569">tco 的奥妙在于状态变量 active：进入尾递归优化过程就激活；每一轮递归 sum 返回的都是 undefined，而 accumulated 数组保证</text>
-  <text class="" x="72" y="2282" font-size="16" fill="#475569">while 循环总是执行，将“递归”改成“循环”，调用栈只有一层。</text>
+  <rect x="48" y="128.0" width="1024" height="275.68" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164.0" font-size="22" fill="#1D4ED8" font-weight="700">一、什么是尾调用？</text>
+  <text class="" x="72" y="200.00" font-size="16" fill="#475569">尾调用（Tail Call）是函数式编程的一个重要概念，指某个函数的最后一步是调用另一个函数。</text>
+  <text class="mono" x="72" y="226.53" font-size="16" fill="#0F172A">function f(x){ return g(x); }</text>
+  <text class="" x="72" y="253.05" font-size="16" fill="#475569">以下三种情况，都不属于尾调用：</text>
+  <text class="mono" x="72" y="279.58" font-size="16" fill="#0F172A">function f(x){ let y = g(x); return y; } // 情况一</text>
+  <text class="mono" x="72" y="306.11" font-size="16" fill="#0F172A">function f(x){ return g(x) + 1; } // 情况二</text>
+  <text class="mono" x="72" y="332.63" font-size="16" fill="#0F172A">function f(x){ g(x); } // 情况三，等同于 g(x); return undefined;</text>
+  <text class="" x="72" y="359.16" font-size="16" fill="#475569">尾调用不一定出现在函数尾部，只要是最后一步操作即可。</text>
+  <text class="mono" x="72" y="385.68" font-size="16" fill="#0F172A">function f(x) { if (x &gt; 0) { return m(x) } return n(x); } // m 和 n 都属于尾调用</text>
+  <rect x="48" y="427.7" width="1024" height="328.74" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="463.7" font-size="22" fill="#047857" font-weight="700">二、尾调用优化</text>
+  <text class="" x="72" y="499.68" font-size="16" fill="#475569">函数调用会在内存形成一个“调用记录”，又称“调用帧”（call frame），保存调用位置和内部变量等信息；</text>
+  <text class="" x="72" y="526.21" font-size="16" fill="#475569">所有调用帧就形成一个“调用栈”（call stack）。</text>
+  <text class="" x="72" y="552.74" font-size="16" fill="#475569">尾调用由于是函数的最后一步操作，不需要保留外层函数的调用帧，只要直接用内层函数的调用帧取代外层函数的调用帧。</text>
+  <text class="mono" x="72" y="579.26" font-size="16" fill="#0F172A">function f() { let m = 1; let n = 2; return g(m + n); }；</text>
+  <text class="mono" x="72" y="605.79" font-size="16" fill="#0F172A">// 等同于 function f() { return g(3); }；// 等同于 g(3);</text>
+  <text class="" x="72" y="632.32" font-size="16" fill="#475569">这就是“尾调用优化”（Tail call optimization），即只保留内层函数的调用帧；每次执行时调用帧只有一项，将大大节省内存。</text>
+  <text class="" x="72" y="658.84" font-size="16" fill="#475569">条件：只有不再用到外层函数的内部变量，内层函数的调用帧才会取代外层函数的调用帧，否则就无法进行“尾调用优化”。</text>
+  <text class="mono" x="72" y="685.37" font-size="16" fill="#0F172A">function addOne(a){ var one = 1; function inner(b){ return b + one; } return inner(a); }</text>
+  <text class="mono" x="72" y="711.89" font-size="16" fill="#0F172A">// 不会优化（inner 用到了 one）</text>
+  <text class="" x="72" y="738.42" font-size="16" fill="#475569">注意，目前只有 Safari 浏览器支持尾调用优化，Chrome 和 Firefox 都不支持。</text>
+  <rect x="48" y="780.4" width="1024" height="408.32" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="816.4" font-size="22" fill="#1D4ED8" font-weight="700">三、尾递归</text>
+  <text class="" x="72" y="852.42" font-size="16" fill="#475569">函数调用自身，称为递归；如果尾调用自身，就称为尾递归。递归容易发生“栈溢出”错误</text>
+  <text class="" x="72" y="878.95" font-size="16" fill="#475569">（stack overflow）；尾递归只存在一个调用帧，永远不会发生“栈溢出”错误。</text>
+  <text class="mono" x="72" y="905.47" font-size="16" fill="#0F172A">function factorial(n) { if (n === 1) return 1; return n * factorial(n - 1); }；</text>
+  <text class="mono" x="72" y="932.00" font-size="16" fill="#0F172A">factorial(5) // 120（最多保存 n 个调用记录，复杂度 O(n)）</text>
+  <text class="mono" x="72" y="958.53" font-size="16" fill="#0F172A">function factorial(n, total) { if (n === 1) return total; return factorial(n - 1, n * total); }；</text>
+  <text class="mono" x="72" y="985.05" font-size="16" fill="#0F172A">factorial(5, 1) // 120（复杂度 O(1)）</text>
+  <text class="mono" x="72" y="1011.58" font-size="16" fill="#0F172A">function Fibonacci (n) { if ( n &lt;= 1 ) {return 1}; return Fibonacci(n - 1) + Fibonacci(n - 2); }</text>
+  <text class="mono" x="72" y="1038.11" font-size="16" fill="#0F172A">Fibonacci(10) // 89；Fibonacci(100) // 超时；Fibonacci(500) // 超时</text>
+  <text class="mono" x="72" y="1064.63" font-size="16" fill="#0F172A">function Fibonacci2 (n , ac1 = 1 , ac2 = 1) { if( n &lt;= 1 ) {return ac2};</text>
+  <text class="mono" x="72" y="1091.16" font-size="16" fill="#0F172A">return Fibonacci2 (n - 1, ac2, ac1 + ac2); }</text>
+  <text class="mono" x="72" y="1117.68" font-size="16" fill="#0F172A">Fibonacci2(100) // 573147844013817200000；</text>
+  <text class="mono" x="72" y="1144.21" font-size="16" fill="#0F172A">Fibonacci2(1000) // 7.0330367711422765e+208；Fibonacci2(10000) // Infinity</text>
+  <text class="" x="72" y="1170.74" font-size="16" fill="#475569">ES6 第一次明确规定，所有 ECMAScript 的实现都必须部署“尾调用优化”；ES6 中只要使用尾递归，就不会发生栈溢出。</text>
+  <rect x="48" y="1212.7" width="1024" height="328.74" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1248.7" font-size="22" fill="#C2410C" font-weight="700">四、递归函数的改写</text>
+  <text class="" x="72" y="1284.74" font-size="16" fill="#475569">尾递归的实现，往往需要改写递归函数，确保最后一步只调用自身；方法就是把所有用到的内部变量改写成函数的参数</text>
+  <text class="" x="72" y="1311.26" font-size="16" fill="#475569">（如阶乘需要中间变量 total）。</text>
+  <text class="mono" x="72" y="1337.79" font-size="16" fill="#0F172A">function tailFactorial(n, total) { if (n === 1) return total;</text>
+  <text class="mono" x="72" y="1364.32" font-size="16" fill="#0F172A">return tailFactorial(n - 1, n * total); }</text>
+  <text class="mono" x="72" y="1390.84" font-size="16" fill="#0F172A">function factorial(n) { return tailFactorial(n, 1); }；factorial(5) // 120</text>
+  <text class="mono" x="72" y="1417.37" font-size="16" fill="#0F172A">function currying(fn, n) { return function (m) { return fn.call(this, m, n); }; }；</text>
+  <text class="mono" x="72" y="1443.89" font-size="16" fill="#0F172A">const factorial = currying(tailFactorial, 1);；factorial(5) // 120</text>
+  <text class="mono" x="72" y="1470.42" font-size="16" fill="#0F172A">function factorial(n, total = 1) { if (n === 1) return total;</text>
+  <text class="mono" x="72" y="1496.95" font-size="16" fill="#0F172A">return factorial(n - 1, n * total); }；factorial(5) // 120</text>
+  <text class="" x="72" y="1523.47" font-size="16" fill="#475569">柯里化（currying）：将多参数的函数转换成单参数的形式。递归本质上是一种循环操作；一旦使用递归，就最好使用尾递归。</text>
+  <rect x="48" y="1565.5" width="1024" height="222.63" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1601.5" font-size="22" fill="#047857" font-weight="700">五、严格模式</text>
+  <text class="" x="72" y="1637.47" font-size="16" fill="#475569">ES6 的尾调用优化只在严格模式下开启，正常模式是无效的。</text>
+  <text class="" x="72" y="1664.00" font-size="16" fill="#475569">正常模式下函数内部有两个变量可以跟踪函数的调用栈：func.arguments 返回调用时函数的参数；</text>
+  <text class="" x="72" y="1690.53" font-size="16" fill="#475569">func.caller 返回调用当前函数的那个函数。</text>
+  <text class="" x="72" y="1717.05" font-size="16" fill="#475569">尾调用优化发生时，函数的调用栈会改写，上面两个变量就会失真；严格模式禁用这两个变量，所以尾调用模式仅在严格模式下生效。</text>
+  <text class="mono" x="72" y="1743.58" font-size="16" fill="#0F172A">function restricted() { &#x27;use strict&#x27;; restricted.caller; // 报错；</text>
+  <text class="mono" x="72" y="1770.11" font-size="16" fill="#0F172A">restricted.arguments; // 报错 }；restricted();</text>
+  <rect x="48" y="1812.1" width="1024" height="487.89" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1848.1" font-size="22" fill="#C2410C" font-weight="700">六、尾递归优化的实现</text>
+  <text class="" x="72" y="1884.11" font-size="16" fill="#475569">原理非常简单：尾递归之所以需要优化，原因是调用栈太多造成溢出；只要减少调用栈就不会溢出，就是采用“循环”换掉“递归”。</text>
+  <text class="mono" x="72" y="1910.63" font-size="16" fill="#0F172A">function sum(x, y) { if (y &gt; 0) { return sum(x + 1, y - 1); } else { return x; } }</text>
+  <text class="mono" x="72" y="1937.16" font-size="16" fill="#0F172A">sum(1, 100000) // Uncaught RangeError: Maximum call stack size exceeded(…)</text>
+  <text class="" x="72" y="1963.68" font-size="16" fill="#475569">蹦床函数（trampoline）可以将递归执行转为循环执行：只要 f 执行后返回一个函数，就继续执行。</text>
+  <text class="mono" x="72" y="1990.21" font-size="16" fill="#0F172A">function trampoline(f) { while (f &amp;&amp; f instanceof Function) { f = f(); } return f; }</text>
+  <text class="mono" x="72" y="2016.74" font-size="16" fill="#0F172A">function sum(x, y) { if (y &gt; 0) { return sum.bind(null, x + 1, y - 1); } else { return x; } }；</text>
+  <text class="mono" x="72" y="2043.26" font-size="16" fill="#0F172A">trampoline(sum(1, 100000)) // 100001</text>
+  <text class="" x="72" y="2069.79" font-size="16" fill="#475569">蹦床函数并不是真正的尾递归优化，下面的实现才是。</text>
+  <text class="mono" x="72" y="2096.32" font-size="16" fill="#0F172A">function tco(f) { var value; var active = false; var accumulated = [];</text>
+  <text class="mono" x="72" y="2122.84" font-size="16" fill="#0F172A">return function accumulator() {</text>
+  <text class="mono" x="72" y="2149.37" font-size="16" fill="#0F172A">accumulated.push(arguments); if (!active) { active = true; while (accumulated.length) { value =</text>
+  <text class="mono" x="72" y="2175.89" font-size="16" fill="#0F172A">f.apply(this, accumulated.shift()); } active = false; return value; } }; }</text>
+  <text class="mono" x="72" y="2202.42" font-size="16" fill="#0F172A">var sum = tco(function(x, y) { if (y &gt; 0) { return sum(x + 1, y - 1) } else { return x } });；</text>
+  <text class="mono" x="72" y="2228.95" font-size="16" fill="#0F172A">sum(1, 100000) // 100001</text>
+  <text class="" x="72" y="2255.47" font-size="16" fill="#475569">tco 的奥妙在于状态变量 active：进入尾递归优化过程就激活；每一轮递归 sum 返回的都是 undefined，</text>
+  <text class="" x="72" y="2282.00" font-size="16" fill="#475569">而 accumulated 数组保证 while 循环总是执行，将“递归”改成“循环”，调用栈只有一层。</text>
   <text x="48" y="2330" font-size="16" fill="#475569">图 3 读图提示：尾调用是函数的最后一步调用另一个函数；尾调用优化只保留内层调用帧，且只有不再用到外层内部变量时才生效；尾调用优化</text>
   <text x="48" y="2356" font-size="16" fill="#475569">只在严格模式下开启，目前只有 Safari 支持；蹦床函数把递归转为循环，tco 才是真正的尾递归优化。</text>
 </svg>
