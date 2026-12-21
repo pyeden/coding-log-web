@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="980" viewBox="0 0 1120 980" role="img" aria-label="图 3 常见误解：装了高速领航辅助就是 L3 不对。L3 的核心不是功能名字，而是四个要点：有明确的 ODD；系统在 ODD 内持续执行全部 DDT；系统会发出接管请求，并有后援用户；退出和接管过程安全。功能宣传语不能替代驾驶自动化等级定义。2024 版仍然值得读：它建立了状态、ODD、DDT、MRM、DSSAD 这些共同语言；2026 版是在这套语言上增加强制性要求、企业保障能力和安全档案；读 2024 版能看懂后来为什么加这些要求。小结：官方名是自动驾驶系统通用技术要求，2024 版是推荐性 GB/T，2026 版才是强制性 GB 并针对 L3/L4" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 “装了高速领航辅助就是 L3”是常见误解</title>
+<desc>常见误解：“装了高速领航辅助，就是 L3。”原文回答：不对。L3 的核心不是功能名字，而是四个要点：有明确的 ODD；系统在 ODD 内持续执行全部 DDT；系统会发出接管请求，并有后援用户；退出和接管过程安全。功能宣传语不能替代驾驶自动化等级定义。2024 版仍然值得读：它建立了状态、ODD、DDT、MRM、DSSAD 这些共同语言；2026 版是在这套语言上增加强制性要求、企业保障能力和安全档案；读 2024 版能看懂“后来为什么加这些要求”。小结：官方名是“自动驾驶系统通用技术要求”，2024 版是推荐性 GB/T，2026 版才是强制性 GB 并针对 L3/L4。</desc>
+<rect width="1120" height="980" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 “装了高速领航辅助就是 L3”是常见误解</text>
+<text x="40" y="88" font-size="16" fill="#475569">L3 的核心不是功能名字；先看 ODD、DDT、接管请求与后援用户、退出和接管安全。</text>
+<rect x="40" y="120" width="1040" height="110" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="162" font-size="22" fill="#EA580C" font-weight="700">误解：“装了高速领航辅助，就是 L3。”</text>
+<text x="60" y="198" font-size="16" fill="#C2410C">原文回答：不对。功能宣传语不能替代驾驶自动化等级定义。</text>
+<text x="40" y="276" font-size="22" fill="#2563EB" font-weight="700">L3 的四个要点（原文）</text>
+<rect x="40" y="296" width="500" height="150" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="340" font-size="20" fill="#059669" font-weight="700">① 有明确的 ODD</text>
+<text x="60" y="378" font-size="16" fill="#475569">L3 四要点之一。</text>
+<text x="60" y="406" font-size="16" fill="#475569">判断 L3 看这四个要点，不看功能名字。</text>
+<rect x="580" y="296" width="500" height="150" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="600" y="340" font-size="20" fill="#059669" font-weight="700">② 系统在 ODD 内持续执行全部 DDT</text>
+<text x="600" y="378" font-size="16" fill="#475569">L3 四要点之二。</text>
+<text x="600" y="406" font-size="16" fill="#475569">系统在 ODD 内持续执行全部 DDT。</text>
+<rect x="40" y="466" width="500" height="150" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="510" font-size="20" fill="#059669" font-weight="700">③ 系统会发出接管请求，并有后援用户</text>
+<text x="60" y="548" font-size="16" fill="#475569">L3 四要点之三。</text>
+<text x="60" y="576" font-size="16" fill="#475569">接管请求之后，需要后援用户。</text>
+<rect x="580" y="466" width="500" height="150" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="600" y="510" font-size="20" fill="#059669" font-weight="700">④ 退出和接管过程安全</text>
+<text x="600" y="548" font-size="16" fill="#475569">L3 四要点之四。</text>
+<text x="600" y="576" font-size="16" fill="#475569">退出和接管过程也要安全。</text>
+<text x="40" y="664" font-size="22" fill="#2563EB" font-weight="700">2024 版为什么仍然值得读</text>
+<rect x="40" y="684" width="1040" height="196" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="722" font-size="18" fill="#2563EB" font-weight="700">即使 2026 强制版已经发布，2024 版仍是理解中国 ADS 监管思路的入口。</text>
+<text x="60" y="758" font-size="16" fill="#475569">· 它建立了状态、ODD、DDT、MRM、DSSAD 这些共同语言。</text>
+<text x="60" y="790" font-size="16" fill="#475569">· 2026 版是在这套语言上增加强制性要求、企业保障能力和安全档案。</text>
+<text x="60" y="822" font-size="16" fill="#475569">· 读 2024 版能看懂“后来为什么加这些要求”。</text>
+<text x="40" y="916" font-size="16" fill="#C2410C">小结：官方名是“自动驾驶系统通用技术要求”，2024 版是推荐性 GB/T，</text>
+<text x="40" y="946" font-size="16" fill="#C2410C">2026 版才是强制性 GB 并针对 L3/L4。</text>
+</svg>

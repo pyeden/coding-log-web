@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 2 GB/T 44721—2024 管什么 vs 不管什么：它管 ADS 的状态与激活/退出、动态驾驶任务 DDT 执行、设计运行范围/条件 ODD/ODC、人机交互状态提示与驾驶员监控、接管请求与最小风险策略 MRM、数据记录系统 DSSAD、相关验证与试验的衔接，共 7 项；它不管 L2 组合驾驶辅助强制准入，不覆盖自动泊车等特定功能全部细则，不替代 ISO 26262、SOTIF、ISO/SAE 21434，也不替代具体的场地/道路/仿真试验方法标准，共 4 项；它是通用技术要求基线，不是某一款车的准入法规" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 GB/T 44721—2024 管什么 vs 不管什么</title>
+<desc>GB/T 44721—2024 面向自动驾驶系统 ADS 给出通用技术要求，管 7 项：ADS 的状态与激活/退出；动态驾驶任务 DDT 执行；设计运行范围/条件 ODD/ODC；人机交互、状态提示与驾驶员监控；接管请求、最小风险策略 MRM；数据记录系统 DSSAD；相关验证与试验的衔接。它不管 4 项：不等于 L2 组合驾驶辅助的强制准入，L2 组合驾驶辅助系统有另行制定的安全要求，不要把 44721-2024 直接当成 L2 合规依据；不覆盖自动泊车等特定功能的全部细则；不替代功能安全 ISO 26262、预期功能安全 SOTIF、网络安全 ISO/SAE 21434；不替代具体的场地/道路/仿真试验方法标准。它更像自动驾驶系统应该具备哪些通用能力的基线，而不是某一款车的准入法规。</desc>
+<rect width="1120" height="900" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 GB/T 44721—2024 管什么 vs 不管什么</text>
+<text x="40" y="88" font-size="16" fill="#475569">它更像“自动驾驶系统应该具备哪些通用能力”的基线，而不是某一款车的准入法规。</text>
+<rect x="40" y="120" width="500" height="460" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="162" font-size="22" fill="#2563EB" font-weight="700">它管什么（7 项）</text>
+<text x="64" y="214" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="214" font-size="18" fill="#475569">ADS 的状态与激活/退出</text>
+<text x="64" y="262" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="262" font-size="18" fill="#475569">动态驾驶任务（DDT）执行</text>
+<text x="64" y="310" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="310" font-size="18" fill="#475569">设计运行范围/条件（ODD/ODC）</text>
+<text x="64" y="358" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="358" font-size="18" fill="#475569">人机交互、状态提示与驾驶员监控</text>
+<text x="64" y="406" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="406" font-size="18" fill="#475569">接管请求、最小风险策略（MRM）</text>
+<text x="64" y="454" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="454" font-size="18" fill="#475569">数据记录系统（DSSAD）</text>
+<text x="64" y="502" font-size="18" fill="#2563EB">•</text>
+<text x="86" y="502" font-size="18" fill="#475569">相关验证与试验的衔接</text>
+<text x="86" y="546" font-size="16" fill="#475569">面向 ADS 的通用技术要求基线</text>
+<rect x="580" y="120" width="500" height="460" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="600" y="162" font-size="22" fill="#EA580C" font-weight="700">它不管什么（4 项）</text>
+<text x="604" y="214" font-size="18" fill="#EA580C">•</text>
+<text x="624" y="214" font-size="18" fill="#475569">不等于 L2 组合驾驶辅助的强制准入</text>
+<text x="624" y="244" font-size="16" fill="#475569">L2 组合驾驶辅助系统有另行制定的安全要求；</text>
+<text x="624" y="270" font-size="16" fill="#475569">不要把 44721-2024 直接当成 L2 合规依据</text>
+<text x="604" y="316" font-size="18" fill="#EA580C">•</text>
+<text x="624" y="316" font-size="18" fill="#475569">不覆盖自动泊车等特定功能的全部细则</text>
+<text x="604" y="362" font-size="18" fill="#EA580C">•</text>
+<text x="624" y="362" font-size="18" fill="#475569">不替代功能安全、预期功能安全、网络安全</text>
+<text x="624" y="392" font-size="16" fill="#475569">ISO 26262 / SOTIF / ISO/SAE 21434</text>
+<text x="604" y="438" font-size="18" fill="#EA580C">•</text>
+<text x="624" y="438" font-size="18" fill="#475569">不替代具体的场地/道路/仿真试验方法标准</text>
+<text x="600" y="520" font-size="16" fill="#C2410C">不是某一款车的准入法规。</text>
+<rect x="40" y="620" width="1040" height="230" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="662" font-size="22" fill="#2563EB" font-weight="700">一句话记住边界</text>
+<text x="60" y="702" font-size="16" fill="#475569">管：ADS 状态与激活/退出、DDT、ODD/ODC、人机交互与监控、接管请求与 MRM、DSSAD、验证与试验衔接。</text>
+<text x="60" y="736" font-size="16" fill="#475569">不管：L2 组合驾驶辅助强制准入、自动泊车等特定功能细则、ISO 26262 / SOTIF / ISO/SAE 21434、具体试验方法标准。</text>
+<text x="60" y="786" font-size="16" fill="#C2410C">不要把 GB/T 44721—2024 当成 L2 合规依据；它也不替代功能安全、预期功能安全与网络安全标准。</text>
+</svg>
