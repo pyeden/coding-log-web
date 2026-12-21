@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1020" width="1120" height="1020" role="img" aria-label="图 3 交换机端口配置片段与带宽预算：port 1 到 port 4 的端口角色、vlan 10 control 与 vlan 20 sensor 与 vlan 30 diag、PCP 映射 control 5 与 sensor 3 与 diag 1、gate control 200us 每 1000us 与 gate sensor 700us 每 1000us，以及控制指令、传感器数据、诊断刷写、时间同步四类流量的特征与建议机制。">
+  <title>图 3 交换机端口配置片段与带宽预算</title>
+  <desc>依据原文「关键设计与示例：交换机的端口配置」与「关键设计与示例：带宽预算」绘制：上方逐字给出端口配置代码块，并用两条门控时隙示意 control 200us 与 sensor 700us 在 1000us 示例周期内的开放窗口；下方给出四类流量的特征与建议机制，并标明 1000BASE-T1 有效吞吐按 900 Mbit/s 量级估算。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="1020" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 交换机端口配置片段与带宽预算</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">控制流量走时间窗、诊断流量限速；1000BASE-T1 有效吞吐按 900 Mbit/s 量级估算</text>
+
+  <rect x="48" y="126" width="1024" height="480" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="1024" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="162" font-size="22" font-weight="700" fill="#2563EB">交换机端口配置片段</text>
+  <text x="720" y="162" font-size="16" font-weight="400" fill="#475569">原文 text 代码块逐字保留</text>
+
+  <text class="mono" xml:space="preserve" x="68" y="198" font-size="16" font-weight="400" fill="#0F172A"># 端口角色</text>
+  <text class="mono" xml:space="preserve" x="68" y="221" font-size="16" font-weight="400" fill="#0F172A">port 1  uplink      # 上行至中央计算</text>
+  <text class="mono" xml:space="preserve" x="68" y="244" font-size="16" font-weight="400" fill="#0F172A">port 2  camera      # 800万像素前视</text>
+  <text class="mono" xml:space="preserve" x="68" y="267" font-size="16" font-weight="400" fill="#0F172A">port 3  radar</text>
+  <text class="mono" xml:space="preserve" x="68" y="290" font-size="16" font-weight="400" fill="#0F172A">port 4  zonal-fl    # 区域控制器</text>
+  <text class="mono" xml:space="preserve" x="68" y="336" font-size="16" font-weight="400" fill="#0F172A"># 802.1Q 划分</text>
+  <text class="mono" xml:space="preserve" x="68" y="359" font-size="16" font-weight="400" fill="#0F172A">vlan 10 name control  ports 1,4</text>
+  <text class="mono" xml:space="preserve" x="68" y="382" font-size="16" font-weight="400" fill="#0F172A">vlan 20 name sensor   ports 1,2,3</text>
+  <text class="mono" xml:space="preserve" x="68" y="405" font-size="16" font-weight="400" fill="#0F172A">vlan 30 name diag     ports 1</text>
+  <text class="mono" xml:space="preserve" x="68" y="451" font-size="16" font-weight="400" fill="#0F172A"># 优先级映射（PCP）</text>
+  <text class="mono" xml:space="preserve" x="68" y="474" font-size="16" font-weight="400" fill="#0F172A">control -&gt; pcp 5, sensor -&gt; pcp 3, diag -&gt; pcp 1</text>
+  <text class="mono" xml:space="preserve" x="68" y="520" font-size="16" font-weight="400" fill="#0F172A"># 802.1Qbv 门控（示例时隙，需按实际周期对齐）</text>
+  <text class="mono" xml:space="preserve" x="68" y="543" font-size="16" font-weight="400" fill="#0F172A">gate control : open 200us / 1000us</text>
+  <text class="mono" xml:space="preserve" x="68" y="566" font-size="16" font-weight="400" fill="#0F172A">gate sensor  : open 700us / 1000us</text>
+
+  <rect x="608" y="182" width="440" height="396" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.3" stroke-width="1" rx="8"/>
+  <text x="628" y="214" font-size="18" font-weight="700" fill="#475569">802.1Qbv 门控（示例时隙）</text>
+  <text x="628" y="254" font-size="16" font-weight="400" fill="#0F172A">gate control : open 200us / 1000us</text>
+  <rect x="628" y="268" width="400" height="24" fill="#E2E8F0" rx="4"/>
+  <rect x="628" y="268" width="80" height="24" fill="#2563EB" rx="4"/>
+  <text x="638" y="286" font-size="16" font-weight="700" fill="#FFFFFF">200us</text>
+  <text x="628" y="330" font-size="16" font-weight="400" fill="#0F172A">gate sensor : open 700us / 1000us</text>
+  <rect x="628" y="344" width="400" height="24" fill="#E2E8F0" rx="4"/>
+  <rect x="628" y="344" width="280" height="24" fill="#059669" rx="4"/>
+  <text x="638" y="362" font-size="16" font-weight="700" fill="#FFFFFF">700us</text>
+  <line x1="628" y1="392" x2="1028" y2="392" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="628" y="426" font-size="16" font-weight="400" fill="#0F172A">时隙必须与 802.1AS 的同步周期对齐，</text>
+  <text x="628" y="454" font-size="16" font-weight="400" fill="#0F172A">否则门控会切断正在传输的帧。</text>
+  <text x="628" y="488" font-size="16" font-weight="400" fill="#0F172A">同步漂移超过保护带，</text>
+  <text x="628" y="516" font-size="16" font-weight="400" fill="#0F172A">关键帧会被截断。</text>
+  <text x="628" y="552" font-size="16" font-weight="700" fill="#C2410C">示例时隙，需按实际周期对齐</text>
+
+  <rect x="48" y="650" width="1024" height="340" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="650" width="1024" height="6" fill="#059669" rx="3"/>
+  <text x="68" y="686" font-size="22" font-weight="700" fill="#059669">带宽预算：四类流量与建议机制</text>
+
+  <rect x="64" y="704" width="992" height="42" fill="#ECFDF5" rx="6"/>
+  <text x="80" y="732" font-size="16" font-weight="700" fill="#475569">流量类型</text>
+  <text x="260" y="732" font-size="16" font-weight="700" fill="#475569">特征</text>
+  <text x="600" y="732" font-size="16" font-weight="700" fill="#475569">建议机制</text>
+
+  <rect x="64" y="746" width="992" height="44" fill="#FFFFFF"/>
+  <rect x="64" y="790" width="992" height="44" fill="#F8FAFC"/>
+  <rect x="64" y="834" width="992" height="44" fill="#FFFFFF"/>
+  <rect x="64" y="878" width="992" height="44" fill="#F8FAFC"/>
+  <line x1="64" y1="746" x2="1056" y2="746" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <line x1="64" y1="790" x2="1056" y2="790" stroke="#475569" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="64" y1="834" x2="1056" y2="834" stroke="#475569" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="64" y1="878" x2="1056" y2="878" stroke="#475569" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="64" y1="922" x2="1056" y2="922" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+
+  <text x="80" y="774" font-size="16" font-weight="700" fill="#2563EB">控制指令</text>
+  <text x="260" y="774" font-size="16" font-weight="400" fill="#0F172A">小包、周期稳定、低时延</text>
+  <text x="600" y="774" font-size="16" font-weight="400" fill="#0F172A">802.1Qbv 时间窗 + 高优先级</text>
+
+  <text x="80" y="818" font-size="16" font-weight="700" fill="#059669">传感器数据</text>
+  <text x="260" y="818" font-size="16" font-weight="400" fill="#0F172A">大包、突发、可轻微丢帧</text>
+  <text x="600" y="818" font-size="16" font-weight="400" fill="#0F172A">整形 + 适当缓冲</text>
+
+  <text x="80" y="862" font-size="16" font-weight="700" fill="#EA580C">诊断刷写</text>
+  <text x="260" y="862" font-size="16" font-weight="400" fill="#0F172A">大包、可降级</text>
+  <text x="600" y="862" font-size="16" font-weight="400" fill="#0F172A">限速，避免挤占控制</text>
+
+  <text x="80" y="906" font-size="16" font-weight="700" fill="#2563EB">时间同步</text>
+  <text x="260" y="906" font-size="16" font-weight="400" fill="#0F172A">极短周期</text>
+  <text x="600" y="906" font-size="16" font-weight="400" fill="#0F172A">最高优先级，硬件时间戳</text>
+
+  <text x="68" y="952" font-size="16" font-weight="400" fill="#475569">一条 1000BASE-T1 链路扣除协议开销后，有效吞吐通常按 900 Mbit/s 量级估算。</text>
+  <text x="68" y="978" font-size="16" font-weight="400" fill="#475569">先问：这些数据必须在域控制器之间搬吗？能在传感器端做预处理吗？</text>
+</svg>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 1 物理层选型与交换式拓扑：100BASE-T1 提供 100 Mbit/s、1000BASE-T1 提供 1 Gbit/s、10BASE-T1S 提供 10 Mbit/s 且支持多点共享，单对线的好处是重量与连接器成本、代价是链路预算更紧与对线束工艺更敏感；交换式拓扑取代广播域，每个节点独占链路，交换机按 MAC 表转发，消除了冲突但拥塞时会丢帧，于是需要优先级与整形。">
+  <title>图 1 物理层选型与交换式拓扑</title>
+  <desc>依据原文「核心概念」绘制：左侧对照 100BASE-T1、1000BASE-T1 与 10BASE-T1S 三种单对双绞线速率及单对线取舍；右侧与下方给出交换式拓扑、按 MAC 表转发、节点独占链路与拥塞丢帧后需要优先级与整形的结论，端口角色取自原文端口配置片段。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="900" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 物理层选型与交换式拓扑</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">三种单对双绞线速率与交换式拓扑（文字与数字均取自原文）</text>
+
+  <rect x="48" y="126" width="480" height="660" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="480" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">三种单对双绞线速率</text>
+
+  <rect x="64" y="186" width="448" height="92" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="222" font-size="20" font-weight="700" fill="#2563EB">100BASE-T1</text>
+  <text x="80" y="258" font-size="26" font-weight="700" fill="#0F172A">100 Mbit/s</text>
+
+  <rect x="64" y="292" width="448" height="92" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="328" font-size="20" font-weight="700" fill="#2563EB">1000BASE-T1</text>
+  <text x="80" y="364" font-size="26" font-weight="700" fill="#0F172A">1 Gbit/s</text>
+
+  <rect x="64" y="398" width="448" height="140" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="434" font-size="20" font-weight="700" fill="#2563EB">10BASE-T1S</text>
+  <text x="80" y="470" font-size="26" font-weight="700" fill="#0F172A">10 Mbit/s</text>
+  <text x="80" y="500" font-size="16" font-weight="400" fill="#0F172A">支持多点共享</text>
+  <text x="80" y="526" font-size="16" font-weight="400" fill="#0F172A">常用于替代低速 CAN 段</text>
+
+  <rect x="64" y="566" width="448" height="170" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="80" y="600" font-size="18" font-weight="700" fill="#C2410C">单对线的取舍</text>
+  <text x="80" y="634" font-size="16" font-weight="400" fill="#0F172A">好处：重量与连接器成本</text>
+  <text x="80" y="662" font-size="16" font-weight="400" fill="#0F172A">代价：链路预算更紧、对线束工艺更敏感</text>
+  <text x="80" y="700" font-size="16" font-weight="400" fill="#475569">与 IT 以太网不同：车载用单对双绞线</text>
+
+  <rect x="552" y="126" width="520" height="660" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="552" y="126" width="520" height="6" fill="#059669" rx="3"/>
+  <text x="572" y="166" font-size="22" font-weight="700" fill="#059669">交换式拓扑</text>
+  <text x="572" y="200" font-size="16" font-weight="400" fill="#0F172A">取代了广播域：每个节点独占链路，</text>
+  <text x="572" y="226" font-size="16" font-weight="400" fill="#0F172A">交换机按 MAC 表转发。</text>
+  <text x="572" y="252" font-size="16" font-weight="400" fill="#0F172A">这消除了冲突，但也带来新问题：</text>
+  <text x="572" y="278" font-size="16" font-weight="400" fill="#0F172A">交换机内部队列在拥塞时会丢帧，</text>
+  <text x="572" y="304" font-size="16" font-weight="400" fill="#0F172A">而车载功能往往不能接受丢帧。</text>
+  <text x="572" y="330" font-size="16" font-weight="400" fill="#059669">于是需要优先级与整形。</text>
+
+  <rect x="672" y="366" width="200" height="84" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="772" y="402" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">交换机</text>
+  <text x="772" y="430" font-size="16" font-weight="400" fill="#0F172A" text-anchor="middle">按 MAC 表转发</text>
+
+  <line x1="772" y1="450" x2="628" y2="588" stroke="#475569" stroke-width="2" stroke-opacity="0.7"/>
+  <line x1="772" y1="450" x2="752" y2="588" stroke="#475569" stroke-width="2" stroke-opacity="0.7"/>
+  <line x1="772" y1="450" x2="876" y2="588" stroke="#475569" stroke-width="2" stroke-opacity="0.7"/>
+  <line x1="772" y1="450" x2="1000" y2="588" stroke="#475569" stroke-width="2" stroke-opacity="0.7"/>
+
+  <rect x="572" y="588" width="112" height="88" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="628" y="640" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">中央计算</text>
+  <rect x="696" y="588" width="112" height="88" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="752" y="640" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">摄像头</text>
+  <rect x="820" y="588" width="112" height="88" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="876" y="640" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">雷达</text>
+  <rect x="944" y="588" width="112" height="88" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="8"/>
+  <text x="1000" y="640" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">区域控制器</text>
+
+  <text x="628" y="704" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">port 1</text>
+  <text x="752" y="704" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">port 2</text>
+  <text x="876" y="704" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">port 3</text>
+  <text x="1000" y="704" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">port 4</text>
+
+  <text x="572" y="748" font-size="16" font-weight="400" fill="#475569">节点角色与端口号取自原文端口配置片段</text>
+
+  <rect x="48" y="810" width="1024" height="62" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="72" y="848" font-size="18" font-weight="400" fill="#C2410C">交换式拓扑消除了冲突，但交换机内部队列在拥塞时会丢帧，车载功能往往不能接受丢帧 → 需要优先级与整形</text>
+</svg>

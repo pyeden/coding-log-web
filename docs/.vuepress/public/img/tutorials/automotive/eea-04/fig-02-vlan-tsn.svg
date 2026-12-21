@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="图 2 VLAN 划分与 TSN 三个关键子集：VLAN 依据 IEEE 802.1Q 用 4 字节标签划分广播域，把诊断、影音、控制流量分开，避免广播风暴波及控制域；TSN 关键子集包括 IEEE 802.1AS 的 gPTP 时间同步、IEEE 802.1Qbv 的门控列表时间感知整形与 IEEE 802.1CB 的帧复制与消除 FRER，三者组合才能让以太网具备接近总线的确定性。">
+  <title>图 2 VLAN 划分与 TSN 三个关键子集</title>
+  <desc>依据原文「核心概念」与端口配置片段绘制：左侧给出 VLAN 依据 IEEE 802.1Q 用 4 字节标签划分广播域，以及 vlan 10 control、vlan 20 sensor、vlan 30 diag 三个划分；右侧给出 IEEE 802.1AS、IEEE 802.1Qbv 与 IEEE 802.1CB 三个关键子集及其作用，底部说明带宽本身不产生确定性。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 VLAN 划分与 TSN 三个关键子集</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">VLAN 给隔离，TSN 给确定性（文字与数字均取自原文）</text>
+
+  <rect x="48" y="126" width="480" height="620" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="480" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">VLAN 划分（IEEE 802.1Q）</text>
+  <text x="68" y="202" font-size="16" font-weight="700" fill="#0F172A">用 4 字节标签划分广播域</text>
+  <text x="68" y="234" font-size="16" font-weight="400" fill="#0F172A">在车上，VLAN 的主要作用不是</text>
+  <text x="68" y="260" font-size="16" font-weight="400" fill="#0F172A">安全隔离的全部，而是把诊断、</text>
+  <text x="68" y="286" font-size="16" font-weight="400" fill="#0F172A">影音、控制流量分开，避免</text>
+  <text x="68" y="312" font-size="16" font-weight="400" fill="#0F172A">广播风暴波及控制域。</text>
+
+  <rect x="64" y="338" width="448" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="374" font-size="20" font-weight="700" fill="#2563EB">vlan 10 control</text>
+  <text x="80" y="404" font-size="16" font-weight="400" fill="#475569">ports 1,4</text>
+  <rect x="64" y="434" width="448" height="84" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="80" y="470" font-size="20" font-weight="700" fill="#059669">vlan 20 sensor</text>
+  <text x="80" y="500" font-size="16" font-weight="400" fill="#475569">ports 1,2,3</text>
+  <rect x="64" y="530" width="448" height="84" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="80" y="566" font-size="20" font-weight="700" fill="#EA580C">vlan 30 diag</text>
+  <text x="80" y="596" font-size="16" font-weight="400" fill="#475569">ports 1</text>
+
+  <rect x="64" y="632" width="448" height="86" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.3" stroke-width="1" rx="8"/>
+  <text x="80" y="666" font-size="16" font-weight="400" fill="#0F172A">主要作用不是安全隔离的全部，</text>
+  <text x="80" y="694" font-size="16" font-weight="400" fill="#0F172A">而是避免广播风暴波及控制域</text>
+
+  <rect x="552" y="126" width="520" height="620" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="552" y="126" width="520" height="6" fill="#059669" rx="3"/>
+  <text x="572" y="166" font-size="22" font-weight="700" fill="#059669">TSN 的三个关键子集</text>
+
+  <rect x="568" y="186" width="488" height="148" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="588" y="224" font-size="20" font-weight="700" fill="#059669">IEEE 802.1AS</text>
+  <text x="588" y="262" font-size="18" font-weight="400" fill="#0F172A">基于 gPTP 的时间同步</text>
+  <text x="588" y="294" font-size="16" font-weight="400" fill="#475569">所有时间调度的时间基准</text>
+
+  <rect x="568" y="350" width="488" height="148" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="588" y="388" font-size="20" font-weight="700" fill="#059669">IEEE 802.1Qbv</text>
+  <text x="588" y="426" font-size="18" font-weight="400" fill="#0F172A">时间感知整形</text>
+  <text x="588" y="458" font-size="16" font-weight="400" fill="#475569">用门控列表给关键流量预留时隙</text>
+
+  <rect x="568" y="514" width="488" height="148" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="588" y="552" font-size="20" font-weight="700" fill="#059669">IEEE 802.1CB</text>
+  <text x="588" y="590" font-size="18" font-weight="400" fill="#0F172A">帧复制与消除（FRER）</text>
+  <text x="588" y="622" font-size="16" font-weight="400" fill="#475569">用冗余路径对抗单点链路故障</text>
+
+  <rect x="568" y="676" width="488" height="52" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="588" y="708" font-size="16" font-weight="700" fill="#0F172A">三者组合，才让以太网具备接近总线的确定性</text>
+
+  <rect x="48" y="770" width="1024" height="62" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="72" y="808" font-size="18" font-weight="400" fill="#C2410C">带宽本身不产生确定性；把车载以太网与 TSN 混为一谈，是做架构时最常见的概念滑坡</text>
+</svg>
