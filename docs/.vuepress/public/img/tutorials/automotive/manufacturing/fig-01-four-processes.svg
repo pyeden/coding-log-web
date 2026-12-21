@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-label="图 1 四大工艺与稳定性三层：冲压、焊装、涂装、总装；尺寸稳定、性能稳定、节拍稳定；质量、成本、节拍三个目标互相拉扯，质量成本四类为预防、鉴定、内部失败、外部失败；以及变更的传导速度" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 四大工艺与稳定性三层</title>
+<desc>制造的核心指标不是能做出来，而是能稳定地做出来，稳定包含尺寸稳定、性能稳定、节拍稳定三层。四大工艺是冲压、焊装、涂装、总装：冲压用模具把板料成形为车身覆盖件与结构件；焊装把冲压件连接成白车身，含点焊、激光焊、铆接、涂胶；涂装是前处理、电泳、中涂、面漆与烘干的防腐与外观工艺；总装把动力、底盘、内外饰、电子件装配成整车。质量要求收紧公差、增加检测，成本要求放宽公差、减少工位，节拍要求缩短工时、提高自动化，现实中不存在三者同时最优，只有在哪一台上让步。质量成本分为内部失败成本、外部失败成本、鉴定成本、预防成本，四者之和最小的地方才是合理的平衡点。变更的传导速度是常被低估的维度：设计改一个孔位，模具、夹具、检具、作业指导书、控制计划、供应商来料标准全都要跟着改。</desc>
+<rect width="1120" height="940" fill="#FFFFFF"/>
+<text x="32" y="52" font-size="24" fill="#2563EB" font-weight="700">图 1 四大工艺与稳定性三层</text>
+<text x="32" y="82" font-size="16" fill="#475569">制造的核心指标不是「能做出来」，而是「能稳定地做出来」</text>
+<rect x="32" y="104" width="240" height="164" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="48" y="142" font-size="22" fill="#2563EB" font-weight="700">冲压</text>
+<text x="48" y="176" font-size="16" fill="#475569">用模具把板料成形为</text>
+<text x="48" y="202" font-size="16" fill="#475569">车身覆盖件与结构件</text>
+<rect x="304" y="104" width="240" height="164" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="320" y="142" font-size="22" fill="#2563EB" font-weight="700">焊装</text>
+<text x="320" y="176" font-size="16" fill="#475569">把冲压件连接成白车身</text>
+<text x="320" y="202" font-size="16" fill="#475569">含点焊、激光焊、</text>
+<text x="320" y="228" font-size="16" fill="#475569">铆接、涂胶</text>
+<rect x="576" y="104" width="240" height="164" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="592" y="142" font-size="22" fill="#2563EB" font-weight="700">涂装</text>
+<text x="592" y="176" font-size="16" fill="#475569">前处理、电泳、中涂、</text>
+<text x="592" y="202" font-size="16" fill="#475569">面漆与烘干的防腐</text>
+<text x="592" y="228" font-size="16" fill="#475569">与外观工艺</text>
+<rect x="848" y="104" width="240" height="164" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="864" y="142" font-size="22" fill="#2563EB" font-weight="700">总装</text>
+<text x="864" y="176" font-size="16" fill="#475569">把动力、底盘、内外饰、</text>
+<text x="864" y="202" font-size="16" fill="#475569">电子件装配成整车</text>
+<text x="288" y="194" font-size="20" fill="#2563EB" text-anchor="middle">→</text>
+<text x="560" y="194" font-size="20" fill="#2563EB" text-anchor="middle">→</text>
+<text x="832" y="194" font-size="20" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="32" y="292" width="1056" height="180" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="52" y="324" font-size="22" fill="#2563EB" font-weight="700">稳定性三层</text>
+<rect x="52" y="338" width="320" height="114" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="68" y="374" font-size="20" fill="#059669" font-weight="700">尺寸稳定</text>
+<text x="68" y="408" font-size="16" fill="#475569">每一台的间隙面差都在公差内</text>
+<rect x="400" y="338" width="320" height="114" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="416" y="374" font-size="20" fill="#059669" font-weight="700">性能稳定</text>
+<text x="416" y="408" font-size="16" fill="#475569">每一台的车身刚度、密封、</text>
+<text x="416" y="434" font-size="16" fill="#475569">涂膜厚度一致</text>
+<rect x="748" y="338" width="320" height="114" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="764" y="374" font-size="20" fill="#059669" font-weight="700">节拍稳定</text>
+<text x="764" y="408" font-size="16" fill="#475569">每一天的产出可预测</text>
+<rect x="32" y="488" width="512" height="310" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="52" y="520" font-size="22" fill="#2563EB" font-weight="700">三个目标互相拉扯</text>
+<rect x="52" y="536" width="472" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="568" font-size="20" fill="#2563EB" font-weight="700">质量</text>
+<text x="154" y="568" font-size="16" fill="#475569">收紧公差、增加检测</text>
+<rect x="52" y="598" width="472" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="630" font-size="20" fill="#EA580C" font-weight="700">成本</text>
+<text x="154" y="630" font-size="16" fill="#475569">放宽公差、减少工位</text>
+<rect x="52" y="660" width="472" height="52" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="692" font-size="20" fill="#059669" font-weight="700">节拍</text>
+<text x="154" y="692" font-size="16" fill="#475569">缩短工时、提高自动化</text>
+<text x="52" y="748" font-size="16" fill="#475569">现实中不存在三者同时最优，只有</text>
+<text x="52" y="774" font-size="16" fill="#475569">「在哪一台上让步」。</text>
+<rect x="560" y="488" width="528" height="310" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="520" font-size="22" fill="#2563EB" font-weight="700">质量成本四类</text>
+<rect x="580" y="536" width="232" height="70" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="696" y="579" font-size="20" fill="#059669" font-weight="700" text-anchor="middle">预防成本</text>
+<rect x="836" y="536" width="232" height="70" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="952" y="579" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">鉴定成本</text>
+<rect x="580" y="622" width="232" height="70" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="696" y="665" font-size="20" fill="#C2410C" font-weight="700" text-anchor="middle">内部失败成本</text>
+<rect x="836" y="622" width="232" height="70" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="952" y="665" font-size="20" fill="#C2410C" font-weight="700" text-anchor="middle">外部失败成本</text>
+<text x="580" y="740" font-size="16" fill="#475569">四者之和最小的地方，才是合理的平衡点</text>
+<text x="580" y="766" font-size="16" fill="#059669">预防 + 鉴定 + 内部失败 + 外部失败</text>
+<rect x="32" y="812" width="1056" height="108" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="52" y="844" font-size="22" fill="#C2410C" font-weight="700">变更的传导速度（常被低估的维度）</text>
+<text x="52" y="876" font-size="16" fill="#475569">设计改一个孔位：模具、夹具、检具、作业指导书、控制计划、供应商来料标准全都要跟着改。</text>
+<text x="52" y="902" font-size="16" fill="#475569">制造体系的能力，很大程度上体现在「变更能不能在不停线的情况下落地」。</text>
+</svg>

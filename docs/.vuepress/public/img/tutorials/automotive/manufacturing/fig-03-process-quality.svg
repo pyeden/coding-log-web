@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1140" viewBox="0 0 1120 1140" role="img" aria-label="图 3 6 阶段链路、两个提前锁、四类交付物与评审三问：概念设计、方案设计、详细设计、工装试生产、量产爬坡、量产运营；提前锁工艺路线与产能规划；工艺类、质量类、验证类、运营类交付物；评审三问为尺寸链是否闭环、防错是否真的防住、控制计划与 PFMEA 是否对得上" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 6 阶段链路、两个提前锁、四类交付物与评审三问</title>
+<desc>上游是产品设计与工艺可行性分析，下游是量产、售后与持续改进。制造的时间轴比设计晚，但介入必须早，工艺可行性如果在数模冻结后才提，改的就不是工艺，而是产品。6 个阶段是概念设计、方案设计、详细设计、工装试生产、量产爬坡、量产运营。两个时点必须提前锁：工艺路线与产能规划；总装线的工位数量、涂装线的通过性、焊装线的自动化率，一旦建成，改一次等于停产改造；相比之下，工位内的夹具优化、检测频次调整，都可以在量产中迭代。交付物分四类：工艺类含工艺流程图、车间布局、工装夹具与检具设计、作业指导书、节拍平衡表；质量类含 PFMEA、控制计划、检验规范、MSA 报告、SPC 监控方案、PPAP 文件包；验证类含工装验收报告、尺寸匹配报告、节拍验证、试生产问题清单、EOL 检测验证；运营类含 OEE 与停线分析、质量成本报表、供应商绩效、变更记录。评审最该盯三件事：尺寸链是否闭环，防错是否真的防住，控制计划与 PFMEA 是否对得上。还有一个评审常被忽略的点是工装验收的判据：只验收能不能装出来，不验收连续生产一万件后的稳定性，工装的问题会在爬坡期集中爆发。</desc>
+<rect width="1120" height="1140" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="24" fill="#2563EB" font-weight="700">图 3 6 阶段链路、两个提前锁、四类交付物与评审三问</text>
+<text x="40" y="82" font-size="16" fill="#475569">上游是产品设计与工艺可行性分析，下游是量产、售后与持续改进。</text>
+<text x="40" y="106" font-size="16" fill="#475569">制造的时间轴比设计晚，但介入必须早——工艺可行性如果在数模冻结后才提，改的就不是工艺，而是产品。</text>
+<text x="40" y="146" font-size="22" fill="#2563EB" font-weight="700">6 个开发阶段</text>
+<rect x="40" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="118" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">概念设计</text>
+<text x="118" y="226" font-size="16" fill="#475569" text-anchor="middle">工艺路线初稿</text>
+<text x="118" y="250" font-size="16" fill="#475569" text-anchor="middle">产能与节拍目标</text>
+<text x="206" y="242" font-size="16" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="216" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="294" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">方案设计</text>
+<text x="294" y="226" font-size="16" fill="#475569" text-anchor="middle">冲焊涂总工艺方案</text>
+<text x="294" y="250" font-size="16" fill="#475569" text-anchor="middle">工装清单</text>
+<text x="382" y="242" font-size="16" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="392" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="470" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">详细设计</text>
+<text x="470" y="226" font-size="16" fill="#475569" text-anchor="middle">工装夹具设计</text>
+<text x="470" y="250" font-size="16" fill="#475569" text-anchor="middle">检具方案</text>
+<text x="470" y="274" font-size="16" fill="#475569" text-anchor="middle">控制计划初稿</text>
+<text x="558" y="242" font-size="16" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="568" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="646" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">工装试生产</text>
+<text x="646" y="226" font-size="16" fill="#475569" text-anchor="middle">工艺验证</text>
+<text x="646" y="250" font-size="16" fill="#475569" text-anchor="middle">节拍验证</text>
+<text x="646" y="274" font-size="16" fill="#475569" text-anchor="middle">PPAP 文件</text>
+<text x="734" y="242" font-size="16" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="744" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="822" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">量产爬坡</text>
+<text x="822" y="226" font-size="16" fill="#475569" text-anchor="middle">稳定产出</text>
+<text x="822" y="250" font-size="16" fill="#475569" text-anchor="middle">SPC 监控</text>
+<text x="822" y="274" font-size="16" fill="#475569" text-anchor="middle">持续改进</text>
+<text x="910" y="242" font-size="16" fill="#2563EB" text-anchor="middle">→</text>
+<rect x="920" y="162" width="156" height="150" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="998" y="194" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">量产运营</text>
+<text x="998" y="226" font-size="16" fill="#475569" text-anchor="middle">改款工艺</text>
+<text x="998" y="250" font-size="16" fill="#475569" text-anchor="middle">质量改进</text>
+<text x="998" y="274" font-size="16" fill="#475569" text-anchor="middle">成本优化</text>
+<text x="40" y="350" font-size="22" fill="#2563EB" font-weight="700">两个时点必须提前锁：<tspan fill="#EA580C">工艺路线</tspan> 与 <tspan fill="#EA580C">产能规划</tspan></text>
+<rect x="40" y="366" width="1040" height="104" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="60" y="404" font-size="16" fill="#475569">总装线的工位数量、涂装线的通过性、焊装线的自动化率，一旦建成，改一次等于停产改造。</text>
+<text x="60" y="436" font-size="16" fill="#475569">相比之下，工位内的夹具优化、检测频次调整，都可以在量产中迭代。</text>
+<text x="40" y="510" font-size="22" fill="#2563EB" font-weight="700">交付物分四类</text>
+<rect x="40" y="526" width="250" height="200" rx="14" fill="#F8FAFC" stroke="#059669" stroke-width="2"/>
+<text x="56" y="562" font-size="20" fill="#059669" font-weight="700">工艺类</text>
+<text x="56" y="594" font-size="16" fill="#475569">工艺流程图</text>
+<text x="56" y="618" font-size="16" fill="#475569">车间布局</text>
+<text x="56" y="642" font-size="16" fill="#475569">工装夹具与检具设计</text>
+<text x="56" y="666" font-size="16" fill="#475569">作业指导书</text>
+<text x="56" y="690" font-size="16" fill="#475569">节拍平衡表</text>
+<rect x="303" y="526" width="250" height="200" rx="14" fill="#F8FAFC" stroke="#059669" stroke-width="2"/>
+<text x="319" y="562" font-size="20" fill="#059669" font-weight="700">质量类</text>
+<text x="319" y="594" font-size="16" fill="#475569">PFMEA、控制计划</text>
+<text x="319" y="618" font-size="16" fill="#475569">检验规范、MSA 报告</text>
+<text x="319" y="642" font-size="16" fill="#475569">SPC 监控方案</text>
+<text x="319" y="666" font-size="16" fill="#475569">PPAP 文件包</text>
+<rect x="566" y="526" width="250" height="200" rx="14" fill="#F8FAFC" stroke="#059669" stroke-width="2"/>
+<text x="582" y="562" font-size="20" fill="#059669" font-weight="700">验证类</text>
+<text x="582" y="594" font-size="16" fill="#475569">工装验收报告</text>
+<text x="582" y="618" font-size="16" fill="#475569">尺寸匹配报告</text>
+<text x="582" y="642" font-size="16" fill="#475569">节拍验证</text>
+<text x="582" y="666" font-size="16" fill="#475569">试生产问题清单</text>
+<text x="582" y="690" font-size="16" fill="#475569">EOL 检测验证</text>
+<rect x="829" y="526" width="250" height="200" rx="14" fill="#F8FAFC" stroke="#059669" stroke-width="2"/>
+<text x="845" y="562" font-size="20" fill="#059669" font-weight="700">运营类</text>
+<text x="845" y="594" font-size="16" fill="#475569">OEE 与停线分析</text>
+<text x="845" y="618" font-size="16" fill="#475569">质量成本报表</text>
+<text x="845" y="642" font-size="16" fill="#475569">供应商绩效</text>
+<text x="845" y="666" font-size="16" fill="#475569">变更记录</text>
+<text x="40" y="766" font-size="22" fill="#2563EB" font-weight="700">评审最该盯三件事</text>
+<rect x="40" y="782" width="330" height="180" rx="14" fill="#F8FAFC" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="818" font-size="20" fill="#EA580C" font-weight="700">1. 尺寸链是否闭环</text>
+<text x="60" y="850" font-size="16" fill="#475569">从单件公差到总成、</text>
+<text x="60" y="876" font-size="16" fill="#475569">再到整车间隙面差，</text>
+<text x="60" y="902" font-size="16" fill="#475569">每一环的贡献是否算过，</text>
+<text x="60" y="928" font-size="16" fill="#475569">最坏情况是否可接受。</text>
+<rect x="395" y="782" width="330" height="180" rx="14" fill="#F8FAFC" stroke="#EA580C" stroke-width="2"/>
+<text x="415" y="818" font-size="20" fill="#EA580C" font-weight="700">2. 防错是否真的防住</text>
+<text x="415" y="850" font-size="16" fill="#475569">防错装置本身会不会被绕过、</text>
+<text x="415" y="876" font-size="16" fill="#475569">会不会失效，</text>
+<text x="415" y="902" font-size="16" fill="#475569">有没有定期验证。</text>
+<rect x="750" y="782" width="330" height="180" rx="14" fill="#F8FAFC" stroke="#EA580C" stroke-width="2"/>
+<text x="770" y="808" font-size="20" fill="#EA580C" font-weight="700">3. 控制计划与 PFMEA</text>
+<text x="770" y="832" font-size="20" fill="#EA580C" font-weight="700">是否对得上</text>
+<text x="770" y="862" font-size="16" fill="#475569">FMEA 里识别的高风险项，</text>
+<text x="770" y="886" font-size="16" fill="#475569">控制计划里必须有对应的</text>
+<text x="770" y="910" font-size="16" fill="#475569">检测频次与反应计划，</text>
+<text x="770" y="934" font-size="16" fill="#475569">否则就是两张皮。</text>
+<rect x="40" y="982" width="1040" height="126" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="60" y="1014" font-size="20" fill="#C2410C" font-weight="700">评审常被忽略的一点：工装验收的判据</text>
+<text x="60" y="1046" font-size="16" fill="#475569">只验收「能不能装出来」，不验收「连续生产一万件后的稳定性」，</text>
+<text x="60" y="1072" font-size="16" fill="#475569">工装的问题会在爬坡期集中爆发。</text>
+</svg>

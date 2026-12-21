@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1150" viewBox="0 0 1120 1150" role="img" aria-label="图 2 制造方案取舍：钢制车身、钢铝混合车身、全铝车身；电阻点焊、激光焊、自冲铆接与流钻螺钉；高自动化焊装线、柔性化共线生产；在线全检、抽检加防错共 10 个方案的主要优势与代价限制，以及涂装与总装两个补充取舍" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 制造方案取舍</title>
+<desc>制造方案的选择，往往由产量、材料与投资三者共同决定。10 个方案按原文第 4 节表列出：钢制车身成本低、工艺成熟、供应链完整，但轻量化空间有限，防腐与涂装负担较重；钢铝混合车身减重明显，碰撞性能可按区域优化，但连接工艺复杂，铝钢接触需隔离防腐，返修难；全铝车身轻量化最好，造型自由度大，但材料与连接成本高，维修体系要求高；电阻点焊节拍快、成本低、质量可监控，但依赖搭接与可达性，铝材焊接难度大；激光焊连续焊缝、刚度与密封好、外观优，但设备投资高，间隙与夹具精度要求苛刻；自冲铆接与流钻螺钉适合铝钢混合，无需预开孔或可单面操作，但铆钉成本、模具磨损、连接强度需专门验证；高自动化焊装线节拍稳定、一致性高，但投资大，换型柔性差，设备维护要求高；柔性化共线生产多车型共线，投资摊薄，但工装切换与物流复杂，节拍受最慢车型约束；在线全检拦截能力强，数据完整，但投资与节拍压力大，误判会拖累产出；抽检加防错成本低、节拍友好，但依赖过程能力，一旦漂移容易批量流出。补充取舍：涂装涉及湿式与干式工艺、水性漆与溶剂漆、是否做中涂；涂装线的通过性是整车厂最不灵活的资产之一，颜色数量与车身尺寸在上线前就必须算清。总装的核心矛盾是人机分工，多数工厂的选择是关键扭矩、关键液体加注、关键检测自动化，其余人工加防错。</desc>
+<rect width="1120" height="1150" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="24" fill="#2563EB" font-weight="700">图 2 制造方案取舍：10 个方案的优势与代价</text>
+<text x="40" y="82" font-size="16" fill="#475569">制造方案的选择，往往由产量、材料与投资三者共同决定。</text>
+<rect x="40" y="126" width="1040" height="40" rx="8" fill="#EFF6FF"/>
+<text x="56" y="153" font-size="18" fill="#2563EB" font-weight="700">方案</text>
+<text x="300" y="153" font-size="18" fill="#059669" font-weight="700">主要优势</text>
+<text x="690" y="153" font-size="18" fill="#EA580C" font-weight="700">代价与限制</text>
+<rect x="40" y="176" width="1040" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="220" font-size="20" fill="#2563EB" font-weight="700">钢制车身</text>
+<text x="300" y="220" font-size="16" fill="#059669">成本低、工艺成熟、供应链完整</text>
+<text x="690" y="220" font-size="16" fill="#C2410C">轻量化空间有限，防腐与涂装负担较重</text>
+<rect x="40" y="254" width="1040" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="298" font-size="20" fill="#2563EB" font-weight="700">钢铝混合车身</text>
+<text x="300" y="298" font-size="16" fill="#059669">减重明显，碰撞性能可按区域优化</text>
+<text x="690" y="298" font-size="16" fill="#C2410C">连接工艺复杂，铝钢接触需隔离防腐，返修难</text>
+<rect x="40" y="332" width="1040" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="376" font-size="20" fill="#2563EB" font-weight="700">全铝车身</text>
+<text x="300" y="376" font-size="16" fill="#059669">轻量化最好，造型自由度大</text>
+<text x="690" y="376" font-size="16" fill="#C2410C">材料与连接成本高，维修体系要求高</text>
+<rect x="40" y="410" width="1040" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="454" font-size="20" fill="#2563EB" font-weight="700">电阻点焊</text>
+<text x="300" y="454" font-size="16" fill="#059669">节拍快、成本低、质量可监控</text>
+<text x="690" y="454" font-size="16" fill="#C2410C">依赖搭接与可达性，铝材焊接难度大</text>
+<rect x="40" y="488" width="1040" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="532" font-size="20" fill="#2563EB" font-weight="700">激光焊</text>
+<text x="300" y="532" font-size="16" fill="#059669">连续焊缝、刚度与密封好、外观优</text>
+<text x="690" y="532" font-size="16" fill="#C2410C">设备投资高，间隙与夹具精度要求苛刻</text>
+<rect x="40" y="566" width="1040" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="610" font-size="20" fill="#2563EB" font-weight="700">自冲铆接与流钻螺钉</text>
+<text x="300" y="610" font-size="16" fill="#059669">适合铝钢混合，无需预开孔或可单面操作</text>
+<text x="690" y="610" font-size="16" fill="#C2410C">铆钉成本、模具磨损、连接强度需专门验证</text>
+<rect x="40" y="644" width="1040" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="688" font-size="20" fill="#2563EB" font-weight="700">高自动化焊装线</text>
+<text x="300" y="688" font-size="16" fill="#059669">节拍稳定、一致性高</text>
+<text x="690" y="688" font-size="16" fill="#C2410C">投资大，换型柔性差，设备维护要求高</text>
+<rect x="40" y="722" width="1040" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="766" font-size="20" fill="#2563EB" font-weight="700">柔性化共线生产</text>
+<text x="300" y="766" font-size="16" fill="#059669">多车型共线，投资摊薄</text>
+<text x="690" y="766" font-size="16" fill="#C2410C">工装切换与物流复杂，节拍受最慢车型约束</text>
+<rect x="40" y="800" width="1040" height="72" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="844" font-size="20" fill="#2563EB" font-weight="700">在线全检</text>
+<text x="300" y="844" font-size="16" fill="#059669">拦截能力强，数据完整</text>
+<text x="690" y="844" font-size="16" fill="#C2410C">投资与节拍压力大，误判会拖累产出</text>
+<rect x="40" y="878" width="1040" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="56" y="922" font-size="20" fill="#2563EB" font-weight="700">抽检加防错</text>
+<text x="300" y="922" font-size="16" fill="#059669">成本低、节拍友好</text>
+<text x="690" y="922" font-size="16" fill="#C2410C">依赖过程能力，一旦漂移容易批量流出</text>
+<rect x="40" y="966" width="1040" height="158" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="60" y="998" font-size="20" fill="#C2410C" font-weight="700">两个补充取舍：涂装与总装</text>
+<text x="60" y="1030" font-size="16" fill="#475569">涂装：湿式与干式工艺、水性漆与溶剂漆、是否做中涂，决定外观质量、能耗与环保合规成本；</text>
+<text x="60" y="1058" font-size="16" fill="#475569">涂装线的通过性是整车厂最不灵活的资产之一，颜色数量与车身尺寸在上线前就必须算清。</text>
+<text x="60" y="1086" font-size="16" fill="#475569">总装核心矛盾是人机分工：关键扭矩、关键液体加注、关键检测自动化，其余人工加防错。</text>
+</svg>
