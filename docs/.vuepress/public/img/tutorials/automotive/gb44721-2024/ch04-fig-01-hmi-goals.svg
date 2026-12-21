@@ -33,25 +33,25 @@
 <text x="612" y="326" font-size="17" fill="#C2410C">避免只靠一个很小的图标。</text>
 <text x="612" y="352" font-size="17" fill="#C2410C">视觉、听觉、触觉可以组合，</text>
 <text x="612" y="378" font-size="17" fill="#C2410C">但不要互相矛盾。</text>
-<text x="40" y="464" font-size="20" fill="#059669" font-weight="700">状态提示：至少要区分 5 类</text>
-<rect x="40" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-<text x="56" y="520" font-size="20" fill="#059669" font-weight="700">就绪</text>
-<text x="56" y="560" font-size="16" fill="#475569">功能可用，</text>
-<text x="56" y="588" font-size="16" fill="#475569">但未激活。</text>
-<rect x="250" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-<text x="266" y="520" font-size="20" fill="#059669" font-weight="700">激活</text>
-<text x="266" y="560" font-size="16" fill="#475569">系统正在执行</text>
-<text x="266" y="588" font-size="16" fill="#475569">DDT。</text>
-<rect x="460" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-<text x="476" y="520" font-size="20" fill="#059669" font-weight="700">退出</text>
-<text x="476" y="560" font-size="16" fill="#475569">系统不再控制，</text>
-<text x="476" y="588" font-size="16" fill="#475569">驾驶人接管。</text>
-<rect x="670" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-<text x="686" y="520" font-size="20" fill="#059669" font-weight="700">降级/故障</text>
-<text x="686" y="560" font-size="16" fill="#475569">能力受限，</text>
-<text x="686" y="588" font-size="16" fill="#475569">需要关注。</text>
-<rect x="880" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-<text x="896" y="520" font-size="20" fill="#059669" font-weight="700">接管请求</text>
-<text x="896" y="560" font-size="16" fill="#475569">立即或尽快</text>
-<text x="896" y="588" font-size="16" fill="#475569">接管。</text>
+<text x="40" y="474" font-size="20" fill="#059669" font-weight="700">状态提示：至少要区分 5 类</text>
+<rect x="40" y="490" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="530" font-size="20" fill="#059669" font-weight="700">就绪</text>
+<text x="56" y="570" font-size="16" fill="#475569">功能可用，</text>
+<text x="56" y="598" font-size="16" fill="#475569">但未激活。</text>
+<rect x="250" y="490" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="266" y="530" font-size="20" fill="#059669" font-weight="700">激活</text>
+<text x="266" y="570" font-size="16" fill="#475569">系统正在执行</text>
+<text x="266" y="598" font-size="16" fill="#475569">DDT。</text>
+<rect x="460" y="490" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="476" y="530" font-size="20" fill="#059669" font-weight="700">退出</text>
+<text x="476" y="570" font-size="16" fill="#475569">系统不再控制，</text>
+<text x="476" y="598" font-size="16" fill="#475569">驾驶人接管。</text>
+<rect x="670" y="490" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="686" y="530" font-size="20" fill="#059669" font-weight="700">降级/故障</text>
+<text x="686" y="570" font-size="16" fill="#475569">能力受限，</text>
+<text x="686" y="598" font-size="16" fill="#475569">需要关注。</text>
+<rect x="880" y="490" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="896" y="530" font-size="20" fill="#059669" font-weight="700">接管请求</text>
+<text x="896" y="570" font-size="16" fill="#475569">立即或尽快</text>
+<text x="896" y="598" font-size="16" fill="#475569">接管。</text>
 </svg>
