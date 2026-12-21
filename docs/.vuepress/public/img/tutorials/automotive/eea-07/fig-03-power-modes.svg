@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-label="图 3 电源模式表。电源模式是软件与配电的接口，每个状态定义了哪些支路带电、允许的静态电流上限以及唤醒源。表格五列为模式、KL30 支路、KL15 支路、静态电流目标、唤醒源；五行为休眠、待机、运行、诊断、紧急下电。休眠为记忆类保持、断开、按项目规范通常为毫安级、CAN 唤醒、硬线、RTC；待机为保持、断开、略高、同上 + 网络管理；运行为保持、接通、不适用、—；诊断为保持、按需接通、不适用、诊断请求；紧急下电为关键支路保持、断开、不适用、碰撞信号。静态电流目标是整车级约束，必须按所有节点之和核算，而不是逐节点各自达标。">
+  <title>图 3 电源模式表</title>
+  <desc>依据原文「核心概念」与「关键设计与示例：电源模式表」绘制：5 个模式 × 5 列，逐字对应原文电源模式表；底部为静态电流整车级约束与模式定义不清的提醒。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <clipPath id="tableClip">
+      <rect x="56" y="126" width="1008" height="416" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect width="1120" height="740" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 电源模式表</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">电源模式是软件与配电的接口：每个状态定义哪些支路带电、允许的静态电流上限以及唤醒源</text>
+
+  <g clip-path="url(#tableClip)">
+  <rect x="57" y="127" width="1006" height="54" fill="#EFF6FF"/>
+  <text x="72" y="160" font-size="19" font-weight="700" fill="#1E3A8A">模式</text>
+  <text x="212" y="160" font-size="19" font-weight="700" fill="#1E3A8A">KL30 支路</text>
+  <text x="402" y="160" font-size="19" font-weight="700" fill="#1E3A8A">KL15 支路</text>
+  <text x="552" y="160" font-size="19" font-weight="700" fill="#1E3A8A">静态电流目标</text>
+  <text x="832" y="160" font-size="19" font-weight="700" fill="#1E3A8A">唤醒源</text>
+  <line x1="57" y1="182" x2="1063" y2="182" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="57" y="182" width="1006" height="72" fill="#FFFFFF"/>
+  <text x="72" y="226" font-size="18" font-weight="400" fill="#0F172A">休眠</text>
+  <text x="212" y="226" font-size="18" font-weight="400" fill="#0F172A">记忆类保持</text>
+  <text x="402" y="226" font-size="18" font-weight="400" fill="#0F172A">断开</text>
+  <text x="552" y="226" font-size="18" font-weight="400" fill="#0F172A">按项目规范，通常为毫安级</text>
+  <text x="832" y="226" font-size="18" font-weight="400" fill="#0F172A">CAN 唤醒、硬线、RTC</text>
+  <rect x="57" y="254" width="1006" height="72" fill="#F8FAFC"/>
+  <text x="72" y="298" font-size="18" font-weight="400" fill="#0F172A">待机</text>
+  <text x="212" y="298" font-size="18" font-weight="400" fill="#0F172A">保持</text>
+  <text x="402" y="298" font-size="18" font-weight="400" fill="#0F172A">断开</text>
+  <text x="552" y="298" font-size="18" font-weight="400" fill="#0F172A">略高</text>
+  <text x="832" y="298" font-size="18" font-weight="400" fill="#0F172A">同上 + 网络管理</text>
+  <rect x="57" y="326" width="1006" height="72" fill="#FFFFFF"/>
+  <text x="72" y="370" font-size="18" font-weight="400" fill="#0F172A">运行</text>
+  <text x="212" y="370" font-size="18" font-weight="400" fill="#0F172A">保持</text>
+  <text x="402" y="370" font-size="18" font-weight="400" fill="#0F172A">接通</text>
+  <text x="552" y="370" font-size="18" font-weight="400" fill="#0F172A">不适用</text>
+  <text x="832" y="370" font-size="18" font-weight="400" fill="#0F172A">—</text>
+  <rect x="57" y="398" width="1006" height="72" fill="#F8FAFC"/>
+  <text x="72" y="442" font-size="18" font-weight="400" fill="#0F172A">诊断</text>
+  <text x="212" y="442" font-size="18" font-weight="400" fill="#0F172A">保持</text>
+  <text x="402" y="442" font-size="18" font-weight="400" fill="#0F172A">按需接通</text>
+  <text x="552" y="442" font-size="18" font-weight="400" fill="#0F172A">不适用</text>
+  <text x="832" y="442" font-size="18" font-weight="400" fill="#0F172A">诊断请求</text>
+  <rect x="57" y="470" width="1006" height="72" fill="#FFF7ED"/>
+  <text x="72" y="514" font-size="18" font-weight="700" fill="#C2410C">紧急下电</text>
+  <text x="212" y="514" font-size="18" font-weight="400" fill="#0F172A">关键支路保持</text>
+  <text x="402" y="514" font-size="18" font-weight="400" fill="#0F172A">断开</text>
+  <text x="552" y="514" font-size="18" font-weight="400" fill="#0F172A">不适用</text>
+  <text x="832" y="514" font-size="18" font-weight="400" fill="#0F172A">碰撞信号</text>
+  <line x1="57" y1="254" x2="1063" y2="254" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="57" y1="326" x2="1063" y2="326" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="57" y1="398" x2="1063" y2="398" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="57" y1="470" x2="1063" y2="470" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="57" y1="182" x2="1063" y2="182" stroke="#2563EB" stroke-width="1.5"/>
+  </g>
+  <rect x="56" y="126" width="1008" height="416" fill="none" stroke="#475569" stroke-width="1.5" rx="10"/>
+
+  <rect x="56" y="566" width="1008" height="140" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="80" y="606" font-size="18" font-weight="700" fill="#C2410C">静态电流目标是整车级约束，必须按「所有节点之和」核算，而不是逐节点各自达标。</text>
+  <text x="80" y="638" font-size="16" font-weight="400" fill="#0F172A">一个节点超标几毫安，乘以几十个节点就是可观的亏电风险。</text>
+  <text x="80" y="672" font-size="16" font-weight="400" fill="#475569">模式定义不清，会出现「某个控制器在整车休眠后仍被反复唤醒」的经典问题，最终表现为蓄电池亏电。</text>
+</svg>

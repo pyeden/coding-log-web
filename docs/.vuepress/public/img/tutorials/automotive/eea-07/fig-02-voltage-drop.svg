@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="图 2 座椅加热支路压降核算算例。负载为座椅加热，稳态 8 A，浪涌 12 A（200 ms）；导线为 2.5 mm² 铜，单程 3.5 m，往返 7 m；铜电阻率（20 ℃）约 0.0175 Ω·mm²/m；R 约等于 0.0175 × 7 / 2.5 约等于 0.049 Ω；ΔU 约等于 8 × 0.049 约等于 0.39 V，12 V 系统约 3.3%。工程上通常要求关键负载末端压降控制在额定电压的 5% 以内，具体阈值按项目规范。高温会提高铜的电阻率，长线束与高环境温度必须按最坏工况重算；保险选型要同时满足大于稳态电流、能承受浪涌而不误断、并在短路时先于导线熔断。">
+  <title>图 2 座椅加热支路压降核算算例</title>
+  <desc>依据原文「关键设计与示例：负载与压降核算」绘制：左侧为算例输入（负载、导线、铜电阻率与 20 ℃），右侧为三步计算（R、ΔU、百分比），中部为 5% 阈值刻度条与 3.3% 位置，底部为高温重算提醒与保险选型三条件。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 座椅加热支路压降核算算例</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">ΔU = I × R；R 由导线长度、截面积与温度决定；关键负载末端压降通常要求 5% 以内</text>
+
+  <rect x="56" y="126" width="492" height="232" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="126" width="492" height="6" fill="#2563EB" rx="3"/>
+  <text x="76" y="168" font-size="22" font-weight="700" fill="#2563EB">算例输入</text>
+  <text x="76" y="208" font-size="18" font-weight="400" fill="#0F172A">负载：座椅加热</text>
+  <text x="76" y="240" font-size="18" font-weight="400" fill="#0F172A">稳态 8 A，浪涌 12 A（200 ms）</text>
+  <text x="76" y="272" font-size="18" font-weight="400" fill="#0F172A">导线：2.5 mm² 铜，单程 3.5 m，往返 7 m</text>
+  <text x="76" y="304" font-size="17" font-weight="400" fill="#0F172A">铜电阻率（20 ℃）：约 0.0175 Ω·mm²/m</text>
+  <text x="76" y="338" font-size="16" font-weight="400" fill="#475569">选型至少算三件事：稳态电流、浪涌电流、末端压降</text>
+
+  <rect x="572" y="126" width="492" height="232" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="572" y="126" width="492" height="6" fill="#059669" rx="3"/>
+  <text x="592" y="168" font-size="22" font-weight="700" fill="#059669">计算步骤</text>
+  <text x="592" y="214" font-size="20" font-weight="400" fill="#0F172A">① R ≈ 0.0175 × 7 / 2.5 ≈ 0.049 Ω</text>
+  <text x="592" y="258" font-size="20" font-weight="400" fill="#0F172A">② ΔU ≈ 8 × 0.049 ≈ 0.39 V</text>
+  <text x="592" y="302" font-size="20" font-weight="400" fill="#0F172A">③ 12 V 系统约 3.3%</text>
+  <text x="592" y="340" font-size="16" font-weight="400" fill="#475569">压降用最朴素的欧姆定律核算：ΔU = I × R</text>
+
+  <rect x="56" y="386" width="1008" height="196" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" rx="12"/>
+  <text x="76" y="426" font-size="22" font-weight="700" fill="#2563EB">5% 压降阈值</text>
+  <text x="76" y="460" font-size="16" font-weight="400" fill="#0F172A">工程上通常要求关键负载末端压降控制在额定电压的 5% 以内，具体阈值按项目规范。</text>
+
+  <rect x="88" y="492" width="880" height="32" fill="#E2E8F0" rx="6"/>
+  <rect x="88" y="492" width="581" height="32" fill="#059669" rx="6"/>
+  <line x1="669" y1="486" x2="669" y2="530" stroke="#EA580C" stroke-width="2"/>
+  <text x="669" y="478" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">本算例 0.39 V ≈ 3.3%</text>
+  <text x="968" y="478" font-size="16" font-weight="700" fill="#475569" text-anchor="end">5% 阈值</text>
+  <text x="76" y="560" font-size="16" font-weight="400" fill="#0F172A">本算例：ΔU ≈ 8 × 0.049 ≈ 0.39 V（12 V 系统约 3.3%）；阈值 5% 以内</text>
+
+  <rect x="56" y="608" width="492" height="124" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="76" y="644" font-size="20" font-weight="700" fill="#C2410C">高温重算</text>
+  <text x="76" y="678" font-size="16" font-weight="400" fill="#0F172A">高温会提高铜的电阻率，长线束与高环境温度</text>
+  <text x="76" y="706" font-size="16" font-weight="400" fill="#0F172A">必须按最坏工况重算。</text>
+
+  <rect x="572" y="608" width="492" height="124" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="592" y="644" font-size="20" font-weight="700" fill="#2563EB">保险选型三条件</text>
+  <text x="592" y="678" font-size="16" font-weight="400" fill="#0F172A">大于稳态电流；能承受浪涌而不误断；</text>
+  <text x="592" y="706" font-size="16" font-weight="400" fill="#0F172A">并在短路时先于导线熔断。</text>
+</svg>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="图 1 电源分级与配电执行器件演进。名称源自德系端子编号习惯，常电供休眠唤醒与记忆，受控电供运行负载。三路电源分级为常电 KL30 直接接蓄电池、点火唤醒 KL15 随整车状态切换、搭铁 KL31；实际项目中会扩展出多个受控支路，但语义不变。配电执行器件从保险丝与继电器，演进到智能高边开关 High-Side Switch 与电子保险 eFuse；后者的价值不是更先进，而是可诊断、可复位、可编程限流：能区分短路与浪涌，能在故障消失后自动恢复，也能把故障事件上报给整车。">
+  <title>图 1 电源分级与配电执行器件演进</title>
+  <desc>依据原文「核心概念」绘制：上排三张卡片依次为 KL30 常电、KL15 点火/唤醒、KL31 搭铁；下排为配电执行器件演进，从保险丝与继电器到智能高边开关与电子保险 eFuse；底部横幅为 eFuse 的可诊断、可复位、可编程限流价值。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="720" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 电源分级与配电执行器件演进</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">名称源自德系端子编号习惯；常电供休眠唤醒与记忆，受控电供运行负载</text>
+
+  <rect x="56" y="126" width="320" height="196" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="126" width="320" height="6" fill="#2563EB" rx="3"/>
+  <text x="76" y="170" font-size="22" font-weight="700" fill="#2563EB">KL30 · 常电</text>
+  <text x="76" y="216" font-size="18" font-weight="400" fill="#0F172A">直接接蓄电池</text>
+  <text x="76" y="252" font-size="16" font-weight="400" fill="#0F172A">供休眠唤醒与记忆</text>
+
+  <rect x="400" y="126" width="320" height="196" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="400" y="126" width="320" height="6" fill="#059669" rx="3"/>
+  <text x="420" y="170" font-size="22" font-weight="700" fill="#059669">KL15 · 点火/唤醒</text>
+  <text x="420" y="216" font-size="18" font-weight="400" fill="#0F172A">随整车状态切换</text>
+  <text x="420" y="252" font-size="16" font-weight="400" fill="#0F172A">供运行负载</text>
+
+  <rect x="744" y="126" width="320" height="196" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="744" y="126" width="320" height="6" fill="#EA580C" rx="3"/>
+  <text x="764" y="170" font-size="22" font-weight="700" fill="#EA580C">KL31 · 搭铁</text>
+  <text x="764" y="212" font-size="16" font-weight="400" fill="#0F172A">名称源自德系端子编号习惯</text>
+  <text x="764" y="244" font-size="16" font-weight="400" fill="#0F172A">实际项目中会扩展出多个受控支路</text>
+  <text x="764" y="276" font-size="16" font-weight="400" fill="#0F172A">但语义不变</text>
+
+  <text x="56" y="374" font-size="22" font-weight="700" fill="#059669">配电执行器件演进</text>
+  <text x="56" y="406" font-size="16" font-weight="400" fill="#475569">从保险丝与继电器，演进到智能高边开关（High-Side Switch）与电子保险（eFuse）</text>
+
+  <rect x="56" y="424" width="234" height="146" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="76" y="464" font-size="20" font-weight="700" fill="#2563EB">保险丝</text>
+  <text x="76" y="506" font-size="16" font-weight="400" fill="#0F172A">大于稳态电流</text>
+  <text x="76" y="536" font-size="16" font-weight="400" fill="#0F172A">短路时先于导线熔断</text>
+
+  <line x1="294" y1="497" x2="308" y2="497" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="314" y="424" width="234" height="146" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="334" y="464" font-size="20" font-weight="700" fill="#2563EB">继电器</text>
+  <text x="334" y="506" font-size="16" font-weight="400" fill="#0F172A">保险丝与继电器</text>
+  <text x="334" y="536" font-size="16" font-weight="400" fill="#475569">配电执行器件</text>
+
+  <line x1="552" y1="497" x2="566" y2="497" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="572" y="424" width="234" height="146" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="592" y="464" font-size="20" font-weight="700" fill="#059669">智能高边开关</text>
+  <text x="592" y="492" font-size="16" font-weight="400" fill="#475569">High-Side Switch</text>
+  <text x="592" y="524" font-size="16" font-weight="400" fill="#0F172A">可诊断、可复位</text>
+  <text x="592" y="554" font-size="16" font-weight="400" fill="#0F172A">可编程限流</text>
+
+  <line x1="810" y1="497" x2="824" y2="497" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="830" y="424" width="234" height="146" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="850" y="464" font-size="20" font-weight="700" fill="#EA580C">电子保险（eFuse）</text>
+  <text x="850" y="498" font-size="16" font-weight="400" fill="#0F172A">能区分短路与浪涌</text>
+  <text x="850" y="526" font-size="16" font-weight="400" fill="#0F172A">故障消失后自动恢复</text>
+  <text x="850" y="554" font-size="16" font-weight="400" fill="#0F172A">故障事件上报整车</text>
+
+  <rect x="56" y="600" width="1008" height="84" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="80" y="634" font-size="18" font-weight="700" fill="#C2410C">价值不是「更先进」，而是可诊断、可复位、可编程限流：</text>
+  <text x="80" y="662" font-size="16" font-weight="400" fill="#0F172A">能区分短路与浪涌，能在故障消失后自动恢复，也能把故障事件上报给整车</text>
+</svg>
