@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="574" viewBox="0 0 1120 574" role="img" aria-label="图 3 追溯链、工具置信度 TCL 与组件鉴定：追溯链至少保持 TSR 到 SSR、架构、单元、测试用例、结果、安全论证 7 个环节，审计时随机抽一条测试要能回溯到安全目标和危害事件；工具置信度 TCL 看工具出错会不会引入或漏掉安全相关缺陷，高 TCL 工具需要鉴定；软件组件鉴定在复用已有组件时要证明它的安全需求、验证证据、配置和使用条件匹配；用过很多年不是鉴定证据，要有需求、测试、缺陷历史和配置边界。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 追溯链、工具置信度（TCL）与组件鉴定</title>
+<desc>追溯至少保持：TSR → SSR → 架构 → 单元 → 测试用例 → 结果 → 安全论证。审计时，随机抽一条测试，要能回溯到安全目标和危害事件。工具置信度（TCL）：工具出错会不会引入或漏掉安全相关缺陷；高 TCL 工具需要鉴定。软件组件鉴定：复用已有组件时，要证明它的安全需求、验证证据、配置和使用条件匹配。用过很多年不是鉴定证据；要有需求、测试、缺陷历史和配置边界。</desc>
+<rect width="1120" height="574" fill="#FFFFFF"/>
+<defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 追溯链、工具置信度（TCL）与组件鉴定</text>
+<text x="40" y="84" font-size="16" fill="#475569">审计时随机抽一条测试，要能回溯到安全目标和危害事件。</text>
+<rect x="40" y="106" width="1040" height="158" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="140" font-size="21" fill="#2563EB" font-weight="700">追溯链：至少保持 7 个环节</text>
+<rect x="64" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="125" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">TSR</text>
+<line x1="189" y1="188" x2="205" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="208" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="269" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">SSR</text>
+<line x1="333" y1="188" x2="349" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="352" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="413" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">架构</text>
+<line x1="477" y1="188" x2="493" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="496" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="557" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">单元</text>
+<line x1="621" y1="188" x2="637" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="640" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="701" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">测试用例</text>
+<line x1="765" y1="188" x2="781" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="784" y="160" width="122" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="845" y="195" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">结果</text>
+<line x1="909" y1="188" x2="925" y2="188" stroke="#2563EB" stroke-width="2" marker-end="url(#arr3)"/>
+<rect x="928" y="160" width="122" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/>
+<text x="989" y="195" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">安全论证</text>
+<text x="64" y="244" font-size="16" fill="#475569">审计时，随机抽一条测试，要能回溯到安全目标和危害事件。</text>
+<rect x="40" y="282" width="1040" height="268" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="316" font-size="21" fill="#EA580C" font-weight="700">工具置信度（TCL）与组件鉴定</text>
+<rect x="64" y="334" width="484" height="118" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="368" font-size="19" fill="#EA580C" font-weight="700">工具置信度（TCL）</text>
+<text x="84" y="402" font-size="16" fill="#475569">工具出错会不会引入或漏掉安全相关缺陷；</text>
+<text x="84" y="430" font-size="16" fill="#475569">高 TCL 工具需要鉴定。</text>
+<rect x="572" y="334" width="484" height="118" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="592" y="368" font-size="19" fill="#EA580C" font-weight="700">软件组件鉴定</text>
+<text x="592" y="402" font-size="16" fill="#475569">复用已有组件时，要证明它的安全需求、</text>
+<text x="592" y="430" font-size="16" fill="#475569">验证证据、配置和使用条件匹配。</text>
+<rect x="64" y="470" width="992" height="54" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="503" font-size="17" fill="#C2410C" font-weight="600">“用过很多年”不是鉴定证据；要有需求、测试、缺陷历史、配置边界。</text>
+</svg>

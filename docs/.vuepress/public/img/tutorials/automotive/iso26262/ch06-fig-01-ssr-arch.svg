@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="832" viewBox="0 0 1120 832" role="img" aria-label="图 1 软件安全需求 SSR 6 要素与软件架构 5 个问题：SSR 来自 TSR，要写清输入信号有效范围超时、故障检测逻辑和阈值、故障反应（降级、切断、报警）、时间约束（FHTI/FTTI）、安全状态和恢复条件、分配到的软件组件和 ASIL；软件架构要回答安全相关和非安全相关功能如何隔离（freedom from interference）、安全机制放在哪一层、共享资源如何保护、故障如何传播和阻断、冗余多样性是否需要；常见机制是 E2E 保护、CRC、序列号、超时、范围检查、合理性检查、双通道比较、独立监控。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 软件安全需求 SSR 6 要素与软件架构 5 个问题</title>
+<desc>软件安全需求（SSR）来自技术安全需求（TSR），要写清：输入信号、有效范围、超时；故障检测逻辑和阈值；故障反应（降级、切断、报警）；时间约束（FHTI/FTTI）；安全状态和恢复条件；分配到的软件组件和 ASIL。不要把实现细节写成需求，也不要把需求写成一句做好监控。软件架构设计要回答：安全相关和非安全相关功能如何隔离（freedom from interference）；安全机制放在哪一层：驱动、OS、应用、独立监控核；共享资源如何保护：内存、调度、通信、看门狗；故障如何传播、如何被阻断；冗余/多样性是否需要。常见机制：E2E 保护、CRC、序列号、超时、范围检查、合理性检查、双通道比较、独立监控。</desc>
+<rect width="1120" height="832" fill="#FFFFFF"/>
+<defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 软件安全需求（SSR）6 要素与软件架构 5 个问题</text>
+<text x="40" y="84" font-size="16" fill="#475569">SSR 来自 TSR；软件架构要回答隔离、机制层次、共享资源、故障传播与冗余多样性。</text>
+<rect x="40" y="106" width="1040" height="234" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="140" font-size="21" fill="#2563EB" font-weight="700">软件安全需求（SSR）6 要素：SSR 来自技术安全需求（TSR），要写清</text>
+<rect x="64" y="154" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="90" cy="192" r="13" fill="#2563EB"/>
+<text x="90" y="198" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="112" y="198" font-size="16" fill="#475569">输入信号、有效范围、超时</text>
+<rect x="400" y="154" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="426" cy="192" r="13" fill="#2563EB"/>
+<text x="426" y="198" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="448" y="198" font-size="16" fill="#475569">故障检测逻辑和阈值</text>
+<rect x="736" y="154" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="762" cy="192" r="13" fill="#2563EB"/>
+<text x="762" y="198" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="784" y="198" font-size="16" fill="#475569">故障反应（降级、切断、报警）</text>
+<rect x="64" y="242" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="90" cy="280" r="13" fill="#2563EB"/>
+<text x="90" y="286" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="112" y="286" font-size="16" fill="#475569">时间约束（FHTI/FTTI）</text>
+<rect x="400" y="242" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="426" cy="280" r="13" fill="#2563EB"/>
+<text x="426" y="286" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="448" y="286" font-size="16" fill="#475569">安全状态和恢复条件</text>
+<rect x="736" y="242" width="320" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="762" cy="280" r="13" fill="#2563EB"/>
+<text x="762" y="286" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="784" y="286" font-size="16" fill="#475569">分配到的软件组件和 ASIL</text>
+<rect x="40" y="358" width="1040" height="218" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="392" font-size="21" fill="#059669" font-weight="700">软件架构设计要回答的 5 个问题</text>
+<circle cx="72" cy="418" r="4" fill="#059669"/>
+<text x="86" y="424" font-size="16" fill="#475569">安全相关和非安全相关功能如何隔离（freedom from interference）</text>
+<circle cx="72" cy="451" r="4" fill="#059669"/>
+<text x="86" y="457" font-size="16" fill="#475569">安全机制放在哪一层：驱动、OS、应用、独立监控核</text>
+<circle cx="72" cy="484" r="4" fill="#059669"/>
+<text x="86" y="490" font-size="16" fill="#475569">共享资源如何保护：内存、调度、通信、看门狗</text>
+<circle cx="72" cy="517" r="4" fill="#059669"/>
+<text x="86" y="523" font-size="16" fill="#475569">故障如何传播、如何被阻断</text>
+<circle cx="72" cy="550" r="4" fill="#059669"/>
+<text x="86" y="556" font-size="16" fill="#475569">冗余/多样性是否需要</text>
+<rect x="40" y="594" width="1040" height="214" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="628" font-size="21" fill="#EA580C" font-weight="700">常见机制（原文「软件架构」列出）</text>
+<rect x="64" y="646" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="182" y="677" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">E2E 保护</text>
+<rect x="316" y="646" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="434" y="677" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">CRC</text>
+<rect x="568" y="646" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="686" y="677" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">序列号</text>
+<rect x="820" y="646" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="938" y="677" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">超时</text>
+<rect x="64" y="706" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="182" y="737" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">范围检查</text>
+<rect x="316" y="706" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="434" y="737" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">合理性检查</text>
+<rect x="568" y="706" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="686" y="737" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">双通道比较</text>
+<rect x="820" y="706" width="236" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="938" y="737" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">独立监控</text>
+<text x="64" y="788" font-size="16" fill="#C2410C">原文提醒：不要把“实现细节”写成需求，也不要把“需求”写成一句“做好监控”。</text>
+</svg>

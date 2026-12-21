@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="704" viewBox="0 0 1120 704" role="img" aria-label="图 2 软件验证四层与免于干扰：验证分单元测试（语句/分支覆盖、边界、故障注入）、集成测试（接口、时序、资源竞争、故障传播）、嵌入式软件测试（目标板、真实外设、时序）、系统/整车测试（与硬件、网络、执行器一起验证），ASIL 越高要求越高，不要只用功能测试通过证明安全需求；免于干扰要证明低 ASIL 功能不会拖垮高 ASIL 功能，干扰分时间（CPU 抢占、中断风暴、任务超时）、空间（内存越界、栈溢出、共享缓冲区）、通信（总线拥塞、消息丢失）、执行（看门狗、复位、电源）四类；隔离靠 MPU/MMU、分区 OS、时间监控、内存保护、独立核，并要有验证证据。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 软件验证四层与免于干扰</title>
+<desc>软件验证通常分层：单元测试（语句/分支覆盖、边界、故障注入）；集成测试（接口、时序、资源竞争、故障传播）；嵌入式软件测试（目标板、真实外设、时序）；系统/整车测试（与硬件、网络、执行器一起验证）。ASIL 越高，对方法组合、独立性、覆盖率的要求越高。不要只用功能测试通过证明安全需求。同一 ECU 上混跑不同 ASIL 功能时，要证明低 ASIL 功能不会拖垮高 ASIL 功能：时间干扰（CPU 抢占、中断风暴、任务超时）、空间干扰（内存越界、栈溢出、共享缓冲区）、通信干扰（总线拥塞、消息丢失）、执行干扰（看门狗、复位、电源）。隔离靠 MPU/MMU、分区 OS、时间监控、内存保护、独立核等机制，并要有验证证据。</desc>
+<rect width="1120" height="704" fill="#FFFFFF"/>
+<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 软件验证四层与免于干扰（Freedom from Interference）</text>
+<text x="40" y="84" font-size="16" fill="#475569">ASIL 越高要求越高；混跑不同 ASIL 功能时要证明互不拖垮。</text>
+<rect x="40" y="106" width="1040" height="214" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="140" font-size="21" fill="#2563EB" font-weight="700">验证方法：软件验证通常分 4 层</text>
+<rect x="64" y="156" width="227" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="76" y="188" font-size="18" fill="#2563EB" font-weight="700">单元测试</text>
+<text x="76" y="218" font-size="16" fill="#475569">语句/分支覆盖、边界、</text>
+<text x="76" y="244" font-size="16" fill="#475569">故障注入</text>
+<line x1="294" y1="210" x2="316" y2="210" stroke="#2563EB" stroke-width="2" marker-end="url(#arr2)"/>
+<rect x="319" y="156" width="227" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="331" y="188" font-size="18" fill="#2563EB" font-weight="700">集成测试</text>
+<text x="331" y="218" font-size="16" fill="#475569">接口、时序、资源竞争、</text>
+<text x="331" y="244" font-size="16" fill="#475569">故障传播</text>
+<line x1="549" y1="210" x2="571" y2="210" stroke="#2563EB" stroke-width="2" marker-end="url(#arr2)"/>
+<rect x="574" y="156" width="227" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="586" y="188" font-size="18" fill="#2563EB" font-weight="700">嵌入式软件测试</text>
+<text x="586" y="218" font-size="16" fill="#475569">目标板、真实外设、</text>
+<text x="586" y="244" font-size="16" fill="#475569">时序</text>
+<line x1="804" y1="210" x2="826" y2="210" stroke="#2563EB" stroke-width="2" marker-end="url(#arr2)"/>
+<rect x="829" y="156" width="227" height="108" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="841" y="188" font-size="18" fill="#2563EB" font-weight="700">系统/整车测试</text>
+<text x="841" y="218" font-size="16" fill="#475569">与硬件、网络、执行器</text>
+<text x="841" y="244" font-size="16" fill="#475569">一起验证</text>
+<text x="64" y="298" font-size="16" fill="#475569">ASIL 越高，对方法组合、独立性、覆盖率的要求越高。不要只用“功能测试通过”证明安全需求。</text>
+<rect x="40" y="338" width="1040" height="342" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="372" font-size="21" fill="#059669" font-weight="700">免于干扰：低 ASIL 功能不会拖垮高 ASIL 功能</text>
+<text x="64" y="402" font-size="16" fill="#475569">同一 ECU 上混跑不同 ASIL 功能时，要证明低 ASIL 功能不会拖垮高 ASIL 功能。</text>
+<rect x="64" y="418" width="239" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="78" y="452" font-size="18" fill="#059669" font-weight="700">时间干扰</text>
+<text x="78" y="482" font-size="16" fill="#475569">CPU 抢占、中断风暴、</text>
+<text x="78" y="508" font-size="16" fill="#475569">任务超时</text>
+<rect x="315" y="418" width="239" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="329" y="452" font-size="18" fill="#059669" font-weight="700">空间干扰</text>
+<text x="329" y="482" font-size="16" fill="#475569">内存越界、栈溢出、</text>
+<text x="329" y="508" font-size="16" fill="#475569">共享缓冲区</text>
+<rect x="566" y="418" width="239" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="580" y="452" font-size="18" fill="#059669" font-weight="700">通信干扰</text>
+<text x="580" y="482" font-size="16" fill="#475569">总线拥塞、消息丢失</text>
+<rect x="817" y="418" width="239" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="831" y="452" font-size="18" fill="#059669" font-weight="700">执行干扰</text>
+<text x="831" y="482" font-size="16" fill="#475569">看门狗、复位、电源</text>
+<text x="64" y="566" font-size="16" fill="#059669" font-weight="700">隔离手段</text>
+<rect x="64" y="578" width="186" height="50" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="157" y="610" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">MPU/MMU</text>
+<rect x="262" y="578" width="186" height="50" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="355" y="610" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">分区 OS</text>
+<rect x="460" y="578" width="186" height="50" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="553" y="610" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">时间监控</text>
+<rect x="658" y="578" width="186" height="50" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="751" y="610" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">内存保护</text>
+<rect x="856" y="578" width="186" height="50" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="949" y="610" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">独立核</text>
+<text x="64" y="660" font-size="16" fill="#C2410C">原文提醒：隔离要靠这些机制，并要有验证证据。</text>
+</svg>
