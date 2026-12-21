@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1650" width="1120" height="1650" role="img" aria-label="WeakMap 图：只接受对象作为键名（null 除外）与键名所指向的对象不计入垃圾回收机制两个区别、没有 size/forEach/clear 与只有 get/set/has/delete 四个方法、node --expose-gc 内存示例，以及 DOM 节点与私有属性的用途；示例与输出取自原文。">
+  <title>WeakMap：键名只能是对象，键名是弱引用</title>
+  <desc>对应原文「WeakMap」的「含义」「WeakMap 的语法」「WeakMap 的示例」「WeakMap 的用途」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1650" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">WeakMap：键名只能是对象，键名是弱引用</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「WeakMap」的「含义」「WeakMap 的语法」「WeakMap 的示例」「WeakMap 的用途」</text>
+  <rect x="48" y="120" width="1024" height="668" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">一、含义：键名只能是对象，键名是弱引用</text>
+  <text x="72" y="188" font-size="16" fill="#475569">WeakMap 结构与 Map 结构类似，也是用于生成键值对的集合</text>
+  <text class="mono" x="72" y="214" font-size="16" fill="#0F172A">const wm1 = new WeakMap(); const key = {foo: 1}; wm1.set(key, 2); wm1.get(key) // 2</text>
+  <text class="mono" x="72" y="240" font-size="16" fill="#0F172A">const wm2 = new WeakMap([[k1, 'foo'], [k2, 'bar']]); wm2.get(k2) // "bar"</text>
+  <text x="72" y="266" font-size="16" fill="#475569">WeakMap 与 Map 的区别有两点</text>
+  <text x="72" y="292" font-size="16" fill="#475569">首先，WeakMap 只接受对象作为键名（null 除外），不接受其他类型的值作为键名</text>
+  <text class="mono" x="72" y="318" font-size="16" fill="#0F172A">map.set(1, 2) // TypeError: 1 is not an object!</text>
+  <text class="mono" x="72" y="344" font-size="16" fill="#0F172A">map.set(Symbol(), 2) // TypeError: Invalid value used as weak map key</text>
+  <text class="mono" x="72" y="370" font-size="16" fill="#0F172A">map.set(null, 2) // TypeError: Invalid value used as weak map key</text>
+  <text x="72" y="396" font-size="16" fill="#475569">其次，WeakMap 的键名所指向的对象，不计入垃圾回收机制</text>
+  <text x="72" y="422" font-size="16" fill="#475569">WeakMap 的设计目的在于，有时我们想在某个对象上面存放一些数据，但是这会形成对于这个对象的引用</text>
+  <text class="mono" x="72" y="448" font-size="16" fill="#0F172A">const e1 = document.getElementById('foo'); const e2 = document.getElementById('bar');</text>
+  <text class="mono" x="72" y="474" font-size="16" fill="#0F172A">const arr = [[e1, 'foo 元素'], [e2, 'bar 元素']];</text>
+  <text x="72" y="500" font-size="16" fill="#475569">一旦不再需要这两个对象，我们就必须手动删除这个引用：arr[0] = null; arr[1] = null;</text>
+  <text x="72" y="526" font-size="16" fill="#475569">一旦忘了写，就会造成内存泄露</text>
+  <text x="72" y="552" font-size="16" fill="#475569">WeakMap 的键名所引用的对象都是弱引用，即垃圾回收机制不将该引用考虑在内</text>
+  <text x="72" y="578" font-size="16" fill="#475569">只要所引用的对象的其他引用都被清除，WeakMap 里面的键名对象和所对应的键值对会自动消失</text>
+  <text x="72" y="604" font-size="16" fill="#475569">典型应用场景：在网页的 DOM 元素上添加数据，当该 DOM 元素被清除，记录就会自动被移除</text>
+  <text class="mono" x="72" y="630" font-size="16" fill="#0F172A">const wm = new WeakMap(); const element = document.getElementById('example');</text>
+  <text class="mono" x="72" y="656" font-size="16" fill="#0F172A">wm.set(element, 'some information'); wm.get(element) // "some information"</text>
+  <text x="72" y="682" font-size="16" fill="#475569">上面的 DOM 节点对象的引用计数是 1，而不是 2</text>
+  <text x="72" y="708" font-size="16" fill="#475569">注意，WeakMap 弱引用的只是键名，而不是键值。键值依然是正常引用</text>
+  <text class="mono" x="72" y="734" font-size="16" fill="#0F172A">const wm = new WeakMap(); let key = {}; let obj = {foo: 1}; wm.set(key, obj);</text>
+  <text class="mono" x="72" y="760" font-size="16" fill="#0F172A">obj = null; wm.get(key) // Object {foo: 1}</text>
+  <rect x="48" y="812" width="1024" height="330" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="848" font-size="22" fill="#059669" font-weight="700">二、语法与示例：没有 size、forEach、clear</text>
+  <text x="72" y="880" font-size="16" fill="#475569">WeakMap 与 Map 在 API 上的区别主要是两个：一是没有遍历操作（没有 keys()、values() 和 entries() 方法），也没有 size 属性</text>
+  <text x="72" y="906" font-size="16" fill="#475569">二是无法清空，即不支持 clear 方法；WeakMap 只有四个方法可用：get()、set()、has()、delete()</text>
+  <text class="mono" x="72" y="932" font-size="16" fill="#0F172A">const wm = new WeakMap(); wm.size // undefined; wm.forEach // undefined; wm.clear // undefined</text>
+  <text x="72" y="958" font-size="16" fill="#475569">WeakMap 的例子很难演示，因为无法观察它里面的引用会自动消失</text>
+  <text x="72" y="984" font-size="16" fill="#475569">打开 Node 命令行：$ node --expose-gc；--expose-gc 参数表示允许手动执行垃圾回收机制</text>
+  <text x="72" y="1010" font-size="16" fill="#475569">global.gc(); process.memoryUsage(); // heapUsed 为 4M 左右</text>
+  <text class="mono" x="72" y="1036" font-size="16" fill="#0F172A">let key = new Array(5 * 1024 * 1024);</text>
+  <text x="72" y="1062" font-size="16" fill="#475569">wm.set(key, 1); // key 数组实际被引用了两次，但 WeakMap 是弱引用，引用计数还是1</text>
+  <text x="72" y="1088" font-size="16" fill="#475569">global.gc(); process.memoryUsage(); // 这时内存占用 heapUsed 增加到 45M 了</text>
+  <text x="72" y="1114" font-size="16" fill="#475569">key = null; global.gc(); process.memoryUsage(); // 内存占用 heapUsed 变回 4M 左右</text>
+  <rect x="48" y="1166" width="1024" height="460" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1202" font-size="22" fill="#C2410C" font-weight="700">三、用途：DOM 节点与私有属性</text>
+  <text x="72" y="1234" font-size="16" fill="#475569">WeakMap 应用的典型场合就是 DOM 节点作为键名</text>
+  <text class="mono" x="72" y="1260" font-size="16" fill="#0F172A">let myElement = document.getElementById('logo'); let myWeakmap = new WeakMap();</text>
+  <text class="mono" x="72" y="1286" font-size="16" fill="#0F172A">myWeakmap.set(myElement, {timesClicked: 0});</text>
+  <text class="mono" x="72" y="1312" font-size="16" fill="#0F172A">myElement.addEventListener('click', function() {</text>
+  <text class="mono" x="72" y="1338" font-size="16" fill="#0F172A">  let logoData = myWeakmap.get(myElement); logoData.timesClicked++;</text>
+  <text class="mono" x="72" y="1364" font-size="16" fill="#0F172A">}, false);</text>
+  <text x="72" y="1390" font-size="16" fill="#475569">一旦这个 DOM 节点删除，该状态就会自动消失，不存在内存泄漏风险</text>
+  <text x="72" y="1416" font-size="16" fill="#475569">WeakMap 的另一个用处是部署私有属性</text>
+  <text class="mono" x="72" y="1442" font-size="16" fill="#0F172A">const _counter = new WeakMap(); const _action = new WeakMap();</text>
+  <text class="mono" x="72" y="1468" font-size="16" fill="#0F172A">class Countdown { constructor(counter, action) {</text>
+  <text class="mono" x="72" y="1494" font-size="16" fill="#0F172A">  _counter.set(this, counter); _action.set(this, action); }</text>
+  <text class="mono" x="72" y="1520" font-size="16" fill="#0F172A">  dec() { let counter = _counter.get(this); if (counter &lt; 1) return; counter--;</text>
+  <text class="mono" x="72" y="1546" font-size="16" fill="#0F172A">    _counter.set(this, counter); if (counter === 0) { _action.get(this)(); } } }</text>
+  <text class="mono" x="72" y="1572" font-size="16" fill="#0F172A">const c = new Countdown(2, () =&gt; console.log('DONE')); c.dec(); c.dec(); // DONE</text>
+  <text x="72" y="1598" font-size="16" fill="#475569">Countdown 类的两个内部属性 _counter 和 _action，是实例的弱引用，所以如果删除实例，它们也就随之消失，不会造成内存泄漏</text>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1494" width="1120" height="1494" role="img" aria-label="Set 图：基本用法（new Set、add、size、数组去重、Same-value-zero equality）、Set 实例的属性和方法（add/delete/has/clear、Array.from）与遍历操作（keys/values/entries/forEach、扩展运算符、并集交集差集）；示例与输出取自原文。">
+  <title>Set：基本用法、实例方法与遍历</title>
+  <desc>对应原文「Set」的「基本用法」「Set 实例的属性和方法」「遍历操作」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1494" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Set：基本用法、实例方法与遍历</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「Set」的「基本用法」「Set 实例的属性和方法」「遍历操作」</text>
+  <rect x="48" y="120" width="1024" height="460" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">一、基本用法：成员的值都是唯一的</text>
+  <text x="72" y="188" font-size="16" fill="#475569">ES6 提供了新的数据结构 Set。它类似于数组，但是成员的值都是唯一的，没有重复的值</text>
+  <text x="72" y="214" font-size="16" fill="#475569">Set 本身是一个构造函数，用来生成 Set 数据结构</text>
+  <text class="mono" x="72" y="240" font-size="16" fill="#0F172A">const s = new Set(); [2, 3, 5, 4, 5, 2, 2].forEach(x =&gt; s.add(x));</text>
+  <text class="mono" x="72" y="266" font-size="16" fill="#0F172A">for (let i of s) { console.log(i); } // 2 3 5 4</text>
+  <text x="72" y="292" font-size="16" fill="#475569">Set 函数可以接受一个数组（或者具有 iterable 接口的其他数据结构）作为参数，用来初始化</text>
+  <text class="mono" x="72" y="318" font-size="16" fill="#0F172A">new Set([1, 2, 3, 4, 4])  // [1, 2, 3, 4]    items.size // 5</text>
+  <text class="mono" x="72" y="344" font-size="16" fill="#0F172A">new Set(document.querySelectorAll('div'))  // set.size // 56</text>
+  <text x="72" y="370" font-size="16" fill="#475569">去除数组重复成员：[...new Set(array)]；去除字符串里面的重复字符：[...new Set('ababbc')].join('') // "abc"</text>
+  <text x="72" y="396" font-size="16" fill="#475569">向 Set 加入值的时候，不会发生类型转换，所以 5 和 "5" 是两个不同的值</text>
+  <text x="72" y="422" font-size="16" fill="#475569">Set 内部判断两个值是否不同，使用的算法叫做“Same-value-zero equality”，类似于精确相等运算符（===）</text>
+  <text x="72" y="448" font-size="16" fill="#475569">主要的区别是向 Set 加入值时认为 NaN 等于自身，而精确相等运算符认为 NaN 不等于自身</text>
+  <text class="mono" x="72" y="474" font-size="16" fill="#0F172A">let set = new Set(); set.add(NaN); set.add(NaN); set // Set {NaN}</text>
+  <text x="72" y="500" font-size="16" fill="#475569">另外，两个对象总是不相等的</text>
+  <text class="mono" x="72" y="526" font-size="16" fill="#0F172A">set.add({}); set.size // 1    set.add({}); set.size // 2</text>
+  <text x="72" y="552" font-size="16" fill="#475569">两个空对象不相等，所以它们被视为两个值</text>
+  <rect x="48" y="604" width="1024" height="304" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="640" font-size="22" fill="#059669" font-weight="700">二、Set 实例的属性和方法</text>
+  <text x="72" y="672" font-size="16" fill="#475569">Set.prototype.constructor：构造函数，默认就是 Set 函数</text>
+  <text x="72" y="698" font-size="16" fill="#475569">Set.prototype.size：返回 Set 实例的成员总数</text>
+  <text x="72" y="724" font-size="16" fill="#475569">操作方法：add(value) 添加某个值，返回 Set 结构本身；delete(value) 删除，返回布尔值</text>
+  <text x="72" y="750" font-size="16" fill="#475569">has(value) 返回布尔值，表示该值是否为 Set 的成员；clear() 清除所有成员，没有返回值</text>
+  <text class="mono" x="72" y="776" font-size="16" fill="#0F172A">s.add(1).add(2).add(2); s.size // 2; s.has(1) // true; s.has(3) // false</text>
+  <text class="mono" x="72" y="802" font-size="16" fill="#0F172A">s.delete(2); s.has(2) // false</text>
+  <text x="72" y="828" font-size="16" fill="#475569">Array.from 方法可以将 Set 结构转为数组：const array = Array.from(items);</text>
+  <text class="mono" x="72" y="854" font-size="16" fill="#0F172A">function dedupe(array) { return Array.from(new Set(array)); }</text>
+  <text class="mono" x="72" y="880" font-size="16" fill="#0F172A">dedupe([1, 1, 2, 3]) // [1, 2, 3]</text>
+  <rect x="48" y="932" width="1024" height="538" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="968" font-size="22" fill="#C2410C" font-weight="700">三、遍历操作：遍历顺序就是插入顺序</text>
+  <text x="72" y="1000" font-size="16" fill="#475569">Set 实例有四个遍历方法：keys()、values()、entries()、forEach()</text>
+  <text x="72" y="1026" font-size="16" fill="#475569">keys 方法和 values 方法的行为完全一致；entries 每次输出一个数组，它的两个成员完全相等</text>
+  <text class="mono" x="72" y="1052" font-size="16" fill="#0F172A">let set = new Set(['red', 'green', 'blue']);</text>
+  <text class="mono" x="72" y="1078" font-size="16" fill="#0F172A">for (let item of set.entries()) console.log(item);</text>
+  <text class="mono" x="72" y="1104" font-size="16" fill="#0F172A">// ["red", "red"]  ["green", "green"]  ["blue", "blue"]</text>
+  <text class="mono" x="72" y="1130" font-size="16" fill="#0F172A">Set.prototype[Symbol.iterator] === Set.prototype.values // true</text>
+  <text x="72" y="1156" font-size="16" fill="#475569">可以省略 values 方法，直接用 for...of 循环遍历 Set；forEach 依次为键值、键名、集合本身</text>
+  <text x="72" y="1182" font-size="16" fill="#475569">Set 结构的键名就是键值（两者是同一个值），因此第一个参数与第二个参数的值永远都是一样的</text>
+  <text x="72" y="1208" font-size="16" fill="#475569">扩展运算符（...）内部使用 for...of 循环，所以也可以用于 Set 结构</text>
+  <text class="mono" x="72" y="1234" font-size="16" fill="#0F172A">let arr = [3, 5, 2, 2, 5, 5]; let unique = [...new Set(arr)]; // [3, 5, 2]</text>
+  <text class="mono" x="72" y="1260" font-size="16" fill="#0F172A">set = new Set([...set].map(x =&gt; x * 2)); // 返回Set结构：{2, 4, 6}</text>
+  <text class="mono" x="72" y="1286" font-size="16" fill="#0F172A">set = new Set([...set].filter(x =&gt; (x % 2) == 0)); // 返回Set结构：{2, 4}</text>
+  <text x="72" y="1312" font-size="16" fill="#475569">并集：new Set([...a, ...b])；交集：new Set([...a].filter(x =&gt; b.has(x)))</text>
+  <text x="72" y="1338" font-size="16" fill="#475569">差集：new Set([...a].filter(x =&gt; !b.has(x)))</text>
+  <text class="mono" x="72" y="1364" font-size="16" fill="#0F172A">let a = new Set([1, 2, 3]); let b = new Set([4, 3, 2]);</text>
+  <text class="mono" x="72" y="1390" font-size="16" fill="#0F172A">// 并集 Set {1, 2, 3, 4}；交集 set {2, 3}；差集 Set {1}</text>
+  <text x="72" y="1416" font-size="16" fill="#475569">同步改变原来的 Set 结构：set = new Set([...set].map(val =&gt; val * 2));</text>
+  <text class="mono" x="72" y="1442" font-size="16" fill="#0F172A">set = new Set(Array.from(set, val =&gt; val * 2)); // set的值是2, 4, 6</text>
+</svg>

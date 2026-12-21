@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1842" width="1120" height="1842" role="img" aria-label="WeakSet 与 Map 图：WeakSet 的两个区别（成员只能是对象、对象都是弱引用）、不可遍历与 add/delete/has，以及 Map 的任意类型键、set/get/has/delete/size、对象键与内存地址、简单类型键规则、遍历与数据结构转换；示例与输出取自原文。">
+  <title>WeakSet 与 Map：弱引用集合、键值对的集合</title>
+  <desc>对应原文「WeakSet」的「含义」「语法」与「Map」的「含义和基本用法」「实例的属性和操作方法」「遍历方法」「与其他数据结构的互相转换」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1842" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">WeakSet 与 Map：弱引用集合、键值对的集合</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「WeakSet」与「Map」的全部小节</text>
+  <rect x="48" y="120" width="1024" height="616" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">一、WeakSet：成员只能是对象，对象都是弱引用</text>
+  <text x="72" y="188" font-size="16" fill="#475569">WeakSet 结构与 Set 类似，也是不重复的值的集合。但是，它与 Set 有两个区别</text>
+  <text x="72" y="214" font-size="16" fill="#475569">区别一：WeakSet 的成员只能是对象，而不能是其他类型的值</text>
+  <text class="mono" x="72" y="240" font-size="16" fill="#0F172A">const ws = new WeakSet(); ws.add(1) // TypeError: Invalid value used in weak set</text>
+  <text class="mono" x="72" y="266" font-size="16" fill="#0F172A">ws.add(Symbol()) // TypeError: invalid value used in weak set</text>
+  <text x="72" y="292" font-size="16" fill="#475569">区别二：WeakSet 中的对象都是弱引用，即垃圾回收机制不考虑 WeakSet 对该对象的引用</text>
+  <text x="72" y="318" font-size="16" fill="#475569">WeakSet 适合临时存放一组对象，以及存放跟对象绑定的信息</text>
+  <text x="72" y="344" font-size="16" fill="#475569">WeakSet 的成员是不适合引用的，因为它会随时消失；ES6 规定 WeakSet 不可遍历</text>
+  <text x="72" y="370" font-size="16" fill="#475569">构造：const a = [[1, 2], [3, 4]]; const ws = new WeakSet(a); // WeakSet {[1, 2], [3, 4]}</text>
+  <text x="72" y="396" font-size="16" fill="#475569">是 a 数组的成员成为 WeakSet 的成员，而不是 a 数组本身；数组的成员只能是对象</text>
+  <text class="mono" x="72" y="422" font-size="16" fill="#0F172A">const b = [3, 4]; const ws = new WeakSet(b); // Uncaught TypeError: Invalid value used in weak set(…)</text>
+  <text x="72" y="448" font-size="16" fill="#475569">方法：WeakSet.prototype.add(value)、WeakSet.prototype.delete(value)、WeakSet.prototype.has(value)</text>
+  <text class="mono" x="72" y="474" font-size="16" fill="#0F172A">ws.add(window); ws.add(obj); ws.has(window) // true; ws.has(foo) // false</text>
+  <text class="mono" x="72" y="500" font-size="16" fill="#0F172A">ws.delete(window); ws.has(window) // false</text>
+  <text x="72" y="526" font-size="16" fill="#475569">WeakSet 没有 size 属性，没有办法遍历它的成员</text>
+  <text class="mono" x="72" y="552" font-size="16" fill="#0F172A">ws.size // undefined    ws.forEach // undefined</text>
+  <text class="mono" x="72" y="578" font-size="16" fill="#0F172A">ws.forEach(function(item){ console.log('WeakSet has ' + item)})</text>
+  <text class="mono" x="72" y="604" font-size="16" fill="#0F172A">// TypeError: undefined is not a function</text>
+  <text x="72" y="630" font-size="16" fill="#475569">WeakSet 的一个用处，是储存 DOM 节点，而不用担心这些节点从文档移除时，会引发内存泄漏</text>
+  <text class="mono" x="72" y="656" font-size="16" fill="#0F172A">foos.add(this)；method() { if (!foos.has(this)) {</text>
+  <text class="mono" x="72" y="682" font-size="16" fill="#0F172A">  throw new TypeError('Foo.prototype.method 只能在Foo的实例上调用！'); } }</text>
+  <text x="72" y="708" font-size="16" fill="#475569">上面代码保证了 Foo 的实例方法，只能在 Foo 的实例上调用</text>
+  <rect x="48" y="760" width="1024" height="1058" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="796" font-size="22" fill="#059669" font-weight="700">二、Map：键的范围不限于字符串</text>
+  <text x="72" y="828" font-size="16" fill="#475569">JavaScript 的对象（Object）本质上是键值对的集合（Hash 结构），但是传统上只能用字符串当作键</text>
+  <text class="mono" x="72" y="854" font-size="16" fill="#0F172A">const data = {}; const element = document.getElementById('myDiv'); data[element] = 'metadata';</text>
+  <text class="mono" x="72" y="880" font-size="16" fill="#0F172A">data['[object HTMLDivElement]'] // "metadata"</text>
+  <text x="72" y="906" font-size="16" fill="#475569">ES6 提供了 Map 数据结构。它类似于对象，也是键值对的集合，但是“键”的范围不限于字符串</text>
+  <text x="72" y="932" font-size="16" fill="#475569">各种类型的值（包括对象）都可以当作键；Object 结构提供了“字符串—值”的对应，Map 结构提供了“值—值”的对应</text>
+  <text x="72" y="958" font-size="16" fill="#475569">如果你需要“键值对”的数据结构，Map 比 Object 更合适</text>
+  <text class="mono" x="72" y="984" font-size="16" fill="#0F172A">const m = new Map(); const o = {p: 'Hello World'}; m.set(o, 'content'); m.get(o) // "content"</text>
+  <text class="mono" x="72" y="1010" font-size="16" fill="#0F172A">m.has(o) // true    m.delete(o) // true    m.has(o) // false</text>
+  <text x="72" y="1036" font-size="16" fill="#475569">Map 也可以接受一个数组作为参数，该数组的成员是一个个表示键值对的数组</text>
+  <text class="mono" x="72" y="1062" font-size="16" fill="#0F172A">const map = new Map([['name', '张三'], ['title', 'Author']]); map.size // 2; map.get('name') // "张三"</text>
+  <text x="72" y="1088" font-size="16" fill="#475569">任何具有 Iterator 接口、且每个成员都是一个双元素的数组的数据结构都可以当作 Map 构造函数的参数</text>
+  <text x="72" y="1114" font-size="16" fill="#475569">Set 和 Map 都可以用来生成新的 Map：new Map(set)；new Map(m2)</text>
+  <text x="72" y="1140" font-size="16" fill="#475569">如果对同一个键多次赋值，后面的值将覆盖前面的值：map.set(1, 'aaa').set(1, 'bbb'); map.get(1) // "bbb"</text>
+  <text x="72" y="1166" font-size="16" fill="#475569">如果读取一个未知的键，则返回 undefined：new Map().get('asfddfsasadf') // undefined</text>
+  <text x="72" y="1192" font-size="16" fill="#475569">只有对同一个对象的引用，Map 结构才将其视为同一个键：map.set(['a'], 555); map.get(['a']) // undefined</text>
+  <text class="mono" x="72" y="1218" font-size="16" fill="#0F172A">const k1 = ['a']; const k2 = ['a']; map.set(k1, 111).set(k2, 222); get(k1) // 111; get(k2) // 222</text>
+  <text x="72" y="1244" font-size="16" fill="#475569">Map 的键实际上是跟内存地址绑定的，只要内存地址不一样，就视为两个键</text>
+  <text x="72" y="1270" font-size="16" fill="#475569">键是简单类型的值（数字、字符串、布尔值）：0 和 -0 就是一个键；布尔值 true 和字符串 'true' 是两个不同的键</text>
+  <text x="72" y="1296" font-size="16" fill="#475569">undefined 和 null 也是两个不同的键；虽然 NaN 不严格相等于自身，但 Map 将其视为同一个键</text>
+  <text x="72" y="1322" font-size="16" fill="#475569">实例属性 size 返回 Map 结构的成员总数：map.set('foo', true); map.set('bar', false); map.size // 2</text>
+  <text x="72" y="1348" font-size="16" fill="#475569">set(key, value) 设置键名对应的键值，返回整个 Map 结构；如果 key 已经有值，则键值会被更新</text>
+  <text class="mono" x="72" y="1374" font-size="16" fill="#0F172A">let map = new Map().set(1, 'a').set(2, 'b').set(3, 'c');</text>
+  <text x="72" y="1400" font-size="16" fill="#475569">get(key) 读取 key 对应的键值，如果找不到 key，返回 undefined</text>
+  <text x="72" y="1426" font-size="16" fill="#475569">has(key) 返回一个布尔值，表示某个键是否在当前 Map 对象之中；delete(key) 删除某个键，返回 true，失败返回 false</text>
+  <text x="72" y="1452" font-size="16" fill="#475569">clear() 清除所有成员，没有返回值</text>
+  <text x="72" y="1478" font-size="16" fill="#475569">遍历方法：keys() 返回键名的遍历器；values() 返回键值的遍历器；entries() 返回所有成员的遍历器；forEach() 遍历所有成员</text>
+  <text x="72" y="1504" font-size="16" fill="#475569">Map 的遍历顺序就是插入顺序；map[Symbol.iterator] === map.entries // true</text>
+  <text class="mono" x="72" y="1530" font-size="16" fill="#0F172A">for (let [key, value] of map) { console.log(key, value); } // "F" "no"  "T" "yes"</text>
+  <text x="72" y="1556" font-size="16" fill="#475569">Map 转为数组结构，比较快速的方法是使用扩展运算符（...）</text>
+  <text class="mono" x="72" y="1582" font-size="16" fill="#0F172A">[...map.keys()] // [1, 2, 3]    [...map.values()] // ['one', 'two', 'three']</text>
+  <text class="mono" x="72" y="1608" font-size="16" fill="#0F172A">[...map] // [[1,'one'], [2, 'two'], [3, 'three']]</text>
+  <text x="72" y="1634" font-size="16" fill="#475569">结合数组的 map 方法、filter 方法，可以实现 Map 的遍历和过滤（Map 本身没有 map 和 filter 方法）</text>
+  <text x="72" y="1660" font-size="16" fill="#475569">与其他数据结构的互相转换：Map 转为数组 [...myMap]；数组转为 Map new Map([[true, 7], [{foo: 3}, ['abc']]])</text>
+  <text x="72" y="1686" font-size="16" fill="#475569">Map 转为对象：如果所有 Map 的键都是字符串，它可以无损地转为对象；有非字符串键名会被转成字符串</text>
+  <text x="72" y="1712" font-size="16" fill="#475569">对象转为 Map：function objToStrMap(obj) 使用 Object.keys(obj) 与 strMap.set(k, obj[k])</text>
+  <text x="72" y="1738" font-size="16" fill="#475569">Map 转为 JSON：键名都是字符串时转为对象 JSON；键名有非字符串时转为数组 JSON</text>
+  <text x="72" y="1764" font-size="16" fill="#475569">JSON 转为 Map：jsonToStrMap(JSON.parse(jsonStr))；</text>
+  <text x="72" y="1790" font-size="16" fill="#475569">整个 JSON 是一个数组且每个成员是双元素数组时用 new Map(JSON.parse(jsonStr))</text>
+</svg>
