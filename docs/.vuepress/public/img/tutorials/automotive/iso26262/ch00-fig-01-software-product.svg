@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-label="图 1 汽车已变成软件产品：一辆现代汽车里有几十到上百个 ECU，刹车、转向、动力、电池、座舱、辅助驾驶都依赖软件；软件带来三个变化，机械备份越来越少、同一控制器混跑安全与非安全功能、供应链变长责任边界模糊；一个扭矩计算错误、一个信号超时、一个状态机卡死都可能变成整车层面的危险" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 汽车已变成软件产品：几十到上百个 ECU 与三个变化</title>
+<desc>一辆现代汽车里有几十到上百个 ECU，刹车、转向、动力、电池、座舱、辅助驾驶都依赖软件。软件带来三个变化：功能越来越依赖电子控制，机械备份越来越少；同一个控制器上可能同时跑安全相关和非安全相关功能；供应链变长，OEM、Tier1、软件供应商共同开发，责任边界容易模糊。于是软件写错不再只是迭代问题：一个扭矩计算错误、一个信号超时、一个状态机卡死，都可能变成整车层面的危险。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+<rect width="1120" height="960" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 汽车已变成软件产品：几十到上百个 ECU 与三个变化</text>
+<text x="40" y="88" font-size="16" fill="#475569">一辆现代汽车里有几十到上百个 ECU，刹车、转向、动力、电池、座舱、辅助驾驶都依赖软件。</text>
+<text x="40" y="160" font-size="22" fill="#2563EB" font-weight="700">整车里的软件分布（几十到上百个 ECU）</text>
+<rect x="40" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="120" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">刹车</text>
+<text x="120" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<rect x="216" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="296" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">转向</text>
+<text x="296" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<rect x="392" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="472" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">动力</text>
+<text x="472" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<rect x="568" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="648" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">电池</text>
+<text x="648" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<rect x="744" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="824" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">座舱</text>
+<text x="824" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<rect x="920" y="180" width="160" height="104" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1000" y="220" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">辅助驾驶</text>
+<text x="1000" y="252" font-size="16" fill="#475569" text-anchor="middle">依赖软件</text>
+<text x="40" y="340" font-size="22" fill="#2563EB" font-weight="700">软件带来三个变化</text>
+<rect x="40" y="362" width="330" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="400" font-size="20" fill="#EA580C" font-weight="700">机械备份越来越少</text>
+<text x="60" y="440" font-size="16" fill="#475569">功能越来越依赖电子控制，</text>
+<text x="60" y="468" font-size="16" fill="#475569">机械备份越来越少。</text>
+<text x="60" y="510" font-size="16" fill="#C2410C">三个变化之一</text>
+<rect x="395" y="362" width="330" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="415" y="400" font-size="20" fill="#EA580C" font-weight="700">同一控制器混跑</text>
+<text x="415" y="440" font-size="16" fill="#475569">同一个控制器上可能同时跑</text>
+<text x="415" y="468" font-size="16" fill="#475569">安全相关和非安全相关功能。</text>
+<text x="415" y="510" font-size="16" fill="#C2410C">三个变化之二</text>
+<rect x="750" y="362" width="330" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="770" y="400" font-size="20" fill="#EA580C" font-weight="700">供应链变长</text>
+<text x="770" y="440" font-size="16" fill="#475569">OEM、Tier1、软件供应商共同开发，</text>
+<text x="770" y="468" font-size="16" fill="#475569">责任边界容易模糊。</text>
+<text x="770" y="510" font-size="16" fill="#C2410C">三个变化之三</text>
+<text x="40" y="590" font-size="22" fill="#2563EB" font-weight="700">于是「软件写错」不再只是迭代问题</text>
+<rect x="40" y="615" width="200" height="76" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="140" y="661" font-size="18" fill="#2563EB" text-anchor="middle">扭矩计算错误</text>
+<rect x="260" y="615" width="200" height="76" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="360" y="661" font-size="18" fill="#2563EB" text-anchor="middle">信号超时</text>
+<rect x="480" y="615" width="200" height="76" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="580" y="661" font-size="18" fill="#2563EB" text-anchor="middle">状态机卡死</text>
+<line x1="686" y1="653" x2="714" y2="653" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="720" y="600" width="360" height="110" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="900" y="640" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">都可能变成</text>
+<text x="900" y="676" font-size="22" fill="#EA580C" font-weight="700" text-anchor="middle">整车层面的危险</text>
+<rect x="40" y="760" width="1040" height="120" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="800" font-size="20" fill="#2563EB" font-weight="700">功能安全的起点不是写代码，而是承认「软件会坏，而且坏了会有后果」。</text>
+<text x="60" y="836" font-size="16" fill="#475569">一个扭矩计算错误、一个信号超时、一个状态机卡死，都可能变成整车层面的危险；</text>
+<text x="60" y="862" font-size="16" fill="#475569">所以「软件写错」不再只是迭代问题。</text>
+</svg>

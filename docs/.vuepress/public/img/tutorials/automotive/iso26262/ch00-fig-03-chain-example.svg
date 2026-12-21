@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1080" viewBox="0 0 1120 1080" role="img" aria-label="图 3 ISO 26262 主线链条与非预期加速例子：item 定义到 HARA、ASIL、safety goal、功能安全需求与技术安全需求、系统硬件软件设计与验证、安全论证与评估；非预期加速例子的危害、可能原因、安全目标、安全状态与 FTTI；用证据证明风险被识别、需求被分配、实现被验证、剩余风险可接受" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 ISO 26262 主线链条与非预期加速例子</title>
+<desc>ISO 26262 的主线可以压缩成：item 定义、HARA 危害分析与风险评估、ASIL 等级、safety goal 安全目标、功能安全需求与技术安全需求、系统硬件软件设计与验证、安全论证与评估。这条链的每一环都要有工作产物和追溯关系。例子是车辆在驾驶员没有踩加速踏板时意外加速：危害为非预期加速；可能原因是扭矩请求错误、信号被篡改、控制逻辑卡死、传感器漂移；安全目标是避免非预期加速导致不可接受的风险；安全状态是切断驱动扭矩、进入降级模式、点亮故障灯；关键时间 FTTI 是从故障发生到危险发生之间的容错时间窗。标准不是写一份文档，而是要求你用证据证明风险被识别、需求被分配、实现被验证、剩余风险可接受。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+<rect width="1120" height="1080" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 ISO 26262 主线链条与非预期加速例子</text>
+<text x="40" y="88" font-size="16" fill="#475569">ISO 26262 的主线可以压缩成一条有工作产物和追溯关系的链，非预期加速是贯穿全链的例子。</text>
+<text x="40" y="145" font-size="22" fill="#2563EB" font-weight="700">主线链条（每一环都要有工作产物和追溯关系）</text>
+<rect x="40" y="162" width="480" height="62" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="201" font-size="18" fill="#2563EB" font-weight="700">item 定义</text>
+<line x1="280" y1="226" x2="280" y2="233" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="236" width="480" height="62" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="275" font-size="18" fill="#2563EB" font-weight="700">HARA 危害分析与风险评估</text>
+<line x1="280" y1="300" x2="280" y2="307" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="310" width="480" height="62" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="349" font-size="18" fill="#2563EB" font-weight="700">ASIL 等级</text>
+<line x1="280" y1="374" x2="280" y2="381" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="384" width="480" height="62" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="423" font-size="18" fill="#2563EB" font-weight="700">safety goal 安全目标</text>
+<line x1="280" y1="448" x2="280" y2="455" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="458" width="480" height="62" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="497" font-size="18" fill="#2563EB" font-weight="700">功能安全需求 / 技术安全需求</text>
+<line x1="280" y1="522" x2="280" y2="529" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="532" width="480" height="62" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="571" font-size="18" fill="#2563EB" font-weight="700">系统、硬件、软件设计与验证</text>
+<line x1="280" y1="596" x2="280" y2="603" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="606" width="480" height="62" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="645" font-size="18" fill="#EA580C" font-weight="700">安全论证与评估</text>
+<text x="550" y="145" font-size="22" fill="#2563EB" font-weight="700">例子：非预期加速</text>
+<rect x="550" y="162" width="530" height="72" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="566" y="204" font-size="18" fill="#475569">前提：车辆在驾驶员没有踩加速踏板时意外加速</text>
+<rect x="550" y="246" width="530" height="70" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="566" y="288" font-size="20" fill="#EA580C" font-weight="700">危害：非预期加速</text>
+<rect x="550" y="328" width="530" height="160" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="566" y="360" font-size="18" fill="#2563EB" font-weight="700">可能原因：</text>
+<text x="566" y="392" font-size="16" fill="#475569">扭矩请求错误</text>
+<text x="566" y="418" font-size="16" fill="#475569">信号被篡改</text>
+<text x="566" y="444" font-size="16" fill="#475569">控制逻辑卡死</text>
+<text x="566" y="470" font-size="16" fill="#475569">传感器漂移</text>
+<rect x="550" y="502" width="530" height="88" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="566" y="534" font-size="18" fill="#2563EB" font-weight="700">安全目标：</text>
+<text x="566" y="566" font-size="16" fill="#475569">避免非预期加速导致不可接受的风险</text>
+<rect x="550" y="602" width="530" height="110" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="566" y="634" font-size="18" fill="#059669" font-weight="700">安全状态：</text>
+<text x="566" y="666" font-size="16" fill="#475569">切断驱动扭矩、进入降级模式、点亮故障灯</text>
+<rect x="550" y="724" width="530" height="92" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="566" y="756" font-size="18" fill="#EA580C" font-weight="700">关键时间：FTTI</text>
+<text x="566" y="788" font-size="16" fill="#475569">从故障发生到危险发生之间的容错时间窗</text>
+<rect x="40" y="846" width="1040" height="200" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="884" font-size="20" fill="#2563EB" font-weight="700">标准不是「写一份文档」，而是要求你用证据证明：</text>
+<rect x="40" y="910" width="240" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="160" y="958" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">风险被识别</text>
+<rect x="306" y="910" width="240" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="426" y="958" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">需求被分配</text>
+<rect x="572" y="910" width="240" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="692" y="958" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">实现被验证</text>
+<rect x="838" y="910" width="240" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="958" y="958" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">剩余风险可接受</text>
+<text x="60" y="1028" font-size="16" fill="#475569">后面的 HARA、ASIL、硬件度量、软件验证，都是围绕这类场景展开。</text>
+</svg>

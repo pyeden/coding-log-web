@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1020" viewBox="0 0 1120 1020" role="img" aria-label="图 2 功能安全管什么 vs 不管什么：功能安全关注电子电气系统的 malfunction 是否会导致不可接受的风险；不管网络安全攻击（ISO/SAE 21434 管）、预期功能不足（ISO 21448/SOTIF 管，比如摄像头在逆光下识别不了）、普通质量问题和交付进度；三者会互相影响但不能互相替代，设计上就不够好用和实现坏了是两类问题" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 功能安全管什么 vs 不管什么</title>
+<desc>功能安全（Functional Safety）关注的是电子电气系统的 malfunction 是否会导致不可接受的风险。它不负责网络安全攻击（ISO/SAE 21434 管）、预期功能不足（ISO 21448/SOTIF 管，比如摄像头在逆光下识别不了）、普通质量问题和交付进度。三者会互相影响，但不能互相替代。一个功能设计上就不够好用和实现坏了是两类问题。ISO 26262:2018 主要面向道路车辆，以乘用车为主，摩托车、卡车和客车有单独的应用指南；它覆盖电子电气系统的功能安全，不覆盖机械、化学、火灾等非电子电气危害。</desc>
+<rect width="1120" height="1020" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 功能安全管什么 vs 不管什么</text>
+<text x="40" y="88" font-size="16" fill="#475569">功能安全（Functional Safety）关注的是：电子电气系统的 malfunction 是否会导致不可接受的风险。</text>
+<rect x="40" y="120" width="500" height="250" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="158" font-size="22" fill="#2563EB" font-weight="700">功能安全管</text>
+<text x="60" y="212" font-size="20" fill="#2563EB" font-weight="700">电子电气系统的 malfunction</text>
+<text x="60" y="254" font-size="18" fill="#475569">是否会导致</text>
+<text x="60" y="298" font-size="24" fill="#EA580C" font-weight="700">不可接受的风险</text>
+<rect x="580" y="120" width="500" height="250" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="600" y="158" font-size="22" fill="#EA580C" font-weight="700">功能安全不管</text>
+<text x="600" y="204" font-size="16" fill="#475569">· 网络安全攻击（ISO/SAE 21434 管）。</text>
+<text x="600" y="240" font-size="16" fill="#475569">· 预期功能不足，比如摄像头在逆光下</text>
+<text x="616" y="266" font-size="16" fill="#475569">识别不了（ISO 21448/SOTIF 管）。</text>
+<text x="600" y="308" font-size="16" fill="#475569">· 普通质量问题和交付进度。</text>
+<text x="600" y="346" font-size="16" fill="#C2410C">三者会互相影响，但不能互相替代。</text>
+<text x="40" y="420" font-size="22" fill="#2563EB" font-weight="700">三者会互相影响，但不能互相替代</text>
+<rect x="40" y="445" width="330" height="130" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+<text x="205" y="482" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">网络安全</text>
+<text x="205" y="518" font-size="16" fill="#475569" text-anchor="middle">ISO/SAE 21434 管</text>
+<text x="205" y="548" font-size="16" fill="#475569" text-anchor="middle">网络安全攻击</text>
+<rect x="395" y="445" width="330" height="130" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="560" y="482" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">功能安全</text>
+<text x="560" y="518" font-size="16" fill="#475569" text-anchor="middle">ISO 26262：E/E malfunction</text>
+<text x="560" y="548" font-size="16" fill="#475569" text-anchor="middle">是否导致不可接受的风险</text>
+<rect x="750" y="445" width="330" height="130" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="915" y="482" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">预期功能不足</text>
+<text x="915" y="518" font-size="16" fill="#475569" text-anchor="middle">ISO 21448/SOTIF 管</text>
+<text x="915" y="548" font-size="16" fill="#475569" text-anchor="middle">比如摄像头在逆光下识别不了</text>
+<text x="40" y="640" font-size="22" fill="#2563EB" font-weight="700">两类问题不要混</text>
+<rect x="40" y="665" width="500" height="160" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="705" font-size="20" fill="#2563EB" font-weight="700">「设计上就不够好用」</text>
+<text x="60" y="744" font-size="16" fill="#475569">原文把它与「实现坏了」并列为两类问题。</text>
+<text x="60" y="776" font-size="16" fill="#475569">例如摄像头在逆光下识别不了。</text>
+<text x="60" y="808" font-size="16" fill="#C2410C">（ISO 21448/SOTIF 管）</text>
+<rect x="580" y="665" width="500" height="160" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="600" y="705" font-size="20" fill="#EA580C" font-weight="700">「实现坏了」</text>
+<text x="600" y="744" font-size="16" fill="#475569">对应电子电气系统的 malfunction；</text>
+<text x="600" y="776" font-size="16" fill="#475569">功能安全关注它是否会导致不可接受的风险。</text>
+<text x="600" y="808" font-size="16" fill="#2563EB">（ISO 26262 管）</text>
+<rect x="40" y="850" width="1040" height="120" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="884" font-size="16" fill="#475569">适用范围：ISO 26262:2018 主要面向道路车辆（以乘用车为主），</text>
+<text x="60" y="914" font-size="16" fill="#475569">摩托车、卡车/客车有单独的应用指南；覆盖电子电气系统的功能安全，</text>
+<text x="60" y="944" font-size="16" fill="#475569">不覆盖机械、化学、火灾等非电子电气危害。</text>
+</svg>
