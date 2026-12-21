@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1080" width="1120" height="1080" role="img" aria-label="图 1 let 的块级作用域与三个限制。基本用法：在 { let a = 10; var b = 1; } 代码块外，let 声明的 a 报 ReferenceError: a is not defined，var 声明的 b 返回 1；for 循环的 let 计数器只在循环体内有效，循环外引用报 ReferenceError: i is not defined，改用 var 则打印 10；for 设置循环变量部分是父作用域，循环体内部是单独的子作用域，let i = 'abc' 输出 3 次 abc。循环中 var 版 a[6]() 输出 10，因为所有函数里的 i 指向全局同一个 i；let 版 a[6]() 输出 6，每轮循环的 i 都是新变量。不存在变量提升：var foo 声明前 console.log(foo) 输出 undefined，let bar 声明前 console.log(bar) 报 ReferenceError。暂时性死区：if (true) 块内 tmp = 'abc' 与 console.log(tmp) 在 let tmp 之前报错，声明后 console.log(tmp) 为 undefined，再赋值为 123；typeof x 遇到 let x 也会报 ReferenceError。不允许重复声明：let a 与 var a、同一作用域两次 let a 以及函数内重新声明参数都报错。">
+  <title>let 的块级作用域、不存在变量提升、暂时性死区与不允许重复声明</title>
+  <desc>按原文「let 命令」各小节绘制：块级作用域示例、for 循环计数器、var 与 let 的闭包差异、不存在变量提升、暂时性死区 TDZ、不允许重复声明。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1080" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">let 的块级作用域、变量提升、暂时性死区与重复声明</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「let 命令」各小节绘制；示例与输出取自原文</text>
+
+  <rect x="48" y="124" width="1024" height="256" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、基本用法：块级作用域（{ let a = 10; var b = 1; }）</text>
+  <rect x="72" y="176" width="400" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text class="mono" x="88" y="208" font-size="17" fill="#0F172A">{</text>
+  <text class="mono" x="88" y="232" font-size="17" fill="#0F172A">  let a = 10;</text>
+  <text class="mono" x="88" y="256" font-size="17" fill="#0F172A">  var b = 1;</text>
+  <text class="mono" x="88" y="280" font-size="17" fill="#0F172A">}</text>
+  <line x1="480" y1="240" x2="520" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="528" y="176" width="520" height="128" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="544" y="206" font-size="18" fill="#1D4ED8" font-weight="700">块外访问结果</text>
+  <text class="mono" x="544" y="232" font-size="16" fill="#C2410C">a // ReferenceError: a is not defined.</text>
+  <text class="mono" x="544" y="256" font-size="16" fill="#059669">b // 1</text>
+  <text x="544" y="284" font-size="16" fill="#0F172A">let 声明只在所在代码块有效；var 声明在块外仍可用。</text>
+  <text x="72" y="332" font-size="16" fill="#0F172A">for 循环计数器也适合用 let：循环外 console.log(i) → ReferenceError: i is not defined；用 var 则打印 10。</text>
+  <text x="72" y="360" font-size="16" fill="#475569">for 设置循环变量部分是父作用域，循环体内部是单独的子作用域（let i = 'abc' 输出 abc 三次）。</text>
+
+  <rect x="48" y="400" width="1024" height="330" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="436" font-size="22" fill="#059669" font-weight="700">二、循环中的 let 与 var：每轮循环是否新的变量</text>
+  <rect x="72" y="456" width="480" height="180" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="484" font-size="18" fill="#C2410C" font-weight="700">var：全局只有一个 i，输出最后一轮</text>
+  <text class="mono" x="88" y="510" font-size="16" fill="#0F172A">var a = [];</text>
+  <text class="mono" x="88" y="532" font-size="16" fill="#0F172A">for (var i = 0; i &lt; 10; i++) {</text>
+  <text class="mono" x="88" y="554" font-size="16" fill="#0F172A">  a[i] = function () { console.log(i); };</text>
+  <text class="mono" x="88" y="576" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="88" y="598" font-size="16" fill="#0F172A">a[6](); // 10</text>
+  <text x="88" y="622" font-size="16" fill="#475569">所有 a 成员里的 i 指向同一个 i，输出最后一轮的 10。</text>
+  <rect x="568" y="456" width="480" height="180" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="484" font-size="18" fill="#059669" font-weight="700">let：每一轮循环的 i 都是新变量</text>
+  <text class="mono" x="584" y="510" font-size="16" fill="#0F172A">var a = [];</text>
+  <text class="mono" x="584" y="532" font-size="16" fill="#0F172A">for (let i = 0; i &lt; 10; i++) {</text>
+  <text class="mono" x="584" y="554" font-size="16" fill="#0F172A">  a[i] = function () { console.log(i); };</text>
+  <text class="mono" x="584" y="576" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="584" y="598" font-size="16" fill="#0F172A">a[6](); // 6</text>
+  <text x="584" y="622" font-size="16" fill="#475569">每轮的 i 都是新变量，输出 6。</text>
+  <text x="72" y="664" font-size="16" fill="#0F172A">var 版循环内函数里的 console.log(i) 指向全局的 i；循环外 console.log(i) 输出 10。</text>
+  <text x="72" y="692" font-size="16" fill="#475569">let 版每轮循环的 i 只在本轮有效；循环体里的 let i = 'abc' 输出 3 次 abc。</text>
+
+  <rect x="48" y="750" width="1024" height="300" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="786" font-size="22" fill="#2563EB" font-weight="700">三、不存在变量提升 · 暂时性死区（TDZ）· 不允许重复声明</text>
+  <rect x="72" y="804" width="320" height="222" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="832" font-size="18" fill="#1D4ED8" font-weight="700">不存在变量提升</text>
+  <text class="mono" x="88" y="858" font-size="16" fill="#0F172A">console.log(foo);</text>
+  <text class="mono" x="88" y="880" font-size="16" fill="#0F172A">var foo = 2;</text>
+  <text class="mono" x="88" y="902" font-size="16" fill="#0F172A">console.log(bar); // 报错</text>
+  <text class="mono" x="88" y="924" font-size="16" fill="#0F172A">let bar = 2;</text>
+  <text x="88" y="950" font-size="16" fill="#475569">var 提升为 undefined；</text>
+  <text x="88" y="974" font-size="16" fill="#475569">let 声明前使用报</text>
+  <text x="88" y="998" font-size="16" fill="#475569">ReferenceError。</text>
+
+  <rect x="400" y="804" width="328" height="222" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="416" y="832" font-size="18" fill="#C2410C" font-weight="700">暂时性死区（TDZ）</text>
+  <text class="mono" x="416" y="858" font-size="16" fill="#0F172A">if (true) {</text>
+  <text class="mono" x="416" y="880" font-size="16" fill="#0F172A">  tmp = 'abc'; // 报错</text>
+  <text class="mono" x="416" y="902" font-size="16" fill="#0F172A">  console.log(tmp); // 报错</text>
+  <text class="mono" x="416" y="924" font-size="16" fill="#0F172A">  let tmp; // TDZ 结束</text>
+  <text class="mono" x="416" y="946" font-size="16" fill="#0F172A">}</text>
+  <text x="416" y="972" font-size="16" fill="#475569">声明前都属于死区；带 let 的</text>
+  <text x="416" y="996" font-size="16" fill="#475569">typeof x 也会抛 ReferenceError。</text>
+
+  <rect x="736" y="804" width="320" height="222" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="752" y="832" font-size="18" fill="#059669" font-weight="700">不允许重复声明</text>
+  <text class="mono" x="752" y="858" font-size="16" fill="#0F172A">function func() {</text>
+  <text class="mono" x="752" y="880" font-size="16" fill="#0F172A">  let a = 10;</text>
+  <text class="mono" x="752" y="902" font-size="16" fill="#0F172A">  var a = 1; // 报错</text>
+  <text class="mono" x="752" y="924" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="752" y="946" font-size="16" fill="#0F172A">let a; let a; // 报错</text>
+  <text x="752" y="972" font-size="16" fill="#475569">同一作用域内重复声明报错；</text>
+  <text x="752" y="996" font-size="16" fill="#475569">函数内部不能重新声明参数。</text>
+</svg>

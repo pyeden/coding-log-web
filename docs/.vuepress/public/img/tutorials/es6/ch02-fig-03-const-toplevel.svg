@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1410" width="1120" height="1410" role="img" aria-label="图 3 const 的本质、ES6 六种声明方法、顶层对象与 globalThis。const 基本规则：声明一个只读常量，一旦声明值不能改变，const PI = 3.1415 后 PI = 3 报 TypeError: Assignment to constant variable.；const foo 只声明不赋值报 SyntaxError: Missing initializer in const declaration；作用域与 let 相同，只在块级作用域内有效，if (true) 块内 const MAX = 5 块外 MAX 报 ReferenceError；不提升并存在暂时性死区，console.log(MAX) 在 const MAX = 5 之前报 ReferenceError；不可重复声明。const 本质：保证的是变量指向的内存地址所保存的数据不得改动；简单类型数值、字符串、布尔值等同于常量；对象和数组的指针固定但内容可变，const foo = {} 后 foo.prop = 123 成功，foo = {} 报 TypeError: foo is read-only；const a = [] 后 a.push('Hello') 与 a.length = 0 可执行，a = ['Dave'] 报错；Object.freeze 冻结对象，常规模式加属性不起作用、严格模式报错；constantize 递归冻结对象及其属性。ES6 声明变量的六种方法：ES5 的 var、function，ES6 的 let、const、import、class。顶层对象：浏览器是 window，Node 是 global；ES5 顶层对象属性与全局变量等价，window.a = 1 后 a 为 1，a = 2 后 window.a 为 2；ES6 起 var 和 function 声明的全局变量仍是顶层对象属性，let、const、class 声明的不属于顶层对象属性，let b = 1 后 window.b 为 undefined。globalThis：ES2020 在语言标准层面引入的顶层对象，任何环境下都存在，指向全局环境下的 this；浏览器是 window，Node 是 global，浏览器和 Web Worker 还有 self；this 在 Node 模块和 ES6 模块返回当前模块，严格模式函数中返回 undefined；new Function('return this')() 总是返回全局对象但 CSP 下可能无法使用；垫片库 global-this 模拟该提案。">
+  <title>const 的本质与基本规则、ES6 六种声明方法、顶层对象与 globalThis</title>
+  <desc>按原文「const 命令」「ES6 声明变量的六种方法」「顶层对象的属性」「globalThis 对象」绘制：const 只读、必须初始化、块级作用域、TDZ、不可重复声明；本质是变量指向的内存地址不变，Object.freeze 与 constantize；ES5 var/function 与 ES6 let/const/import/class 六种声明方法；顶层对象属性脱钩与 globalThis。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1410" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">const 的本质、ES6 六种声明方法与顶层对象 / globalThis</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「const 命令」「ES6 声明变量的六种方法」「顶层对象的属性」「globalThis 对象」绘制</text>
+
+  <rect x="48" y="124" width="1024" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、const 基本规则：只读、必须初始化、块级作用域、TDZ、不可重复声明</text>
+  <rect x="72" y="176" width="504" height="176" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="88" y="204" font-size="18" fill="#1D4ED8" font-weight="700">只读与必须初始化</text>
+  <text class="mono" x="88" y="228" font-size="16" fill="#0F172A">const PI = 3.1415; PI // 3.1415</text>
+  <text class="mono" x="88" y="250" font-size="16" fill="#0F172A">PI = 3;</text>
+  <text class="mono" x="88" y="272" font-size="16" fill="#C2410C">// TypeError: Assignment to constant variable.</text>
+  <text class="mono" x="88" y="294" font-size="16" fill="#0F172A">const foo;</text>
+  <text class="mono" x="88" y="316" font-size="16" fill="#C2410C">// SyntaxError: Missing initializer</text>
+  <text class="mono" x="88" y="338" font-size="16" fill="#C2410C">// in const declaration</text>
+  <rect x="592" y="176" width="456" height="176" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="608" y="204" font-size="18" fill="#1D4ED8" font-weight="700">块级作用域、TDZ 与不可重复声明</text>
+  <text class="mono" x="608" y="228" font-size="16" fill="#0F172A">if (true) { const MAX = 5; }</text>
+  <text class="mono" x="608" y="250" font-size="16" fill="#0F172A">MAX // ReferenceError: MAX is not defined</text>
+  <text class="mono" x="608" y="272" font-size="16" fill="#0F172A">if (true) {</text>
+  <text class="mono" x="608" y="294" font-size="16" fill="#0F172A">  console.log(MAX); // ReferenceError</text>
+  <text class="mono" x="608" y="316" font-size="16" fill="#0F172A">  const MAX = 5;</text>
+  <text class="mono" x="608" y="338" font-size="16" fill="#0F172A">}</text>
+  <text x="72" y="384" font-size="16" fill="#0F172A">const 的作用域与 let 相同：只在声明所在的块级作用域内有效；不提升，存在暂时性死区，只能在声明位置之后使用。</text>
+  <text x="72" y="410" font-size="16" fill="#475569">const 声明的常量也与 let 一样不可重复声明：同一作用域内 const message 与已有 var message 冲突会报错。</text>
+
+  <rect x="48" y="444" width="1024" height="330" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="480" font-size="22" fill="#059669" font-weight="700">二、const 的本质：保证变量指向的内存地址所保存的数据不得改动</text>
+  <rect x="72" y="496" width="480" height="180" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="524" font-size="18" fill="#059669" font-weight="700">对象 / 数组：内容可变，指向不可变</text>
+  <text class="mono" x="88" y="550" font-size="16" fill="#0F172A">const foo = {};</text>
+  <text class="mono" x="88" y="572" font-size="16" fill="#0F172A">foo.prop = 123; foo.prop // 123</text>
+  <text class="mono" x="88" y="594" font-size="16" fill="#C2410C">foo = {}; // TypeError: "foo" is read-only</text>
+  <text class="mono" x="88" y="616" font-size="16" fill="#0F172A">const a = []; a.push('Hello'); a.length = 0;</text>
+  <text class="mono" x="88" y="638" font-size="16" fill="#0F172A">a = ['Dave']; // 报错</text>
+  <text x="88" y="660" font-size="16" fill="#475569">不可变的只是地址，对象本身可添加新属性。</text>
+  <rect x="568" y="496" width="480" height="180" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="524" font-size="18" fill="#059669" font-weight="700">冻结：Object.freeze 与 constantize</text>
+  <text class="mono" x="584" y="550" font-size="16" fill="#0F172A">const foo = Object.freeze({});</text>
+  <text class="mono" x="584" y="572" font-size="16" fill="#0F172A">foo.prop = 123;</text>
+  <text class="mono" x="584" y="594" font-size="16" fill="#C2410C">// 常规模式不起作用；严格模式会报错</text>
+  <text class="mono" x="584" y="616" font-size="16" fill="#0F172A">var constantize = (obj) => {</text>
+  <text class="mono" x="584" y="638" font-size="16" fill="#0F172A">  Object.freeze(obj); Object.keys(obj)...</text>
+  <text class="mono" x="584" y="660" font-size="16" fill="#0F172A">  // 递归冻结对象及其属性</text>
+  <text x="72" y="708" font-size="16" fill="#0F172A">对于简单类型的数据（数值、字符串、布尔值），值就保存在变量指向的那个内存地址，因此等同于常量。</text>
+  <text x="72" y="734" font-size="16" fill="#475569">对于复合类型（主要是对象和数组），const 只能保证指针固定，指向的数据结构是否可变不能控制。</text>
+
+  <rect x="48" y="794" width="1024" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="830" font-size="22" fill="#1D4ED8" font-weight="700">三、ES6 声明变量的六种方法</text>
+  <rect x="72" y="846" width="156" height="66" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="150" y="874" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">var</text>
+  <text x="150" y="896" font-size="16" fill="#475569" text-anchor="middle">ES5</text>
+  <rect x="244" y="846" width="156" height="66" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="322" y="874" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">function</text>
+  <text x="322" y="896" font-size="16" fill="#475569" text-anchor="middle">ES5</text>
+  <rect x="416" y="846" width="156" height="66" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="494" y="874" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="middle">let</text>
+  <text x="494" y="896" font-size="16" fill="#475569" text-anchor="middle">ES6</text>
+  <rect x="588" y="846" width="156" height="66" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="666" y="874" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="middle">const</text>
+  <text x="666" y="896" font-size="16" fill="#475569" text-anchor="middle">ES6</text>
+  <rect x="760" y="846" width="156" height="66" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="838" y="874" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="middle">import</text>
+  <text x="838" y="896" font-size="16" fill="#475569" text-anchor="middle">ES6</text>
+  <rect x="932" y="846" width="156" height="66" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="1010" y="874" font-size="18" fill="#1D4ED8" font-weight="700" text-anchor="middle">class</text>
+  <text x="1010" y="896" font-size="16" fill="#475569" text-anchor="middle">ES6</text>
+  <text x="72" y="948" font-size="16" fill="#0F172A">ES5 只有 var 和 function 两种；ES6 除了 let、const，后面章节还会提到 import 和 class，共 6 种。</text>
+
+  <rect x="48" y="1034" width="1024" height="344" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1070" font-size="22" fill="#059669" font-weight="700">四、顶层对象的属性与 globalThis 对象</text>
+  <rect x="72" y="1086" width="480" height="128" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="1112" font-size="18" fill="#C2410C" font-weight="700">ES5：顶层对象属性 = 全局变量</text>
+  <text class="mono" x="88" y="1136" font-size="16" fill="#0F172A">window.a = 1; a // 1</text>
+  <text class="mono" x="88" y="1158" font-size="16" fill="#0F172A">a = 2; window.a // 2</text>
+  <text class="mono" x="88" y="1180" font-size="16" fill="#0F172A">浏览器：window；Node：global</text>
+  <text x="88" y="1202" font-size="16" fill="#475569">顶层对象属性是到处可以读写的。</text>
+  <rect x="568" y="1086" width="480" height="128" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="584" y="1112" font-size="18" fill="#1D4ED8" font-weight="700">ES6：全局变量与顶层对象属性脱钩</text>
+  <text class="mono" x="584" y="1136" font-size="16" fill="#0F172A">var a = 1; window.a // 1</text>
+  <text class="mono" x="584" y="1158" font-size="16" fill="#0F172A">let b = 1; window.b // undefined</text>
+  <text x="584" y="1180" font-size="16" fill="#0F172A">var/function 声明的全局变量仍是顶层对象属性</text>
+  <text x="584" y="1202" font-size="16" fill="#0F172A">let/const/class 声明的不属于顶层对象属性</text>
+  <rect x="72" y="1228" width="976" height="140" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="1256" font-size="18" fill="#059669" font-weight="700">globalThis（ES2020）：任何环境下都存在，指向全局环境下的 this</text>
+  <text x="88" y="1282" font-size="16" fill="#0F172A">顶层对象不统一：浏览器 window、Node global、浏览器和 Web Worker self；Node 没有 self。</text>
+  <text x="88" y="1304" font-size="16" fill="#0F172A">this 有局限：Node 模块和 ES6 模块返回当前模块；严格模式函数中返回 undefined。</text>
+  <text x="88" y="1326" font-size="16" fill="#0F172A">new Function('return this')() 总是返回全局对象，但 CSP 下 eval、new Function 可能无法使用。</text>
+  <text x="88" y="1348" font-size="16" fill="#475569">垫片库 global-this 模拟该提案，可以在所有环境拿到 globalThis。</text>
+</svg>

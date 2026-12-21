@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1200" width="1120" height="1200" role="img" aria-label="图 2 为什么需要块级作用域，以及块级作用域中的函数声明。ES5 只有全局作用域和函数作用域：第一种场景内层变量可能覆盖外层变量，var tmp = new Date()，函数 f 内 console.log(tmp) 后 if (false) 里 var tmp = 字符串，f() 输出 undefined，原因是变量提升；第二种场景循环变量泄露为全局变量，循环用 var i，循环结束后 console.log(i) 输出 5。ES6 的块级作用域：let 实际上新增了块级作用域，function f1 外层 let n = 5，if (true) 内 let n = 10，console.log(n) 输出 5，两次都用 var 定义才输出 10；块级作用域可任意嵌套，五层嵌套中第四层无法读取第五层内部变量；内层可以定义外层同名变量；匿名 IIFE 不再必要。块级作用域必须有大括号，if (true) let x = 1 报错，加大括号不报错；严格模式下函数只能声明在当前作用域的顶层。块级作用域与函数声明：ES5 规定函数只能在顶层作用域和函数作用域声明，if 内和 try 内声明都非法，但浏览器为兼容旧代码支持运行；ES6 明确允许块级作用域内声明函数，行为类似 let，块外不可引用；浏览器按附录 B 允许声明、类似 var 提升到全局或函数作用域头部并提升到块级作用域头部，例子实际运行报 Uncaught TypeError: f is not a function；建议避免块内函数声明，需要时写成函数表达式。">
+  <title>为什么需要块级作用域与块级作用域中的函数声明</title>
+  <desc>按原文「块级作用域」各小节绘制：ES5 缺少块级作用域的两种不合理场景；ES6 块级作用域、嵌套与 IIFE 替代；块级作用域与函数声明在 ES5、ES6 及浏览器附录 B 下的差异与建议。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1200" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">为什么需要块级作用域：ES5 场景、ES6 块级作用域与函数声明</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「块级作用域」各小节绘制：两种不合理场景 → ES6 块级作用域 → 函数声明差异</text>
+
+  <rect x="48" y="124" width="1024" height="290" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#C2410C" font-weight="700">一、ES5 只有全局作用域和函数作用域：两种不合理场景</text>
+  <rect x="72" y="176" width="480" height="216" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="204" font-size="18" fill="#C2410C" font-weight="700">① 内层变量可能覆盖外层变量</text>
+  <text class="mono" x="88" y="232" font-size="16" fill="#0F172A">var tmp = new Date();</text>
+  <text class="mono" x="88" y="254" font-size="16" fill="#0F172A">function f() {</text>
+  <text class="mono" x="88" y="276" font-size="16" fill="#0F172A">  console.log(tmp);</text>
+  <text class="mono" x="88" y="298" font-size="16" fill="#0F172A">  if (false) { var tmp = 'hello world'; }</text>
+  <text class="mono" x="88" y="320" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="88" y="342" font-size="16" fill="#0F172A">f(); // undefined</text>
+  <text x="88" y="368" font-size="16" fill="#C2410C">变量提升导致内层 tmp 覆盖外层 tmp。</text>
+  <rect x="568" y="176" width="480" height="216" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="584" y="204" font-size="18" fill="#C2410C" font-weight="700">② 循环变量泄露为全局变量</text>
+  <text class="mono" x="584" y="232" font-size="16" fill="#0F172A">var s = 'hello';</text>
+  <text class="mono" x="584" y="254" font-size="16" fill="#0F172A">for (var i = 0; i &lt; s.length; i++) {</text>
+  <text class="mono" x="584" y="276" font-size="16" fill="#0F172A">  console.log(s[i]);</text>
+  <text class="mono" x="584" y="298" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="584" y="320" font-size="16" fill="#0F172A">console.log(i); // 5</text>
+  <text x="584" y="368" font-size="16" fill="#C2410C">i 只用来控制循环，结束后泄露成了全局变量。</text>
+
+  <rect x="48" y="434" width="1024" height="380" rx="14" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="470" font-size="22" fill="#059669" font-weight="700">二、ES6 的块级作用域：let 实际上新增了块级作用域</text>
+  <rect x="72" y="486" width="480" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="512" font-size="18" fill="#059669" font-weight="700">外层代码块不受内层影响（都用 var 才输出 10）</text>
+  <text class="mono" x="88" y="536" font-size="16" fill="#0F172A">function f1() {</text>
+  <text class="mono" x="88" y="558" font-size="16" fill="#0F172A">  let n = 5;</text>
+  <text class="mono" x="88" y="580" font-size="16" fill="#0F172A">  if (true) { let n = 10; }</text>
+  <text class="mono" x="88" y="602" font-size="16" fill="#0F172A">  console.log(n); // 5</text>
+  <text class="mono" x="88" y="624" font-size="16" fill="#0F172A">}</text>
+  <rect x="568" y="486" width="480" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="512" font-size="18" fill="#059669" font-weight="700">块级作用域可任意嵌套（五层）</text>
+  <text class="mono" x="584" y="536" font-size="16" fill="#0F172A">{{{{</text>
+  <text class="mono" x="584" y="558" font-size="16" fill="#0F172A">  { let insane = 'Hello World' }</text>
+  <text class="mono" x="584" y="580" font-size="16" fill="#0F172A">  console.log(insane); // 报错</text>
+  <text class="mono" x="584" y="602" font-size="16" fill="#0F172A">}}}}</text>
+  <text x="584" y="624" font-size="16" fill="#475569">第四层无法读取第五层作用域的内部变量。</text>
+  <rect x="72" y="650" width="480" height="76" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="88" y="678" font-size="18" fill="#059669" font-weight="700">内层可定义外层同名变量</text>
+  <text x="88" y="704" font-size="16" fill="#0F172A">五层嵌套中，内层作用域可定义外层作用域的同名变量。</text>
+  <rect x="568" y="650" width="480" height="76" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="584" y="678" font-size="18" fill="#059669" font-weight="700">匿名 IIFE 不再必要</text>
+  <text class="mono" x="584" y="704" font-size="16" fill="#0F172A">{ let tmp = ...; ... }</text>
+  <text x="72" y="754" font-size="16" fill="#0F172A">块级作用域必须有大括号：if (true) let x = 1; 报错；if (true) { let x = 1; } 不报错。</text>
+  <text x="72" y="780" font-size="16" fill="#475569">严格模式下，函数只能声明在当前作用域的顶层。</text>
+
+  <rect x="48" y="834" width="1024" height="330" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="870" font-size="22" fill="#1D4ED8" font-weight="700">三、块级作用域与函数声明：ES5、ES6 与浏览器附录 B</text>
+  <rect x="72" y="886" width="480" height="180" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="88" y="914" font-size="18" fill="#C2410C" font-weight="700">ES5：规定非法，但浏览器支持</text>
+  <text class="mono" x="88" y="940" font-size="16" fill="#0F172A">if (true) { function f() {} }</text>
+  <text class="mono" x="88" y="962" font-size="16" fill="#0F172A">try { function f() {} } catch(e) {}</text>
+  <text class="mono" x="88" y="984" font-size="16" fill="#0F172A">// ES5 规定只能在顶层/函数作用域声明</text>
+  <text class="mono" x="88" y="1006" font-size="16" fill="#0F172A">// 浏览器为兼容旧代码，实际都能运行</text>
+  <text x="88" y="1030" font-size="16" fill="#0F172A">例子在 ES5 输出：I am inside!</text>
+  <text x="88" y="1054" font-size="16" fill="#475569">（if 内声明的 f 被提升到函数头部）</text>
+  <rect x="568" y="886" width="480" height="180" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="584" y="914" font-size="18" fill="#1D4ED8" font-weight="700">ES6 与浏览器附录 B</text>
+  <text x="584" y="940" font-size="16" fill="#0F172A">ES6 规定：块内函数声明类似 let，块外不可引用</text>
+  <text x="584" y="962" font-size="16" fill="#0F172A">浏览器按附录 B：允许在块级作用域内声明函数</text>
+  <text x="584" y="984" font-size="16" fill="#0F172A">类似 var 提升到全局/函数作用域头部，</text>
+  <text x="584" y="1006" font-size="16" fill="#0F172A">并提升到所在块级作用域头部</text>
+  <text class="mono" x="584" y="1030" font-size="16" fill="#C2410C">Uncaught TypeError: f is not a function</text>
+  <text x="584" y="1054" font-size="16" fill="#475569">其他环境仍把块级函数声明当作 let 处理</text>
+  <text x="72" y="1100" font-size="16" fill="#0F172A">建议：避免在块级作用域内声明函数；如果确实需要，写成函数表达式 let f = function () {...}。</text>
+  <text x="72" y="1128" font-size="16" fill="#475569">其他环境不遵守附录 B，还是把块级作用域的函数声明当作 let 处理。</text>
+</svg>
