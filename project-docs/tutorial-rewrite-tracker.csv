@@ -134,7 +134,7 @@
 133,P3,汽车开发/03.整车集成与性能属性.md,docs/10.汽车开发/03.整车集成与性能属性.md,/note/vehicle-integration/,整车集成与性能属性,0,3228,已上线,pm,5a929b3,2026-12-21-tutorial-automotive-vehicle-integration-5a929b3,2026-12-21,3新图(属性目标分解/验证链条与方案取舍/交付物与余量预算)+教程骨架; 原文9节+4表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/body-interior/ 200
 134,P3,汽车开发/04.车身与内外饰.md,docs/10.汽车开发/04.车身与内外饰.md,/note/body-interior/,车身与内外饰,0,3199,已上线,pm,608934f,2026-12-21-tutorial-automotive-body-interior-608934f,2026-12-21,3新图(BIW开闭件内外饰三层/材料与连接方案/开发阶段与DTS尺寸链)+教程骨架; 原文9节+4表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/chassis/ 200
 135,P3,汽车开发/05.底盘系统.md,docs/10.汽车开发/05.底盘系统.md,/note/chassis/,底盘系统,0,3253,已上线,pm,75715ed,2026-12-21-tutorial-automotive-chassis-75715ed,2026-12-21,3新图(底盘组成与接地印迹/悬架转向方案取舍/硬点冻结与K&C)+教程骨架; 原文9节+4表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/powertrain/ 200
-136,P3,汽车开发/06.动力总成与三电.md,docs/10.汽车开发/06.动力总成与三电.md,/note/powertrain/,动力总成与三电,0,4777,开发中,coder,,,,
+136,P3,汽车开发/06.动力总成与三电.md,docs/10.汽车开发/06.动力总成与三电.md,/note/powertrain/,动力总成与三电,0,4777,已上线,pm,a626733,2026-12-21-tutorial-automotive-powertrain-a626733,2026-12-21,3新图(能量链与四节点/方案取舍/阶段与两个提前锁)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS并调图2布局; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/thermal/ 200
 137,P3,汽车开发/07.热管理.md,docs/10.汽车开发/07.热管理.md,/note/thermal/,热管理,0,3958,待改造,,,,,
 138,P3,汽车开发/08.整车安全与法规.md,docs/10.汽车开发/08.整车安全与法规.md,/note/vehicle-safety/,整车安全与法规,0,3973,待改造,,,,,
 139,P3,汽车开发/09.汽车软件与AUTOSAR.md,docs/10.汽车开发/09.汽车软件与AUTOSAR.md,/note/autosar/,汽车软件与AUTOSAR,0,3789,待改造,,,,,
