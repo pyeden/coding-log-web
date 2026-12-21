@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860" role="img" aria-label="图 2 功能安全 vs SOTIF 与网络安全：功能安全问系统坏了会不会危险，SOTIF 问系统没坏但在某些场景下能力不够会不会危险；AEB 制动执行器故障是功能安全问题，AEB 在暴雨或逆光下没识别出行人是 SOTIF 问题；SOTIF 核心工作包括场景识别与分类、已知危险场景的验证、未知场景的探索与字段监控、性能边界和驾驶员提示、安全论证与残余风险。网络安全问有人故意攻击会不会导致危险；功能安全假设随机或系统性失效，不假设攻击者；攻击可能篡改传感器信号让安全机制误判、刷写恶意固件绕过安全监控、拒绝服务让 FTTI 内无法进入安全状态；因此要做联合分析：攻击树、TARA、功能安全影响分析、安全机制的抗攻击能力。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 功能安全 vs SOTIF、网络安全</title>
+<desc>功能安全问：系统坏了会不会危险？SOTIF 问：系统没坏，但在某些场景下能力不够，会不会危险？例子：AEB 的制动执行器故障是功能安全问题；AEB 在暴雨/逆光下没识别出行人是 SOTIF 问题。SOTIF 的核心工作包括场景识别与分类、已知危险场景的验证、未知场景的探索与字段监控、性能边界和驾驶员提示、安全论证与残余风险。功能安全的安全机制不能解决感知本来就不可靠的问题；SOTIF 的验证也不能证明执行器不会随机失效。网络安全问：有人故意攻击会不会导致危险？功能安全假设随机/系统性失效，不假设攻击者。攻击可能破坏功能安全假设：篡改传感器信号，让安全机制误判；刷写恶意固件，绕过安全监控；拒绝服务，让 FTTI 内无法进入安全状态。因此要做联合分析：攻击树、TARA、功能安全影响分析、安全机制的抗攻击能力。</desc>
+<rect width="1120" height="860" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 功能安全 vs SOTIF、网络安全</text>
+<text x="40" y="84" font-size="16" fill="#475569">同一个“会不会危险”的问题，三类标准问法不同；内容均来自原文相关小节。</text>
+
+<text x="40" y="140" font-size="22" fill="#2563EB" font-weight="700">功能安全 vs SOTIF</text>
+<rect x="40" y="156" width="512" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="60" y="186" font-size="17" fill="#2563EB" font-weight="700">功能安全问</text>
+<text x="60" y="218" font-size="18" fill="#475569">系统坏了会不会危险？</text>
+
+<rect x="40" y="260" width="512" height="120" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="60" y="290" font-size="17" fill="#059669" font-weight="700">SOTIF 问</text>
+<text x="60" y="322" font-size="17" fill="#475569">系统没坏，但在某些场景下能力不够，</text>
+<text x="60" y="350" font-size="17" fill="#475569">会不会危险？</text>
+
+<rect x="40" y="392" width="512" height="116" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="60" y="420" font-size="16" fill="#C2410C" font-weight="700">例子（原文「功能安全 vs SOTIF」）</text>
+<text x="60" y="448" font-size="16" fill="#475569">AEB 的制动执行器故障是功能安全问题；</text>
+<text x="60" y="476" font-size="16" fill="#475569">AEB 在暴雨/逆光下没识别出行人是 SOTIF 问题。</text>
+
+<rect x="40" y="520" width="512" height="200" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="60" y="550" font-size="17" fill="#059669" font-weight="700">SOTIF 的核心工作包括（5 项）</text>
+<text x="60" y="582" font-size="17" fill="#475569">· 场景识别与分类。</text>
+<text x="60" y="610" font-size="17" fill="#475569">· 已知危险场景的验证。</text>
+<text x="60" y="638" font-size="17" fill="#475569">· 未知场景的探索与字段监控。</text>
+<text x="60" y="666" font-size="17" fill="#475569">· 性能边界和驾驶员提示。</text>
+<text x="60" y="694" font-size="17" fill="#475569">· 安全论证与残余风险。</text>
+
+<rect x="40" y="732" width="512" height="108" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="60" y="760" font-size="16" fill="#475569">功能安全的安全机制不能解决“感知本来就不可靠”</text>
+<text x="60" y="786" font-size="16" fill="#475569">的问题；SOTIF 的验证也不能证明“执行器不会</text>
+<text x="60" y="812" font-size="16" fill="#475569">随机失效”。</text>
+
+<text x="568" y="140" font-size="22" fill="#2563EB" font-weight="700">功能安全 vs 网络安全</text>
+<rect x="568" y="156" width="512" height="92" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="186" font-size="17" fill="#EA580C" font-weight="700">网络安全问</text>
+<text x="588" y="218" font-size="18" fill="#475569">有人故意攻击会不会导致危险？</text>
+
+<rect x="568" y="260" width="512" height="88" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="290" font-size="16" fill="#2563EB" font-weight="700">已知前提（原文「功能安全 vs 网络安全」）</text>
+<text x="588" y="318" font-size="17" fill="#475569">功能安全假设随机/系统性失效，不假设攻击者。</text>
+
+<text x="588" y="382" font-size="17" fill="#C2410C" font-weight="700">攻击可能破坏功能安全假设：</text>
+<rect x="568" y="396" width="512" height="140" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="432" font-size="17" fill="#475569">· 篡改传感器信号，让安全机制误判。</text>
+<text x="588" y="470" font-size="17" fill="#475569">· 刷写恶意固件，绕过安全监控。</text>
+<text x="588" y="508" font-size="17" fill="#475569">· 拒绝服务，让 FTTI 内无法进入安全状态。</text>
+
+<rect x="568" y="560" width="512" height="208" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="588" y="592" font-size="17" fill="#C2410C" font-weight="700">因此要做联合分析（4 项）</text>
+<rect x="588" y="612" width="228" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="702" y="647" font-size="17" fill="#475569" text-anchor="middle">攻击树</text>
+<rect x="832" y="612" width="228" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="946" y="647" font-size="17" fill="#475569" text-anchor="middle">TARA</text>
+<rect x="588" y="682" width="228" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="702" y="717" font-size="17" fill="#475569" text-anchor="middle">功能安全影响分析</text>
+<rect x="832" y="682" width="228" height="58" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="946" y="717" font-size="16" fill="#475569" text-anchor="middle">安全机制的抗攻击能力</text>
+</svg>

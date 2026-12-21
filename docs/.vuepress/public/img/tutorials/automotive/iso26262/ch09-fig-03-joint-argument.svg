@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-label="图 3 联合安全论证与 AUTOSAR 的 4 项证明：联合安全论证包含四条链，功能安全是故障到安全机制再到安全状态，SOTIF 是场景到性能边界再到残余风险，网络安全是威胁到攻击路径再到缓解措施，ASPICE 是过程到证据质量再到可追溯；四类证据要能互相引用，而不是四套文档各说各话。AUTOSAR 提供软件架构、通信、诊断、OS、E2E 保护等机制，它是实现手段，不是安全标准；用 AUTOSAR 不等于满足 ISO 26262，还要证明 E2E 保护覆盖了哪些信号、OS 分区是否满足免于干扰、诊断事件和安全状态如何映射、配置和工具链是否经过鉴定。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 联合安全论证与 AUTOSAR 的 4 项证明</title>
+<desc>联合安全论证四条链：功能安全：故障 → 安全机制 → 安全状态；SOTIF：场景 → 性能边界 → 残余风险；网络安全：威胁 → 攻击路径 → 缓解措施；ASPICE：过程 → 证据质量 → 可追溯。四类证据要能互相引用，而不是四套文档各说各话。AUTOSAR 提供软件架构、通信、诊断、OS、E2E 保护等机制。它是实现手段，不是安全标准。用 AUTOSAR 不等于满足 ISO 26262；还要证明：E2E 保护覆盖了哪些信号。OS 分区是否满足免于干扰。诊断事件和安全状态如何映射。配置和工具链是否经过鉴定。</desc>
+<rect width="1120" height="960" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 联合安全论证与 AUTOSAR 的 4 项证明</text>
+<text x="40" y="84" font-size="16" fill="#475569">四条链要能互相引用；用 AUTOSAR 不等于满足 ISO 26262。内容均来自原文相关小节。</text>
+
+<rect x="40" y="106" width="1040" height="404" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="140" font-size="22" fill="#2563EB" font-weight="700">联合安全论证：四条链（原文「联合安全论证」）</text>
+
+<rect x="64" y="156" width="992" height="74" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="201" font-size="19" fill="#2563EB" font-weight="700">功能安全</text>
+<rect x="290" y="168" width="220" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="400" y="200" font-size="18" fill="#2563EB" text-anchor="middle">故障</text>
+<text x="531" y="201" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="553" y="168" width="220" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="663" y="200" font-size="18" fill="#2563EB" text-anchor="middle">安全机制</text>
+<text x="794" y="201" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="816" y="168" width="220" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="926" y="200" font-size="18" fill="#2563EB" text-anchor="middle">安全状态</text>
+
+<rect x="64" y="244" width="992" height="74" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="84" y="289" font-size="19" fill="#059669" font-weight="700">SOTIF</text>
+<rect x="290" y="256" width="220" height="50" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="400" y="288" font-size="18" fill="#059669" text-anchor="middle">场景</text>
+<text x="531" y="289" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="553" y="256" width="220" height="50" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="663" y="288" font-size="18" fill="#059669" text-anchor="middle">性能边界</text>
+<text x="794" y="289" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="816" y="256" width="220" height="50" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="926" y="288" font-size="18" fill="#059669" text-anchor="middle">残余风险</text>
+
+<rect x="64" y="332" width="992" height="74" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="84" y="377" font-size="19" fill="#EA580C" font-weight="700">网络安全</text>
+<rect x="290" y="344" width="220" height="50" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="400" y="376" font-size="18" fill="#EA580C" text-anchor="middle">威胁</text>
+<text x="531" y="377" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="553" y="344" width="220" height="50" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="663" y="376" font-size="18" fill="#EA580C" text-anchor="middle">攻击路径</text>
+<text x="794" y="377" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="816" y="344" width="220" height="50" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="926" y="376" font-size="18" fill="#EA580C" text-anchor="middle">缓解措施</text>
+
+<rect x="64" y="420" width="992" height="74" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<text x="84" y="465" font-size="19" fill="#475569" font-weight="700">ASPICE</text>
+<rect x="290" y="432" width="220" height="50" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="400" y="464" font-size="18" fill="#475569" text-anchor="middle">过程</text>
+<text x="531" y="465" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="553" y="432" width="220" height="50" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="663" y="464" font-size="18" fill="#475569" text-anchor="middle">证据质量</text>
+<text x="794" y="465" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<rect x="816" y="432" width="220" height="50" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="926" y="464" font-size="18" fill="#475569" text-anchor="middle">可追溯</text>
+
+<rect x="40" y="522" width="1040" height="58" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="558" font-size="17" fill="#C2410C" font-weight="700">四类证据要能互相引用，而不是四套文档各说各话。</text>
+
+<text x="40" y="626" font-size="22" fill="#2563EB" font-weight="700">与 AUTOSAR 的关系：实现手段，不是安全标准</text>
+<text x="40" y="658" font-size="16" fill="#475569">AUTOSAR 提供软件架构、通信、诊断、OS、E2E 保护等机制。它是实现手段，不是安全标准。</text>
+<text x="40" y="692" font-size="18" fill="#C2410C" font-weight="700">用 AUTOSAR 不等于满足 ISO 26262；还要证明（4 项）：</text>
+
+<rect x="40" y="708" width="508" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="64" y="742" font-size="16" fill="#C2410C" font-weight="700">证明 1</text>
+<text x="64" y="778" font-size="18" fill="#475569">E2E 保护覆盖了哪些信号。</text>
+<rect x="572" y="708" width="508" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="596" y="742" font-size="16" fill="#C2410C" font-weight="700">证明 2</text>
+<text x="596" y="778" font-size="18" fill="#475569">OS 分区是否满足免于干扰。</text>
+<rect x="40" y="820" width="508" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="64" y="854" font-size="16" fill="#C2410C" font-weight="700">证明 3</text>
+<text x="64" y="890" font-size="18" fill="#475569">诊断事件和安全状态如何映射。</text>
+<rect x="572" y="820" width="508" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="596" y="854" font-size="16" fill="#C2410C" font-weight="700">证明 4</text>
+<text x="596" y="890" font-size="18" fill="#475569">配置和工具链是否经过鉴定。</text>
+</svg>

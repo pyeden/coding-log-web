@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648" role="img" aria-label="图 1 四类问题：ISO 26262 管 E/E 故障导致的不合理风险，典型例子是扭矩计算错误、传感器失效、看门狗失效；ISO 21448 SOTIF 管预期功能在已知或未知场景下性能不足，典型例子是逆光摄像头识别失败、雷达误判；ISO/SAE 21434 管网络安全威胁，典型例子是远程攻击、信号篡改、密钥泄露；ASPICE 管开发过程能力与成熟度，典型例子是需求管理、变更管理、测试过程不规范。它们互相补充，但不能互相替代。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 四类问题：功能安全、SOTIF、网络安全与 ASPICE</title>
+<desc>ISO 26262：主要问题是 E/E 故障导致的不合理风险，典型例子是扭矩计算错误、传感器失效、看门狗失效。ISO 21448（SOTIF）：主要问题是预期功能在已知/未知场景下性能不足，典型例子是逆光摄像头识别失败、雷达误判。ISO/SAE 21434：主要问题是网络安全威胁，典型例子是远程攻击、信号篡改、密钥泄露。ASPICE：主要问题是开发过程能力与成熟度，典型例子是需求管理、变更管理、测试过程不规范。它们互相补充，但不能互相替代。</desc>
+<rect width="1120" height="648" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 四类问题：功能安全、SOTIF、网络安全与 ASPICE</text>
+<text x="40" y="84" font-size="16" fill="#475569">四类问题各管一类风险；内容均来自原文「四类问题」。</text>
+
+<rect x="40" y="110" width="508" height="200" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="150" font-size="20" fill="#2563EB" font-weight="700">ISO 26262</text>
+<text x="64" y="188" font-size="17" fill="#475569">主要问题：E/E 故障导致的不合理风险</text>
+<text x="64" y="224" font-size="16" fill="#475569" font-weight="700">典型例子</text>
+<text x="64" y="252" font-size="17" fill="#475569">扭矩计算错误、传感器失效、看门狗失效</text>
+
+<rect x="572" y="110" width="508" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="596" y="150" font-size="20" fill="#059669" font-weight="700">ISO 21448（SOTIF）</text>
+<text x="596" y="188" font-size="17" fill="#475569">主要问题：预期功能在已知/未知场景下性能不足</text>
+<text x="596" y="224" font-size="16" fill="#475569" font-weight="700">典型例子</text>
+<text x="596" y="252" font-size="17" fill="#475569">逆光摄像头识别失败、雷达误判</text>
+
+<rect x="40" y="330" width="508" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="370" font-size="20" fill="#EA580C" font-weight="700">ISO/SAE 21434</text>
+<text x="64" y="408" font-size="17" fill="#475569">主要问题：网络安全威胁</text>
+<text x="64" y="444" font-size="16" fill="#475569" font-weight="700">典型例子</text>
+<text x="64" y="472" font-size="17" fill="#475569">远程攻击、信号篡改、密钥泄露</text>
+
+<rect x="572" y="330" width="508" height="200" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="596" y="370" font-size="20" fill="#475569" font-weight="700">ASPICE</text>
+<text x="596" y="408" font-size="17" fill="#475569">主要问题：开发过程能力与成熟度</text>
+<text x="596" y="444" font-size="16" fill="#475569" font-weight="700">典型例子</text>
+<text x="596" y="472" font-size="17" fill="#475569">需求管理、变更管理、测试过程不规范</text>
+
+<rect x="40" y="556" width="1040" height="72" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="600" font-size="18" fill="#C2410C" font-weight="700">它们互相补充，但不能互相替代。</text>
+</svg>
