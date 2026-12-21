@@ -140,7 +140,7 @@
 139,P3,汽车开发/09.汽车软件与AUTOSAR.md,docs/10.汽车开发/09.汽车软件与AUTOSAR.md,/note/autosar/,汽车软件与AUTOSAR,0,3789,已上线,pm,b26a5d5,2026-12-21-tutorial-automotive-autosar-b26a5d5,2026-12-21,3新图(软件三层-CP-AP/方案取舍矩阵/阶段与交付评审)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS并修图2竖线避让; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/cockpit/ 200
 140,P3,汽车开发/10.智能座舱.md,docs/10.汽车开发/10.智能座舱.md,/note/cockpit/,智能座舱,0,4010,已上线,pm,33dbe3b,2026-12-21-tutorial-automotive-cockpit-33dbe3b,2026-12-21,3新图(座舱三层/方案取舍/阶段与交付评审)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS并调图3行距; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/adas/ 200
 141,P3,汽车开发/11.智能驾驶.md,docs/10.汽车开发/11.智能驾驶.md,/note/adas/,智能驾驶,0,4296,已上线,pm,7b95829,2026-12-21-tutorial-automotive-adas-7b95829,2026-12-21,3新图(闭环与分级/方案取舍/阶段与交付评审)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/validation/ 200
-142,P3,汽车开发/12.测试验证与试验.md,docs/10.汽车开发/12.测试验证与试验.md,/note/validation/,测试验证与试验,0,3594,开发中,coder,,,,
+142,P3,汽车开发/12.测试验证与试验.md,docs/10.汽车开发/12.测试验证与试验.md,/note/validation/,测试验证与试验,0,3594,已上线,pm,1670ff6,2026-12-21-tutorial-automotive-validation-1670ff6,2026-12-21,3新图(验证三层漏斗/手段取舍/阶段与DVP&R)+教程骨架; 原文9节+3表+8条清单+内链逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/note/manufacturing/ 200
 143,P3,汽车开发/13.制造工艺与质量体系.md,docs/10.汽车开发/13.制造工艺与质量体系.md,/note/manufacturing/,制造工艺与质量体系,0,3964,待改造,,,,,
 144,P3,汽车开发/14.ASPICE软件开发流程.md,docs/10.汽车开发/14.ASPICE软件开发流程.md,/note/aspice/,ASPICE软件开发流程学习笔记,4,6446,已图文,,,,,
 145,P3,汽车开发/15.汽车安全标准ISO26262,docs/10.汽车开发/15.汽车安全标准ISO26262/00.为什么汽车软件需要功能安全.md,/note/iso26262/00/,00 为什么汽车软件需要功能安全,0,752,待改造,,,,,
