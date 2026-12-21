@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="图 2 升级判断三问与三股驱动力：问题 1 跨域数据是否已经成为瓶颈，问题 2 迭代频率是否被硬件卡住，问题 3 线束成本占比是否超过阈值；三股驱动力为数据量、迭代速度、线束重量与工时。">
+  <title>图 2 升级判断三问与三股驱动力</title>
+  <desc>依据原文「关键设计与示例：四个阶段的对照」的升级判断段与开篇段绘制：跨域数据是否已经成为瓶颈（智驾读底盘状态、链路要过两级网关）、软件迭代频率是否被硬件卡住（每年新增十次功能升级、每次都要动线束）、线束成本占比是否超过阈值（区域化显著缩短线束长度，但前提是配电与 I/O 汇聚设计到位）；三股动力为功能数量增长带来的跨域数据量、软件迭代速度对硬件解耦的要求、线束重量与装配工时对成本的压力。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="760" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 升级判断三问与三股驱动力</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">升级判断可以落到三个问题上；三股力量：跨域数据量、迭代速度、线束重量与工时</text>
+
+  <text x="48" y="140" font-size="22" font-weight="700" fill="#2563EB">升级判断三问</text>
+
+  <rect x="48" y="160" width="330" height="230" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="68" y="196" font-size="16" font-weight="700" fill="#C2410C">问题 1</text>
+  <text x="68" y="232" font-size="22" font-weight="700" fill="#2563EB">跨域数据是否已经成为瓶颈？</text>
+  <line x1="68" y1="250" x2="358" y2="250" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="68" y="282" font-size="16" font-weight="400" fill="#0F172A">如果智驾要读底盘状态，而这条链路</text>
+  <text x="68" y="310" font-size="16" font-weight="400" fill="#0F172A">要过两级网关，时延与一致性都会出</text>
+  <text x="68" y="338" font-size="16" font-weight="400" fill="#0F172A">问题。</text>
+
+  <rect x="395" y="160" width="330" height="230" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="415" y="196" font-size="16" font-weight="700" fill="#C2410C">问题 2</text>
+  <text x="415" y="232" font-size="22" font-weight="700" fill="#2563EB">迭代频率是否被硬件卡住？</text>
+  <line x1="415" y1="250" x2="705" y2="250" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="415" y="282" font-size="16" font-weight="400" fill="#0F172A">如果每年要新增十次功能升级，而每次</text>
+  <text x="415" y="310" font-size="16" font-weight="400" fill="#0F172A">都要动线束，分布式就撑不住。</text>
+
+  <rect x="742" y="160" width="330" height="230" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="762" y="196" font-size="16" font-weight="700" fill="#C2410C">问题 3</text>
+  <text x="762" y="232" font-size="22" font-weight="700" fill="#2563EB">线束成本占比是否超过阈值？</text>
+  <line x1="762" y1="250" x2="1052" y2="250" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="762" y="282" font-size="16" font-weight="400" fill="#0F172A">区域化能显著缩短线束长度，但前提</text>
+  <text x="762" y="310" font-size="16" font-weight="400" fill="#0F172A">是配电与 I/O 汇聚设计到位。</text>
+
+  <text x="48" y="450" font-size="22" font-weight="700" fill="#EA580C">三股驱动力</text>
+
+  <rect x="48" y="472" width="330" height="210" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="68" y="506" font-size="16" font-weight="700" fill="#C2410C">驱动 1</text>
+  <text x="68" y="542" font-size="22" font-weight="700" fill="#EA580C">数据量</text>
+  <line x1="68" y1="558" x2="358" y2="558" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="68" y="590" font-size="16" font-weight="400" fill="#0F172A">功能数量增长带来的跨域数据量</text>
+  <text x="68" y="618" font-size="16" font-weight="400" fill="#475569">对应问题 1：跨域数据是否</text>
+  <text x="68" y="646" font-size="16" font-weight="400" fill="#475569">已经成为瓶颈？</text>
+
+  <rect x="395" y="472" width="330" height="210" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="415" y="506" font-size="16" font-weight="700" fill="#C2410C">驱动 2</text>
+  <text x="415" y="542" font-size="22" font-weight="700" fill="#EA580C">迭代速度</text>
+  <line x1="415" y1="558" x2="705" y2="558" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="415" y="590" font-size="16" font-weight="400" fill="#0F172A">软件迭代速度对硬件解耦的要求</text>
+  <text x="415" y="618" font-size="16" font-weight="400" fill="#475569">对应问题 2：迭代频率是否</text>
+  <text x="415" y="646" font-size="16" font-weight="400" fill="#475569">被硬件卡住？</text>
+
+  <rect x="742" y="472" width="330" height="210" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="762" y="506" font-size="16" font-weight="700" fill="#C2410C">驱动 3</text>
+  <text x="762" y="542" font-size="22" font-weight="700" fill="#EA580C">线束重量与工时</text>
+  <line x1="762" y1="558" x2="1052" y2="558" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="762" y="590" font-size="16" font-weight="400" fill="#0F172A">线束重量与装配工时对成本的压力</text>
+  <text x="762" y="618" font-size="16" font-weight="400" fill="#475569">对应问题 3：线束成本占比</text>
+  <text x="762" y="646" font-size="16" font-weight="400" fill="#475569">是否超过阈值？</text>
+
+  <text x="48" y="726" font-size="16" font-weight="400" fill="#475569">架构演进不是审美变化，而是被三股力量推着走。</text>
+</svg>

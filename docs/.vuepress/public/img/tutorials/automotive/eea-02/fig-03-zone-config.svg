@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="图 3 区域化的一个片段：左侧为 yaml 配置，zone 为 front-left，inputs 中 door_switch 对应 pin DI07、debounce_ms 20，outputs 中 mirror_heater 对应 pin HSD03、current_limit_a 2.5，bus 的 backbone 为 eth0 上行到中央计算、local 为 can_fl 本地实时节点；右侧说明区域控制器按物理位置划分，关键在于 name 而不是 pin 进入上层软件，更换区域控制器型号时只改配置，不改应用。">
+  <title>图 3 区域化的一个片段：区域 I/O 配置与 name 进上层软件</title>
+  <desc>依据原文「关键设计与示例：区域化的一个片段」及其 yaml 代码块绘制：区域控制器把位置变成配置项，name 进入上层软件而不是 pin，更换区域控制器型号时只改配置，不改应用；这也是中央计算架构对组织的真实挑战，硬件团队不再拥有功能归属，功能归属转移到软件配置里。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1120" height="720" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 区域化的一个片段：区域 I/O 配置与 name 进上层软件</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">区域控制器把「位置」变成配置项：zone front-left、door_switch DI07、mirror_heater HSD03、eth0 上行、can_fl 本地</text>
+
+  <rect x="48" y="124" width="560" height="430" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="68" y="162" font-size="22" font-weight="700" fill="#2563EB">区域 I/O 配置（yaml 片段）</text>
+  <text x="68" y="202" class="code" font-size="16" font-weight="400" fill="#2563EB">zone: front-left</text>
+  <text x="68" y="229" class="code" font-size="16" font-weight="400" fill="#2563EB">inputs:</text>
+  <text x="68" y="256" class="code" font-size="16" font-weight="400" fill="#0F172A">  - name: door_switch</text>
+  <text x="68" y="283" class="code" font-size="16" font-weight="400" fill="#0F172A">    pin: DI07</text>
+  <text x="68" y="310" class="code" font-size="16" font-weight="400" fill="#0F172A">    debounce_ms: 20</text>
+  <text x="68" y="337" class="code" font-size="16" font-weight="400" fill="#2563EB">outputs:</text>
+  <text x="68" y="364" class="code" font-size="16" font-weight="400" fill="#0F172A">  - name: mirror_heater</text>
+  <text x="68" y="391" class="code" font-size="16" font-weight="400" fill="#0F172A">    pin: HSD03</text>
+  <text x="68" y="418" class="code" font-size="16" font-weight="400" fill="#0F172A">    current_limit_a: 2.5</text>
+  <text x="68" y="445" class="code" font-size="16" font-weight="400" fill="#2563EB">bus:</text>
+  <text x="68" y="472" class="code" font-size="16" font-weight="400" fill="#0F172A">  backbone: eth0        <tspan fill="#475569"># 上行到中央计算</tspan></text>
+  <text x="68" y="499" class="code" font-size="16" font-weight="400" fill="#0F172A">  local: can_fl         <tspan fill="#475569"># 本地实时节点</tspan></text>
+
+  <rect x="632" y="124" width="440" height="470" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="652" y="160" font-size="22" font-weight="700" fill="#059669">位置变配置项，软件看 name</text>
+  <text x="652" y="194" font-size="16" font-weight="400" fill="#0F172A">区域控制器按物理位置划分，负责 I/O</text>
+  <text x="652" y="222" font-size="16" font-weight="400" fill="#0F172A">汇聚、配电与本地实时控制。</text>
+  <text x="652" y="250" font-size="16" font-weight="400" fill="#0F172A">中央计算负责高算力与跨域逻辑。</text>
+
+  <rect x="652" y="270" width="400" height="140" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="668" y="298" font-size="16" font-weight="400" fill="#0F172A">输入：door_switch → DI07</text>
+  <text x="668" y="326" font-size="16" font-weight="400" fill="#475569">      debounce_ms: 20</text>
+  <text x="668" y="354" font-size="16" font-weight="400" fill="#0F172A">输出：mirror_heater → HSD03</text>
+  <text x="668" y="382" font-size="16" font-weight="400" fill="#475569">      current_limit_a: 2.5</text>
+
+  <rect x="652" y="426" width="400" height="124" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="668" y="456" font-size="16" font-weight="400" fill="#C2410C">上行 eth0 → 中央计算；本地 can_fl</text>
+  <text x="668" y="486" font-size="16" font-weight="400" fill="#C2410C">关键在于 name 而不是 pin 进入上层软件：</text>
+  <text x="668" y="514" font-size="16" font-weight="400" fill="#C2410C">更换区域控制器型号时只改配置，不改应用。</text>
+
+  <text x="48" y="640" font-size="16" font-weight="400" fill="#475569">这也是中央计算架构对组织的真实挑战——硬件团队不再拥有「功能归属」，</text>
+  <text x="48" y="668" font-size="16" font-weight="400" fill="#475569">功能归属转移到软件配置里。</text>
+</svg>

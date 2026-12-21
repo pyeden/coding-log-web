@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 750" width="1120" height="750" role="img" aria-label="图 1 四阶段演进：分布式、域集中、跨域融合、中央计算+区域，按原文四阶段对照表列出典型节点数、通信主干、主要收益与主要代价。">
+  <title>图 1 四阶段演进：节点数、通信主干、主要收益与主要代价</title>
+  <desc>依据原文「关键设计与示例：四个阶段的对照」绘制：分布式节点数十到上百、多条 CAN/LIN、边界清晰易分包、线束重协同慢；域集中十余个、CAN FD + 以太网、域内闭环迭代快、域控复杂度高；跨域融合个位数域控、以太网骨干、跨域数据直连、隔离与调度难；中央计算+区域为中央 1–2 + 区域若干、多千兆以太网 + TSN、软硬解耦可扩展、依赖高可靠配电与网络。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="750" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 四阶段演进：从分布式到中央计算+区域</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">四个阶段的对照：典型节点数 / 通信主干 / 主要收益 / 主要代价（文字与数字均取自原文）</text>
+
+  <rect x="48" y="130" width="236" height="520" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="130" width="236" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="16" font-weight="700" fill="#2563EB">阶段 1</text>
+  <text x="68" y="200" font-size="22" font-weight="700" fill="#2563EB">分布式</text>
+  <line x1="68" y1="216" x2="264" y2="216" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="68" y="248" font-size="16" font-weight="700" fill="#475569">典型节点数</text>
+  <text x="68" y="276" font-size="16" font-weight="400" fill="#0F172A">数十到上百</text>
+  <text x="68" y="320" font-size="16" font-weight="700" fill="#475569">通信主干</text>
+  <text x="68" y="348" font-size="16" font-weight="400" fill="#0F172A">多条 CAN/LIN</text>
+  <text x="68" y="392" font-size="16" font-weight="700" fill="#475569">主要收益</text>
+  <text x="68" y="420" font-size="16" font-weight="400" fill="#0F172A">边界清晰、易分包</text>
+  <text x="68" y="464" font-size="16" font-weight="700" fill="#475569">主要代价</text>
+  <text x="68" y="492" font-size="16" font-weight="400" fill="#0F172A">线束重、协同慢</text>
+  <rect x="64" y="520" width="204" height="100" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="80" y="552" font-size="16" font-weight="400" fill="#1D4ED8">每个功能一个盒子</text>
+  <text x="80" y="580" font-size="16" font-weight="400" fill="#1D4ED8">节点数随功能线性增长</text>
+
+  <rect x="306" y="130" width="236" height="520" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="306" y="130" width="236" height="6" fill="#059669" rx="3"/>
+  <text x="326" y="166" font-size="16" font-weight="700" fill="#059669">阶段 2</text>
+  <text x="326" y="200" font-size="22" font-weight="700" fill="#059669">域集中</text>
+  <line x1="326" y1="216" x2="522" y2="216" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="326" y="248" font-size="16" font-weight="700" fill="#475569">典型节点数</text>
+  <text x="326" y="276" font-size="16" font-weight="400" fill="#0F172A">十余个</text>
+  <text x="326" y="320" font-size="16" font-weight="700" fill="#475569">通信主干</text>
+  <text x="326" y="348" font-size="16" font-weight="400" fill="#0F172A">CAN FD + 以太网</text>
+  <text x="326" y="392" font-size="16" font-weight="700" fill="#475569">主要收益</text>
+  <text x="326" y="420" font-size="16" font-weight="400" fill="#0F172A">域内闭环、迭代快</text>
+  <text x="326" y="464" font-size="16" font-weight="700" fill="#475569">主要代价</text>
+  <text x="326" y="492" font-size="16" font-weight="400" fill="#0F172A">域控复杂度高</text>
+  <rect x="322" y="520" width="204" height="100" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="338" y="552" font-size="16" font-weight="400" fill="#047857">按功能域合并控制器</text>
+  <text x="338" y="580" font-size="16" font-weight="400" fill="#047857">域内数据不再出域</text>
+
+  <line x1="286" y1="390" x2="298" y2="390" stroke="#475569" stroke-width="2"/>
+  <polygon points="297,383 306,390 297,397" fill="#475569"/>
+
+  <rect x="564" y="130" width="236" height="520" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="564" y="130" width="236" height="6" fill="#EA580C" rx="3"/>
+  <text x="584" y="166" font-size="16" font-weight="700" fill="#EA580C">阶段 3</text>
+  <text x="584" y="200" font-size="22" font-weight="700" fill="#EA580C">跨域融合</text>
+  <line x1="584" y1="216" x2="780" y2="216" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="584" y="248" font-size="16" font-weight="700" fill="#475569">典型节点数</text>
+  <text x="584" y="276" font-size="16" font-weight="400" fill="#0F172A">个位数域控</text>
+  <text x="584" y="320" font-size="16" font-weight="700" fill="#475569">通信主干</text>
+  <text x="584" y="348" font-size="16" font-weight="400" fill="#0F172A">以太网骨干</text>
+  <text x="584" y="392" font-size="16" font-weight="700" fill="#475569">主要收益</text>
+  <text x="584" y="420" font-size="16" font-weight="400" fill="#0F172A">跨域数据直连</text>
+  <text x="584" y="464" font-size="16" font-weight="700" fill="#475569">主要代价</text>
+  <text x="584" y="492" font-size="16" font-weight="400" fill="#0F172A">隔离与调度难</text>
+  <rect x="580" y="520" width="204" height="100" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="596" y="552" font-size="16" font-weight="400" fill="#C2410C">把计算资源池化</text>
+  <text x="596" y="580" font-size="16" font-weight="400" fill="#C2410C">跨域数据直连</text>
+
+  <line x1="544" y1="390" x2="556" y2="390" stroke="#475569" stroke-width="2"/>
+  <polygon points="555,383 564,390 555,397" fill="#475569"/>
+
+  <rect x="822" y="130" width="236" height="520" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="822" y="130" width="236" height="6" fill="#2563EB" rx="3"/>
+  <text x="842" y="166" font-size="16" font-weight="700" fill="#2563EB">阶段 4</text>
+  <text x="842" y="200" font-size="22" font-weight="700" fill="#2563EB">中央计算+区域</text>
+  <line x1="842" y1="216" x2="1038" y2="216" stroke="#475569" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="842" y="248" font-size="16" font-weight="700" fill="#475569">典型节点数</text>
+  <text x="842" y="276" font-size="16" font-weight="400" fill="#0F172A">中央 1–2 + 区域若干</text>
+  <text x="842" y="320" font-size="16" font-weight="700" fill="#475569">通信主干</text>
+  <text x="842" y="348" font-size="16" font-weight="400" fill="#0F172A">多千兆以太网 + TSN</text>
+  <text x="842" y="392" font-size="16" font-weight="700" fill="#475569">主要收益</text>
+  <text x="842" y="420" font-size="16" font-weight="400" fill="#0F172A">软硬解耦、可扩展</text>
+  <text x="842" y="464" font-size="16" font-weight="700" fill="#475569">主要代价</text>
+  <text x="842" y="492" font-size="16" font-weight="400" fill="#0F172A">依赖高可靠配电与网络</text>
+  <rect x="838" y="520" width="204" height="100" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="854" y="552" font-size="16" font-weight="400" fill="#1D4ED8">区域控制器按物理位置</text>
+  <text x="854" y="580" font-size="16" font-weight="400" fill="#1D4ED8">划分，负责 I/O 汇聚</text>
+
+  <text x="48" y="684" font-size="16" font-weight="700" fill="#2563EB">演进方向：计算集中、I/O 下沉、网络确定</text>
+  <text x="48" y="712" font-size="16" font-weight="400" fill="#475569">但每一步都要用跨域数据量、迭代频率与线束成本来换；升级判断三问见图 2。</text>
+</svg>
