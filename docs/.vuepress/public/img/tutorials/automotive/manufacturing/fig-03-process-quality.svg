@@ -84,11 +84,11 @@
 <text x="415" y="902" font-size="16" fill="#475569">有没有定期验证。</text>
 <rect x="750" y="782" width="330" height="180" rx="14" fill="#F8FAFC" stroke="#EA580C" stroke-width="2"/>
 <text x="770" y="808" font-size="20" fill="#EA580C" font-weight="700">3. 控制计划与 PFMEA</text>
-<text x="770" y="832" font-size="20" fill="#EA580C" font-weight="700">是否对得上</text>
-<text x="770" y="862" font-size="16" fill="#475569">FMEA 里识别的高风险项，</text>
-<text x="770" y="886" font-size="16" fill="#475569">控制计划里必须有对应的</text>
-<text x="770" y="910" font-size="16" fill="#475569">检测频次与反应计划，</text>
-<text x="770" y="934" font-size="16" fill="#475569">否则就是两张皮。</text>
+<text x="770" y="838" font-size="20" fill="#EA580C" font-weight="700">是否对得上</text>
+<text x="770" y="868" font-size="16" fill="#475569">FMEA 里识别的高风险项，</text>
+<text x="770" y="892" font-size="16" fill="#475569">控制计划里必须有对应的</text>
+<text x="770" y="916" font-size="16" fill="#475569">检测频次与反应计划，</text>
+<text x="770" y="940" font-size="16" fill="#475569">否则就是两张皮。</text>
 <rect x="40" y="982" width="1040" height="126" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
 <text x="60" y="1014" font-size="20" fill="#C2410C" font-weight="700">评审常被忽略的一点：工装验收的判据</text>
 <text x="60" y="1046" font-size="16" fill="#475569">只验收「能不能装出来」，不验收「连续生产一万件后的稳定性」，</text>
