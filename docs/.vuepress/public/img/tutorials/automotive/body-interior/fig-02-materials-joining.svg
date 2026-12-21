@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" width="1120" height="940" role="img" aria-label="图 2 材料与连接方案取舍：材料四类（低碳钢为主、高强钢与热成形钢、铝合金车身、镁合金与复合材料）与连接两类（传统点焊、SPR 与 FDS 加结构胶）的适用场景与代价，以及承载式车身 Unibody 与非承载式车身 Body-on-Frame 对比。">
+  <title>图 2 材料与连接方案取舍</title>
+  <desc>依据原文第 4 节绘制：车身方案的取舍集中在材料与连接两点，两者互相绑定。材料四类为低碳钢为主、高强钢与热成形钢、铝合金车身、镁合金与复合材料；连接两类为传统点焊、SPR 与 FDS 加结构胶；底部对比承载式车身 Unibody 与非承载式车身 Body-on-Frame，并标出方案阶段要把总成本算全。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="940" fill="#FFFFFF"/>
+
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#2563EB">图 2 材料与连接方案取舍</text>
+  <text x="40" y="84" font-size="17" fill="#475569">车身方案的取舍集中在材料与连接两点，两者互相绑定；方案阶段要把总成本算全，而不是只比单件报价</text>
+
+  <text x="40" y="116" font-size="18" font-weight="700" fill="#2563EB">材料方案（4 类）</text>
+  <rect x="40" y="130" width="1032" height="42" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="260" y1="130" x2="260" y2="356" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="640" y1="130" x2="640" y2="356" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="172" x2="1072" y2="172" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="218" x2="1072" y2="218" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="40" y1="264" x2="1072" y2="264" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="40" y1="310" x2="1072" y2="310" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="54" y="158" font-size="16" font-weight="700" fill="#475569">方案</text>
+  <text x="274" y="158" font-size="16" font-weight="700" fill="#475569">适用场景</text>
+  <text x="654" y="158" font-size="16" font-weight="700" fill="#475569">代价</text>
+
+  <text x="54" y="200" font-size="16" font-weight="700" fill="#2563EB">低碳钢为主</text>
+  <text x="274" y="200" font-size="16" fill="#475569">经济型车、大批量</text>
+  <text x="654" y="200" font-size="16" fill="#475569">重量大，靠结构补刚度</text>
+
+  <text x="54" y="246" font-size="16" font-weight="700" fill="#2563EB">高强钢与热成形钢</text>
+  <text x="274" y="246" font-size="16" fill="#475569">碰撞关键区、A/B 柱</text>
+  <text x="654" y="246" font-size="16" fill="#475569">成形窗口窄，模具与工艺复杂</text>
+
+  <text x="54" y="292" font-size="16" font-weight="700" fill="#2563EB">铝合金车身</text>
+  <text x="274" y="292" font-size="16" fill="#475569">中高端电动车、轻量化</text>
+  <text x="654" y="292" font-size="16" fill="#475569">连接工艺全新，维修成本高</text>
+
+  <text x="54" y="338" font-size="16" font-weight="700" fill="#2563EB">镁合金与复合材料</text>
+  <text x="274" y="338" font-size="16" fill="#475569">局部零件、试验性应用</text>
+  <text x="654" y="338" font-size="16" fill="#475569">供应链弱，耐蚀与连接难</text>
+
+  <text x="40" y="386" font-size="18" font-weight="700" fill="#059669">连接方案（2 类）</text>
+  <rect x="40" y="400" width="1032" height="42" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="300" y1="400" x2="300" y2="534" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="640" y1="400" x2="640" y2="534" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="442" x2="1072" y2="442" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="488" x2="1072" y2="488" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="54" y="428" font-size="16" font-weight="700" fill="#475569">方案</text>
+  <text x="314" y="428" font-size="16" font-weight="700" fill="#475569">适用场景</text>
+  <text x="654" y="428" font-size="16" font-weight="700" fill="#475569">代价</text>
+
+  <text x="54" y="470" font-size="16" font-weight="700" fill="#059669">传统点焊</text>
+  <text x="314" y="470" font-size="16" fill="#475569">钢制车身主线</text>
+  <text x="654" y="470" font-size="16" fill="#475569">热影响区大，铝钢混用不适用</text>
+
+  <text x="54" y="516" font-size="16" font-weight="700" fill="#059669">SPR 与 FDS 加结构胶</text>
+  <text x="314" y="516" font-size="16" fill="#475569">铝车身、多材料混合</text>
+  <text x="654" y="516" font-size="16" fill="#475569">设备投资高，工艺窗口需严格管控</text>
+
+  <text x="40" y="566" font-size="18" font-weight="700" fill="#2563EB">承载式 vs 非承载式（悬架与车身的关系也影响结构方案）</text>
+
+  <rect x="40" y="582" width="504" height="160" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="60" y="618" font-size="20" font-weight="700" fill="#2563EB">承载式车身 Unibody</text>
+  <text x="60" y="648" font-size="16" fill="#475569">把底盘功能并入车身</text>
+  <text x="60" y="674" font-size="16" fill="#475569">重量与刚度效率高</text>
+  <text x="60" y="700" font-size="16" fill="#475569">但安装点局部需要加强</text>
+  <text x="60" y="726" font-size="16" fill="#475569">乘用车几乎全用承载式</text>
+
+  <rect x="568" y="582" width="504" height="160" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="588" y="618" font-size="20" font-weight="700" fill="#059669">非承载式车身 Body-on-Frame</text>
+  <text x="588" y="648" font-size="16" fill="#475569">把载荷交给车架</text>
+  <text x="588" y="674" font-size="16" fill="#475569">车身自由度大</text>
+  <text x="588" y="700" font-size="16" fill="#475569">代价是重量与高度</text>
+  <text x="588" y="726" font-size="16" fill="#475569">硬派越野仍保留非承载结构</text>
+
+  <rect x="40" y="762" width="1032" height="130" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="60" y="792" font-size="17" font-weight="700" fill="#EA580C">内外饰材料取舍更偏感知与法规；真正的难点不是选材料</text>
+  <text x="60" y="818" font-size="16" fill="#475569">而是保证同一批、同一车型、不同供应商的件在色差、光泽、硬度上看起来是「一套」</text>
+  <text x="60" y="844" font-size="16" fill="#475569">工艺选择同理：一模多腔能降本，但各腔的填充与收缩差异会放大尺寸与外观偏差</text>
+  <text x="60" y="870" font-size="16" fill="#475569">免喷涂材料省掉喷涂工序，代价是纹理质感与耐刮擦的把关更严；方案阶段要把总成本算全</text>
+</svg>

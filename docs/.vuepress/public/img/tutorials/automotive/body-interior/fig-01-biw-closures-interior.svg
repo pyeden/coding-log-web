@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 1 车身三层与结构组成：白车身 BIW 负责结构（承载、传力、保护乘员、提供安装点），开闭件 Closures（四门两盖加尾门）负责使用（开合手感、密封、锁止），内外饰负责感知（视觉、触觉、气味、声音）；配结构、使用、感知三类对比，以及工装投资最重与造型冻结前的量化选项。">
+  <title>图 1 车身三层与结构组成</title>
+  <desc>依据原文第 1 节绘制：白车身（Body in White，BIW）负责结构——承载、传力、保护乘员、提供安装点；开闭件（Closures，四门两盖加尾门）负责使用——开合手感、密封、锁止；内外饰负责感知——视觉、触觉、气味、声音。三者共用一套尺寸体系与装配关系，任何一处偏差都会以缝隙不均、异响、进水的形式被用户放大。底部标出工装投资最重与车身工程师在造型冻结前给出量化选项。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#2563EB">图 1 车身三层与结构组成</text>
+  <text x="40" y="84" font-size="17" fill="#475569">白车身负责结构，开闭件负责使用，内外饰负责感知；三者共用一套尺寸体系与装配关系</text>
+
+  <rect x="40" y="110" width="330" height="280" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="60" y="150" font-size="22" font-weight="700" fill="#2563EB">白车身 BIW</text>
+  <text x="60" y="178" font-size="16" fill="#475569">未涂装未装配的焊接车身骨架</text>
+  <line x1="60" y1="194" x2="350" y2="194" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="60" y="224" font-size="18" font-weight="700" fill="#2563EB">负责结构</text>
+  <rect x="60" y="242" width="8" height="8" fill="#2563EB"/>
+  <text x="80" y="252" font-size="16" fill="#475569">承载</text>
+  <rect x="60" y="272" width="8" height="8" fill="#2563EB"/>
+  <text x="80" y="282" font-size="16" fill="#475569">传力</text>
+  <rect x="60" y="302" width="8" height="8" fill="#2563EB"/>
+  <text x="80" y="312" font-size="16" fill="#475569">保护乘员</text>
+  <rect x="60" y="332" width="8" height="8" fill="#2563EB"/>
+  <text x="80" y="342" font-size="16" fill="#475569">提供安装点</text>
+  <text x="60" y="376" font-size="16" fill="#2563EB">结构层：传力路径与刚度</text>
+
+  <rect x="395" y="110" width="330" height="280" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="415" y="150" font-size="22" font-weight="700" fill="#059669">开闭件 Closures</text>
+  <text x="415" y="178" font-size="16" fill="#475569">四门两盖加尾门</text>
+  <line x1="415" y1="194" x2="705" y2="194" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="415" y="224" font-size="18" font-weight="700" fill="#059669">负责使用</text>
+  <rect x="415" y="242" width="8" height="8" fill="#059669"/>
+  <text x="435" y="252" font-size="16" fill="#475569">开合手感</text>
+  <rect x="415" y="272" width="8" height="8" fill="#059669"/>
+  <text x="435" y="282" font-size="16" fill="#475569">密封</text>
+  <rect x="415" y="302" width="8" height="8" fill="#059669"/>
+  <text x="435" y="312" font-size="16" fill="#475569">锁止</text>
+  <text x="415" y="342" font-size="16" fill="#059669">可开启部件</text>
+  <text x="415" y="376" font-size="16" fill="#475569">车门、发动机罩、行李箱盖等</text>
+
+  <rect x="750" y="110" width="330" height="280" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="770" y="150" font-size="22" font-weight="700" fill="#EA580C">内外饰</text>
+  <text x="770" y="178" font-size="16" fill="#475569">零件多、模具小、单件成本低</text>
+  <line x1="770" y1="194" x2="1060" y2="194" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="770" y="224" font-size="18" font-weight="700" fill="#C2410C">负责感知</text>
+  <rect x="770" y="242" width="8" height="8" fill="#EA580C"/>
+  <text x="790" y="252" font-size="16" fill="#475569">视觉</text>
+  <rect x="770" y="272" width="8" height="8" fill="#EA580C"/>
+  <text x="790" y="282" font-size="16" fill="#475569">触觉</text>
+  <rect x="770" y="302" width="8" height="8" fill="#EA580C"/>
+  <text x="790" y="312" font-size="16" fill="#475569">气味</text>
+  <rect x="770" y="332" width="8" height="8" fill="#EA580C"/>
+  <text x="790" y="342" font-size="16" fill="#475569">声音</text>
+  <text x="770" y="376" font-size="16" fill="#C2410C">核心能力：标准制定与供应链管控</text>
+
+  <text x="40" y="426" font-size="18" font-weight="700" fill="#2563EB">三类对比（结构 / 使用 / 感知）</text>
+  <rect x="40" y="440" width="1032" height="42" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="200" y1="440" x2="200" y2="614" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="510" y1="440" x2="510" y2="614" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="800" y1="440" x2="800" y2="614" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="482" x2="1072" y2="482" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="40" y1="526" x2="1072" y2="526" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="40" y1="570" x2="1072" y2="570" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="54" y="468" font-size="16" font-weight="700" fill="#475569">类型</text>
+  <text x="214" y="468" font-size="16" font-weight="700" fill="#475569">组成 / 角色</text>
+  <text x="524" y="468" font-size="16" font-weight="700" fill="#475569">关注点</text>
+  <text x="814" y="468" font-size="16" font-weight="700" fill="#475569">偏差表现</text>
+
+  <text x="54" y="512" font-size="16" font-weight="700" fill="#2563EB">结构：白车身</text>
+  <text x="214" y="512" font-size="16" fill="#475569">承载、传力、保护乘员、提供安装点</text>
+  <text x="524" y="512" font-size="16" fill="#475569">结构</text>
+  <text x="814" y="512" font-size="16" fill="#475569">缝隙不均、异响、进水</text>
+
+  <text x="54" y="556" font-size="16" font-weight="700" fill="#059669">使用：开闭件</text>
+  <text x="214" y="556" font-size="16" fill="#475569">四门两盖加尾门</text>
+  <text x="524" y="556" font-size="16" fill="#475569">开合手感、密封、锁止</text>
+  <text x="814" y="556" font-size="16" fill="#475569">缝隙不均、异响、进水</text>
+
+  <text x="54" y="600" font-size="16" font-weight="700" fill="#C2410C">感知：内外饰</text>
+  <text x="214" y="600" font-size="16" fill="#475569">零件多、模具小、单件成本低</text>
+  <text x="524" y="600" font-size="16" fill="#475569">视觉、触觉、气味、声音</text>
+  <text x="814" y="600" font-size="16" fill="#475569">颜色与纹理的批次一致性难控制</text>
+
+  <rect x="40" y="634" width="1032" height="106" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" rx="10"/>
+  <text x="60" y="666" font-size="17" font-weight="700" fill="#2563EB">工装投资最重：一套侧围模具、一条焊装线、一套检具，投下去就是几个月周期与八位数预算</text>
+  <text x="60" y="696" font-size="16" fill="#475569">车身工程师的价值不是对造型说「不行」，而是在造型冻结前给出「改这里、代价这么大」的量化选项</text>
+  <text x="60" y="722" font-size="16" font-weight="700" fill="#C2410C">内外饰的核心能力不是结构强度，而是标准制定与供应链管控</text>
+</svg>
