@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1776" width="1120" height="1776" role="img" aria-label="对象的新增方法（一）：Object.is 与 Object.assign 的基本用法、注意点和常见用途；示例与输出取自原文。">
+  <title>对象的新增方法（一）：Object.is() 与 Object.assign()</title>
+  <desc>对应原文「Object.is()」「Object.assign()」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1776" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">对象的新增方法（一）：Object.is() 与 Object.assign()</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「Object.is()」「Object.assign()」</text>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、Object.is()：同值相等（Same-value equality）</text>
+  <text x="72" y="180" font-size="16" fill="#475569">ES5 的 == 会自动转换数据类型；=== 的 NaN 不等于自身，+0 等于 -0</text>
+  <text x="72" y="206" font-size="16" fill="#475569">Object.is 部署 Same-value equality（同值相等）算法，行为与 === 基本一致</text>
+  <text class="mono" x="72" y="232" font-size="16" fill="#0F172A">Object.is('foo', 'foo') // true        Object.is({}, {}) // false</text>
+  <text x="72" y="258" font-size="16" fill="#475569">不同之处只有两个：一是 +0 不等于 -0，二是 NaN 等于自身</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">+0 === -0 // true        NaN === NaN // false</text>
+  <text class="mono" x="72" y="310" font-size="16" fill="#0F172A">Object.is(+0, -0) // false        Object.is(NaN, NaN) // true</text>
+  <text x="72" y="336" font-size="16" fill="#475569">ES5 可以通过 Object.defineProperty(Object, 'is', {...}) 部署 Object.is</text>
+  <text class="mono" x="72" y="362" font-size="16" fill="#0F172A">if (x === y) return x !== 0 || 1 / x === 1 / y;  // 针对 +0 不等于 -0 的情况</text>
+  <text class="mono" x="72" y="388" font-size="16" fill="#0F172A">return x !== x &amp;&amp; y !== y;  // 针对 NaN 的情况</text>
+  <rect x="48" y="434" width="1024" height="556" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="470" font-size="22" fill="#047857" font-weight="700">二、Object.assign()：合并与复制自身可枚举属性</text>
+  <text x="72" y="498" font-size="16" fill="#475569">将源对象（source）的所有可枚举属性，复制到目标对象（target）；第一个参数是目标对象，后面都是源对象</text>
+  <text class="mono" x="72" y="524" font-size="16" fill="#0F172A">const target = { a: 1 }; const source1 = { b: 2 }; const source2 = { c: 3 };</text>
+  <text class="mono" x="72" y="550" font-size="16" fill="#0F172A">Object.assign(target, source1, source2);  target // {a:1, b:2, c:3}</text>
+  <text x="72" y="576" font-size="16" fill="#475569">同名属性后面的覆盖前面的</text>
+  <text class="mono" x="72" y="602" font-size="16" fill="#0F172A">const target = { a: 1, b: 1 }; const source1 = { b: 2, c: 2 }; const source2 = { c: 3 };</text>
+  <text class="mono" x="72" y="628" font-size="16" fill="#0F172A">Object.assign(target, source1, source2);  target // {a:1, b:2, c:3}</text>
+  <text x="72" y="654" font-size="16" fill="#475569">只有一个参数直接返回该参数；非对象先转成对象；undefined 和 null 作为首参数会报错</text>
+  <text class="mono" x="72" y="680" font-size="16" fill="#0F172A">Object.assign(obj) === obj // true        typeof Object.assign(2) // "object"</text>
+  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">Object.assign(undefined) // 报错        Object.assign(null) // 报错</text>
+  <text x="72" y="732" font-size="16" fill="#475569">非首参数的 undefined/null 会跳过；数值、布尔忽略；字符串以字符数组形式拷贝入目标对象</text>
+  <text class="mono" x="72" y="758" font-size="16" fill="#0F172A">Object.assign(obj, undefined) === obj // true    Object.assign(obj, null) === obj // true</text>
+  <text class="mono" x="72" y="784" font-size="16" fill="#0F172A">const v1 = 'abc'; const v2 = true; const v3 = 10;</text>
+  <text class="mono" x="72" y="810" font-size="16" fill="#0F172A">const obj = Object.assign({}, v1, v2, v3); console.log(obj);</text>
+  <text class="mono" x="72" y="836" font-size="16" fill="#0F172A">// { "0": "a", "1": "b", "2": "c" }</text>
+  <text x="72" y="862" font-size="16" fill="#475569">只拷贝源对象自身属性（不拷贝继承属性），也不拷贝不可枚举的属性（enumerable: false）</text>
+  <text class="mono" x="72" y="888" font-size="16" fill="#0F172A">Object.assign({b: 'c'}, Object.defineProperty({}, 'invisible', {</text>
+  <text class="mono" x="72" y="914" font-size="16" fill="#0F172A">  enumerable: false, value: 'hello' }))  // { b: 'c' }</text>
+  <text x="72" y="940" font-size="16" fill="#475569">属性名为 Symbol 值的属性，也会被 Object.assign 拷贝</text>
+  <text class="mono" x="72" y="966" font-size="16" fill="#0F172A">Object.assign({ a: 'b' }, { [Symbol('c')]: 'd' })  // { a: 'b', Symbol(c): 'd' }</text>
+  <rect x="48" y="1012" width="1024" height="270" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1048" font-size="22" fill="#C2410C" font-weight="700">三、Object.assign() 注意点</text>
+  <text x="72" y="1076" font-size="16" fill="#475569">（1）浅拷贝：源对象某个属性的值是对象，目标对象拷贝得到的是这个对象的引用</text>
+  <text class="mono" x="72" y="1102" font-size="16" fill="#0F172A">const obj1 = {a: {b: 1}}; const obj2 = Object.assign({}, obj1); obj1.a.b = 2; obj2.a.b // 2</text>
+  <text x="72" y="1128" font-size="16" fill="#475569">（2）同名属性的替换：嵌套对象遇到同名属性，处理方法是替换，而不是添加</text>
+  <text class="mono" x="72" y="1154" font-size="16" fill="#0F172A">Object.assign({ a: { b: 'c', d: 'e' } }, { a: { b: 'hello' } }) // { a: { b: 'hello' } }</text>
+  <text x="72" y="1180" font-size="16" fill="#475569">（3）数组的处理：把数组视为对象，按属性名 0、1、2 覆盖</text>
+  <text class="mono" x="72" y="1206" font-size="16" fill="#0F172A">Object.assign([1, 2, 3], [4, 5]) // [4, 5, 3]</text>
+  <text x="72" y="1232" font-size="16" fill="#475569">（4）取值函数的处理：只能进行值的复制，取值函数求值后再复制</text>
+  <text class="mono" x="72" y="1258" font-size="16" fill="#0F172A">const source = { get foo() { return 1 } }; Object.assign({}, source) // { foo: 1 }</text>
+  <rect x="48" y="1304" width="1024" height="452" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1340" font-size="22" fill="#1D4ED8" font-weight="700">四、Object.assign() 常见用途</text>
+  <text x="72" y="1368" font-size="16" fill="#475569">为对象添加属性：将 x 属性和 y 属性添加到 Point 类的对象实例</text>
+  <text class="mono" x="72" y="1394" font-size="16" fill="#0F172A">class Point { constructor(x, y) { Object.assign(this, {x, y}); } }</text>
+  <text x="72" y="1420" font-size="16" fill="#475569">为对象添加方法：将两个函数放在大括号中，使用 assign 方法添加到 SomeClass.prototype</text>
+  <text class="mono" x="72" y="1446" font-size="16" fill="#0F172A">Object.assign(SomeClass.prototype, { someMethod(arg1, arg2) { ··· }, anotherMethod() { ··· } });</text>
+  <text x="72" y="1472" font-size="16" fill="#475569">克隆对象：拷贝到一个空对象；保持继承链用 Object.create(originProto) 后再 assign</text>
+  <text class="mono" x="72" y="1498" font-size="16" fill="#0F172A">function clone(origin) { return Object.assign({}, origin); }</text>
+  <text class="mono" x="72" y="1524" font-size="16" fill="#0F172A">function clone(origin) { let originProto = Object.getPrototypeOf(origin);</text>
+  <text class="mono" x="72" y="1550" font-size="16" fill="#0F172A">  return Object.assign(Object.create(originProto), origin); }</text>
+  <text x="72" y="1576" font-size="16" fill="#475569">合并多个对象：(target, ...sources) =&gt; Object.assign(target, ...sources)；返回新对象用空对象</text>
+  <text class="mono" x="72" y="1602" font-size="16" fill="#0F172A">const merge = (target, ...sources) =&gt; Object.assign(target, ...sources);</text>
+  <text class="mono" x="72" y="1628" font-size="16" fill="#0F172A">const merge = (...sources) =&gt; Object.assign({}, ...sources);</text>
+  <text x="72" y="1654" font-size="16" fill="#475569">为属性指定默认值：options 的同名属性值会覆盖 DEFAULTS 的属性值</text>
+  <text class="mono" x="72" y="1680" font-size="16" fill="#0F172A">const DEFAULTS = { logLevel: 0, outputFormat: 'html' };</text>
+  <text class="mono" x="72" y="1706" font-size="16" fill="#0F172A">function processContent(options) { options = Object.assign({}, DEFAULTS, options); console.log(options); }</text>
+  <text x="72" y="1732" font-size="16" fill="#475569">浅拷贝注意：processContent({ url: {port: 8000} }) 得 // { url: {port: 8000} }，url.host 不存在了</text>
+</svg>

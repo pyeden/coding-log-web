@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1386" width="1120" height="1386" role="img" aria-label="对象的新增方法（三）：Object.keys()、Object.values()、Object.entries() 与 Object.fromEntries()；示例与输出取自原文。">
+  <title>对象的新增方法（三）：keys()、values()、entries() 与 fromEntries()</title>
+  <desc>对应原文「Object.keys()，Object.values()，Object.entries()」「Object.fromEntries()」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1386" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">对象的新增方法（三）：keys()、values()、entries() 与 fromEntries()</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「Object.keys()，Object.values()，Object.entries()」「Object.fromEntries()」</text>
+  <text x="72" y="152" font-size="22" fill="#1D4ED8" font-weight="700">一、Object.keys()：返回自身可遍历属性的键名</text>
+  <text x="72" y="180" font-size="16" fill="#475569">ES5 引入，返回一个数组，成员是参数对象自身的（不含继承的）所有可遍历（enumerable）属性的键名</text>
+  <text class="mono" x="72" y="206" font-size="16" fill="#0F172A">var obj = { foo: 'bar', baz: 42 }; Object.keys(obj) // ["foo", "baz"]</text>
+  <text x="72" y="232" font-size="16" fill="#475569">ES2017 引入配套的 Object.values 和 Object.entries，作为遍历一个对象的补充手段，供 for...of 循环使用</text>
+  <text class="mono" x="72" y="258" font-size="16" fill="#0F172A">let {keys, values, entries} = Object; let obj = { a: 1, b: 2, c: 3 };</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">for (let key of keys(obj)) { console.log(key); // 'a', 'b', 'c' }</text>
+  <text class="mono" x="72" y="310" font-size="16" fill="#0F172A">for (let value of values(obj)) { console.log(value); // 1, 2, 3 }</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">for (let [key, value] of entries(obj)) { console.log([key, value]); // ['a', 1], ['b', 2], ['c', 3] }</text>
+  <rect x="48" y="382" width="1024" height="348" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="418" font-size="22" fill="#047857" font-weight="700">二、Object.values()：返回自身可遍历属性的键值</text>
+  <text class="mono" x="72" y="446" font-size="16" fill="#0F172A">const obj = { foo: 'bar', baz: 42 }; Object.values(obj) // ["bar", 42]</text>
+  <text x="72" y="472" font-size="16" fill="#475569">返回数组的成员顺序，与《属性的遍历》部分介绍的排列规则一致（属性名为数值的属性按数值大小遍历）</text>
+  <text class="mono" x="72" y="498" font-size="16" fill="#0F172A">const obj = { 100: 'a', 2: 'b', 7: 'c' }; Object.values(obj) // ["b", "c", "a"]</text>
+  <text x="72" y="524" font-size="16" fill="#475569">只返回对象自身的可遍历属性；Object.create 第二个参数添加的对象属性默认不可遍历</text>
+  <text class="mono" x="72" y="550" font-size="16" fill="#0F172A">const obj = Object.create({}, {p: {value: 42}}); Object.values(obj) // []</text>
+  <text class="mono" x="72" y="576" font-size="16" fill="#0F172A">const obj = Object.create({}, {p: { value: 42, enumerable: true }}); Object.values(obj) // [42]</text>
+  <text x="72" y="602" font-size="16" fill="#475569">会过滤属性名为 Symbol 值的属性；如果参数是一个字符串，会返回各个字符组成的一个数组</text>
+  <text class="mono" x="72" y="628" font-size="16" fill="#0F172A">Object.values({ [Symbol()]: 123, foo: 'abc' }); // ['abc']</text>
+  <text class="mono" x="72" y="654" font-size="16" fill="#0F172A">Object.values('foo') // ['f', 'o', 'o']</text>
+  <text x="72" y="680" font-size="16" fill="#475569">参数不是对象会先转为对象；数值和布尔值的包装对象不会为实例添加非继承的属性，返回空数组</text>
+  <text class="mono" x="72" y="706" font-size="16" fill="#0F172A">Object.values(42) // []        Object.values(true) // []</text>
+  <rect x="48" y="752" width="1024" height="296" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="788" font-size="22" fill="#C2410C" font-weight="700">三、Object.entries()：返回自身可遍历属性的键值对数组</text>
+  <text class="mono" x="72" y="816" font-size="16" fill="#0F172A">const obj = { foo: 'bar', baz: 42 }; Object.entries(obj) // [ ["foo", "bar"], ["baz", 42] ]</text>
+  <text x="72" y="842" font-size="16" fill="#475569">行为与 Object.values 基本一致；如果原对象的属性名是一个 Symbol 值，该属性会被忽略</text>
+  <text class="mono" x="72" y="868" font-size="16" fill="#0F172A">Object.entries({ [Symbol()]: 123, foo: 'abc' }); // [ [ 'foo', 'abc' ] ]</text>
+  <text x="72" y="894" font-size="16" fill="#475569">基本用途是遍历对象的属性；另一个用处是将对象转为真正的 Map 结构</text>
+  <text class="mono" x="72" y="920" font-size="16" fill="#0F172A">let obj = { one: 1, two: 2 }; for (let [k, v] of Object.entries(obj)) { console.log(...); }</text>
+  <text class="mono" x="72" y="946" font-size="16" fill="#0F172A">// "one": 1        "two": 2</text>
+  <text class="mono" x="72" y="972" font-size="16" fill="#0F172A">const map = new Map(Object.entries({ foo: 'bar', baz: 42 })); map // Map { foo: "bar", baz: 42 }</text>
+  <text x="72" y="998" font-size="16" fill="#475569">自己实现 Object.entries 方法非常简单（Generator 函数的版本 / 非 Generator 函数的版本）</text>
+  <text class="mono" x="72" y="1024" font-size="16" fill="#0F172A">function* entries(obj) { for (let key of Object.keys(obj)) { yield [key, obj[key]]; } }</text>
+  <rect x="48" y="1070" width="1024" height="296" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1106" font-size="22" fill="#1D4ED8" font-weight="700">四、Object.fromEntries()：键值对数组转为对象</text>
+  <text x="72" y="1134" font-size="16" fill="#475569">Object.fromEntries() 方法是 Object.entries() 的逆操作，用于将一个键值对数组转为对象</text>
+  <text class="mono" x="72" y="1160" font-size="16" fill="#0F172A">Object.fromEntries([ ['foo', 'bar'], ['baz', 42] ]) // { foo: "bar", baz: 42 }</text>
+  <text x="72" y="1186" font-size="16" fill="#475569">主要目的：将键值对的数据结构还原为对象，因此特别适合将 Map 结构转为对象</text>
+  <text class="mono" x="72" y="1212" font-size="16" fill="#0F172A">const entries = new Map([ ['foo', 'bar'], ['baz', 42] ]);</text>
+  <text class="mono" x="72" y="1238" font-size="16" fill="#0F172A">Object.fromEntries(entries) // { foo: "bar", baz: 42 }</text>
+  <text class="mono" x="72" y="1264" font-size="16" fill="#0F172A">const map = new Map().set('foo', true).set('bar', false);</text>
+  <text class="mono" x="72" y="1290" font-size="16" fill="#0F172A">Object.fromEntries(map) // { foo: true, bar: false }</text>
+  <text x="72" y="1316" font-size="16" fill="#475569">一个用处是配合 URLSearchParams 对象，将查询字符串转为对象</text>
+  <text class="mono" x="72" y="1342" font-size="16" fill="#0F172A">Object.fromEntries(new URLSearchParams('foo=bar&amp;baz=qux')) // { foo: "bar", baz: "qux" }</text>
+</svg>
