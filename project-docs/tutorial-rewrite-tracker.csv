@@ -185,7 +185,7 @@
 184,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/12.Symbol.md,/pages/02c86eb2792f3262,Symbol,0,5065,已上线,pm,21ae169,2026-12-22-tutorial-es6-ch12-21ae169,2026-12-22,3新图(Symbol基础+description+属性名/消除魔术字符串+遍历+for-keyFor+Singleton/11个内置Symbol值)+教程骨架; 原文8节+11子节+56代码块逐字保留; ui PASS未改图; QA首验FAIL(3个##标题因figure后缺空行渲染成纯文本)后coder补4处空行21ae169复验6/6 PASS; 线上200/5details/h2正常/3SVG 200; 下一篇/pages/0c21dae358fca16b 200
 185,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/13.Set 和 Map 数据结构.md,/pages/0c21dae358fca16b,Set 和 Map 数据结构,0,6633,已上线,pm,c5cdca3,2026-12-22-tutorial-es6-ch13-c5cdca3,2026-12-22,3新图(Set/WeakSet+Map/WeakMap)+教程骨架; 原文4节+68代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/f56ec2ab97d60483 200
 186,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/14.Proxy.md,/pages/f56ec2ab97d60483,Proxy,0,6038,已上线,pm,6e4ef85,2026-12-22-tutorial-es6-ch14-6e4ef85,2026-12-22,3新图(概述+get/set/apply-has-construct等trap/其余trap+revocable+this+Web客户端)+教程骨架; 原文5节+13子节+57代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/74de3e45e4491e95 200
-187,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/15.Reflect.md,/pages/74de3e45e4491e95,Reflect,0,2710,待改造,,,,,
+187,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/15.Reflect.md,/pages/74de3e45e4491e95,Reflect,0,2710,开发中,coder,,,,
 188,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/16.Promise 对象.md,/pages/2810ae8985e9bd52,Promise 对象,0,7925,待改造,,,,,
 189,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/17.Iterator 和 for-of 循环.md,/pages/48df907ad3570f3d,Iterator 和 for-of 循环,0,5230,待改造,,,,,
 190,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/18.Generator 函数的语法.md,/pages/718b48ed9ce0adce,Generator 函数的语法,0,10159,待改造,,,,,
