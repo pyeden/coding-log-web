@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790" role="img" aria-label="图 3 服务契约片段（VehicleSpeed）。原文 yaml 示例：service VehicleSpeed，version 1.2.0；methods 中 name get，request 为空，response 含 speed_kph（type uint16，unit km/h，range [0, 300]）与 valid（type boolean）；events 中 name changed，period_ms 20，qos 为 deadline_ms 60 与 reliability best_effort；errors 中 code NOT_READY，meaning 传感器未完成初始化。valid 字段比 speed_kph 更重要：它让没有数据与速度为零区分开；缺了这个字段，上层只能靠超时猜，降级逻辑必然写得含糊。">
+  <title>图 3 服务契约片段（VehicleSpeed）</title>
+  <desc>依据原文关键设计与示例中的 yaml 服务契约块绘制：左侧逐行展示 service VehicleSpeed、version 1.2.0、方法 get、字段 speed_kph（uint16，unit km/h，range [0, 300]）与 valid（boolean）、事件 changed（period_ms 20，qos deadline_ms 60，reliability best_effort）与错误 NOT_READY（传感器未完成初始化）；右侧按服务与版本、接口、语义、服务质量 QoS、错误五组标注；底部说明 valid 字段让没有数据与速度为零区分开。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .code { font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect width="1120" height="790" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 服务契约片段（VehicleSpeed）</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">原文 yaml 示例：version 1.2.0、方法 get、事件 changed、错误 NOT_READY</text>
+
+  <rect x="48" y="128" width="672" height="572" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <g class="code" font-size="16" xml:space="preserve">
+    <text x="76" y="178" fill="#2563EB">service:<tspan fill="#059669"> VehicleSpeed</tspan></text>
+    <text x="76" y="212" fill="#2563EB">version:<tspan fill="#059669"> 1.2.0</tspan></text>
+    <text x="76" y="246" fill="#2563EB">methods:</text>
+    <text x="76" y="280" fill="#475569">  - <tspan fill="#2563EB">name:</tspan><tspan fill="#059669"> get</tspan></text>
+    <text x="76" y="314" fill="#475569">    request: {}</text>
+    <text x="76" y="348" fill="#2563EB">    response:</text>
+    <text x="76" y="382" fill="#2563EB">      speed_kph:<tspan fill="#475569"> { type: </tspan><tspan fill="#059669">uint16</tspan><tspan fill="#475569">, unit: </tspan><tspan fill="#059669">km/h</tspan><tspan fill="#475569">, range: </tspan><tspan fill="#059669">[0, 300]</tspan><tspan fill="#475569"> }</tspan></text>
+    <text x="76" y="416" fill="#2563EB">      valid:<tspan fill="#475569"> { type: </tspan><tspan fill="#059669">boolean</tspan><tspan fill="#475569"> }</tspan></text>
+    <text x="76" y="450" fill="#2563EB">events:</text>
+    <text x="76" y="484" fill="#475569">  - <tspan fill="#2563EB">name:</tspan><tspan fill="#059669"> changed</tspan></text>
+    <text x="76" y="518" fill="#2563EB">    period_ms:<tspan fill="#059669"> 20</tspan></text>
+    <text x="76" y="552" fill="#2563EB">    qos:<tspan fill="#475569"> { </tspan><tspan fill="#2563EB">deadline_ms:</tspan><tspan fill="#059669"> 60</tspan><tspan fill="#475569">, </tspan><tspan fill="#2563EB">reliability:</tspan><tspan fill="#059669"> best_effort</tspan><tspan fill="#475569"> }</tspan></text>
+    <text x="76" y="586" fill="#2563EB">errors:</text>
+    <text x="76" y="620" fill="#475569">  - <tspan fill="#2563EB">code:</tspan><tspan fill="#C2410C"> NOT_READY</tspan></text>
+    <text x="76" y="654" fill="#2563EB">    meaning:<tspan fill="#475569"> 传感器未完成初始化</tspan></text>
+  </g>
+
+  <rect x="744" y="128" width="328" height="86" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="764" y="158" font-size="18" font-weight="700" fill="#2563EB">服务与版本</text>
+  <text x="764" y="184" font-size="16" font-weight="400" fill="#059669">VehicleSpeed · version 1.2.0</text>
+
+  <rect x="744" y="226" width="328" height="86" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="764" y="256" font-size="18" font-weight="700" fill="#2563EB">接口</text>
+  <text x="764" y="282" font-size="16" font-weight="400" fill="#475569">方法 get · 事件 changed</text>
+
+  <rect x="744" y="324" width="328" height="130" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="764" y="354" font-size="18" font-weight="700" fill="#059669">语义</text>
+  <text x="764" y="380" font-size="16" font-weight="400" fill="#475569">speed_kph：unit km/h</text>
+  <text x="764" y="406" font-size="16" font-weight="400" fill="#475569">range [0, 300]</text>
+  <text x="764" y="432" font-size="16" font-weight="400" fill="#475569">valid：boolean</text>
+
+  <rect x="744" y="466" width="328" height="112" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="764" y="496" font-size="18" font-weight="700" fill="#C2410C">服务质量 QoS</text>
+  <text x="764" y="522" font-size="16" font-weight="400" fill="#475569">changed：period_ms 20</text>
+  <text x="764" y="548" font-size="16" font-weight="400" fill="#475569">deadline_ms 60 · best_effort</text>
+
+  <rect x="744" y="590" width="328" height="112" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="764" y="620" font-size="18" font-weight="700" fill="#C2410C">错误</text>
+  <text x="764" y="646" font-size="16" font-weight="700" fill="#C2410C">NOT_READY</text>
+  <text x="764" y="672" font-size="16" font-weight="400" fill="#475569">传感器未完成初始化</text>
+
+  <text x="48" y="752" font-size="16" font-weight="400" fill="#475569">valid 字段让「没有数据」与「速度为零」区分开；缺了它，上层只能靠超时猜，降级逻辑必然写得含糊</text>
+</svg>
+

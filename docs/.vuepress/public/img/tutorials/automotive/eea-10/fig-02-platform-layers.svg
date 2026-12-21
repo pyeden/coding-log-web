@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="图 2 平台分层：职责与常见误区。平台分层通常分为应用、应用框架、平台服务、中间件、OS/Hypervisor、硬件 BSP 六层；应用负责功能逻辑与体验，常见误区是直接访问硬件寄存器；应用框架负责生命周期、配置注入，常见误区是把业务逻辑塞进框架；平台服务负责诊断、日志、时间同步，常见误区是各应用各自实现一套；中间件负责服务发现与序列化，常见误区是在应用里硬编码 IP；OS/Hypervisor 负责隔离与调度，常见误区是用容器替代硬实时隔离；硬件 BSP 负责驱动与电气适配，常见误区是驱动里写业务策略；分层的价值在于每层只向下依赖，替换一层不影响上层语义；时间同步值得单独强调：跨域融合功能依赖同一时间基准，若各应用各自读本地时钟，融合结果会出现系统性偏差，且很难在测试中复现。">
+  <title>图 2 平台分层：职责与常见误区</title>
+  <desc>依据原文核心概念与平台分层与职责表绘制：自上而下为应用、应用框架、平台服务、中间件、OS/Hypervisor、硬件/BSP 六层，每层列出主要职责与常见误区；底部说明时间同步值得单独强调，跨域融合功能依赖同一时间基准，若各应用各自读本地时钟，融合结果会出现系统性偏差，且很难在测试中复现。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 平台分层：职责与常见误区</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">分层的价值在于每层只向下依赖，替换一层不影响上层语义</text>
+
+  <text x="76" y="138" font-size="16" font-weight="700" fill="#475569">层</text>
+  <text x="344" y="138" font-size="16" font-weight="700" fill="#059669">主要职责</text>
+  <text x="704" y="138" font-size="16" font-weight="700" fill="#C2410C">常见误区</text>
+
+  <rect x="48" y="152" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="152" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="198" font-size="19" font-weight="700" fill="#2563EB">应用</text>
+  <text x="344" y="198" font-size="16" font-weight="400" fill="#059669">功能逻辑与体验</text>
+  <text x="704" y="198" font-size="16" font-weight="400" fill="#C2410C">直接访问硬件寄存器</text>
+
+  <rect x="48" y="240" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="240" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="286" font-size="19" font-weight="700" fill="#2563EB">应用框架</text>
+  <text x="344" y="286" font-size="16" font-weight="400" fill="#059669">生命周期、配置注入</text>
+  <text x="704" y="286" font-size="16" font-weight="400" fill="#C2410C">把业务逻辑塞进框架</text>
+
+  <rect x="48" y="328" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="328" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="374" font-size="19" font-weight="700" fill="#2563EB">平台服务</text>
+  <text x="344" y="374" font-size="16" font-weight="400" fill="#059669">诊断、日志、时间同步</text>
+  <text x="704" y="374" font-size="16" font-weight="400" fill="#C2410C">各应用各自实现一套</text>
+
+  <rect x="48" y="416" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="416" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="462" font-size="19" font-weight="700" fill="#2563EB">中间件</text>
+  <text x="344" y="462" font-size="16" font-weight="400" fill="#059669">服务发现与序列化</text>
+  <text x="704" y="462" font-size="16" font-weight="400" fill="#C2410C">在应用里硬编码 IP</text>
+
+  <rect x="48" y="504" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="504" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="550" font-size="19" font-weight="700" fill="#2563EB">OS/Hypervisor</text>
+  <text x="344" y="550" font-size="16" font-weight="400" fill="#059669">隔离与调度</text>
+  <text x="704" y="550" font-size="16" font-weight="400" fill="#C2410C">用容器替代硬实时隔离</text>
+
+  <rect x="48" y="592" width="1024" height="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+  <rect x="48" y="592" width="8" height="76" fill="#2563EB" rx="4"/>
+  <text x="76" y="638" font-size="19" font-weight="700" fill="#2563EB">硬件/BSP</text>
+  <text x="344" y="638" font-size="16" font-weight="400" fill="#059669">驱动与电气适配</text>
+  <text x="704" y="638" font-size="16" font-weight="400" fill="#C2410C">驱动里写业务策略</text>
+
+  <rect x="48" y="694" width="1024" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="72" y="728" font-size="18" font-weight="700" fill="#C2410C">时间同步值得单独强调</text>
+  <text x="72" y="758" font-size="16" font-weight="400" fill="#475569">跨域融合功能依赖同一时间基准；若各应用各自读本地时钟</text>
+  <text x="72" y="784" font-size="16" font-weight="400" fill="#475569">融合结果会出现系统性偏差，且很难在测试中复现</text>
+</svg>
+
