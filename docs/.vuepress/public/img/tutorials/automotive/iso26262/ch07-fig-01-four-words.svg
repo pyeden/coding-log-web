@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="810" viewBox="0 0 1120 810" role="img" aria-label="图 1 四个词与验证层级：Verification 验证问做的东西是否符合需求，即按需求造对了没有；Validation 确认问做出来的系统在真实使用场景下是否满足安全目标，即造的是不是对的东西；Confirmation 确认措施是对安全活动和工作产物的独立检查，包括确认评审、审核、评估；Assessment 功能安全评估对安全论证是否充分做出判断；需求写错了，验证可以全部通过，但确认会失败。验证层级 6 项：需求评审检查需求是否完整、可验证、无冲突；设计评审检查架构是否覆盖安全机制以及是否有独立性分析；单元/集成测试覆盖软件、硬件接口、故障注入；系统测试覆盖安全状态、降级、诊断、时序；整车测试覆盖真实工况、驾驶员提示、失效传播；分析验证覆盖 FMEDA、DFA、FTA、安全分析；不同 ASIL 对独立性、方法组合、覆盖率要求不同。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 四个词与验证层级</title>
+<desc>区分 Verification（验证）、Validation（确认）、Confirmation（确认措施）、Assessment（功能安全评估）四个词：Verification 问做的东西是否符合需求，按需求造对了没有；Validation 问做出来的系统在真实使用场景下是否满足安全目标，造的是不是对的东西；Confirmation 是对安全活动和工作产物的独立检查，包括确认评审、审核、评估；Assessment 对安全论证是否充分做出判断。提醒：需求写错了，验证可以全部通过，但确认会失败。验证层级 6 项：需求评审（需求是否完整、可验证、无冲突）、设计评审（架构是否覆盖安全机制，是否有独立性分析）、单元/集成测试（软件、硬件接口、故障注入）、系统测试（安全状态、降级、诊断、时序）、整车测试（真实工况、驾驶员提示、失效传播）、分析验证（FMEDA、DFA、FTA、安全分析）。不同 ASIL 对独立性、方法组合、覆盖率要求不同。</desc>
+<rect width="1120" height="810" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 四个词与验证层级</text>
+<text x="40" y="84" font-size="16" fill="#475569">先分清 Verification、Validation、Confirmation、Assessment，再看验证层级 6 项。</text>
+<rect x="40" y="106" width="1040" height="342" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="142" font-size="22" fill="#2563EB" font-weight="700">四个词：Verification、Validation、Confirmation、Assessment</text>
+<rect x="64" y="158" width="488" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="188" font-size="18" fill="#2563EB" font-weight="700">Verification（验证）</text>
+<text x="84" y="216" font-size="16" fill="#475569">做的东西是否符合需求。</text>
+<text x="84" y="242" font-size="16" fill="#2563EB" font-weight="700">“按需求造对了没有？”</text>
+<rect x="568" y="158" width="488" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="188" font-size="18" fill="#2563EB" font-weight="700">Validation（确认）</text>
+<text x="588" y="216" font-size="16" fill="#475569">做出来的系统在真实使用场景下是否满足安全目标。</text>
+<text x="588" y="242" font-size="16" fill="#2563EB" font-weight="700">“造的是不是对的东西？”</text>
+<rect x="64" y="282" width="488" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="84" y="312" font-size="18" fill="#2563EB" font-weight="700">Confirmation（确认措施）</text>
+<text x="84" y="340" font-size="16" fill="#475569">对安全活动和工作产物的独立检查，</text>
+<text x="84" y="364" font-size="16" fill="#475569">包括确认评审、审核、评估。</text>
+<rect x="568" y="282" width="488" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="588" y="312" font-size="18" fill="#2563EB" font-weight="700">Assessment（功能安全评估）</text>
+<text x="588" y="340" font-size="16" fill="#475569">对安全论证是否充分做出判断。</text>
+<text x="64" y="426" font-size="17" fill="#C2410C" font-weight="700">提醒：需求写错了，验证可以全部通过，但确认会失败。</text>
+<rect x="40" y="466" width="1040" height="324" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="502" font-size="22" fill="#059669" font-weight="700">验证层级 6 项（原文「验证层级」）</text>
+<rect x="64" y="518" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="82" y="546" font-size="17" fill="#059669" font-weight="700">1 需求评审</text>
+<text x="82" y="574" font-size="16" fill="#475569">需求是否完整、可验证、</text>
+<text x="82" y="598" font-size="16" fill="#475569">无冲突。</text>
+<rect x="400" y="518" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="418" y="546" font-size="17" fill="#059669" font-weight="700">2 设计评审</text>
+<text x="418" y="574" font-size="16" fill="#475569">架构是否覆盖安全机制，</text>
+<text x="418" y="598" font-size="16" fill="#475569">是否有独立性分析。</text>
+<rect x="736" y="518" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="754" y="546" font-size="17" fill="#059669" font-weight="700">3 单元/集成测试</text>
+<text x="754" y="574" font-size="16" fill="#475569">软件、硬件接口、故障注入。</text>
+<rect x="64" y="634" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="82" y="662" font-size="17" fill="#059669" font-weight="700">4 系统测试</text>
+<text x="82" y="690" font-size="16" fill="#475569">安全状态、降级、诊断、时序。</text>
+<rect x="400" y="634" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="418" y="662" font-size="17" fill="#059669" font-weight="700">5 整车测试</text>
+<text x="418" y="690" font-size="16" fill="#475569">真实工况、驾驶员提示、</text>
+<text x="418" y="714" font-size="16" fill="#475569">失效传播。</text>
+<rect x="736" y="634" width="320" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="754" y="662" font-size="17" fill="#059669" font-weight="700">6 分析验证</text>
+<text x="754" y="690" font-size="16" fill="#475569">FMEDA、DFA、FTA、安全分析。</text>
+<text x="64" y="768" font-size="16" fill="#059669">不同 ASIL 对独立性、方法组合、覆盖率要求不同。</text>
+</svg>

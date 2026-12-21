@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="756" viewBox="0 0 1120 756" role="img" aria-label="图 2 安全论证（Safety Case）：安全论证不是一堆文档，而是一个有结构的论证。Claim 主张：该系统在目标场景下满足安全目标；Argument 论据：通过 HARA、需求、架构、验证、分析证明；Evidence 证据：需求、测试报告、FMEDA、DFA、评审记录、字段数据。常见结构可以用 GSN（Goal Structuring Notation）表达，但工具不重要，重要的是主张—论据—证据的链条完整。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 安全论证（Safety Case）：主张—论据—证据</title>
+<desc>安全论证（Safety Case）不是“一堆文档”，而是一个有结构的论证：Claim（主张）是该系统在目标场景下满足安全目标；Argument（论据）是通过 HARA、需求、架构、验证、分析证明；Evidence（证据）是需求、测试报告、FMEDA、DFA、评审记录、字段数据。常见结构可以用 GSN（Goal Structuring Notation）表达，但工具不重要，重要的是“主张—论据—证据”的链条完整。</desc>
+<rect width="1120" height="756" fill="#FFFFFF"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker></defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 安全论证（Safety Case）：主张—论据—证据</text>
+<text x="40" y="84" font-size="16" fill="#475569">安全论证不是“一堆文档”，而是一个有结构的论证。</text>
+<rect x="40" y="110" width="1040" height="108" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="72" y="146" font-size="22" fill="#2563EB" font-weight="700">Claim（主张）</text>
+<text x="72" y="184" font-size="19" fill="#2563EB" font-weight="700">该系统在目标场景下满足安全目标</text>
+<line x1="560" y1="218" x2="560" y2="246" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="250" width="1040" height="160" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="72" y="286" font-size="22" fill="#059669" font-weight="700">Argument（论据）</text>
+<text x="72" y="318" font-size="16" fill="#475569">通过 HARA、需求、架构、验证、分析证明</text>
+<rect x="74" y="338" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="164" y="368" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">HARA</text>
+<rect x="272" y="338" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="362" y="368" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">需求</text>
+<rect x="470" y="338" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="560" y="368" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">架构</text>
+<rect x="668" y="338" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="758" y="368" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">验证</text>
+<rect x="866" y="338" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="956" y="368" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">分析</text>
+<line x1="560" y1="410" x2="560" y2="438" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="442" width="1040" height="176" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="72" y="478" font-size="22" fill="#EA580C" font-weight="700">Evidence（证据）</text>
+<text x="72" y="510" font-size="16" fill="#475569">原文列出的证据：</text>
+<rect x="80" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="155" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">需求</text>
+<rect x="242" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="317" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">测试报告</text>
+<rect x="404" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="479" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">FMEDA</text>
+<rect x="566" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="641" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">DFA</text>
+<rect x="728" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="803" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">评审记录</text>
+<rect x="890" y="530" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<text x="965" y="560" font-size="17" fill="#475569" font-weight="600" text-anchor="middle">字段数据</text>
+<rect x="40" y="640" width="1040" height="96" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="64" y="676" font-size="16" fill="#475569">GSN（Goal Structuring Notation）可以表达这种结构，但工具不重要，</text>
+<text x="64" y="706" font-size="16" fill="#475569" font-weight="700">重要的是“主张—论据—证据”的链条完整。</text>
+</svg>

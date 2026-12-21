@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="902" viewBox="0 0 1120 902" role="img" aria-label="图 3 确认措施、安全评估与生产运行：确认评审、审核、评估的独立性要跟 ASIL 匹配。谁来做：不能是直接负责该工作的人；做什么：检查工作产物、过程符合性、安全论证充分性；什么时候：关键里程碑前，而不是项目结束时补签；输出什么：问题清单、整改、复核结论。ASIL D 项目通常需要更高独立性和更完整的确认措施。安全评估看什么：HARA 的边界、场景、S/E/C 理由；安全目标是否覆盖所有高风险事件；需求追溯是否闭合；安全机制是否有验证证据；FMEDA/DFA 假设是否合理；软件验证是否覆盖故障场景；供应商 DIA 和安全责任是否落实；安全计划、变更、配置是否一致；字段监控和售后策略是否到位。生产与运行：安全不只到 SOP，Part 7 要求关注生产测试、EOL 检测；售后诊断、维修流程；字段监控、故障统计、召回；OTA 变更的安全影响；报废/回收。安全论证要包含量产一致性和运行期风险。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 确认措施、安全评估与生产运行</title>
+<desc>确认措施与独立性：确认评审、审核、评估的独立性要跟 ASIL 匹配。谁来做：不能是直接负责该工作的人；做什么：检查工作产物、过程符合性、安全论证充分性；什么时候：关键里程碑前，而不是项目结束时补签；输出什么：问题清单、整改、复核结论。ASIL D 项目通常需要更高独立性和更完整的确认措施。安全评估看什么（评估人员通常会查）：HARA 的边界、场景、S/E/C 理由；安全目标是否覆盖所有高风险事件；需求追溯是否闭合；安全机制是否有验证证据；FMEDA/DFA 假设是否合理；软件验证是否覆盖故障场景；供应商 DIA 和安全责任是否落实；安全计划、变更、配置是否一致；字段监控和售后策略是否到位。他们不一定比你更懂代码，但很擅长发现“证据链断了”。生产与运行：安全不只到 SOP，Part 7 要求关注生产测试、EOL 检测；售后诊断、维修流程；字段监控、故障统计、召回；OTA 变更的安全影响；报废/回收。安全论证要包含“量产一致性”和“运行期风险”。</desc>
+<rect width="1120" height="902" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 确认措施、安全评估与生产运行</text>
+<text x="40" y="84" font-size="16" fill="#475569">确认看独立性与证据链，评估看安全论证是否充分，生产与运行看到 SOP 之后。</text>
+<rect x="40" y="108" width="1040" height="230" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="144" font-size="22" fill="#2563EB" font-weight="700">确认措施与独立性：独立性要跟 ASIL 匹配</text>
+<rect x="64" y="160" width="236" height="124" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="80" y="188" font-size="18" fill="#2563EB" font-weight="700">谁来做</text>
+<text x="80" y="214" font-size="16" fill="#475569">不能是直接负责</text>
+<text x="80" y="238" font-size="16" fill="#475569">该工作的人。</text>
+<rect x="316" y="160" width="236" height="124" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="332" y="188" font-size="18" fill="#2563EB" font-weight="700">做什么</text>
+<text x="332" y="214" font-size="16" fill="#475569">检查工作产物、</text>
+<text x="332" y="238" font-size="16" fill="#475569">过程符合性、</text>
+<text x="332" y="262" font-size="16" fill="#475569">安全论证充分性。</text>
+<rect x="568" y="160" width="236" height="124" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="584" y="188" font-size="18" fill="#2563EB" font-weight="700">什么时候</text>
+<text x="584" y="214" font-size="16" fill="#475569">关键里程碑前，</text>
+<text x="584" y="238" font-size="16" fill="#475569">而不是项目结束时补签。</text>
+<rect x="820" y="160" width="236" height="124" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="836" y="188" font-size="18" fill="#2563EB" font-weight="700">输出什么</text>
+<text x="836" y="214" font-size="16" fill="#475569">问题清单、整改、</text>
+<text x="836" y="238" font-size="16" fill="#475569">复核结论。</text>
+<text x="64" y="316" font-size="16" fill="#2563EB">ASIL D 项目通常需要更高独立性和更完整的确认措施。</text>
+<rect x="40" y="356" width="1040" height="300" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="392" font-size="22" fill="#059669" font-weight="700">安全评估看什么：评估人员通常会查</text>
+<rect x="64" y="408" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="80" y="442" font-size="16" fill="#475569">HARA 的边界、场景、S/E/C 理由。</text>
+<rect x="400" y="408" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="416" y="442" font-size="16" fill="#475569">安全目标是否覆盖所有高风险事件。</text>
+<rect x="736" y="408" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="752" y="442" font-size="16" fill="#475569">需求追溯是否闭合。</text>
+<rect x="64" y="476" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="80" y="510" font-size="16" fill="#475569">安全机制是否有验证证据。</text>
+<rect x="400" y="476" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="416" y="510" font-size="16" fill="#475569">FMEDA/DFA 假设是否合理。</text>
+<rect x="736" y="476" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="752" y="510" font-size="16" fill="#475569">软件验证是否覆盖故障场景。</text>
+<rect x="64" y="544" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="80" y="578" font-size="16" fill="#475569">供应商 DIA 和安全责任是否落实。</text>
+<rect x="400" y="544" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="416" y="578" font-size="16" fill="#475569">安全计划、变更、配置是否一致。</text>
+<rect x="736" y="544" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="752" y="578" font-size="16" fill="#475569">字段监控和售后策略是否到位。</text>
+<text x="64" y="632" font-size="16" fill="#C2410C" font-weight="700">他们不一定比你更懂代码，但很擅长发现“证据链断了”。</text>
+<rect x="40" y="674" width="1040" height="208" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="710" font-size="22" fill="#EA580C" font-weight="700">生产与运行：安全不只到 SOP，Part 7 要求关注</text>
+<rect x="68" y="726" width="184" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<circle cx="96" cy="756" r="14" fill="#EA580C"/>
+<text x="96" y="762" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="84" y="792" font-size="16" fill="#475569">生产测试、</text>
+<text x="84" y="814" font-size="16" fill="#475569">EOL 检测。</text>
+<rect x="268" y="726" width="184" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<circle cx="296" cy="756" r="14" fill="#EA580C"/>
+<text x="296" y="762" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="284" y="792" font-size="16" fill="#475569">售后诊断、</text>
+<text x="284" y="814" font-size="16" fill="#475569">维修流程。</text>
+<rect x="468" y="726" width="184" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<circle cx="496" cy="756" r="14" fill="#EA580C"/>
+<text x="496" y="762" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="484" y="792" font-size="16" fill="#475569">字段监控、</text>
+<text x="484" y="814" font-size="16" fill="#475569">故障统计、召回。</text>
+<rect x="668" y="726" width="184" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<circle cx="696" cy="756" r="14" fill="#EA580C"/>
+<text x="696" y="762" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="684" y="792" font-size="16" fill="#475569">OTA 变更的</text>
+<text x="684" y="814" font-size="16" fill="#475569">安全影响。</text>
+<rect x="868" y="726" width="184" height="100" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+<circle cx="896" cy="756" r="14" fill="#EA580C"/>
+<text x="896" y="762" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="884" y="792" font-size="16" fill="#475569">报废/回收。</text>
+<text x="64" y="858" font-size="16" fill="#C2410C" font-weight="700">安全论证要包含“量产一致性”和“运行期风险”。</text>
+</svg>
