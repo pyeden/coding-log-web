@@ -23,9 +23,9 @@
 <text x="316" y="264" font-size="16" fill="#475569">C3 驾驶员很难抵抗</text>
 <line x1="504" y1="235" x2="526" y2="235" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
 <rect x="530" y="150" width="160" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-<text x="610" y="186" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">ASIL</text>
-<text x="610" y="232" font-size="46" fill="#EA580C" font-weight="700" text-anchor="middle">D</text>
-<text x="610" y="264" font-size="16" fill="#475569" text-anchor="middle">D 最高</text>
+<text x="610" y="182" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">ASIL</text>
+<text x="610" y="244" font-size="46" fill="#EA580C" font-weight="700" text-anchor="middle">D</text>
+<text x="610" y="282" font-size="16" fill="#475569" text-anchor="middle">D 最高</text>
 <line x1="694" y1="235" x2="716" y2="235" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
 <rect x="720" y="150" width="360" height="170" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
 <text x="736" y="182" font-size="20" fill="#059669" font-weight="700">safety goal</text>
@@ -44,9 +44,9 @@
 <text x="60" y="530" font-size="22" fill="#2563EB" font-weight="700">FTTI 与 FHTI：FHTI 必须小于 FTTI</text>
 <text x="60" y="560" font-size="16" fill="#475569">FTTI（Fault Tolerant Time Interval）：从故障发生到危险发生之间的时间窗。</text>
 <text x="60" y="586" font-size="16" fill="#475569">FHTI（Fault Handling Time Interval）：系统检测并处理故障所需时间。</text>
-<line x1="220" y1="648" x2="220" y2="790" stroke="#2563EB" stroke-width="2"/>
-<line x1="520" y1="648" x2="520" y2="790" stroke="#059669" stroke-width="2"/>
-<line x1="940" y1="648" x2="940" y2="790" stroke="#EA580C" stroke-width="2"/>
+<line x1="220" y1="648" x2="220" y2="776" stroke="#2563EB" stroke-width="2"/>
+<line x1="520" y1="648" x2="520" y2="776" stroke="#059669" stroke-width="2"/>
+<line x1="940" y1="648" x2="940" y2="776" stroke="#EA580C" stroke-width="2"/>
 <line x1="220" y1="656" x2="940" y2="656" stroke="#2563EB" stroke-width="3"/>
 <text x="580" y="646" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">FTTI</text>
 <line x1="220" y1="718" x2="520" y2="718" stroke="#059669" stroke-width="3"/>
