@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img" aria-label="图 3 攻击面清单、TARA 三问与风险处置四类。攻击面清单分三层：外部接口包括 OBD 口、USB、蓝牙/WiFi、蜂窝、充电通信；车内暴露包括诊断路由、OTA 通道、跨域网关转发；供应链包括第三方库、开源组件、供应商远程维护通道。每一行都要回答谁能访问、能做什么、被攻破后的影响等级；TARA 产出威胁、攻击路径与风险值；风险处置分为规避、降低、转移、接受四类；架构层最有效的措施通常是减少攻击面。">
+  <title>图 3 攻击面清单、TARA 三问与风险处置四类</title>
+  <desc>依据原文「关键设计与示例：攻击面清单」与「核心概念」绘制：顶部为攻击面三层清单与每行三问，并保留 OBD 口跨网段转发限制与 OTA 通道签名校验、回滚保护的说明；左下为 TARA 的三个问题与产出（威胁、攻击路径、风险值）；右下为风险处置四类：规避、降低、转移、接受，以及架构层减少攻击面的三项措施。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="820" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 攻击面清单、TARA 三问与风险处置四类</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">架构层最有效的措施通常是减少攻击面</text>
+
+  <rect x="48" y="112" width="1024" height="324" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">攻击面清单：三层</text>
+
+  <rect x="72" y="172" width="310" height="114" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="88" y="202" font-size="18" font-weight="700" fill="#2563EB">外部接口</text>
+  <text x="88" y="232" font-size="16" font-weight="400" fill="#475569">OBD 口、USB、蓝牙/WiFi</text>
+  <text x="88" y="260" font-size="16" font-weight="400" fill="#475569">蜂窝、充电通信</text>
+
+  <rect x="405" y="172" width="310" height="114" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="421" y="202" font-size="18" font-weight="700" fill="#2563EB">车内暴露</text>
+  <text x="421" y="232" font-size="16" font-weight="400" fill="#475569">诊断路由、OTA 通道</text>
+  <text x="421" y="260" font-size="16" font-weight="400" fill="#475569">跨域网关转发</text>
+
+  <rect x="738" y="172" width="300" height="114" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="754" y="202" font-size="18" font-weight="700" fill="#2563EB">供应链</text>
+  <text x="754" y="232" font-size="16" font-weight="400" fill="#475569">第三方库、开源组件</text>
+  <text x="754" y="260" font-size="16" font-weight="400" fill="#475569">供应商远程维护通道</text>
+
+  <text x="72" y="318" font-size="18" font-weight="700" fill="#2563EB">每一行都要回答三个问题：谁能访问、能做什么、被攻破后的影响等级。</text>
+  <text x="72" y="348" font-size="16" font-weight="400" fill="#475569">OBD 口在售后场景必须开放，但应限制其跨网段转发能力；</text>
+  <text x="72" y="374" font-size="16" font-weight="400" fill="#475569">OTA 通道必须做签名校验与回滚保护，否则它本身就是最大的后门。</text>
+
+  <rect x="48" y="460" width="500" height="320" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="72" y="498" font-size="22" font-weight="700" fill="#2563EB">TARA：每行三问与产出</text>
+
+  <rect x="72" y="516" width="452" height="52" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
+  <text x="88" y="550" font-size="18" font-weight="700" fill="#2563EB">1  谁能访问</text>
+
+  <rect x="72" y="576" width="452" height="52" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
+  <text x="88" y="610" font-size="18" font-weight="700" fill="#2563EB">2  能做什么</text>
+
+  <rect x="72" y="636" width="452" height="52" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
+  <text x="88" y="670" font-size="18" font-weight="700" fill="#2563EB">3  被攻破后的影响等级</text>
+
+  <text x="72" y="722" font-size="16" font-weight="400" fill="#475569">TARA 的产出是威胁、攻击路径与风险值</text>
+
+  <rect x="572" y="460" width="500" height="320" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="596" y="498" font-size="22" font-weight="700" fill="#059669">风险处置四类</text>
+
+  <rect x="596" y="518" width="214" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="703" y="562" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">规避</text>
+
+  <rect x="834" y="518" width="214" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="941" y="562" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">降低</text>
+
+  <rect x="596" y="602" width="214" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="703" y="646" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">转移</text>
+
+  <rect x="834" y="602" width="214" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="941" y="646" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">接受</text>
+
+  <text x="596" y="712" font-size="16" font-weight="400" fill="#475569">架构层最有效的措施通常是减少攻击面：</text>
+  <text x="596" y="740" font-size="16" font-weight="400" fill="#475569">关闭不必要的外部接口、隔离诊断通道、对关键通信做认证。</text>
+</svg>

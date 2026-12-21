@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="图 1 ASIL 定级三输入与安全目标到 FTTI 时序。ASIL 定级由严重度、暴露率与可控性三个维度组合得出，分为 A 到 D，D 最严，另有 QM 表示与安全无关；安全目标是避免非预期加速这类顶层陈述，安全状态是可达的具体状态，如切断驱动扭矩；从故障发生到进入安全状态的时间必须小于 FTTI，安全机制的反应时间必须留出故障检测、故障响应与执行器动作的全部余量。">
+  <title>图 1 ASIL 定级三输入与安全目标到 FTTI 时序</title>
+  <desc>依据原文核心概念与关键设计绘制：上部为 ASIL 定级三输入（严重度、暴露率、可控性）到 ASIL A 至 D 与 QM 的输出，并说明等级决定开发流程的严格度、验证方法与证据要求；下部为安全目标到可达安全状态、再受 FTTI 约束的关系，时序预算由故障检测、故障响应与执行器动作三段余量组成，常见错误是只算检测时间而忽略执行器本身的响应延迟。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrBlue1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 ASIL 定级三输入与安全目标到 FTTI 时序</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">功能安全与信息安全都由危害驱动，都需要在架构阶段落地</text>
+
+  <rect x="48" y="112" width="1024" height="304" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">ASIL 定级：三个维度组合得出，不是拍脑袋</text>
+
+  <rect x="72" y="172" width="172" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="158" y="208" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">严重度</text>
+  <text x="158" y="236" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">定级输入</text>
+
+  <rect x="262" y="172" width="172" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="348" y="208" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">暴露率</text>
+  <text x="348" y="236" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">定级输入</text>
+
+  <rect x="452" y="172" width="172" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="538" y="208" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">可控性</text>
+  <text x="538" y="236" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">定级输入</text>
+
+  <line x1="636" y1="214" x2="694" y2="214" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue1)"/>
+
+  <rect x="704" y="172" width="340" height="84" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="874" y="206" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">ASIL A - D / QM</text>
+  <text x="874" y="236" font-size="16" font-weight="400" fill="#C2410C" text-anchor="middle">D 最严，QM 表示与安全无关</text>
+
+  <text x="72" y="304" font-size="16" font-weight="400" fill="#475569">定级由严重度、暴露率与可控性三个维度组合得出，不是拍脑袋。</text>
+  <text x="72" y="332" font-size="16" font-weight="400" fill="#475569">等级决定了开发流程的严格度、验证方法与证据要求。</text>
+
+  <rect x="48" y="436" width="1024" height="364" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="72" y="474" font-size="22" font-weight="700" fill="#059669">安全目标与安全状态：从顶层陈述到可达状态</text>
+
+  <rect x="72" y="492" width="280" height="96" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="88" y="528" font-size="18" font-weight="700" fill="#2563EB">安全目标</text>
+  <text x="88" y="558" font-size="16" font-weight="400" fill="#475569">避免非预期加速 这类顶层陈述</text>
+
+  <line x1="360" y1="540" x2="384" y2="540" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue1)"/>
+
+  <rect x="392" y="492" width="300" height="96" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="408" y="528" font-size="18" font-weight="700" fill="#2563EB">安全状态</text>
+  <text x="408" y="558" font-size="16" font-weight="400" fill="#475569">可达的具体状态（如切断驱动扭矩）</text>
+
+  <line x1="700" y1="540" x2="724" y2="540" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen1)"/>
+
+  <rect x="732" y="492" width="312" height="96" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="748" y="524" font-size="18" font-weight="700" fill="#059669">FTTI（故障容忍时间间隔）</text>
+  <text x="748" y="552" font-size="16" font-weight="400" fill="#475569">Fault Tolerant Time Interval</text>
+  <text x="748" y="578" font-size="16" font-weight="400" fill="#475569">进入安全状态的时间必须小于 FTTI</text>
+
+  <text x="72" y="628" font-size="20" font-weight="700" fill="#C2410C">安全机制的反应时间必须留出「故障检测 + 故障响应 + 执行器动作」的全部余量</text>
+
+  <rect x="72" y="648" width="292" height="80" fill="#F8FAFC" stroke="#475569" stroke-width="1.2" rx="10"/>
+  <text x="92" y="682" font-size="18" font-weight="700" fill="#2563EB">故障检测</text>
+  <text x="92" y="710" font-size="16" font-weight="400" fill="#475569">三段余量之一</text>
+
+  <text x="382" y="692" font-size="22" font-weight="700" fill="#EA580C" text-anchor="middle">+</text>
+
+  <rect x="404" y="648" width="292" height="80" fill="#F8FAFC" stroke="#475569" stroke-width="1.2" rx="10"/>
+  <text x="424" y="682" font-size="18" font-weight="700" fill="#2563EB">故障响应</text>
+  <text x="424" y="710" font-size="16" font-weight="400" fill="#475569">三段余量之一</text>
+
+  <text x="714" y="692" font-size="22" font-weight="700" fill="#EA580C" text-anchor="middle">+</text>
+
+  <rect x="736" y="648" width="308" height="80" fill="#F8FAFC" stroke="#475569" stroke-width="1.2" rx="10"/>
+  <text x="756" y="682" font-size="18" font-weight="700" fill="#2563EB">执行器动作</text>
+  <text x="756" y="710" font-size="16" font-weight="400" fill="#475569">三段余量之一</text>
+
+  <text x="72" y="764" font-size="16" font-weight="400" fill="#C2410C">常见错误：只算检测时间，忘了执行器本身的响应延迟，最后 FTTI 被击穿却找不到原因。</text>
+</svg>

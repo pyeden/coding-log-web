@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 2 安全机制表、ASIL 分解与共因失效。安全机制表列出看门狗（外部）检测程序跑飞、死锁，需独立时钟源；端到端保护检测通信数据损坏或丢失，增加带宽与 CPU；双核锁步检测计算单元硬件故障，代价是芯片成本与功耗；冗余传感器检测传感器失效，物料成本翻倍；安全启动检测未授权镜像，启动时间增加。ASIL 分解把高等级目标拆成多个独立冗余要素，如 D 分解为 B+B 或 C+A，前提是足够独立性；共因失效需排除共享电源、共享时钟、共享通信路径。">
+  <title>图 2 安全机制表、ASIL 分解与共因失效</title>
+  <desc>依据原文「关键设计与示例：安全机制与时序预算」「核心概念」「常见坑」绘制：左侧为五行安全机制表，逐行列出机制、检测对象与典型代价；右上为 ASIL 分解 D 到 B+B 或 C+A 及独立性前提；右下为共因失效的共享电源、共享时钟、共享通信路径与审核驳回例子；底部为时序余量与只算检测时间的常见错误。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 安全机制表、ASIL 分解与共因失效</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">安全机制的反应时间必须留出全部余量；ASIL 分解的前提是足够独立性</text>
+
+  <rect x="48" y="112" width="596" height="500" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="72" y="150" font-size="22" font-weight="700" fill="#2563EB">安全机制：检测对象与典型代价</text>
+
+  <rect x="72" y="168" width="548" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="8"/>
+  <text x="84" y="196" font-size="16" font-weight="700" fill="#2563EB">机制</text>
+  <text x="234" y="196" font-size="16" font-weight="700" fill="#2563EB">检测对象</text>
+  <text x="424" y="196" font-size="16" font-weight="700" fill="#2563EB">典型代价</text>
+
+  <rect x="72" y="212" width="548" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="258" font-size="18" font-weight="700" fill="#2563EB">看门狗（外部）</text>
+  <text x="234" y="258" font-size="16" font-weight="400" fill="#475569">程序跑飞、死锁</text>
+  <text x="424" y="258" font-size="16" font-weight="400" fill="#475569">需独立时钟源</text>
+
+  <rect x="72" y="288" width="548" height="76" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="334" font-size="18" font-weight="700" fill="#2563EB">端到端保护</text>
+  <text x="234" y="334" font-size="16" font-weight="400" fill="#475569">通信数据损坏/丢失</text>
+  <text x="424" y="334" font-size="16" font-weight="400" fill="#475569">增加带宽与 CPU</text>
+
+  <rect x="72" y="364" width="548" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="410" font-size="18" font-weight="700" fill="#2563EB">双核锁步</text>
+  <text x="234" y="410" font-size="16" font-weight="400" fill="#475569">计算单元硬件故障</text>
+  <text x="424" y="410" font-size="16" font-weight="400" fill="#475569">芯片成本与功耗</text>
+
+  <rect x="72" y="440" width="548" height="76" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="486" font-size="18" font-weight="700" fill="#2563EB">冗余传感器</text>
+  <text x="234" y="486" font-size="16" font-weight="400" fill="#475569">传感器失效</text>
+  <text x="424" y="486" font-size="16" font-weight="400" fill="#475569">物料成本翻倍</text>
+
+  <rect x="72" y="516" width="548" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="84" y="562" font-size="18" font-weight="700" fill="#2563EB">安全启动</text>
+  <text x="234" y="562" font-size="16" font-weight="400" fill="#475569">未授权镜像</text>
+  <text x="424" y="562" font-size="16" font-weight="400" fill="#475569">启动时间增加</text>
+
+  <rect x="664" y="112" width="408" height="230" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="688" y="150" font-size="22" font-weight="700" fill="#059669">ASIL 分解</text>
+  <rect x="688" y="170" width="360" height="72" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="868" y="200" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">D → B+B 或 C+A</text>
+  <text x="868" y="228" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">高等级目标拆成多个独立冗余要素</text>
+  <text x="688" y="274" font-size="16" font-weight="400" fill="#475569">前提：要素之间具备足够的独立性</text>
+  <text x="688" y="304" font-size="16" font-weight="400" fill="#475569">独立性不是口号，需要论证共因失效已被排除</text>
+
+  <rect x="664" y="362" width="408" height="250" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="688" y="400" font-size="22" font-weight="700" fill="#C2410C">共因失效：共享路径要排除</text>
+
+  <rect x="688" y="418" width="112" height="50" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.2" rx="8"/>
+  <text x="744" y="450" font-size="16" font-weight="400" fill="#C2410C" text-anchor="middle">共享电源</text>
+
+  <rect x="806" y="418" width="112" height="50" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.2" rx="8"/>
+  <text x="862" y="450" font-size="16" font-weight="400" fill="#C2410C" text-anchor="middle">共享时钟</text>
+
+  <rect x="924" y="418" width="112" height="50" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.2" rx="8"/>
+  <text x="980" y="450" font-size="16" font-weight="400" fill="#C2410C" text-anchor="middle">共享通信路径</text>
+
+  <text x="688" y="502" font-size="16" font-weight="400" fill="#475569">两路供电取自同一熔断器、</text>
+  <text x="688" y="530" font-size="16" font-weight="400" fill="#475569">两个核共享同一时钟，</text>
+  <text x="688" y="558" font-size="16" font-weight="400" fill="#475569">分解论证会被审核直接驳回。</text>
+
+  <rect x="48" y="632" width="1024" height="140" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="72" y="668" font-size="18" font-weight="700" fill="#C2410C">时序上，安全机制的反应时间必须留出「故障检测 + 故障响应 + 执行器动作」的全部余量。</text>
+  <text x="72" y="700" font-size="16" font-weight="400" fill="#475569">常见的错误是只算检测时间，忘了执行器本身的响应延迟，最后 FTTI 被击穿却找不到原因。</text>
+  <text x="72" y="730" font-size="16" font-weight="400" fill="#475569">装了看门狗不等于满足安全目标，关键在覆盖的故障模式与响应时间是否匹配 FTTI。</text>
+</svg>
