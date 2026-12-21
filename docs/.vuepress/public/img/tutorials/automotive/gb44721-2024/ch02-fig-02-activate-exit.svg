@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="图 2 激活条件、退出触发与安全退出：激活前至少要确认车辆在 ODD 内，传感器、执行器、计算平台状态正常，驾驶员状态满足要求，L3 尤其重要，没有影响 ADS 的故障，用户明确执行激活操作；退出可能由用户主动退出、车辆驶出 ODD、系统检测到无法继续执行 DDT 的故障、接管请求超时、达到 MRM/MRC 触发；退出过程要安全，不能突然把控制权扔给没有准备的驾驶人，退出后不能自动激活其他辅助功能造成混淆，要有明确的状态提示，要记录退出原因和关键数据" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 激活条件、退出触发与安全退出</title>
+<desc>激活前至少要确认 5 项：车辆在 ODD 内；传感器、执行器、计算平台状态正常；驾驶员状态满足要求，L3 尤其重要；没有影响 ADS 的故障；用户明确执行激活操作。激活条件不满足时，应该明确拒绝并告诉用户原因。退出可能由 5 条原因触发：用户主动退出；车辆驶出 ODD；系统检测到无法继续执行 DDT 的故障；接管请求超时；达到 MRM/MRC。退出过程要安全 4 项：不能突然把控制权扔给没有准备的驾驶人；退出后不能自动激活其他辅助功能造成混淆；要有明确的状态提示；要记录退出原因和关键数据。</desc>
+<rect width="1120" height="720" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 激活条件、退出触发与安全退出</text>
+<text x="40" y="88" font-size="16" fill="#475569">激活前逐项确认；退出可由 5 条原因触发；退出过程要安全做到 4 项。</text>
+<rect x="40" y="116" width="500" height="360" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="152" font-size="22" fill="#2563EB" font-weight="700">激活前至少确认（5 项）</text>
+<text x="60" y="194" font-size="16" fill="#475569">1. 车辆在 ODD 内。</text>
+<text x="60" y="230" font-size="16" fill="#475569">2. 传感器、执行器、计算平台状态正常。</text>
+<text x="60" y="266" font-size="16" fill="#475569">3. 驾驶员状态满足要求（L3 尤其重要）。</text>
+<text x="60" y="302" font-size="16" fill="#475569">4. 没有影响 ADS 的故障。</text>
+<text x="60" y="338" font-size="16" fill="#475569">5. 用户明确执行激活操作。</text>
+<text x="60" y="386" font-size="16" fill="#C2410C">不能因为“用户点了按钮”就忽略系统自检。</text>
+<text x="60" y="414" font-size="16" fill="#C2410C">激活条件不满足时，应该明确拒绝并告诉用户原因。</text>
+<rect x="580" y="116" width="500" height="360" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="600" y="152" font-size="22" fill="#EA580C" font-weight="700">退出可能由以下原因触发（5 条）</text>
+<text x="600" y="194" font-size="16" fill="#475569">1. 用户主动退出。</text>
+<text x="600" y="230" font-size="16" fill="#475569">2. 车辆驶出 ODD。</text>
+<text x="600" y="266" font-size="16" fill="#475569">3. 系统检测到无法继续执行 DDT 的故障。</text>
+<text x="600" y="302" font-size="16" fill="#475569">4. 接管请求超时。</text>
+<text x="600" y="338" font-size="16" fill="#475569">5. 达到 MRM/MRC。</text>
+<text x="600" y="392" font-size="16" fill="#C2410C">退出过程要安全：</text>
+<rect x="40" y="500" width="1040" height="164" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+<text x="60" y="538" font-size="22" fill="#059669" font-weight="700">退出过程要安全（4 项）</text>
+<text x="60" y="584" font-size="16" fill="#475569">1. 不能突然把控制权扔给没有准备的驾驶人。</text>
+<text x="580" y="584" font-size="16" fill="#475569">2. 退出后不能自动激活其他辅助功能造成混淆。</text>
+<text x="60" y="628" font-size="16" fill="#475569">3. 要有明确的状态提示。</text>
+<text x="580" y="628" font-size="16" fill="#475569">4. 要记录退出原因和关键数据。</text>
+</svg>

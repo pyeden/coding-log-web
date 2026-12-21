@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="图 3 接管请求设计与状态提示：L3 的接管请求是核心安全机制，设计时要回答什么条件下发接管请求，提前多久发取决于 FTTI、驾驶人反应时间和场景风险，用哪些通道发包括视觉、听觉、触觉，驾驶人没反应怎么办是升级提示并进入 MRM，接管后系统如何确认人真的在控制；接管请求不是弹个窗，而是安全关键路径；状态提示要求就绪、激活、退出要有可区分的光学声音提示，不能把辅助驾驶可用显示成自动驾驶已激活，退出后要明确告诉用户现在由你驾驶，故障和降级要有持续提示，不能一闪而过" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 接管请求设计与状态提示</title>
+<desc>接管请求设计 5 问：什么条件下发接管请求；提前多久发，取决于 FTTI、驾驶人反应时间和场景风险；用哪些通道发，视觉、听觉、触觉；驾驶人没反应怎么办，升级提示，进入 MRM；接管后系统如何确认人真的在控制。L3 的接管请求是核心安全机制，接管请求不是弹个窗，而是安全关键路径。状态提示 4 项：就绪、激活、退出要有可区分的光学/声音提示；不能把辅助驾驶可用显示成自动驾驶已激活；退出后要明确告诉用户现在由你驾驶；故障和降级要有持续提示，不能一闪而过。</desc>
+<rect width="1120" height="700" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 接管请求设计与状态提示</text>
+<text x="40" y="88" font-size="16" fill="#475569">接管请求不是“弹个窗”，而是安全关键路径。</text>
+<rect x="40" y="116" width="600" height="420" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="154" font-size="22" fill="#2563EB" font-weight="700">接管请求设计（5 问）</text>
+<text x="60" y="196" font-size="16" fill="#2563EB" font-weight="700">1. 什么条件下发接管请求？</text>
+<text x="60" y="238" font-size="16" fill="#2563EB" font-weight="700">2. 提前多久发？</text>
+<text x="60" y="266" font-size="16" fill="#475569">取决于 FTTI、驾驶人反应时间和场景风险。</text>
+<text x="60" y="308" font-size="16" fill="#2563EB" font-weight="700">3. 用哪些通道发？</text>
+<text x="60" y="336" font-size="16" fill="#475569">视觉、听觉、触觉。</text>
+<text x="60" y="378" font-size="16" fill="#2563EB" font-weight="700">4. 驾驶人没反应怎么办？</text>
+<text x="60" y="406" font-size="16" fill="#475569">升级提示，进入 MRM。</text>
+<text x="60" y="448" font-size="16" fill="#2563EB" font-weight="700">5. 接管后系统如何确认人真的在控制？</text>
+<text x="60" y="490" font-size="16" fill="#475569" font-weight="700">L3 的接管请求是核心安全机制。</text>
+<text x="60" y="518" font-size="16" fill="#C2410C">接管请求不是“弹个窗”，而是安全关键路径。</text>
+<rect x="680" y="116" width="400" height="420" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+<text x="700" y="154" font-size="22" fill="#059669" font-weight="700">状态提示（4 项）</text>
+<text x="700" y="190" font-size="16" fill="#475569">标准强调状态信息要直观、清晰，避免误用：</text>
+<text x="700" y="236" font-size="16" fill="#475569">1. 就绪、激活、退出要有</text>
+<text x="700" y="262" font-size="16" fill="#475569">可区分的光学/声音提示。</text>
+<text x="700" y="312" font-size="16" fill="#475569">2. 不能把“辅助驾驶可用”</text>
+<text x="700" y="338" font-size="16" fill="#475569">显示成“自动驾驶已激活”。</text>
+<text x="700" y="388" font-size="16" fill="#475569">3. 退出后要明确告诉用户</text>
+<text x="700" y="414" font-size="16" fill="#475569">“现在由你驾驶”。</text>
+<text x="700" y="464" font-size="16" fill="#475569">4. 故障和降级要有持续提示，</text>
+<text x="700" y="490" font-size="16" fill="#475569">不能一闪而过。</text>
+<rect x="40" y="570" width="1040" height="100" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="608" font-size="16" fill="#475569" font-weight="700">L3 的接管请求是核心安全机制。</text>
+<text x="60" y="642" font-size="16" fill="#C2410C">接管请求不是“弹个窗”，而是安全关键路径。</text>
+</svg>

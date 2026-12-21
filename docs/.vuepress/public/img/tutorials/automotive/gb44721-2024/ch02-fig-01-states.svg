@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="图 1 ADS 三状态状态机：就绪 available，ODD/ODC 满足，系统具备激活条件，但还没有接管车辆控制；激活 active，ADS 正在执行 DDT，控制车辆运动；退出 deactivated，ADS 不再执行控制，控制权回到驾驶人或其他状态；状态不是界面颜色，而是系统责任边界" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 ADS 三状态状态机</title>
+<desc>就绪 available：ODD/ODC 满足，系统具备激活条件，但还没有接管车辆控制。激活 active：ADS 正在执行 DDT，控制车辆运动。退出 deactivated：ADS 不再执行控制，控制权回到驾驶人或其他状态。状态不是界面颜色，而是系统责任边界：界面显示已激活，系统就必须真的在执行 DDT；显示已退出，就不能还偷偷控制车辆。</desc>
+<rect width="1120" height="720" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 ADS 三状态状态机</text>
+<text x="40" y="88" font-size="16" fill="#475569">状态不是“界面颜色”，而是系统责任边界。</text>
+<rect x="40" y="116" width="1040" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">就绪（available）</text>
+<text x="64" y="192" font-size="16" fill="#475569">ODD/ODC 满足，系统具备激活条件，但还没有接管车辆控制。</text>
+<line x1="560" y1="238" x2="560" y2="278" stroke="#059669" stroke-width="2"/>
+<polygon points="554,272 566,272 560,288" fill="#059669"/>
+<text x="584" y="268" font-size="16" fill="#059669">激活：条件满足，并由用户明确执行激活操作</text>
+<rect x="40" y="288" width="1040" height="122" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="328" font-size="22" fill="#059669" font-weight="700">激活（active）</text>
+<text x="64" y="364" font-size="16" fill="#475569">ADS 正在执行 DDT，控制车辆运动。</text>
+<line x1="560" y1="410" x2="560" y2="450" stroke="#EA580C" stroke-width="2"/>
+<polygon points="554,446 566,446 560,460" fill="#EA580C"/>
+<text x="584" y="440" font-size="16" fill="#EA580C">退出：任一退出条件触发</text>
+<rect x="40" y="460" width="1040" height="122" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="500" font-size="22" fill="#EA580C" font-weight="700">退出（deactivated）</text>
+<text x="64" y="536" font-size="16" fill="#475569">ADS 不再执行控制，控制权回到驾驶人或其他状态。</text>
+<rect x="40" y="606" width="1040" height="96" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="644" font-size="16" fill="#475569" font-weight="700">状态不是“界面颜色”，而是系统责任边界。</text>
+<text x="60" y="676" font-size="16" fill="#C2410C">界面显示“已激活”，系统就必须真的在执行 DDT；显示“已退出”，就不能还偷偷控制车辆。</text>
+</svg>
