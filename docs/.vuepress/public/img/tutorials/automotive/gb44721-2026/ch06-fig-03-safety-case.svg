@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1030" viewBox="0 0 1120 1030" role="img" aria-label="图 3 安全档案的 8 项内容与写法：8 项为系统描述、ODD/ODC、功能清单，安全目标、风险分析、SOTIF/网络安全分析，需求与架构、安全机制，仿真/场地/道路试验结果，接管/MRM/故障场景验证，企业保障能力证据，生产一致性、售后、字段监控，问题清单与整改闭环；附录 D 对安全档案有具体要求。写法按主张、论据、证据组织：主张系统在 ODD 内满足安全要求，论据为 HARA/风险分析覆盖主要危害、DDT 能力达到合格专注驾驶人水平、接管/MRM 在时间预算内有效，证据为测试报告、分析报告、评审记录、字段数据；每个证据要能追溯回需求或安全目标。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 安全档案：8 项内容与主张—论据—证据写法</title>
+<desc>安全档案 8 项内容：系统描述、ODD/ODC、功能清单；安全目标、风险分析、SOTIF/网络安全分析；需求与架构、安全机制；仿真/场地/道路试验结果；接管/MRM/故障场景验证；企业保障能力证据；生产一致性、售后、字段监控；问题清单与整改闭环。附录 D 对安全档案有具体要求。写法按主张—论据—证据组织：主张为系统在 ODD 内满足安全要求；论据为 HARA/风险分析覆盖了主要危害、DDT 能力达到合格专注驾驶人水平、接管/MRM 在时间预算内有效；证据为测试报告、分析报告、评审记录、字段数据；每个证据要能追溯回需求或安全目标。</desc>
+<rect width="1120" height="1030" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 安全档案：8 项内容与主张—论据—证据写法</text>
+<text x="40" y="88" font-size="16" fill="#475569">安全档案不是宣传册，而是可核查的证据集合；附录 D 有具体要求。</text>
+<text x="40" y="140" font-size="22" fill="#2563EB" font-weight="700">安全档案 8 项内容</text>
+<rect x="40" y="156" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="76" cy="194" r="15" fill="#2563EB"/>
+<text x="76" y="199" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="104" y="200" font-size="16" fill="#475569">系统描述、ODD/ODC、功能清单。</text>
+<rect x="570" y="156" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="606" cy="194" r="15" fill="#2563EB"/>
+<text x="606" y="199" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="634" y="200" font-size="16" fill="#475569">安全目标、风险分析、SOTIF/网络安全分析。</text>
+<rect x="40" y="242" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="76" cy="280" r="15" fill="#2563EB"/>
+<text x="76" y="285" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="104" y="286" font-size="16" fill="#475569">需求与架构、安全机制。</text>
+<rect x="570" y="242" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="606" cy="280" r="15" fill="#2563EB"/>
+<text x="606" y="285" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="634" y="286" font-size="16" fill="#475569">仿真/场地/道路试验结果。</text>
+<rect x="40" y="328" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="76" cy="366" r="15" fill="#2563EB"/>
+<text x="76" y="371" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="104" y="372" font-size="16" fill="#475569">接管/MRM/故障场景验证。</text>
+<rect x="570" y="328" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="606" cy="366" r="15" fill="#2563EB"/>
+<text x="606" y="371" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="634" y="372" font-size="16" fill="#475569">企业保障能力证据。</text>
+<rect x="40" y="414" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="76" cy="452" r="15" fill="#2563EB"/>
+<text x="76" y="457" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+<text x="104" y="458" font-size="16" fill="#475569">生产一致性、售后、字段监控。</text>
+<rect x="570" y="414" width="510" height="76" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="606" cy="452" r="15" fill="#2563EB"/>
+<text x="606" y="457" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">8</text>
+<text x="634" y="458" font-size="16" fill="#475569">问题清单与整改闭环。</text>
+<rect x="40" y="506" width="1040" height="56" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="541" font-size="17" fill="#C2410C">附录 D 对安全档案有具体要求，具体结构以标准原文为准。</text>
+<text x="40" y="616" font-size="22" fill="#059669" font-weight="700">写法：按“主张—论据—证据”组织</text>
+<rect x="40" y="634" width="1040" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="673" font-size="18" fill="#2563EB" font-weight="700">主张：系统在 ODD 内满足安全要求</text>
+<text x="40" y="730" font-size="18" fill="#059669" font-weight="700">论据</text>
+<rect x="40" y="744" width="330" height="90" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="782" font-size="17" fill="#059669" font-weight="700">HARA/风险分析</text>
+<text x="56" y="816" font-size="16" fill="#475569">覆盖了主要危害</text>
+<rect x="395" y="744" width="330" height="90" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="411" y="782" font-size="17" fill="#059669" font-weight="700">DDT 能力达到</text>
+<text x="411" y="816" font-size="16" fill="#475569">合格专注驾驶人水平</text>
+<rect x="750" y="744" width="330" height="90" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="766" y="782" font-size="17" fill="#059669" font-weight="700">接管/MRM 在</text>
+<text x="766" y="816" font-size="16" fill="#475569">时间预算内有效</text>
+<rect x="40" y="850" width="1040" height="58" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="64" y="886" font-size="18" fill="#475569" font-weight="700">证据：测试报告、分析报告、评审记录、字段数据</text>
+<rect x="40" y="924" width="1040" height="70" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="952" font-size="16" fill="#C2410C">每个证据要能追溯回需求/安全目标，</text>
+<text x="64" y="978" font-size="16" fill="#475569">避免“报告很多，链不起来”。</text>
+</svg>

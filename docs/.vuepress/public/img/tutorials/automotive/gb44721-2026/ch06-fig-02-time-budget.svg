@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图 2 接管与 MRM 的时间预算链：故障或出 ODD 之后是接管请求（L3），再到驾驶人接管；若未接管，则进入升级提示、MRM、MRC；接管请求、驾驶人反应、MRM 执行必须在 FTTI 内完成，时间预算要有测试证据。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 接管与 MRM 的时间预算链</title>
+<desc>链路：故障/出 ODD → 接管请求（L3）→ 驾驶人接管 → 若未接管：升级提示 → MRM → MRC。接管请求、驾驶人反应、MRM 执行必须在 FTTI 内完成。时间预算要有测试证据。</desc>
+<rect width="1120" height="800" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 接管与 MRM 的时间预算链</text>
+<text x="40" y="88" font-size="16" fill="#475569">故障或出 ODD 之后，各环节必须在 FTTI 内完成，并有测试证据。</text>
+<rect x="100" y="120" width="920" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="136" cy="152" r="15" fill="#2563EB"/>
+<text x="136" y="157" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="170" y="159" font-size="18" fill="#475569" font-weight="700">故障/出 ODD</text>
+<line x1="560" y1="186" x2="560" y2="200" stroke="#475569" stroke-width="2"/>
+<polygon points="554,198 566,198 560,208" fill="#475569"/>
+<rect x="100" y="208" width="920" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="136" cy="240" r="15" fill="#2563EB"/>
+<text x="136" y="245" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="170" y="247" font-size="18" fill="#475569" font-weight="700">接管请求（L3）</text>
+<line x1="560" y1="274" x2="560" y2="288" stroke="#475569" stroke-width="2"/>
+<polygon points="554,286 566,286 560,296" fill="#475569"/>
+<rect x="100" y="296" width="920" height="64" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="136" cy="328" r="15" fill="#2563EB"/>
+<text x="136" y="333" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="170" y="335" font-size="18" fill="#475569" font-weight="700">驾驶人接管</text>
+<line x1="560" y1="362" x2="560" y2="376" stroke="#475569" stroke-width="2"/>
+<polygon points="554,374 566,374 560,384" fill="#475569"/>
+<rect x="100" y="384" width="920" height="64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="136" cy="416" r="15" fill="#EA580C"/>
+<text x="136" y="421" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="170" y="423" font-size="18" fill="#C2410C" font-weight="700">若未接管：升级提示</text>
+<line x1="560" y1="450" x2="560" y2="464" stroke="#475569" stroke-width="2"/>
+<polygon points="554,462 566,462 560,472" fill="#475569"/>
+<rect x="100" y="472" width="920" height="64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="136" cy="504" r="15" fill="#EA580C"/>
+<text x="136" y="509" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="170" y="511" font-size="18" fill="#C2410C" font-weight="700">MRM</text>
+<line x1="560" y1="538" x2="560" y2="552" stroke="#475569" stroke-width="2"/>
+<polygon points="554,550 566,550 560,560" fill="#475569"/>
+<rect x="100" y="560" width="920" height="64" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="136" cy="592" r="15" fill="#059669"/>
+<text x="136" y="597" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="170" y="599" font-size="18" fill="#059669" font-weight="700">MRC（最小风险状态）</text>
+<rect x="100" y="652" width="920" height="104" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="124" y="690" font-size="18" fill="#C2410C" font-weight="700">接管请求、驾驶人反应、MRM 执行必须在 FTTI 内完成。</text>
+<text x="124" y="724" font-size="16" fill="#475569">时间预算要有测试证据。</text>
+</svg>
