@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" role="img" aria-label="图 1 三层需求链条：safety goal → functional safety requirement → technical safety requirement → hardware safety requirement / software safety requirement。安全目标示例为避免非预期加速；功能安全需求示例为检测到扭矩请求与踏板矛盾时在 100 ms 内切断驱动扭矩；技术安全需求示例为电机控制器监控扭矩请求，使用独立信号链，故障时打开安全继电器；硬件/软件安全需求落到 BMS、MCU、传感器、软件模块的实现和验证。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 三层需求链条：从安全目标到硬件/软件安全需求</title>
+<desc>ISO 26262 的需求链条通常是：safety goal → functional safety requirement（功能安全需求）→ technical safety requirement（技术安全需求）→ hardware safety requirement / software safety requirement。功能安全需求从整车/功能角度描述要做什么，比如“检测到扭矩请求与踏板矛盾时，在 100 ms 内切断驱动扭矩”。技术安全需求落到系统架构和具体机制，比如“电机控制器监控扭矩请求，使用独立信号链，故障时打开安全继电器”。硬件/软件安全需求落到 BMS、MCU、传感器、软件模块的实现和验证。原文「这一章解决什么」：把“避免非预期加速”这样的安全目标，拆成系统、硬件、软件能执行的需求，并保持追溯。</desc>
+<rect width="1120" height="780" fill="#FFFFFF"/>
+<defs>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 三层需求链条：从安全目标到硬件/软件安全需求</text>
+<text x="40" y="84" font-size="16" fill="#475569">ISO 26262 的需求链条通常是：</text>
+<rect x="40" y="110" width="1040" height="112" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="142" r="15" fill="#2563EB"/>
+<text x="68" y="148" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="96" y="148" font-size="18" fill="#2563EB" font-weight="700">safety goal（安全目标）</text>
+<text x="72" y="186" font-size="17" fill="#475569">把“避免非预期加速”这样的安全目标，拆成系统、硬件、软件能执行的需求，并保持追溯。</text>
+<line x1="560" y1="222" x2="560" y2="246" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="40" y="250" width="1040" height="130" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="282" r="15" fill="#2563EB"/>
+<text x="68" y="288" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="96" y="288" font-size="18" fill="#2563EB" font-weight="700">functional safety requirement（功能安全需求）</text>
+<text x="72" y="322" font-size="17" fill="#475569">从整车/功能角度描述要做什么。</text>
+<text x="72" y="354" font-size="17" fill="#475569"><tspan fill="#059669" font-weight="700">例：</tspan>检测到扭矩请求与踏板矛盾时，在 100 ms 内切断驱动扭矩。</text>
+<line x1="560" y1="380" x2="560" y2="404" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="40" y="408" width="1040" height="140" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="440" r="15" fill="#2563EB"/>
+<text x="68" y="446" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="446" font-size="18" fill="#2563EB" font-weight="700">technical safety requirement（技术安全需求）</text>
+<text x="72" y="480" font-size="17" fill="#475569">落到系统架构和具体机制。</text>
+<text x="72" y="512" font-size="17" fill="#475569"><tspan fill="#059669" font-weight="700">例：</tspan>电机控制器监控扭矩请求，使用独立信号链，故障时打开安全继电器。</text>
+<line x1="560" y1="548" x2="560" y2="572" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="40" y="576" width="1040" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="608" r="15" fill="#2563EB"/>
+<text x="68" y="614" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="96" y="614" font-size="17" fill="#2563EB" font-weight="700">hardware safety requirement / software safety requirement</text>
+<text x="96" y="642" font-size="17" fill="#2563EB" font-weight="700">（硬件/软件安全需求）</text>
+<text x="72" y="676" font-size="17" fill="#475569">落到 BMS、MCU、传感器、软件模块的实现和验证。</text>
+<text x="40" y="744" font-size="16" fill="#C2410C">原文「这一章解决什么」：把安全目标拆成系统、硬件、软件能执行的需求，并保持追溯。</text>
+</svg>
