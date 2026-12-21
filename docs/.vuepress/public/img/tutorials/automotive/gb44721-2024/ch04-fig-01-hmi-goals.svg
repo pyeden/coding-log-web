@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="664" viewBox="0 0 1120 664" role="img" aria-label="图 1 人机交互的目标与状态提示：让用户准确知道现在是什么驾驶自动化等级、系统是否激活、系统能做什么不能做什么、什么时候需要接管、退出后谁在控制车辆；误用和滥用往往来自用户以为系统能做其实不能；状态提示分就绪、激活、退出、降级故障、接管请求 5 类，视觉、听觉、触觉可以组合，但不要互相矛盾。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 人机交互的目标与状态提示</title>
+<desc>人机交互不是界面好看，而是让用户准确知道 5 件事：现在是什么驾驶自动化等级、系统是否激活、系统能做什么不能做什么、什么时候需要接管、退出后谁在控制车辆。误用和滥用往往来自用户以为系统能做，其实不能。状态提示至少区分 5 类：就绪是功能可用但未激活；激活是系统正在执行 DDT；退出是系统不再控制，驾驶人接管；降级/故障是能力受限，需要关注；接管请求是立即或尽快接管。提示要直观、清晰、持续，避免只靠一个很小的图标；视觉、听觉、触觉可以组合，但不要互相矛盾。</desc>
+<rect width="1120" height="664" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 人机交互的目标与状态提示</text>
+<text x="40" y="88" font-size="16" fill="#475569">人机交互不是“界面好看”，而是让用户准确知道。</text>
+<text x="40" y="128" font-size="20" fill="#2563EB" font-weight="700">人机交互的目标：让用户准确知道 5 件事</text>
+<rect x="40" y="146" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="172" r="14" fill="#2563EB"/>
+<text x="68" y="178" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="179" font-size="18" fill="#1E3A8A">现在是什么驾驶自动化等级。</text>
+<rect x="40" y="208" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="234" r="14" fill="#2563EB"/>
+<text x="68" y="240" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="94" y="241" font-size="18" fill="#1E3A8A">系统是否激活。</text>
+<rect x="40" y="270" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="296" r="14" fill="#2563EB"/>
+<text x="68" y="302" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="94" y="303" font-size="18" fill="#1E3A8A">系统能做什么、不能做什么。</text>
+<rect x="40" y="332" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="358" r="14" fill="#2563EB"/>
+<text x="68" y="364" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="94" y="365" font-size="18" fill="#1E3A8A">什么时候需要接管。</text>
+<rect x="40" y="394" width="520" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="420" r="14" fill="#2563EB"/>
+<text x="68" y="426" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="94" y="427" font-size="18" fill="#1E3A8A">退出后谁在控制车辆。</text>
+<rect x="588" y="128" width="492" height="112" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="612" y="170" font-size="20" fill="#C2410C" font-weight="700">误用和滥用，往往来自</text>
+<text x="612" y="204" font-size="20" fill="#C2410C" font-weight="700">“用户以为系统能做，其实不能”。</text>
+<rect x="588" y="264" width="492" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="612" y="300" font-size="17" fill="#C2410C">提示要直观、清晰、持续，</text>
+<text x="612" y="326" font-size="17" fill="#C2410C">避免只靠一个很小的图标。</text>
+<text x="612" y="352" font-size="17" fill="#C2410C">视觉、听觉、触觉可以组合，</text>
+<text x="612" y="378" font-size="17" fill="#C2410C">但不要互相矛盾。</text>
+<text x="40" y="464" font-size="20" fill="#059669" font-weight="700">状态提示：至少要区分 5 类</text>
+<rect x="40" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="520" font-size="20" fill="#059669" font-weight="700">就绪</text>
+<text x="56" y="560" font-size="16" fill="#475569">功能可用，</text>
+<text x="56" y="588" font-size="16" fill="#475569">但未激活。</text>
+<rect x="250" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="266" y="520" font-size="20" fill="#059669" font-weight="700">激活</text>
+<text x="266" y="560" font-size="16" fill="#475569">系统正在执行</text>
+<text x="266" y="588" font-size="16" fill="#475569">DDT。</text>
+<rect x="460" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="476" y="520" font-size="20" fill="#059669" font-weight="700">退出</text>
+<text x="476" y="560" font-size="16" fill="#475569">系统不再控制，</text>
+<text x="476" y="588" font-size="16" fill="#475569">驾驶人接管。</text>
+<rect x="670" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="686" y="520" font-size="20" fill="#059669" font-weight="700">降级/故障</text>
+<text x="686" y="560" font-size="16" fill="#475569">能力受限，</text>
+<text x="686" y="588" font-size="16" fill="#475569">需要关注。</text>
+<rect x="880" y="480" width="196" height="144" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="896" y="520" font-size="20" fill="#059669" font-weight="700">接管请求</text>
+<text x="896" y="560" font-size="16" fill="#475569">立即或尽快</text>
+<text x="896" y="588" font-size="16" fill="#475569">接管。</text>
+</svg>

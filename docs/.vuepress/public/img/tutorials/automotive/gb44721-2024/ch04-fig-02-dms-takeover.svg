@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="732" viewBox="0 0 1120 732" role="img" aria-label="图 2 L3 驾驶员监控与接管请求设计：驾驶员监控检查是否在驾驶位、是否系安全带、视线是否在合理区域、是否分心疲劳玩手机、是否响应接管请求；接管请求设计考虑触发条件、提前量、升级机制、确认机制、失败处理；接管请求不是通知，而是安全机制的一部分。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 L3 驾驶员监控与接管请求设计</title>
+<desc>L3 的关键前提是系统发出接管请求后驾驶人能接得住，因此要监控驾驶人是否具备接管能力：是否在驾驶位、是否系安全带、视线是否在合理区域、是否分心疲劳玩手机、是否响应接管请求。监控手段可以是摄像头、方向盘握力、座椅传感器等，标准允许不同技术路线，但要有证据证明有效。接管请求设计要考虑：触发条件为出 ODD、系统故障、能力不足、计划接管；提前量是给驾驶人足够的反应时间；升级机制是视觉到听觉到触觉到减速与 MRM；确认机制是驾驶人是否真的接管；失败处理是没接管就进入 MRM。接管请求不是通知，而是安全机制的一部分。</desc>
+<rect width="1120" height="732" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 L3 驾驶员监控与接管请求设计</text>
+<text x="40" y="88" font-size="16" fill="#475569">L3 的关键前提是：系统发出接管请求后，驾驶人能接得住。</text>
+<text x="40" y="128" font-size="20" fill="#2563EB" font-weight="700">L3 驾驶员监控：是否具备接管能力</text>
+<rect x="40" y="146" width="500" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="176" r="14" fill="#2563EB"/>
+<text x="68" y="182" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="183" font-size="18" fill="#1E3A8A">是否在驾驶位。</text>
+<rect x="40" y="216" width="500" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="246" r="14" fill="#2563EB"/>
+<text x="68" y="252" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="94" y="253" font-size="18" fill="#1E3A8A">是否系安全带。</text>
+<rect x="40" y="286" width="500" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="316" r="14" fill="#2563EB"/>
+<text x="68" y="322" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="94" y="323" font-size="18" fill="#1E3A8A">视线是否在合理区域。</text>
+<rect x="40" y="356" width="500" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="386" r="14" fill="#2563EB"/>
+<text x="68" y="392" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="94" y="393" font-size="18" fill="#1E3A8A">是否分心、疲劳、玩手机。</text>
+<rect x="40" y="426" width="500" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="456" r="14" fill="#2563EB"/>
+<text x="68" y="462" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="94" y="463" font-size="18" fill="#1E3A8A">是否响应接管请求。</text>
+<rect x="40" y="506" width="500" height="104" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="64" y="536" font-size="16" fill="#475569">监控手段可以是摄像头、方向盘握力、</text>
+<text x="64" y="562" font-size="16" fill="#475569">座椅传感器等。标准允许不同技术路线，</text>
+<text x="64" y="588" font-size="16" fill="#475569">但要有证据证明有效。</text>
+<text x="580" y="128" font-size="20" fill="#059669" font-weight="700">接管请求设计：要考虑 5 项</text>
+<rect x="580" y="146" width="500" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="180" font-size="19" fill="#059669" font-weight="700">触发条件</text>
+<text x="604" y="208" font-size="16" fill="#475569">出 ODD、系统故障、能力不足、计划接管。</text>
+<rect x="580" y="236" width="500" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="270" font-size="19" fill="#059669" font-weight="700">提前量</text>
+<text x="604" y="298" font-size="16" fill="#475569">给驾驶人足够的反应时间。</text>
+<rect x="580" y="326" width="500" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="360" font-size="19" fill="#059669" font-weight="700">升级机制</text>
+<text x="604" y="388" font-size="16" fill="#475569">视觉→听觉→触觉→减速/MRM。</text>
+<rect x="580" y="416" width="500" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="450" font-size="19" fill="#059669" font-weight="700">确认机制</text>
+<text x="604" y="478" font-size="16" fill="#475569">驾驶人是否真的接管。</text>
+<rect x="580" y="506" width="500" height="80" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="540" font-size="19" fill="#059669" font-weight="700">失败处理</text>
+<text x="604" y="568" font-size="16" fill="#475569">没接管就进入 MRM。</text>
+<rect x="40" y="636" width="1040" height="64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="676" font-size="20" fill="#C2410C" font-weight="700">接管请求不是“通知”，而是安全机制的一部分。</text>
+</svg>

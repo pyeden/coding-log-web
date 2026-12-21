@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="图 3 用户告知、常见误用与防误用：用户要知道驾驶自动化等级、功能范围与 ODD、局限性、控制策略和角色转换、接管责任、数据记录与使用说明；常见误用是把 L2 当 L3 手离开方向盘、在非 ODD 场景强行激活、接管请求后继续玩手机、退出后以为系统还在控制；防误用靠状态提示、激活限制、驾驶员监控、接管确认、培训告知。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 用户告知、常见误用与防误用</title>
+<desc>标准强调用户要知道 6 项：驾驶自动化等级、功能范围与 ODD、局限性、控制策略和角色转换、接管责任、数据记录与使用说明。告知渠道可以是说明书、车机、官网、培训，不能只写在厚厚的手册里，用户看不到。常见误用有 4 条：把 L2 当 L3，手离开方向盘；在非 ODD 场景强行激活；接管请求后继续玩手机；退出后以为系统还在控制。防误用靠状态提示、激活限制、驾驶员监控、接管确认、培训告知，而不是只靠用户自觉。</desc>
+<rect width="1120" height="700" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 用户告知、常见误用与防误用</text>
+<text x="40" y="88" font-size="16" fill="#475569">用户告知、常见误用与防误用。</text>
+<text x="40" y="128" font-size="20" fill="#2563EB" font-weight="700">用户告知：用户要知道 6 项</text>
+<rect x="40" y="146" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="169" r="13" fill="#2563EB"/>
+<text x="68" y="175" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="92" y="176" font-size="18" fill="#1E3A8A">驾驶自动化等级。</text>
+<rect x="40" y="202" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="225" r="13" fill="#2563EB"/>
+<text x="68" y="231" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="92" y="232" font-size="18" fill="#1E3A8A">功能范围与 ODD。</text>
+<rect x="40" y="258" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="281" r="13" fill="#2563EB"/>
+<text x="68" y="287" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="92" y="288" font-size="18" fill="#1E3A8A">局限性。</text>
+<rect x="40" y="314" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="337" r="13" fill="#2563EB"/>
+<text x="68" y="343" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="92" y="344" font-size="18" fill="#1E3A8A">控制策略和角色转换。</text>
+<rect x="40" y="370" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="393" r="13" fill="#2563EB"/>
+<text x="68" y="399" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="92" y="400" font-size="18" fill="#1E3A8A">接管责任。</text>
+<rect x="40" y="426" width="510" height="46" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="68" cy="449" r="13" fill="#2563EB"/>
+<text x="68" y="455" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="92" y="456" font-size="18" fill="#1E3A8A">数据记录与使用说明。</text>
+<rect x="40" y="492" width="510" height="92" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="524" font-size="17" fill="#C2410C">告知渠道：说明书、车机、官网、培训。</text>
+<text x="64" y="554" font-size="17" fill="#C2410C">不能只写在厚厚的手册里，用户看不到。</text>
+<text x="580" y="128" font-size="20" fill="#EA580C" font-weight="700">常见误用：4 条</text>
+<rect x="580" y="146" width="500" height="50" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="604" y="178" font-size="17" fill="#C2410C">把 L2 当 L3，手离开方向盘。</text>
+<rect x="580" y="206" width="500" height="50" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="604" y="238" font-size="17" fill="#C2410C">在非 ODD 场景强行激活。</text>
+<rect x="580" y="266" width="500" height="50" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="604" y="298" font-size="17" fill="#C2410C">接管请求后继续玩手机。</text>
+<rect x="580" y="326" width="500" height="50" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="604" y="358" font-size="17" fill="#C2410C">退出后以为系统还在控制。</text>
+<text x="580" y="420" font-size="20" fill="#059669" font-weight="700">防误用：5 种手段</text>
+<rect x="580" y="438" width="155" height="46" rx="23" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="657" y="467" font-size="17" fill="#065F46" font-weight="700" text-anchor="middle">状态提示</text>
+<rect x="751" y="438" width="155" height="46" rx="23" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="828" y="467" font-size="17" fill="#065F46" font-weight="700" text-anchor="middle">激活限制</text>
+<rect x="922" y="438" width="155" height="46" rx="23" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="999" y="467" font-size="17" fill="#065F46" font-weight="700" text-anchor="middle">驾驶员监控</text>
+<rect x="580" y="496" width="155" height="46" rx="23" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="657" y="525" font-size="17" fill="#065F46" font-weight="700" text-anchor="middle">接管确认</text>
+<rect x="751" y="496" width="155" height="46" rx="23" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="828" y="525" font-size="17" fill="#065F46" font-weight="700" text-anchor="middle">培训告知</text>
+<rect x="40" y="604" width="1040" height="64" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="644" font-size="20" fill="#C2410C" font-weight="700">防误用靠这 5 种手段，而不是只靠用户“自觉”。</text>
+</svg>
