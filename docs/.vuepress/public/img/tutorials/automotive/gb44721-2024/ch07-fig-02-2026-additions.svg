@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="图 2 2026 版核心增量 6 项：企业全生命周期安全保障，包含安全方针、风险管理、安全保证、安全提升，覆盖设计开发、生产制造、部署后；更强的 DDT 能力要求，安全水平至少达到合格且专注的驾驶人水平，不得造成不合理风险；人机交互与用户告知，包含激活和退出安全、就绪和激活和退出状态提示、L3 驾驶人接管能力监测；安全档案，企业要提交可检验的安全证据；检验检测体系，包含企业保障能力检验、安全档案检验、确认性试验（仿真、场地、道路）；同一型式判定，明确车型和系统变型的判定规则。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 2026 版核心增量 6 项</title>
+<desc>根据官方发布信息，2026 版的核心增量包括：企业全生命周期安全保障（安全方针、风险管理、安全保证、安全提升，覆盖设计开发、生产制造、部署后）；更强的 DDT 能力要求（安全水平至少达到合格且专注的驾驶人水平，不得造成不合理风险）；人机交互与用户告知（激活/退出安全，就绪/激活/退出状态提示，L3 驾驶人接管能力监测）；安全档案（企业要提交可检验的安全证据）；检验检测体系（企业保障能力检验 + 安全档案检验 + 确认性试验：仿真/场地/道路）；同一型式判定（明确车型/系统变型的判定规则）。</desc>
+<rect width="1120" height="700" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 2026 版核心增量：6 项</text>
+<text x="40" y="90" font-size="16" fill="#475569">根据官方发布信息，2026 版的核心增量包括以下 6 项。</text>
+<rect x="40" y="124" width="500" height="164" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="160" font-size="22" fill="#1E3A8A" font-weight="700">1 企业全生命周期安全保障</text>
+<text x="64" y="200" font-size="17" fill="#475569">安全方针、风险管理、安全保证、安全提升</text>
+<text x="64" y="228" font-size="17" fill="#475569">覆盖设计开发、生产制造、部署后</text>
+<rect x="580" y="124" width="500" height="164" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="160" font-size="22" fill="#065F46" font-weight="700">2 更强的 DDT 能力要求</text>
+<text x="604" y="200" font-size="17" fill="#475569">安全水平至少达到合格且专注的驾驶人水平</text>
+<text x="604" y="228" font-size="17" fill="#475569">不得造成不合理风险</text>
+<rect x="40" y="304" width="500" height="164" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="340" font-size="22" fill="#1E3A8A" font-weight="700">3 人机交互与用户告知</text>
+<text x="64" y="380" font-size="17" fill="#475569">激活/退出安全</text>
+<text x="64" y="408" font-size="17" fill="#475569">就绪/激活/退出状态提示</text>
+<text x="64" y="436" font-size="17" fill="#475569">L3 驾驶人接管能力监测</text>
+<rect x="580" y="304" width="500" height="164" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="340" font-size="22" fill="#065F46" font-weight="700">4 安全档案</text>
+<text x="604" y="380" font-size="17" fill="#475569">企业要提交可检验的安全证据</text>
+<rect x="40" y="484" width="500" height="164" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="520" font-size="22" fill="#1E3A8A" font-weight="700">5 检验检测体系</text>
+<text x="64" y="560" font-size="17" fill="#475569">企业保障能力检验 + 安全档案检验</text>
+<text x="64" y="588" font-size="17" fill="#475569">确认性试验（仿真/场地/道路）</text>
+<rect x="580" y="484" width="500" height="164" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="604" y="520" font-size="22" fill="#065F46" font-weight="700">6 同一型式判定</text>
+<text x="604" y="560" font-size="17" fill="#475569">明确车型/系统变型的判定规则</text>
+</svg>
