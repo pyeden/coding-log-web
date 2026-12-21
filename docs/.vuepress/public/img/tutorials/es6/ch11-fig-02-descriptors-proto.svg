@@ -42,21 +42,22 @@
   <rect x="48" y="1064" width="1024" height="530" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="72" y="1100" font-size="22" fill="#C2410C" font-weight="700">三、Object.setPrototypeOf() 与 Object.getPrototypeOf()</text>
   <text x="72" y="1128" font-size="16" fill="#475569">setPrototypeOf 的作用与 __proto__ 相同，用来设置一个对象的 prototype 对象，返回参数对象本身；是 ES6 正式推荐的方法</text>
-  <text class="mono" x="72" y="1154" font-size="16" fill="#0F172A">Object.setPrototypeOf(object, prototype)        const o = Object.setPrototypeOf({}, null);</text>
-  <text class="mono" x="72" y="1180" font-size="16" fill="#0F172A">function setPrototypeOf(obj, proto) { obj.__proto__ = proto; return obj; }</text>
-  <text class="mono" x="72" y="1206" font-size="16" fill="#0F172A">let proto = {}; let obj = { x: 10 }; Object.setPrototypeOf(obj, proto); proto.y = 20; proto.z = 40;</text>
-  <text class="mono" x="72" y="1232" font-size="16" fill="#0F172A">obj.x // 10        obj.y // 20        obj.z // 40</text>
-  <text x="72" y="1258" font-size="16" fill="#475569">如果第一个参数不是对象，会自动转为对象；但返回的还是第一个参数，所以这个操作不会产生任何效果</text>
-  <text class="mono" x="72" y="1284" font-size="16" fill="#0F172A">Object.setPrototypeOf(1, {}) === 1 // true    Object.setPrototypeOf('foo', {}) === 'foo' // true</text>
-  <text class="mono" x="72" y="1310" font-size="16" fill="#0F172A">Object.setPrototypeOf(true, {}) === true // true</text>
-  <text x="72" y="1336" font-size="16" fill="#475569">如果第一个参数是 undefined 或 null，就会报错：TypeError: Object.setPrototypeOf called on null or undefined</text>
-  <text x="72" y="1362" font-size="16" fill="#475569">getPrototypeOf 与 setPrototypeOf 方法配套，用于读取一个对象的原型对象</text>
-  <text class="mono" x="72" y="1388" font-size="16" fill="#0F172A">Object.getPrototypeOf(obj);</text>
-  <text class="mono" x="72" y="1414" font-size="16" fill="#0F172A">const rec = new Rectangle(); Object.getPrototypeOf(rec) === Rectangle.prototype // true</text>
-  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">Object.setPrototypeOf(rec, Object.prototype); Object.getPrototypeOf(rec) === Rectangle.prototype // false</text>
-  <text x="72" y="1466" font-size="16" fill="#475569">如果参数不是对象，会被自动转为对象；如果参数是 undefined 或 null，会报错</text>
-  <text class="mono" x="72" y="1492" font-size="16" fill="#0F172A">Object.getPrototypeOf(1) === Number.prototype // true</text>
-  <text class="mono" x="72" y="1518" font-size="16" fill="#0F172A">Object.getPrototypeOf('foo') === String.prototype // true</text>
-  <text class="mono" x="72" y="1544" font-size="16" fill="#0F172A">Object.getPrototypeOf(true) === Boolean.prototype // true</text>
-  <text class="mono" x="72" y="1570" font-size="16" fill="#0F172A">Object.getPrototypeOf(null) // TypeError: Cannot convert undefined or null to object</text>
+  <text class="mono" x="72" y="1152" font-size="16" fill="#0F172A">Object.setPrototypeOf(object, prototype)        const o = Object.setPrototypeOf({}, null);</text>
+  <text class="mono" x="72" y="1176" font-size="16" fill="#0F172A">function setPrototypeOf(obj, proto) { obj.__proto__ = proto; return obj; }</text>
+  <text class="mono" x="72" y="1200" font-size="16" fill="#0F172A">let proto = {}; let obj = { x: 10 }; Object.setPrototypeOf(obj, proto); proto.y = 20; proto.z = 40;</text>
+  <text class="mono" x="72" y="1224" font-size="16" fill="#0F172A">obj.x // 10        obj.y // 20        obj.z // 40</text>
+  <text x="72" y="1248" font-size="16" fill="#475569">如果第一个参数不是对象，会自动转为对象；但返回的还是第一个参数，所以这个操作不会产生任何效果</text>
+  <text class="mono" x="72" y="1272" font-size="16" fill="#0F172A">Object.setPrototypeOf(1, {}) === 1 // true    Object.setPrototypeOf('foo', {}) === 'foo' // true</text>
+  <text class="mono" x="72" y="1296" font-size="16" fill="#0F172A">Object.setPrototypeOf(true, {}) === true // true</text>
+  <text x="72" y="1320" font-size="16" fill="#475569">如果第一个参数是 undefined 或 null，就会报错：TypeError: Object.setPrototypeOf called on null or undefined</text>
+  <text x="72" y="1344" font-size="16" fill="#475569">getPrototypeOf 与 setPrototypeOf 方法配套，用于读取一个对象的原型对象</text>
+  <text class="mono" x="72" y="1368" font-size="16" fill="#0F172A">Object.getPrototypeOf(obj);</text>
+  <text class="mono" x="72" y="1392" font-size="16" fill="#0F172A">const rec = new Rectangle(); Object.getPrototypeOf(rec) === Rectangle.prototype // true</text>
+  <text class="mono" x="72" y="1416" font-size="16" fill="#0F172A">Object.setPrototypeOf(rec, Object.prototype);</text>
+  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">Object.getPrototypeOf(rec) === Rectangle.prototype // false</text>
+  <text x="72" y="1464" font-size="16" fill="#475569">如果参数不是对象，会被自动转为对象；如果参数是 undefined 或 null，会报错</text>
+  <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">Object.getPrototypeOf(1) === Number.prototype // true</text>
+  <text class="mono" x="72" y="1512" font-size="16" fill="#0F172A">Object.getPrototypeOf('foo') === String.prototype // true</text>
+  <text class="mono" x="72" y="1536" font-size="16" fill="#0F172A">Object.getPrototypeOf(true) === Boolean.prototype // true</text>
+  <text class="mono" x="72" y="1560" font-size="16" fill="#0F172A">Object.getPrototypeOf(null) // TypeError: Cannot convert undefined or null to object</text>
 </svg>

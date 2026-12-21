@@ -50,18 +50,19 @@
   <rect x="48" y="1304" width="1024" height="452" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
   <text x="72" y="1340" font-size="22" fill="#1D4ED8" font-weight="700">四、Object.assign() 常见用途</text>
   <text x="72" y="1368" font-size="16" fill="#475569">为对象添加属性：将 x 属性和 y 属性添加到 Point 类的对象实例</text>
-  <text class="mono" x="72" y="1394" font-size="16" fill="#0F172A">class Point { constructor(x, y) { Object.assign(this, {x, y}); } }</text>
-  <text x="72" y="1420" font-size="16" fill="#475569">为对象添加方法：将两个函数放在大括号中，使用 assign 方法添加到 SomeClass.prototype</text>
-  <text class="mono" x="72" y="1446" font-size="16" fill="#0F172A">Object.assign(SomeClass.prototype, { someMethod(arg1, arg2) { ··· }, anotherMethod() { ··· } });</text>
-  <text x="72" y="1472" font-size="16" fill="#475569">克隆对象：拷贝到一个空对象；保持继承链用 Object.create(originProto) 后再 assign</text>
-  <text class="mono" x="72" y="1498" font-size="16" fill="#0F172A">function clone(origin) { return Object.assign({}, origin); }</text>
-  <text class="mono" x="72" y="1524" font-size="16" fill="#0F172A">function clone(origin) { let originProto = Object.getPrototypeOf(origin);</text>
-  <text class="mono" x="72" y="1550" font-size="16" fill="#0F172A">  return Object.assign(Object.create(originProto), origin); }</text>
-  <text x="72" y="1576" font-size="16" fill="#475569">合并多个对象：(target, ...sources) =&gt; Object.assign(target, ...sources)；返回新对象用空对象</text>
-  <text class="mono" x="72" y="1602" font-size="16" fill="#0F172A">const merge = (target, ...sources) =&gt; Object.assign(target, ...sources);</text>
-  <text class="mono" x="72" y="1628" font-size="16" fill="#0F172A">const merge = (...sources) =&gt; Object.assign({}, ...sources);</text>
-  <text x="72" y="1654" font-size="16" fill="#475569">为属性指定默认值：options 的同名属性值会覆盖 DEFAULTS 的属性值</text>
-  <text class="mono" x="72" y="1680" font-size="16" fill="#0F172A">const DEFAULTS = { logLevel: 0, outputFormat: 'html' };</text>
-  <text class="mono" x="72" y="1706" font-size="16" fill="#0F172A">function processContent(options) { options = Object.assign({}, DEFAULTS, options); console.log(options); }</text>
-  <text x="72" y="1732" font-size="16" fill="#475569">浅拷贝注意：processContent({ url: {port: 8000} }) 得 // { url: {port: 8000} }，url.host 不存在了</text>
+  <text class="mono" x="72" y="1392" font-size="16" fill="#0F172A">class Point { constructor(x, y) { Object.assign(this, {x, y}); } }</text>
+  <text x="72" y="1416" font-size="16" fill="#475569">为对象添加方法：将两个函数放在大括号中，使用 assign 方法添加到 SomeClass.prototype</text>
+  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">Object.assign(SomeClass.prototype, { someMethod(arg1, arg2) { ··· }, anotherMethod() { ··· } });</text>
+  <text x="72" y="1464" font-size="16" fill="#475569">克隆对象：拷贝到一个空对象；保持继承链用 Object.create(originProto) 后再 assign</text>
+  <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">function clone(origin) { return Object.assign({}, origin); }</text>
+  <text class="mono" x="72" y="1512" font-size="16" fill="#0F172A">function clone(origin) { let originProto = Object.getPrototypeOf(origin);</text>
+  <text class="mono" x="72" y="1536" font-size="16" fill="#0F172A">  return Object.assign(Object.create(originProto), origin); }</text>
+  <text x="72" y="1560" font-size="16" fill="#475569">合并多个对象：(target, ...sources) =&gt; Object.assign(target, ...sources)；返回新对象用空对象</text>
+  <text class="mono" x="72" y="1584" font-size="16" fill="#0F172A">const merge = (target, ...sources) =&gt; Object.assign(target, ...sources);</text>
+  <text class="mono" x="72" y="1608" font-size="16" fill="#0F172A">const merge = (...sources) =&gt; Object.assign({}, ...sources);</text>
+  <text x="72" y="1632" font-size="16" fill="#475569">为属性指定默认值：options 的同名属性值会覆盖 DEFAULTS 的属性值</text>
+  <text class="mono" x="72" y="1656" font-size="16" fill="#0F172A">const DEFAULTS = { logLevel: 0, outputFormat: 'html' };</text>
+  <text class="mono" x="72" y="1680" font-size="16" fill="#0F172A">function processContent(options) { options = Object.assign({}, DEFAULTS, options);</text>
+  <text class="mono" x="72" y="1704" font-size="16" fill="#0F172A">  console.log(options); }</text>
+  <text x="72" y="1728" font-size="16" fill="#475569">浅拷贝注意：processContent({ url: {port: 8000} }) 得 // { url: {port: 8000} }，url.host 不存在了</text>
 </svg>
