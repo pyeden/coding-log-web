@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1692" width="1120" height="1692" role="img" aria-label="Promise 对象含义与基本用法图：三种状态与状态不可变，resolve / reject、then 回调与执行顺序，then 链式、catch 错误冒泡与 finally 返回值，含原文示例与输出。">
+  <title>Promise 的含义、基本用法与 then / catch / finally</title>
+  <desc>对应原文「Promise 的含义」「基本用法」「Promise.prototype.then()」「Promise.prototype.catch()」「Promise.prototype.finally()」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1692" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Promise 的含义、基本用法与 then / catch / finally</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文 Promise 的含义、基本用法、then / catch / finally 各节；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="404" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、Promise 的含义：三种状态与状态不可变</text>
+  <text x="72" y="200" font-size="16" fill="#475569">Promise 是异步编程的一种解决方案，是一个容器，保存着某个未来才会结束的事件的结果；也是一个对象。</text>
+  <text x="72" y="228" font-size="16" fill="#475569">三种状态：pending（进行中）、fulfilled（已成功）、rejected（已失败）；</text>
+  <text x="72" y="256" font-size="16" fill="#475569">只有异步操作的结果，可以决定当前是哪一种状态，任何其他操作都无法改变这个状态。</text>
+  <rect x="72" y="282" width="230" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="187" y="316" font-size="16" fill="#0F172A" text-anchor="middle">pending（进行中）</text>
+  <rect x="480" y="252" width="250" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="605" y="284" font-size="16" fill="#0F172A" text-anchor="middle">fulfilled（已成功）</text>
+  <rect x="480" y="332" width="250" height="52" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="605" y="364" font-size="16" fill="#0F172A" text-anchor="middle">rejected（已失败）</text>
+  <line x1="302" y1="300" x2="470" y2="278" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="318" y="282" font-size="16" fill="#059669">resolve</text>
+  <line x1="302" y1="322" x2="470" y2="358" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="356" font-size="16" fill="#C2410C">reject</text>
+  <text x="72" y="424" font-size="16" fill="#475569">状态改变只有两种可能：pending→fulfilled 与 pending→rejected；一旦发生就凝固了，称为 resolved（已定型）。</text>
+  <text x="72" y="452" font-size="16" fill="#475569">如果改变已经发生，再对 Promise 添加回调，也会立即得到结果；本章的 resolved 统一只指 fulfilled 状态。</text>
+  <text x="72" y="480" font-size="16" fill="#475569">这与事件不同：事件错过了再监听是得不到结果的。</text>
+  <rect x="48" y="548" width="1024" height="540" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="588" font-size="22" fill="#059669" font-weight="700">二、基本用法：构造函数、resolve / reject 与执行顺序</text>
+  <text class="mono" x="72" y="624" font-size="16" fill="#0F172A">const promise = new Promise(function(resolve, reject) {</text>
+  <text class="mono" x="72" y="652" font-size="16" fill="#0F172A">  if (/* 异步操作成功 */) { resolve(value); } else { reject(error); }</text>
+  <text class="mono" x="72" y="680" font-size="16" fill="#0F172A">});</text>
+  <text class="mono" x="72" y="708" font-size="16" fill="#0F172A">promise.then(function(value) { /* success */ }, function(error) { /* failure */ });</text>
+  <text x="72" y="736" font-size="16" fill="#475569">Promise 构造函数接受一个函数作为参数，该函数的两个参数分别是 resolve 和 reject，由 JavaScript 引擎提供。</text>
+  <text x="72" y="764" font-size="16" fill="#475569">resolve 把状态从 pending 变为 resolved 并传出结果；reject 从 pending 变为 rejected 并传出错误。</text>
+  <text x="72" y="792" font-size="16" fill="#475569">then 的第一个回调在 resolved 时调用，第二个（可选）在 rejected 时调用；两个回调都接受传出的值。</text>
+  <text x="72" y="820" font-size="16" fill="#475569">Promise 新建后立即执行；then 指定的回调将在当前脚本所有同步任务执行完才会执行。</text>
+  <text class="mono" x="72" y="848" font-size="16" fill="#0F172A">let promise = new Promise(function(resolve, reject) { console.log('Promise'); resolve(); });</text>
+  <text class="mono" x="72" y="876" font-size="16" fill="#0F172A">promise.then(function() { console.log('resolved.'); });</text>
+  <text class="mono" x="72" y="904" font-size="16" fill="#0F172A">console.log('Hi!'); // 输出顺序：Promise → Hi! → resolved</text>
+  <text x="72" y="932" font-size="16" fill="#475569">resolve 的参数还可能是另一个 Promise：p2 中 resolve(p1) 时，p1 的状态决定 p2 的状态。</text>
+  <text x="72" y="960" font-size="16" fill="#475569">原文 p1 3 秒后 reject(new Error('fail'))，p2 1 秒后 resolve(p1)，最终输出 Error: fail。</text>
+  <text class="mono" x="72" y="988" font-size="16" fill="#0F172A">new Promise((resolve, reject) =&gt; { resolve(1); console.log(2); })</text>
+  <text class="mono" x="72" y="1016" font-size="16" fill="#0F172A">  .then(r =&gt; console.log(r)); // 先输出 2，再输出 1</text>
+  <text x="72" y="1044" font-size="16" fill="#475569">调用 resolve / reject 并不会终结 Promise 参数函数的执行；最好在它们前面加上 return。</text>
+  <rect x="48" y="1108" width="1024" height="568" rx="14" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+  <text x="72" y="1148" font-size="22" fill="#C2410C" font-weight="700">三、then 链式、catch 错误冒泡与 finally 行为</text>
+  <text x="72" y="1184" font-size="16" fill="#475569">then 返回一个新的 Promise 实例（不是原来那个），因此可以采用链式写法。</text>
+  <text class="mono" x="72" y="1212" font-size="16" fill="#0F172A">getJSON("/posts.json")</text>
+  <text class="mono" x="72" y="1240" font-size="16" fill="#0F172A">  .then(function(json) { return json.post; })</text>
+  <text class="mono" x="72" y="1268" font-size="16" fill="#0F172A">  .then(function(post) { /* post 是前面一个 then 返回的参数 */ });</text>
+  <text x="72" y="1296" font-size="16" fill="#475569">第一个回调完成以后，会将返回结果作为参数传入第二个回调；返回 Promise 时后一个 then 会等待其状态变化。</text>
+  <text x="72" y="1324" font-size="16" fill="#475569">catch 是 .then(null, rejection) 或 .then(undefined, rejection) 的别名，用于指定错误回调。</text>
+  <text x="72" y="1352" font-size="16" fill="#475569">错误具有“冒泡”性质，会一直向后传递直到被捕获；then 回调中抛出的错误也会被 catch 捕获。</text>
+  <text x="72" y="1380" font-size="16" fill="#475569">catch 返回的还是 Promise 对象，后面可以接着 then；没有报错时，则会跳过 catch 方法。</text>
+  <text class="mono" x="72" y="1408" font-size="16" fill="#0F172A">p.then((val) =&gt; console.log('fulfilled:', val)).catch((err) =&gt; console.log('rejected', err));</text>
+  <text class="mono" x="72" y="1436" font-size="16" fill="#0F172A">// 等同于</text>
+  <text class="mono" x="72" y="1464" font-size="16" fill="#0F172A">p.then((val) =&gt; console.log('fulfilled:', val))</text>
+  <text class="mono" x="72" y="1492" font-size="16" fill="#0F172A">  .then(null, (err) =&gt; console.log("rejected:", err));</text>
+  <text x="72" y="1520" font-size="16" fill="#475569">finally 是 ES2018 引入的标准：不管 Promise 最后状态如何都会执行，回调不接受任何参数，是 then 的特例。</text>
+  <text x="72" y="1548" font-size="16" fill="#475569">finally 总是会返回原来的值：</text>
+  <text class="mono" x="72" y="1576" font-size="16" fill="#0F172A">Promise.resolve(2).finally(() =&gt; {}) // resolve 的值是 2</text>
+  <text class="mono" x="72" y="1604" font-size="16" fill="#0F172A">Promise.reject(3).finally(() =&gt; {})  // reject 的值是 3</text>
+  <text x="72" y="1632" font-size="16" fill="#475569">原文建议：不要用 then 的第二个参数处理错误，总是使用 catch 方法。</text>
+</svg>
+

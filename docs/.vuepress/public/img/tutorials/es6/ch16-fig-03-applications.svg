@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1632" width="1120" height="1632" role="img" aria-label="Promise 应用图：加载图片的 preloadImage 流程、Generator 函数与 Promise 的结合（getFoo、g、run、go），以及 Promise.try 与 Promise.resolve().then(f) 的输出对比，含原文示例与输出。">
+  <title>应用：加载图片、Generator 函数与 Promise 的结合、Promise.try</title>
+  <desc>对应原文「应用」的「加载图片」「Generator 函数与 Promise 的结合」与「Promise.try()」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1632" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">应用：加载图片、Generator 函数与 Promise 的结合、Promise.try</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文 应用（加载图片、Generator 与 Promise）与 Promise.try；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="372" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、应用：加载图片（preloadImage）</text>
+  <text x="72" y="200" font-size="16" fill="#475569">我们可以将图片的加载写成一个 Promise，一旦加载完成，Promise 的状态就发生变化。</text>
+  <text class="mono" x="72" y="228" font-size="16" fill="#0F172A">const preloadImage = function (path) {</text>
+  <text class="mono" x="72" y="256" font-size="16" fill="#0F172A">  return new Promise(function (resolve, reject) {</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">    const image = new Image();</text>
+  <text class="mono" x="72" y="312" font-size="16" fill="#0F172A">    image.onload  = resolve;</text>
+  <text class="mono" x="72" y="340" font-size="16" fill="#0F172A">    image.onerror = reject;</text>
+  <text class="mono" x="72" y="368" font-size="16" fill="#0F172A">    image.src = path;</text>
+  <text class="mono" x="72" y="396" font-size="16" fill="#0F172A">  });</text>
+  <text class="mono" x="72" y="424" font-size="16" fill="#0F172A">};</text>
+  <text x="72" y="452" font-size="16" fill="#475569">加载成功调用 resolve，失败调用 reject；image.onload 与 image.onerror 直接指向这两个函数，状态随图片加载改变。</text>
+  <rect x="48" y="516" width="1024" height="596" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="556" font-size="22" fill="#059669" font-weight="700">二、Generator 函数与 Promise 的结合</text>
+  <text x="72" y="592" font-size="16" fill="#475569">使用 Generator 函数管理流程，遇到异步操作的时候，通常返回一个 Promise 对象。</text>
+  <text class="mono" x="72" y="620" font-size="16" fill="#0F172A">function getFoo () { return new Promise(function (resolve, reject){ resolve('foo'); }); }</text>
+  <text class="mono" x="72" y="648" font-size="16" fill="#0F172A">const g = function* () {</text>
+  <text class="mono" x="72" y="676" font-size="16" fill="#0F172A">  try { const foo = yield getFoo(); console.log(foo); } catch (e) { console.log(e); }</text>
+  <text class="mono" x="72" y="704" font-size="16" fill="#0F172A">};</text>
+  <text class="mono" x="72" y="732" font-size="16" fill="#0F172A">function run (generator) {</text>
+  <text class="mono" x="72" y="760" font-size="16" fill="#0F172A">  const it = generator();</text>
+  <text class="mono" x="72" y="788" font-size="16" fill="#0F172A">  function go(result) {</text>
+  <text class="mono" x="72" y="816" font-size="16" fill="#0F172A">    if (result.done) return result.value;</text>
+  <text class="mono" x="72" y="844" font-size="16" fill="#0F172A">    return result.value.then(function (value) { return go(it.next(value)); },</text>
+  <text class="mono" x="72" y="872" font-size="16" fill="#0F172A">                              function (error) { return go(it.throw(error)); });</text>
+  <text class="mono" x="72" y="900" font-size="16" fill="#0F172A">  }</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#0F172A">  go(it.next());</text>
+  <text class="mono" x="72" y="956" font-size="16" fill="#0F172A">}</text>
+  <text class="mono" x="72" y="984" font-size="16" fill="#0F172A">run(g);</text>
+  <text x="72" y="1012" font-size="16" fill="#475569">Generator 函数 g 中的异步操作 getFoo 返回 Promise；run 处理这个 Promise，并调用下一个 next 方法。</text>
+  <text x="72" y="1040" font-size="16" fill="#475569">流程：run(g) → it.next() → yield getFoo() → result.value.then</text>
+  <text x="72" y="1068" font-size="16" fill="#475569">→ it.next(value) 或 it.throw(error) → result.done 时 return result.value</text>
+  <rect x="48" y="1132" width="1024" height="484" rx="14" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+  <text x="72" y="1172" font-size="22" fill="#C2410C" font-weight="700">三、Promise.try()：同步函数同步执行，统一 then / catch</text>
+  <text x="72" y="1208" font-size="16" fill="#475569">不知道或者不想区分函数 f 是同步函数还是异步操作，但是想用 Promise 来处理它。</text>
+  <text x="72" y="1236" font-size="16" fill="#475569">一般写法 Promise.resolve().then(f) 的缺点是同步函数会在本轮事件循环末尾执行。</text>
+  <text class="mono" x="72" y="1264" font-size="16" fill="#0F172A">const f = () =&gt; console.log('now');</text>
+  <text class="mono" x="72" y="1292" font-size="16" fill="#0F172A">Promise.resolve().then(f); console.log('next'); // next → now</text>
+  <text class="mono" x="72" y="1320" font-size="16" fill="#0F172A">(async () =&gt; f())(); console.log('next'); // now → next</text>
+  <text class="mono" x="72" y="1348" font-size="16" fill="#0F172A">(() =&gt; new Promise(resolve =&gt; resolve(f())))(); console.log('next'); // now → next</text>
+  <text class="mono" x="72" y="1376" font-size="16" fill="#0F172A">Promise.try(f); console.log('next'); // now → next</text>
+  <text x="72" y="1404" font-size="16" fill="#475569">async 写法会吃掉 f() 抛出的错误，想捕获错误要用 .catch。</text>
+  <text x="72" y="1432" font-size="16" fill="#475569">Promise.try 就是模拟 try 代码块，就像 promise.catch 模拟 catch 代码块。</text>
+  <text class="mono" x="72" y="1460" font-size="16" fill="#0F172A">Promise.try(() =&gt; database.users.get({id: userId})).then(...).catch(...)</text>
+  <text x="72" y="1488" font-size="16" fill="#475569">原文提到 Promise.try 存在已久，Bluebird、Q 和 when 早就提供了这个方法。</text>
+  <text x="72" y="1516" font-size="16" fill="#475569">它让同步函数同步执行、异步函数异步执行，并统一处理异常。</text>
+  <text x="72" y="1544" font-size="16" fill="#475569">与 then 的区别：Promise.resolve().then(f) 把同步 f 推到本轮事件循环末尾。</text>
+  <text x="72" y="1572" font-size="16" fill="#475569">Promise.try(f) 让同步 f 立即执行，异步 f 仍异步执行。</text>
+</svg>
+

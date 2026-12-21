@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1940" width="1120" height="1940" role="img" aria-label="Promise 组合方法图：Promise.all、Promise.race、Promise.allSettled、Promise.any 的结束条件与结果形状，以及 Promise.resolve、Promise.reject 的参数规则，含原文示例与输出。">
+  <title>Promise 组合方法：all / race / allSettled / any 与 resolve / reject</title>
+  <desc>对应原文「Promise.all()」「Promise.race()」「Promise.allSettled()」「Promise.any()」「Promise.resolve()」「Promise.reject()」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1940" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Promise 组合方法：all / race / allSettled / any 与 resolve / reject</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文 Promise.all、race、allSettled、any 与 resolve / reject 各节；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="316" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、Promise.all()：全部成功才成功，一个失败就失败</text>
+  <text x="72" y="200" font-size="16" fill="#475569">Promise.all([p1, p2, p3]) 接受一个数组作为参数；参数可以不是数组，但必须具有 Iterator 接口，每个成员都是 Promise 实例。</text>
+  <text x="72" y="228" font-size="16" fill="#475569">（1）只有 p1、p2、p3 的状态都变成 fulfilled，p 才变成 fulfilled，它们的返回值组成一个数组传给 p 的回调。</text>
+  <text x="72" y="256" font-size="16" fill="#475569">（2）只要有一个被 rejected，p 就变成 rejected，第一个被 reject 的实例的返回值会传给 p 的回调。</text>
+  <text class="mono" x="72" y="284" font-size="16" fill="#0F172A">const promises = [2, 3, 5, 7, 11, 13].map(function (id) { return getJSON('/post/' + id + ".json"); });</text>
+  <text class="mono" x="72" y="312" font-size="16" fill="#0F172A">Promise.all(promises).then(function (posts) { ... }).catch(function(reason){ ... });</text>
+  <text x="72" y="340" font-size="16" fill="#475569">注意：如果参数实例自己定义了 catch 方法，它被 rejected 后不会触发 Promise.all() 的 catch。</text>
+  <text class="mono" x="72" y="368" font-size="16" fill="#0F172A">const p2 = new Promise((resolve, reject) =&gt; { throw new Error('报错了'); }).then(r =&gt; r).catch(e =&gt; e);</text>
+  <text class="mono" x="72" y="396" font-size="16" fill="#0F172A">Promise.all([p1, p2]).then(result =&gt; console.log(result)); // ["hello", Error: 报错了]</text>
+  <rect x="48" y="460" width="1024" height="260" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="500" font-size="22" fill="#059669" font-weight="700">二、Promise.race()：最先改变状态的实例决定结果</text>
+  <text x="72" y="536" font-size="16" fill="#475569">只要 p1、p2、p3 之中有一个实例率先改变状态，p 的状态就跟着改变；那个率先改变的实例的返回值传给 p 的回调。</text>
+  <text class="mono" x="72" y="564" font-size="16" fill="#0F172A">const p = Promise.race([fetch('/resource-that-may-take-a-while'),</text>
+  <text class="mono" x="72" y="592" font-size="16" fill="#0F172A">  new Promise(function (resolve, reject) {</text>
+  <text class="mono" x="72" y="620" font-size="16" fill="#0F172A">    setTimeout(() =&gt; reject(new Error('request timeout')), 5000)</text>
+  <text class="mono" x="72" y="648" font-size="16" fill="#0F172A">  })]);</text>
+  <text x="72" y="676" font-size="16" fill="#475569">如果 5 秒之内 fetch 无法返回结果，p 的状态就变为 rejected，从而触发 catch 指定的回调。</text>
+  <rect x="48" y="740" width="1024" height="260" rx="14" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+  <text x="72" y="780" font-size="22" fill="#C2410C" font-weight="700">三、Promise.allSettled()：等全部结束，不短路</text>
+  <text x="72" y="816" font-size="16" fill="#475569">接受一组 Promise 实例，只有等到所有这些参数实例都返回结果（不管 fulfilled 还是 rejected），包装实例才会结束；ES2020 引入。</text>
+  <text x="72" y="844" font-size="16" fill="#475569">返回的新 Promise 一旦结束，状态总是 fulfilled，不会变成 rejected；监听函数收到数组，每个成员对应一个传入的实例。</text>
+  <text class="mono" x="72" y="872" font-size="16" fill="#0F172A">const resolved = Promise.resolve(42); const rejected = Promise.reject(-1);</text>
+  <text class="mono" x="72" y="900" font-size="16" fill="#0F172A">Promise.allSettled([resolved, rejected]).then(function (results) { console.log(results); });</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#0F172A">// [{ status: 'fulfilled', value: 42 }, { status: 'rejected', reason: -1 }]</text>
+  <text x="72" y="956" font-size="16" fill="#475569">成员有 status 属性（只可能是 fulfilled 或 rejected）；fulfilled 时有 value，rejected 时有 reason。</text>
+  <rect x="48" y="1020" width="1024" height="344" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1060" font-size="22" fill="#2563EB" font-weight="700">四、Promise.any()：第一个成功就成功，全失败抛 AggregateError</text>
+  <text x="72" y="1096" font-size="16" fill="#475569">只要参数实例有一个变成 fulfilled，包装实例就变成 fulfilled；所有参数实例都变成 rejected，包装实例才变成 rejected。</text>
+  <text x="72" y="1124" font-size="16" fill="#475569">原文称 Promise.any() 目前是一个第三阶段的提案。</text>
+  <text x="72" y="1152" font-size="16" fill="#475569">它跟 Promise.race() 很像，只有一点不同：不会因为某个 Promise 变成 rejected 状态而结束。</text>
+  <text class="mono" x="72" y="1180" font-size="16" fill="#0F172A">var resolved = Promise.resolve(42); var rejected = Promise.reject(-1);</text>
+  <text class="mono" x="72" y="1208" font-size="16" fill="#0F172A">var alsoRejected = Promise.reject(Infinity);</text>
+  <text class="mono" x="72" y="1236" font-size="16" fill="#0F172A">Promise.any([resolved, rejected, alsoRejected]).then(function (result) { console.log(result); }); // 42</text>
+  <text class="mono" x="72" y="1264" font-size="16" fill="#0F172A">Promise.any([rejected, alsoRejected])</text>
+  <text class="mono" x="72" y="1292" font-size="16" fill="#0F172A">  .catch(function (results) { console.log(results); }); // [-1, Infinity]</text>
+  <text x="72" y="1320" font-size="16" fill="#475569">抛出的错误是 AggregateError 实例，相当于一个数组，每个成员对应一个被 rejected 的操作所抛出的错误。</text>
+  <rect x="48" y="1384" width="1024" height="316" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1424" font-size="22" fill="#059669" font-weight="700">五、Promise.resolve()：参数的四种情况</text>
+  <text x="72" y="1460" font-size="16" fill="#475569">有时需要将现有对象转为 Promise 对象；Promise.resolve('foo') 等价于 new Promise(resolve =&gt; resolve('foo'))。</text>
+  <text class="mono" x="72" y="1488" font-size="16" fill="#0F172A">Promise.resolve('foo') // 等价于 new Promise(resolve =&gt; resolve('foo'))</text>
+  <text x="72" y="1516" font-size="16" fill="#475569">（1）参数是 Promise 实例：不做任何修改，原封不动地返回这个实例。</text>
+  <text x="72" y="1544" font-size="16" fill="#475569">（2）参数是 thenable 对象（具有 then 方法的对象）：转为 Promise 后立即执行 then 方法，p1.then 输出 42。</text>
+  <text x="72" y="1572" font-size="16" fill="#475569">（3）参数不是具有 then 方法的对象，或根本不是对象：返回一个新的 Promise 对象，状态为 resolved。</text>
+  <text x="72" y="1600" font-size="16" fill="#475569">（4）不带有任何参数：直接返回一个 resolved 状态的 Promise 对象。</text>
+  <text class="mono" x="72" y="1628" font-size="16" fill="#0F172A">const p = Promise.resolve('Hello'); p.then(function (s){ console.log(s) }); // Hello</text>
+  <text class="mono" x="72" y="1656" font-size="16" fill="#0F172A">Promise.resolve(thenable).then(function(value) { console.log(value); }); // 42</text>
+  <rect x="48" y="1720" width="1024" height="204" rx="14" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+  <text x="72" y="1760" font-size="22" fill="#C2410C" font-weight="700">六、Promise.reject()：状态为 rejected，参数原封不动</text>
+  <text x="72" y="1796" font-size="16" fill="#475569">Promise.reject(reason) 返回一个新的 Promise 实例，状态为 rejected；参数会原封不动作为 reject 的理由，变成后续方法的参数。</text>
+  <text class="mono" x="72" y="1824" font-size="16" fill="#0F172A">const p = Promise.reject('出错了'); // 等同于 new Promise((resolve, reject) =&gt; reject('出错了'))</text>
+  <text class="mono" x="72" y="1852" font-size="16" fill="#0F172A">Promise.reject(thenable).catch(e =&gt; { console.log(e === thenable) }); // true</text>
+  <text x="72" y="1880" font-size="16" fill="#475569">与 Promise.resolve 不一致：resolve 会展开 thenable 并执行其 then，reject 则把 thenable 原样交给 catch。</text>
+</svg>
+
