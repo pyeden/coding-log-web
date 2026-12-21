@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="图 3 升级时间核算与 A/B 双分区回滚。镜像大小 400 MB，链路 100BASE-T1，有效吞吐按 60 Mbit/s 估算，理论时间约 400 乘 8 除以 60 约等于 53 秒；实际时间等于下载加校验加写入加切换加验证，实际往往是理论的数倍。A/B 双分区让新镜像写入非活动分区，校验通过后切换启动标志；若启动失败，引导程序回退到旧分区。差分升级能减少下载量，但增加了构建与校验复杂度，必须权衡。">
+  <title>图 3 升级时间核算与 A/B 双分区回滚</title>
+  <desc>依据原文「关键设计与示例：升级时间核算」与「核心概念」绘制：左侧给出镜像大小 400 MB、100BASE-T1 有效吞吐 60 Mbit/s、理论时间约 53 s，以及实际时间 = 下载 + 校验 + 写入 + 切换 + 验证；右侧给出 A/B 双分区流程：新镜像写入非活动分区、校验通过后切换启动标志、启动失败由引导程序回退旧分区；底部说明差分升级与全量升级需要权衡。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrBlue2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="780" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 升级时间核算与 A/B 双分区回滚</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">OTA 的关键不是下载，而是失败恢复</text>
+
+  <rect x="48" y="120" width="500" height="500" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="72" y="158" font-size="22" font-weight="700" fill="#2563EB">升级时间核算</text>
+
+  <rect x="72" y="180" width="452" height="120" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="92" y="214" font-size="18" font-weight="700" fill="#2563EB">镜像大小：400 MB</text>
+  <text x="92" y="246" font-size="16" font-weight="400" fill="#475569">链路：100BASE-T1</text>
+  <text x="92" y="276" font-size="16" font-weight="400" fill="#475569">有效吞吐按 60 Mbit/s 估算</text>
+
+  <rect x="72" y="318" width="452" height="84" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="92" y="354" font-size="20" font-weight="700" fill="#C2410C">理论时间 ≈ 400 × 8 / 60 ≈ 53 s</text>
+  <text x="92" y="384" font-size="16" font-weight="400" fill="#C2410C">400 MB · 100BASE-T1 · 60 Mbit/s</text>
+
+  <rect x="72" y="420" width="452" height="180" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="92" y="454" font-size="18" font-weight="700" fill="#2563EB">实际时间 = 下载 + 校验 + 写入 + 切换 + 验证</text>
+  <text x="92" y="486" font-size="16" font-weight="400" fill="#475569">实际往往是理论的数倍：写 Flash 的速度、</text>
+  <text x="92" y="512" font-size="16" font-weight="400" fill="#475569">校验算法、逐个 ECU 串行升级的策略都会拖长时间</text>
+  <text x="92" y="538" font-size="16" font-weight="400" fill="#475569">架构上要决定并行度与用户可见的停机窗口</text>
+  <text x="92" y="564" font-size="16" font-weight="400" fill="#475569">是允许车辆在升级期间不可用，还是要求</text>
+  <text x="92" y="588" font-size="16" font-weight="400" fill="#475569">「后台下载、驻车安装」</text>
+
+  <rect x="572" y="120" width="500" height="500" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="596" y="158" font-size="22" font-weight="700" fill="#059669">A/B 双分区回滚</text>
+
+  <rect x="596" y="180" width="452" height="76" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="10"/>
+  <text x="616" y="212" font-size="18" font-weight="700" fill="#2563EB">新镜像</text>
+  <text x="616" y="240" font-size="16" font-weight="400" fill="#475569">写入非活动分区</text>
+  <line x1="822" y1="256" x2="822" y2="280" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue2)"/>
+
+  <rect x="596" y="284" width="452" height="76" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="616" y="316" font-size="18" font-weight="700" fill="#059669">校验</text>
+  <text x="616" y="344" font-size="16" font-weight="400" fill="#475569">校验通过后切换启动标志</text>
+  <line x1="822" y1="360" x2="822" y2="384" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen2)"/>
+
+  <rect x="596" y="388" width="452" height="76" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="10"/>
+  <text x="616" y="420" font-size="18" font-weight="700" fill="#059669">启动</text>
+  <text x="616" y="448" font-size="16" font-weight="400" fill="#475569">若启动失败，引导程序回退到旧分区</text>
+
+  <rect x="596" y="480" width="452" height="72" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.2" rx="10"/>
+  <text x="616" y="510" font-size="18" font-weight="700" fill="#C2410C">失败回退：引导程序回退到旧分区</text>
+  <text x="616" y="538" font-size="16" font-weight="400" fill="#C2410C">「校验失败即回退」作为硬约束写进引导程序</text>
+
+  <text x="596" y="576" font-size="16" font-weight="400" fill="#475569">差分升级能减少下载量，</text>
+  <text x="596" y="602" font-size="16" font-weight="400" fill="#475569">但增加了构建与校验复杂度，必须权衡</text>
+
+  <rect x="48" y="644" width="1024" height="96" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" rx="12"/>
+  <text x="72" y="682" font-size="18" font-weight="700" fill="#2563EB">UDS 给能力，DoIP 给带宽，A/B 给退路；三者缺一，OTA 就只是一次高风险的远程烧录。</text>
+  <text x="72" y="714" font-size="16" font-weight="400" fill="#475569">差分升级与全量升级要算总账：日常小版本用差分，重大版本或跨基线升级用全量。</text>
+</svg>

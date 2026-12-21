@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="图 2 一次典型刷写交互时序（tester 与 ECU）。tester 先发 02 10 02 进入编程会话，ECU 回 06 50 02 00 32 01 F4；tester 发 02 27 01 请求种子，ECU 回 06 67 01 AA BB CC DD；tester 发 06 27 02 key 发送密钥，ECU 回 02 67 02；tester 发 10 34 00 44 请求下载，ECU 回 06 74 20 04 maxBlock；tester 发 36 01 逐块传输，再发 02 37 01 退出传输，发 02 31 01 FF 00 校验例程，最后发 02 11 01 硬复位。首字节是服务号，第二字节常为子功能；负响应以 0x7F 开头，后跟服务号与 NRC，例如 7F 27 35 表示密钥无效。">
+  <title>图 2 一次典型刷写交互时序（tester 与 ECU）</title>
+  <desc>依据原文「关键设计与示例：一次典型刷写交互」逐行绘制：左侧 tester 生命线、右侧 ECU 生命线，共 12 行请求与响应，依次为进入编程会话、请求种子、发送密钥、请求下载、逐块传输、退出传输、校验例程与硬复位；底部说明首字节是服务号、第二字节常为子功能，负响应以 0x7F 开头并跟服务号与 NRC，7F 27 35 表示密钥无效。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrBlue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1120" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 一次典型刷写交互时序（tester 与 ECU）</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">一次典型刷写交互：从进入编程会话到校验例程与硬复位</text>
+
+  <rect x="110" y="118" width="180" height="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="200" y="150" font-size="20" font-weight="700" fill="#2563EB" text-anchor="middle">tester</text>
+  <rect x="710" y="118" width="180" height="48" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="800" y="150" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">ECU</text>
+  <line x1="200" y1="166" x2="200" y2="972" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="800" y1="166" x2="800" y2="972" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <text x="500" y="204" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">02 10 02</text>
+  <text x="500" y="238" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">进入编程会话</text>
+  <line x1="200" y1="216" x2="796" y2="216" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="270" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">06 50 02 00 32 01 F4</text>
+  <text x="500" y="304" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">对 0x10 会话控制的响应</text>
+  <line x1="800" y1="282" x2="204" y2="282" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <text x="500" y="336" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">02 27 01</text>
+  <text x="500" y="370" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">请求种子</text>
+  <line x1="200" y1="348" x2="796" y2="348" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="402" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">06 67 01 AA BB CC DD</text>
+  <text x="500" y="436" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">对 0x27 安全访问的响应</text>
+  <line x1="800" y1="414" x2="204" y2="414" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <text x="500" y="468" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">06 27 02 &lt;key&gt;</text>
+  <text x="500" y="502" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">发送密钥</text>
+  <line x1="200" y1="480" x2="796" y2="480" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="534" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">02 67 02</text>
+  <text x="500" y="568" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">对 0x27 发送密钥的响应</text>
+  <line x1="800" y1="546" x2="204" y2="546" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <text x="500" y="600" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">10 34 00 44 ...</text>
+  <text x="500" y="634" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">请求下载，指定地址与长度</text>
+  <line x1="200" y1="612" x2="796" y2="612" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="666" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">06 74 20 04 &lt;maxBlock&gt;</text>
+  <text x="500" y="700" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">对 0x34 请求下载的响应</text>
+  <line x1="800" y1="678" x2="204" y2="678" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <text x="500" y="732" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">36 01 &lt;data...&gt;</text>
+  <text x="500" y="766" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">逐块传输</text>
+  <line x1="200" y1="744" x2="796" y2="744" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="798" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">02 37 01</text>
+  <text x="500" y="832" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">退出传输</text>
+  <line x1="200" y1="810" x2="796" y2="810" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="864" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">02 31 01 FF 00</text>
+  <text x="500" y="898" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">校验例程</text>
+  <line x1="200" y1="876" x2="796" y2="876" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <text x="500" y="930" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">02 11 01</text>
+  <text x="500" y="964" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">硬复位</text>
+  <line x1="200" y1="942" x2="796" y2="942" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="48" y="992" width="1024" height="100" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="72" y="1024" font-size="16" font-weight="400" fill="#475569">首字节是服务号，第二字节常为子功能。</text>
+  <text x="72" y="1052" font-size="16" font-weight="400" fill="#475569">负响应以 0x7F 开头，后跟服务号与 NRC（Negative Response Code）</text>
+  <text x="72" y="1080" font-size="16" font-weight="400" fill="#C2410C">例如 7F 27 35 表示密钥无效；读 NRC 比猜现象快得多。</text>
+</svg>
