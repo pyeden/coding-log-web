@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 1 HARA 的 4 项输入与 6 个步骤。输入是 item 定义和边界，功能清单、操作模式、运行环境，系统架构、信号流、执行器能力，已知失效模式、历史问题、现场数据；步骤是识别功能与失效、识别 hazardous event、评估 S/E/C、确定 ASIL、定义 safety goal、确认与评审。HARA 不是软件团队单独做的，系统、硬件、软件、测试、法规、售后都要参与，否则容易漏工况。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 HARA 的 4 项输入与 6 个步骤</title>
+<desc>原文「HARA 的输入」列出 4 项：item 定义和边界；功能清单、操作模式、运行环境；系统架构、信号流、执行器能力；已知失效模式、历史问题、现场数据。原文「步骤」列出 6 步：1 识别功能与失效：这个 item 提供什么功能？失效时会发生什么？2 识别 hazardous event：把失效放到具体工况里，形成“场景 + 失效”的事件。3 评估 S/E/C：严重度、暴露概率、可控性。4 确定 ASIL：按标准组合表得出 A/B/C/D 或 QM。5 定义 safety goal：针对每个高风险事件写顶层安全目标。6 确认与评审：检查边界、工况、假设和评级是否一致。HARA 不是软件团队单独做的。系统、硬件、软件、测试、法规、售后都要参与，否则容易漏工况。</desc>
+<rect width="1120" height="900" fill="#FFFFFF"/>
+<defs>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 HARA 的 4 项输入与 6 个步骤</text>
+<text x="40" y="84" font-size="16" fill="#475569">HARA 不是软件团队单独做的：系统、硬件、软件、测试、法规、售后都要参与，否则容易漏工况。</text>
+<text x="40" y="134" font-size="22" fill="#2563EB" font-weight="700">HARA 的输入 4 项</text>
+<rect x="40" y="152" width="245" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="184" font-size="16" fill="#2563EB" font-weight="700">输入 1</text>
+<text x="56" y="220" font-size="16" fill="#475569">item 定义和边界。</text>
+<rect x="295" y="152" width="245" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="311" y="184" font-size="16" fill="#2563EB" font-weight="700">输入 2</text>
+<text x="311" y="220" font-size="16" fill="#475569">功能清单、操作模式、</text>
+<text x="311" y="246" font-size="16" fill="#475569">运行环境。</text>
+<rect x="550" y="152" width="245" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="566" y="184" font-size="16" fill="#2563EB" font-weight="700">输入 3</text>
+<text x="566" y="220" font-size="16" fill="#475569">系统架构、信号流、</text>
+<text x="566" y="246" font-size="16" fill="#475569">执行器能力。</text>
+<rect x="805" y="152" width="245" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="821" y="184" font-size="16" fill="#2563EB" font-weight="700">输入 4</text>
+<text x="821" y="220" font-size="16" fill="#475569">已知失效模式、</text>
+<text x="821" y="246" font-size="16" fill="#475569">历史问题、现场数据。</text>
+<text x="40" y="352" font-size="22" fill="#2563EB" font-weight="700">6 个步骤</text>
+<rect x="40" y="370" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="404" r="18" fill="#2563EB"/>
+<text x="78" y="410" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="112" y="410" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">识别功能与失效</tspan>：这个 item 提供什么功能？失效时会发生什么？</text>
+<rect x="40" y="450" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="484" r="18" fill="#2563EB"/>
+<text x="78" y="490" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="112" y="490" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">识别 hazardous event</tspan>：把失效放到具体工况里，形成“场景 + 失效”的事件。</text>
+<rect x="40" y="530" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="564" r="18" fill="#2563EB"/>
+<text x="78" y="570" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="112" y="570" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">评估 S/E/C</tspan>：严重度、暴露概率、可控性。</text>
+<rect x="40" y="610" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="644" r="18" fill="#2563EB"/>
+<text x="78" y="650" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="112" y="650" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">确定 ASIL</tspan>：按标准组合表得出 A/B/C/D 或 QM。</text>
+<rect x="40" y="690" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="724" r="18" fill="#2563EB"/>
+<text x="78" y="730" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="112" y="730" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">定义 safety goal</tspan>：针对每个高风险事件写顶层安全目标。</text>
+<rect x="40" y="770" width="1040" height="68" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<circle cx="78" cy="804" r="18" fill="#2563EB"/>
+<text x="78" y="810" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="112" y="810" font-size="17" fill="#475569"><tspan fill="#2563EB" font-weight="700">确认与评审</tspan>：检查边界、工况、假设和评级是否一致。</text>
+</svg>

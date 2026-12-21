@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="图 2 S/E/C 分级。Severity（S）：S0 无伤害、S1 轻伤、S2 重伤、S3 可能致命；评估的是伤害后果，不是故障概率。Exposure（E）：E0 几乎不可能、E1 很低、E2 低、E3 中等、E4 高；是“工况暴露”，不是“故障发生概率”。Controllability（C）：C0 完全可控、C1 容易控制、C2 一般、C3 很难或无法控制；驾驶员或其他系统在危险发生前能否控制。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 S/E/C 分级：S 看伤害后果，E 看工况暴露，C 看能否控制</title>
+<desc>原文「S/E/C 怎么理解」：Severity（S）伤害有多严重。S0 无伤害，S1 轻伤，S2 重伤，S3 可能致命。评估的是伤害后果，不是故障概率。Exposure（E）这个工况发生的概率。E0 几乎不可能，E1 很低，E2 低，E3 中等，E4 高。注意是“工况暴露”，不是“故障发生概率”。Controllability（C）驾驶员或其他系统在危险发生前能否控制。C0 完全可控，C1 容易控制，C2 一般，C3 很难或无法控制。</desc>
+<rect width="1120" height="720" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 S/E/C 分级：S 看伤害后果，E 看工况暴露，C 看能否控制</text>
+<text x="40" y="84" font-size="16" fill="#475569">S 评估的是伤害后果，不是故障概率；E 是“工况暴露”，不是“故障发生概率”。</text>
+<rect x="40" y="112" width="320" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="200" y="142" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">Severity（S）</text>
+<text x="200" y="168" font-size="16" fill="#475569" text-anchor="middle">伤害有多严重</text>
+<rect x="40" y="196" width="320" height="64" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<rect x="56" y="208" width="64" height="40" rx="9" fill="#059669"/>
+<text x="88" y="236" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">S0</text>
+<text x="136" y="236" font-size="18" fill="#475569">无伤害</text>
+<rect x="40" y="270" width="320" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="56" y="282" width="64" height="40" rx="9" fill="#2563EB"/>
+<text x="88" y="310" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">S1</text>
+<text x="136" y="310" font-size="18" fill="#475569">轻伤</text>
+<rect x="40" y="344" width="320" height="64" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="56" y="356" width="64" height="40" rx="9" fill="#C2410C"/>
+<text x="88" y="384" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">S2</text>
+<text x="136" y="384" font-size="18" fill="#475569">重伤</text>
+<rect x="40" y="418" width="320" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="56" y="430" width="64" height="40" rx="9" fill="#EA580C"/>
+<text x="88" y="458" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">S3</text>
+<text x="136" y="458" font-size="18" fill="#475569">可能致命</text>
+<rect x="380" y="112" width="320" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="540" y="142" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">Exposure（E）</text>
+<text x="540" y="168" font-size="16" fill="#475569" text-anchor="middle">这个工况发生的概率</text>
+<rect x="380" y="196" width="320" height="52" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<rect x="396" y="204" width="64" height="36" rx="9" fill="#059669"/>
+<text x="428" y="229" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">E0</text>
+<text x="476" y="229" font-size="18" fill="#475569">几乎不可能</text>
+<rect x="380" y="256" width="320" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="396" y="264" width="64" height="36" rx="9" fill="#2563EB"/>
+<text x="428" y="289" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">E1</text>
+<text x="476" y="289" font-size="18" fill="#475569">很低</text>
+<rect x="380" y="316" width="320" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="396" y="324" width="64" height="36" rx="9" fill="#2563EB"/>
+<text x="428" y="349" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">E2</text>
+<text x="476" y="349" font-size="18" fill="#475569">低</text>
+<rect x="380" y="376" width="320" height="52" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="396" y="384" width="64" height="36" rx="9" fill="#C2410C"/>
+<text x="428" y="409" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">E3</text>
+<text x="476" y="409" font-size="18" fill="#475569">中等</text>
+<rect x="380" y="436" width="320" height="52" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="396" y="444" width="64" height="36" rx="9" fill="#EA580C"/>
+<text x="428" y="469" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">E4</text>
+<text x="476" y="469" font-size="18" fill="#475569">高</text>
+<rect x="720" y="112" width="320" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="880" y="142" font-size="20" fill="#2563EB" font-weight="700" text-anchor="middle">Controllability（C）</text>
+<text x="880" y="168" font-size="16" fill="#475569" text-anchor="middle">危险发生前能否控制</text>
+<rect x="720" y="196" width="320" height="64" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<rect x="736" y="208" width="64" height="40" rx="9" fill="#059669"/>
+<text x="768" y="236" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">C0</text>
+<text x="816" y="236" font-size="18" fill="#475569">完全可控</text>
+<rect x="720" y="270" width="320" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="736" y="282" width="64" height="40" rx="9" fill="#2563EB"/>
+<text x="768" y="310" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">C1</text>
+<text x="816" y="310" font-size="18" fill="#475569">容易控制</text>
+<rect x="720" y="344" width="320" height="64" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="736" y="356" width="64" height="40" rx="9" fill="#C2410C"/>
+<text x="768" y="384" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">C2</text>
+<text x="816" y="384" font-size="18" fill="#475569">一般</text>
+<rect x="720" y="418" width="320" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="736" y="430" width="64" height="40" rx="9" fill="#EA580C"/>
+<text x="768" y="458" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">C3</text>
+<text x="816" y="458" font-size="18" fill="#475569">很难或无法控制</text>
+<rect x="40" y="532" width="1040" height="148" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="568" font-size="20" fill="#2563EB" font-weight="700">三个维度看的东西不同</text>
+<text x="60" y="600" font-size="17" fill="#475569">S：评估的是伤害后果，不是故障概率。</text>
+<text x="60" y="628" font-size="17" fill="#475569">E：这个工况发生的概率；注意是“<tspan fill="#C2410C" font-weight="700">工况暴露</tspan>”，不是“<tspan fill="#C2410C" font-weight="700">故障发生概率</tspan>”。</text>
+<text x="60" y="656" font-size="17" fill="#475569">C：驾驶员或其他系统在危险发生前能否控制。</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="图 3 三个示意场景与好、坏安全目标对照。低速泊车时雷达误报 S1/E3/C1 得较低 ASIL；高速非预期制动 S3/E4/C3 得 ASIL D；座舱屏幕卡死 S1/E4/C1 可能 QM/ASIL A；这是示意，不是标准完整表，真实项目必须以标准表格和项目安全计划为准。好的安全目标：描述要避免的后果，不绑定实现方案；覆盖所有相关操作模式；可以向下分解成功能安全需求；有明确的接受准则。坏的安全目标：“系统必须可靠。”“软件不能有 bug。”“采用双冗余。”这是方案，不是目标。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 三个示意场景与好/坏安全目标对照</title>
+<desc>原文「ASIL 组合」示意表（不是标准完整表）：低速泊车时雷达误报 S1/E3/C1 较低 ASIL；高速非预期制动 S3/E4/C3 ASIL D；座舱屏幕卡死 S1/E4/C1 可能 QM/ASIL A。真实项目必须以标准表格和项目安全计划为准。原文「安全目标怎么写」：好的安全目标：描述要避免的后果，不绑定实现方案；覆盖所有相关操作模式；可以向下分解成功能安全需求；有明确的接受准则。坏的安全目标：“系统必须可靠。”“软件不能有 bug。”“采用双冗余。”（这是方案，不是目标。）工程上不要背表，而要保证：每个评级有场景和假设支撑；同一事件在不同车速、路面、驾驶员状态下可能评级不同；评级变化要记录理由。</desc>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 三个示意场景与好/坏安全目标对照</text>
+<text x="40" y="84" font-size="16" fill="#475569">ASIL 组合示意（不是标准完整表）；真实项目必须以标准表格和项目安全计划为准。</text>
+<text x="40" y="130" font-size="22" fill="#2563EB" font-weight="700">三个示意场景</text>
+<rect x="40" y="146" width="1040" height="46" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="176" font-size="18" fill="#2563EB" font-weight="700">场景</text>
+<text x="475" y="176" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">S</text>
+<text x="585" y="176" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">E</text>
+<text x="695" y="176" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">C</text>
+<text x="915" y="176" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">结果</text>
+<rect x="40" y="192" width="1040" height="54" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<text x="56" y="226" font-size="18" fill="#475569">低速泊车时雷达误报</text>
+<text x="475" y="226" font-size="18" fill="#475569" text-anchor="middle">S1</text>
+<text x="585" y="226" font-size="18" fill="#475569" text-anchor="middle">E3</text>
+<text x="695" y="226" font-size="18" fill="#475569" text-anchor="middle">C1</text>
+<text x="915" y="226" font-size="18" fill="#475569" text-anchor="middle">较低 ASIL</text>
+<rect x="40" y="246" width="1040" height="54" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="56" y="280" font-size="18" fill="#475569">高速非预期制动</text>
+<text x="475" y="280" font-size="18" fill="#475569" text-anchor="middle">S3</text>
+<text x="585" y="280" font-size="18" fill="#475569" text-anchor="middle">E4</text>
+<text x="695" y="280" font-size="18" fill="#475569" text-anchor="middle">C3</text>
+<text x="915" y="280" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">ASIL D</text>
+<rect x="40" y="300" width="1040" height="54" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<text x="56" y="334" font-size="18" fill="#475569">座舱屏幕卡死</text>
+<text x="475" y="334" font-size="18" fill="#475569" text-anchor="middle">S1</text>
+<text x="585" y="334" font-size="18" fill="#475569" text-anchor="middle">E4</text>
+<text x="695" y="334" font-size="18" fill="#475569" text-anchor="middle">C1</text>
+<text x="915" y="334" font-size="18" fill="#475569" text-anchor="middle">可能 QM/ASIL A</text>
+<text x="40" y="402" font-size="22" fill="#059669" font-weight="700">安全目标怎么写</text>
+<rect x="40" y="420" width="500" height="210" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="454" font-size="20" fill="#059669" font-weight="700">好的安全目标</text>
+<text x="60" y="490" font-size="16" fill="#475569">• 描述要避免的后果，不绑定实现方案。</text>
+<text x="60" y="524" font-size="16" fill="#475569">• 覆盖所有相关操作模式。</text>
+<text x="60" y="558" font-size="16" fill="#475569">• 可以向下分解成功能安全需求。</text>
+<text x="60" y="592" font-size="16" fill="#475569">• 有明确的接受准则。</text>
+<rect x="580" y="420" width="500" height="210" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="600" y="454" font-size="20" fill="#EA580C" font-weight="700">坏的安全目标</text>
+<text x="600" y="490" font-size="16" fill="#475569">• “系统必须可靠。”</text>
+<text x="600" y="524" font-size="16" fill="#475569">• “软件不能有 bug。”</text>
+<text x="600" y="558" font-size="16" fill="#475569">• “采用双冗余。”（这是方案，不是目标。）</text>
+<rect x="40" y="654" width="1040" height="100" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="686" font-size="20" fill="#2563EB" font-weight="700">工程上不要背表，而要保证：</text>
+<text x="60" y="716" font-size="16" fill="#475569">每个评级有场景和假设支撑；同一事件在不同车速、路面、驾驶员状态下可能评级不同；评级变化要记录理由。</text>
+</svg>
