@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="图 3 常见失败模式与 90 天启动建议：左侧 7 条常见失败模式，分别是把安全当文档工程，需求、设计、测试三张皮；HARA 评低 ASIL，后面证据补不回来；冗余架构没有 DFA，独立性是假设；FMEDA 覆盖率没有测试支撑；软件只测正常路径，故障注入缺失；供应商证据没有纳入整车安全案例；量产后变更绕过安全流程。右侧 90 天启动建议分 6 个时间段：第 1–2 周 item 定义、边界、安全计划、角色；第 3–4 周 HARA 工作坊、S/E/C 评审、安全目标；第 5–6 周 FSC、TSR、架构安全机制分配；第 7–8 周 硬件 FMEDA/DFA 启动，软件 SSR/架构；第 9–10 周 测试计划、追溯矩阵、工具评估；第 11–12 周 首次确认评审，整改，形成基线。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 常见失败模式 7 条与 90 天启动建议 6 段</title>
+<desc>左侧是原文「常见失败模式」7 条：1. 把安全当文档工程，需求、设计、测试三张皮。2. HARA 评低 ASIL，后面证据补不回来。3. 冗余架构没有 DFA，独立性是假设。4. FMEDA 覆盖率没有测试支撑。5. 软件只测正常路径，故障注入缺失。6. 供应商证据没有纳入整车安全案例。7. 量产后变更绕过安全流程。右侧是原文「90 天启动建议」6 个时间段：第 1–2 周 item 定义、边界、安全计划、角色；第 3–4 周 HARA 工作坊、S/E/C 评审、安全目标；第 5–6 周 FSC、TSR、架构安全机制分配；第 7–8 周 硬件 FMEDA/DFA 启动，软件 SSR/架构；第 9–10 周 测试计划、追溯矩阵、工具评估；第 11–12 周 首次确认评审，整改，形成基线。</desc>
+<rect width="1120" height="700" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 3 常见失败模式与 90 天启动建议</text>
+<text x="40" y="84" font-size="16" fill="#475569">左侧 7 条常见失败模式，右侧 6 个时间段的 90 天启动建议；按原文两节。</text>
+<rect x="40" y="110" width="488" height="560" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="152" font-size="22" fill="#EA580C" font-weight="700">常见失败模式（7 条）</text>
+<circle cx="74" cy="194" r="14" fill="#EA580C"/>
+<text x="74" y="199" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">1</text>
+<text x="100" y="200" font-size="17" fill="#475569">把安全当文档工程，需求、设计、测试三张皮。</text>
+<circle cx="74" cy="262" r="14" fill="#EA580C"/>
+<text x="74" y="267" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">2</text>
+<text x="100" y="268" font-size="17" fill="#475569">HARA 评低 ASIL，后面证据补不回来。</text>
+<circle cx="74" cy="330" r="14" fill="#EA580C"/>
+<text x="74" y="335" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">3</text>
+<text x="100" y="336" font-size="17" fill="#475569">冗余架构没有 DFA，独立性是假设。</text>
+<circle cx="74" cy="398" r="14" fill="#EA580C"/>
+<text x="74" y="403" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">4</text>
+<text x="100" y="404" font-size="17" fill="#475569">FMEDA 覆盖率没有测试支撑。</text>
+<circle cx="74" cy="466" r="14" fill="#EA580C"/>
+<text x="74" y="471" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">5</text>
+<text x="100" y="472" font-size="17" fill="#475569">软件只测正常路径，故障注入缺失。</text>
+<circle cx="74" cy="534" r="14" fill="#EA580C"/>
+<text x="74" y="539" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">6</text>
+<text x="100" y="540" font-size="17" fill="#475569">供应商证据没有纳入整车安全案例。</text>
+<circle cx="74" cy="602" r="14" fill="#EA580C"/>
+<text x="74" y="607" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">7</text>
+<text x="100" y="608" font-size="17" fill="#475569">量产后变更绕过安全流程。</text>
+<rect x="560" y="110" width="520" height="560" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="584" y="152" font-size="22" fill="#2563EB" font-weight="700">90 天启动建议（6 段）</text>
+<rect x="584" y="178" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="198" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 1–2 周</text>
+<text x="710" y="200" font-size="16" fill="#475569">item 定义、边界、安全计划、角色。</text>
+<rect x="584" y="256" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="276" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 3–4 周</text>
+<text x="710" y="278" font-size="16" fill="#475569">HARA 工作坊、S/E/C 评审、安全目标。</text>
+<rect x="584" y="334" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="354" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 5–6 周</text>
+<text x="710" y="356" font-size="16" fill="#475569">FSC、TSR、架构安全机制分配。</text>
+<rect x="584" y="412" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="432" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 7–8 周</text>
+<text x="710" y="434" font-size="16" fill="#475569">硬件 FMEDA/DFA 启动，软件 SSR/架构。</text>
+<rect x="584" y="490" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="510" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 9–10 周</text>
+<text x="710" y="512" font-size="16" fill="#475569">测试计划、追溯矩阵、工具评估。</text>
+<rect x="584" y="568" width="112" height="30" rx="15" fill="#2563EB"/>
+<text x="640" y="588" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">第 11–12 周</text>
+<text x="710" y="590" font-size="16" fill="#475569">首次确认评审，整改，形成基线。</text>
+</svg>

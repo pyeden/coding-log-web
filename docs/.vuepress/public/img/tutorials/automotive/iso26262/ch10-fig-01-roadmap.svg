@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1140" viewBox="0 0 1120 1140" role="img" aria-label="图 1 工程落地 7 阶段路线：阶段 1 启动与边界，定义 item、系统边界、变型、操作模式，确定适用版本、法规和客户要求，任命安全经理、写安全计划，识别供应商和 DIA 需求，交付物是 item 定义、安全计划、DIA 草案；阶段 2 概念阶段，做 HARA 识别 hazardous event 和 ASIL，定义 safety goal、安全状态、FTTI，写功能安全概念 FSC，做初步安全分析 FTA 和 DFA，交付物是 HARA、安全目标、FSC、初步安全分析；阶段 3 系统层，写技术安全需求 TSR、系统架构与安全机制分配、系统集成与验证计划、更新 DFA 和 FTA，交付物是 TSR、系统架构、集成测试计划；阶段 4 硬件层，写硬件安全需求 HSR、原理图、BOM、诊断设计，做 FMEDA、SPFM/LFM/PMHF、故障注入、硬件测试，交付物是 HSR、FMEDA、硬件测试报告、DFA；阶段 5 软件层，写软件安全需求 SSR、软件架构、免于干扰分析，做单元设计、编码规范、单元和集成测试、工具置信度与组件鉴定、目标板测试，交付物是 SSR、软件架构、测试报告、工具鉴定、追溯矩阵；阶段 6 验证、确认与评估，做系统/整车验证、安全案例、确认评审、审核、功能安全评估、问题整改与复核，交付物是安全案例、确认措施记录、评估结论；阶段 7 生产与运行，做 EOL 测试、生产一致性、售后诊断、维修培训、字段监控、故障统计、OTA 变更控制、召回/报废流程，交付物是生产控制计划、字段监控方案、变更记录。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 工程落地 7 阶段路线：关键活动与交付物</title>
+<desc>ISO 26262 工程落地路线共 7 个阶段。阶段 1 启动与边界：定义 item、系统边界、变型、操作模式；确定适用版本、法规和客户要求；任命安全经理，写安全计划；识别供应商和 DIA 需求；交付物是 item 定义、安全计划、DIA 草案。阶段 2 概念阶段：HARA，识别 hazardous event 和 ASIL；定义 safety goal、安全状态、FTTI；写功能安全概念（FSC）；做初步安全分析（FTA/DFA）；交付物是 HARA、安全目标、FSC、初步安全分析。阶段 3 系统层：技术安全需求（TSR）；系统架构与安全机制分配；系统集成与验证计划；更新 DFA、FTA；交付物是 TSR、系统架构、集成测试计划。阶段 4 硬件层：硬件安全需求（HSR）；原理图、BOM、诊断设计；FMEDA、SPFM/LFM/PMHF；故障注入、硬件测试；交付物是 HSR、FMEDA、硬件测试报告、DFA。阶段 5 软件层：软件安全需求（SSR）；软件架构、免于干扰分析；单元设计、编码规范、单元/集成测试；工具置信度与组件鉴定；目标板测试；交付物是 SSR、软件架构、测试报告、工具鉴定、追溯矩阵。阶段 6 验证、确认与评估：系统/整车验证；安全案例；确认评审、审核、功能安全评估；问题整改与复核；交付物是安全案例、确认措施记录、评估结论。阶段 7 生产与运行：EOL 测试、生产一致性；售后诊断、维修培训；字段监控、故障统计、OTA 变更控制；召回/报废流程；交付物是生产控制计划、字段监控方案、变更记录。</desc>
+<rect width="1120" height="1140" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 1 工程落地 7 阶段路线：关键活动与交付物</text>
+<text x="40" y="84" font-size="16" fill="#475569">阶段 1 启动与边界到阶段 7 生产与运行；内容均来自原文「阶段路线」。</text>
+
+<rect x="40" y="110" width="1040" height="134" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="78" cy="156" r="22" fill="#2563EB"/>
+<text x="78" y="163" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">1</text>
+<text x="118" y="150" font-size="20" fill="#2563EB" font-weight="700">启动与边界</text>
+<text x="118" y="178" font-size="16" fill="#475569">定义 item、系统边界、变型、操作模式；确定适用版本、法规和客户要求；</text>
+<text x="118" y="204" font-size="16" fill="#475569">任命安全经理，写安全计划；识别供应商和 DIA 需求。</text>
+<text x="118" y="230" font-size="16" fill="#C2410C">交付物：item 定义、安全计划、DIA 草案。</text>
+
+<rect x="40" y="256" width="1040" height="134" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="78" cy="302" r="22" fill="#059669"/>
+<text x="78" y="309" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">2</text>
+<text x="118" y="296" font-size="20" fill="#059669" font-weight="700">概念阶段</text>
+<text x="118" y="324" font-size="16" fill="#475569">HARA，识别 hazardous event 和 ASIL；定义 safety goal、安全状态、FTTI；</text>
+<text x="118" y="350" font-size="16" fill="#475569">写功能安全概念（FSC）；做初步安全分析（FTA/DFA）。</text>
+<text x="118" y="376" font-size="16" fill="#C2410C">交付物：HARA、安全目标、FSC、初步安全分析。</text>
+
+<rect x="40" y="402" width="1040" height="134" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="78" cy="448" r="22" fill="#EA580C"/>
+<text x="78" y="455" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">3</text>
+<text x="118" y="442" font-size="20" fill="#EA580C" font-weight="700">系统层</text>
+<text x="118" y="470" font-size="16" fill="#475569">技术安全需求（TSR）；系统架构与安全机制分配；</text>
+<text x="118" y="496" font-size="16" fill="#475569">系统集成与验证计划；更新 DFA、FTA。</text>
+<text x="118" y="522" font-size="16" fill="#C2410C">交付物：TSR、系统架构、集成测试计划。</text>
+
+<rect x="40" y="548" width="1040" height="134" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="78" cy="594" r="22" fill="#2563EB"/>
+<text x="78" y="601" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">4</text>
+<text x="118" y="588" font-size="20" fill="#2563EB" font-weight="700">硬件层</text>
+<text x="118" y="616" font-size="16" fill="#475569">硬件安全需求（HSR）；原理图、BOM、诊断设计；</text>
+<text x="118" y="642" font-size="16" fill="#475569">FMEDA、SPFM/LFM/PMHF；故障注入、硬件测试。</text>
+<text x="118" y="668" font-size="16" fill="#C2410C">交付物：HSR、FMEDA、硬件测试报告、DFA。</text>
+
+<rect x="40" y="694" width="1040" height="134" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<circle cx="78" cy="740" r="22" fill="#059669"/>
+<text x="78" y="747" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">5</text>
+<text x="118" y="734" font-size="20" fill="#059669" font-weight="700">软件层</text>
+<text x="118" y="762" font-size="16" fill="#475569">软件安全需求（SSR）；软件架构、免于干扰分析；</text>
+<text x="118" y="788" font-size="16" fill="#475569">单元设计、编码规范、单元/集成测试；工具置信度与组件鉴定；目标板测试。</text>
+<text x="118" y="814" font-size="16" fill="#C2410C">交付物：SSR、软件架构、测试报告、工具鉴定、追溯矩阵。</text>
+
+<rect x="40" y="840" width="1040" height="134" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="78" cy="886" r="22" fill="#EA580C"/>
+<text x="78" y="893" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">6</text>
+<text x="118" y="880" font-size="20" fill="#EA580C" font-weight="700">验证、确认与评估</text>
+<text x="118" y="908" font-size="16" fill="#475569">系统/整车验证；安全案例；确认评审、审核、功能安全评估；</text>
+<text x="118" y="934" font-size="16" fill="#475569">问题整改与复核。</text>
+<text x="118" y="960" font-size="16" fill="#C2410C">交付物：安全案例、确认措施记录、评估结论。</text>
+
+<rect x="40" y="986" width="1040" height="134" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<circle cx="78" cy="1032" r="22" fill="#475569"/>
+<text x="78" y="1039" text-anchor="middle" font-size="20" fill="#FFFFFF" font-weight="700">7</text>
+<text x="118" y="1026" font-size="20" fill="#475569" font-weight="700">生产与运行</text>
+<text x="118" y="1054" font-size="16" fill="#475569">EOL 测试、生产一致性；售后诊断、维修培训；</text>
+<text x="118" y="1080" font-size="16" fill="#475569">字段监控、故障统计、OTA 变更控制；召回/报废流程。</text>
+<text x="118" y="1106" font-size="16" fill="#C2410C">交付物：生产控制计划、字段监控方案、变更记录。</text>
+</svg>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-label="图 2 工程落地检查清单：管理 4 项、概念 5 项、需求与架构 5 项、硬件 5 项、软件 6 项、验证与运行 5 项，共 6 组 30 项；管理组检查安全计划有范围、角色、交付物、时间点，安全经理有独立权限，确认措施独立性与 ASIL 匹配，DIA 写清责任和证据；概念组检查 item 边界和操作模式完整，HARA 覆盖正常/故障/维修/极限工况，S/E/C 有理由和评审记录，安全目标可验证、可分配，FTTI/FHTI 有预算；需求与架构组检查需求有唯一 ID、时间约束、安全状态，需求追溯到安全目标，安全机制分配到系统/硬件/软件，ASIL 分解有独立性证据，免于干扰分析完成；硬件组检查 FMEDA 与 BOM/原理图版本一致，SPFM/LFM/PMHF 达到目标或有偏差说明，潜伏故障有自检/诊断策略，DFA 覆盖共因/级联失效，HSI 文档与软件实现一致；软件组检查 SSR 覆盖故障检测、反应、时间，单元/集成/目标板测试覆盖安全需求，故障注入验证安全机制，工具置信度评估完成，复用组件有鉴定证据，追溯矩阵闭合；验证与运行组检查安全案例有主张、论据、证据，确认评审/审核/评估完成，生产 EOL 测试覆盖安全相关特性，字段监控和售后流程到位，变更/OTA 有安全影响分析。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 工程落地检查清单：6 个分组共 30 项</title>
+<desc>检查清单分 6 个分组共 30 项。管理 4 项：安全计划有范围、角色、交付物、时间点；安全经理有独立权限；确认措施独立性与 ASIL 匹配；DIA 写清责任和证据。概念 5 项：item 边界和操作模式完整；HARA 覆盖正常/故障/维修/极限工况；S/E/C 有理由和评审记录；安全目标可验证、可分配；FTTI/FHTI 有预算。需求与架构 5 项：需求有唯一 ID、时间约束、安全状态；需求追溯到安全目标；安全机制分配到系统/硬件/软件；ASIL 分解有独立性证据；免于干扰分析完成。硬件 5 项：FMEDA 与 BOM/原理图版本一致；SPFM/LFM/PMHF 达到目标或有偏差说明；潜伏故障有自检/诊断策略；DFA 覆盖共因/级联失效；HSI 文档与软件实现一致。软件 6 项：SSR 覆盖故障检测、反应、时间；单元/集成/目标板测试覆盖安全需求；故障注入验证安全机制；工具置信度评估完成；复用组件有鉴定证据；追溯矩阵闭合。验证与运行 5 项：安全案例有主张、论据、证据；确认评审/审核/评估完成；生产 EOL 测试覆盖安全相关特性；字段监控和售后流程到位；变更/OTA 有安全影响分析。</desc>
+<rect width="1120" height="1040" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="24" fill="#2563EB" font-weight="700">图 2 工程落地检查清单：6 个分组共 30 项</text>
+<text x="40" y="84" font-size="16" fill="#475569">管理 4 项、概念 5 项、需求与架构 5 项、硬件 5 项、软件 6 项、验证与运行 5 项；按原文「检查清单」。</text>
+<rect x="40" y="110" width="508" height="292" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">管理</text>
+<rect x="444" y="128" width="80" height="32" rx="16" fill="#2563EB"/>
+<text x="484" y="150" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">4 项</text>
+<line x1="64" y1="170" x2="524" y2="170" stroke="#2563EB" stroke-width="1.5" opacity="0.35"/>
+<rect x="64" y="185" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="94" y="202" font-size="16" fill="#475569">安全计划有范围、角色、交付物、时间点。</text>
+<rect x="64" y="219" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="94" y="236" font-size="16" fill="#475569">安全经理有独立权限。</text>
+<rect x="64" y="253" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="94" y="270" font-size="16" fill="#475569">确认措施独立性与 ASIL 匹配。</text>
+<rect x="64" y="287" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="94" y="304" font-size="16" fill="#475569">DIA 写清责任和证据。</text>
+<rect x="572" y="110" width="508" height="292" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="596" y="152" font-size="22" fill="#059669" font-weight="700">概念</text>
+<rect x="976" y="128" width="80" height="32" rx="16" fill="#059669"/>
+<text x="1016" y="150" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">5 项</text>
+<line x1="596" y1="170" x2="1056" y2="170" stroke="#059669" stroke-width="1.5" opacity="0.35"/>
+<rect x="596" y="185" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="626" y="202" font-size="16" fill="#475569">item 边界和操作模式完整。</text>
+<rect x="596" y="219" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="626" y="236" font-size="16" fill="#475569">HARA 覆盖正常/故障/维修/极限工况。</text>
+<rect x="596" y="253" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="626" y="270" font-size="16" fill="#475569">S/E/C 有理由和评审记录。</text>
+<rect x="596" y="287" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="626" y="304" font-size="16" fill="#475569">安全目标可验证、可分配。</text>
+<rect x="596" y="321" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="626" y="338" font-size="16" fill="#475569">FTTI/FHTI 有预算。</text>
+<rect x="40" y="420" width="508" height="292" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="462" font-size="22" fill="#EA580C" font-weight="700">需求与架构</text>
+<rect x="444" y="438" width="80" height="32" rx="16" fill="#EA580C"/>
+<text x="484" y="460" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">5 项</text>
+<line x1="64" y1="480" x2="524" y2="480" stroke="#EA580C" stroke-width="1.5" opacity="0.35"/>
+<rect x="64" y="495" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="94" y="512" font-size="16" fill="#475569">需求有唯一 ID、时间约束、安全状态。</text>
+<rect x="64" y="529" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="94" y="546" font-size="16" fill="#475569">需求追溯到安全目标。</text>
+<rect x="64" y="563" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="94" y="580" font-size="16" fill="#475569">安全机制分配到系统/硬件/软件。</text>
+<rect x="64" y="597" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="94" y="614" font-size="16" fill="#475569">ASIL 分解有独立性证据。</text>
+<rect x="64" y="631" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="94" y="648" font-size="16" fill="#475569">免于干扰分析完成。</text>
+<rect x="572" y="420" width="508" height="292" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="596" y="462" font-size="22" fill="#2563EB" font-weight="700">硬件</text>
+<rect x="976" y="438" width="80" height="32" rx="16" fill="#2563EB"/>
+<text x="1016" y="460" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">5 项</text>
+<line x1="596" y1="480" x2="1056" y2="480" stroke="#2563EB" stroke-width="1.5" opacity="0.35"/>
+<rect x="596" y="495" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="626" y="512" font-size="16" fill="#475569">FMEDA 与 BOM/原理图版本一致。</text>
+<rect x="596" y="529" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="626" y="546" font-size="16" fill="#475569">SPFM/LFM/PMHF 达到目标或有偏差说明。</text>
+<rect x="596" y="563" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="626" y="580" font-size="16" fill="#475569">潜伏故障有自检/诊断策略。</text>
+<rect x="596" y="597" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="626" y="614" font-size="16" fill="#475569">DFA 覆盖共因/级联失效。</text>
+<rect x="596" y="631" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="626" y="648" font-size="16" fill="#475569">HSI 文档与软件实现一致。</text>
+<rect x="40" y="730" width="508" height="292" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="64" y="772" font-size="22" fill="#059669" font-weight="700">软件</text>
+<rect x="444" y="748" width="80" height="32" rx="16" fill="#059669"/>
+<text x="484" y="770" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">6 项</text>
+<line x1="64" y1="790" x2="524" y2="790" stroke="#059669" stroke-width="1.5" opacity="0.35"/>
+<rect x="64" y="805" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="822" font-size="16" fill="#475569">SSR 覆盖故障检测、反应、时间。</text>
+<rect x="64" y="839" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="856" font-size="16" fill="#475569">单元/集成/目标板测试覆盖安全需求。</text>
+<rect x="64" y="873" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="890" font-size="16" fill="#475569">故障注入验证安全机制。</text>
+<rect x="64" y="907" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="924" font-size="16" fill="#475569">工具置信度评估完成。</text>
+<rect x="64" y="941" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="958" font-size="16" fill="#475569">复用组件有鉴定证据。</text>
+<rect x="64" y="975" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="94" y="992" font-size="16" fill="#475569">追溯矩阵闭合。</text>
+<rect x="572" y="730" width="508" height="292" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="596" y="772" font-size="22" fill="#EA580C" font-weight="700">验证与运行</text>
+<rect x="976" y="748" width="80" height="32" rx="16" fill="#EA580C"/>
+<text x="1016" y="770" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">5 项</text>
+<line x1="596" y1="790" x2="1056" y2="790" stroke="#EA580C" stroke-width="1.5" opacity="0.35"/>
+<rect x="596" y="805" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="626" y="822" font-size="16" fill="#475569">安全案例有主张、论据、证据。</text>
+<rect x="596" y="839" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="626" y="856" font-size="16" fill="#475569">确认评审/审核/评估完成。</text>
+<rect x="596" y="873" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="626" y="890" font-size="16" fill="#475569">生产 EOL 测试覆盖安全相关特性。</text>
+<rect x="596" y="907" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="626" y="924" font-size="16" fill="#475569">字段监控和售后流程到位。</text>
+<rect x="596" y="941" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+<text x="626" y="958" font-size="16" fill="#475569">变更/OTA 有安全影响分析。</text>
+</svg>
