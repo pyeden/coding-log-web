@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1200" width="1120" height="1200" role="img" aria-label="图 1 核心概念关系：左侧为节点，节点是挂在总线上、拥有独立通信地址与诊断地址的 ECU，一个 ECU 可以有多个应用但通常只有一个网络身份；右侧为共享介质的总线，CAN 靠仲裁、LIN 靠调度表、以太网靠交换机转发；中间为网关，承担跨网段转发与协议转换，价值在隔离；下方为报文承载的两种粒度，信号是带缩放与偏移的物理量，PDU 是打包后的字节块，经典 CAN 一帧最多 8 字节、CAN FD 可到 64 字节；最下方为通信矩阵，是架构与软件之间的合同，包含谁在什么周期发哪条报文、包含哪些信号、接收方是谁、超时怎么处理。">
+  <title>图 1 核心概念关系：节点、总线、网关、信号、PDU 与通信矩阵</title>
+  <desc>依据原文「核心概念」绘制的概念关系图，包含节点、总线、网关、信号、PDU 与通信矩阵六个概念，文字均取自原文。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="1200" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 核心概念关系：节点、总线、网关、信号、PDU 与通信矩阵</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">术语不清，后面所有评审都会在歧义上打转——先把六个概念按原文对齐</text>
+
+  <rect x="48" y="124" width="352" height="312" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="68" y="162" font-size="22" font-weight="700" fill="#2563EB">节点（Node）</text>
+  <text x="68" y="200" font-size="16" font-weight="400" fill="#0F172A">挂在总线上、拥有独立通信地址</text>
+  <text x="68" y="228" font-size="16" font-weight="400" fill="#0F172A">与诊断地址的电子控制单元（ECU，</text>
+  <text x="68" y="256" font-size="16" font-weight="400" fill="#0F172A">Electronic Control Unit）。一个</text>
+  <text x="68" y="284" font-size="16" font-weight="400" fill="#0F172A">ECU 可以有多个应用，但通常只有</text>
+  <text x="68" y="312" font-size="16" font-weight="400" fill="#0F172A">一个网络身份。</text>
+  <rect x="68" y="340" width="312" height="76" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="84" y="370" font-size="16" font-weight="400" fill="#1D4ED8">一个 ECU 可以有多个应用</text>
+  <text x="84" y="398" font-size="16" font-weight="400" fill="#1D4ED8">但通常只有一个网络身份</text>
+
+  <rect x="424" y="124" width="648" height="312" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="444" y="162" font-size="22" font-weight="700" fill="#059669">总线（Bus）：共享介质</text>
+  <text x="444" y="196" font-size="16" font-weight="400" fill="#0F172A">共享介质意味着带宽是被所有节点分摊的，</text>
+  <text x="444" y="224" font-size="16" font-weight="400" fill="#0F172A">这一点决定了架构的容量上限。</text>
+  <line x1="464" y1="288" x2="1032" y2="288" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <rect x="500" y="248" width="90" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="545" y="274" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">节点</text>
+  <rect x="700" y="248" width="90" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="745" y="274" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">节点</text>
+  <rect x="900" y="248" width="90" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="945" y="274" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">节点</text>
+  <text x="444" y="330" font-size="16" font-weight="400" fill="#0F172A">CAN：广播式多主结构，靠仲裁决定谁先发</text>
+  <text x="444" y="358" font-size="16" font-weight="400" fill="#0F172A">LIN：单主多从，靠调度表轮流发</text>
+  <text x="444" y="386" font-size="16" font-weight="400" fill="#0F172A">以太网：交换式点对点，靠交换机转发</text>
+
+  <rect x="48" y="460" width="1024" height="204" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="68" y="498" font-size="22" font-weight="700" fill="#EA580C">网关（Gateway）：跨网段转发与协议转换</text>
+  <text x="68" y="532" font-size="16" font-weight="400" fill="#0F172A">它的价值不在「连通」，而在「隔离」：把诊断流量挡在动力网段之外，</text>
+  <text x="68" y="560" font-size="16" font-weight="400" fill="#0F172A">把不同波特率、不同协议的网络拼成一个逻辑整体。</text>
+  <text x="68" y="588" font-size="16" font-weight="400" fill="#0F172A">网关的转发时延与队列深度是整车响应链路上的固定开销。</text>
+  <rect x="68" y="604" width="984" height="44" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="84" y="632" font-size="16" font-weight="400" fill="#C2410C">原文提示：箭头表示跨网段必须经过网关。</text>
+
+  <rect x="48" y="688" width="1024" height="220" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="68" y="726" font-size="22" font-weight="700" fill="#059669">报文承载的两种粒度：信号与 PDU</text>
+  <rect x="68" y="742" width="476" height="92" fill="#FFFFFF" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="84" y="774" font-size="18" font-weight="700" fill="#059669">信号（Signal）</text>
+  <text x="84" y="802" font-size="16" font-weight="400" fill="#0F172A">带缩放与偏移的物理量</text>
+  <text x="84" y="826" font-size="16" font-weight="400" fill="#475569">报文承载的两种粒度之一</text>
+  <rect x="576" y="742" width="476" height="92" fill="#FFFFFF" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="592" y="774" font-size="18" font-weight="700" fill="#059669">PDU（Protocol Data Unit，协议数据单元）</text>
+  <text x="592" y="802" font-size="16" font-weight="400" fill="#0F172A">打包后的字节块</text>
+  <text x="592" y="826" font-size="16" font-weight="400" fill="#475569">报文承载的两种粒度之一</text>
+  <rect x="68" y="846" width="984" height="44" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="84" y="874" font-size="16" font-weight="400" fill="#C2410C">经典 CAN 一帧最多 8 字节；CAN FD（灵活数据速率）可以到 64 字节；打包策略直接影响总线负载。</text>
+
+  <rect x="48" y="932" width="1024" height="224" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <text x="68" y="970" font-size="22" font-weight="700" fill="#2563EB">通信矩阵（Communication Matrix）：架构与软件之间的合同</text>
+  <text x="68" y="1004" font-size="16" font-weight="400" fill="#0F172A">谁在什么周期发哪条报文、包含哪些信号、接收方是谁、超时怎么处理。</text>
+  <text x="68" y="1032" font-size="16" font-weight="400" fill="#0F172A">它是 DBC、ARXML 等文件的源头，也是集成阶段定位「信号对不上」的第一份证据。</text>
+  <rect x="68" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="145" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">谁发</text>
+  <rect x="234" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="311" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">什么周期</text>
+  <rect x="400" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="477" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">哪条报文</text>
+  <rect x="566" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="643" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">哪些信号</text>
+  <rect x="732" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="809" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">接收方是谁</text>
+  <rect x="898" y="1056" width="154" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="975" y="1084" font-size="16" font-weight="400" fill="#1D4ED8" text-anchor="middle">超时怎么处理</text>
+</svg>

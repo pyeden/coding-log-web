@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 2 分层拓扑：诊断口 OBD 经中央网关、以太网骨干连接域控制器/区域控制器，中央网关向下接 CAN 动力网的 VCU 与 BMS，域控制器/区域控制器向下接 CAN 车身网的 BCM 与 Door；中央网关是通信单点，如果它掉电，诊断与跨域功能同时失效；读图先找网关的单点、每条总线的负载以及哪些节点在失效后仍需工作。">
+  <title>图 2 分层拓扑：从诊断口到域控制器/区域控制器</title>
+  <desc>依据原文「关键设计与示例：从需求到拓扑」的 text 拓扑代码块绘制，保留 OBD、中央网关、以太网骨干、域控制器/区域控制器、CAN 动力网 VCU/BMS、CAN 车身网 BCM/Door，并标出通信单点与三条读图要点。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow-topology" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="960" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 分层拓扑：从诊断口到域控制器/区域控制器</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">箭头表示跨网段必须经过网关；读图先找网关的单点、每条总线的负载与失效后仍需工作的节点</text>
+
+  <rect x="450" y="112" width="220" height="48" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="560" y="142" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">诊断口 OBD</text>
+  <line x1="560" y1="160" x2="560" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#arrow-topology)"/>
+
+  <rect x="398" y="192" width="324" height="80" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="6 4" rx="12"/>
+  <rect x="410" y="204" width="300" height="56" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" rx="8"/>
+  <text x="560" y="238" font-size="20" font-weight="700" fill="#C2410C" text-anchor="middle">中央网关</text>
+
+  <rect x="232" y="214" width="132" height="36" fill="#EA580C" rx="18"/>
+  <text x="298" y="238" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">通信单点</text>
+  <line x1="364" y1="232" x2="404" y2="232" stroke="#EA580C" stroke-width="2"/>
+
+  <line x1="710" y1="232" x2="834" y2="232" stroke="#475569" stroke-width="2" marker-end="url(#arrow-topology)"/>
+  <text x="775" y="218" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">以太网骨干</text>
+
+  <rect x="840" y="204" width="232" height="56" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="8"/>
+  <text x="956" y="238" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">域控制器/区域控制器</text>
+
+  <line x1="560" y1="260" x2="560" y2="395" stroke="#475569" stroke-width="2" marker-end="url(#arrow-topology)"/>
+  <line x1="956" y1="260" x2="956" y2="395" stroke="#475569" stroke-width="2" marker-end="url(#arrow-topology)"/>
+
+  <line x1="340" y1="400" x2="780" y2="400" stroke="#059669" stroke-width="6" stroke-linecap="round"/>
+  <text x="560" y="382" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">CAN 动力网</text>
+  <line x1="435" y1="400" x2="435" y2="456" stroke="#475569" stroke-width="2"/>
+  <line x1="665" y1="400" x2="665" y2="456" stroke="#475569" stroke-width="2"/>
+  <rect x="370" y="456" width="130" height="50" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="435" y="487" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">VCU</text>
+  <rect x="600" y="456" width="130" height="50" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="665" y="487" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">BMS</text>
+
+  <line x1="850" y1="400" x2="1062" y2="400" stroke="#059669" stroke-width="6" stroke-linecap="round"/>
+  <text x="956" y="382" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">CAN 车身网</text>
+  <line x1="892" y1="400" x2="892" y2="456" stroke="#475569" stroke-width="2"/>
+  <line x1="1020" y1="400" x2="1020" y2="456" stroke="#475569" stroke-width="2"/>
+  <rect x="842" y="456" width="100" height="50" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="892" y="487" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">BCM</text>
+  <rect x="970" y="456" width="100" height="50" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="8"/>
+  <text x="1020" y="487" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">Door</text>
+
+  <rect x="48" y="548" width="1024" height="88" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="68" y="580" font-size="16" font-weight="400" fill="#C2410C">中央网关是通信单点：如果它掉电，诊断与跨域功能同时失效。</text>
+  <text x="68" y="608" font-size="16" font-weight="400" fill="#C2410C">如果项目要求跛行回家，就必须有备用路径或把关键转发下沉到区域控制器。</text>
+
+  <text x="68" y="684" font-size="22" font-weight="700" fill="#2563EB">读图时先找三样东西</text>
+
+  <rect x="48" y="700" width="1024" height="68" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="68" y="728" font-size="18" font-weight="700" fill="#EA580C">1. 网关的单点</text>
+  <text x="68" y="752" font-size="16" font-weight="400" fill="#0F172A">中央网关是通信单点：如果它掉电，诊断与跨域功能同时失效。</text>
+
+  <rect x="48" y="780" width="1024" height="68" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="68" y="808" font-size="18" font-weight="700" fill="#059669">2. 每条总线的负载</text>
+  <text x="68" y="832" font-size="16" font-weight="400" fill="#0F172A">共享介质意味着带宽是被所有节点分摊的，这一点决定了架构的容量上限。</text>
+
+  <rect x="48" y="860" width="1024" height="68" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="68" y="888" font-size="18" font-weight="700" fill="#2563EB">3. 哪些节点在失效后仍需工作</text>
+  <text x="68" y="912" font-size="16" font-weight="400" fill="#0F172A">要求跛行回家时，必须有备用路径或把关键转发下沉到区域控制器。</text>
+</svg>

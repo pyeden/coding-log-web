@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 3 术语-位置对应：原文术语表 7 行。ECU 的英文全称是 Electronic Control Unit，在架构中是最小可寻址控制单元；EEA 是 Electrical/Electronic Architecture，整车电气与电子的整体结构；PDU 是 Protocol Data Unit，报文中可打包的字节块；DBC 是 CAN 数据库文件（业界通用格式），信号与报文的机读定义；ARXML 是 AUTOSAR XML，软件组件、服务与拓扑的机读定义；UDS 是 Unified Diagnostic Services，统一诊断服务，ISO 14229；DoIP 是 Diagnostics over IP，基于 IP 的诊断，ISO 13400。">
+  <title>图 3 术语-位置对应：原文术语表 7 项</title>
+  <desc>依据原文「关键设计与示例：从需求到拓扑」末尾的术语表绘制，7 行内容与原文逐字一致，并标明术语表按使用频率排列。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 术语-位置对应：原文术语表 7 项</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">术语表按使用频率排列，建议在项目启动会上直接过一遍</text>
+
+  <rect x="48" y="124" width="1024" height="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+  <text x="68" y="155" font-size="18" font-weight="700" fill="#1D4ED8">术语</text>
+  <text x="218" y="155" font-size="18" font-weight="700" fill="#1D4ED8">英文全称</text>
+  <text x="618" y="155" font-size="18" font-weight="700" fill="#1D4ED8">在架构中的位置</text>
+
+  <rect x="48" y="172" width="1024" height="80" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="172" width="5" height="80" fill="#2563EB"/>
+  <text x="68" y="222" font-size="18" font-weight="700" fill="#2563EB">ECU</text>
+  <text x="218" y="222" font-size="16" font-weight="400" fill="#0F172A">Electronic Control Unit</text>
+  <text x="618" y="222" font-size="16" font-weight="400" fill="#0F172A">最小可寻址控制单元</text>
+
+  <rect x="48" y="252" width="1024" height="80" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="252" width="5" height="80" fill="#059669"/>
+  <text x="68" y="302" font-size="18" font-weight="700" fill="#059669">EEA</text>
+  <text x="218" y="302" font-size="16" font-weight="400" fill="#0F172A">Electrical/Electronic Architecture</text>
+  <text x="618" y="302" font-size="16" font-weight="400" fill="#0F172A">整车电气与电子的整体结构</text>
+
+  <rect x="48" y="332" width="1024" height="80" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="332" width="5" height="80" fill="#2563EB"/>
+  <text x="68" y="382" font-size="18" font-weight="700" fill="#2563EB">PDU</text>
+  <text x="218" y="382" font-size="16" font-weight="400" fill="#0F172A">Protocol Data Unit</text>
+  <text x="618" y="382" font-size="16" font-weight="400" fill="#0F172A">报文中可打包的字节块</text>
+
+  <rect x="48" y="412" width="1024" height="80" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="412" width="5" height="80" fill="#059669"/>
+  <text x="68" y="462" font-size="18" font-weight="700" fill="#059669">DBC</text>
+  <text x="218" y="462" font-size="16" font-weight="400" fill="#0F172A">CAN 数据库文件（业界通用格式）</text>
+  <text x="618" y="462" font-size="16" font-weight="400" fill="#0F172A">信号与报文的机读定义</text>
+
+  <rect x="48" y="492" width="1024" height="80" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="492" width="5" height="80" fill="#2563EB"/>
+  <text x="68" y="542" font-size="18" font-weight="700" fill="#2563EB">ARXML</text>
+  <text x="218" y="542" font-size="16" font-weight="400" fill="#0F172A">AUTOSAR XML</text>
+  <text x="618" y="542" font-size="16" font-weight="400" fill="#0F172A">软件组件、服务与拓扑的机读定义</text>
+
+  <rect x="48" y="572" width="1024" height="80" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="572" width="5" height="80" fill="#059669"/>
+  <text x="68" y="622" font-size="18" font-weight="700" fill="#059669">UDS</text>
+  <text x="218" y="622" font-size="16" font-weight="400" fill="#0F172A">Unified Diagnostic Services</text>
+  <text x="618" y="622" font-size="16" font-weight="400" fill="#0F172A">统一诊断服务，ISO 14229</text>
+
+  <rect x="48" y="652" width="1024" height="80" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="48" y="652" width="5" height="80" fill="#2563EB"/>
+  <text x="68" y="702" font-size="18" font-weight="700" fill="#2563EB">DoIP</text>
+  <text x="218" y="702" font-size="16" font-weight="400" fill="#0F172A">Diagnostics over IP</text>
+  <text x="618" y="702" font-size="16" font-weight="400" fill="#0F172A">基于 IP 的诊断，ISO 13400</text>
+
+  <line x1="198" y1="124" x2="198" y2="732" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="598" y1="124" x2="598" y2="732" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="48" y="768" font-size="16" font-weight="400" fill="#475569">英文全称与「在架构中的位置」逐字取自原文术语表。</text>
+</svg>
