@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 3 CP 与 AP 对照与平台选择三问。五个维度：语言与运行时（C，静态配置；C++，POSIX 子集）、通信模型（信号/端口，RTE 生成；面向服务，SOME/IP 等）、实时性（硬实时，可预测；软实时，依赖调度与资源）、更新能力（整体刷写，变更需重生成；支持应用级更新与动态部署）、典型落点（动力、底盘、车身执行器；座舱、智驾、中央计算）。平台选择三问：是否有毫秒级硬实时闭环？是否需要频繁更新与动态部署？算力与内存是否宽裕？前两个答案指向 CP，后两个指向 AP；两者兼有则采用异构组合（AP 做上层，CP 做实时执行）。">
+  <title>图 3 CP 与 AP 对照与平台选择三问</title>
+  <desc>依据原文两平台对照表与核心概念的平台选择判据绘制：上方为 CP 与 AP 在五个维度上的逐行对照；下方为平台选择三问——是否有毫秒级硬实时闭环、是否需要频繁更新与动态部署、算力与内存是否宽裕；结论是前两个答案指向 CP，后两个指向 AP，两者兼有则采用异构组合（AP 做上层，CP 做实时执行）。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 CP 与 AP 对照与平台选择三问</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">平台选择的判据不是「新旧」，而是三个问题；两个平台不是替代关系而是分工关系</text>
+  <rect x="56" y="130" width="1008" height="52" fill="#2563EB" rx="10"/>
+  <text x="76" y="163" font-size="18" font-weight="700" fill="#FFFFFF">维度</text>
+  <text x="266" y="163" font-size="20" font-weight="700" fill="#FFFFFF">CP（经典平台）</text>
+  <text x="675" y="163" font-size="20" font-weight="700" fill="#FFFFFF">AP（自适应平台）</text>
+  <rect x="57" y="182" width="1006" height="58" fill="#F8FAFC"/>
+  <text x="76" y="218" font-size="17" font-weight="700" fill="#2563EB">语言与运行时</text>
+  <text x="266" y="218" font-size="16" font-weight="400" fill="#0F172A">C，静态配置</text>
+  <text x="675" y="218" font-size="16" font-weight="400" fill="#0F172A">C++，POSIX 子集</text>
+  <line x1="56" y1="240" x2="1064" y2="240" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="240" width="1006" height="58" fill="#FFFFFF"/>
+  <text x="76" y="276" font-size="17" font-weight="700" fill="#2563EB">通信模型</text>
+  <text x="266" y="276" font-size="16" font-weight="400" fill="#0F172A">信号/端口，RTE 生成</text>
+  <text x="675" y="276" font-size="16" font-weight="400" fill="#0F172A">面向服务，SOME/IP 等</text>
+  <line x1="56" y1="298" x2="1064" y2="298" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="298" width="1006" height="58" fill="#F8FAFC"/>
+  <text x="76" y="334" font-size="17" font-weight="700" fill="#2563EB">实时性</text>
+  <text x="266" y="334" font-size="16" font-weight="400" fill="#0F172A">硬实时，可预测</text>
+  <text x="675" y="334" font-size="16" font-weight="400" fill="#0F172A">软实时，依赖调度与资源</text>
+  <line x1="56" y1="356" x2="1064" y2="356" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="356" width="1006" height="58" fill="#FFFFFF"/>
+  <text x="76" y="392" font-size="17" font-weight="700" fill="#2563EB">更新能力</text>
+  <text x="266" y="392" font-size="16" font-weight="400" fill="#0F172A">整体刷写，变更需重生成</text>
+  <text x="675" y="392" font-size="16" font-weight="400" fill="#0F172A">支持应用级更新与动态部署</text>
+  <line x1="56" y1="414" x2="1064" y2="414" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="57" y="414" width="1006" height="58" fill="#F8FAFC"/>
+  <text x="76" y="450" font-size="17" font-weight="700" fill="#2563EB">典型落点</text>
+  <text x="266" y="450" font-size="16" font-weight="400" fill="#0F172A">动力、底盘、车身执行器</text>
+  <text x="675" y="450" font-size="16" font-weight="400" fill="#0F172A">座舱、智驾、中央计算</text>
+  <line x1="246" y1="130" x2="246" y2="472" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="655" y1="130" x2="655" y2="472" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="56" y="130" width="1008" height="342" fill="none" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="56" y="514" font-size="22" font-weight="700" fill="#059669">平台选择三问</text>
+  <rect x="56" y="532" width="320" height="108" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="56" y="532" width="320" height="6" fill="#2563EB" rx="3"/>
+  <circle cx="90" cy="572" r="18" fill="#2563EB"/>
+  <text x="90" y="579" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="120" y="576" font-size="18" font-weight="700" fill="#0F172A">是否有毫秒级</text>
+  <text x="120" y="606" font-size="18" font-weight="700" fill="#0F172A">硬实时闭环？</text>
+  <rect x="400" y="532" width="320" height="108" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="400" y="532" width="320" height="6" fill="#EA580C" rx="3"/>
+  <circle cx="434" cy="572" r="18" fill="#EA580C"/>
+  <text x="434" y="579" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="464" y="576" font-size="18" font-weight="700" fill="#0F172A">是否需要频繁</text>
+  <text x="464" y="606" font-size="18" font-weight="700" fill="#0F172A">更新与动态部署？</text>
+  <rect x="744" y="532" width="320" height="108" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="744" y="532" width="320" height="6" fill="#059669" rx="3"/>
+  <circle cx="778" cy="572" r="18" fill="#059669"/>
+  <text x="778" y="579" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="808" y="576" font-size="18" font-weight="700" fill="#0F172A">算力与内存</text>
+  <text x="808" y="606" font-size="18" font-weight="700" fill="#0F172A">是否宽裕？</text>
+  <rect x="56" y="666" width="1008" height="88" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="76" y="700" font-size="17" font-weight="700" fill="#2563EB">前两个答案指向 CP，后两个指向 AP</text>
+  <text x="76" y="730" font-size="17" font-weight="400" fill="#0F172A">两者兼有则采用异构组合（AP 做上层，CP 做实时执行）。</text>
+</svg>

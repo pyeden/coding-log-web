@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="图 1 CP 分层结构与静态配置。经典平台（CP）服务硬实时与深嵌入式；自下而上为 MCAL（微控制器抽象层）、ECU 抽象层、服务层、RTE（运行时环境）、SWC（软件组件）。RTE 把 SWC 之间的通信抽象成端口连接，运行时几乎不解释配置；绝大多数决策在编译期由配置工具生成；改一条信号往往要重跑生成链；确定性极强，变更成本高；CP 的确定性来自静态配置。">
+  <title>图 1 CP 分层结构与静态配置</title>
+  <desc>依据原文核心概念与常见坑绘制：左侧自下而上排列 CP 五层 MCAL、ECU 抽象层、服务层、RTE、SWC；右侧说明静态配置与编译期生成，包括绝大多数决策在编译期由配置工具生成、改一条信号往往要重跑生成链、RTE 把 SWC 之间的通信抽象成端口连接、运行时几乎不解释配置、确定性极强但变更成本高。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="720" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 CP 分层结构与静态配置</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">经典平台（CP）服务硬实时与深嵌入式：MCAL → ECU 抽象层 → 服务层 → RTE → SWC</text>
+  <rect x="56" y="140" width="600" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <rect x="56" y="140" width="8" height="86" fill="#2563EB" rx="4"/>
+  <text x="84" y="178" font-size="20" font-weight="700" fill="#2563EB">SWC · 软件组件</text>
+  <text x="84" y="206" font-size="16" font-weight="400" fill="#475569">CP 最顶层</text>
+  <rect x="56" y="240" width="600" height="86" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <rect x="56" y="240" width="8" height="86" fill="#2563EB" rx="4"/>
+  <text x="84" y="278" font-size="20" font-weight="700" fill="#2563EB">RTE · 运行时环境</text>
+  <text x="84" y="306" font-size="16" font-weight="400" fill="#475569">把 SWC 之间的通信抽象成端口连接</text>
+  <rect x="56" y="340" width="600" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <rect x="56" y="340" width="8" height="86" fill="#2563EB" rx="4"/>
+  <text x="84" y="392" font-size="20" font-weight="700" fill="#2563EB">服务层</text>
+  <rect x="56" y="440" width="600" height="86" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <rect x="56" y="440" width="8" height="86" fill="#2563EB" rx="4"/>
+  <text x="84" y="492" font-size="20" font-weight="700" fill="#2563EB">ECU 抽象层</text>
+  <rect x="56" y="540" width="600" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <rect x="56" y="540" width="8" height="86" fill="#2563EB" rx="4"/>
+  <text x="84" y="578" font-size="20" font-weight="700" fill="#2563EB">MCAL · 微控制器抽象层</text>
+  <text x="84" y="606" font-size="16" font-weight="400" fill="#475569">CP 最底层</text>
+  <rect x="700" y="140" width="364" height="486" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="700" y="140" width="364" height="50" fill="#EA580C" rx="12"/>
+  <rect x="700" y="172" width="364" height="18" fill="#EA580C"/>
+  <text x="720" y="173" font-size="20" font-weight="700" fill="#FFFFFF">静态配置 / 编译期生成</text>
+  <text x="720" y="226" font-size="16" font-weight="400" fill="#0F172A">绝大多数决策在编译期</text>
+  <text x="720" y="254" font-size="16" font-weight="400" fill="#0F172A">由配置工具生成</text>
+  <line x1="720" y1="276" x2="1044" y2="276" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="720" y="310" font-size="16" font-weight="400" fill="#0F172A">改一条信号往往要</text>
+  <text x="720" y="338" font-size="16" font-weight="400" fill="#0F172A">重跑生成链</text>
+  <line x1="720" y1="360" x2="1044" y2="360" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="720" y="394" font-size="16" font-weight="400" fill="#0F172A">RTE 把 SWC 之间的通信</text>
+  <text x="720" y="422" font-size="16" font-weight="400" fill="#0F172A">抽象成端口连接</text>
+  <line x1="720" y1="444" x2="1044" y2="444" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="720" y="478" font-size="16" font-weight="400" fill="#0F172A">运行时几乎不解释配置</text>
+  <text x="720" y="506" font-size="16" font-weight="400" fill="#0F172A">确定性极强，变更成本高</text>
+  <rect x="720" y="530" width="324" height="76" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="736" y="574" font-size="16" font-weight="700" fill="#C2410C">CP 的确定性来自静态配置</text>
+  <text x="48" y="680" font-size="16" font-weight="400" fill="#475569">确定性极强、变更成本高：CP 买的是确定性</text>
+</svg>
