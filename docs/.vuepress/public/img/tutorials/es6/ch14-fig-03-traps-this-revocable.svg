@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1812" width="1120" height="1812" role="img" aria-label="Proxy 其余方法图：getPrototypeOf()、isExtensible()、ownKeys()、preventExtensions()、setPrototypeOf() 的拦截与限制，Proxy.revocable() 返回可取消实例与 revoke，this 问题导致 WeakMap 与 Date 示例失效，以及 Web 服务客户端示例。">
+  <title>Proxy 其余拦截方法、Proxy.revocable() 与 this 问题</title>
+  <desc>对应原文「Proxy 实例的方法」的 getPrototypeOf()、isExtensible()、ownKeys()、preventExtensions()、setPrototypeOf()，以及「Proxy.revocable()」「this 问题」「实例：Web 服务的客户端」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1812" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Proxy 其余拦截方法、Proxy.revocable() 与 this 问题</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文其余五个拦截方法、Proxy.revocable()、this 问题与「实例：Web 服务的客户端」；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="726" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、其余五个拦截方法：原型、可扩展性、自身属性与原型设置</text>
+  <text x="72" y="200" font-size="16" fill="#2563EB" font-weight="700">getPrototypeOf()：拦截获取对象原型</text>
+  <text x="72" y="226" font-size="16" fill="#475569">拦截 Object.prototype.__proto__、Object.prototype.isPrototypeOf()、Object.getPrototypeOf()、</text>
+  <text x="72" y="252" font-size="16" fill="#475569">Reflect.getPrototypeOf()、instanceof</text>
+  <text class="mono" x="72" y="278" font-size="16" fill="#0F172A">var proto = {}; Object.getPrototypeOf(p) === proto // true</text>
+  <text x="72" y="304" font-size="16" fill="#475569">返回值必须是对象或者 null，否则报错；目标对象不可扩展时，必须返回目标对象的原型对象</text>
+  <text x="72" y="330" font-size="16" fill="#2563EB" font-weight="700">isExtensible()：拦截 Object.isExtensible 操作</text>
+  <text class="mono" x="72" y="356" font-size="16" fill="#0F172A">var p = new Proxy({}, { isExtensible: function(target) { console.log("called"); return true; } });</text>
+  <text class="mono" x="72" y="382" font-size="16" fill="#0F172A">Object.isExtensible(p) // "called" / true</text>
+  <text x="72" y="408" font-size="16" fill="#475569">只能返回布尔值；返回值必须与目标对象的 isExtensible 属性保持一致，否则会抛出错误</text>
+  <text class="mono" x="72" y="434" font-size="16" fill="#0F172A">// Uncaught TypeError: 'isExtensible' on proxy: trap result does not reflect</text>
+  <text class="mono" x="72" y="460" font-size="16" fill="#0F172A">// extensibility of proxy target (which is 'true')</text>
+  <text x="72" y="486" font-size="16" fill="#2563EB" font-weight="700">ownKeys()：拦截对象自身属性的读取操作</text>
+  <text x="72" y="512" font-size="16" fill="#475569">拦截 Object.getOwnPropertyNames()、Object.getOwnPropertySymbols()、Object.keys()、for...in 循环</text>
+  <text class="mono" x="72" y="538" font-size="16" fill="#0F172A">let handler = { ownKeys(target) { return ['a']; } }; Object.keys(proxy) // [ 'a' ]</text>
+  <text x="72" y="564" font-size="16" fill="#475569">Object.keys 会自动过滤三类属性：目标对象上不存在的属性、属性名为 Symbol 值、不可遍历（enumerable）的属性</text>
+  <text x="72" y="590" font-size="16" fill="#475569">返回的数组成员只能是字符串或 Symbol 值；不可配置的属性必须被返回；目标对象不可扩展时不能包含多余属性</text>
+  <text class="mono" x="72" y="616" font-size="16" fill="#0F172A">// Uncaught TypeError: 'ownKeys' on proxy: trap result did not include 'a'</text>
+  <text x="72" y="642" font-size="16" fill="#2563EB" font-weight="700">preventExtensions()：拦截 Object.preventExtensions()</text>
+  <text x="72" y="668" font-size="16" fill="#475569">必须返回一个布尔值；只有目标对象不可扩展时（即 Object.isExtensible(proxy) 为 false）才能返回 true</text>
+  <text class="mono" x="72" y="694" font-size="16" fill="#0F172A">// Uncaught TypeError: 'preventExtensions' on proxy: trap returned truish</text>
+  <text class="mono" x="72" y="720" font-size="16" fill="#0F172A">// but the proxy target is extensible</text>
+  <text x="72" y="746" font-size="16" fill="#475569">通常要在 proxy.preventExtensions 方法里面，调用一次 Object.preventExtensions</text>
+  <text x="72" y="772" font-size="16" fill="#2563EB" font-weight="700">setPrototypeOf()：拦截 Object.setPrototypeOf 方法</text>
+  <text x="72" y="798" font-size="16" fill="#475569">只能返回布尔值；如果目标对象不可扩展，setPrototypeOf 方法不得改变目标对象的原型</text>
+  <text class="mono" x="72" y="824" font-size="16" fill="#0F172A">Object.setPrototypeOf(proxy, proto) // Error: Changing the prototype is forbidden</text>
+  <rect x="48" y="878" width="1024" height="206" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="918" font-size="22" fill="#059669" font-weight="700">二、Proxy.revocable()：返回一个可取消的 Proxy 实例</text>
+  <text class="mono" x="72" y="954" font-size="16" fill="#0F172A">let {proxy, revoke} = Proxy.revocable(target, handler);</text>
+  <text class="mono" x="72" y="980" font-size="16" fill="#0F172A">proxy.foo = 123; proxy.foo // 123; revoke(); proxy.foo // TypeError: Revoked</text>
+  <text x="72" y="1006" font-size="16" fill="#475569">返回一个对象，该对象的 proxy 属性是 Proxy 实例，revoke 属性是一个函数，可以取消 Proxy 实例</text>
+  <text x="72" y="1032" font-size="16" fill="#475569">执行 revoke 函数之后，再访问 Proxy 实例，就会抛出一个错误</text>
+  <text x="72" y="1058" font-size="16" fill="#475569">使用场景：目标对象不允许直接访问，必须通过代理访问，一旦访问结束就收回代理权，不允许再次访问</text>
+  <rect x="48" y="1112" width="1024" height="414" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1152" font-size="22" fill="#C2410C" font-weight="700">三、this 问题：目标对象内部的 this 会指向 Proxy 代理</text>
+  <text x="72" y="1188" font-size="16" fill="#475569">Proxy 不是目标对象的透明代理，即不做任何拦截的情况下，也无法保证与目标对象的行为一致</text>
+  <text x="72" y="1214" font-size="16" fill="#475569">主要原因就是在 Proxy 代理的情况下，目标对象内部的 this 关键字会指向 Proxy 代理</text>
+  <text class="mono" x="72" y="1240" font-size="16" fill="#0F172A">const target = { m: function () { console.log(this === proxy); } };</text>
+  <text class="mono" x="72" y="1266" font-size="16" fill="#0F172A">const proxy = new Proxy(target, {});</text>
+  <text class="mono" x="72" y="1292" font-size="16" fill="#0F172A">target.m() // false      proxy.m() // true</text>
+  <text x="72" y="1318" font-size="16" fill="#475569">由于 this 指向的变化导致 Proxy 无法代理目标对象：name 属性实际保存在外部 WeakMap 对象 _name 上面</text>
+  <text class="mono" x="72" y="1344" font-size="16" fill="#0F172A">const jane = new Person('Jane'); jane.name // 'Jane'</text>
+  <text class="mono" x="72" y="1370" font-size="16" fill="#0F172A">const proxy = new Proxy(jane, {}); proxy.name // undefined</text>
+  <text x="72" y="1396" font-size="16" fill="#475569">原生对象的内部属性只有通过正确的 this 才能拿到，所以 Proxy 也无法代理这些原生对象的属性</text>
+  <text class="mono" x="72" y="1422" font-size="16" fill="#0F172A">proxy.getDate(); // TypeError: this is not a Date object.</text>
+  <text x="72" y="1448" font-size="16" fill="#475569">把 this 绑定原始对象，就可以解决这个问题</text>
+  <text class="mono" x="72" y="1474" font-size="16" fill="#0F172A">if (prop === 'getDate') { return target.getDate.bind(target); }</text>
+  <text class="mono" x="72" y="1500" font-size="16" fill="#0F172A">const proxy = new Proxy(target, handler); proxy.getDate() // 1</text>
+  <rect x="48" y="1554" width="1024" height="232" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1594" font-size="22" fill="#2563EB" font-weight="700">四、实例：Web 服务的客户端与数据库的 ORM 层</text>
+  <text class="mono" x="72" y="1630" font-size="16" fill="#0F172A">const service = createWebService('http://example.com/data');</text>
+  <text class="mono" x="72" y="1656" font-size="16" fill="#0F172A">service.employees().then(json =&gt; { const employees = JSON.parse(json); // ··· });</text>
+  <text x="72" y="1682" font-size="16" fill="#475569">Proxy 可以拦截这个对象的任意属性，不用为每一种数据写一个适配方法，只要写一个 Proxy 拦截就可以了</text>
+  <text class="mono" x="72" y="1708" font-size="16" fill="#0F172A">function createWebService(baseUrl) { return new Proxy({}, {</text>
+  <text class="mono" x="72" y="1734" font-size="16" fill="#0F172A">  get(target, propKey, receiver) { return () =&gt; httpGet(baseUrl + '/' + propKey); } }); }</text>
+  <text x="72" y="1760" font-size="16" fill="#475569">同理，Proxy 也可以用来实现数据库的 ORM 层</text>
+</svg>

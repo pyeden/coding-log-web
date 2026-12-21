@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1890" width="1120" height="1890" role="img" aria-label="Proxy 概述图：Proxy 用于修改某些操作的默认行为、在目标对象之前架设一层拦截，new Proxy(target, handler) 生成实例，get() 拦截属性读取、set() 拦截属性赋值，含原文示例与输出。">
+  <title>Proxy：在目标对象之前架设一层拦截</title>
+  <desc>对应原文「概述」与「Proxy 实例的方法」的 get()、set()；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1890" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Proxy：在目标对象之前架设一层拦截</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「概述」「Proxy 实例的方法」的 get() 与 set()；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="492" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、概述：在目标对象之前架设一层“拦截”</text>
+  <text x="72" y="200" font-size="16" fill="#475569">Proxy 用于修改某些操作的默认行为，等同于在语言层面做出修改，所以属于一种“元编程”</text>
+  <text x="72" y="226" font-size="16" fill="#475569">（meta programming），即对编程语言进行编程。Proxy 可以理解成，在目标对象之前架设一层“拦截”</text>
+  <text x="72" y="252" font-size="16" fill="#475569">外界对该对象的访问，都必须先通过这层拦截；Proxy 这个词的原意是代理，可以译为“代理器”</text>
+  <text class="mono" x="72" y="278" font-size="16" fill="#0F172A">var obj = new Proxy({}, {</text>
+  <text class="mono" x="72" y="304" font-size="16" fill="#0F172A">  get: function (target, propKey, receiver) {</text>
+  <text class="mono" x="72" y="330" font-size="16" fill="#0F172A">    console.log(`getting ${propKey}!`);</text>
+  <text class="mono" x="72" y="356" font-size="16" fill="#0F172A">    return Reflect.get(target, propKey, receiver);</text>
+  <text class="mono" x="72" y="382" font-size="16" fill="#0F172A">  },</text>
+  <text class="mono" x="72" y="408" font-size="16" fill="#0F172A">  set: function (target, propKey, value, receiver) {</text>
+  <text class="mono" x="72" y="434" font-size="16" fill="#0F172A">    console.log(`setting ${propKey}!`);</text>
+  <text class="mono" x="72" y="460" font-size="16" fill="#0F172A">    return Reflect.set(target, propKey, value, receiver);</text>
+  <text class="mono" x="72" y="486" font-size="16" fill="#0F172A">  }</text>
+  <text class="mono" x="72" y="512" font-size="16" fill="#0F172A">});</text>
+  <text class="mono" x="72" y="538" font-size="16" fill="#0F172A">obj.count = 1   // setting count!</text>
+  <text class="mono" x="72" y="564" font-size="16" fill="#0F172A">++obj.count   // getting count! / setting count! / 2</text>
+  <text x="72" y="590" font-size="16" fill="#475569">Proxy 实际上重载（overload）了点运算符，即用自己的定义覆盖了语言的原始定义</text>
+  <rect x="48" y="644" width="1024" height="414" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="684" font-size="22" fill="#059669" font-weight="700">二、Proxy 构造函数：目标对象 target 与配置对象 handler</text>
+  <text class="mono" x="72" y="720" font-size="16" fill="#0F172A">var proxy = new Proxy(target, handler);</text>
+  <text x="72" y="746" font-size="16" fill="#475569">new Proxy() 表示生成一个 Proxy 实例；target 参数表示所要拦截的目标对象</text>
+  <text x="72" y="772" font-size="16" fill="#475569">handler 参数也是一个对象，用来定制拦截行为；对于每一个被代理的操作，需要提供一个对应的处理函数</text>
+  <text class="mono" x="72" y="798" font-size="16" fill="#0F172A">var proxy = new Proxy({}, { get: function(target, propKey) { return 35; } });</text>
+  <text class="mono" x="72" y="824" font-size="16" fill="#0F172A">proxy.time // 35      proxy.name // 35      proxy.title // 35</text>
+  <text x="72" y="850" font-size="16" fill="#475569">注意，要使得 Proxy 起作用，必须针对 Proxy 实例进行操作，而不是针对目标对象进行操作</text>
+  <text x="72" y="876" font-size="16" fill="#475569">如果 handler 没有设置任何拦截，那就等同于直接通向原对象</text>
+  <text class="mono" x="72" y="902" font-size="16" fill="#0F172A">var target = {}; var handler = {}; var proxy = new Proxy(target, handler);</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#0F172A">proxy.a = 'b'; target.a // "b"</text>
+  <text x="72" y="954" font-size="16" fill="#475569">Proxy 实例也可以作为其他对象的原型对象：let obj = Object.create(proxy); obj.time // 35</text>
+  <text x="72" y="980" font-size="16" fill="#475569">同一个拦截器函数，可以设置拦截多个操作：fproxy(1, 2) // 1；new fproxy(1, 2) // {value: 2}</text>
+  <text x="72" y="1006" font-size="16" fill="#475569">fproxy.prototype === Object.prototype // true；fproxy.foo === "Hello, foo" // true</text>
+  <text x="72" y="1032" font-size="16" fill="#475569">对于可以设置、但没有设置拦截的操作，则直接落在目标对象上，按照原先的方式产生结果</text>
+  <rect x="48" y="1086" width="1024" height="362" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1126" font-size="22" fill="#C2410C" font-weight="700">三、get()：拦截对象属性的读取</text>
+  <text x="72" y="1162" font-size="16" fill="#475569">接受三个参数，依次为目标对象、属性名和 proxy 实例本身，其中最后一个参数可选</text>
+  <text class="mono" x="72" y="1188" font-size="16" fill="#0F172A">proxy.name // "张三"      proxy.age // 抛出一个错误</text>
+  <text x="72" y="1214" font-size="16" fill="#475569">get 方法可以继承：拦截操作定义在 prototype 对象上面，读取 obj 继承的属性时拦截会生效</text>
+  <text class="mono" x="72" y="1240" font-size="16" fill="#0F172A">let arr = createArray('a', 'b', 'c'); arr[-1] // c</text>
+  <text class="mono" x="72" y="1266" font-size="16" fill="#0F172A">pipe(3).double.pow.reverseInt.get; // 63</text>
+  <text x="72" y="1292" font-size="16" fill="#475569">利用 get 拦截，实现一个生成各种 DOM 节点的通用函数 dom</text>
+  <text x="72" y="1318" font-size="16" fill="#475569">第三个参数 receiver 总是指向原始的读操作所在的那个对象，一般情况下就是 Proxy 实例</text>
+  <text class="mono" x="72" y="1344" font-size="16" fill="#0F172A">proxy.getReceiver === proxy // true</text>
+  <text class="mono" x="72" y="1370" font-size="16" fill="#0F172A">const d = Object.create(proxy); d.a === d // true</text>
+  <text x="72" y="1396" font-size="16" fill="#475569">如果属性不可配置（configurable）且不可写（writable），Proxy 不能修改该属性</text>
+  <text class="mono" x="72" y="1422" font-size="16" fill="#0F172A">proxy.foo // TypeError: Invariant check failed</text>
+  <rect x="48" y="1476" width="1024" height="388" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1516" font-size="22" fill="#059669" font-weight="700">四、set()：拦截属性的赋值操作</text>
+  <text x="72" y="1552" font-size="16" fill="#475569">接受四个参数，依次为目标对象、属性名、属性值和 Proxy 实例本身，其中最后一个参数可选</text>
+  <text class="mono" x="72" y="1578" font-size="16" fill="#0F172A">person.age = 100; person.age // 100</text>
+  <text class="mono" x="72" y="1604" font-size="16" fill="#0F172A">person.age = 'young' // 报错      person.age = 300 // 报错</text>
+  <text x="72" y="1630" font-size="16" fill="#475569">利用 set 方法，还可以数据绑定，即每当对象发生变化时，会自动更新 DOM</text>
+  <text x="72" y="1656" font-size="16" fill="#475569">结合 get 和 set 方法，可以防止下划线开头的内部属性被外部读写</text>
+  <text class="mono" x="72" y="1682" font-size="16" fill="#0F172A">proxy._prop // Error: Invalid attempt to get private "_prop" property</text>
+  <text class="mono" x="72" y="1708" font-size="16" fill="#0F172A">proxy._prop = 'c' // Error: Invalid attempt to set private "_prop" property</text>
+  <text x="72" y="1734" font-size="16" fill="#475569">第四个参数 receiver 指向原始赋值行为所在的对象：proxy.foo === proxy // true</text>
+  <text class="mono" x="72" y="1760" font-size="16" fill="#0F172A">myObj.foo === myObj // true</text>
+  <text x="72" y="1786" font-size="16" fill="#475569">如果目标对象自身的某个属性不可写且不可配置，set 方法将不起作用：proxy.foo // "bar"</text>
+  <text x="72" y="1812" font-size="16" fill="#475569">严格模式下，set 代理如果没有返回 true 就会报错，返回 false 或 undefined 都会报错</text>
+  <text class="mono" x="72" y="1838" font-size="16" fill="#0F172A">TypeError: 'set' on proxy: trap returned falsish for property 'foo'</text>
+</svg>

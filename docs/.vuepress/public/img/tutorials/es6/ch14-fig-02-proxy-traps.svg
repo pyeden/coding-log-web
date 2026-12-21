@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1760" width="1120" height="1760" role="img" aria-label="Proxy 拦截方法图：apply() 拦截函数调用与 call/apply、has() 拦截 in 运算符、construct() 拦截 new 命令、deleteProperty() 拦截 delete、defineProperty() 与 getOwnPropertyDescriptor() 的拦截规则，含原文示例与输出。">
+  <title>Proxy 的六个拦截方法（apply 到 getOwnPropertyDescriptor）</title>
+  <desc>对应原文「Proxy 实例的方法」的 apply()、has()、construct()、deleteProperty()、defineProperty()、getOwnPropertyDescriptor()；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1760" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Proxy 的六个拦截方法（apply 到 getOwnPropertyDescriptor）</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「Proxy 实例的方法」的六个拦截方法；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="388" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、apply()：拦截函数的调用、call 和 apply 操作</text>
+  <text x="72" y="200" font-size="16" fill="#475569">apply 方法可以接受三个参数，分别是目标对象、目标对象的上下文对象（this）和目标对象的参数数组</text>
+  <text class="mono" x="72" y="226" font-size="16" fill="#0F172A">var handler = { apply (target, ctx, args) { return Reflect.apply(...arguments); } };</text>
+  <text class="mono" x="72" y="252" font-size="16" fill="#0F172A">var target = function () { return 'I am the target'; };</text>
+  <text class="mono" x="72" y="278" font-size="16" fill="#0F172A">var handler = { apply: function () { return 'I am the proxy'; } };</text>
+  <text class="mono" x="72" y="304" font-size="16" fill="#0F172A">var p = new Proxy(target, handler); p() // "I am the proxy"</text>
+  <text x="72" y="330" font-size="16" fill="#475569">每当执行 proxy 函数（直接调用或 call 和 apply 调用），就会被 apply 方法拦截</text>
+  <text class="mono" x="72" y="356" font-size="16" fill="#0F172A">var twice = { apply (target, ctx, args) { return Reflect.apply(...arguments) * 2; } };</text>
+  <text class="mono" x="72" y="382" font-size="16" fill="#0F172A">function sum (left, right) { return left + right; };</text>
+  <text class="mono" x="72" y="408" font-size="16" fill="#0F172A">var proxy = new Proxy(sum, twice);</text>
+  <text class="mono" x="72" y="434" font-size="16" fill="#0F172A">proxy(1, 2) // 6    proxy.call(null, 5, 6) // 22    proxy.apply(null, [7, 8]) // 30</text>
+  <text x="72" y="460" font-size="16" fill="#475569">另外，直接调用 Reflect.apply 方法，也会被拦截</text>
+  <text class="mono" x="72" y="486" font-size="16" fill="#0F172A">Reflect.apply(proxy, null, [9, 10]) // 38</text>
+  <rect x="48" y="540" width="1024" height="362" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="580" font-size="22" fill="#059669" font-weight="700">二、has()：拦截 HasProperty 操作，即 in 运算符</text>
+  <text x="72" y="616" font-size="16" fill="#475569">has 方法用来拦截 HasProperty 操作，即判断对象是否具有某个属性时这个会生效；典型操作就是 in 运算符</text>
+  <text x="72" y="642" font-size="16" fill="#475569">可以接受两个参数，分别是目标对象、需查询的属性名</text>
+  <text class="mono" x="72" y="668" font-size="16" fill="#0F172A">var handler = { has (target, key) { if (key[0] === '_') { return false; } return key in target; } };</text>
+  <text class="mono" x="72" y="694" font-size="16" fill="#0F172A">var target = { _prop: 'foo', prop: 'foo' }; var proxy = new Proxy(target, handler);</text>
+  <text class="mono" x="72" y="720" font-size="16" fill="#0F172A">'_prop' in proxy // false</text>
+  <text x="72" y="746" font-size="16" fill="#475569">如果原对象不可配置或者禁止扩展，这时 has 拦截会报错</text>
+  <text class="mono" x="72" y="772" font-size="16" fill="#0F172A">'a' in p // TypeError is thrown</text>
+  <text x="72" y="798" font-size="16" fill="#475569">has 拦截的是 HasProperty 操作，而不是 HasOwnProperty 操作，不判断属性是自身的还是继承的</text>
+  <text x="72" y="824" font-size="16" fill="#475569">虽然 for...in 循环也用到了 in 运算符，但是 has 拦截对 for...in 循环不生效</text>
+  <text class="mono" x="72" y="850" font-size="16" fill="#0F172A">'score' in oproxy1 // 张三 不及格 / false      'score' in oproxy2 // true</text>
+  <text class="mono" x="72" y="876" font-size="16" fill="#0F172A">for (let a in oproxy1) { console.log(oproxy1[a]); } // 张三 / 59</text>
+  <rect x="48" y="930" width="1024" height="388" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="970" font-size="22" fill="#C2410C" font-weight="700">三、construct() 与 deleteProperty()</text>
+  <text x="72" y="1006" font-size="16" fill="#475569">construct 方法用于拦截 new 命令；下面是拦截对象的写法</text>
+  <text class="mono" x="72" y="1032" font-size="16" fill="#0F172A">var handler = { construct (target, args, newTarget) { return new target(...args); } };</text>
+  <text x="72" y="1058" font-size="16" fill="#475569">可接受两个参数：target 目标对象、args 构造函数的参数对象；newTarget 是 new 命令作用的构造函数</text>
+  <text class="mono" x="72" y="1084" font-size="16" fill="#0F172A">var p = new Proxy(function () {}, { construct: function(target, args) {</text>
+  <text class="mono" x="72" y="1110" font-size="16" fill="#0F172A">  console.log('called: ' + args.join(', ')); return { value: args[0] * 10 }; } });</text>
+  <text class="mono" x="72" y="1136" font-size="16" fill="#0F172A">(new p(1)).value // called: 1 / 10</text>
+  <text x="72" y="1162" font-size="16" fill="#475569">construct 方法返回的必须是一个对象，否则会报错</text>
+  <text class="mono" x="72" y="1188" font-size="16" fill="#0F172A">new p() // Uncaught TypeError: 'construct' on proxy: trap returned non-object ('1')</text>
+  <text x="72" y="1214" font-size="16" fill="#475569">deleteProperty 方法用于拦截 delete 操作；如果抛出错误或者返回 false，当前属性就无法被 delete 删除</text>
+  <text class="mono" x="72" y="1240" font-size="16" fill="#0F172A">var target = { _prop: 'foo' }; var proxy = new Proxy(target, handler);</text>
+  <text class="mono" x="72" y="1266" font-size="16" fill="#0F172A">delete proxy._prop // Error: Invalid attempt to delete private "_prop" property</text>
+  <text x="72" y="1292" font-size="16" fill="#475569">目标对象自身的不可配置（configurable）的属性，不能被 deleteProperty 方法删除，否则报错</text>
+  <rect x="48" y="1346" width="1024" height="388" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1386" font-size="22" fill="#2563EB" font-weight="700">四、defineProperty() 与 getOwnPropertyDescriptor()</text>
+  <text x="72" y="1422" font-size="16" fill="#475569">defineProperty 方法拦截了 Object.defineProperty 操作</text>
+  <text class="mono" x="72" y="1448" font-size="16" fill="#0F172A">var handler = { defineProperty (target, key, descriptor) { return false; } };</text>
+  <text class="mono" x="72" y="1474" font-size="16" fill="#0F172A">var target = {}; var proxy = new Proxy(target, handler); proxy.foo = 'bar' // 不会生效</text>
+  <text x="72" y="1500" font-size="16" fill="#475569">如果目标对象不可扩展，则 defineProperty 不能增加目标对象上不存在的属性，否则会报错</text>
+  <text x="72" y="1526" font-size="16" fill="#475569">如果目标对象某个属性不可写或不可配置，则 defineProperty 方法不得改变这两个设置</text>
+  <text x="72" y="1552" font-size="16" fill="#475569">getOwnPropertyDescriptor 拦截 Object.getOwnPropertyDescriptor()，返回属性描述对象或者 undefined</text>
+  <text class="mono" x="72" y="1578" font-size="16" fill="#0F172A">var target = { _foo: 'bar', baz: 'tar' }; var proxy = new Proxy(target, handler);</text>
+  <text class="mono" x="72" y="1604" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(proxy, 'wat') // undefined</text>
+  <text class="mono" x="72" y="1630" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(proxy, '_foo') // undefined</text>
+  <text class="mono" x="72" y="1656" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor(proxy, 'baz')</text>
+  <text class="mono" x="72" y="1682" font-size="16" fill="#0F172A">// { value: 'tar', writable: true, enumerable: true, configurable: true }</text>
+  <text x="72" y="1708" font-size="16" fill="#475569">handler.getOwnPropertyDescriptor 方法对于第一个字符为下划线的属性名会返回 undefined</text>
+</svg>
