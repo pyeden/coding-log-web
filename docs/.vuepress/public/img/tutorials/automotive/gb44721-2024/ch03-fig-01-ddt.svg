@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-label="图 1 DDT 至少包含的 6 项：横向控制转向；纵向控制加速制动；目标与事件检测车辆、行人、障碍物、交通信号；决策与规划车道选择、跟车、变道、避让；车辆照明与信号装置控制；必要时对驾驶环境作出响应。提醒：L3/L4 的系统要在 ODD 内执行全部 DDT，而不是只做纵向或横向辅助。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 DDT 至少包含的 6 项</title>
+<desc>动态驾驶任务至少包括：横向控制，转向；纵向控制，加速、制动；目标与事件检测，车辆、行人、障碍物、交通信号；决策与规划，车道选择、跟车、变道、避让；车辆照明与信号装置控制；必要时对驾驶环境作出响应。L3/L4 的系统要在 ODD 内执行全部 DDT，而不是只做纵向或横向辅助。</desc>
+<rect width="1120" height="600" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 DDT 至少包含的 6 项</text>
+<text x="40" y="88" font-size="16" fill="#475569">动态驾驶任务（DDT）至少包括以下 6 项。</text>
+<rect x="40" y="116" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="74" cy="152" r="18" fill="#2563EB"/>
+<text x="74" y="158" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="100" y="159" font-size="21" fill="#2563EB" font-weight="700">横向控制</text>
+<text x="64" y="214" font-size="17" fill="#475569">转向。</text>
+<rect x="393" y="116" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="427" cy="152" r="18" fill="#2563EB"/>
+<text x="427" y="158" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="453" y="159" font-size="21" fill="#2563EB" font-weight="700">纵向控制</text>
+<text x="417" y="214" font-size="17" fill="#475569">加速、制动。</text>
+<rect x="746" y="116" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="780" cy="152" r="18" fill="#2563EB"/>
+<text x="780" y="158" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="806" y="159" font-size="21" fill="#2563EB" font-weight="700">目标与事件检测</text>
+<text x="770" y="214" font-size="17" fill="#475569">车辆、行人、障碍物、交通信号。</text>
+<rect x="40" y="292" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="74" cy="328" r="18" fill="#2563EB"/>
+<text x="74" y="334" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="100" y="335" font-size="21" fill="#2563EB" font-weight="700">决策与规划</text>
+<text x="64" y="390" font-size="17" fill="#475569">车道选择、跟车、变道、避让。</text>
+<rect x="393" y="292" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="427" cy="328" r="18" fill="#2563EB"/>
+<text x="427" y="334" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+<text x="453" y="335" font-size="21" fill="#2563EB" font-weight="700">车辆照明与信号装置控制</text>
+<rect x="746" y="292" width="333" height="156" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<circle cx="780" cy="328" r="18" fill="#2563EB"/>
+<text x="780" y="334" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+<text x="806" y="335" font-size="21" fill="#2563EB" font-weight="700">必要时对驾驶环境作出响应</text>
+<rect x="40" y="478" width="1040" height="84" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="528" font-size="20" fill="#C2410C" font-weight="700">L3/L4 的系统要在 ODD 内执行全部 DDT，而不是只做纵向或横向辅助。</text>
+</svg>

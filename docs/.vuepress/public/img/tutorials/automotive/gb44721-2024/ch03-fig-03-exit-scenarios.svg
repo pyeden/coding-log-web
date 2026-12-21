@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图 3 退出 ODD 的策略与场景库：接近 ODD 边界时提前发出接管请求、降级到更保守的驾驶策略、在安全位置执行 MRM、记录退出原因，不要等到已经出 ODD 才反应；场景库分正常场景、边界场景、故障场景、人机场景四类。提醒：场景库要能映射到仿真、场地和道路试验。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 退出 ODD 的策略与场景库</title>
+<desc>接近 ODD 边界时，系统应提前规划：提前发出接管请求；降级到更保守的驾驶策略；在安全位置执行 MRM；记录退出原因。不要等到已经出 ODD 才反应，那时可能已经没有安全接管窗口。ODD 要配场景库：正常场景，跟车、变道、匝道、隧道；边界场景，施工、事故、异形车辆、静止障碍物；故障场景，传感器失效、制动降级、通信丢失；人机场景，接管请求、驾驶员分心、驾驶员未接管。场景库要能映射到仿真、场地和道路试验。</desc>
+<rect width="1120" height="800" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 退出 ODD 的策略与场景库</text>
+<text x="40" y="88" font-size="16" fill="#475569">接近 ODD 边界时，系统应提前规划；ODD 要配场景库。</text>
+<text x="40" y="134" font-size="22" fill="#EA580C" font-weight="700">退出 ODD 的策略（4 项）</text>
+<rect x="40" y="150" width="248" height="164" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="72" cy="184" r="17" fill="#EA580C"/>
+<text x="72" y="190" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="64" y="236" font-size="21" fill="#C2410C" font-weight="700">提前发出接管请求</text>
+<rect x="304" y="150" width="248" height="164" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="336" cy="184" r="17" fill="#EA580C"/>
+<text x="336" y="190" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="328" y="236" font-size="21" fill="#C2410C" font-weight="700">降级到更保守的</text>
+<text x="328" y="264" font-size="21" fill="#C2410C" font-weight="700">驾驶策略</text>
+<rect x="568" y="150" width="248" height="164" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="600" cy="184" r="17" fill="#EA580C"/>
+<text x="600" y="190" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="592" y="236" font-size="21" fill="#C2410C" font-weight="700">在安全位置</text>
+<text x="592" y="264" font-size="21" fill="#C2410C" font-weight="700">执行 MRM</text>
+<rect x="832" y="150" width="248" height="164" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<circle cx="864" cy="184" r="17" fill="#EA580C"/>
+<text x="864" y="190" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="856" y="236" font-size="21" fill="#C2410C" font-weight="700">记录退出原因</text>
+<rect x="40" y="330" width="1040" height="58" rx="12" fill="#FFFBEB" stroke="#EA580C" stroke-width="1.5"/>
+<text x="64" y="366" font-size="18" fill="#C2410C" font-weight="700">不要等到“已经出 ODD”才反应，那时可能已经没有安全接管窗口。</text>
+<text x="40" y="428" font-size="22" fill="#2563EB" font-weight="700">场景库四类</text>
+<rect x="40" y="444" width="248" height="216" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="64" y="496" font-size="22" fill="#2563EB" font-weight="700">正常场景</text>
+<line x1="64" y1="514" x2="264" y2="514" stroke="#BFDBFE" stroke-width="2"/>
+<text x="64" y="548" font-size="17" fill="#475569">跟车、变道、</text>
+<text x="64" y="576" font-size="17" fill="#475569">匝道、隧道。</text>
+<rect x="304" y="444" width="248" height="216" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="328" y="496" font-size="22" fill="#2563EB" font-weight="700">边界场景</text>
+<line x1="328" y1="514" x2="528" y2="514" stroke="#BFDBFE" stroke-width="2"/>
+<text x="328" y="548" font-size="17" fill="#475569">施工、事故、</text>
+<text x="328" y="576" font-size="17" fill="#475569">异形车辆、</text>
+<text x="328" y="604" font-size="17" fill="#475569">静止障碍物。</text>
+<rect x="568" y="444" width="248" height="216" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="592" y="496" font-size="22" fill="#2563EB" font-weight="700">故障场景</text>
+<line x1="592" y1="514" x2="792" y2="514" stroke="#BFDBFE" stroke-width="2"/>
+<text x="592" y="548" font-size="17" fill="#475569">传感器失效、</text>
+<text x="592" y="576" font-size="17" fill="#475569">制动降级、</text>
+<text x="592" y="604" font-size="17" fill="#475569">通信丢失。</text>
+<rect x="832" y="444" width="248" height="216" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="856" y="496" font-size="22" fill="#2563EB" font-weight="700">人机场景</text>
+<line x1="856" y1="514" x2="1056" y2="514" stroke="#BFDBFE" stroke-width="2"/>
+<text x="856" y="548" font-size="17" fill="#475569">接管请求、</text>
+<text x="856" y="576" font-size="17" fill="#475569">驾驶员分心、</text>
+<text x="856" y="604" font-size="17" fill="#475569">驾驶员未接管。</text>
+<rect x="40" y="690" width="1040" height="76" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="736" font-size="20" fill="#C2410C" font-weight="700">场景库要能映射到仿真、场地和道路试验。</text>
+</svg>
