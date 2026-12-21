@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1172" width="1120" height="1172" role="img" aria-label="图 2 Math 对象扩展与指数运算符：Math.trunc()、Math.sign()、Math.cbrt()、Math.clz32()、Math.imul()、Math.fround()、Math.hypot()、4 个对数方法与 6 个双曲函数方法；指数运算符 ** 的示例、右结合与 **= 赋值运算符。示例与输出取自原文。">
+  <title>数值的扩展（二）：Math 对象的扩展与指数运算符</title>
+  <desc>按原文「Math 对象的扩展」「指数运算符」绘制：17 个新增静态方法中的数值类方法与示例、4 个对数方法与 6 个双曲函数方法、指数运算符 ** 的右结合、**= 赋值运算符以及与 Math.pow 在 99 ** 99 上的最后一位差异。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1172" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">数值的扩展（二）：Math 对象的扩展与指数运算符</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「Math 对象的扩展」「指数运算符」绘制；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="484" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、Math 新增的数值类方法（7 个）</text>
+  <text class="mono" x="72" y="196" font-size="16" fill="#0F172A">Math.trunc(4.1) // 4   Math.trunc(-4.1) // -4   Math.trunc(-0.1234) // -0</text>
+  <text class="mono" x="72" y="224" font-size="16" fill="#0F172A">Math.trunc('123.456') // 123   Math.trunc(N&#97;N) // N&#97;N   Math.trunc() // N&#97;N</text>
+  <text class="mono" x="72" y="252" font-size="16" fill="#0F172A">Math.sign(-5) // -1   Math.sign(5) // +1   Math.sign(0) // +0   Math.sign(-0) // -0</text>
+  <text class="mono" x="72" y="280" font-size="16" fill="#0F172A">Math.sign('') // 0   Math.sign(null) // 0   Math.sign('9') // +1   Math.sign('foo') // N&#97;N</text>
+  <text class="mono" x="72" y="308" font-size="16" fill="#0F172A">Math.cbrt(-1) // -1   Math.cbrt(0) // 0   Math.cbrt(2) // 1.2599210498948734</text>
+  <text class="mono" x="72" y="336" font-size="16" fill="#0F172A">Math.cbrt('8') // 2   Math.cbrt('hello') // N&#97;N</text>
+  <text class="mono" x="72" y="364" font-size="16" fill="#0F172A">Math.clz32(0) // 32   Math.clz32(1) // 31   Math.clz32(1000) // 22</text>
+  <text class="mono" x="72" y="392" font-size="16" fill="#0F172A">Math.clz32(0b0100...0000) // 1   Math.clz32(0b0010...0000) // 2</text>
+  <text class="mono" x="72" y="420" font-size="16" fill="#0F172A">Math.imul(2, 4) // 8   Math.imul(-1, 8) // -8   Math.imul(-2, -2) // 4</text>
+  <text class="mono" x="72" y="448" font-size="16" fill="#0F172A">Math.imul(0x7fffffff, 0x7fffffff) // 1   （(0x7fffffff * 0x7fffffff)|0 // 0）</text>
+  <text class="mono" x="72" y="476" font-size="16" fill="#0F172A">Math.fround(0) // 0   Math.fround(1) // 1   Math.fround(2 ** 24 - 1) // 16777215</text>
+  <text class="mono" x="72" y="504" font-size="16" fill="#0F172A">Math.fround(0.3) // 0.30000001192092896   Math.fround(0.7) // 0.699999988079071</text>
+  <text class="mono" x="72" y="532" font-size="16" fill="#0F172A">Math.hypot(3, 4) // 5   Math.hypot(3, 4, 5) // 7.0710678118654755</text>
+  <text class="mono" x="72" y="560" font-size="16" fill="#0F172A">Math.hypot(N&#97;N) // N&#97;N   Math.hypot(3, 4, 'foo') // N&#97;N   Math.hypot(-3) // 3</text>
+  <rect x="48" y="632" width="1024" height="232" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="668" font-size="22" fill="#059669" font-weight="700">二、对数方法（4 个）与双曲函数方法（6 个）</text>
+  <text class="mono" x="72" y="704" font-size="16" fill="#0F172A">Math.expm1(-1) // -0.6321205588285577   Math.expm1(0) // 0   Math.expm1(1) // 1.718281828459045</text>
+  <text class="mono" x="72" y="732" font-size="16" fill="#0F172A">Math.log1p(1) // 0.6931471805599453   Math.log1p(0) // 0   Math.log1p(-1) // -Infinity</text>
+  <text class="mono" x="72" y="760" font-size="16" fill="#0F172A">Math.log10(2) // 0.3010299956639812   Math.log10(100000) // 5   Math.log10(-2) // N&#97;N</text>
+  <text class="mono" x="72" y="788" font-size="16" fill="#0F172A">Math.log2(3) // 1.584962500721156   Math.log2(1024) // 10   Math.log2(1 &lt;&lt; 29) // 29</text>
+  <text x="72" y="816" font-size="16" fill="#0F172A">双曲函数方法：sinh(x)、cosh(x)、tanh(x)、asinh(x)、acosh(x)、atanh(x)。</text>
+  <rect x="48" y="888" width="1024" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="924" font-size="22" fill="#C2410C" font-weight="700">三、指数运算符 **（ES2016）</text>
+  <text class="mono" x="72" y="960" font-size="16" fill="#0F172A">2 ** 2 // 4     2 ** 3 // 8</text>
+  <text class="mono" x="72" y="988" font-size="16" fill="#0F172A">2 ** 3 ** 2 // 512    （右结合，相当于 2 ** (3 ** 2)）</text>
+  <text class="mono" x="72" y="1016" font-size="16" fill="#0F172A">let a = 1.5; a **= 2; // 等同于 a = a * a</text>
+  <text class="mono" x="72" y="1044" font-size="16" fill="#0F172A">let b = 4; b **= 3; // 等同于 b = b * b * b</text>
+  <text class="mono" x="72" y="1072" font-size="16" fill="#0F172A">Math.pow(99, 99) // 3.697296376497263e+197</text>
+  <text class="mono" x="72" y="1100" font-size="16" fill="#0F172A">99 ** 99 // 3.697296376497268e+197    （最后一位有效数字有差异）</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1792" width="1120" height="1792" role="img" aria-label="图 1 数值的扩展前半部分：二进制和八进制表示法、Number.isFinite() / Number.isN&#97;N() 与全局方法差异、Number.parseInt() / Number.parseFloat()、Number.isInteger()、Number.EPSILON 与误差检查函数、安全整数与 Number.isSafeInteger()。示例与输出取自原文。">
+  <title>数值的扩展（一）：二进制/八进制、Number 静态方法与安全整数</title>
+  <desc>按原文「二进制和八进制表示法」「Number.isFinite() 是否为有限, Number.isN&#97;N() 是否为N&#97;N」「Number.parseInt(), Number.parseFloat()」「Number.isInteger() 是否为整数」「Number.EPSILON 用于浮点数误差检查」「安全整数和 Number.isSafeInteger()」绘制：0b/0o 前缀与严格模式限制、Number 静态方法与全局方法差异、精度边界与 EPSILON 误差检查、安全整数边界和 isSafeInteger 陷阱。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1792" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" fill="#0F172A" font-weight="700">数值的扩展（一）：二进制/八进制、Number 静态方法与安全整数</text>
+  <text x="48" y="92" font-size="16" fill="#475569">按原文「二进制和八进制表示法」至「安全整数和 Number.isSafeInteger()」绘制；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="288" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="160" font-size="22" fill="#1D4ED8" font-weight="700">一、二进制和八进制表示法</text>
+  <text x="72" y="196" font-size="16" fill="#0F172A">ES6 提供了二进制和八进制数值的新的写法，分别用前缀 0b（或 0B）和 0o（或 0O）表示。</text>
+  <text class="mono" x="72" y="224" font-size="16" fill="#0F172A">0b111110111 === 503 // true    0o767 === 503 // true</text>
+  <text x="72" y="252" font-size="16" fill="#0F172A">从 ES5 开始，严格模式中八进制不再允许使用前缀 0，ES6 进一步明确要使用前缀 0o 表示。</text>
+  <text class="mono" x="72" y="280" font-size="16" fill="#0F172A">// 非严格模式：0o11 === 011 // true</text>
+  <text class="mono" x="72" y="308" font-size="16" fill="#C2410C">// 严格模式：011 // Uncaught SyntaxError: Octal literals are not allowed in strict mode.</text>
+  <text x="72" y="336" font-size="16" fill="#0F172A">将 0b 和 0o 前缀的字符串数值转为十进制，要使用 Number 方法：</text>
+  <text class="mono" x="72" y="364" font-size="16" fill="#0F172A">Number('0b111') // 7    Number('0o10') // 8</text>
+  <rect x="48" y="436" width="1024" height="428" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="472" font-size="22" fill="#059669" font-weight="700">二、Number.isFinite() / Number.isN&#97;N() 与全局方法的差异</text>
+  <text class="mono" x="72" y="508" font-size="16" fill="#0F172A">Number.isFinite(15) // true    Number.isFinite(0.8) // true</text>
+  <text class="mono" x="72" y="536" font-size="16" fill="#0F172A">Number.isFinite(N&#97;N) // false  Number.isFinite(Infinity) // false</text>
+  <text class="mono" x="72" y="564" font-size="16" fill="#0F172A">Number.isFinite(-Infinity) // false  Number.isFinite('foo') // false</text>
+  <text class="mono" x="72" y="592" font-size="16" fill="#0F172A">Number.isFinite('15') // false  Number.isFinite(true) // false</text>
+  <text class="mono" x="72" y="620" font-size="16" fill="#0F172A">Number.isN&#97;N(N&#97;N) // true      Number.isN&#97;N(15) // false</text>
+  <text class="mono" x="72" y="648" font-size="16" fill="#0F172A">Number.isN&#97;N('15') // false   Number.isN&#97;N(true) // false</text>
+  <text class="mono" x="72" y="676" font-size="16" fill="#0F172A">Number.isN&#97;N(9/N&#97;N) // true   Number.isN&#97;N('true' / 0) // true</text>
+  <text class="mono" x="72" y="704" font-size="16" fill="#0F172A">isFinite(25) // true   isFinite(&quot;25&quot;) // true</text>
+  <text class="mono" x="72" y="732" font-size="16" fill="#0F172A">Number.isFinite(25) // true   Number.isFinite(&quot;25&quot;) // false</text>
+  <text class="mono" x="72" y="760" font-size="16" fill="#0F172A">isN&#97;N(N&#97;N) // true   isN&#97;N(&quot;N&#97;N&quot;) // true</text>
+  <text class="mono" x="72" y="788" font-size="16" fill="#0F172A">Number.isN&#97;N(N&#97;N) // true   Number.isN&#97;N(&quot;N&#97;N&quot;) // false</text>
+  <text x="72" y="816" font-size="16" fill="#0F172A">传统全局方法先调用 Number() 将非数值转为数值再判断；两个新方法只对数值有效，非数值一律返回 false。</text>
+  <rect x="48" y="888" width="1024" height="344" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="924" font-size="22" fill="#C2410C" font-weight="700">三、Number.parseInt() / Number.parseFloat() 与 Number.isInteger()</text>
+  <text class="mono" x="72" y="960" font-size="16" fill="#0F172A">parseInt('12.34') // 12            parseFloat('123.45#') // 123.45</text>
+  <text class="mono" x="72" y="988" font-size="16" fill="#0F172A">Number.parseInt('12.34') // 12    Number.parseFloat('123.45#') // 123.45</text>
+  <text class="mono" x="72" y="1016" font-size="16" fill="#0F172A">Number.parseInt === parseInt // true    Number.parseFloat === parseFloat // true</text>
+  <text class="mono" x="72" y="1044" font-size="16" fill="#0F172A">Number.isInteger() 判断一个数值是否为整数；JavaScript 内部 25 和 25.0 被视为同一个值。</text>
+  <text class="mono" x="72" y="1072" font-size="16" fill="#0F172A">Number.isInteger(25) // true   Number.isInteger(25.1) // false</text>
+  <text class="mono" x="72" y="1100" font-size="16" fill="#0F172A">Number.isInteger(25.0) // true   Number.isInteger('15') // false</text>
+  <text class="mono" x="72" y="1128" font-size="16" fill="#0F172A">Number.isInteger(3.0000000000000002) // true</text>
+  <text class="mono" x="72" y="1156" font-size="16" fill="#0F172A">Number.isInteger(5E-324) // false   Number.isInteger(5E-325) // true</text>
+  <text x="72" y="1184" font-size="16" fill="#0F172A">IEEE 754 的 64 位双精度最多 53 个二进制位（1 个隐藏位与 52 个有效位）；5E-325 会被自动转为 0。</text>
+  <rect x="48" y="1256" width="1024" height="512" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1292" font-size="22" fill="#1D4ED8" font-weight="700">四、Number.EPSILON 与安全整数</text>
+  <text class="mono" x="72" y="1328" font-size="16" fill="#0F172A">Number.EPSILON === Math.pow(2, -52) // true</text>
+  <text class="mono" x="72" y="1356" font-size="16" fill="#0F172A">Number.EPSILON // 2.220446049250313e-16</text>
+  <text class="mono" x="72" y="1384" font-size="16" fill="#0F172A">Number.EPSILON.toFixed(20) // &quot;0.00000000000000022204&quot;</text>
+  <text class="mono" x="72" y="1412" font-size="16" fill="#0F172A">0.1 + 0.2 // 0.30000000000000004</text>
+  <text class="mono" x="72" y="1440" font-size="16" fill="#0F172A">0.1 + 0.2 === 0.3 // false</text>
+  <text class="mono" x="72" y="1468" font-size="16" fill="#0F172A">5.551115123125783e-17 &lt; Number.EPSILON * Math.pow(2, 2) // true</text>
+  <text class="mono" x="72" y="1496" font-size="16" fill="#C2410C">withinErrorMargin(0.1 + 0.2, 0.3) // true</text>
+  <text class="mono" x="72" y="1524" font-size="16" fill="#C2410C">withinErrorMargin(1.1 + 1.3, 2.4) // true</text>
+  <text x="72" y="1552" font-size="16" fill="#0F172A">安全整数范围 -2^53 到 2^53（不含两个端点）。</text>
+  <text x="72" y="1580" font-size="16" fill="#0F172A">MAX_SAFE_INTEGER 为 9007199254740991；MIN_SAFE_INTEGER 为 -9007199254740991。</text>
+  <text class="mono" x="72" y="1608" font-size="16" fill="#0F172A">Number.isSafeInteger(3) // true   Number.isSafeInteger(1.2) // false</text>
+  <text class="mono" x="72" y="1636" font-size="16" fill="#0F172A">Number.isSafeInteger(9007199254740990) // true</text>
+  <text class="mono" x="72" y="1664" font-size="16" fill="#0F172A">Number.isSafeInteger(9007199254740992) // false</text>
+  <text class="mono" x="72" y="1692" font-size="16" fill="#0F172A">Number.isSafeInteger(9007199254740993 - 990) // true</text>
+  <text x="72" y="1720" font-size="16" fill="#0F172A">但 9007199254740993 - 990 返回 9007199254740002（正确答案应该是 9007199254740003）。</text>
+</svg>
