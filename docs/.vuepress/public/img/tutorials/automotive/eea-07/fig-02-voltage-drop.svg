@@ -30,12 +30,12 @@
   <text x="76" y="426" font-size="22" font-weight="700" fill="#2563EB">5% 压降阈值</text>
   <text x="76" y="460" font-size="16" font-weight="400" fill="#0F172A">工程上通常要求关键负载末端压降控制在额定电压的 5% 以内，具体阈值按项目规范。</text>
 
-  <rect x="88" y="492" width="880" height="32" fill="#E2E8F0" rx="6"/>
-  <rect x="88" y="492" width="581" height="32" fill="#059669" rx="6"/>
-  <line x1="669" y1="486" x2="669" y2="530" stroke="#EA580C" stroke-width="2"/>
-  <text x="669" y="478" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">本算例 0.39 V ≈ 3.3%</text>
-  <text x="968" y="478" font-size="16" font-weight="700" fill="#475569" text-anchor="end">5% 阈值</text>
-  <text x="76" y="560" font-size="16" font-weight="400" fill="#0F172A">本算例：ΔU ≈ 8 × 0.049 ≈ 0.39 V（12 V 系统约 3.3%）；阈值 5% 以内</text>
+  <rect x="88" y="506" width="880" height="32" fill="#E2E8F0" rx="6"/>
+  <rect x="88" y="506" width="581" height="32" fill="#059669" rx="6"/>
+  <line x1="669" y1="500" x2="669" y2="544" stroke="#EA580C" stroke-width="2"/>
+  <text x="669" y="492" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">本算例 0.39 V ≈ 3.3%</text>
+  <text x="968" y="492" font-size="16" font-weight="700" fill="#475569" text-anchor="end">5% 阈值</text>
+  <text x="76" y="568" font-size="16" font-weight="400" fill="#0F172A">本算例：ΔU ≈ 8 × 0.049 ≈ 0.39 V（12 V 系统约 3.3%）；阈值 5% 以内</text>
 
   <rect x="56" y="608" width="492" height="124" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
   <text x="76" y="644" font-size="20" font-weight="700" fill="#C2410C">高温重算</text>
