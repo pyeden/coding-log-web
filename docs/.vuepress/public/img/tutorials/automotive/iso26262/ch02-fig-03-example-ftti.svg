@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1000" viewBox="0 0 1120 1000" role="img" aria-label="图 3 高速电子助力转向反向扭矩例子与 FTTI、FHTI 关系。场景是高速行驶中电子助力转向突然输出反向扭矩；hazardous event 是高速反向转向扭矩；S3 可能致命、E4 高速行驶常见、C3 驾驶员很难抵抗，得到 ASIL D；safety goal 是避免非预期转向扭矩导致失去控制；safety state 是逐步降低助力、报警、保留机械转向。FTTI 是从故障发生到危险发生之间的时间窗，本例可能只有几百毫秒；FHTI 是系统检测并处理故障所需时间；FHTI 必须小于 FTTI，否则检测到了也来不及。软件的任务不是算得更准，而是在时间窗内检测并进入安全状态。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 高速电子助力转向反向扭矩例子与 FTTI、FHTI 关系</title>
+<desc>原文例子：高速行驶中，电子助力转向突然输出反向扭矩。hazardous event：高速反向转向扭矩。S：可能致命，S3；E：高速行驶常见，E4；C：驾驶员很难抵抗，C3；ASIL：D。safety goal：避免非预期转向扭矩导致失去控制。safety state：逐步降低助力、报警、保留机械转向。FTTI：从故障到车辆失控的时间，可能只有几百毫秒。FTTI（Fault Tolerant Time Interval）是从故障发生到危险发生之间的时间窗；FHTI（Fault Handling Time Interval）是系统检测并处理故障所需时间；设计安全机制时 FHTI 必须小于 FTTI，否则检测到了也来不及。这时软件的任务不是算得更准，而是在时间窗内检测并进入安全状态。</desc>
+<rect width="1120" height="1000" fill="#FFFFFF"/>
+<defs>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+<marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker>
+</defs>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 例子：高速反向转向扭矩 → S3/E4/C3 → ASIL D → safety goal</text>
+<text x="40" y="88" font-size="16" fill="#475569">场景：高速行驶中，电子助力转向突然输出反向扭矩。</text>
+<text x="40" y="114" font-size="16" fill="#475569">HARA 三维度：S 可能致命 S3 · E 高速行驶常见 E4 · C 驾驶员很难抵抗 C3；ASIL 为 D。</text>
+<rect x="40" y="150" width="230" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="182" font-size="20" fill="#2563EB" font-weight="700">hazardous event</text>
+<text x="56" y="208" font-size="17" fill="#2563EB" font-weight="700">高速反向转向扭矩</text>
+<text x="56" y="240" font-size="16" fill="#475569">场景：高速行驶中，</text>
+<text x="56" y="264" font-size="16" fill="#475569">电子助力转向突然输出</text>
+<text x="56" y="288" font-size="16" fill="#475569">反向扭矩</text>
+<line x1="274" y1="235" x2="296" y2="235" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="300" y="150" width="200" height="170" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="316" y="182" font-size="20" fill="#475569" font-weight="700">HARA 三维度</text>
+<text x="316" y="212" font-size="16" fill="#475569">S3 可能致命</text>
+<text x="316" y="238" font-size="16" fill="#475569">E4 高速行驶常见</text>
+<text x="316" y="264" font-size="16" fill="#475569">C3 驾驶员很难抵抗</text>
+<line x1="504" y1="235" x2="526" y2="235" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="530" y="150" width="160" height="170" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="610" y="186" font-size="20" fill="#EA580C" font-weight="700" text-anchor="middle">ASIL</text>
+<text x="610" y="232" font-size="46" fill="#EA580C" font-weight="700" text-anchor="middle">D</text>
+<text x="610" y="264" font-size="16" fill="#475569" text-anchor="middle">D 最高</text>
+<line x1="694" y1="235" x2="716" y2="235" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="720" y="150" width="360" height="170" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="736" y="182" font-size="20" fill="#059669" font-weight="700">safety goal</text>
+<text x="736" y="210" font-size="17" fill="#475569">避免非预期转向扭矩</text>
+<text x="736" y="236" font-size="17" fill="#475569">导致失去控制</text>
+<text x="736" y="268" font-size="16" fill="#475569">描述“要避免什么”，不描述“怎么实现”</text>
+<rect x="40" y="350" width="1040" height="110" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="386" font-size="20" fill="#059669" font-weight="700">safety state：系统检测到故障后进入的安全状态</text>
+<rect x="60" y="404" width="180" height="42" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="150" y="432" font-size="17" fill="#059669" font-weight="700" text-anchor="middle">逐步降低助力</text>
+<rect x="256" y="404" width="110" height="42" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="311" y="432" font-size="17" fill="#059669" font-weight="700" text-anchor="middle">报警</text>
+<rect x="382" y="404" width="180" height="42" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+<text x="472" y="432" font-size="17" fill="#059669" font-weight="700" text-anchor="middle">保留机械转向</text>
+<rect x="40" y="490" width="1040" height="420" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="530" font-size="22" fill="#2563EB" font-weight="700">FTTI 与 FHTI：FHTI 必须小于 FTTI</text>
+<text x="60" y="560" font-size="16" fill="#475569">FTTI（Fault Tolerant Time Interval）：从故障发生到危险发生之间的时间窗。</text>
+<text x="60" y="586" font-size="16" fill="#475569">FHTI（Fault Handling Time Interval）：系统检测并处理故障所需时间。</text>
+<line x1="220" y1="648" x2="220" y2="790" stroke="#2563EB" stroke-width="2"/>
+<line x1="520" y1="648" x2="520" y2="790" stroke="#059669" stroke-width="2"/>
+<line x1="940" y1="648" x2="940" y2="790" stroke="#EA580C" stroke-width="2"/>
+<line x1="220" y1="656" x2="940" y2="656" stroke="#2563EB" stroke-width="3"/>
+<text x="580" y="646" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">FTTI</text>
+<line x1="220" y1="718" x2="520" y2="718" stroke="#059669" stroke-width="3"/>
+<text x="370" y="708" font-size="18" fill="#059669" font-weight="700" text-anchor="middle">FHTI</text>
+<line x1="100" y1="770" x2="1050" y2="770" stroke="#475569" stroke-width="2" marker-end="url(#arr-gray)"/>
+<text x="220" y="800" font-size="16" fill="#475569" text-anchor="middle">故障发生</text>
+<text x="520" y="800" font-size="16" fill="#475569" text-anchor="middle">检测并处理完成</text>
+<text x="940" y="800" font-size="16" fill="#475569" text-anchor="middle">危险发生</text>
+<text x="560" y="848" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">FHTI 必须小于 FTTI，否则“检测到了也来不及”。</text>
+<text x="60" y="882" font-size="16" fill="#475569">本例中，FTTI 是从故障到车辆失控的时间，可能只有几百毫秒。</text>
+<text x="40" y="952" font-size="16" fill="#2563EB">这时软件的任务不是“算得更准”，而是“在时间窗内检测并进入安全状态”。</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-label="图 1 item → hazard → hazardous event → safety goal 概念链。item 是被分析的对象，例子有电子驻车制动功能、车道保持辅助系统、电池管理系统，item 定义要写边界；hazard 是潜在的伤害来源，比如非预期制动；hazardous event 是 hazard 在特定工况下发生，比如高速行驶时单侧非预期制动，HARA 分析的是 hazardous event；safety goal 是针对 hazardous event 的顶层安全要求，描述要避免什么，不描述怎么实现，例子有避免非预期加速导致不可接受的风险、避免在驾驶员未请求时施加制动、避免转向助力突然丢失导致失去控制。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 item → hazard → hazardous event → safety goal 概念链</title>
+<desc>原文概念链：item 是被分析的对象，可以是电子驻车制动功能、车道保持辅助系统、电池管理系统；item 定义要写边界：包含哪些 ECU、传感器、执行器，和哪些外部系统交互，哪些不在范围内。hazard 是潜在的伤害来源，比如非预期制动；hazardous event 是 hazard 在特定工况下发生，比如高速行驶时单侧非预期制动；HARA 分析的是 hazardous event，不是抽象 hazard，工况、车速、路面、驾驶员状态都会影响风险。safety goal 是针对 hazardous event 的顶层安全要求，描述要避免什么，不描述怎么实现；例子：避免非预期加速导致不可接受的风险、避免在驾驶员未请求时施加制动、避免转向助力突然丢失导致失去控制；安全目标要可验证、可分配，不能写成系统要安全这种空话。</desc>
+<rect width="1120" height="940" fill="#FFFFFF"/>
+<defs>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 item → hazard → hazardous event → safety goal</text>
+<text x="40" y="88" font-size="16" fill="#475569">把最容易被混用的几个词分清：item、hazard、hazardous event、safety goal、ASIL、safety state、FTTI。</text>
+<text x="40" y="114" font-size="16" fill="#475569">顺序：item（对象）→ hazard（潜在伤害来源）→ hazardous event（特定工况下发生）→ safety goal（顶层安全要求）。</text>
+<rect x="40" y="150" width="1040" height="140" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="184" font-size="22" fill="#2563EB" font-weight="700">① item —— 被分析的对象</text>
+<text x="60" y="220" font-size="17" fill="#475569">例：电子驻车制动功能 · 车道保持辅助系统 · 电池管理系统</text>
+<text x="60" y="252" font-size="16" fill="#475569">item 定义要写边界：包含哪些 ECU、传感器、执行器，和哪些外部系统交互，哪些不在范围内。</text>
+<line x1="560" y1="292" x2="560" y2="316" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="40" y="320" width="1040" height="140" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="354" font-size="22" fill="#475569" font-weight="700">② hazard —— 潜在的伤害来源</text>
+<text x="60" y="390" font-size="17" fill="#475569">例：“非预期制动”</text>
+<text x="60" y="422" font-size="16" fill="#475569">hazard 是潜在的伤害来源；HARA 分析的是 hazardous event，不是抽象 hazard。</text>
+<line x1="560" y1="462" x2="560" y2="486" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="40" y="490" width="1040" height="140" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="524" font-size="22" fill="#EA580C" font-weight="700">③ hazardous event —— hazard 在特定工况下发生</text>
+<text x="60" y="560" font-size="17" fill="#475569">例：“高速行驶时单侧非预期制动”</text>
+<text x="60" y="592" font-size="16" fill="#475569">工况、车速、路面、驾驶员状态都会影响风险。</text>
+<line x1="560" y1="632" x2="560" y2="656" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="40" y="660" width="1040" height="200" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="694" font-size="22" fill="#059669" font-weight="700">④ safety goal —— 针对 hazardous event 的顶层安全要求</text>
+<text x="60" y="728" font-size="17" fill="#475569">例 1：避免非预期加速导致不可接受的风险。</text>
+<text x="60" y="756" font-size="17" fill="#475569">例 2：避免在驾驶员未请求时施加制动。</text>
+<text x="60" y="784" font-size="17" fill="#475569">例 3：避免转向助力突然丢失导致失去控制。</text>
+<text x="60" y="818" font-size="16" fill="#475569">描述“要避免什么”，不描述“怎么实现”；要可验证、可分配，</text>
+<text x="60" y="842" font-size="16" fill="#475569">不能写成“系统要安全”这种空话。</text>
+<text x="40" y="900" font-size="16" fill="#475569">HARA 分析的是 hazardous event，不是抽象 hazard；safety goal 描述要避免什么，不描述怎么实现。</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-label="图 2 ASIL 由 HARA 的 S、E、C 三个维度决定，以及 ASIL 分解的 4 个前提。Severity（S）伤害严重度、Exposure（E）工况暴露概率、Controllability（C）驾驶员或其他系统能否控制，决定 ASIL A、B、C、D，D 最高，另有 QM（质量管理）表示不需要功能安全活动。ASIL 不是代码质量等级，也不是产品重要程度；它是特定 hazardous event 的风险等级，所以同一个 item 的不同安全目标可能有不同 ASIL。ASIL 分解的 4 个前提：需求被独立分配到冗余元素；元素之间没有共因失效；有依赖失效分析（DFA）证据；分解后的 ASIL 组合满足原等级。分解不是把 D 拆成两个 A 就完事，独立性不成立时不能简单降级。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 2 ASIL 由 HARA 三维度决定，以及 ASIL 分解的 4 个前提</title>
+<desc>ASIL（Automotive Safety Integrity Level）是风险等级，分 A、B、C、D，D 最高；另有 QM（质量管理）表示不需要功能安全活动。ASIL 由 HARA 的三个维度决定：Severity（S）伤害严重度；Exposure（E）工况暴露概率；Controllability（C）驾驶员或其他系统能否控制。ASIL 不是代码质量等级，也不是产品重要程度，它是特定 hazardous event 的风险等级，所以同一个 item 的不同安全目标可能有不同 ASIL。高 ASIL 可以通过分解降低单个元素的开发 rigor，但前提是：需求被独立分配到冗余元素；元素之间没有共因失效；有依赖失效分析（DFA）证据；分解后的 ASIL 组合满足原等级。分解不是把 D 拆成两个 A 就完事，独立性不成立时不能简单降级。</desc>
+<rect width="1120" height="960" fill="#FFFFFF"/>
+<defs>
+<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 2 ASIL：由 HARA 的 S/E/C 三维度决定，以及 ASIL 分解的 4 个前提</text>
+<text x="40" y="88" font-size="16" fill="#475569">Severity（S）伤害严重度 · Exposure（E）工况暴露概率 · Controllability（C）驾驶员或其他系统能否控制</text>
+<text x="40" y="114" font-size="16" fill="#475569">→ ASIL A / B / C / D，D 最高；另有 QM（质量管理）表示不需要功能安全活动。</text>
+<rect x="40" y="150" width="220" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="182" font-size="18" fill="#2563EB" font-weight="700">Severity（S）</text>
+<text x="60" y="216" font-size="17" fill="#475569" font-weight="700">伤害严重度</text>
+<rect x="290" y="150" width="220" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="310" y="182" font-size="18" fill="#2563EB" font-weight="700">Exposure（E）</text>
+<text x="310" y="216" font-size="17" fill="#475569" font-weight="700">工况暴露概率</text>
+<rect x="540" y="150" width="220" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="560" y="182" font-size="18" fill="#2563EB" font-weight="700">Controllability（C）</text>
+<text x="560" y="212" font-size="17" fill="#475569" font-weight="700">驾驶员或其他系统</text>
+<text x="560" y="238" font-size="17" fill="#475569" font-weight="700">能否控制</text>
+<line x1="264" y1="210" x2="286" y2="210" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<line x1="514" y1="210" x2="536" y2="210" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<line x1="764" y1="210" x2="816" y2="210" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<rect x="820" y="140" width="260" height="170" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="840" y="176" font-size="20" fill="#EA580C" font-weight="700">ASIL：A / B / C / D</text>
+<text x="840" y="208" font-size="17" fill="#EA580C" font-weight="700">D 最高</text>
+<text x="840" y="238" font-size="16" fill="#475569">另有 QM（质量管理）</text>
+<text x="840" y="264" font-size="16" fill="#475569">表示不需要功能安全活动</text>
+<rect x="40" y="340" width="505" height="110" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="60" y="374" font-size="20" fill="#EA580C" font-weight="700">ASIL 不是什么</text>
+<text x="60" y="406" font-size="16" fill="#475569">不是“代码质量等级”，也不是“产品重要程度”。</text>
+<text x="60" y="432" font-size="16" fill="#475569">它是特定 hazardous event 的风险等级。</text>
+<rect x="575" y="340" width="505" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="595" y="374" font-size="20" fill="#2563EB" font-weight="700">同一个 item，不同安全目标可不同 ASIL</text>
+<text x="595" y="406" font-size="16" fill="#475569">ASIL 是特定 hazardous event 的风险等级，</text>
+<text x="595" y="432" font-size="16" fill="#475569">所以同一个 item 的不同安全目标可能有不同 ASIL。</text>
+<rect x="40" y="480" width="1040" height="390" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="60" y="520" font-size="22" fill="#2563EB" font-weight="700">ASIL 分解：高 ASIL 可通过分解降低单个元素的开发 rigor，但前提是——</text>
+<rect x="60" y="548" width="490" height="96" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="80" y="602" font-size="18" fill="#2563EB" font-weight="700">① 需求被独立分配到冗余元素</text>
+<rect x="570" y="548" width="490" height="96" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="590" y="602" font-size="18" fill="#2563EB" font-weight="700">② 元素之间没有共因失效</text>
+<rect x="60" y="660" width="490" height="96" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="80" y="714" font-size="18" fill="#2563EB" font-weight="700">③ 有依赖失效分析（DFA）证据</text>
+<rect x="570" y="660" width="490" height="96" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="590" y="714" font-size="18" fill="#2563EB" font-weight="700">④ 分解后的 ASIL 组合满足原等级</text>
+<rect x="60" y="778" width="1000" height="60" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="560" y="815" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">分解不是“把 D 拆成两个 A 就完事”，独立性不成立时不能简单降级。</text>
+<text x="40" y="912" font-size="16" fill="#475569">ASIL 由 HARA 的 S / E / C 三个维度决定；同一个 item 的不同安全目标可能有不同 ASIL。</text>
+</svg>
