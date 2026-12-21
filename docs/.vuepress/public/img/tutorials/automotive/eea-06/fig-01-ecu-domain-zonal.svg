@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 1 ECU、域控制器与区域控制器三类对比。ECU 以微控制器 MCU 为核心，通常运行裸机或实时操作系统，代码规模有限，强调确定性 I/O 与低休眠电流，设计目标是十年不出错，而不是支持频繁升级；域控制器按功能域聚合算力，常见形态是高性能 SoC 加 MCU 的异构组合，SoC 跑感知、规划、座舱交互，MCU 负责实时控制与安全监控，复杂度来自资源共享，必须有隔离机制；区域控制器按物理位置划分，承担 I/O 汇聚、配电与本地实时控制，向上通过以太网骨干连接中央计算，价值在于把线束变短、把位置相关的硬件抽象成配置。">
+  <title>图 1 ECU、域控制器与区域控制器三类对比</title>
+  <desc>依据原文「本章目标」「核心概念」与开篇段绘制：三列分别对比 ECU、域控制器、区域控制器的职责、资源与失效模式，并给出原文中的例子；底部横幅为原文小结：ECU 求稳，域控求算力与隔离，区域控制器求位置解耦与 I/O 汇聚。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 ECU、域控制器与区域控制器三类对比</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">职责、资源与失效模式：按原文口径区分三类控制器</text>
+
+  <rect x="48" y="126" width="328" height="640" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="328" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">ECU（电子控制单元）</text>
+  <text x="68" y="196" font-size="16" font-weight="400" fill="#475569">以 MCU 为核心</text>
+
+  <text x="68" y="238" font-size="18" font-weight="700" fill="#2563EB">职责</text>
+  <text x="68" y="270" font-size="16" font-weight="400" fill="#0F172A">强调确定性 I/O 与低休眠电流</text>
+  <text x="68" y="296" font-size="16" font-weight="400" fill="#0F172A">设计目标是「十年不出错」</text>
+  <text x="68" y="322" font-size="16" font-weight="400" fill="#0F172A">而不是「支持频繁升级」</text>
+
+  <text x="68" y="390" font-size="18" font-weight="700" fill="#2563EB">资源</text>
+  <text x="68" y="422" font-size="16" font-weight="400" fill="#0F172A">以微控制器（MCU）为核心</text>
+  <text x="68" y="448" font-size="16" font-weight="400" fill="#0F172A">通常运行裸机或实时操作系统</text>
+  <text x="68" y="474" font-size="16" font-weight="400" fill="#0F172A">代码规模有限</text>
+
+  <text x="68" y="542" font-size="18" font-weight="700" fill="#2563EB">失效模式</text>
+  <text x="68" y="574" font-size="16" font-weight="400" fill="#0F172A">把高算力功能硬塞进 MCU</text>
+  <text x="68" y="600" font-size="16" font-weight="400" fill="#0F172A">会因为算力不足而被迫降采样</text>
+  <text x="68" y="626" font-size="16" font-weight="400" fill="#0F172A">最终损害的是功能体验</text>
+  <text x="68" y="652" font-size="16" font-weight="400" fill="#0F172A">而不是某个指标</text>
+
+  <text x="68" y="708" font-size="16" font-weight="700" fill="#C2410C">开篇例：一个车门模块可能只有</text>
+  <text x="68" y="734" font-size="16" font-weight="400" fill="#0F172A">几十 KB 的代码</text>
+
+  <rect x="396" y="126" width="328" height="640" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="396" y="126" width="328" height="6" fill="#059669" rx="3"/>
+  <text x="416" y="166" font-size="22" font-weight="700" fill="#059669">域控制器</text>
+  <text x="416" y="196" font-size="16" font-weight="400" fill="#475569">按功能域聚合算力</text>
+
+  <text x="416" y="238" font-size="18" font-weight="700" fill="#059669">职责</text>
+  <text x="416" y="270" font-size="16" font-weight="400" fill="#0F172A">按功能域聚合算力</text>
+  <text x="416" y="296" font-size="16" font-weight="400" fill="#0F172A">SoC 跑感知、规划、座舱交互</text>
+  <text x="416" y="322" font-size="16" font-weight="400" fill="#0F172A">MCU 负责实时控制与安全监控</text>
+
+  <text x="416" y="390" font-size="18" font-weight="700" fill="#059669">资源</text>
+  <text x="416" y="422" font-size="16" font-weight="400" fill="#0F172A">常见形态是高性能 SoC</text>
+  <text x="416" y="448" font-size="16" font-weight="400" fill="#0F172A">加 MCU 的异构组合</text>
+  <text x="416" y="474" font-size="16" font-weight="400" fill="#0F172A">智驾域控要跑操作系统、</text>
+  <text x="416" y="500" font-size="16" font-weight="400" fill="#0F172A">容器和高算力模型</text>
+
+  <text x="416" y="542" font-size="18" font-weight="700" fill="#059669">失效模式</text>
+  <text x="416" y="574" font-size="16" font-weight="400" fill="#0F172A">复杂度来自资源共享</text>
+  <text x="416" y="600" font-size="16" font-weight="400" fill="#0F172A">多个应用抢同一块内存与网络带宽</text>
+  <text x="416" y="626" font-size="16" font-weight="400" fill="#0F172A">必须有隔离机制</text>
+
+  <text x="416" y="708" font-size="16" font-weight="700" fill="#C2410C">开篇例：一个智驾域控制器要跑</text>
+  <text x="416" y="734" font-size="16" font-weight="400" fill="#0F172A">操作系统、容器和高算力模型</text>
+
+  <rect x="744" y="126" width="328" height="640" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <rect x="744" y="126" width="328" height="6" fill="#EA580C" rx="3"/>
+  <text x="764" y="166" font-size="22" font-weight="700" fill="#EA580C">区域控制器</text>
+  <text x="764" y="196" font-size="16" font-weight="400" fill="#475569">按物理位置划分</text>
+
+  <text x="764" y="238" font-size="18" font-weight="700" fill="#EA580C">职责</text>
+  <text x="764" y="270" font-size="16" font-weight="400" fill="#0F172A">按物理位置划分</text>
+  <text x="764" y="296" font-size="16" font-weight="400" fill="#0F172A">承担 I/O 汇聚、配电与本地实时控制</text>
+  <text x="764" y="322" font-size="16" font-weight="400" fill="#0F172A">向上通过以太网骨干连接中央计算</text>
+
+  <text x="764" y="390" font-size="18" font-weight="700" fill="#EA580C">资源</text>
+  <text x="764" y="422" font-size="16" font-weight="400" fill="#0F172A">把线束变短</text>
+  <text x="764" y="448" font-size="16" font-weight="400" fill="#0F172A">把「位置相关」的硬件抽象成配置</text>
+  <text x="764" y="474" font-size="16" font-weight="400" fill="#0F172A">介于两者之间：既要实时控制</text>
+  <text x="764" y="500" font-size="16" font-weight="400" fill="#0F172A">又要做 I/O 汇聚</text>
+
+  <text x="764" y="542" font-size="18" font-weight="700" fill="#EA580C">失效模式</text>
+  <text x="764" y="574" font-size="16" font-weight="400" fill="#0F172A">仅做状态采集与执行器驱动</text>
+  <text x="764" y="600" font-size="16" font-weight="400" fill="#0F172A">放区域控制器 I/O 或智能执行器</text>
+  <text x="764" y="626" font-size="16" font-weight="400" fill="#0F172A">一个车窗升降不需要域控制器参与</text>
+  <text x="764" y="652" font-size="16" font-weight="400" fill="#0F172A">把它上移只会增加网络依赖与失效面</text>
+
+  <text x="764" y="708" font-size="16" font-weight="700" fill="#C2410C">选型的核心是失效模式与实时性</text>
+  <text x="764" y="734" font-size="16" font-weight="400" fill="#0F172A">而不是芯片参数表</text>
+
+  <rect x="48" y="790" width="1024" height="54" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="72" y="824" font-size="18" font-weight="400" fill="#C2410C">ECU 求稳，域控求算力与隔离，区域控制器求位置解耦与 I/O 汇聚</text>
+</svg>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 3 功能落点三条判断与隔离三层。功能落点三条判断：闭环周期小于 1 ms 且依赖本地传感器，留在区域控制器与 MCU；需要跨域数据融合或高算力模型，上中央计算与域控 SoC；仅做状态采集与执行器驱动，放区域控制器 I/O 或智能执行器。隔离三层：硬件分区即核间隔离，Hypervisor 虚拟机监控器划分多个虚拟机，操作系统内的容器或进程隔离；隔离越强，开销越大，启动与通信成本也越高。">
+  <title>图 3 功能落点三条判断与隔离三层</title>
+  <desc>依据原文「关键设计与示例：功能落点的判断」与「核心概念」绘制：左侧为三条功能落点判断及第三条最容易被过度设计的提醒；右侧为硬件分区、Hypervisor、容器或进程隔离三层以及隔离越强开销越大的代价。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 3 功能落点三条判断与隔离三层</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">按三条判断选落点；隔离越强，开销越大</text>
+
+  <rect x="48" y="126" width="600" height="540" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="12"/>
+  <rect x="48" y="126" width="600" height="6" fill="#2563EB" rx="3"/>
+  <text x="68" y="166" font-size="22" font-weight="700" fill="#2563EB">功能落点三条判断</text>
+
+  <rect x="68" y="190" width="560" height="104" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" rx="8"/>
+  <text x="88" y="228" font-size="18" font-weight="700" fill="#2563EB">1. 闭环周期 &lt; 1 ms 且依赖本地传感器</text>
+  <text x="88" y="264" font-size="16" font-weight="400" fill="#0F172A">→ 留在区域控制器/MCU</text>
+
+  <rect x="68" y="306" width="560" height="104" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="88" y="344" font-size="18" font-weight="700" fill="#059669">2. 需要跨域数据融合或高算力模型</text>
+  <text x="88" y="380" font-size="16" font-weight="400" fill="#0F172A">→ 上中央计算/域控 SoC</text>
+
+  <rect x="68" y="422" width="560" height="104" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="88" y="460" font-size="18" font-weight="700" fill="#C2410C">3. 仅做状态采集与执行器驱动</text>
+  <text x="88" y="496" font-size="16" font-weight="400" fill="#0F172A">→ 区域控制器 I/O 或智能执行器</text>
+
+  <rect x="68" y="542" width="560" height="104" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="88" y="574" font-size="18" font-weight="700" fill="#C2410C">第三条最容易被过度设计</text>
+  <text x="88" y="602" font-size="16" font-weight="400" fill="#0F172A">一个车窗升降不需要域控制器参与，把它上移</text>
+  <text x="88" y="628" font-size="16" font-weight="400" fill="#0F172A">只会增加网络依赖与失效面。</text>
+
+  <rect x="664" y="126" width="408" height="540" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <rect x="664" y="126" width="408" height="6" fill="#059669" rx="3"/>
+  <text x="684" y="166" font-size="22" font-weight="700" fill="#059669">隔离三层</text>
+  <text x="684" y="198" font-size="16" font-weight="400" fill="#475569">隔离手段决定域控能否安全地承载多供应商软件。</text>
+
+  <rect x="684" y="220" width="368" height="96" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="704" y="256" font-size="20" font-weight="700" fill="#059669">硬件分区（核间隔离）</text>
+  <text x="704" y="288" font-size="16" font-weight="400" fill="#0F172A">核间隔离</text>
+
+  <rect x="684" y="332" width="368" height="96" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="704" y="368" font-size="20" font-weight="700" fill="#059669">Hypervisor（虚拟机监控器）</text>
+  <text x="704" y="400" font-size="16" font-weight="400" fill="#0F172A">划分多个虚拟机</text>
+
+  <rect x="684" y="444" width="368" height="96" fill="#ECFDF5" stroke="#059669" stroke-width="1" rx="8"/>
+  <text x="704" y="480" font-size="20" font-weight="700" fill="#059669">操作系统内的容器或进程隔离</text>
+  <text x="704" y="512" font-size="16" font-weight="400" fill="#0F172A">容器或进程隔离</text>
+
+  <rect x="684" y="560" width="368" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1" rx="8"/>
+  <text x="704" y="592" font-size="16" font-weight="700" fill="#C2410C">隔离越强，开销越大</text>
+  <text x="704" y="620" font-size="16" font-weight="400" fill="#0F172A">启动与通信成本也越高</text>
+
+  <rect x="48" y="690" width="1024" height="54" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="72" y="724" font-size="18" font-weight="400" fill="#C2410C">反过来，把需要多传感器融合的功能硬塞进 MCU，会因为算力不足而被迫降采样</text>
+</svg>
