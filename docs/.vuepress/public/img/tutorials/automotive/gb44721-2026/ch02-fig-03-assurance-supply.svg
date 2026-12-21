@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1160" viewBox="0 0 1120 1160" role="img" aria-label="图 3 安全保证、安全提升与供应商与供应链：安全保证是证据链，需求到设计到实现到验证到安全档案，并要评审、审核、评估的独立性，仿真/场地/道路试验，工具与数据可信，问题闭环。安全提升要监控 ADS 状态、接管、MRM、故障，收集事件/事故数据，分析趋势和薄弱场景，更新 ODD、场景库、安全策略，通过 OTA/召回/服务行动改进。供应商与供应链要覆盖供应商安全能力评估、DIA/接口协议、交付物与证据、变更通知、安全责任边界、二级供应商；OEM 不能把安全责任整体外包，整车安全档案仍要由 OEM 汇总。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 3 安全保证、安全提升与供应商与供应链</title>
+<desc>安全保证是证据链：需求 → 设计 → 实现 → 验证 → 安全档案；还要求评审、审核、评估的独立性，仿真/场地/道路试验，工具与数据可信，问题闭环。标准要求企业组织仿真、场地、道路试验，并保证资源与条件；不是外包给检测机构就完事。安全提升部署后要：监控 ADS 状态、接管、MRM、故障；收集事件/事故数据；分析趋势和薄弱场景；更新 ODD、场景库、安全策略；通过 OTA/召回/服务行动改进。没有字段数据，安全提升就是空话。供应商与供应链要覆盖：供应商安全能力评估、DIA/接口协议、交付物与证据、变更通知、安全责任边界、二级供应商。OEM 不能把安全责任整体外包；整车安全档案仍要由 OEM 汇总。</desc>
+<rect width="1120" height="1160" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 3 安全保证、安全提升与供应商与供应链</text>
+<text x="40" y="88" font-size="16" fill="#475569">安全保证是“证据链”；没有字段数据，安全提升就是空话。</text>
+<rect x="40" y="110" width="1040" height="360" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="70" y="152" font-size="22" fill="#2563EB" font-weight="700">安全保证：证据链</text>
+<rect x="70" y="180" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="150" y="216" font-size="18" fill="#2563EB" text-anchor="middle">需求</text>
+<text x="250" y="216" font-size="20" fill="#475569" text-anchor="middle">→</text>
+<rect x="270" y="180" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="350" y="216" font-size="18" fill="#2563EB" text-anchor="middle">设计</text>
+<text x="450" y="216" font-size="20" fill="#475569" text-anchor="middle">→</text>
+<rect x="470" y="180" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="550" y="216" font-size="18" fill="#2563EB" text-anchor="middle">实现</text>
+<text x="650" y="216" font-size="20" fill="#475569" text-anchor="middle">→</text>
+<rect x="670" y="180" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="750" y="216" font-size="18" fill="#2563EB" text-anchor="middle">验证</text>
+<text x="850" y="216" font-size="20" fill="#475569" text-anchor="middle">→</text>
+<rect x="870" y="180" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="950" y="216" font-size="18" fill="#2563EB" text-anchor="middle">安全档案</text>
+<circle cx="80" cy="281" r="4" fill="#2563EB"/>
+<text x="96" y="287" font-size="18" fill="#475569">评审、审核、评估的独立性。</text>
+<circle cx="80" cy="317" r="4" fill="#2563EB"/>
+<text x="96" y="323" font-size="18" fill="#475569">仿真/场地/道路试验。</text>
+<circle cx="80" cy="353" r="4" fill="#2563EB"/>
+<text x="96" y="359" font-size="18" fill="#475569">工具与数据可信。</text>
+<circle cx="80" cy="389" r="4" fill="#2563EB"/>
+<text x="96" y="395" font-size="18" fill="#475569">问题闭环。</text>
+<text x="70" y="442" font-size="16" fill="#C2410C" font-weight="700">标准要求企业组织仿真、场地、道路试验，并保证资源与条件。不是“外包给检测机构就完事”。</text>
+<rect x="40" y="500" width="1040" height="330" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="70" y="542" font-size="22" fill="#059669" font-weight="700">安全提升：部署后要</text>
+<circle cx="80" cy="583" r="4" fill="#059669"/>
+<text x="96" y="589" font-size="18" fill="#475569">监控 ADS 状态、接管、MRM、故障。</text>
+<circle cx="80" cy="619" r="4" fill="#059669"/>
+<text x="96" y="625" font-size="18" fill="#475569">收集事件/事故数据。</text>
+<circle cx="80" cy="655" r="4" fill="#059669"/>
+<text x="96" y="661" font-size="18" fill="#475569">分析趋势和薄弱场景。</text>
+<circle cx="80" cy="691" r="4" fill="#059669"/>
+<text x="96" y="697" font-size="18" fill="#475569">更新 ODD、场景库、安全策略。</text>
+<circle cx="80" cy="727" r="4" fill="#059669"/>
+<text x="96" y="733" font-size="18" fill="#475569">通过 OTA/召回/服务行动改进。</text>
+<text x="70" y="792" font-size="16" fill="#C2410C" font-weight="700">没有字段数据，安全提升就是空话。</text>
+<rect x="40" y="860" width="1040" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="70" y="902" font-size="22" fill="#EA580C" font-weight="700">供应商与供应链：企业保障要覆盖</text>
+<circle cx="80" cy="943" r="4" fill="#EA580C"/>
+<text x="96" y="949" font-size="18" fill="#475569">供应商安全能力评估。</text>
+<circle cx="80" cy="981" r="4" fill="#EA580C"/>
+<text x="96" y="987" font-size="18" fill="#475569">交付物与证据。</text>
+<circle cx="80" cy="1019" r="4" fill="#EA580C"/>
+<text x="96" y="1025" font-size="18" fill="#475569">安全责任边界。</text>
+<circle cx="580" cy="943" r="4" fill="#EA580C"/>
+<text x="596" y="949" font-size="18" fill="#475569">DIA/接口协议。</text>
+<circle cx="580" cy="981" r="4" fill="#EA580C"/>
+<text x="596" y="987" font-size="18" fill="#475569">变更通知。</text>
+<circle cx="580" cy="1019" r="4" fill="#EA580C"/>
+<text x="596" y="1025" font-size="18" fill="#475569">二级供应商。</text>
+<text x="70" y="1078" font-size="16" fill="#C2410C" font-weight="700">OEM 不能把安全责任整体外包；整车安全档案仍要由 OEM 汇总。</text>
+</svg>

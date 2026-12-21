@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="图 1 企业保障四维度与覆盖阶段：安全方针是企业高层对自动驾驶安全的承诺、目标、组织与责任；风险管理是识别、评估、控制产品全生命周期的安全风险；安全保证是用流程、评审、验证、证据保证安全目标达成；安全提升是用字段数据、事故分析、复盘持续改进。这不是写四份文件，而是要能证明机制在运行。覆盖阶段包括设计开发、生产制造、部署后运行、售后/维修/OTA、事故/事件处理、退役/报废。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 企业保障四维度与覆盖阶段</title>
+<desc>企业保障的四个维度：安全方针，企业高层对自动驾驶安全的承诺、目标、组织与责任；风险管理，识别、评估、控制产品全生命周期的安全风险；安全保证，用流程、评审、验证、证据保证安全目标达成；安全提升，用字段数据、事故分析、复盘持续改进。这不是写四份文件，而是要能证明机制在运行。覆盖阶段包括设计开发、生产制造、部署后运行、售后/维修/OTA、事故/事件处理、退役/报废。很多企业强在开发，弱在生产一致性和部署后监控；强制标准会把这两块补上。</desc>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 企业保障四维度与覆盖阶段</text>
+<text x="40" y="88" font-size="16" fill="#475569">理解 2026 版为什么不仅看产品，还看企业：安全方针、风险管理、安全保证、安全提升。</text>
+<rect x="40" y="110" width="500" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="70" y="150" font-size="22" fill="#2563EB" font-weight="700">安全方针</text>
+<text x="70" y="192" font-size="18" fill="#475569">企业高层对自动驾驶安全的承诺、</text>
+<text x="70" y="220" font-size="18" fill="#475569">目标、组织与责任。</text>
+<rect x="580" y="110" width="500" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="610" y="150" font-size="22" fill="#2563EB" font-weight="700">风险管理</text>
+<text x="610" y="192" font-size="18" fill="#475569">识别、评估、控制产品全生命周期的</text>
+<text x="610" y="220" font-size="18" fill="#475569">安全风险。</text>
+<rect x="40" y="296" width="500" height="170" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="70" y="336" font-size="22" fill="#059669" font-weight="700">安全保证</text>
+<text x="70" y="378" font-size="18" fill="#475569">用流程、评审、验证、证据</text>
+<text x="70" y="406" font-size="18" fill="#475569">保证安全目标达成。</text>
+<rect x="580" y="296" width="500" height="170" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="610" y="336" font-size="22" fill="#059669" font-weight="700">安全提升</text>
+<text x="610" y="378" font-size="18" fill="#475569">用字段数据、事故分析、复盘</text>
+<text x="610" y="406" font-size="18" fill="#475569">持续改进。</text>
+<text x="40" y="510" font-size="18" fill="#C2410C" font-weight="700">这不是“写四份文件”，而是要能证明机制在运行。</text>
+<text x="40" y="562" font-size="22" fill="#2563EB" font-weight="700">覆盖阶段</text>
+<rect x="40" y="584" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="200" y="624" font-size="18" fill="#475569" text-anchor="middle">设计开发</text>
+<rect x="400" y="584" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="560" y="624" font-size="18" fill="#475569" text-anchor="middle">生产制造</text>
+<rect x="760" y="584" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="920" y="624" font-size="18" fill="#475569" text-anchor="middle">部署后运行</text>
+<rect x="40" y="662" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="200" y="702" font-size="18" fill="#475569" text-anchor="middle">售后/维修/OTA</text>
+<rect x="400" y="662" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="560" y="702" font-size="18" fill="#475569" text-anchor="middle">事故/事件处理</text>
+<rect x="760" y="662" width="320" height="62" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="920" y="702" font-size="18" fill="#475569" text-anchor="middle">退役/报废</text>
+<text x="40" y="766" font-size="16" fill="#C2410C" font-weight="700">很多企业强在开发，弱在生产一致性和部署后监控；强制标准会把这两块补上。</text>
+</svg>
