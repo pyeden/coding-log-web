@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 930" width="1120" height="930" role="img" aria-label="图 3 门禁三类证据、5 个里程碑评审要点与变更影响面：三类证据为数据、实物、签字；5 个里程碑为概念放行、方案放行、设计冻结、样车放行、投产放行；变更影响面包括线束走向、管路间隙、碰撞仿真模型、工装定位销、售后维修手册。">
+  <title>图 3 门禁三类证据、5 个里程碑评审要点与变更影响面</title>
+  <desc>依据原文第 5 节绘制：有效的门禁只认三类证据——数据（试验报告、仿真结果、测量值）、实物（样件、样车、工装）、签字（责任人对其后果负责）；「预计」「应该」「正在推进」都不构成放行依据。5 个里程碑为概念放行、方案放行、设计冻结、样车放行、投产放行，各列交付物与评审看什么。一次安装点微调的影响面包括线束走向、管路间隙、碰撞仿真模型、工装定位销、售后维修手册，要在 ECN 里显式列出并逐项关闭。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="930" fill="#FFFFFF"/>
+
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#2563EB">图 3 门禁三类证据、5 个里程碑评审要点与变更影响面</text>
+  <text x="40" y="90" font-size="17" fill="#475569">没有证据就不放行；变更本身不可怕，可怕的是影响面没算清</text>
+
+  <text x="40" y="130" font-size="22" font-weight="700" fill="#2563EB">有效的门禁只认三类证据</text>
+  <rect x="40" y="144" width="330" height="110" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="60" y="186" font-size="22" font-weight="700" fill="#2563EB">数据</text>
+  <text x="60" y="224" font-size="16" fill="#475569">试验报告、仿真结果、测量值</text>
+  <rect x="395" y="144" width="330" height="110" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="415" y="186" font-size="22" font-weight="700" fill="#059669">实物</text>
+  <text x="415" y="224" font-size="16" fill="#475569">样件、样车、工装</text>
+  <rect x="750" y="144" width="330" height="110" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="770" y="186" font-size="22" font-weight="700" fill="#EA580C">签字</text>
+  <text x="770" y="224" font-size="16" fill="#475569">责任人对其后果负责</text>
+
+  <text x="40" y="282" font-size="16" fill="#C2410C">「预计」「应该」「正在推进」都不构成放行依据。</text>
+
+  <text x="40" y="326" font-size="22" font-weight="700" fill="#2563EB">5 个里程碑：交付物与评审看什么</text>
+  <text x="56" y="356" font-size="17" font-weight="700" fill="#475569">里程碑</text>
+  <text x="240" y="356" font-size="17" font-weight="700" fill="#059669">交付物</text>
+  <text x="646" y="356" font-size="17" font-weight="700" fill="#C2410C">评审看什么</text>
+  <rect x="40" y="364" width="1040" height="72" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="56" y="408" font-size="20" font-weight="700" fill="#2563EB">概念放行</text>
+  <text x="240" y="392" font-size="16" fill="#475569">产品定义书、竞品对标报告、</text>
+  <text x="240" y="414" font-size="16" fill="#475569">法规适用性清单</text>
+  <text x="646" y="392" font-size="16" fill="#475569">目标客户与价格带是否自洽，</text>
+  <text x="646" y="414" font-size="16" fill="#475569">法规清单是否覆盖目标市场</text>
+  <rect x="40" y="442" width="1040" height="72" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="56" y="486" font-size="20" font-weight="700" fill="#2563EB">方案放行</text>
+  <text x="240" y="470" font-size="16" fill="#475569">总布置图、性能目标树、</text>
+  <text x="240" y="492" font-size="16" fill="#475569">初版 BOM 与目标成本</text>
+  <text x="646" y="470" font-size="16" fill="#475569">目标能否分解到系统，</text>
+  <text x="646" y="492" font-size="16" fill="#475569">重量与成本是否有余量</text>
+  <rect x="40" y="520" width="1040" height="72" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="56" y="564" font-size="20" font-weight="700" fill="#2563EB">设计冻结</text>
+  <text x="240" y="548" font-size="16" fill="#475569">冻结数模、图纸、DFMEA、</text>
+  <text x="240" y="570" font-size="16" fill="#475569">DVP&amp;R</text>
+  <text x="646" y="548" font-size="16" fill="#475569">每条性能目标是否有对应验证项，</text>
+  <text x="646" y="570" font-size="16" fill="#475569">高优先级失效是否有措施</text>
+  <rect x="40" y="598" width="1040" height="72" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="56" y="642" font-size="20" font-weight="700" fill="#2563EB">样车放行</text>
+  <text x="240" y="626" font-size="16" fill="#475569">样车问题清单、试验报告</text>
+  <text x="646" y="626" font-size="16" fill="#475569">关键问题是否闭环，</text>
+  <text x="646" y="648" font-size="16" fill="#475569">遗留问题是否有责任人与日期</text>
+  <rect x="40" y="676" width="1040" height="72" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="8"/>
+  <text x="56" y="720" font-size="20" font-weight="700" fill="#2563EB">投产放行</text>
+  <text x="240" y="704" font-size="16" fill="#475569">控制计划、PPAP、产能验证报告</text>
+  <text x="646" y="704" font-size="16" fill="#475569">节拍是否达标，</text>
+  <text x="646" y="726" font-size="16" fill="#475569">关键特性是否受控</text>
+
+  <text x="40" y="794" font-size="22" font-weight="700" fill="#EA580C">变更影响面：一次安装点微调可能牵动</text>
+  <text x="40" y="822" font-size="16" fill="#475569">这些都要在 ECN 里显式列出并逐项关闭</text>
+  <rect x="40" y="842" width="196" height="64" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="138" y="881" font-size="17" font-weight="700" fill="#2563EB" text-anchor="middle">线束走向</text>
+  <rect x="248" y="842" width="196" height="64" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="346" y="881" font-size="17" font-weight="700" fill="#059669" text-anchor="middle">管路间隙</text>
+  <rect x="456" y="842" width="196" height="64" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5" rx="10"/>
+  <text x="554" y="881" font-size="17" font-weight="700" fill="#C2410C" text-anchor="middle">碰撞仿真模型</text>
+  <rect x="664" y="842" width="196" height="64" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" rx="10"/>
+  <text x="762" y="881" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">工装定位销</text>
+  <rect x="872" y="842" width="196" height="64" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="970" y="881" font-size="17" font-weight="700" fill="#2563EB" text-anchor="middle">售后维修手册</text>
+
+</svg>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 848" width="1120" height="848" role="img" aria-label="图 2 变更成本随时间的增长曲线与三个目标冲突：刹车标定曲线相对平缓，车身钣金模具曲线几乎垂直；概念阶段改一张布置图等于一支笔，工装开完后改一个安装点等于一套模具加三个月；上市窗口要求快、成本要求少做样车少开模、风险要求多验证多迭代。">
+  <title>图 2 变更成本随时间的增长曲线与三个目标冲突</title>
+  <desc>依据原文第 1 节与第 4 节绘制：纵轴为变更成本，横轴为时间。刹车标定的曲线相对平缓，车身钣金模具的曲线几乎垂直，所以前者可以晚定，后者必须早定。概念阶段改一张布置图成本是一支笔；工装开完后改一个安装点成本是一套模具加三个月。上市窗口要求快，成本要求少做样车少开模，风险要求多验证多迭代。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrGray2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="848" fill="#FFFFFF"/>
+
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#2563EB">图 2 变更成本随时间的增长曲线与三个目标冲突</text>
+  <text x="40" y="90" font-size="17" fill="#475569">同一改动，越晚决定越贵；流程是一套把返工成本前移的机制</text>
+
+  <text x="104" y="140" font-size="17" font-weight="700" fill="#475569">变更成本 ↑</text>
+  <line x1="90" y1="560" x2="1060" y2="560" stroke="#475569" stroke-width="2" marker-end="url(#arrGray2)"/>
+  <line x1="90" y1="560" x2="90" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#arrGray2)"/>
+  <text x="980" y="596" font-size="17" font-weight="700" fill="#475569">时间 →</text>
+
+  <rect x="130" y="152" width="320" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="150" y="186" font-size="17" fill="#475569">概念阶段改一张布置图</text>
+  <text x="150" y="218" font-size="22" font-weight="700" fill="#2563EB">= 一支笔</text>
+
+  <rect x="680" y="152" width="380" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="700" y="186" font-size="17" fill="#475569">工装开完后改一个安装点</text>
+  <text x="700" y="218" font-size="22" font-weight="700" fill="#EA580C">= 一套模具 + 三个月</text>
+
+  <path d="M140 500 C 320 490, 520 470, 700 452 C 840 438, 940 430, 1030 424" fill="none" stroke="#059669" stroke-width="4"/>
+  <circle cx="140" cy="500" r="6" fill="#059669"/>
+  <text x="330" y="428" font-size="18" font-weight="700" fill="#059669">刹车标定：曲线相对平缓</text>
+  <line x1="500" y1="438" x2="560" y2="465" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="330" y="452" font-size="16" fill="#475569">可以晚定</text>
+
+  <path d="M140 522 C 420 517, 650 507, 800 488 C 870 478, 905 400, 915 270" fill="none" stroke="#EA580C" stroke-width="4"/>
+  <circle cx="140" cy="522" r="6" fill="#EA580C"/>
+  <text x="470" y="306" font-size="18" font-weight="700" fill="#C2410C">车身钣金模具：曲线几乎垂直</text>
+  <line x1="760" y1="316" x2="900" y2="348" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="470" y="330" font-size="16" fill="#475569">必须早定</text>
+
+  <text x="40" y="646" font-size="22" font-weight="700" fill="#2563EB">三个目标彼此冲突</text>
+
+  <rect x="60" y="664" width="320" height="116" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="80" y="706" font-size="22" font-weight="700" fill="#2563EB">上市窗口</text>
+  <text x="80" y="744" font-size="17" fill="#475569">要求快</text>
+
+  <rect x="400" y="664" width="320" height="116" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="420" y="706" font-size="22" font-weight="700" fill="#059669">成本</text>
+  <text x="420" y="744" font-size="17" fill="#475569">要求少做样车少开模</text>
+
+  <rect x="740" y="664" width="320" height="116" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="760" y="706" font-size="22" font-weight="700" fill="#EA580C">风险</text>
+  <text x="760" y="744" font-size="17" fill="#475569">要求多验证多迭代</text>
+
+  <text x="40" y="820" font-size="16" fill="#475569">项目管理的技术含量：给不同子系统分配不同的「确定性预算」——安全件、法规件、长周期件先定；座舱交互、软件功能留到后期迭代。</text>
+</svg>

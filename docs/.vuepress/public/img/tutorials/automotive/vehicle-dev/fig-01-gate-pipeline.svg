@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 912" width="1120" height="912" role="img" aria-label="图 1 整车开发流程 7 阶段链路与门禁：产品定义、概念设计、方案设计、详细设计、样车验证、工装与试生产、认证与量产，每个阶段列出关键输出与门禁判据。">
+  <title>图 1 整车开发流程 7 阶段链路与门禁</title>
+  <desc>依据原文第 2 节阶段链路表绘制：产品定义（产品定义书、配置梯度；商业可行性通过）→ 概念设计（概念布置图、目标成本；平台与造型方向冻结）→ 方案设计（技术方案书、初版 BOM；性能目标树签署）→ 详细设计（冻结数模、图纸发放；设计冻结（Design Freeze））→ 样车验证（DVP&amp;R 报告、问题清单；关键问题闭环）→ 工装与试生产（控制计划、PPAP；产能与质量达标）→ 认证与量产（认证证书、量产许可；SOP 放行）。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect width="1120" height="912" fill="#FFFFFF"/>
+
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#2563EB">图 1 整车开发流程 7 阶段链路与门禁</text>
+  <text x="40" y="90" font-size="17" fill="#475569">每个阶段看两件事：关键输出是什么，门禁判据是否满足</text>
+
+  <text x="48" y="130" font-size="18" font-weight="700" fill="#2563EB">阶段</text>
+  <text x="316" y="130" font-size="18" font-weight="700" fill="#059669">关键输出</text>
+  <text x="714" y="130" font-size="18" font-weight="700" fill="#C2410C">门禁判据</text>
+
+  <rect x="40" y="146" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="189" r="14" fill="#2563EB"/>
+  <text x="64" y="195" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="88" y="197" font-size="22" font-weight="700" fill="#2563EB">产品定义</text>
+  <rect x="308" y="146" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="197" font-size="17" font-weight="700" fill="#059669">产品定义书、配置梯度</text>
+  <rect x="706" y="146" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="197" font-size="17" font-weight="700" fill="#C2410C">商业可行性通过</text>
+  <polygon points="160,235 172,235 166,245" fill="#2563EB"/>
+  <rect x="40" y="248" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="291" r="14" fill="#2563EB"/>
+  <text x="64" y="297" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="88" y="299" font-size="22" font-weight="700" fill="#2563EB">概念设计</text>
+  <rect x="308" y="248" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="299" font-size="17" font-weight="700" fill="#059669">概念布置图、目标成本</text>
+  <rect x="706" y="248" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="299" font-size="17" font-weight="700" fill="#C2410C">平台与造型方向冻结</text>
+  <polygon points="160,337 172,337 166,347" fill="#2563EB"/>
+  <rect x="40" y="350" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="393" r="14" fill="#2563EB"/>
+  <text x="64" y="399" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="88" y="401" font-size="22" font-weight="700" fill="#2563EB">方案设计</text>
+  <rect x="308" y="350" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="401" font-size="17" font-weight="700" fill="#059669">技术方案书、初版 BOM</text>
+  <rect x="706" y="350" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="401" font-size="17" font-weight="700" fill="#C2410C">性能目标树签署</text>
+  <polygon points="160,439 172,439 166,449" fill="#2563EB"/>
+  <rect x="40" y="452" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="495" r="14" fill="#2563EB"/>
+  <text x="64" y="501" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="88" y="503" font-size="22" font-weight="700" fill="#2563EB">详细设计</text>
+  <rect x="308" y="452" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="503" font-size="17" font-weight="700" fill="#059669">冻结数模、图纸发放</text>
+  <rect x="706" y="452" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="503" font-size="17" font-weight="700" fill="#C2410C">设计冻结（Design Freeze）</text>
+  <polygon points="160,541 172,541 166,551" fill="#2563EB"/>
+  <rect x="40" y="554" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="597" r="14" fill="#2563EB"/>
+  <text x="64" y="603" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="88" y="605" font-size="22" font-weight="700" fill="#2563EB">样车验证</text>
+  <rect x="308" y="554" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="605" font-size="17" font-weight="700" fill="#059669">DVP&amp;R 报告、问题清单</text>
+  <rect x="706" y="554" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="605" font-size="17" font-weight="700" fill="#C2410C">关键问题闭环</text>
+  <polygon points="160,643 172,643 166,653" fill="#2563EB"/>
+  <rect x="40" y="656" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="699" r="14" fill="#2563EB"/>
+  <text x="64" y="705" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="88" y="707" font-size="22" font-weight="700" fill="#2563EB">工装与试生产</text>
+  <rect x="308" y="656" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="707" font-size="17" font-weight="700" fill="#059669">控制计划、PPAP</text>
+  <rect x="706" y="656" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="707" font-size="17" font-weight="700" fill="#C2410C">产能与质量达标</text>
+  <polygon points="160,745 172,745 166,755" fill="#2563EB"/>
+  <rect x="40" y="758" width="252" height="86" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <circle cx="64" cy="801" r="14" fill="#2563EB"/>
+  <text x="64" y="807" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="88" y="809" font-size="22" font-weight="700" fill="#2563EB">认证与量产</text>
+  <rect x="308" y="758" width="382" height="86" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="324" y="809" font-size="17" font-weight="700" fill="#059669">认证证书、量产许可</text>
+  <rect x="706" y="758" width="374" height="86" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="722" y="809" font-size="17" font-weight="700" fill="#C2410C">SOP 放行</text>
+
+  <text x="40" y="884" font-size="16" fill="#475569">注：门禁不是「汇报会」，而是「证据检查点」，没有证据就不放行；阶段之间有重叠，重叠度是项目管理的关键参数。</text>
+</svg>
