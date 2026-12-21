@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1530" width="1120" height="1530" role="img" aria-label="Reflect 其余静态方法图：Reflect.construct、Reflect.apply、Reflect.defineProperty、Reflect.getOwnPropertyDescriptor、Reflect.ownKeys、Reflect.getPrototypeOf、Reflect.setPrototypeOf、Reflect.isExtensible、Reflect.preventExtensions 的示例、输出与 Object 同名方法的差异。">
+  <title>Reflect 的其余静态方法（construct 到 preventExtensions）</title>
+  <desc>对应原文「静态方法」中除 get、set、has、deleteProperty 之外的 9 个三级小节；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1530" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Reflect 的其余静态方法（construct 到 preventExtensions）</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「静态方法」中其余 9 个三级小节；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="364" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、Reflect.construct 与 Reflect.apply：调用构造函数与函数</text>
+  <text x="72" y="200" font-size="16" fill="#475569">Reflect.construct 方法等同于 new target(...args)，提供了一种不使用 new 来调用构造函数的方法。</text>
+  <text class="mono" x="72" y="228" font-size="16" fill="#0F172A">function Greeting(name) { this.name = name; }</text>
+  <text class="mono" x="72" y="256" font-size="16" fill="#0F172A">const instance = new Greeting('张三');    const instance = Reflect.construct(Greeting, ['张三']);</text>
+  <text x="72" y="284" font-size="16" fill="#475569">如果 Reflect.construct() 方法的第一个参数不是函数，会报错。</text>
+  <text x="72" y="312" font-size="16" fill="#475569">Reflect.apply 方法等同于 Function.prototype.apply.call(func, thisArg, args)，用于绑定 this 对象后执行给定函数。</text>
+  <text class="mono" x="72" y="340" font-size="16" fill="#0F172A">const ages = [11, 33, 12, 54, 18, 96];</text>
+  <text class="mono" x="72" y="368" font-size="16" fill="#0F172A">const youngest = Reflect.apply(Math.min, Math, ages);</text>
+  <text class="mono" x="72" y="396" font-size="16" fill="#0F172A">const oldest = Reflect.apply(Math.max, Math, ages);</text>
+  <text class="mono" x="72" y="424" font-size="16" fill="#0F172A">const type = Reflect.apply(Object.prototype.toString, youngest, []);</text>
+  <text class="mono" x="72" y="452" font-size="16" fill="#0F172A">Reflect.apply(Math.floor, undefined, [1.75]) // 1</text>
+  <rect x="48" y="508" width="1024" height="560" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="548" font-size="22" fill="#059669" font-weight="700">二、Reflect.defineProperty、getOwnPropertyDescriptor 与 ownKeys</text>
+  <text x="72" y="584" font-size="16" fill="#475569">Reflect.defineProperty 方法基本等同于 Object.defineProperty，用来为对象定义属性。</text>
+  <text class="mono" x="72" y="612" font-size="16" fill="#0F172A">function MyDate() {}    Reflect.defineProperty(MyDate, 'now', { value: () => Date.now() });</text>
+  <text x="72" y="640" font-size="16" fill="#475569">如果 Reflect.defineProperty 的第一个参数不是对象，就会抛出错误，比如 Reflect.defineProperty(1, 'foo')。</text>
+  <text class="mono" x="72" y="668" font-size="16" fill="#0F172A">const p = new Proxy({}, { defineProperty(target, prop, descriptor) { console.log(descriptor);</text>
+  <text class="mono" x="72" y="696" font-size="16" fill="#0F172A">  return Reflect.defineProperty(target, prop, descriptor); } });</text>
+  <text class="mono" x="72" y="724" font-size="16" fill="#0F172A">p.foo = 'bar'; // {value: "bar", writable: true, enumerable: true, configurable: true}</text>
+  <text class="mono" x="72" y="752" font-size="16" fill="#0F172A">p.foo // "bar"</text>
+  <text x="72" y="780" font-size="16" fill="#475569">Reflect.getOwnPropertyDescriptor 基本等同于 Object.getOwnPropertyDescriptor，用于得到指定属性的描述对象。</text>
+  <text class="mono" x="72" y="808" font-size="16" fill="#0F172A">Object.defineProperty(myObject, 'hidden', { value: true, enumerable: false });</text>
+  <text class="mono" x="72" y="836" font-size="16" fill="#0F172A">var theDescriptor = Reflect.getOwnPropertyDescriptor(myObject, 'hidden');</text>
+  <text x="72" y="864" font-size="16" fill="#475569">第一个参数不是对象：Object.getOwnPropertyDescriptor(1, 'foo') 返回 undefined，Reflect 会抛出错误。</text>
+  <text x="72" y="892" font-size="16" fill="#475569">Reflect.ownKeys 方法用于返回对象的所有属性，基本等同于 getOwnPropertyNames 与 getOwnPropertySymbols 之和。</text>
+  <text class="mono" x="72" y="920" font-size="16" fill="#0F172A">var myObject = { foo: 1, bar: 2, [Symbol.for('baz')]: 3, [Symbol.for('bing')]: 4 };</text>
+  <text class="mono" x="72" y="948" font-size="16" fill="#0F172A">Object.getOwnPropertyNames(myObject) // ['foo', 'bar']</text>
+  <text class="mono" x="72" y="976" font-size="16" fill="#0F172A">Object.getOwnPropertySymbols(myObject) // [Symbol(baz), Symbol(bing)]</text>
+  <text class="mono" x="72" y="1004" font-size="16" fill="#0F172A">Reflect.ownKeys(myObject) // ['foo', 'bar', Symbol(baz), Symbol(bing)]</text>
+  <text x="72" y="1032" font-size="16" fill="#475569">如果 Reflect.ownKeys() 方法的第一个参数不是对象，会报错。</text>
+  <rect x="48" y="1088" width="1024" height="420" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1128" font-size="22" fill="#C2410C" font-weight="700">三、Reflect.getPrototypeOf、setPrototypeOf、isExtensible 与 preventExtensions</text>
+  <text x="72" y="1164" font-size="16" fill="#475569">Reflect.getPrototypeOf 用于读取对象的 __proto__ 属性；参数不是对象时，Object.getPrototypeOf 转为对象，Reflect 会报错。</text>
+  <text class="mono" x="72" y="1192" font-size="16" fill="#0F172A">Object.getPrototypeOf(1) // Number {[[PrimitiveValue]]: 0}    Reflect.getPrototypeOf(1) // 报错</text>
+  <text x="72" y="1220" font-size="16" fill="#475569">Reflect.setPrototypeOf 对应 Object.setPrototypeOf(obj, newProto)，返回布尔值表示是否设置成功。</text>
+  <text class="mono" x="72" y="1248" font-size="16" fill="#0F172A">Reflect.setPrototypeOf({}, null) // true    Reflect.setPrototypeOf(Object.freeze({}), null) // false</text>
+  <text class="mono" x="72" y="1276" font-size="16" fill="#0F172A">Object.setPrototypeOf(1, {}) // 1</text>
+  <text class="mono" x="72" y="1304" font-size="16" fill="#0F172A">Reflect.setPrototypeOf(1, {}) // TypeError: Reflect.setPrototypeOf called on non-object</text>
+  <text x="72" y="1332" font-size="16" fill="#475569">参数为 null 时两者都报错：Object.setPrototypeOf(null, {}) / Reflect.setPrototypeOf(null, {})</text>
+  <text x="72" y="1360" font-size="16" fill="#475569">Reflect.isExtensible 返回布尔值，表示当前对象是否可扩展；参数不是对象时 Reflect 会报错。</text>
+  <text class="mono" x="72" y="1388" font-size="16" fill="#0F172A">Object.isExtensible(1) // false    Reflect.isExtensible(1) // 报错</text>
+  <text x="72" y="1416" font-size="16" fill="#475569">Reflect.preventExtensions 让对象变为不可扩展，返回布尔值表示是否操作成功。</text>
+  <text class="mono" x="72" y="1444" font-size="16" fill="#0F172A">Object.preventExtensions(1)：ES5 报错、ES6 返回 1；Reflect.preventExtensions(1) // 报错</text>
+</svg>

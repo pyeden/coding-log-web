@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1280" width="1120" height="1280" role="img" aria-label="Reflect 概述与四个静态方法图：Reflect 对象的设计目的、与 Object 对象的区别，以及 Reflect.get、Reflect.set、Reflect.has、Reflect.deleteProperty 的示例与输出。">
+  <title>Reflect 概述与 Reflect.get / set / has / deleteProperty</title>
+  <desc>对应原文「概述」与「静态方法」的 Reflect.get、Reflect.set、Reflect.has、Reflect.deleteProperty 小节；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1280" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Reflect 概述与 Reflect.get / set / has / deleteProperty</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「概述」与「静态方法」的四个静态方法；示例与输出取自原文</text>
+  <rect x="48" y="124" width="1024" height="364" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="164" font-size="22" fill="#2563EB" font-weight="700">一、Reflect 对象的设计目的与 Object 方法的区别</text>
+  <text x="72" y="200" font-size="16" fill="#475569">Reflect 对象与 Proxy 对象一样，也是 ES6 为了操作对象而提供的新 API。</text>
+  <text x="72" y="228" font-size="16" fill="#475569">（1）将 Object 对象的一些明显属于语言内部的方法（比如 Object.defineProperty），放到 Reflect 对象上。</text>
+  <text x="72" y="256" font-size="16" fill="#475569">（2）修改某些 Object 方法的返回结果，让其变得更合理：Object.defineProperty 无法定义属性时抛错，</text>
+  <text x="72" y="284" font-size="16" fill="#475569">        Reflect.defineProperty 则会返回 false。</text>
+  <text x="72" y="312" font-size="16" fill="#475569">（3）让 Object 操作都变成函数行为：name in obj → Reflect.has(obj, name)；</text>
+  <text x="72" y="340" font-size="16" fill="#475569">        delete obj[name] → Reflect.deleteProperty(obj, name)。</text>
+  <text x="72" y="368" font-size="16" fill="#475569">（4）Reflect 对象的方法与 Proxy 对象的方法一一对应；</text>
+  <text x="72" y="396" font-size="16" fill="#475569">        不管 Proxy 怎么修改默认行为，你总可以在 Reflect 上获取默认行为。</text>
+  <text class="mono" x="72" y="424" font-size="16" fill="#0F172A">Reflect.has(Object, 'assign') // true    Reflect.apply(Math.floor, undefined, [1.75]) // 1</text>
+  <text class="mono" x="72" y="452" font-size="16" fill="#475569">老写法 Function.prototype.apply.call(Math.floor, undefined, [1.75]) // 1</text>
+  <rect x="48" y="508" width="1024" height="504" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="548" font-size="22" fill="#059669" font-weight="700">二、Reflect.get 与 Reflect.set：读取与设置对象属性</text>
+  <text x="72" y="584" font-size="16" fill="#475569">Reflect.get 方法查找并返回 target 对象的 name 属性，如果没有该属性，则返回 undefined。</text>
+  <text class="mono" x="72" y="612" font-size="16" fill="#0F172A">var myObject = { foo: 1, bar: 2, get baz() { return this.foo + this.bar; } }</text>
+  <text class="mono" x="72" y="640" font-size="16" fill="#0F172A">Reflect.get(myObject, 'foo') // 1    Reflect.get(myObject, 'bar') // 2</text>
+  <text class="mono" x="72" y="668" font-size="16" fill="#0F172A">Reflect.get(myObject, 'baz') // 3</text>
+  <text x="72" y="696" font-size="16" fill="#475569">如果 name 属性部署了读取函数（getter），则读取函数的 this 绑定 receiver。</text>
+  <text class="mono" x="72" y="724" font-size="16" fill="#0F172A">var myReceiverObject = { foo: 4, bar: 4 }; Reflect.get(myObject, 'baz', myReceiverObject) // 8</text>
+  <text class="mono" x="72" y="752" font-size="16" fill="#0F172A">Reflect.get(1, 'foo') // 报错    Reflect.get(false, 'foo') // 报错</text>
+  <text x="72" y="780" font-size="16" fill="#475569">Reflect.set 方法设置 target 对象的 name 属性等于 value。</text>
+  <text class="mono" x="72" y="808" font-size="16" fill="#0F172A">var myObject = { foo: 1, set bar(value) { return this.foo = value; } }</text>
+  <text class="mono" x="72" y="836" font-size="16" fill="#0F172A">Reflect.set(myObject, 'foo', 2); myObject.foo // 2</text>
+  <text class="mono" x="72" y="864" font-size="16" fill="#0F172A">Reflect.set(myObject, 'bar', 3); myObject.foo // 3</text>
+  <text x="72" y="892" font-size="16" fill="#475569">如果 name 属性设置了赋值函数，则赋值函数的 this 绑定 receiver：</text>
+  <text class="mono" x="72" y="920" font-size="16" fill="#0F172A">myObject.foo // 4    myReceiverObject.foo // 1</text>
+  <text x="72" y="948" font-size="16" fill="#475569">Proxy 和 Reflect 联合使用且传入了 receiver，Reflect.set 会触发 Proxy.defineProperty 拦截：</text>
+  <text class="mono" x="72" y="976" font-size="16" fill="#0F172A">obj.a = 'A'; // set / defineProperty（不传入 receiver 时只有 set）</text>
+  <rect x="48" y="1032" width="1024" height="224" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1072" font-size="22" fill="#C2410C" font-weight="700">三、Reflect.has 与 Reflect.deleteProperty：对应 in 与 delete</text>
+  <text x="72" y="1108" font-size="16" fill="#475569">Reflect.has 方法对应 name in obj 里面的 in 运算符；第一个参数不是对象会报错。</text>
+  <text class="mono" x="72" y="1136" font-size="16" fill="#0F172A">'foo' in myObject // true    Reflect.has(myObject, 'foo') // true</text>
+  <text x="72" y="1164" font-size="16" fill="#475569">Reflect.deleteProperty 方法等同于 delete obj[name]，用于删除对象的属性；第一个参数不是对象会报错。</text>
+  <text x="72" y="1192" font-size="16" fill="#475569">返回布尔值：删除成功或属性不存在返回 true；删除失败、被删除的属性依然存在返回 false。</text>
+  <text class="mono" x="72" y="1220" font-size="16" fill="#0F172A">const myObj = { foo: 'bar' }; Reflect.deleteProperty(myObj, 'foo');</text>
+</svg>
