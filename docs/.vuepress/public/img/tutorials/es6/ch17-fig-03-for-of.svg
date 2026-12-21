@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1990" width="1120" height="1990" role="img" aria-label="图 3 for...of 循环的遍历范围、数组与 Set/Map、计算生成的数据结构、类似数组对象、普通对象以及与其他遍历语法的比较">
+  <title>for...of 循环：遍历范围、Set/Map、类数组与遍历语法对比</title>
+  <desc>for...of 内部调用 Symbol.iterator，可遍历数组、Set 和 Map 结构、某些类似数组的对象、Generator 对象以及字符串；遍历顺序按添加顺序；数组遍历器只返回数字索引属性；普通对象需部署接口或用 Object.keys、Generator 包装；与 for、forEach、for...in 相比可配合 break 并统一接口。示例取自原文。</desc>
+  <rect width="1120" height="1990" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 for...of 循环：遍历范围与遍历语法对比</text>
+  <text x="48" y="94" font-size="17" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内部调用 Symbol.iterator；数组、Set 和 Map、类数组对象、Generator 对象与字符串都可遍历</text>
+
+  <rect x="40" y="110" width="1040" height="230" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="230" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. for...of 的遍历范围</text>
+  <text x="64" y="194" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...of 循环内部调用数据结构的 Symbol.iterator 方法；部署了该属性就可以遍历它的成员。</text>
+  <rect x="64" y="222" width="86" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="84" y="249" font-size="16" fill="#1E40AF" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">数组</text>
+  <rect x="162" y="222" width="180" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="182" y="249" font-size="16" fill="#1E40AF" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Set 和 Map 结构</text>
+  <rect x="354" y="222" width="380" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="374" y="249" font-size="16" fill="#1E40AF" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类似数组对象（arguments、NodeList）</text>
+  <rect x="746" y="222" width="160" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="766" y="249" font-size="16" fill="#1E40AF" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator 对象</text>
+  <rect x="918" y="222" width="96" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="938" y="249" font-size="16" fill="#1E40AF" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">字符串</text>
+  <text x="64" y="308" font-size="16" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">另外：字符串可识别 32 位 UTF-16 字符；并非所有类似数组的对象都有 Iterator 接口，可用 Array.from 转数组。</text>
+
+  <rect x="40" y="360" width="1040" height="450" rx="16" fill="#F8FAFC" stroke="#D1FAE5" stroke-width="2"/>
+  <rect x="40" y="360" width="8" height="450" rx="4" fill="#059669"/>
+  <text x="64" y="404" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 数组、Set 和 Map 结构</text>
+  <text x="64" y="444" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">数组原生具备 iterator 接口，for...of 循环本质上</text>
+  <text x="64" y="474" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">就是调用这个接口产生的遍历器。</text>
+  <text x="64" y="512" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let v of ['red','green','blue'])</text>
+  <text x="64" y="538" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// red green blue</text>
+  <text x="64" y="574" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let a in ['a','b','c','d']) // 0 1 2 3</text>
+  <text x="64" y="600" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let a of ['a','b','c','d']) // a b c d</text>
+  <text x="64" y="638" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...in 读取键名，for...of 读取键值；数组遍历器</text>
+  <text x="64" y="668" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">只返回具有数字索引的属性。</text>
+  <text x="64" y="706" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let arr = [3, 5, 7]; arr.foo = 'hello';</text>
+  <text x="64" y="732" font-size="16" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for...in  // "0", "1", "2", "foo"</text>
+  <text x="64" y="758" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for...of  // "3", "5", "7"</text>
+
+  <text x="560" y="444" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Set 遍历返回一个值，Map 返回 [键, 值] 数组；</text>
+  <text x="560" y="474" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">遍历顺序按照成员被添加进数据结构的顺序。</text>
+  <text x="560" y="512" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var engines = new Set(["Gecko", "Trident",</text>
+  <text x="560" y="538" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  "Webkit", "Webkit"]);</text>
+  <text x="560" y="564" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (var e of engines) // Gecko Trident Webkit</text>
+  <text x="560" y="600" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (var [name, value] of es6) { ... }</text>
+  <text x="560" y="626" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// edition: 6</text>
+  <text x="560" y="652" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// committee: TC39</text>
+  <text x="560" y="678" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// standard: ECMA-262</text>
+  <text x="560" y="714" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let pair of map) // ['a', 1] ['b', 2]</text>
+  <text x="560" y="740" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let [key, value] of map) // a : 1 / b : 2</text>
+
+  <rect x="40" y="830" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="830" width="8" height="420" rx="4" fill="#EA580C"/>
+  <text x="64" y="874" font-size="22" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 计算生成的数据结构 与 类似数组的对象</text>
+  <text x="64" y="916" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">数组、Set、Map 都部署 entries()、keys()、values()，</text>
+  <text x="64" y="946" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">调用后都返回遍历器对象；Map 默认调用 entries。</text>
+  <text x="64" y="984" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let arr = ['a', 'b', 'c'];</text>
+  <text x="64" y="1010" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let pair of arr.entries()) {</text>
+  <text x="64" y="1036" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(pair); }</text>
+  <text x="64" y="1062" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// [0, 'a']  [1, 'b']  [2, 'c']</text>
+  <text x="64" y="1100" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类似数组的对象：字符串、DOM NodeList、arguments。</text>
+  <text x="64" y="1136" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let s of "hello") // h e l l o</text>
+  <text x="64" y="1162" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let x of 'a\uD83D\uDC0A')</text>
+  <text x="64" y="1188" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 'a' 与 '\uD83D\uDC0A'（32 位 UTF-16）</text>
+  <text x="64" y="1224" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">arrayLike 直接 for...of 报错，用 Array.from 转为数组。</text>
+
+  <text x="560" y="916" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">entries()：遍历 [键名, 键值] 数组（数组键名</text>
+  <text x="560" y="946" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">就是索引值，Set 键名与键值相同）。</text>
+  <text x="560" y="984" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let arrayLike = { length: 2, 0: 'a', 1: 'b' };</text>
+  <text x="560" y="1010" font-size="16" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 报错：for (let x of arrayLike) { ... }</text>
+  <text x="560" y="1036" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确：for (let x of Array.from(arrayLike))</text>
+  <text x="560" y="1100" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">arguments 对象与 DOM NodeList 对象可以直接</text>
+  <text x="560" y="1130" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使用 for...of；字符串会正确识别 32 位 UTF-16 字符。</text>
+  <text x="560" y="1166" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let p of document.querySelectorAll("p"))</text>
+  <text x="560" y="1192" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  p.classList.add("test");</text>
+
+  <rect x="40" y="1270" width="1040" height="230" rx="16" fill="#F8FAFC" stroke="#FED7AA" stroke-width="2"/>
+  <rect x="40" y="1270" width="8" height="230" rx="4" fill="#EA580C"/>
+  <text x="64" y="1314" font-size="22" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 普通对象：for...of 不能直接使用</text>
+  <text x="64" y="1350" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">普通对象必须部署 Iterator 接口后才能使用；</text>
+  <text x="64" y="1380" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...in 循环依然可以用来遍历键名。</text>
+  <text x="64" y="1420" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">解决一：Object.keys(obj) 生成键名数组后遍历。</text>
+  <text x="64" y="1450" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">解决二：用 Generator 函数 entries(obj) 重新包装。</text>
+  <rect x="560" y="1330" width="505" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="578" y="1360" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let e in es6) console.log(e);</text>
+  <text x="578" y="1386" font-size="16" fill="#059669" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// edition / committee / standard</text>
+  <text x="578" y="1412" font-size="16" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let e of es6) console.log(e);</text>
+  <text x="578" y="1438" font-size="16" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// TypeError: es6[Symbol.iterator]</text>
+  <text x="578" y="1464" font-size="16" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// is not a function</text>
+
+  <rect x="40" y="1520" width="1040" height="430" rx="16" fill="#F8FAFC" stroke="#D1FAE5" stroke-width="2"/>
+  <rect x="40" y="1520" width="8" height="430" rx="4" fill="#059669"/>
+  <text x="64" y="1564" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">5. 与其他遍历语法的比较</text>
+  <text x="64" y="1604" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for：最原始；forEach：无法中途跳出，break 命令或 return 命令都不能奏效。</text>
+  <text x="64" y="1634" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...in：数组键名是字符串“0”“1”“2”，还会遍历手动添加的其他键甚至原型链</text>
+  <text x="64" y="1664" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">上的键，某些情况下以任意顺序遍历；主要针对对象，不适用于遍历数组。</text>
+  <text x="64" y="1702" font-size="17" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...of：语法简洁；可与 break、continue、return 配合；提供遍历所有数据结构的统一接口。</text>
+  <text x="64" y="1738" font-size="17" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文 break 示例：fibonacci 数列中 n 大于 1000 时跳出循环。</text>
+  <rect x="64" y="1760" width="992" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="84" y="1796" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (var n of fibonacci) {</text>
+  <text x="84" y="1824" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  if (n &gt; 1000)</text>
+  <text x="84" y="1852" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    break;</text>
+  <text x="84" y="1880" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(n);</text>
+  <text x="84" y="1908" font-size="16" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+</svg>
