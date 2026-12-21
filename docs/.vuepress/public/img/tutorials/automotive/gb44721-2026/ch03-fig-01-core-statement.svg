@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图 1 标准核心表述与 DDT 能力拆解：安全水平应至少达到正在承担动态驾驶任务的合格且专注驾驶人的水平，同时不得对用户及其他道路使用者造成不合理安全风险；三层是基准是合格且专注的驾驶人而不是完美驾驶员、系统要在 ODD 内持续执行 DDT、不能制造不合理风险且包括对车外交通参与者；DDT 能力拆解为感知、预测、规划、控制、故障处理、人机交互 6 项；能开不等于安全水平达标。" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+<title>图 1 标准核心表述与 DDT 能力拆解</title>
+<desc>标准核心表述有三层：基准是合格且专注的驾驶人，不是完美驾驶员；系统要在 ODD 内持续执行 DDT；不能制造不合理风险，包括对车外交通参与者。DDT 能力拆解 6 项：感知、预测、规划、控制、故障处理、人机交互。能开不等于安全水平达标，要证明在 ODD 场景库中系统的行为不差于合格专注驾驶人。</desc>
+<rect width="1120" height="760" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="24" fill="#2563EB" font-weight="700">图 1 标准核心表述与 DDT 能力拆解</text>
+<text x="40" y="88" font-size="16" fill="#475569">官方发布信息明确：自动驾驶系统安全水平应至少达到正在承担动态驾驶任务的</text>
+<text x="40" y="114" font-size="16" fill="#475569">合格且专注驾驶人的水平，同时不得对用户及其他道路使用者造成不合理安全风险。</text>
+<text x="40" y="158" font-size="22" fill="#2563EB" font-weight="700">标准核心表述：三层</text>
+<rect x="40" y="176" width="330" height="132" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="60" y="212" font-size="18" fill="#2563EB" font-weight="700">1 基准：合格且专注驾驶人</text>
+<text x="60" y="248" font-size="16" fill="#475569">正在承担动态驾驶任务，</text>
+<text x="60" y="274" font-size="16" fill="#475569">不是“完美驾驶员”。</text>
+<rect x="395" y="176" width="330" height="132" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="415" y="212" font-size="18" fill="#2563EB" font-weight="700">2 在 ODD 内持续执行 DDT</text>
+<text x="415" y="248" font-size="16" fill="#475569">系统要在 ODD 内</text>
+<text x="415" y="274" font-size="16" fill="#475569">持续执行 DDT。</text>
+<rect x="750" y="176" width="330" height="132" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="770" y="212" font-size="18" fill="#2563EB" font-weight="700">3 不制造不合理风险</text>
+<text x="770" y="248" font-size="16" fill="#475569">不能制造不合理风险</text>
+<text x="770" y="274" font-size="16" fill="#475569">（包括对车外交通参与者）。</text>
+<text x="40" y="352" font-size="22" fill="#2563EB" font-weight="700">DDT 能力拆解：6 项</text>
+<rect x="40" y="370" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="402" font-size="20" fill="#059669" font-weight="700">感知</text>
+<text x="60" y="438" font-size="16" fill="#475569">识别车道、车辆、行人、</text>
+<text x="60" y="464" font-size="16" fill="#475569">障碍物、交通信号、施工。</text>
+<rect x="395" y="370" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="415" y="402" font-size="20" fill="#059669" font-weight="700">预测</text>
+<text x="415" y="438" font-size="16" fill="#475569">判断他车/行人意图和运动。</text>
+<rect x="750" y="370" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="770" y="402" font-size="20" fill="#059669" font-weight="700">规划</text>
+<text x="770" y="438" font-size="16" fill="#475569">车道选择、跟车、变道、</text>
+<text x="770" y="464" font-size="16" fill="#475569">避让、匝道。</text>
+<rect x="40" y="502" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="60" y="534" font-size="20" fill="#059669" font-weight="700">控制</text>
+<text x="60" y="570" font-size="16" fill="#475569">横纵向执行，平顺、可预测。</text>
+<rect x="395" y="502" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="415" y="534" font-size="20" fill="#059669" font-weight="700">故障处理</text>
+<text x="415" y="570" font-size="16" fill="#475569">降级、MRM、安全状态。</text>
+<rect x="750" y="502" width="330" height="116" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="770" y="534" font-size="20" fill="#059669" font-weight="700">人机交互</text>
+<text x="770" y="570" font-size="16" fill="#475569">状态提示、接管请求。</text>
+<rect x="40" y="640" width="1040" height="92" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="64" y="674" font-size="18" fill="#EA580C" font-weight="700">“能开”不等于“安全水平达标”。</text>
+<text x="64" y="704" font-size="16" fill="#475569">要证明在 ODD 场景库中，系统的行为不差于合格专注驾驶人。</text>
+</svg>
