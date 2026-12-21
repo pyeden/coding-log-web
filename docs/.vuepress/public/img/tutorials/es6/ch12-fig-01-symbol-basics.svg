@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1512" width="1120" height="1512" role="img" aria-label="Symbol（一）：概述的唯一性、不能 new、typeof、类型转换，Symbol.prototype.description，以及作为属性名的 Symbol；示例与输出取自原文。">
+  <title>Symbol（一）：唯一性、description 与作为属性名</title>
+  <desc>对应原文「概述」「Symbol.prototype.description」「作为属性名的 Symbol」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1512" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Symbol（一）：唯一性、description 与作为属性名</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「概述」「Symbol.prototype.description」「作为属性名的 Symbol」</text>
+  <rect x="48" y="120" width="1024" height="590" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">一、概述：独一无二的原始数据类型</text>
+  <text x="72" y="188" font-size="16" fill="#475569">ES6 引入了一种新的原始数据类型 Symbol，表示独一无二的值</text>
+  <text x="72" y="214" font-size="16" fill="#475569">它是 JavaScript 语言的第七种数据类型，前六种是：undefined、null、Boolean、String、Number、Object</text>
+  <text x="72" y="240" font-size="16" fill="#475569">Symbol 值通过 Symbol 函数生成；Symbol 函数前不能使用 new 命令，否则会报错</text>
+  <text x="72" y="266" font-size="16" fill="#475569">Symbol 值不是对象，所以不能添加属性；typeof 的结果是 "symbol"</text>
+  <text class="mono" x="72" y="292" font-size="16" fill="#0F172A">let s = Symbol();  typeof s // "symbol"</text>
+  <text x="72" y="318" font-size="16" fill="#475569">Symbol 函数可以接受一个字符串作为参数，表示对 Symbol 实例的描述</text>
+  <text x="72" y="344" font-size="16" fill="#475569">相同参数的 Symbol 函数返回值不相等</text>
+  <text class="mono" x="72" y="370" font-size="16" fill="#0F172A">let s1 = Symbol('foo');  let s2 = Symbol('foo');  s1 === s2 // false</text>
+  <text x="72" y="396" font-size="16" fill="#475569">参数是一个对象时，会调用该对象的 toString 方法，将其转为字符串，然后才生成 Symbol 值</text>
+  <text class="mono" x="72" y="422" font-size="16" fill="#0F172A">let s1 = Symbol('foo');  let s2 = Symbol('bar');</text>
+  <text class="mono" x="72" y="448" font-size="16" fill="#0F172A">s1 // Symbol(foo)    s2 // Symbol(bar)</text>
+  <text class="mono" x="72" y="474" font-size="16" fill="#0F172A">s1.toString() // "Symbol(foo)"    s2.toString() // "Symbol(bar)"</text>
+  <text x="72" y="500" font-size="16" fill="#475569">Symbol 值不能与其他类型的值进行运算，会报错</text>
+  <text class="mono" x="72" y="526" font-size="16" fill="#0F172A">"your symbol is " + sym  // TypeError: can't convert symbol to string</text>
+  <text class="mono" x="72" y="552" font-size="16" fill="#0F172A">`your symbol is ${sym}`  // TypeError: can't convert symbol to string</text>
+  <text x="72" y="578" font-size="16" fill="#475569">但是，Symbol 值可以显式转为字符串</text>
+  <text class="mono" x="72" y="604" font-size="16" fill="#0F172A">String(sym) // 'Symbol(My symbol)'    sym.toString() // 'Symbol(My symbol)'</text>
+  <text x="72" y="630" font-size="16" fill="#475569">Symbol 值也可以转为布尔值，但是不能转为数值</text>
+  <text class="mono" x="72" y="656" font-size="16" fill="#0F172A">Boolean(sym) // true    !sym // false</text>
+  <text class="mono" x="72" y="682" font-size="16" fill="#0F172A">Number(sym) // TypeError    sym + 2 // TypeError</text>
+  <rect x="48" y="730" width="1024" height="226" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="766" font-size="22" fill="#059669" font-weight="700">二、Symbol.prototype.description（ES2019）</text>
+  <text x="72" y="798" font-size="16" fill="#475569">创建 Symbol 的时候，可以添加一个描述：const sym = Symbol('foo');</text>
+  <text x="72" y="824" font-size="16" fill="#475569">上面代码中，sym 的描述就是字符串 foo</text>
+  <text x="72" y="850" font-size="16" fill="#475569">读取描述需要将 Symbol 显式转为字符串</text>
+  <text class="mono" x="72" y="876" font-size="16" fill="#0F172A">String(sym) // "Symbol(foo)"    sym.toString() // "Symbol(foo)"</text>
+  <text x="72" y="902" font-size="16" fill="#475569">ES2019 提供了一个实例属性 description，直接返回 Symbol 的描述</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#0F172A">const sym = Symbol('foo');  sym.description // "foo"</text>
+  <rect x="48" y="976" width="1024" height="512" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1012" font-size="22" fill="#C2410C" font-weight="700">三、作为属性名的 Symbol</text>
+  <text x="72" y="1044" font-size="16" fill="#475569">每一个 Symbol 值都是不相等的，可以作为标识符用于对象的属性名，保证不会出现同名属性</text>
+  <text x="72" y="1070" font-size="16" fill="#475569">三种写法都得到同样结果：a[mySymbol] // "Hello!"</text>
+  <text class="mono" x="72" y="1096" font-size="16" fill="#0F172A">a[mySymbol] = 'Hello!';</text>
+  <text class="mono" x="72" y="1122" font-size="16" fill="#0F172A">a = { [mySymbol]: 'Hello!' };</text>
+  <text class="mono" x="72" y="1148" font-size="16" fill="#0F172A">Object.defineProperty(a, mySymbol, { value: 'Hello!' });</text>
+  <text x="72" y="1174" font-size="16" fill="#475569">注意：Symbol 值作为对象属性名时，不能用点运算符</text>
+  <text class="mono" x="72" y="1200" font-size="16" fill="#0F172A">a.mySymbol = 'Hello!';  a[mySymbol] // undefined  a['mySymbol'] // "Hello!"</text>
+  <text x="72" y="1226" font-size="16" fill="#475569">点运算符后面总是字符串，所以不会读取 mySymbol 作为标识名所指代的那个值</text>
+  <text x="72" y="1252" font-size="16" fill="#475569">同理，在对象内部使用 Symbol 值定义属性时，Symbol 值必须放在方括号之中</text>
+  <text class="mono" x="72" y="1278" font-size="16" fill="#0F172A">let obj = { [s]: function (arg) { ... } };  obj[s](123);</text>
+  <text x="72" y="1304" font-size="16" fill="#475569">采用增强的对象写法，obj 对象可以写得更简洁一些</text>
+  <text class="mono" x="72" y="1330" font-size="16" fill="#0F172A">let obj = { [s](arg) { ... } };</text>
+  <text x="72" y="1356" font-size="16" fill="#475569">Symbol 类型还可以用于定义一组常量，保证这组常量的值都是不相等的</text>
+  <text class="mono" x="72" y="1382" font-size="16" fill="#0F172A">log.levels = { DEBUG: Symbol('debug'), INFO: Symbol('info'), WARN: Symbol('warn') };</text>
+  <text class="mono" x="72" y="1408" font-size="16" fill="#0F172A">const COLOR_RED = Symbol();  const COLOR_GREEN = Symbol();</text>
+  <text x="72" y="1434" font-size="16" fill="#475569">常量使用 Symbol 值最大的好处，就是其他任何值都不可能有相同的值了</text>
+  <text x="72" y="1460" font-size="16" fill="#475569">还有一点需要注意，Symbol 值作为属性名时，该属性还是公开属性，不是私有属性</text>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1914" width="1120" height="1914" role="img" aria-label="Symbol（二）：消除魔术字符串、属性名的遍历、Symbol.for() 与 Symbol.keyFor() 全局登记，以及模块的 Singleton 模式；示例与输出取自原文。">
+  <title>Symbol（二）：消除魔术字符串、遍历、全局登记与 Singleton</title>
+  <desc>对应原文「实例：消除魔术字符串」「属性名的遍历」「Symbol.for()，Symbol.keyFor()」「实例：模块的 Singleton 模式」；图中名词与数字均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1914" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Symbol（二）：消除魔术字符串、遍历、全局登记与 Singleton</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「实例：消除魔术字符串」「属性名的遍历」「Symbol.for()，Symbol.keyFor()」「实例：模块的 Singleton 模式」</text>
+  <rect x="48" y="120" width="1024" height="356" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">一、实例：消除魔术字符串</text>
+  <text x="72" y="188" font-size="16" fill="#475569">魔术字符串指的是，在代码之中多次出现、与代码形成强耦合的某一个具体的字符串或者数值</text>
+  <text x="72" y="214" font-size="16" fill="#475569">风格良好的代码，应该尽量消除魔术字符串，改由含义清晰的变量代替</text>
+  <text class="mono" x="72" y="240" font-size="16" fill="#0F172A">function getArea(shape, options) { switch (shape) { case 'Triangle': ... } }</text>
+  <text class="mono" x="72" y="266" font-size="16" fill="#0F172A">getArea('Triangle', { width: 100, height: 100 }); // 魔术字符串</text>
+  <text x="72" y="292" font-size="16" fill="#475569">字符串 Triangle 在代码中多次出现，与代码形成“强耦合”，不利于将来的修改和维护</text>
+  <text x="72" y="318" font-size="16" fill="#475569">常用的消除魔术字符串的方法，就是把它写成一个变量</text>
+  <text class="mono" x="72" y="344" font-size="16" fill="#0F172A">const shapeType = { triangle: 'Triangle' };</text>
+  <text class="mono" x="72" y="370" font-size="16" fill="#0F172A">getArea(shapeType.triangle, { width: 100, height: 100 });</text>
+  <text x="72" y="396" font-size="16" fill="#475569">把 Triangle 写成 shapeType 对象的 triangle 属性，这样就消除了强耦合</text>
+  <text x="72" y="422" font-size="16" fill="#475569">shapeType.triangle 等于哪个值并不重要，只要确保不会跟其他 shapeType 属性的值冲突</text>
+  <text class="mono" x="72" y="448" font-size="16" fill="#0F172A">const shapeType = { triangle: Symbol() };  // 其他地方都不用修改</text>
+  <rect x="48" y="496" width="1024" height="460" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="532" font-size="22" fill="#059669" font-weight="700">二、属性名的遍历</text>
+  <text x="72" y="564" font-size="16" fill="#475569">Symbol 作为属性名，遍历对象的时候，该属性不会出现在 for...in、for...of 循环中</text>
+  <text x="72" y="590" font-size="16" fill="#475569">也不会被 Object.keys()、Object.getOwnPropertyNames()、JSON.stringify() 返回</text>
+  <text x="72" y="616" font-size="16" fill="#475569">它也不是私有属性；Object.getOwnPropertySymbols() 可以获取指定对象的所有 Symbol 属性名</text>
+  <text x="72" y="642" font-size="16" fill="#475569">该方法返回一个数组，成员是当前对象的所有用作属性名的 Symbol 值</text>
+  <text class="mono" x="72" y="668" font-size="16" fill="#0F172A">const obj = {}; let a = Symbol('a'); let b = Symbol('b');</text>
+  <text class="mono" x="72" y="694" font-size="16" fill="#0F172A">obj[a] = 'Hello'; obj[b] = 'World';</text>
+  <text class="mono" x="72" y="720" font-size="16" fill="#0F172A">Object.getOwnPropertySymbols(obj) // [Symbol(a), Symbol(b)]</text>
+  <text class="mono" x="72" y="746" font-size="16" fill="#0F172A">Object.getOwnPropertyNames(obj) // []</text>
+  <text class="mono" x="72" y="772" font-size="16" fill="#0F172A">for (let i in obj) { console.log(i); } // 无输出</text>
+  <text x="72" y="798" font-size="16" fill="#475569">Reflect.ownKeys() 方法可以返回所有类型的键名，包括常规键名和 Symbol 键名</text>
+  <text class="mono" x="72" y="824" font-size="16" fill="#0F172A">let obj = { [Symbol('my_key')]: 1, enum: 2, nonEnum: 3 };</text>
+  <text class="mono" x="72" y="850" font-size="16" fill="#0F172A">Reflect.ownKeys(obj) // ["enum", "nonEnum", Symbol(my_key)]</text>
+  <text x="72" y="876" font-size="16" fill="#475569">以 Symbol 值作为键名，不会被常规方法遍历得到，可用于只用于内部的方法</text>
+  <text class="mono" x="72" y="902" font-size="16" fill="#0F172A">let size = Symbol('size');  class Collection { constructor() { this[size] = 0; } ... }</text>
+  <text class="mono" x="72" y="928" font-size="16" fill="#0F172A">Object.keys(x) // ['0']  Object.getOwnPropertySymbols(x) // [Symbol(size)]</text>
+  <rect x="48" y="976" width="1024" height="460" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1012" font-size="22" fill="#C2410C" font-weight="700">三、Symbol.for() 与 Symbol.keyFor()</text>
+  <text x="72" y="1044" font-size="16" fill="#475569">有时，我们希望重新使用同一个 Symbol 值，Symbol.for() 方法可以做到这一点</text>
+  <text x="72" y="1070" font-size="16" fill="#475569">它接受一个字符串作为参数，然后搜索有没有以该参数作为名称的 Symbol 值</text>
+  <text x="72" y="1096" font-size="16" fill="#475569">如果有，就返回这个 Symbol 值，否则就新建一个以该字符串为名称的 Symbol 值，并将其注册到全局</text>
+  <text class="mono" x="72" y="1122" font-size="16" fill="#0F172A">let s1 = Symbol.for('foo'); let s2 = Symbol.for('foo');  s1 === s2 // true</text>
+  <text x="72" y="1148" font-size="16" fill="#475569">Symbol.for() 与 Symbol() 都会生成新的 Symbol；区别是前者会被登记在全局环境中供搜索，后者不会</text>
+  <text class="mono" x="72" y="1174" font-size="16" fill="#0F172A">Symbol.for("bar") === Symbol.for("bar") // true</text>
+  <text class="mono" x="72" y="1200" font-size="16" fill="#0F172A">Symbol("bar") === Symbol("bar") // false</text>
+  <text x="72" y="1226" font-size="16" fill="#475569">Symbol.keyFor() 方法返回一个已登记的 Symbol 类型值的 key</text>
+  <text class="mono" x="72" y="1252" font-size="16" fill="#0F172A">let s1 = Symbol.for("foo"); Symbol.keyFor(s1) // "foo"</text>
+  <text class="mono" x="72" y="1278" font-size="16" fill="#0F172A">let s2 = Symbol("foo"); Symbol.keyFor(s2) // undefined</text>
+  <text x="72" y="1304" font-size="16" fill="#475569">Symbol.for() 为 Symbol 值登记的名字，是全局环境的，不管有没有在全局环境运行</text>
+  <text class="mono" x="72" y="1330" font-size="16" fill="#0F172A">function foo() { return Symbol.for('bar'); }  const x = foo(); const y = Symbol.for('bar');</text>
+  <text class="mono" x="72" y="1356" font-size="16" fill="#0F172A">console.log(x === y); // true</text>
+  <text x="72" y="1382" font-size="16" fill="#475569">这个全局登记特性，可以用在不同的 iframe 或 service worker 中取到同一个值</text>
+  <text class="mono" x="72" y="1408" font-size="16" fill="#0F172A">iframe.contentWindow.Symbol.for('foo') === Symbol.for('foo') // true</text>
+  <rect x="48" y="1456" width="1024" height="434" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1492" font-size="22" fill="#2563EB" font-weight="700">四、实例：模块的 Singleton 模式</text>
+  <text x="72" y="1524" font-size="16" fill="#475569">Singleton 模式指的是调用一个类，任何时候返回的都是同一个实例</text>
+  <text x="72" y="1550" font-size="16" fill="#475569">对于 Node 来说，模块文件可以看成是一个类</text>
+  <text x="72" y="1576" font-size="16" fill="#475569">容易想到，可以把实例放到顶层对象 global</text>
+  <text class="mono" x="72" y="1602" font-size="16" fill="#0F172A">if (!global._foo) { global._foo = new A(); }  module.exports = global._foo;</text>
+  <text x="72" y="1628" font-size="16" fill="#475569">但是，这里有一个问题，全局变量 global._foo 是可写的，任何文件都可以修改</text>
+  <text class="mono" x="72" y="1654" font-size="16" fill="#0F172A">global._foo = { foo: 'world' };  const a = require('./mod.js');</text>
+  <text x="72" y="1680" font-size="16" fill="#475569">为了防止这种情况出现，我们就可以使用 Symbol</text>
+  <text class="mono" x="72" y="1706" font-size="16" fill="#0F172A">const FOO_KEY = Symbol.for('foo');</text>
+  <text class="mono" x="72" y="1732" font-size="16" fill="#0F172A">if (!global[FOO_KEY]) { global[FOO_KEY] = new A(); }  module.exports = global[FOO_KEY];</text>
+  <text x="72" y="1758" font-size="16" fill="#475569">可以保证 global[FOO_KEY] 不会被无意间覆盖，但还是可以被改写</text>
+  <text class="mono" x="72" y="1784" font-size="16" fill="#0F172A">global[Symbol.for('foo')] = { foo: 'world' };  const a = require('./mod.js');</text>
+  <text x="72" y="1810" font-size="16" fill="#475569">如果键名使用 Symbol 方法生成，那么外部将无法引用这个值，当然也就无法改写</text>
+  <text class="mono" x="72" y="1836" font-size="16" fill="#0F172A">const FOO_KEY = Symbol('foo');  // 后面代码相同 ……</text>
+  <text x="72" y="1862" font-size="16" fill="#475569">但多次执行这个脚本，每次得到的 FOO_KEY 都是不一样的；Node 会缓存脚本执行结果，但用户可以手动清除缓存</text>
+</svg>

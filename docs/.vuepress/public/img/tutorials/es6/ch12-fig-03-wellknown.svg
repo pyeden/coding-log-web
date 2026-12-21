@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1712" width="1120" height="1712" role="img" aria-label="Symbol（三）：ES6 提供的 11 个内置 Symbol 值，包括 hasInstance、isConcatSpreadable、species、match、replace、search、split、iterator、toPrimitive、toStringTag、unscopables。">
+  <title>Symbol（三）：11 个内置的 Symbol 值</title>
+  <desc>对应原文「内置的 Symbol 值」；11 个内置 Symbol 值的用途与示例均来自原文。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1712" fill="#FFFFFF"/>
+  <text x="48" y="54" font-size="26" fill="#0F172A" font-weight="700">Symbol（三）：11 个内置的 Symbol 值</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「内置的 Symbol 值」的 11 个三级小节；示例与输出取自原文</text>
+  <rect x="48" y="120" width="1024" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="156" font-size="22" fill="#2563EB" font-weight="700">1. Symbol.hasInstance</text>
+  <text x="72" y="188" font-size="16" fill="#475569">当其他对象使用 instanceof 运算符，判断是否为该对象的实例时，会调用这个方法</text>
+  <text x="72" y="214" font-size="16" fill="#475569">例：[1, 2, 3] instanceof new MyClass() // true；2 instanceof Even // true</text>
+  <rect x="48" y="262" width="1024" height="122" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="298" font-size="22" fill="#059669" font-weight="700">2. Symbol.isConcatSpreadable</text>
+  <text x="72" y="330" font-size="16" fill="#475569">等于一个布尔值，表示该对象用于 Array.prototype.concat() 时，是否可以展开</text>
+  <text x="72" y="356" font-size="16" fill="#475569">数组默认可以展开（默认 undefined）；类似数组的对象默认不展开，设为 true 才可以展开</text>
+  <rect x="48" y="404" width="1024" height="122" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="440" font-size="22" fill="#C2410C" font-weight="700">3. Symbol.species</text>
+  <text x="72" y="472" font-size="16" fill="#475569">指向一个构造函数；创建衍生对象时，会使用该属性</text>
+  <text x="72" y="498" font-size="16" fill="#475569">例：b instanceof MyArray // false；b instanceof Array // true；定义时要采用 get 取值器</text>
+  <rect x="48" y="546" width="1024" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="582" font-size="22" fill="#2563EB" font-weight="700">4. Symbol.match</text>
+  <text x="72" y="614" font-size="16" fill="#475569">指向一个函数；当执行 str.match(myObject) 时，如果该属性存在，会调用它，返回该方法的返回值</text>
+  <text x="72" y="640" font-size="16" fill="#475569">例：'e'.match(new MyMatcher()) // 1</text>
+  <rect x="48" y="688" width="1024" height="122" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="724" font-size="22" fill="#059669" font-weight="700">5. Symbol.replace</text>
+  <text x="72" y="756" font-size="16" fill="#475569">指向一个方法；当该对象被 String.prototype.replace 方法调用时，会返回该方法的返回值</text>
+  <text x="72" y="782" font-size="16" fill="#475569">例：'Hello'.replace(x, 'World') // ["Hello", "World"]</text>
+  <rect x="48" y="830" width="1024" height="122" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="866" font-size="22" fill="#C2410C" font-weight="700">6. Symbol.search</text>
+  <text x="72" y="898" font-size="16" fill="#475569">指向一个方法；当该对象被 String.prototype.search 方法调用时，会返回该方法的返回值</text>
+  <text x="72" y="924" font-size="16" fill="#475569">例：'foobar'.search(new MySearch('foo')) // 0</text>
+  <rect x="48" y="972" width="1024" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1008" font-size="22" fill="#2563EB" font-weight="700">7. Symbol.split</text>
+  <text x="72" y="1040" font-size="16" fill="#475569">指向一个方法；当该对象被 String.prototype.split 方法调用时，会返回该方法的返回值</text>
+  <text x="72" y="1066" font-size="16" fill="#475569">例：'foobar'.split(new MySplitter('foo')) // ['', 'bar']</text>
+  <rect x="48" y="1114" width="1024" height="122" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1150" font-size="22" fill="#059669" font-weight="700">8. Symbol.iterator</text>
+  <text x="72" y="1182" font-size="16" fill="#475569">指向该对象的默认遍历器方法；对象进行 for...of 循环时，会调用 Symbol.iterator 方法</text>
+  <text x="72" y="1208" font-size="16" fill="#475569">例：[...myIterable] // [1, 2, 3]</text>
+  <rect x="48" y="1256" width="1024" height="148" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="72" y="1292" font-size="22" fill="#C2410C" font-weight="700">9. Symbol.toPrimitive</text>
+  <text x="72" y="1324" font-size="16" fill="#475569">指向一个方法；该对象被转为原始类型的值时，会调用这个方法，返回该对象对应的原始类型值</text>
+  <text x="72" y="1350" font-size="16" fill="#475569">被调用时接受一个字符串参数，表示当前运算的模式：Number / String / Default</text>
+  <text x="72" y="1376" font-size="16" fill="#475569">例：2 * obj // 246；3 + obj // '3default'；String(obj) // 'str'</text>
+  <rect x="48" y="1424" width="1024" height="122" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="72" y="1460" font-size="22" fill="#2563EB" font-weight="700">10. Symbol.toStringTag</text>
+  <text x="72" y="1492" font-size="16" fill="#475569">指向一个方法；调用 Object.prototype.toString 时，返回值会出现在返回的字符串之中</text>
+  <text x="72" y="1518" font-size="16" fill="#475569">例：({[Symbol.toStringTag]: 'Foo'}.toString()) // "[object Foo]"</text>
+  <rect x="48" y="1566" width="1024" height="122" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="1602" font-size="22" fill="#059669" font-weight="700">11. Symbol.unscopables</text>
+  <text x="72" y="1634" font-size="16" fill="#475569">指向一个对象；该对象指定了使用 with 关键字时，哪些属性会被 with 环境排除</text>
+  <text x="72" y="1660" font-size="16" fill="#475569">数组有 7 个属性会被 with 命令排除：copyWithin、entries、fill、find、findIndex、includes、keys</text>
+</svg>
