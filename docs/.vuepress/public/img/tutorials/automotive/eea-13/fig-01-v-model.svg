@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 1 V 模型：左侧分解与右侧验证。左侧为整车需求、系统架构、子系统需求、软件/硬件设计；右侧为单元测试、集成测试、系统测试、整车验证；通信矩阵与诊断规范同时出现在左右两侧，既是设计输入，也是验收依据。">
+  <title>图 1 V 模型：左侧分解与右侧验证</title>
+  <desc>依据原文核心概念绘制：V 模型左侧是分解，依次为整车需求、系统架构、子系统需求、软件/硬件设计；右侧是验证，依次为单元测试、集成测试、系统测试、整车验证。EEA 的特殊之处在于通信矩阵和诊断规范同时出现在左右两侧，它们既是设计输入，也是验收依据。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrBlue1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrGray1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 1 V 模型：左侧分解，右侧验证</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">EEA 的特殊之处在于通信矩阵和诊断规范同时出现在左右两侧</text>
+
+  <text x="64" y="132" font-size="20" font-weight="700" fill="#2563EB">左侧：分解</text>
+  <text x="636" y="132" font-size="20" font-weight="700" fill="#059669">右侧：验证</text>
+
+  <rect x="64" y="146" width="420" height="74" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="274" y="190" font-size="22" font-weight="700" fill="#2563EB" text-anchor="middle">整车需求</text>
+
+  <rect x="64" y="242" width="420" height="74" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="274" y="286" font-size="22" font-weight="700" fill="#2563EB" text-anchor="middle">系统架构</text>
+
+  <rect x="64" y="338" width="420" height="74" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="274" y="382" font-size="22" font-weight="700" fill="#2563EB" text-anchor="middle">子系统需求</text>
+
+  <rect x="64" y="434" width="420" height="74" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="274" y="478" font-size="22" font-weight="700" fill="#2563EB" text-anchor="middle">软件/硬件设计</text>
+
+  <line x1="274" y1="222" x2="274" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue1)"/>
+  <line x1="274" y1="318" x2="274" y2="336" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue1)"/>
+  <line x1="274" y1="414" x2="274" y2="432" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue1)"/>
+
+  <rect x="636" y="146" width="420" height="74" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="846" y="190" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">整车验证</text>
+
+  <rect x="636" y="242" width="420" height="74" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="846" y="286" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">系统测试</text>
+
+  <rect x="636" y="338" width="420" height="74" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="846" y="382" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">集成测试</text>
+
+  <rect x="636" y="434" width="420" height="74" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="846" y="478" font-size="22" font-weight="700" fill="#059669" text-anchor="middle">单元测试</text>
+
+  <line x1="846" y1="432" x2="846" y2="414" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen1)"/>
+  <line x1="846" y1="336" x2="846" y2="318" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen1)"/>
+  <line x1="846" y1="240" x2="846" y2="222" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen1)"/>
+
+  <line x1="484" y1="471" x2="634" y2="471" stroke="#475569" stroke-width="2" marker-end="url(#arrGray1)"/>
+
+  <rect x="48" y="536" width="1024" height="122" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="12"/>
+  <text x="72" y="570" font-size="20" font-weight="700" fill="#C2410C">通信矩阵 与 诊断规范：同时出现在左右两侧</text>
+
+  <rect x="72" y="590" width="470" height="48" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.2" rx="8"/>
+  <text x="92" y="621" font-size="18" font-weight="700" fill="#C2410C">通信矩阵：既是设计输入，也是验收依据</text>
+
+  <rect x="578" y="590" width="470" height="48" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.2" rx="8"/>
+  <text x="598" y="621" font-size="18" font-weight="700" fill="#C2410C">诊断规范：既是设计输入，也是验收依据</text>
+
+  <text x="64" y="706" font-size="16" font-weight="400" fill="#475569">EEA 的特殊之处在于「通信矩阵」和「诊断规范」同时出现在左右两侧——它们既是设计输入，也是验收依据。</text>
+</svg>

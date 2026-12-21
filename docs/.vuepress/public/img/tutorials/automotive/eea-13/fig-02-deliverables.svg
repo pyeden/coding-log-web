@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="图 2 交付物与验收表，以及不能跳的验证层次。表格列出拓扑图、通信矩阵、诊断规范、配电方案、安全概念各自的主要读者与验收方式；验证层次依次为台架验证、HIL、实车验证，分别验证通信与时序、逻辑与故障注入、电磁兼容与真实工况。">
+  <title>图 2 交付物与验收，以及不能跳的验证层次</title>
+  <desc>依据原文关键设计与示例「交付物与验收」和核心概念中的验证层次绘制：交付物表五行分别为拓扑图、通信矩阵、诊断规范、配电方案、安全概念，对应各自的主要读者与验收方式；验收的关键是可执行。验证层次不能跳：台架验证通信与时序，HIL 验证逻辑与故障注入，实车验证电磁兼容与真实工况；跳过台架直接上实车，问题会以偶发的形式出现，定位成本翻十倍。</desc>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrGray2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="840" fill="#FFFFFF"/>
+
+  <text x="48" y="56" font-size="26" font-weight="700" fill="#2563EB">图 2 交付物与验收，以及不能跳的验证层次</text>
+  <text x="48" y="92" font-size="16" font-weight="400" fill="#475569">交付物是架构工作的可见成果；缺任何一项，集成阶段都会以「需求不明」的形式返工</text>
+
+  <rect x="48" y="120" width="1024" height="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="64" y="151" font-size="18" font-weight="700" fill="#2563EB">交付物</text>
+  <text x="284" y="151" font-size="18" font-weight="700" fill="#2563EB">主要读者</text>
+  <text x="624" y="151" font-size="18" font-weight="700" fill="#2563EB">验收方式</text>
+
+  <rect x="48" y="168" width="1024" height="62" fill="#FFFFFF" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="206" font-size="17" font-weight="700" fill="#2563EB">拓扑图</text>
+  <text x="284" y="206" font-size="16" font-weight="400" fill="#475569">系统、线束、采购</text>
+  <text x="624" y="206" font-size="16" font-weight="400" fill="#475569">评审 + 与 BOM 一致性检查</text>
+
+  <rect x="48" y="230" width="1024" height="62" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="268" font-size="17" font-weight="700" fill="#2563EB">通信矩阵</text>
+  <text x="284" y="268" font-size="16" font-weight="400" fill="#475569">软件、测试</text>
+  <text x="624" y="268" font-size="16" font-weight="400" fill="#475569">加载到工具无冲突，负载仿真通过</text>
+
+  <rect x="48" y="292" width="1024" height="62" fill="#FFFFFF" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="330" font-size="17" font-weight="700" fill="#2563EB">诊断规范</text>
+  <text x="284" y="330" font-size="16" font-weight="400" fill="#475569">售后、产线、OTA</text>
+  <text x="624" y="330" font-size="16" font-weight="400" fill="#475569">用例覆盖关键服务与 NRC</text>
+
+  <rect x="48" y="354" width="1024" height="62" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="392" font-size="17" font-weight="700" fill="#2563EB">配电方案</text>
+  <text x="284" y="392" font-size="16" font-weight="400" fill="#475569">电气、工艺</text>
+  <text x="624" y="392" font-size="16" font-weight="400" fill="#475569">压降与温升核算复核</text>
+
+  <rect x="48" y="416" width="1024" height="62" fill="#FFFFFF" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="454" font-size="17" font-weight="700" fill="#2563EB">安全概念</text>
+  <text x="284" y="454" font-size="16" font-weight="400" fill="#475569">安全经理、审核</text>
+  <text x="624" y="454" font-size="16" font-weight="400" fill="#475569">危害分析与目标追溯完整</text>
+
+  <text x="48" y="504" font-size="16" font-weight="400" fill="#C2410C">验收的关键是「可执行」：一份只能人读的矩阵，在集成时等于没有。</text>
+
+  <rect x="48" y="526" width="1024" height="254" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" rx="12"/>
+  <text x="72" y="562" font-size="22" font-weight="700" fill="#059669">验证层次不能跳</text>
+
+  <rect x="72" y="582" width="280" height="96" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="10"/>
+  <text x="212" y="620" font-size="20" font-weight="700" fill="#2563EB" text-anchor="middle">台架验证</text>
+  <text x="212" y="652" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">验证通信与时序</text>
+
+  <line x1="354" y1="630" x2="418" y2="630" stroke="#475569" stroke-width="2" marker-end="url(#arrGray2)"/>
+
+  <rect x="420" y="582" width="280" height="96" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="10"/>
+  <text x="560" y="620" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">HIL（硬件在环）</text>
+  <text x="560" y="652" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">验证逻辑与故障注入</text>
+
+  <line x1="702" y1="630" x2="766" y2="630" stroke="#475569" stroke-width="2" marker-end="url(#arrGray2)"/>
+
+  <rect x="768" y="582" width="280" height="96" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" rx="10"/>
+  <text x="908" y="620" font-size="20" font-weight="700" fill="#C2410C" text-anchor="middle">实车验证</text>
+  <text x="908" y="652" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">验证电磁兼容与真实工况</text>
+
+  <text x="72" y="720" font-size="16" font-weight="400" fill="#475569">跳过台架直接上实车，问题会以「偶发」的形式出现，定位成本翻十倍。</text>
+  <text x="72" y="750" font-size="16" font-weight="400" fill="#475569">常见工具链组合：需求管理工具 + 架构建模工具 + AUTOSAR 配置工具 + HIL 测试平台。</text>
+</svg>
