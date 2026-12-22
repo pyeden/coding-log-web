@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1600" viewBox="0 0 1120 1600" role="img" aria-label="图 2 特殊类型：any 类型的 notSure 与 any[] 数组、void 类型的 warnUser 函数与 unusable 变量、null 和 undefined、never 的 error 函数、object 的 create 声明与 OK / Error 判断。">
+<title>图 2 特殊类型：any、void、null 和 undefined、never、object</title>
+<desc>按原文「any」「void」「null 和 undefined」「never」「object」五节画出：let notSure: any = 4 可以依次赋值字符串与布尔；let list: any[] 混合类型数组；function warnUser(): void；let unusable: void = undefined；let u: undefined 与 let n: null；--strictNullChecks 与联合类型 string | null | undefined；never 的 error 函数 throw new Error；object 的 create(o: object | null) 与 create({ prop: 0 }) OK、create(42) Error。</desc>
+<rect width="1120" height="1600" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 2 特殊类型：any、void、null 和 undefined、never、object</text>
+<text x="40" y="90" font-size="17" fill="#475569">代码示例与要点均取自原文对应小节，注释 // OK 与 // Error 保留原文写法</text>
+<rect x="32" y="112" width="1056" height="310" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="152" font-size="22" fill="#1D4ED8" font-weight="700">any：在编程阶段还不清楚类型的变量</text>
+<text x="56" y="180" font-size="16" fill="#334155">不希望类型检查器对这些值进行检查，而是直接让它们通过编译阶段的检查</text>
+<rect x="56" y="194" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="222" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let notSure: any = 4</text>
+<text x="72" y="250" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">notSure = 'maybe a string instead'</text>
+<text x="72" y="278" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">notSure = false // 也可以是个 boolean</text>
+<text x="56" y="322" font-size="16" fill="#334155">当你只知道一部分数据的类型时 any 也有用：数组可以包含不同类型的数据</text>
+<rect x="56" y="336" width="1008" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="364" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let list: any[] = [1, true, 'free']</text>
+<text x="72" y="392" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">list[1] = 100</text>
+<rect x="32" y="442" width="1056" height="280" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="482" font-size="22" fill="#047857" font-weight="700">void：没有任何类型</text>
+<text x="56" y="510" font-size="16" fill="#334155">某种程度上来说，void 类型像是与 any 类型相反；函数没有返回值时通常会见到它</text>
+<rect x="56" y="524" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="552" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function warnUser(): void {</text>
+<text x="96" y="578" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log('This is my warning message')</text>
+<text x="72" y="604" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="652" font-size="16" fill="#334155">声明一个 void 类型的变量没有什么大用，因为你只能为它赋予 undefined 和 null</text>
+<rect x="56" y="666" width="1008" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="696" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let unusable: void = undefined</text>
+<rect x="32" y="742" width="1056" height="230" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="782" font-size="22" fill="#1D4ED8" font-weight="700">null 和 undefined</text>
+<text x="56" y="810" font-size="16" fill="#334155">undefined 和 null 各自有自己的类型，分别叫做 undefined 和 null</text>
+<rect x="56" y="824" width="1008" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="852" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let u: undefined = undefined</text>
+<text x="72" y="880" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let n: null = null</text>
+<text x="56" y="916" font-size="16" fill="#334155">默认情况下 null 和 undefined 是所有类型的子类型，可以赋值给 number 类型的变量</text>
+<text x="56" y="944" font-size="16" fill="#C2410C">指定 --strictNullChecks 后只能赋值给 void 和它们各自；可用联合类型 string | null | undefined</text>
+<rect x="32" y="992" width="1056" height="270" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1032" font-size="22" fill="#1D4ED8" font-weight="700">never：永不存在的值的类型</text>
+<text x="56" y="1060" font-size="16" fill="#334155">总是会抛出异常或根本就不会有返回值的函数表达式或箭头函数表达式的返回值类型</text>
+<rect x="56" y="1074" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1102" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function error(message: string): never {</text>
+<text x="96" y="1128" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">throw new Error(message)</text>
+<text x="72" y="1154" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1202" font-size="16" fill="#334155">never 是任何类型的子类型，也可以赋值给任何类型；没有类型是 never 的子类型</text>
+<text x="56" y="1230" font-size="16" fill="#C2410C">即使 any 也不可以赋值给 never</text>
+<rect x="32" y="1282" width="1056" height="230" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1322" font-size="22" fill="#047857" font-weight="700">object：非原始类型</text>
+<text x="56" y="1350" font-size="16" fill="#334155">除 number、string、boolean、symbol、null 或 undefined 之外的类型</text>
+<text x="56" y="1378" font-size="16" fill="#334155">使用 object 类型，就可以更好的表示像 Object.create 这样的 API</text>
+<rect x="56" y="1392" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1420" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">declare function create(o: object | null): void</text>
+<text x="72" y="1448" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">create({ prop: 0 }) // OK</text>
+<text x="72" y="1476" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#B91C1C">create(42) // Error</text>
+<text x="40" y="1554" font-size="17" fill="#475569">读图顺序：any → void → null 和 undefined → never → object；橙色文字是原文的提醒与限制。</text>
+</g>
+</svg>
