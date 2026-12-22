@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="图 1 用 map 渲染列表与基础列表组件：numbers = [1,2,3] 经 map 得到由 li 元素组成的列表 listItems，再一次性放入 ul；基础列表组件 NumberList 从 props.numbers 读取数组，并在 map 回调中给 li 设置 key={number.toString()}，对应注释「记得给列表元素添加key」。">
+  <title>图 1 用 map 渲染列表与基础列表组件</title>
+  <desc>上部「渲染多个组件」引用原文注释：通过map方法将数值放入li，形成一个li标签组成的数值，在一次性放入ul；代码框给出 const numbers = [1,2,3]、const listItems = numbers.map(number =&gt; { 与 li 元素，再在 ReactDOM.render 中写成 ul 包裹 listItems。下部「基础列表组件」给出 NumberList：const numbers = props.numbers，const listItems = numbers.map(number =&gt; {，注释「记得给列表元素添加key」，li 带 key={number.toString()}，return 中返回 ul 包裹 listItems，调用处传 numbers={numbers}。</desc>
+  <rect x="0" y="0" width="1120" height="1120" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　用 map 渲染列表与基础列表组件</text>
+    <text x="40" y="86" font-size="17">把数组转化为元素列表 · map() 返回 listItems · 基础列表组件 NumberList</text>
+
+    <rect x="40" y="110" width="1040" height="330" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="330" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">渲染多个组件</text>
+    <text x="62" y="178" font-size="17">原文注释：通过map方法将数值放入li，形成一个li标签组成的数值，在一次性放入ul</text>
+
+    <rect x="62" y="194" width="600" height="228" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="222">const numbers = [1,2,3]</text>
+      <text x="80" y="248">const listItems = numbers.map(number =&gt; {</text>
+      <text x="80" y="274">  &lt;li&gt;{numbers}&lt;/li&gt;</text>
+      <text x="80" y="300">})</text>
+      <text x="80" y="326">ReactDOM.render(</text>
+      <text x="80" y="352">  &lt;ul&gt;{listItems}&lt;/ul&gt;</text>
+      <text x="80" y="378">  document.getElementById('root')</text>
+      <text x="80" y="404">)</text>
+    </g>
+
+    <rect x="678" y="194" width="380" height="228" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="698" y="224" font-size="18" font-weight="700" fill="#059669">listItems 与 ul</text>
+    <text x="698" y="256" font-size="16">原文：在 React 中，把数组转化为</text>
+    <text x="698" y="282" font-size="16">元素列表的过程是相似的。</text>
+    <text x="698" y="318" font-size="16">listItems 是 li 元素组成的列表</text>
+    <text x="698" y="346" font-size="16">再一次性放入 ul：</text>
+    <text x="698" y="374" font-size="16" font-family="Menlo, Consolas, monospace">&lt;ul&gt;{listItems}&lt;/ul&gt;</text>
+
+    <rect x="40" y="460" width="1040" height="500" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="460" width="8" height="500" rx="4" fill="#059669"/>
+    <text x="62" y="496" font-size="22" font-weight="700" fill="#059669">基础列表组件</text>
+    <text x="62" y="526" font-size="17">将列表组合成一个组件：</text>
+
+    <rect x="62" y="542" width="620" height="398" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="570">function NumberList(props){</text>
+      <text x="80" y="592">  const numbers = props.numbers</text>
+      <text x="80" y="614">  const listItems = numbers.map(number =&gt; {</text>
+      <text x="80" y="636">    // 记得给列表元素添加key</text>
+      <text x="80" y="658">    &lt;li key={number.toString()}&gt;</text>
+      <text x="80" y="680">      {number}</text>
+      <text x="80" y="702">    &lt;/li&gt;</text>
+      <text x="80" y="724">  })</text>
+      <text x="80" y="746">  return (</text>
+      <text x="80" y="768">    &lt;ul&gt;{listItems}&lt;/ul&gt;</text>
+      <text x="80" y="790">  )</text>
+      <text x="80" y="812">}</text>
+      <text x="80" y="834">const numbers = [1,2,3]</text>
+      <text x="80" y="856">ReactDOM.render(</text>
+      <text x="80" y="878">  &lt;NumberList numbers={numbers} /&gt;,</text>
+      <text x="80" y="900">  document.getElementById('root')</text>
+      <text x="80" y="922">)</text>
+    </g>
+
+    <rect x="700" y="542" width="358" height="398" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="720" y="572" font-size="18" font-weight="700" fill="#059669">NumberList</text>
+    <text x="720" y="604" font-size="16">const numbers =</text>
+    <text x="720" y="630" font-size="16">  props.numbers</text>
+    <text x="720" y="662" font-size="16">numbers.map 遍历数组</text>
+    <text x="720" y="694" font-size="16">每个 li 返回 {number}</text>
+    <text x="720" y="726" font-size="16">注释：记得给列表元素</text>
+    <text x="720" y="752" font-size="16">添加key</text>
+    <text x="720" y="784" font-size="16">return 中：</text>
+    <text x="720" y="810" font-size="16" font-family="Menlo, Consolas, monospace">&lt;ul&gt;{listItems}&lt;/ul&gt;</text>
+    <text x="720" y="846" font-size="16">调用：</text>
+    <text x="720" y="872" font-size="16" font-family="Menlo, Consolas, monospace">&lt;NumberList</text>
+    <text x="720" y="898" font-size="16" font-family="Menlo, Consolas, monospace">  numbers={numbers} /&gt;</text>
+
+    <rect x="40" y="980" width="1040" height="110" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="980" width="8" height="110" rx="4" fill="#EA580C"/>
+    <text x="62" y="1016" font-size="18" font-weight="700" fill="#EA580C">给 map() 返回的每个 li 设置 key</text>
+    <text x="62" y="1046" font-size="16" font-family="Menlo, Consolas, monospace">&lt;li key={number.toString()}&gt; ... &lt;/li&gt;</text>
+    <text x="62" y="1074" font-size="16" fill="#C2410C">原文注释：记得给列表元素添加key</text>
+  </g>
+</svg>

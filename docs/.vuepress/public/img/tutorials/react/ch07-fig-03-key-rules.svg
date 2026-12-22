@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1500" width="1120" height="1500" role="img" aria-label="图 3 key 的兄弟唯一规则、不能用 key 当 props 名与在 JSX 中嵌入 map：数组元素的 key 在兄弟节点之间必须唯一但不需要全局唯一，Blog 的 sidebar 与 content 两个不同数组都使用 post.id；key 会传递给 React 但不会传递给组件，Post 可以读出 props.id 却不能读出 props.key；JSX 允许在大括号中嵌入 map() 返回的结果。">
+  <title>图 3 兄弟唯一、key 不当 props 与 JSX 中嵌入 map()</title>
+  <desc>上部引用原文：数组元素中使用的 key 在其兄弟节点之间应该是独一无二的，然而不需要是全局唯一的，当我们生成两个不同的数组时可以使用相同的 key 值；Blog 示例的 sidebar 与 content 分别用 key={post.id}，posts 中有 id: 1 的 Hello World 与 id: 2 的 Installation。中部引用：key 会传递信息给 React 但不会传递给你的组件，需要用其他属性名显式传递；Post 的示例同时写 key={post.id}、id={post.id}、title={post.title}，并说明 Post 组件可以读出 props.id 但是不能读出 props.key。下部引用「在 JSX 中嵌入 map()」：JSX 允许在大括号中嵌入任何表达式，所以可以内联 map() 返回的结果；NumberList 在大括号里写 numbers.map 并返回带 key={number.toString()} 与 value={number} 的 ListItem，原文提醒 map() 嵌套太多层级时可以考虑提取组件。</desc>
+  <rect x="0" y="0" width="1120" height="1500" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　兄弟唯一 · key 不当 props · JSX 中嵌入 map()</text>
+    <text x="40" y="86" font-size="17">key 在兄弟节点之间必须唯一 · key 不会传给组件 · 在大括号中内联 map()</text>
+
+    <rect x="40" y="110" width="1040" height="640" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="640" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">key 只是在兄弟节点之间必须唯一</text>
+    <text x="62" y="180" font-size="17">数组元素中使用的 key 在其兄弟节点之间应该是独一无二的。然而，它们不需要是全局唯一的。</text>
+    <text x="62" y="208" font-size="17">当我们生成两个不同的数组时，我们可以使用相同的 key 值。</text>
+
+    <rect x="62" y="228" width="620" height="500" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="256">function Blog(props) {</text>
+      <text x="80" y="277">  const sidebar = (</text>
+      <text x="80" y="298">    &lt;ul&gt;</text>
+      <text x="80" y="319">      {props.posts.map((post) =&gt;</text>
+      <text x="80" y="340">        &lt;li key={post.id}&gt;{post.title}&lt;/li&gt;</text>
+      <text x="80" y="361">      )}</text>
+      <text x="80" y="382">    &lt;/ul&gt;</text>
+      <text x="80" y="403">  );</text>
+      <text x="80" y="424">  const content = props.posts.map((post) =&gt;</text>
+      <text x="80" y="445">    &lt;div key={post.id}&gt;</text>
+      <text x="80" y="466">      &lt;h3&gt;{post.title}&lt;/h3&gt;</text>
+      <text x="80" y="487">      &lt;p&gt;{post.content}&lt;/p&gt;</text>
+      <text x="80" y="508">    &lt;/div&gt;</text>
+      <text x="80" y="529">  );</text>
+      <text x="80" y="550">  return (</text>
+      <text x="80" y="571">    &lt;div&gt;</text>
+      <text x="80" y="592">      {sidebar}</text>
+      <text x="80" y="613">      &lt;hr /&gt;</text>
+      <text x="80" y="634">      {content}</text>
+      <text x="80" y="655">    &lt;/div&gt;</text>
+      <text x="80" y="676">  );</text>
+      <text x="80" y="697">}</text>
+    </g>
+
+    <rect x="700" y="228" width="358" height="500" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="720" y="258" font-size="18" font-weight="700" fill="#2563EB">posts 两条数据</text>
+
+    <rect x="720" y="272" width="318" height="132" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+    <text x="736" y="300" font-size="16" font-weight="700">id: 1</text>
+    <text x="736" y="326" font-size="16">title: 'Hello World'</text>
+    <text x="736" y="352" font-size="16">content: 'Welcome to</text>
+    <text x="736" y="376" font-size="16">learning React!'</text>
+
+    <rect x="720" y="416" width="318" height="132" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+    <text x="736" y="444" font-size="16" font-weight="700">id: 2</text>
+    <text x="736" y="470" font-size="16">title: 'Installation'</text>
+    <text x="736" y="496" font-size="16">content: 'You can install</text>
+    <text x="736" y="520" font-size="16">React from npm.'</text>
+
+    <text x="720" y="584" font-size="16" fill="#059669">两个不同的数组：</text>
+    <text x="720" y="610" font-size="16" fill="#059669">sidebar 与 content</text>
+    <text x="720" y="642" font-size="16">都可以使用相同的 key 值</text>
+    <text x="720" y="668" font-size="16" font-family="Menlo, Consolas, monospace">post.id</text>
+    <text x="720" y="704" font-size="16">key 不需要是全局唯一的</text>
+
+    <rect x="40" y="770" width="1040" height="290" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="770" width="8" height="290" rx="4" fill="#EA580C"/>
+    <text x="62" y="806" font-size="22" font-weight="700" fill="#EA580C">不能用 key 当 props 名传给子组件</text>
+    <text x="62" y="840" font-size="17">key 会传递信息给 React ，但不会传递给你的组件。</text>
+    <text x="62" y="868" font-size="17">如果你的组件中需要使用 key 属性的值，请用其他属性名显式传递这个值：</text>
+
+    <rect x="62" y="886" width="520" height="150" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="914">const content = posts.map((post) =&gt;</text>
+      <text x="80" y="936">  &lt;Post</text>
+      <text x="80" y="958">    key={post.id}</text>
+      <text x="80" y="980">    id={post.id}</text>
+      <text x="80" y="1002">    title={post.title} /&gt;</text>
+      <text x="80" y="1024">);</text>
+    </g>
+
+    <rect x="600" y="886" width="458" height="150" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="620" y="916" font-size="18" font-weight="700" fill="#EA580C">Post 能读出什么？</text>
+    <text x="620" y="946" font-size="16" fill="#059669">props.id 可以读出</text>
+    <text x="620" y="974" font-size="16" fill="#C2410C">props.key 不能读出</text>
+    <text x="620" y="1006" font-size="16">需要 key 的值时，用其他</text>
+    <text x="620" y="1030" font-size="16">属性名显式传递</text>
+
+    <rect x="40" y="1080" width="1040" height="390" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="1080" width="8" height="390" rx="4" fill="#059669"/>
+    <text x="62" y="1116" font-size="22" font-weight="700" fill="#059669">在 JSX 中嵌入 map()</text>
+    <text x="62" y="1150" font-size="17">JSX 允许在大括号中嵌入任何表达式，所以我们可以内联 map() 返回的结果：</text>
+
+    <rect x="62" y="1168" width="620" height="280" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="1196">function NumberList(props) {</text>
+      <text x="80" y="1217">  const numbers = props.numbers;</text>
+      <text x="80" y="1238">  return (</text>
+      <text x="80" y="1259">    &lt;ul&gt;</text>
+      <text x="80" y="1280">      {</text>
+      <text x="80" y="1301">        numbers.map((number) =&gt;</text>
+      <text x="80" y="1322">            &lt;ListItem key={number.toString()} value={number} /&gt;</text>
+      <text x="80" y="1343">        )</text>
+      <text x="80" y="1364">      }</text>
+      <text x="80" y="1385">    &lt;/ul&gt;</text>
+      <text x="80" y="1406">  );</text>
+      <text x="80" y="1427">}</text>
+    </g>
+
+    <rect x="700" y="1168" width="358" height="280" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="720" y="1198" font-size="18" font-weight="700" fill="#059669">原文提醒</text>
+    <text x="720" y="1230" font-size="16">这么做有时可以使你的代码</text>
+    <text x="720" y="1256" font-size="16">更清晰，但有时这种风格</text>
+    <text x="720" y="1282" font-size="16">也会被滥用。</text>
+    <text x="720" y="1318" font-size="16">如果一个 map() 嵌套了太多</text>
+    <text x="720" y="1344" font-size="16">层级，那可能就是你提取组件</text>
+    <text x="720" y="1370" font-size="16">的一个好时机。</text>
+    <text x="720" y="1406" font-size="16" fill="#C2410C">map() 中的元素要设置 key</text>
+  </g>
+</svg>
