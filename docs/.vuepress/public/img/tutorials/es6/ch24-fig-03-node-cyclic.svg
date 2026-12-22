@@ -38,7 +38,7 @@
 <text x="550" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// .js → CommonJS；.cjs → CommonJS；.mjs → ES6 模块</text>
 <rect x="40" y="656" width="1040" height="614" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="656" width="8" height="614" rx="4" fill="#059669"/>
-<text x="64" y="700" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Node.js 加载：main / exports、互相加载、路径与内部变量</text>
+<text x="64" y="700" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Node.js 加载：exports、路径与内部变量</text>
 <text x="64" y="740" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main 字段指定入口文件：import 时 Node.js 会到 </text>
 <text x="64" y="765" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">./node_modules 目录寻找模块，再按 package.json 的 </text>
 <text x="64" y="790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main 字段执行入口文件；用 require() 加载会报错，因为 </text>
