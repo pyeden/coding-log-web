@@ -229,7 +229,7 @@
 228,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/02.元素渲染.md,/pages/b5d372/,元素渲染,0,405,已上线,pm,5cfe948,2026-12-23-tutorial-react-ch02-5cfe948,2026-12-23,3新图(元素+渲染/更新已渲染元素/只更新变化部分)+教程骨架; 原文3节+4代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/1e3ca2/ 200
 229,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/03.组件&Props.md,/pages/9ac43a/,组件&Props,2,849,已图文,,,,,
 230,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/04.State&生命周期.md,/pages/1e3ca2/,State&生命周期,0,1092,已上线,pm,f00dde0,2026-12-23-tutorial-react-ch04-f00dde0,2026-12-23,3新图(class+state/正确使用State/单向数据流)+教程骨架; 原文5节+3子节+1四级+7代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/f27775/ 200
-231,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/05.事件处理.md,/pages/f27775/,事件处理,0,1135,开发中,coder,,,,
+231,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/05.事件处理.md,/pages/f27775/,事件处理,0,1135,已上线,pm,25a38d2,2026-12-23-tutorial-react-ch05-25a38d2,2026-12-23,3新图(合成事件+preventDefault/绑定方式+命名规范/传参)+教程骨架; 原文3节+2子节+7代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/8fcda8/ 200
 232,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/06.条件渲染.md,/pages/8fcda8/,条件渲染,0,668,待改造,,,,,
 233,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/07.列表&Key.md,/pages/88f4b0/,列表&Key,0,955,待改造,,,,,
 234,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/08.表单.md,/pages/002db7/,表单,0,1401,待改造,,,,,
