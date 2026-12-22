@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1240" width="1120" height="1240" role="img" aria-label="图 2 RegExp 对象与 JSON 对象：RegExp 的实例属性、实例方法、匹配规则，以及 JSON 格式、JSON.stringify 与 JSON.parse 要点">
   <title>图 2 RegExp 对象与 JSON 对象</title>
-  <desc>左欄是 RegExp 对象：两种创建方式、ignoreCase / global / multiline / flags / lastIndex / source 实例属性、test 与 exec 实例方法、5.1 到 5.10 匹配规则；右栏是 JSON 对象：JSON 格式规定、JSON.stringify 与 JSON.parse 的用法。</desc>
+  <desc>左栏是 RegExp 对象：两种创建方式、ignoreCase / global / multiline / flags / lastIndex / source 实例属性、test 与 exec 实例方法、5.1 到 5.10 匹配规则；右栏是 JSON 对象：JSON 格式规定、JSON.stringify 与 JSON.parse 的用法。</desc>
   <rect x="0" y="0" width="1120" height="1240" fill="#FFFFFF"/>
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker></defs>
   <text x="40" y="54" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#2563EB" text-anchor="start">图 2　RegExp 对象与 JSON 对象</text>

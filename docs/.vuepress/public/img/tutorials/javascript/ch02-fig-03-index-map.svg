@@ -49,8 +49,8 @@
   <line x1="930" y1="580" x2="930" y2="666" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
   <text x="915" y="625" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="end">字符串的正则方法</text>
   <line x1="560" y1="770" x2="560" y2="856" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="930" y1="770" x2="735" y2="856" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="900" y="820" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="end">toJSON</text>
+  <line x1="930" y1="770" x2="700" y2="856" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="934" y="822" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="start">toJSON</text>
   <rect x="40" y="1000" width="1040" height="200" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
   <text x="62" y="1038" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#475569" text-anchor="start">关系速记</text>
   <text x="62" y="1074" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">基础：Object 是所有对象的原型；属性描述对象控制属性的读写与遍历。</text>
