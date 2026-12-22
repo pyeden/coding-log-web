@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="图 1 Object 对象总览：概述、Object() 工具方法与 new Object() 构造函数、Object 静态方法、Object.prototype 实例方法">
+  <title>图 1 Object 对象总览</title>
+  <desc>Object 对象的总览图，包含概述、Object() 工具方法与构造函数的区别、静态方法列表，以及 valueOf、toString、toLocaleString、hasOwnProperty、propertyIsEnumerable 等实例方法。</desc>
+  <rect x="0" y="0" width="1120" height="1120" fill="#FFFFFF"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker></defs>
+  <text x="40" y="54" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#2563EB" text-anchor="start">图 1　Object 对象总览</text>
+  <text x="40" y="86" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="start">概述 · 工具方法 / 构造函数 · 静态方法 · 实例方法</text>
+  <rect x="40" y="110" width="510" height="230" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="230" rx="4" fill="#2563EB"/>
+  <text x="62" y="146" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#2563EB" text-anchor="start">概述</text>
+  <text x="62" y="178" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">所有其他对象都继承自 Object</text>
+  <text x="62" y="203" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">这些对象都是 Object 的实例</text>
+  <text x="62" y="228" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">原生方法分两类：</text>
+  <text x="62" y="253" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">① Object 自身的方法（静态方法）</text>
+  <text x="62" y="278" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">② Object.prototype 上的实例方法</text>
+  <text x="62" y="303" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">原型上的方法被所有实例共享</text>
+  <rect x="570" y="110" width="510" height="230" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="110" width="8" height="230" rx="4" fill="#059669"/>
+  <text x="592" y="146" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#059669" text-anchor="start">Object() 当作工具方法</text>
+  <text x="592" y="178" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Object() 本身是函数，可将任意值转为对象</text>
+  <text x="592" y="203" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">无参 / undefined / null → 空对象 {}</text>
+  <text x="592" y="228" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">原始类型 → 对应包装对象实例</text>
+  <text x="592" y="253" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">  Number / String / Boolean</text>
+  <text x="592" y="278" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">传入对象 → 原样返回：value === Object(value)</text>
+  <text x="592" y="303" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">isObject(value)：value === Object(value)</text>
+  <rect x="40" y="360" width="510" height="290" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="360" width="8" height="290" rx="4" fill="#059669"/>
+  <text x="62" y="396" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#059669" text-anchor="start">Object 构造函数（new）</text>
+  <text x="62" y="428" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">new Object() 生成新对象，等同于 {}</text>
+  <text x="62" y="453" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">传入对象：直接返回该对象</text>
+  <text x="62" y="478" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">传入原始类型：返回对应包装对象</text>
+  <text x="62" y="503" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Object(value)：将 value 转成对象</text>
+  <text x="62" y="528" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">new Object(value)：新生成一个对象</text>
+  <text x="62" y="553" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">两者用法相似，但语义不同</text>
+  <rect x="570" y="360" width="510" height="290" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="570" y="360" width="8" height="290" rx="4" fill="#2563EB"/>
+  <text x="592" y="396" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#2563EB" text-anchor="start">静态方法（定义在 Object 自身）</text>
+  <text x="592" y="428" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Object.keys(obj)：自身可枚举属性名数组</text>
+  <text x="592" y="453" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Object.getOwnPropertyNames(obj)：自身全部属性名</text>
+  <text x="592" y="478" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">  含不可枚举属性，如数组的 length</text>
+  <text x="592" y="503" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">defineProperty / defineProperties：定义属性</text>
+  <text x="592" y="528" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">getOwnPropertyDescriptor()：读取描述对象</text>
+  <text x="592" y="553" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">preventExtensions / seal / freeze：读写状态</text>
+  <text x="592" y="578" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Object.create() / getPrototypeOf()：原型链</text>
+  <rect x="40" y="680" width="1040" height="380" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="680" width="8" height="380" rx="4" fill="#2563EB"/>
+  <text x="62" y="716" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#2563EB" text-anchor="start">实例方法（定义在 Object.prototype）</text>
+  <text x="62" y="770" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">valueOf()：返回对象本身；自动类型转换时调用</text>
+  <text x="62" y="800" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">toString()：默认返回 "[object Object]"</text>
+  <text x="62" y="830" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">toString() 可用于判断数据类型</text>
+  <text x="62" y="860" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">toLocaleString()：返回本地字符串形式</text>
+  <text x="580" y="770" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">hasOwnProperty()：判断是否为自身属性</text>
+  <text x="580" y="800" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">isPrototypeOf()：判断是否为另一个对象的原型</text>
+  <text x="580" y="830" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">propertyIsEnumerable()：判断属性是否可枚举</text>
+  <text x="580" y="860" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">数组 / 字符串 / 函数 / Date 自定义了 toString</text>
+  <text x="62" y="930" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="start">注意：valueOf 与 toString 会在自动类型转换时被调用；自定义后可覆盖原型方法。</text>
+  <text x="62" y="970" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="start">propertyIsEnumerable 只判断对象自身的属性，继承属性一律返回 false。</text>
+</svg>

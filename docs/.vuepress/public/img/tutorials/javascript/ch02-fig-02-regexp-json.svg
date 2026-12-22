@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1240" width="1120" height="1240" role="img" aria-label="图 2 RegExp 对象与 JSON 对象：RegExp 的实例属性、实例方法、匹配规则，以及 JSON 格式、JSON.stringify 与 JSON.parse 要点">
+  <title>图 2 RegExp 对象与 JSON 对象</title>
+  <desc>左欄是 RegExp 对象：两种创建方式、ignoreCase / global / multiline / flags / lastIndex / source 实例属性、test 与 exec 实例方法、5.1 到 5.10 匹配规则；右栏是 JSON 对象：JSON 格式规定、JSON.stringify 与 JSON.parse 的用法。</desc>
+  <rect x="0" y="0" width="1120" height="1240" fill="#FFFFFF"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker></defs>
+  <text x="40" y="54" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#2563EB" text-anchor="start">图 2　RegExp 对象与 JSON 对象</text>
+  <text x="40" y="86" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="start">左：RegExp 对象（实例属性 / 实例方法 / 匹配规则）　右：JSON 对象（格式 / stringify / parse）</text>
+  <line x1="560" y1="110" x2="560" y2="1180" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="40" y="110" width="500" height="190" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="190" rx="4" fill="#EA580C"/>
+  <text x="62" y="146" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#EA580C" text-anchor="start">RegExp 对象 · 概述</text>
+  <text x="62" y="178" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">字面量 /xyz/：编译时创建，推荐</text>
+  <text x="62" y="203" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">构造函数 new RegExp('xyz')：运行时创建</text>
+  <text x="62" y="228" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">第二个参数是修饰符，如 /xyz/i</text>
+  <text x="62" y="253" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">正则表达式用来按给定模式匹配文本</text>
+  <rect x="40" y="320" width="500" height="230" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="320" width="8" height="230" rx="4" fill="#EA580C"/>
+  <text x="62" y="356" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#EA580C" text-anchor="start">实例属性</text>
+  <text x="62" y="388" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">ignoreCase / global / multiline：是否设置 i / g / m</text>
+  <text x="62" y="413" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">flags：已设置的所有修饰符，按字母排序</text>
+  <text x="62" y="438" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">lastIndex：下一次开始搜索的位置，可读写</text>
+  <text x="62" y="463" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">source：正则表达式的字符串形式，只读</text>
+  <text x="62" y="488" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">var r = /abc/igm; r.flags // 'gim'</text>
+  <rect x="40" y="570" width="500" height="300" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="570" width="8" height="300" rx="4" fill="#EA580C"/>
+  <text x="62" y="606" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#EA580C" text-anchor="start">实例方法</text>
+  <text x="62" y="638" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">test()：返回布尔值，模式是否匹配参数字符串</text>
+  <text x="62" y="663" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">/cat/.test('cats and dogs') // true</text>
+  <text x="62" y="688" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">exec()：匹配返回数组，否则 null</text>
+  <text x="62" y="713" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">组匹配：第一个成员是整个匹配，后面是括号</text>
+  <text x="62" y="738" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">返回数组还有 input 与 index 属性</text>
+  <text x="62" y="763" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">带 g 时从上一次 lastIndex 继续匹配</text>
+  <text x="62" y="788" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">匹配失败 lastIndex 重置为 0</text>
+  <rect x="40" y="890" width="500" height="290" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
+  <rect x="40" y="890" width="8" height="290" rx="4" fill="#C2410C"/>
+  <text x="62" y="926" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#C2410C" text-anchor="start">匹配规则（5.1–5.10）</text>
+  <text x="62" y="958" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">字面量字符与元字符</text>
+  <text x="62" y="983" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">转义符：反斜杠 \</text>
+  <text x="62" y="1008" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">特殊字符、字符类</text>
+  <text x="62" y="1033" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">预定义模式：\d \D \w \W \s \S \b \B</text>
+  <text x="62" y="1058" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">重复类 {n} {n,} {n,m}；量词符 ? * +</text>
+  <text x="62" y="1083" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">贪婪模式；修饰符；组匹配</text>
+  <rect x="580" y="110" width="500" height="260" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="580" y="110" width="8" height="260" rx="4" fill="#059669"/>
+  <text x="602" y="146" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#059669" text-anchor="start">JSON 格式</text>
+  <text x="602" y="178" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">JSON 对象就是一个值：数组、对象或原始值</text>
+  <text x="602" y="203" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">只能是一个值，不能是两个或更多值</text>
+  <text x="602" y="228" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">复合类型只能是数组或对象</text>
+  <text x="602" y="253" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">原始类型：字符串、十进制数值、布尔、null</text>
+  <text x="602" y="278" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">字符串与键名必须使用双引号</text>
+  <text x="602" y="303" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">最后一个成员后不能加逗号</text>
+  <rect x="580" y="390" width="500" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="580" y="390" width="8" height="300" rx="4" fill="#059669"/>
+  <text x="602" y="426" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#059669" text-anchor="start">JSON.stringify()</text>
+  <text x="602" y="458" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">将一个值转为 JSON 字符串，可被 parse 还原</text>
+  <text x="602" y="483" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">字符串结果带双引号：JSON.stringify('abc')</text>
+  <text x="602" y="508" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">对象中 undefined / 函数 / XML 属性被过滤</text>
+  <text x="602" y="533" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">数组中这些成员被转成 null；正则转成 {}</text>
+  <text x="602" y="558" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">忽略不可遍历属性；第二参数白名单或函数</text>
+  <text x="602" y="583" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">第三参数缩进；有 toJSON 时用其返回值</text>
+  <rect x="580" y="710" width="500" height="270" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="580" y="710" width="8" height="270" rx="4" fill="#059669"/>
+  <text x="602" y="746" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#059669" text-anchor="start">JSON.parse()</text>
+  <text x="602" y="778" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">将 JSON 字符串转换为对应的 JSON 值</text>
+  <text x="602" y="803" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">JSON.parse('{"name": "张三"}')</text>
+  <text x="602" y="828" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">非法 JSON 格式会报 SyntaxError</text>
+  <text x="602" y="853" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">可放入 try...catch 捕获解析错误</text>
+  <text x="602" y="878" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">第二参数是处理函数：function (key, value)</text>
+  <text x="580" y="1030" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="start">提示：String 的 match / search / replace / split</text>
+  <text x="580" y="1056" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#C2410C" text-anchor="start">在「十」中介绍；JSON 的 null、空数组、空对象也合法。</text>
+</svg>
