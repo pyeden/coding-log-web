@@ -77,7 +77,7 @@
   <text x="592" y="1290" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回 false。</text>
   <rect x="40" y="1366" width="1040" height="364" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="1366" width="8" height="364" rx="4" fill="#EA580C"/>
-  <text x="64" y="1410" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 走查 0 == null：前 11 步都得不到结果，第 12 步返回 false</text>
+  <text x="64" y="1410" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 走查 0 == null：第 12 步返回 false</text>
   <text x="64" y="1444" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 0 的类型是数值，null 的类型是 Null（规格 4.3.13</text>
   <text x="64" y="1471" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  小节；这是内部 Type 运算的结果，跟 typeof 无关）。</text>
   <text x="64" y="1498" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 1、2 步 ReturnIfAbrupt：0 与 null 都是正常值。</text>

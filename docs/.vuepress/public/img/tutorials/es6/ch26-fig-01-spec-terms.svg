@@ -31,7 +31,7 @@
   <text x="610" y="434" font-size="16" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">26 章 · A4 打印 545 页</text>
   <rect x="40" y="504" width="1040" height="520" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="504" width="8" height="520" rx="4" fill="#059669"/>
-  <text x="64" y="548" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 术语：抽象操作、Record 和 field、[[Notation]]、Completion Record</text>
+  <text x="64" y="548" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 术语：抽象操作、Record 与 Completion Record</text>
   <text x="64" y="584" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 抽象操作（abstract operations）：引擎的一些内部</text>
   <text x="64" y="610" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  方法，外部不能调用；规格定义行为，留给引擎自己</text>
   <text x="64" y="636" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  实现。例：Boolean(value) 的第一步</text>
@@ -65,7 +65,7 @@
   <text x="610" y="976" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">break、continue、return 只在特定场景</text>
   <rect x="40" y="1048" width="1040" height="690" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="1048" width="8" height="690" rx="4" fill="#EA580C"/>
-  <text x="64" y="1092" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 抽象操作的标准流程：完整写法、ReturnIfAbrupt 与 ? / !</text>
+  <text x="64" y="1092" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 标准流程：完整写法、ReturnIfAbrupt 与 ? / !</text>
   <text x="64" y="1128" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">完整流程（原文）</text>
   <text x="64" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let resultCompletionRecord be AbstractOp().</text>
   <text x="64" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. If resultCompletionRecord is an abrupt</text>
