@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="图 3 何时用哪条命令：看当前所有分支用 git branch，看每个分支的最后提交用 git branch -v，看已合并到当前分支用 git branch --merged，看未合并到当前分支用 git branch --no-merged，看其它分支的合并状态用 git branch --no-merged testing。">
+  <title>图 3 · 何时用哪条命令</title>
+  <desc>仅按原文出现的 git branch、git branch -v、--merged、--no-merged 与附加分支名参数，给出查看分支与合并状态的命令速查。</desc>
+  <rect width="1120" height="620" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 3 · 何时用哪条命令</text>
+    <text x="32" y="84" font-size="17" fill="#475569">只列原文出现的命令：git branch、git branch -v、--merged、--no-merged 与附加分支名参数</text>
+
+    <rect x="32" y="112" width="1056" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="60" y="158" font-size="17" fill="#1E293B">想知道当前所有分支的一个列表</text>
+    <text x="720" y="158" font-size="17" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch</text>
+
+    <rect x="32" y="200" width="1056" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="60" y="246" font-size="17" fill="#1E293B">想知道每个分支的最后提交</text>
+    <text x="720" y="246" font-size="17" font-weight="700" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch -v</text>
+
+    <rect x="32" y="288" width="1056" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="60" y="334" font-size="17" fill="#1E293B">想知道哪些分支已经合并到当前分支</text>
+    <text x="720" y="334" font-size="17" font-weight="700" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch --merged</text>
+
+    <rect x="32" y="376" width="1056" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="60" y="422" font-size="17" fill="#1E293B">想知道哪些分支未合并到当前分支</text>
+    <text x="720" y="422" font-size="17" font-weight="700" fill="#C2410C" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch --no-merged</text>
+
+    <rect x="32" y="464" width="1056" height="76" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="60" y="510" font-size="17" fill="#1E293B">想查看其它分支的合并状态（不必检出它们）</text>
+    <text x="720" y="510" font-size="17" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch --no-merged testing</text>
+
+    <text x="32" y="570" font-size="16" fill="#475569">不带参数时，--merged 与 --no-merged 分别列出已合并或未合并到当前分支的分支；</text>
+    <text x="32" y="600" font-size="16" fill="#475569">给一个附加的分支名参数（如 git branch --no-merged testing）即可查看其它分支的合并状态。</text>
+  </g>
+</svg>

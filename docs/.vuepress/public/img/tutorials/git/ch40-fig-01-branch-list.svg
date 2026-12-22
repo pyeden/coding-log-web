@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="图 1 查看分支与查看每个分支的最后提交：git branch 输出 iss53、* master、testing，带星号*表示当前所在分支；git branch -v 在三行里给出分支名、短哈希和提交说明。">
+  <title>图 1 · 查看分支与每个分支的最后提交</title>
+  <desc>按原文「查看分支」与「查看每个分支的最后提交」画出 git branch 的分支列表与星号标记，以及 git branch -v 的分支名、哈希与提交说明。</desc>
+  <rect width="1120" height="640" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · 查看分支与每个分支的最后提交</text>
+    <text x="32" y="84" font-size="17" fill="#475569">命令与输出取自原文「查看分支」「查看每个分支的最后提交」</text>
+
+    <rect x="32" y="112" width="516" height="224" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="112" width="5" height="224" rx="2" fill="#2563EB"/>
+    <text x="60" y="150" font-size="20" font-weight="700" fill="#2563EB">查看分支：git branch</text>
+    <text x="60" y="198" font-size="16" fill="#1E293B" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch</text>
+    <text x="60" y="228" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  iss53</text>
+    <text x="60" y="258" font-size="16" fill="#059669" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">* master  # 带星号*表示当前所在分支</text>
+    <text x="60" y="288" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  testing</text>
+
+    <rect x="572" y="112" width="516" height="224" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="572" y="112" width="5" height="224" rx="2" fill="#059669"/>
+    <text x="600" y="150" font-size="20" font-weight="700" fill="#059669">查看每个分支的最后提交：git branch -v</text>
+    <text x="600" y="198" font-size="16" fill="#1E293B" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch -v</text>
+    <text x="600" y="228" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  iss53   93b412c fix javascript issue</text>
+    <text x="600" y="258" font-size="16" fill="#059669" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">* master  7a98805 Merge branch 'iss53'</text>
+    <text x="600" y="288" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  testing 782fd34 test</text>
+
+    <rect x="32" y="360" width="516" height="128" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="60" y="396" font-size="18" font-weight="700" fill="#2563EB">git branch 不加参数</text>
+    <text x="60" y="426" font-size="16" fill="#475569">它不只是可以创建与删除分支；</text>
+    <text x="60" y="456" font-size="16" fill="#475569">不加任何参数运行，会得到当前所有分支的一个列表。</text>
+
+    <rect x="572" y="360" width="516" height="128" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="600" y="396" font-size="18" font-weight="700" fill="#C2410C">星号 * 与最后提交</text>
+    <text x="600" y="426" font-size="16" fill="#475569">分支名字前的 * 号表示当前所在分支；</text>
+    <text x="600" y="456" font-size="16" fill="#475569">-v 在分支名后显示最后提交的短哈希与说明。</text>
+
+    <rect x="32" y="512" width="1056" height="92" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="60" y="550" font-size="16" fill="#475569">对照读法：先看左栏 git branch 的分支列表与 * 标记，再看右栏 git branch -v 每行的「分支名 + 短哈希 + 提交说明」。</text>
+    <text x="60" y="580" font-size="16" fill="#475569">未合并的分支列表与删除时机，见下一页「图 2 · 查看已(未)合并的分支」。</text>
+  </g>
+</svg>

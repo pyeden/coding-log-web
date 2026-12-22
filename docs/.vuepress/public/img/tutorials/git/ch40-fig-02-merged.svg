@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="图 2 查看已(未)合并的分支：git branch --merged 列出 iss53 与带星号的 master，git branch --no-merged 列出 testing；删除未合并的 testing 时 git branch -d 报错，需 git branch -D 强制删除。">
+  <title>图 2 · 查看已(未)合并的分支</title>
+  <desc>按原文「查看已(未)合并的分支」画出 --merged 与 --no-merged 的输出示例、无星号分支可用 git branch -d 删除、以及删除未合并分支失败与强制删除。</desc>
+  <rect width="1120" height="640" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 查看已(未)合并的分支</text>
+    <text x="32" y="84" font-size="17" fill="#475569">命令与输出取自原文「查看已(未)合并的分支」</text>
+
+    <rect x="32" y="112" width="516" height="212" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="112" width="5" height="212" rx="2" fill="#059669"/>
+    <text x="60" y="150" font-size="20" font-weight="700" fill="#059669">已合并：git branch --merged</text>
+    <text x="60" y="196" font-size="16" fill="#1E293B" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch --merged # 查看已合并分支列表</text>
+    <text x="60" y="226" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  iss53</text>
+    <text x="60" y="256" font-size="16" fill="#059669" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">* master</text>
+    <text x="60" y="296" font-size="16" fill="#475569">前没有 * 号的分支通常可以用 git branch -d 删除掉。</text>
+
+    <rect x="572" y="112" width="516" height="212" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="572" y="112" width="5" height="212" rx="2" fill="#EA580C"/>
+    <text x="600" y="150" font-size="20" font-weight="700" fill="#C2410C">未合并：git branch --no-merged</text>
+    <text x="600" y="196" font-size="16" fill="#1E293B" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch --no-merged # 查看未合并的分支列表</text>
+    <text x="600" y="226" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  testing</text>
+    <text x="600" y="296" font-size="16" fill="#475569">未合并的分支，用 git branch -d 删除会失败。</text>
+
+    <rect x="32" y="352" width="1056" height="200" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <rect x="32" y="352" width="5" height="200" rx="2" fill="#EA580C"/>
+    <text x="60" y="392" font-size="18" font-weight="700" fill="#C2410C">删除未合并分支：git branch -d testing 会失败</text>
+    <text x="60" y="434" font-size="16" fill="#1E293B" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch -d testing</text>
+    <text x="60" y="462" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">error: The branch 'testing' is not fully merged.</text>
+    <text x="60" y="490" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">If you are sure you want to delete it, run 'git branch -D testing'.</text>
+    <text x="60" y="528" font-size="16" fill="#475569">强制删除未合并的分支用大写 -D：git branch -D testing</text>
+
+    <rect x="32" y="576" width="1056" height="44" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="60" y="605" font-size="16" fill="#2563EB">--merged 与 --no-merged 判断的是：哪些分支已经合并或未合并到当前分支。</text>
+  </g>
+</svg>
