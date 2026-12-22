@@ -11,35 +11,35 @@
     <rect x="40" y="124" width="8" height="220" rx="4" fill="#EA580C"/>
     <text x="64" y="166" font-size="22" font-weight="700" fill="#EA580C">1. 如何用这份清单：查规格 → 查提案 → 查主题参考 → 查工具</text>
 
-    <rect x="60" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="60" y="190" width="226" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="76" y="220" font-size="18" font-weight="700" fill="#2563EB">查规格</text>
     <text x="76" y="250" font-size="16" fill="#334155">ECMAScript 2015</text>
     <text x="76" y="278" font-size="16" fill="#334155">ECMAScript 2016</text>
     <text x="76" y="306" font-size="16" fill="#334155">2017 规格（草案）</text>
 
-    <text x="306" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
+    <text x="302" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
 
-    <rect x="314" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-    <text x="330" y="220" font-size="18" font-weight="700" fill="#059669">查提案</text>
-    <text x="330" y="250" font-size="16" fill="#334155">Current / Active</text>
-    <text x="330" y="278" font-size="16" fill="#334155">ECMAScript proposals</text>
-    <text x="330" y="306" font-size="16" fill="#334155">The TC39 Process</text>
+    <rect x="318" y="190" width="226" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="334" y="220" font-size="18" font-weight="700" fill="#059669">查提案</text>
+    <text x="334" y="250" font-size="16" fill="#334155">Current / Active</text>
+    <text x="334" y="278" font-size="16" fill="#334155">ECMAScript proposals</text>
+    <text x="334" y="306" font-size="16" fill="#334155">The TC39 Process</text>
 
     <text x="560" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
 
-    <rect x="568" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-    <text x="584" y="220" font-size="18" font-weight="700" fill="#EA580C">查主题参考</text>
-    <text x="584" y="250" font-size="16" fill="#334155">20 个主题小节</text>
-    <text x="584" y="278" font-size="16" fill="#334155">let 和 const 到 SIMD</text>
-    <text x="584" y="306" font-size="16" fill="#334155">合计 150 条链接</text>
+    <rect x="576" y="190" width="226" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="220" font-size="18" font-weight="700" fill="#EA580C">查主题参考</text>
+    <text x="592" y="250" font-size="16" fill="#334155">20 个主题小节</text>
+    <text x="592" y="278" font-size="16" fill="#334155">let 和 const 到 SIMD</text>
+    <text x="592" y="306" font-size="16" fill="#334155">合计 150 条链接</text>
 
-    <text x="814" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
+    <text x="818" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
 
-    <rect x="822" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-    <text x="838" y="220" font-size="18" font-weight="700" fill="#2563EB">查工具</text>
-    <text x="838" y="250" font-size="16" fill="#334155">原文「工具」12 条</text>
-    <text x="838" y="278" font-size="16" fill="#334155">BabelJS</text>
-    <text x="838" y="306" font-size="16" fill="#334155">es6-shim 等</text>
+    <rect x="834" y="190" width="226" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="850" y="220" font-size="18" font-weight="700" fill="#2563EB">查工具</text>
+    <text x="850" y="250" font-size="16" fill="#334155">原文「工具」12 条</text>
+    <text x="850" y="278" font-size="16" fill="#334155">BabelJS</text>
+    <text x="850" y="306" font-size="16" fill="#334155">es6-shim 等</text>
 
     <rect x="40" y="364" width="1040" height="620" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
     <rect x="40" y="364" width="8" height="620" rx="4" fill="#059669"/>
