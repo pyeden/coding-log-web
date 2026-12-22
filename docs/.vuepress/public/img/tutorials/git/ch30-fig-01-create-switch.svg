@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="图 1 创建分支并切换与切换分支：git checkout -b iss53、git branch iss53 与 git checkout iss53 的等价关系，以及 git checkout master、保持干净状态与切换分支会重置工作目录。">
+  <title>图 1 · 创建分支并切换与切换分支</title>
+  <desc>左栏按原文「创建分支并切换」画出 git checkout -b iss53 是 git branch iss53 与 git checkout iss53 的简写；右栏按原文「切换分支」画出 git checkout master、切换前保持干净状态、切换分支会重置工作目录，以及 checkout 中文含义「检出」的解释。</desc>
+  <rect width="1120" height="640" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · 创建分支并切换与切换分支</text>
+    <text x="32" y="84" font-size="17" fill="#475569">命令与说明取自原文「创建分支并切换」「切换分支」</text>
+
+    <rect x="32" y="108" width="520" height="496" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="148" font-size="22" font-weight="700" fill="#2563EB">创建分支并切换</text>
+    <text x="56" y="184" font-size="16" fill="#475569">此时有一个需求需要在新的分支 iss53 上工作：</text>
+    <rect x="46" y="198" width="492" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="198" width="5" height="58" rx="2" fill="#2563EB"/>
+    <text x="62" y="234" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git checkout -b iss53  # b表示branch</text>
+    <text x="56" y="288" font-size="16" fill="#475569">它是下面两条命令的简写：</text>
+    <rect x="46" y="302" width="492" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="302" width="5" height="96" rx="2" fill="#2563EB"/>
+    <text x="62" y="334" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git branch iss53</text>
+    <text x="62" y="366" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git checkout iss53</text>
+    <rect x="46" y="418" width="492" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="418" width="5" height="96" rx="2" fill="#059669"/>
+    <text x="62" y="448" font-size="16" font-weight="700" fill="#059669">两条命令的简写</text>
+    <text x="62" y="474" font-size="16" fill="#475569">git checkout -b iss53 是这两条命令的简写。</text>
+    <text x="62" y="500" font-size="16" fill="#475569">-b 表示 branch。</text>
+
+    <rect x="568" y="108" width="520" height="496" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="148" font-size="22" font-weight="700" fill="#2563EB">切换分支</text>
+    <text x="592" y="184" font-size="16" fill="#475569">突然有一个紧急问题要解决，</text>
+    <text x="592" y="210" font-size="16" fill="#475569">需要在原来的 master 分支进行修复：</text>
+    <rect x="582" y="224" width="492" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="582" y="224" width="5" height="58" rx="2" fill="#2563EB"/>
+    <text x="598" y="260" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git checkout master</text>
+    <text x="592" y="314" font-size="16" fill="#475569">在切换到 master 之前，需要 iss53 分支</text>
+    <text x="592" y="340" font-size="16" fill="#475569">保持好一个干净的状态（修改都已提交）。</text>
+    <rect x="582" y="356" width="492" height="76" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <rect x="582" y="356" width="5" height="76" rx="2" fill="#EA580C"/>
+    <text x="598" y="400" font-size="16" font-weight="700" fill="#C2410C">注意：切换分支 Git 会重置你的工作目录。</text>
+    <rect x="582" y="448" width="492" height="112" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="582" y="448" width="5" height="112" rx="2" fill="#2563EB"/>
+    <text x="598" y="478" font-size="16" font-weight="700" fill="#2563EB">checkout 中文含义「检出」</text>
+    <text x="598" y="504" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">checkout &lt;branch&gt; 检出分支</text>
+    <text x="598" y="530" font-size="16" fill="#475569">检出指定分支的代码，重置工作目录并切换分支。</text>
+  </g>
+</svg>
