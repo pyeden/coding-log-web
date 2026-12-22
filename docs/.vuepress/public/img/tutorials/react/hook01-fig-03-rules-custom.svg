@@ -60,7 +60,7 @@
 <text x="78" y="1478" font-size="16" fill="#0F172A">const locale = useContext(LocaleContext);</text>
 <text x="78" y="1502" font-size="16" fill="#0F172A">const theme = useContext(ThemeContext);</text>
 </g>
-<text x="56" y="1548" font-size="16" fill="#1E293B">useReducer 可以让你通过 reducer 来管理组件本地的复杂 state：</text>
+<text x="56" y="1553" font-size="16" fill="#1E293B">useReducer 可以让你通过 reducer 来管理组件本地的复杂 state：</text>
 <rect x="56" y="1562" width="1008" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
 <g font-family="SFMono-Regular, Menlo, Consolas, monospace">
 <text x="78" y="1594" font-size="16" fill="#0F172A">const [todos, dispatch] = useReducer(todosReducer);</text>
