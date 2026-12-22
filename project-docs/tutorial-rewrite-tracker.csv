@@ -192,7 +192,7 @@
 191,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/19.Generator 函数的异步应用.md,/pages/75af7031eb66847b,Generator 函数的异步应用,0,5729,已上线,pm,5f7dfbb,2026-12-22-tutorial-es6-ch19-5f7dfbb,2026-12-22,3新图(传统方法+基本概念+Generator异步封装/Thunk函数/co模块)+教程骨架; 原文5节+19子节+40代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/3777253e65bac487 200
 192,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/20.async 函数.md,/pages/3777253e65bac487,async 函数,0,4911,已上线,pm,046b0f0,2026-12-22-tutorial-es6-ch20-046b0f0,2026-12-22,3新图(含义+基本用法+语法/错误处理+注意点+实现原理/与其他异步对比+实例+顶层await)+教程骨架; 原文7节+5子节+48代码块逐字保留; ui PASS修图2两处重叠; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/e831e1593c82bbe0 200
 193,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/21.Class 的基本语法.md,/pages/e831e1593c82bbe0,Class 的基本语法,0,5146,已上线,pm,e74ea07,2026-12-22-tutorial-es6-ch21-e74ea07,2026-12-22,3新图(class基础/静态方法+实例属性+静态属性/私有属性+new.target)+教程骨架; 原文6节+9子节+57代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/83f8c3a0cd87dd83 200
-194,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/22.Class 的继承.md,/pages/83f8c3a0cd87dd83,Class 的继承,0,3850,开发中,coder,,,,
+194,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/22.Class 的继承.md,/pages/83f8c3a0cd87dd83,Class 的继承,0,3850,已上线,pm,c80d5f1,2026-12-22-tutorial-es6-ch22-c80d5f1,2026-12-22,3新图(extends+getPrototypeOf/super关键字/prototype+__proto__+原生构造函数继承+Mixin)+教程骨架; 原文6节+1子节+41代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/efe2fb04eb8ac5fb 200
 195,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/23.Module 的语法.md,/pages/efe2fb04eb8ac5fb,Module 的语法,0,5529,待改造,,,,,
 196,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/24.Module 的加载实现.md,/pages/a79ca2e64ceae213,Module 的加载实现,0,5851,待改造,,,,,
 197,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/25.编程风格.md,/pages/984bf549204bb266,编程风格,0,2234,待改造,,,,,
