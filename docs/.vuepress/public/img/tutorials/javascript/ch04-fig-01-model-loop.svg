@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 1 单线程模型、同步任务与异步任务、任务队列和事件循环：JavaScript 只在一个线程上运行，同步任务在主线程排队执行，异步任务进入任务队列，事件循环不停检查，并在同步任务执行完后把满足条件的异步任务以回调函数形式放回主线程。">
+  <title>图 1 单线程模型、同步任务与异步任务、任务队列和事件循环</title>
+  <desc>上半部左右两栏分别讲单线程模型与同步任务、异步任务；下半部讲任务队列和事件循环：主线程先执行所有同步任务，执行完后检查任务队列，满足条件的异步任务以回调函数形式重新进入主线程，任务队列清空后程序结束。</desc>
+  <rect x="0" y="0" width="1120" height="880" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　单线程模型、任务队列和事件循环</text>
+    <text x="40" y="86" font-size="17">单线程模型 · 同步任务和异步任务 · 任务队列 · 事件循环（Event Loop）</text>
+
+    <rect x="40" y="110" width="510" height="330" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="330" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">1、单线程模型</text>
+    <text x="62" y="178" font-size="16">JavaScript 只在一个线程上运行</text>
+    <text x="62" y="204" font-size="16">同时只能执行一个任务，其他任务都排队等待</text>
+    <text x="62" y="230" font-size="16">引擎有多个线程，单个脚本只在主线程上运行</text>
+    <text x="62" y="256" font-size="16">其他线程在后台配合；单线程是为避免复杂性</text>
+    <text x="62" y="282" font-size="16">好处：实现比较简单，执行环境相对单纯</text>
+    <text x="62" y="308" font-size="16">坏处：一个任务耗时很长，后面任务都要排队</text>
+    <text x="62" y="334" font-size="16">常见假死：某段 JS 长时间运行，如死循环</text>
+    <text x="62" y="360" font-size="16">慢的是读写外部数据，如等待 Ajax 返回结果</text>
+    <text x="62" y="386" font-size="16">Web Worker 可创建多个线程，子线程受主线程控制</text>
+    <text x="62" y="412" font-size="16">子线程不得操作 DOM，没有改变单线程的本质</text>
+
+    <rect x="570" y="110" width="510" height="330" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="570" y="110" width="8" height="330" rx="4" fill="#059669"/>
+    <text x="592" y="146" font-size="22" font-weight="700" fill="#059669">2、同步任务和异步任务</text>
+    <text x="592" y="178" font-size="16">同步任务：没有被引擎挂起、在主线程上排队</text>
+    <text x="592" y="204" font-size="16">只有前一个任务执行完毕，才能执行后一个</text>
+    <text x="592" y="230" font-size="16">异步任务：被引擎放在一边，不进入主线程</text>
+    <text x="592" y="256" font-size="16">异步任务进入任务队列，由引擎判断能否执行</text>
+    <text x="592" y="282" font-size="16">条件满足时，以回调函数形式进入主线程</text>
+    <text x="592" y="308" font-size="16">排在异步任务后面的代码不用等待，马上运行</text>
+    <text x="592" y="334" font-size="16">异步任务不具有“堵塞”效应</text>
+    <text x="592" y="360" font-size="16">Ajax 可作同步任务，也可作异步任务</text>
+    <text x="592" y="386" font-size="16">同步就等 Ajax 结果再往下执行</text>
+    <text x="592" y="412" font-size="16">异步就发出请求后直接往下执行，结果到了再回调</text>
+
+    <rect x="40" y="460" width="1040" height="380" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="460" width="8" height="380" rx="4" fill="#EA580C"/>
+    <text x="62" y="496" font-size="22" font-weight="700" fill="#EA580C">3、任务队列和事件循环（Event Loop）</text>
+
+    <rect x="70" y="520" width="330" height="70" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="235" y="548" text-anchor="middle" font-size="20" font-weight="700" fill="#2563EB">主线程</text>
+    <text x="235" y="574" text-anchor="middle" font-size="16">执行所有同步任务</text>
+
+    <rect x="720" y="520" width="330" height="70" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="885" y="548" text-anchor="middle" font-size="20" font-weight="700" fill="#EA580C">任务队列（task queue）</text>
+    <text x="885" y="574" text-anchor="middle" font-size="16">存放需要处理的异步任务</text>
+
+    <line x1="405" y1="546" x2="710" y2="546" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="558" y="534" text-anchor="middle" font-size="16" fill="#2563EB">同步任务执行完 → 检查任务队列</text>
+    <line x1="710" y1="566" x2="405" y2="566" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="558" y="590" text-anchor="middle" font-size="16" fill="#059669">条件满足 → 重新进入主线程</text>
+
+    <text x="62" y="630" font-size="16">① 主线程先执行所有的同步任务</text>
+    <text x="62" y="656" font-size="16">② 同步任务全部执行完，就去看任务队列里的异步任务</text>
+    <text x="62" y="682" font-size="16">③ 满足条件的异步任务重新进入主线程，这时它就变成同步任务</text>
+    <text x="62" y="708" font-size="16">④ 等到执行完，下一个异步任务再进入主线程开始执行</text>
+    <text x="62" y="734" font-size="16">⑤ 一旦任务队列清空，程序就结束执行</text>
+    <text x="62" y="760" font-size="16">引擎在不停地检查，一遍又一遍；这种循环检查的机制叫事件循环</text>
+    <text x="62" y="786" font-size="16">异步任务的写法通常是回调函数；没有回调函数，就不会进入任务队列</text>
+  </g>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+</svg>
