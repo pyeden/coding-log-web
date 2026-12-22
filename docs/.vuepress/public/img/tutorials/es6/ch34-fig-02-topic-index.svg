@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="图 2：主题参考索引。按原文顺序列出 let 和 const 到 SIMD 的 20 个主题小节，每个卡片标出该小节在原文列出的链接条数，20 节合计 150 条，并各取 1 条原文链接作代表。">
+  <title>图 2 主题参考索引：let 和 const 到 SIMD</title>
+  <desc>原文从 let 和 const 到 SIMD 共 20 个主题小节：let 和 const 7 条、解构赋值 2 条、字符串 6 条、正则 5 条、数值 3 条、数组 3 条、函数 13 条、对象 7 条、Symbol 7 条、Set 和 Map 5 条、Proxy 和 Reflect 13 条、Promise 对象 11 条、Iterator 6 条、Generator 15 条、异步操作和 Async 函数 10 条、Class 8 条、Decorator 6 条、Module 10 条、二进制数组 9 条、SIMD 4 条，合计 150 条链接。</desc>
+  <rect width="1120" height="980" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A">图 2 主题参考索引：let 和 const 到 SIMD</text>
+    <text x="48" y="94" font-size="17" fill="#475569">按原文顺序排列的 20 个主题小节；卡片右上角是原文该小节列出的链接条数，20 节合计 150 条</text>
+
+    <rect x="40" y="124" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="124" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="152" font-size="18" font-weight="700" fill="#1E3A8A">let 和 const</text>
+    <text x="502" y="152" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">7 条</text>
+    <text x="62" y="180" font-size="16" fill="#475569">代表：Variables and scoping in ECMAScript 6</text>
+
+    <rect x="576" y="124" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="124" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="152" font-size="18" font-weight="700" fill="#1E3A8A">解构赋值</text>
+    <text x="1038" y="152" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">2 条</text>
+    <text x="598" y="180" font-size="16" fill="#475569">代表：Destructuring Assignment in ECMAScript 6</text>
+
+    <rect x="40" y="208" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="208" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="236" font-size="18" font-weight="700" fill="#1E3A8A">字符串</text>
+    <text x="502" y="236" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">6 条</text>
+    <text x="62" y="264" font-size="16" fill="#475569">代表：Getting Literal With ES6 Template Strings</text>
+
+    <rect x="576" y="208" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="208" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="236" font-size="18" font-weight="700" fill="#1E3A8A">正则</text>
+    <text x="1038" y="236" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">5 条</text>
+    <text x="598" y="264" font-size="16" fill="#475569">代表：Unicode-aware regular expressions in ES6</text>
+
+    <rect x="40" y="292" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="292" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="320" font-size="18" font-weight="700" fill="#1E3A8A">数值</text>
+    <text x="502" y="320" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">3 条</text>
+    <text x="62" y="348" font-size="16" fill="#475569">代表：ES6 Number Improvements in Depth</text>
+
+    <rect x="576" y="292" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="292" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="320" font-size="18" font-weight="700" fill="#1E3A8A">数组</text>
+    <text x="1038" y="320" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">3 条</text>
+    <text x="598" y="348" font-size="16" fill="#475569">代表：ECMAScript 6’s new array methods</text>
+
+    <rect x="40" y="376" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="376" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="404" font-size="18" font-weight="700" fill="#1E3A8A">函数</text>
+    <text x="502" y="404" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">13 条</text>
+    <text x="62" y="432" font-size="16" fill="#475569">代表：Understanding ECMAScript 6 arrow functions</text>
+
+    <rect x="576" y="376" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="376" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="404" font-size="18" font-weight="700" fill="#1E3A8A">对象</text>
+    <text x="1038" y="404" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">7 条</text>
+    <text x="598" y="432" font-size="16" fill="#475569">代表：Enumerability in ECMAScript 6</text>
+
+    <rect x="40" y="460" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="460" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="488" font-size="18" font-weight="700" fill="#1E3A8A">Symbol</text>
+    <text x="502" y="488" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">7 条</text>
+    <text x="62" y="516" font-size="16" fill="#475569">代表：Symbols in ECMAScript 6</text>
+
+    <rect x="576" y="460" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="460" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="488" font-size="18" font-weight="700" fill="#1E3A8A">Set 和 Map</text>
+    <text x="1038" y="488" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">5 条</text>
+    <text x="598" y="516" font-size="16" fill="#475569">代表：ECMAScript 6: maps and sets</text>
+
+    <rect x="40" y="544" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="544" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="572" font-size="18" font-weight="700" fill="#1E3A8A">Proxy 和 Reflect</text>
+    <text x="502" y="572" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">13 条</text>
+    <text x="62" y="600" font-size="16" fill="#475569">代表：Meta programming with ECMAScript 6 proxies</text>
+
+    <rect x="576" y="544" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="544" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="572" font-size="18" font-weight="700" fill="#1E3A8A">Promise 对象</text>
+    <text x="1038" y="572" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">11 条</text>
+    <text x="598" y="600" font-size="16" fill="#475569">代表：JavaScript Promises: There and back again</text>
+
+    <rect x="40" y="628" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="628" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="656" font-size="18" font-weight="700" fill="#1E3A8A">Iterator</text>
+    <text x="502" y="656" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">6 条</text>
+    <text x="62" y="684" font-size="16" fill="#475569">代表：Iterators and generators in ECMAScript 6</text>
+
+    <rect x="576" y="628" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="628" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="656" font-size="18" font-weight="700" fill="#1E3A8A">Generator</text>
+    <text x="1038" y="656" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">15 条</text>
+    <text x="598" y="684" font-size="16" fill="#475569">代表：ES6 generators in depth</text>
+
+    <rect x="40" y="712" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="712" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="740" font-size="18" font-weight="700" fill="#1E3A8A">异步操作和 Async 函数</text>
+    <text x="502" y="740" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">10 条</text>
+    <text x="62" y="768" font-size="16" fill="#475569">代表：Async functions - making promises friendly</text>
+
+    <rect x="576" y="712" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="712" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="740" font-size="18" font-weight="700" fill="#1E3A8A">Class</text>
+    <text x="1038" y="740" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">8 条</text>
+    <text x="598" y="768" font-size="16" fill="#475569">代表：Classes in ECMAScript 6 (final semantics)</text>
+
+    <rect x="40" y="796" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="796" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="824" font-size="18" font-weight="700" fill="#1E3A8A">Decorator</text>
+    <text x="502" y="824" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">6 条</text>
+    <text x="62" y="852" font-size="16" fill="#475569">代表：Exploring ES2016 Decorators</text>
+
+    <rect x="576" y="796" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="796" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="824" font-size="18" font-weight="700" fill="#1E3A8A">Module</text>
+    <text x="1038" y="824" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">10 条</text>
+    <text x="598" y="852" font-size="16" fill="#475569">代表：ECMAScript 6 modules: the final syntax</text>
+
+    <rect x="40" y="880" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="40" y="880" width="6" height="74" rx="3" fill="#2563EB"/>
+    <text x="62" y="908" font-size="18" font-weight="700" fill="#1E3A8A">二进制数组</text>
+    <text x="502" y="908" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">9 条</text>
+    <text x="62" y="936" font-size="16" fill="#475569">代表：Typed Arrays in ECMAScript 6</text>
+
+    <rect x="576" y="880" width="480" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="576" y="880" width="6" height="74" rx="3" fill="#059669"/>
+    <text x="598" y="908" font-size="18" font-weight="700" fill="#1E3A8A">SIMD</text>
+    <text x="1038" y="908" font-size="16" font-weight="700" fill="#C2410C" text-anchor="end">4 条</text>
+    <text x="598" y="936" font-size="16" fill="#475569">代表：SIMD.js Stage 2</text>
+  </g>
+</svg>

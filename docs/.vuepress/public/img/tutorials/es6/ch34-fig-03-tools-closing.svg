@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 3：工具与这份清单的用法。顶部是查规格、查提案、查主题参考、查工具四步流程；下方列出原文「工具」一节的 12 条链接，包括 Babel Handbook、traceur-compiler、es6-shim、BabelJS、regenerator 等。">
+  <title>图 3 工具与这份清单的用法</title>
+  <desc>如何使用这份参考清单：查规格用 ECMAScript 2015、2016 规格与 2017 规格（草案）；查提案用 Current Proposals、Active Proposals、ECMAScript proposals 与 The TC39 Process；查主题参考用 let 和 const 到 SIMD 的 20 个主题小节、合计 150 条；查工具用原文「工具」一节的 12 条链接。12 条工具为 Babel Handbook、traceur-compiler、ECMAScript 6 Features and Tools、Writing ES6 today with jstransform、ES6 Module Loader Polyfill、es6-shim、JavaScript Downcast、ES6 Module Transpiler、BabelJS、SystemJS、HTML5 Cross Browser Polyfills、regenerator。</desc>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A">图 3 工具与这份清单的用法</text>
+    <text x="48" y="94" font-size="17" fill="#475569">原文「工具」12 条链接，以及查规格 → 查提案 → 查主题参考 → 查工具的四步顺序</text>
+
+    <rect x="40" y="124" width="1040" height="220" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="124" width="8" height="220" rx="4" fill="#EA580C"/>
+    <text x="64" y="166" font-size="22" font-weight="700" fill="#EA580C">1. 如何用这份清单：查规格 → 查提案 → 查主题参考 → 查工具</text>
+
+    <rect x="60" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="76" y="220" font-size="18" font-weight="700" fill="#2563EB">查规格</text>
+    <text x="76" y="250" font-size="16" fill="#334155">ECMAScript 2015</text>
+    <text x="76" y="278" font-size="16" fill="#334155">ECMAScript 2016</text>
+    <text x="76" y="306" font-size="16" fill="#334155">2017 规格（草案）</text>
+
+    <text x="306" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
+
+    <rect x="314" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="330" y="220" font-size="18" font-weight="700" fill="#059669">查提案</text>
+    <text x="330" y="250" font-size="16" fill="#334155">Current / Active</text>
+    <text x="330" y="278" font-size="16" fill="#334155">ECMAScript proposals</text>
+    <text x="330" y="306" font-size="16" fill="#334155">The TC39 Process</text>
+
+    <text x="560" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
+
+    <rect x="568" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="584" y="220" font-size="18" font-weight="700" fill="#EA580C">查主题参考</text>
+    <text x="584" y="250" font-size="16" fill="#334155">20 个主题小节</text>
+    <text x="584" y="278" font-size="16" fill="#334155">let 和 const 到 SIMD</text>
+    <text x="584" y="306" font-size="16" fill="#334155">合计 150 条链接</text>
+
+    <text x="814" y="262" font-size="18" fill="#475569" text-anchor="middle">→</text>
+
+    <rect x="822" y="190" width="238" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="838" y="220" font-size="18" font-weight="700" fill="#2563EB">查工具</text>
+    <text x="838" y="250" font-size="16" fill="#334155">原文「工具」12 条</text>
+    <text x="838" y="278" font-size="16" fill="#334155">BabelJS</text>
+    <text x="838" y="306" font-size="16" fill="#334155">es6-shim 等</text>
+
+    <rect x="40" y="364" width="1040" height="620" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="364" width="8" height="620" rx="4" fill="#059669"/>
+    <text x="64" y="406" font-size="22" font-weight="700" fill="#059669">2. 工具：原文「工具」一节的 12 条链接</text>
+
+    <text x="64" y="446" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• Babel Handbook</tspan> — Babel 的用法介绍</text>
+    <text x="64" y="492" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• traceur-compiler</tspan> — Traceur 编译器（Google）</text>
+    <text x="64" y="538" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript 6 Features and Tools</tspan> — Casper Beyer</text>
+    <text x="64" y="584" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• Writing ES6 today with jstransform</tspan> — Stoyan Stefanov</text>
+    <text x="64" y="630" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ES6 Module Loader Polyfill</tspan> — 在浏览器和 node.js 加载 ES6 模块的一个库，文档里对 ES6 模块有详细解释</text>
+    <text x="64" y="676" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• es6-shim</tspan> — 一个针对老式浏览器，模拟 ES6 部分功能的垫片库（shim）</text>
+    <text x="64" y="722" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• JavaScript Downcast</tspan> — 国产的 ES6 到 ES5 的转码器</text>
+    <text x="64" y="768" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ES6 Module Transpiler</tspan> — 基于 node.js 的将 ES6 模块转为 ES5 代码的命令行工具</text>
+    <text x="64" y="814" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• BabelJS</tspan> — ES6 转译器</text>
+    <text x="64" y="860" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• SystemJS</tspan> — 在浏览器中加载 AMD、CJS、ES6 模块的一个垫片库</text>
+    <text x="64" y="906" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• HTML5 Cross Browser Polyfills</tspan> — ES6 垫片库清单</text>
+    <text x="64" y="952" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• regenerator</tspan> — 将 Generator 函数转为 ES5 的转码器</text>
+  </g>
+</svg>

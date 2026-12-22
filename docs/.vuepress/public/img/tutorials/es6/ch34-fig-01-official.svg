@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1604" width="1120" height="1604" role="img" aria-label="图 1：官方文件与综合介绍。原文「官方文件」11 条链接分成三组：3 条 ECMAScript 规格（2015、2016、2017 草案）、3 条提案入口（Current Proposals、Active Proposals、ECMAScript proposals）与 5 条 TC39 议程与流程入口；「综合介绍」列出 20 条专著、介绍文章、幻灯片与小测试。">
+  <title>图 1 官方文件与综合介绍</title>
+  <desc>官方文件 11 条链接分三组：ECMAScript 2015、2016 规格与 2017 规格（草案）；ECMAScript Current Proposals、ECMAScript Active Proposals、ECMAScript proposals；TC39 meeting agendas、ECMAScript Daily、The TC39 Process、TC39: A Process Sketch, Stages 0 and 1、TC39 Process Sketch, Stage 2。综合介绍 20 条，包括 Axel Rauschmayer 的 Exploring ES6、Nicholas C. Zakas 的 Understanding ECMAScript 6、Luke Hoban 的 ES6 features、kangax 的 JavaScript quiz. ES6 edition、Timothy Gu 的 How to Read the ECMAScript Specification 等。</desc>
+  <rect width="1120" height="1604" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A">图 1 官方文件与综合介绍</text>
+    <text x="48" y="94" font-size="17" fill="#475569">原文「官方文件」11 条（3 条规格 + 3 条提案入口 + 5 条 TC39 议程与流程）与「综合介绍」20 条</text>
+
+    <rect x="40" y="124" width="1040" height="636" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="124" width="8" height="636" rx="4" fill="#2563EB"/>
+    <text x="64" y="166" font-size="22" font-weight="700" fill="#2563EB">1. 官方文件：11 条链接按三组排列</text>
+
+    <rect x="64" y="186" width="992" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="214" font-size="17" font-weight="700" fill="#0F172A">ECMAScript 规格（3 条）</text>
+    <text x="84" y="250" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript® 2015 Language Specification</tspan> — ECMAScript 2015 规格</text>
+    <text x="1036" y="250" font-size="16" fill="#2563EB" text-anchor="end">ecma-262/6.0/index.html</text>
+    <text x="84" y="286" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript® 2016 Language Specification</tspan> — ECMAScript 2016 规格</text>
+    <text x="1036" y="286" font-size="16" fill="#2563EB" text-anchor="end">ecma-262/7.0/</text>
+    <text x="84" y="322" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript® 2017 Language Specification</tspan> — ECMAScript 2017 规格（草案）</text>
+    <text x="1036" y="322" font-size="16" fill="#2563EB" text-anchor="end">tc39.github.io/ecma262/</text>
+
+    <rect x="64" y="352" width="992" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="380" font-size="17" font-weight="700" fill="#0F172A">提案入口（3 条）</text>
+    <text x="84" y="416" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript Current Proposals</tspan> — ECMAScript 当前的所有提案</text>
+    <text x="1036" y="416" font-size="16" fill="#2563EB" text-anchor="end">tc39/ecma262</text>
+    <text x="84" y="452" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript Active Proposals</tspan> — 已经进入正式流程的提案</text>
+    <text x="1036" y="452" font-size="16" fill="#2563EB" text-anchor="end">tc39/proposals</text>
+    <text x="84" y="488" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript proposals</tspan> — 从阶段 0 到阶段 4 的所有提案列表</text>
+    <text x="1036" y="488" font-size="16" fill="#2563EB" text-anchor="end">hemanth/es-next</text>
+
+    <rect x="64" y="518" width="992" height="222" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="546" font-size="17" font-weight="700" fill="#0F172A">TC39 议程与流程（5 条）</text>
+    <text x="84" y="582" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• TC39 meeting agendas</tspan> — TC39 委员会历年的会议记录</text>
+    <text x="1036" y="582" font-size="16" fill="#2563EB" text-anchor="end">tc39/agendas</text>
+    <text x="84" y="618" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• ECMAScript Daily</tspan> — TC39 委员会的动态</text>
+    <text x="1036" y="618" font-size="16" fill="#2563EB" text-anchor="end">ecmascript-daily.github.io</text>
+    <text x="84" y="654" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• The TC39 Process</tspan> — 提案进入正式规格的流程</text>
+    <text x="84" y="690" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• TC39: A Process Sketch, Stages 0 and 1</tspan> — Stage 0 和 Stage 1 的含义</text>
+    <text x="84" y="726" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">• TC39 Process Sketch, Stage 2</tspan> — Stage 2 的含义</text>
+
+    <rect x="40" y="784" width="1040" height="800" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="784" width="8" height="800" rx="4" fill="#059669"/>
+    <text x="64" y="826" font-size="22" font-weight="700" fill="#059669">2. 综合介绍：20 条专著、介绍文章、幻灯片与小测试</text>
+    <text x="64" y="858" font-size="16" fill="#475569">原文「综合介绍」小节列出的 20 条来源；Exploring ES6 是 ES6 的专著，原文说本书的许多代码实例来自该书</text>
+
+    <text x="64" y="898" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">1.</tspan> Axel Rauschmayer, Exploring ES6: Upgrade to the next version of JavaScript（ES6 的专著，本书的许多代码实例来自该书）</text>
+    <text x="64" y="932" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">2.</tspan> Sayanee Basu, Use ECMAScript 6 Today</text>
+    <text x="64" y="966" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">3.</tspan> Ariya Hidayat, Toward Modern Web Apps with ECMAScript 6</text>
+    <text x="64" y="1000" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">4.</tspan> Dale Schouten, 10 Ecmascript-6 tricks you can perform right now</text>
+    <text x="64" y="1034" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">5.</tspan> Colin Toh, Lightweight ES6 Features That Pack A Punch（ES6 的一些“轻量级”的特性介绍）</text>
+    <text x="64" y="1068" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">6.</tspan> Domenic Denicola, ES6: The Awesome Parts</text>
+    <text x="64" y="1102" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">7.</tspan> Nicholas C. Zakas, Understanding ECMAScript 6</text>
+    <text x="64" y="1136" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">8.</tspan> Justin Drake, ECMAScript 6 in Node.JS</text>
+    <text x="64" y="1170" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">9.</tspan> Ryan Dao, Summary of ECMAScript 6 major features</text>
+    <text x="64" y="1204" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">10.</tspan> Luke Hoban, ES6 features（ES6 新语法点的罗列）</text>
+    <text x="64" y="1238" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">11.</tspan> Traceur-compiler, Language Features（Traceur 文档列出的一些 ES6 例子）</text>
+    <text x="64" y="1272" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">12.</tspan> Axel Rauschmayer, ECMAScript 6: what’s next for JavaScript?（关于 ES6 新增语法的综合介绍，有很多例子）</text>
+    <text x="64" y="1306" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">13.</tspan> Axel Rauschmayer, Getting started with ECMAScript 6（ES6 语法点的综合介绍）</text>
+    <text x="64" y="1340" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">14.</tspan> Toby Ho, ES6 in io.js</text>
+    <text x="64" y="1374" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">15.</tspan> Guillermo Rauch, ECMAScript 6</text>
+    <text x="64" y="1408" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">16.</tspan> Benjamin De Cock, Frontend Guidelines（ES6 最佳实践）</text>
+    <text x="64" y="1442" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">17.</tspan> Jani Hartikainen, ES6: What are the benefits of the new features in practice?</text>
+    <text x="64" y="1476" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">18.</tspan> kangax, JavaScript quiz. ES6 edition（ES6 小测试）</text>
+    <text x="64" y="1510" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">19.</tspan> Jeremy Fairbank, HTML5DevConf ES7 and Beyond!（ES7 新增语法点介绍）</text>
+    <text x="64" y="1544" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">20.</tspan> Timothy Gu, How to Read the ECMAScript Specification（如何读懂 ES6 规格）</text>
+  </g>
+</svg>
