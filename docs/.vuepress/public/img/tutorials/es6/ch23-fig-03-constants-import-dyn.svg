@@ -22,17 +22,17 @@
 <rect x="530" y="138" width="550" height="370" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：跨模块常量（节选）</text>
 <text x="550" y="204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// constants.js 模块</text>
-<text x="550" y="230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const A = 1;</text>
-<text x="550" y="256" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const B = 3;</text>
-<text x="550" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const C = 4;</text>
-<text x="550" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// test1.js 模块</text>
-<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as constants from &#x27;./constants&#x27;;</text>
-<text x="550" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(constants.A); // 1</text>
-<text x="550" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// constants/index.js</text>
-<text x="550" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {db} from &#x27;./db&#x27;;</text>
-<text x="550" y="438" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {users} from &#x27;./users&#x27;;</text>
-<text x="550" y="464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// script.js</text>
-<text x="550" y="490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {db, users} from &#x27;./constants/index&#x27;;</text>
+<text x="550" y="228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const A = 1;</text>
+<text x="550" y="252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const B = 3;</text>
+<text x="550" y="276" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export const C = 4;</text>
+<text x="550" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// test1.js 模块</text>
+<text x="550" y="324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as constants from &#x27;./constants&#x27;;</text>
+<text x="550" y="348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(constants.A); // 1</text>
+<text x="550" y="372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// constants/index.js</text>
+<text x="550" y="396" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {db} from &#x27;./db&#x27;;</text>
+<text x="550" y="420" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {users} from &#x27;./users&#x27;;</text>
+<text x="550" y="444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// script.js</text>
+<text x="550" y="468" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {db, users} from &#x27;./constants/index&#x27;;</text>
 <rect x="40" y="550" width="1040" height="380" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="550" width="8" height="380" rx="4" fill="#2563EB"/>
 <text x="64" y="594" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. import()：动态加载模块，返回 Promise</text>
@@ -49,18 +49,18 @@
 <rect x="530" y="570" width="550" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="602" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：import() 返回 Promise（节选）</text>
 <text x="550" y="636" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(specifier)</text>
-<text x="550" y="662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 返回 Promise 对象</text>
-<text x="550" y="688" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const main = document.querySelector(&#x27;main&#x27;);</text>
-<text x="550" y="714" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(`./section-modules/${someVariable}.js`)</text>
-<text x="550" y="740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .then(module =&gt; {</text>
-<text x="550" y="766" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    module.loadPageInto(main);</text>
-<text x="550" y="792" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  })</text>
-<text x="550" y="818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .catch(err =&gt; {</text>
-<text x="550" y="844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    main.textContent = err.message;</text>
-<text x="550" y="870" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  });</text>
+<text x="550" y="660" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 返回 Promise 对象</text>
+<text x="550" y="684" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const main = document.querySelector(&#x27;main&#x27;);</text>
+<text x="550" y="708" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(`./section-modules/${someVariable}.js`)</text>
+<text x="550" y="732" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .then(module =&gt; {</text>
+<text x="550" y="756" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    module.loadPageInto(main);</text>
+<text x="550" y="780" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  })</text>
+<text x="550" y="804" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .catch(err =&gt; {</text>
+<text x="550" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    main.textContent = err.message;</text>
+<text x="550" y="852" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  });</text>
 <rect x="40" y="952" width="1040" height="490" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="952" width="8" height="490" rx="4" fill="#059669"/>
-<text x="64" y="996" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 适用场合：按需加载、条件加载、动态模块路径</text>
+<text x="64" y="996" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 适用场合：按需、条件加载与动态路径</text>
 <text x="64" y="1036" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（1）按需加载：import() 可以在需要的</text>
 <text x="64" y="1066" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">时候，再加载某个模块；放在 click 事件</text>
 <text x="64" y="1096" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">监听函数中，只有用户点击了按钮，才会</text>
@@ -73,24 +73,24 @@
 <rect x="530" y="972" width="550" height="450" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1004" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：import() 的适用场合（节选）</text>
 <text x="550" y="1038" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 按需加载</text>
-<text x="550" y="1064" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">button.addEventListener(&#x27;click&#x27;, event =&gt; {</text>
-<text x="550" y="1090" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./dialogBox.js&#x27;)</text>
-<text x="550" y="1116" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .then(dialogBox =&gt; {</text>
-<text x="550" y="1142" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    dialogBox.open();</text>
-<text x="550" y="1168" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  })</text>
-<text x="550" y="1194" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
-<text x="550" y="1220" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 条件加载</text>
-<text x="550" y="1246" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">if (condition) {</text>
-<text x="550" y="1272" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;moduleA&#x27;).then(...);</text>
-<text x="550" y="1298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">} else {</text>
-<text x="550" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;moduleB&#x27;).then(...);</text>
-<text x="550" y="1350" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
-<text x="550" y="1376" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 动态的模块路径</text>
-<text x="550" y="1402" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(f())</text>
-<text x="550" y="1428" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(...);</text>
+<text x="550" y="1062" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">button.addEventListener(&#x27;click&#x27;, event =&gt; {</text>
+<text x="550" y="1086" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./dialogBox.js&#x27;)</text>
+<text x="550" y="1110" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  .then(dialogBox =&gt; {</text>
+<text x="550" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    dialogBox.open();</text>
+<text x="550" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  })</text>
+<text x="550" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
+<text x="550" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 条件加载</text>
+<text x="550" y="1230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">if (condition) {</text>
+<text x="550" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;moduleA&#x27;).then(...);</text>
+<text x="550" y="1278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">} else {</text>
+<text x="550" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;moduleB&#x27;).then(...);</text>
+<text x="550" y="1326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="1350" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 动态的模块路径</text>
+<text x="550" y="1374" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(f())</text>
+<text x="550" y="1398" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(...);</text>
 <rect x="40" y="1464" width="1040" height="490" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="1464" width="8" height="490" rx="4" fill="#2563EB"/>
-<text x="64" y="1508" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 注意点：解构、default、多模块与 async 函数</text>
+<text x="64" y="1508" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 注意点：解构、default、多模块与 async</text>
 <text x="64" y="1548" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import() 加载模块成功以后，这个模块会</text>
 <text x="64" y="1578" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">作为一个对象，当作 then 方法的参数，</text>
 <text x="64" y="1608" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">因此可以使用对象解构赋值的语法获取</text>
@@ -102,19 +102,19 @@
 <rect x="530" y="1484" width="550" height="450" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1516" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：import() 的注意点（节选）</text>
 <text x="550" y="1550" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(&#x27;./myModule.js&#x27;)</text>
-<text x="550" y="1576" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(({export1, export2}) =&gt; {</text>
-<text x="550" y="1602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // ...·</text>
-<text x="550" y="1628" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
-<text x="550" y="1654" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(&#x27;./myModule.js&#x27;)</text>
-<text x="550" y="1680" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(myModule =&gt; {</text>
-<text x="550" y="1706" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(myModule.default);</text>
-<text x="550" y="1732" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
-<text x="550" y="1758" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Promise.all([</text>
-<text x="550" y="1784" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module1.js&#x27;),</text>
-<text x="550" y="1810" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module2.js&#x27;),</text>
-<text x="550" y="1836" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module3.js&#x27;),</text>
-<text x="550" y="1862" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">])</text>
-<text x="550" y="1888" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(([module1, module2, module3]) =&gt; {</text>
-<text x="550" y="1914" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">   ···</text>
-<text x="550" y="1940" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
+<text x="550" y="1574" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(({export1, export2}) =&gt; {</text>
+<text x="550" y="1598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // ...·</text>
+<text x="550" y="1622" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
+<text x="550" y="1646" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import(&#x27;./myModule.js&#x27;)</text>
+<text x="550" y="1670" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(myModule =&gt; {</text>
+<text x="550" y="1694" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(myModule.default);</text>
+<text x="550" y="1718" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
+<text x="550" y="1742" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Promise.all([</text>
+<text x="550" y="1766" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module1.js&#x27;),</text>
+<text x="550" y="1790" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module2.js&#x27;),</text>
+<text x="550" y="1814" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  import(&#x27;./module3.js&#x27;),</text>
+<text x="550" y="1838" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">])</text>
+<text x="550" y="1862" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">.then(([module1, module2, module3]) =&gt; {</text>
+<text x="550" y="1886" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">   ···</text>
+<text x="550" y="1910" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">});</text>
 </svg>

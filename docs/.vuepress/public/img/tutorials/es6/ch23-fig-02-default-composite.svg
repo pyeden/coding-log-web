@@ -21,18 +21,18 @@
 <rect x="530" y="138" width="550" height="372" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：circle.js 与整体加载（节选）</text>
 <text x="550" y="204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// circle.js</text>
-<text x="550" y="230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function area(radius) {</text>
-<text x="550" y="256" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.PI * radius * radius;</text>
-<text x="550" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
-<text x="550" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function circumference(radius) {</text>
-<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return 2 * Math.PI * radius;</text>
-<text x="550" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
-<text x="550" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
-<text x="550" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as circle from &#x27;./circle&#x27;;</text>
-<text x="550" y="438" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(circle.area(4));</text>
-<text x="550" y="464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 下面两行都是不允许的</text>
-<text x="550" y="490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.foo = &#x27;hello&#x27;;</text>
-<text x="550" y="516" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.area = function () {};</text>
+<text x="550" y="228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function area(radius) {</text>
+<text x="550" y="252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.PI * radius * radius;</text>
+<text x="550" y="276" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function circumference(radius) {</text>
+<text x="550" y="324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return 2 * Math.PI * radius;</text>
+<text x="550" y="348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="396" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as circle from &#x27;./circle&#x27;;</text>
+<text x="550" y="420" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(circle.area(4));</text>
+<text x="550" y="444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 下面两行都是不允许的</text>
+<text x="550" y="468" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.foo = &#x27;hello&#x27;;</text>
+<text x="550" y="492" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.area = function () {};</text>
 <rect x="40" y="552" width="1040" height="464" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="552" width="8" height="464" rx="4" fill="#2563EB"/>
 <text x="64" y="596" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. export default 命令：为模块指定默认输出</text>
@@ -49,20 +49,20 @@
 <rect x="530" y="572" width="550" height="424" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="604" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：export default 的规则（节选）</text>
 <text x="550" y="638" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// export-default.js</text>
-<text x="550" y="664" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function () {</text>
-<text x="550" y="690" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(&#x27;foo&#x27;);</text>
-<text x="550" y="716" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
-<text x="550" y="742" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// import-default.js</text>
-<text x="550" y="768" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import customName from &#x27;./export-default&#x27;;</text>
-<text x="550" y="794" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">customName(); // &#x27;foo&#x27;</text>
-<text x="550" y="820" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 本质是 default 变量</text>
-<text x="550" y="846" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {add as default};</text>
-<text x="550" y="872" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
-<text x="550" y="898" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// export default add;</text>
-<text x="550" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确</text>
-<text x="550" y="950" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default 42;</text>
-<text x="550" y="976" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 报错</text>
-<text x="550" y="1002" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export 42;</text>
+<text x="550" y="662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function () {</text>
+<text x="550" y="686" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(&#x27;foo&#x27;);</text>
+<text x="550" y="710" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="734" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// import-default.js</text>
+<text x="550" y="758" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import customName from &#x27;./export-default&#x27;;</text>
+<text x="550" y="782" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">customName(); // &#x27;foo&#x27;</text>
+<text x="550" y="806" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 本质是 default 变量</text>
+<text x="550" y="830" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {add as default};</text>
+<text x="550" y="854" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
+<text x="550" y="878" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// export default add;</text>
+<text x="550" y="902" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确</text>
+<text x="550" y="926" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default 42;</text>
+<text x="550" y="950" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 报错</text>
+<text x="550" y="974" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export 42;</text>
 <rect x="40" y="1038" width="1040" height="438" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="1038" width="8" height="438" rx="4" fill="#059669"/>
 <text x="64" y="1082" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. export 与 import 的复合写法：只转发接口</text>
@@ -79,19 +79,19 @@
 <rect x="530" y="1058" width="550" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1090" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：复合写法（节选）</text>
 <text x="550" y="1124" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo, bar } from &#x27;my_module&#x27;;</text>
-<text x="550" y="1150" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 可以简单理解为</text>
-<text x="550" y="1176" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo, bar } from &#x27;my_module&#x27;;</text>
-<text x="550" y="1202" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo, bar };</text>
-<text x="550" y="1228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 接口改名</text>
-<text x="550" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo as myFoo } from &#x27;my_module&#x27;;</text>
-<text x="550" y="1280" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 整体输出</text>
-<text x="550" y="1306" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;my_module&#x27;;</text>
-<text x="550" y="1332" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口</text>
-<text x="550" y="1358" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default } from &#x27;foo&#x27;;</text>
-<text x="550" y="1384" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 具名接口改为默认接口</text>
-<text x="550" y="1410" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { es6 as default } from &#x27;./someModule&#x27;;</text>
-<text x="550" y="1436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口改名为具名接口</text>
-<text x="550" y="1462" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default as es6 } from &#x27;./someModule&#x27;;</text>
+<text x="550" y="1148" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 可以简单理解为</text>
+<text x="550" y="1172" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo, bar } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1196" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo, bar };</text>
+<text x="550" y="1220" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 接口改名</text>
+<text x="550" y="1244" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo as myFoo } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 整体输出</text>
+<text x="550" y="1292" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;my_module&#x27;;</text>
+<text x="550" y="1316" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口</text>
+<text x="550" y="1340" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default } from &#x27;foo&#x27;;</text>
+<text x="550" y="1364" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 具名接口改为默认接口</text>
+<text x="550" y="1388" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { es6 as default } from &#x27;./someModule&#x27;;</text>
+<text x="550" y="1412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口改名为具名接口</text>
+<text x="550" y="1436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default as es6 } from &#x27;./someModule&#x27;;</text>
 <rect x="40" y="1498" width="1040" height="386" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="1498" width="8" height="386" rx="4" fill="#2563EB"/>
 <text x="64" y="1542" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 模块的继承：export * 与改名输出</text>
@@ -108,15 +108,15 @@
 <rect x="530" y="1518" width="550" height="346" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1550" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：circleplus.js 与加载（节选）</text>
 <text x="550" y="1584" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// circleplus.js</text>
-<text x="550" y="1610" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;circle&#x27;;</text>
-<text x="550" y="1636" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var e = 2.71828182846;</text>
-<text x="550" y="1662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function(x) {</text>
-<text x="550" y="1688" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.exp(x);</text>
-<text x="550" y="1714" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
-<text x="550" y="1740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 改名输出</text>
-<text x="550" y="1766" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { area as circleArea } from &#x27;circle&#x27;;</text>
-<text x="550" y="1792" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
-<text x="550" y="1818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as math from &#x27;circleplus&#x27;;</text>
-<text x="550" y="1844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import exp from &#x27;circleplus&#x27;;</text>
-<text x="550" y="1870" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(exp(math.e));</text>
+<text x="550" y="1608" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;circle&#x27;;</text>
+<text x="550" y="1632" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var e = 2.71828182846;</text>
+<text x="550" y="1656" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function(x) {</text>
+<text x="550" y="1680" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.exp(x);</text>
+<text x="550" y="1704" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="1728" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 改名输出</text>
+<text x="550" y="1752" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { area as circleArea } from &#x27;circle&#x27;;</text>
+<text x="550" y="1776" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="1800" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as math from &#x27;circleplus&#x27;;</text>
+<text x="550" y="1824" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import exp from &#x27;circleplus&#x27;;</text>
+<text x="550" y="1848" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(exp(math.e));</text>
 </svg>

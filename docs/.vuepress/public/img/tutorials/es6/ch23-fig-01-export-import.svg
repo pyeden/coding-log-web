@@ -21,17 +21,17 @@
 <rect x="530" y="138" width="550" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：CommonJS 模块与 ES6 模块（节选）</text>
 <text x="550" y="204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// CommonJS模块</text>
-<text x="550" y="230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let { stat, exists, readFile } = require(&#x27;fs&#x27;);</text>
-<text x="550" y="256" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
-<text x="550" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let _fs = require(&#x27;fs&#x27;);</text>
-<text x="550" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let stat = _fs.stat;</text>
-<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let exists = _fs.exists;</text>
-<text x="550" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let readfile = _fs.readfile;</text>
-<text x="550" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6模块</text>
-<text x="550" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { stat, exists, readFile } from &#x27;fs&#x27;;</text>
+<text x="550" y="228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let { stat, exists, readFile } = require(&#x27;fs&#x27;);</text>
+<text x="550" y="252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
+<text x="550" y="276" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let _fs = require(&#x27;fs&#x27;);</text>
+<text x="550" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let stat = _fs.stat;</text>
+<text x="550" y="324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let exists = _fs.exists;</text>
+<text x="550" y="348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let readfile = _fs.readfile;</text>
+<text x="550" y="372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6模块</text>
+<text x="550" y="396" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { stat, exists, readFile } from &#x27;fs&#x27;;</text>
 <rect x="40" y="520" width="1040" height="410" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="520" width="8" height="410" rx="4" fill="#059669"/>
-<text x="64" y="564" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 严格模式：模块自动采用，顶层 this 为 undefined</text>
+<text x="64" y="564" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 严格模式：顶层 this 指向 undefined</text>
 <text x="64" y="604" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 的模块自动采用严格模式，不管你</text>
 <text x="64" y="634" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">有没有在模块头部加上 &quot;use strict&quot;;。</text>
 <text x="64" y="664" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">限制：变量必须声明后再使用；函数参数</text>
@@ -46,13 +46,13 @@
 <rect x="530" y="540" width="550" height="370" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="572" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：严格模式的限制（节选）与顶层 this</text>
 <text x="550" y="606" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 严格模式由 ES5 引入，不属于 ES6</text>
-<text x="550" y="632" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 限制（节选）</text>
-<text x="550" y="658" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete prop          // 报错</text>
-<text x="550" y="684" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete global[prop]  // 只能删除属性</text>
-<text x="550" y="710" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arguments.callee     // 不能使用</text>
-<text x="550" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">fn.caller / fn.arguments // 不能获取堆栈</text>
-<text x="550" y="762" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6 模块之中</text>
-<text x="550" y="788" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">this // undefined</text>
+<text x="550" y="630" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 限制（节选）</text>
+<text x="550" y="654" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete prop          // 报错</text>
+<text x="550" y="678" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete global[prop]  // 只能删除属性</text>
+<text x="550" y="702" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arguments.callee     // 不能使用</text>
+<text x="550" y="726" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">fn.caller / fn.arguments // 不能获取堆栈</text>
+<text x="550" y="750" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6 模块之中</text>
+<text x="550" y="774" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">this // undefined</text>
 <rect x="40" y="952" width="1040" height="438" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="952" width="8" height="438" rx="4" fill="#2563EB"/>
 <text x="64" y="996" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. export 命令：规定模块的对外接口</text>
@@ -70,19 +70,19 @@
 <rect x="530" y="972" width="550" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1004" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：export 的写法与规则（节选）</text>
 <text x="550" y="1038" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// profile.js</text>
-<text x="550" y="1064" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var firstName = &#x27;Michael&#x27;;</text>
-<text x="550" y="1090" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var lastName = &#x27;Jackson&#x27;;</text>
-<text x="550" y="1116" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var year = 1958;</text>
-<text x="550" y="1142" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 另一种写法</text>
-<text x="550" y="1168" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var firstName = &#x27;Michael&#x27;;</text>
-<text x="550" y="1194" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { firstName, lastName, year };</text>
-<text x="550" y="1220" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// as 重命名</text>
-<text x="550" y="1246" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { v1 as streamV1, v2 as streamV2 };</text>
-<text x="550" y="1272" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确接口</text>
-<text x="550" y="1298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {n as m};</text>
-<text x="550" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 动态绑定</text>
-<text x="550" y="1350" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var foo = &#x27;bar&#x27;;</text>
-<text x="550" y="1376" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">setTimeout(() =&gt; foo = &#x27;baz&#x27;, 500);</text>
+<text x="550" y="1062" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var firstName = &#x27;Michael&#x27;;</text>
+<text x="550" y="1086" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var lastName = &#x27;Jackson&#x27;;</text>
+<text x="550" y="1110" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var year = 1958;</text>
+<text x="550" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 另一种写法</text>
+<text x="550" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var firstName = &#x27;Michael&#x27;;</text>
+<text x="550" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { firstName, lastName, year };</text>
+<text x="550" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// as 重命名</text>
+<text x="550" y="1230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { v1 as streamV1, v2 as streamV2 };</text>
+<text x="550" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确接口</text>
+<text x="550" y="1278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {n as m};</text>
+<text x="550" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 动态绑定</text>
+<text x="550" y="1326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var foo = &#x27;bar&#x27;;</text>
+<text x="550" y="1350" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">setTimeout(() =&gt; foo = &#x27;baz&#x27;, 500);</text>
 <rect x="40" y="1412" width="1040" height="380" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
 <rect x="40" y="1412" width="8" height="380" rx="4" fill="#059669"/>
 <text x="64" y="1456" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. import 命令：输入模块提供的功能</text>
@@ -99,14 +99,14 @@
 <rect x="530" y="1432" width="550" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="550" y="1464" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：import 的写法与规则（节选）</text>
 <text x="550" y="1498" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
-<text x="550" y="1524" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { firstName, lastName, year }</text>
-<text x="550" y="1550" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  from &#x27;./profile.js&#x27;;</text>
-<text x="550" y="1576" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { lastName as surname } from &#x27;./profile.js&#x27;;</text>
-<text x="550" y="1602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {a} from &#x27;./xxx.js&#x27;</text>
-<text x="550" y="1628" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">a = {}; // Syntax Error : &#x27;a&#x27; is read-only;</text>
-<text x="550" y="1654" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 提升</text>
-<text x="550" y="1680" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">foo();</text>
-<text x="550" y="1706" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo } from &#x27;my_module&#x27;;</text>
-<text x="550" y="1732" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 仅执行模块</text>
-<text x="550" y="1758" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import &#x27;lodash&#x27;;</text>
+<text x="550" y="1522" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { firstName, lastName, year }</text>
+<text x="550" y="1546" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  from &#x27;./profile.js&#x27;;</text>
+<text x="550" y="1570" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { lastName as surname } from &#x27;./profile.js&#x27;;</text>
+<text x="550" y="1594" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {a} from &#x27;./xxx.js&#x27;</text>
+<text x="550" y="1618" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">a = {}; // Syntax Error : &#x27;a&#x27; is read-only;</text>
+<text x="550" y="1642" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 提升</text>
+<text x="550" y="1666" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">foo();</text>
+<text x="550" y="1690" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1714" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 仅执行模块</text>
+<text x="550" y="1738" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import &#x27;lodash&#x27;;</text>
 </svg>
