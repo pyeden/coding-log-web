@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="变基前后提交图对比：变基前 dev 与 v2 分叉；rebase 后 v2 的提交被重放到 dev 顶端；快进合并后 dev 与 v2 两个分支指向同一个提交">
+  <title>图 2 · 变基前后的提交图对比</title>
+  <desc>三幅提交图。第一幅：v2 基于 dev 签出，dev 与 v2 各自有新的提交，呈分叉状态。第二幅：执行 git rebase dev 后，v2 的提交被重放到 dev 顶端，dev 仍指向原来的提交。第三幅：切回 dev 执行 git merge v2 快进合并，此时 (HEAD -> dev, v2) 两个分支指向同一个提交。</desc>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="40" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 变基前后的提交图对比</text>
+    <text x="40" y="82" font-size="17" fill="#475569">分支 dev 与 v2 在变基前、rebase 后与快进合并后的指向（示意图，不写具体 commit 哈希）</text>
+
+    <rect x="40" y="104" width="1040" height="230" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="64" y="142" font-size="22" font-weight="700" fill="#EA580C">变基前：dev 与 v2 分叉</text>
+    <line x1="120" y1="224" x2="670" y2="224" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="180" cy="224" r="10" fill="#2563EB"/>
+    <circle cx="300" cy="224" r="10" fill="#2563EB"/>
+    <circle cx="420" cy="224" r="10" fill="#2563EB"/>
+    <circle cx="540" cy="224" r="10" fill="#2563EB"/>
+    <path d="M300,224 C300,292 340,292 380,292 L640,292" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="440" cy="292" r="10" fill="#EA580C"/>
+    <circle cx="560" cy="292" r="10" fill="#EA580C"/>
+    <text x="690" y="230" font-size="20" font-weight="700" fill="#2563EB">dev</text>
+    <text x="690" y="298" font-size="20" font-weight="700" fill="#EA580C">v2</text>
+    <text x="120" y="318" font-size="16" fill="#475569">v2 基于 dev 分支签出；两条分支各自有新的提交</text>
+
+    <rect x="40" y="354" width="1040" height="230" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="64" y="392" font-size="22" font-weight="700" fill="#2563EB">rebase 后：v2 的提交被重放到 dev 顶端</text>
+    <line x1="120" y1="510" x2="840" y2="510" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="180" cy="510" r="10" fill="#2563EB"/>
+    <circle cx="300" cy="510" r="10" fill="#2563EB"/>
+    <circle cx="420" cy="510" r="10" fill="#2563EB"/>
+    <circle cx="570" cy="510" r="10" fill="#059669"/>
+    <circle cx="710" cy="510" r="10" fill="#059669"/>
+    <text x="420" y="486" font-size="20" font-weight="700" fill="#2563EB" text-anchor="middle">dev</text>
+    <text x="710" y="486" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">v2</text>
+    <text x="120" y="436" font-size="17" fill="#475569">git rebase dev：将 v2 的所有 [commit] 变基到（应用到）dev；dev 仍指向原来的提交</text>
+    <text x="120" y="558" font-size="16" fill="#475569">绿色为变基后重放到 dev 顶端的新提交，内容一样但实际上与原来的提交不同</text>
+
+    <rect x="40" y="604" width="1040" height="230" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="64" y="642" font-size="22" font-weight="700" fill="#059669">快进合并后：dev 与 v2 指向同一个提交</text>
+    <line x1="120" y1="750" x2="880" y2="750" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="180" cy="750" r="10" fill="#2563EB"/>
+    <circle cx="300" cy="750" r="10" fill="#2563EB"/>
+    <circle cx="420" cy="750" r="10" fill="#2563EB"/>
+    <circle cx="570" cy="750" r="10" fill="#059669"/>
+    <circle cx="710" cy="750" r="12" fill="#059669"/>
+    <text x="710" y="722" font-size="18" font-weight="700" fill="#059669" text-anchor="middle">(HEAD -&gt; dev, v2)</text>
+    <text x="120" y="688" font-size="17" fill="#475569">git merge v2：将 dev 分支快进合并，两个分支指向同一个提交</text>
+    <text x="120" y="794" font-size="16" fill="#475569">git log 应能看到原 v2 的 [commit] 记录在 dev 分支的最前面</text>
+  </g>
+</svg>

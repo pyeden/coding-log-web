@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="1120" height="770" role="img" aria-label="变基要遵守的准则与变基的实质：多人同分支开发时开发中途不要私自变基；变基的实质是丢弃一些现有的提交并新建内容一样但实际上不同的提交，因此变基后的分支不要再使用；出问题时可用 git --abort 与《后悔药》回退">
+  <title>图 3 · 变基要遵守的准则与变基的实质</title>
+  <desc>上方两条：变基要遵守的准则——几个人同时在一个分支上进行开发和提交时，开发中途请不要私自执行变基，只有在大家都完成工作之后才可以执行变基。变基的实质——丢弃一些现有的提交，然后相应地新建一些内容一样但实际上不同的提交，因此变基操作过后的分支将不要再使用。下方：出问题时尝试 git --abort 中止变基；仍有问题可在 dev 与 v2 分支上分别使用《后悔药》，即 git reflog 查看 HEAD 指针变动记录，git reset --hard 重置当前分支（只能回退当前分支）。</desc>
+  <rect width="1120" height="770" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="40" y="50" font-size="28" font-weight="700" fill="#2563EB">图 3 · 变基要遵守的准则与变基的实质</text>
+    <text x="40" y="82" font-size="17" fill="#475569">原文「变基要遵守的准则」「变基的实质」，以及「说明」「后悔药」中的事故处理提示</text>
+
+    <rect x="40" y="96" width="1040" height="190" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="68" y="136" font-size="22" font-weight="700" fill="#EA580C">变基要遵守的准则</text>
+    <text x="68" y="174" font-size="19" fill="#475569">几个人同时在一个分支上进行开发和提交时，</text>
+    <text x="68" y="208" font-size="19" fill="#475569">开发中途请不要私自执行变基，只有在大家都完成工作之后才可以执行变基。</text>
+
+    <rect x="40" y="306" width="1040" height="210" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="68" y="346" font-size="22" font-weight="700" fill="#2563EB">变基的实质</text>
+    <text x="68" y="384" font-size="19" fill="#475569">变基操作的实质是丢弃一些现有的提交，</text>
+    <text x="68" y="418" font-size="19" fill="#475569">然后相应地新建一些内容一样但实际上不同的提交。</text>
+    <text x="68" y="462" font-size="19" font-weight="700" fill="#C2410C">因此，变基操作过后的分支将不要再使用。</text>
+
+    <rect x="40" y="536" width="1040" height="190" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="68" y="572" font-size="20" font-weight="700" fill="#EA580C">出问题时（原文「说明」注释与「后悔药」）</text>
+    <text x="68" y="606" font-size="16" fill="#475569">尝试使用 git --abort 中止变基；如果还是有问题的，可以在 dev 分支上使用《后悔药》操作，</text>
+    <text x="68" y="636" font-size="16" fill="#475569">再到 v2 分支上使用《后悔药》操作，即可使两个分支都回退到 rebase 变基之前的状态。</text>
+    <text x="68" y="678" font-size="16" fill="#475569">《后悔药》：git reflog 查看 HEAD 指针变动记录 → git reset --hard 重置当前分支（只能回退当前分支）</text>
+  </g>
+</svg>
