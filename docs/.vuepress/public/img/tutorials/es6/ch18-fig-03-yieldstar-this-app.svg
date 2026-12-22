@@ -43,7 +43,7 @@
   <text x="540" y="740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
   <rect x="40" y="810" width="1040" height="360" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="810" width="8" height="360" rx="4" fill="#059669"/>
-  <text x="64" y="854" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 作为对象属性的 Generator 函数与 Generator 函数的 this</text>
+  <text x="64" y="854" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Generator 作为对象属性与 this</text>
   <text x="64" y="900" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">对象的属性是 Generator 函数时，可以简写成：</text>
   <text x="80" y="932" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">* myGeneratorMethod() { ··· }</text>
   <text x="64" y="972" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator 函数总是返回一个遍历器，ES6 规定这个遍历器</text>
