@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1660" width="1120" height="1660" role="img" aria-label="图 2 super 关键字：super 作函数代表父类构造函数、super 作对象在普通方法指向父类原型对象、静态方法指向父类，以及 this 指向与使用限制，示例取自原文">
+  <title>图 2 super 关键字：作函数与作对象</title>
+  <desc>super 既可以当作函数使用，也可以当作对象使用。作为函数时代表父类的构造函数，只能用在子类的构造函数中，返回子类实例、内部 this 指向子类实例。作为对象时，普通方法中指向父类的原型对象，静态方法中指向父类；通过 super 调用父类方法时 this 指向当前子类实例；super 对属性赋值等同于对 this 赋值。必须显式指定 super 作为函数还是对象，否则报错。示例取自原文。</desc>
+  <rect width="1120" height="1660" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 super 关键字：作函数与作对象</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super() 代表父类构造函数 → super.p() 指向父类原型对象 → 静态方法中指向父类</text>
+<rect x="40" y="112" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="112" width="8" height="420" rx="4" fill="#2563EB"/>
+<text x="64" y="156" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. super 作函数：代表父类的构造函数</text>
+<text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super 既可以当作函数使用，也可以当作对象使用。</text>
+<text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">作为函数调用时，代表父类的构造函数。</text>
+<text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 要求子类的构造函数必须执行一次 super 函数。</text>
+<text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super() 返回的是子类 B 的实例，内部 this 指</text>
+<text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">向 B 的实例，相当于 A.prototype.constructor.call(this)。</text>
+<text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">new.target 在 super() 执行时指向子类 B：</text>
+<text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">new A() // A；new B() // B</text>
+<text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">作为函数时 super() 只能用在子类的构造函数，</text>
+<text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">用在其他地方就会报错（m() { super(); // 报错 }）。</text>
+<rect x="620" y="150" width="440" height="240" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="184" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：super()（节选）</text>
+<text x="640" y="216" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class A {}</text>
+<text x="640" y="242" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class B extends A {</text>
+<text x="640" y="268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor() {</text>
+<text x="640" y="294" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super();</text>
+<text x="640" y="320" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<rect x="40" y="552" width="1040" height="610" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="552" width="8" height="610" rx="4" fill="#059669"/>
+<text x="64" y="596" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. super 作对象：普通方法指向父类原型对象</text>
+<text x="64" y="636" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">普通方法中：super 指向父类的原型对象，</text>
+<text x="64" y="666" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super.p() 就相当于 A.prototype.p()（输出 2）。</text>
+<text x="64" y="696" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">父类实例上的方法或属性，无法通过 super 调用：</text>
+<text x="64" y="726" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">this.p = 2; 之后 b.m // undefined</text>
+<text x="64" y="756" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">定义在父类原型对象上的属性可以取到：</text>
+<text x="64" y="786" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">A.prototype.x = 2; 之后 super.x // 2</text>
+<text x="64" y="816" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">通过 super 调用父类方法时，方法内部 this 指向</text>
+<text x="64" y="846" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">当前的子类实例：b.m() // 2</text>
+<text x="64" y="876" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super 对属性赋值时 super 就是 this：</text>
+<text x="64" y="906" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super.x = 3 后 console.log(super.x); // undefined</text>
+<text x="64" y="936" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">console.log(this.x); // 3</text>
+<rect x="620" y="580" width="440" height="558" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="614" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：普通方法中的 super（节选）</text>
+<text x="640" y="646" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class A {</text>
+<text x="640" y="672" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor() {</text>
+<text x="640" y="698" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.x = 1;</text>
+<text x="640" y="724" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="750" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  print() {</text>
+<text x="640" y="776" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    console.log(this.x);</text>
+<text x="640" y="802" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="640" y="854" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class B extends A {</text>
+<text x="640" y="880" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor() {</text>
+<text x="640" y="906" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super();</text>
+<text x="640" y="932" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.x = 2;</text>
+<text x="640" y="958" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="984" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  m() {</text>
+<text x="640" y="1010" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super.print();</text>
+<text x="640" y="1036" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="1062" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="640" y="1088" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let b = new B();</text>
+<text x="640" y="1114" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">b.m() // 2</text>
+<rect x="40" y="1182" width="1040" height="430" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1182" width="8" height="430" rx="4" fill="#EA580C"/>
+<text x="64" y="1226" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 静态方法中的 super 与使用限制</text>
+<text x="64" y="1266" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态方法中：super 指向父类，而不是父类的原型对象。</text>
+<text x="64" y="1296" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Child.myMethod(1); // static 1</text>
+<text x="64" y="1326" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">child.myMethod(2); // instance 2</text>
+<text x="64" y="1356" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态方法通过 super 调用父类方法时，方法内部</text>
+<text x="64" y="1386" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">this 指向当前的子类，而不是子类的实例：</text>
+<text x="64" y="1416" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">B.x = 3; B.m() // 3</text>
+<text x="64" y="1446" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">必须显式指定 super 是作为函数还是对象使用：</text>
+<text x="64" y="1476" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">console.log(super); // 报错</text>
+<text x="64" y="1506" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super.valueOf() instanceof B // true</text>
+<text x="64" y="1536" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">任意对象都可以使用 super：</text>
+<text x="64" y="1566" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">obj.toString(); // MyObject: [object Object]</text>
+<rect x="620" y="1210" width="440" height="350" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="1244" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：静态方法中的 super（节选）</text>
+<text x="640" y="1276" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Child extends Parent {</text>
+<text x="640" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static myMethod(msg) {</text>
+<text x="640" y="1328" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super.myMethod(msg);</text>
+<text x="640" y="1354" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="1380" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  myMethod(msg) {</text>
+<text x="640" y="1406" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super.myMethod(msg);</text>
+<text x="640" y="1432" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="640" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="640" y="1484" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Child.myMethod(1); // static 1</text>
+<text x="640" y="1510" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">child.myMethod(2); // instance 2</text>
+</svg>

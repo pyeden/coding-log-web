@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1760" width="1120" height="1760" role="img" aria-label="图 3 类的 prototype 属性和 __proto__ 属性：两条继承链、原生构造函数的继承（Array、Error、Object 的行为差异）与 Mixin 模式的实现，示例取自原文">
+  <title>图 3 两条继承链、原生构造函数的继承与 Mixin</title>
+  <desc>Class 作为构造函数的语法糖同时有 prototype 和 __proto__ 属性，形成两条继承链：B.__proto__ === A 与 B.prototype.__proto__ === A.prototype。原生构造函数在 ES5 无法继承，因为其忽略 apply 传入的 this；ES6 先新建父类实例对象 this 再修饰，可以继承 Array 等，继承 Object 时 super 不传参。Mixin 是多个对象合成一个新对象，最简单实现是对象展开，更完备的实现用 mix(...mixins) 返回 Mix 类并拷贝实例、静态与原型属性。示例取自原文。</desc>
+  <rect width="1120" height="1760" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 两条继承链、原生构造函数的继承与 Mixin</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">prototype / __proto__ 两条继承链 → 原生构造函数继承 → Mixin 模式的实现</text>
+<rect x="40" y="112" width="1040" height="500" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="112" width="8" height="500" rx="4" fill="#2563EB"/>
+<text x="64" y="156" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 两条继承链：prototype 与 __proto__</text>
+<text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">大多数浏览器的 ES5 实现中，每个对象都有</text>
+<text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">__proto__ 属性，指向对应构造函数的 prototype。</text>
+<text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类 __proto__：构造函数的继承，指向父类。</text>
+<text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">B.__proto__ === A // true</text>
+<text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类 prototype 的 __proto__：方法的继承，</text>
+<text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">总是指向父类的 prototype 属性。</text>
+<text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">B.prototype.__proto__ === A.prototype // true</text>
+<text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Object.setPrototypeOf(B.prototype, A.prototype)</text>
+<text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Object.setPrototypeOf(B, A)</text>
+<text x="64" y="466" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">等价于 B.prototype.__proto__ = A.prototype</text>
+<text x="64" y="496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">与 B.__proto__ = A</text>
+<text x="64" y="526" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实例：p2.__proto__.__proto__ === p1.__proto__</text>
+<text x="64" y="556" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">// true</text>
+<rect x="560" y="150" width="500" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="184" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：两条继承链（节选）</text>
+<text x="580" y="216" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class A {</text>
+<text x="580" y="242" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class B extends A {</text>
+<text x="580" y="294" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="320" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="580" y="346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">B.__proto__ === A // true</text>
+<text x="580" y="372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">B.prototype.__proto__ === A.prototype // true</text>
+<rect x="40" y="632" width="1040" height="460" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="632" width="8" height="460" rx="4" fill="#059669"/>
+<text x="64" y="676" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 原生构造函数的继承</text>
+<text x="64" y="716" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原生构造函数：Boolean()、Number()、String()、</text>
+<text x="64" y="746" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Array()、Date()、Function()、RegExp()、Error()、Object()</text>
+<text x="64" y="776" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES5：原生构造函数忽略 apply 传入的 this，</text>
+<text x="64" y="806" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内部属性无法获取，无法继承：</text>
+<text x="64" y="836" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">colors[0] = &#x27;red&#x27;; colors.length // 0</text>
+<text x="64" y="866" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6：先新建父类实例对象 this，再修饰 this，</text>
+<text x="64" y="896" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可以继承原生构造函数。</text>
+<text x="64" y="926" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">arr[0] = 12; arr.length // 1</text>
+<text x="64" y="956" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">arr.length = 0; arr[0] // undefined</text>
+<text x="64" y="986" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">继承 Object 的行为差异：super(...arguments) 无法</text>
+<text x="64" y="1016" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">向父类 Object 传参，o.attr === true // false</text>
+<rect x="560" y="660" width="500" height="400" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="694" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：extends Array（节选）</text>
+<text x="580" y="726" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class MyArray extends Array {</text>
+<text x="580" y="752" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(...args) {</text>
+<text x="580" y="778" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super(...args);</text>
+<text x="580" y="804" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="580" y="830" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="856" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="580" y="882" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var arr = new MyArray();</text>
+<text x="580" y="908" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arr[0] = 12;</text>
+<text x="580" y="934" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arr.length // 1</text>
+<text x="580" y="960" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="580" y="986" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arr.length = 0;</text>
+<text x="580" y="1012" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arr[0] // undefined</text>
+<rect x="40" y="1112" width="1040" height="600" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1112" width="8" height="600" rx="4" fill="#EA580C"/>
+<text x="64" y="1156" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Mixin 模式的实现</text>
+<text x="64" y="1196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Mixin 指多个对象合成一个新的对象，</text>
+<text x="64" y="1226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">新对象具有各个组成成员的接口。</text>
+<text x="64" y="1256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">const c = {...a, ...b}; // {a: &#x27;a&#x27;, b: &#x27;b&#x27;}</text>
+<text x="64" y="1286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">更完备的实现：mix(...mixins) 把多个类的接口</text>
+<text x="64" y="1316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">“混入”另一个类，返回 Mix 类：</text>
+<text x="64" y="1346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">constructor 中 copyProperties(this, new mixin())</text>
+<text x="64" y="1376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">拷贝实例属性；再拷贝静态属性与原型属性。</text>
+<text x="64" y="1406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">copyProperties 跳过 constructor、prototype、name，</text>
+<text x="64" y="1436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">用 Object.defineProperty 定义。</text>
+<text x="64" y="1466" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使用时：</text>
+<text x="64" y="1496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class DistributedEdit extends mix(</text>
+<text x="64" y="1526" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  Loggable, Serializable</text>
+<text x="64" y="1556" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">) { // ... }</text>
+<rect x="600" y="1140" width="460" height="454" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="620" y="1174" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：mix(...mixins)（节选）</text>
+<text x="620" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function mix(...mixins) {</text>
+<text x="620" y="1232" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  class Mix {</text>
+<text x="620" y="1258" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    constructor() {</text>
+<text x="620" y="1284" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      for (let mixin of mixins) {</text>
+<text x="620" y="1310" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        copyProperties(this, new mixin());</text>
+<text x="620" y="1336" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      }</text>
+<text x="620" y="1362" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    }</text>
+<text x="620" y="1388" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="620" y="1414" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for (let mixin of mixins) {</text>
+<text x="620" y="1440" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    copyProperties(Mix, mixin);</text>
+<text x="620" y="1466" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    copyProperties(Mix.prototype,</text>
+<text x="620" y="1492" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      mixin.prototype);</text>
+<text x="620" y="1518" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="620" y="1544" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Mix;</text>
+<text x="620" y="1570" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+</svg>

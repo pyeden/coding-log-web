@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1460" width="1120" height="1460" role="img" aria-label="图 1 简介：extends 继承（class ColorPoint extends Point）、constructor 与 super()、this 的使用限制、父类静态方法继承与 Object.getPrototypeOf() 判断继承，示例取自原文">
+  <title>图 1 简介：extends 继承与 Object.getPrototypeOf()</title>
+  <desc>Class 通过 extends 关键字实现继承，子类比 ES5 修改原型链更清晰方便。子类必须在 constructor 中调用 super 方法，否则新建实例报错；不调用 super 子类就得不到 this 对象。子类没有定义 constructor 时会默认添加 constructor(...args) { super(...args); }，只有调用 super 之后才能使用 this。父类的静态方法也会被子类继承，Object.getPrototypeOf(ColorPoint) === Point // true 可判断一个类是否继承了另一个类。示例取自原文。</desc>
+  <rect width="1120" height="1460" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 简介：extends 继承与 Object.getPrototypeOf()</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class B extends A → 原型链 → constructor / super() → 静态方法继承 → 判断继承关系</text>
+<rect x="40" y="112" width="1040" height="460" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="112" width="8" height="460" rx="4" fill="#2563EB"/>
+<text x="64" y="156" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. extends：子类继承父类的所有属性和方法</text>
+<text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Class 可以通过 extends 关键字实现继承，</text>
+<text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">比 ES5 修改原型链实现继承更清晰方便。</text>
+<text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类必须在 constructor 中调用 super 方法，</text>
+<text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则新建实例时会报错。</text>
+<text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不调用 super 方法，子类就得不到 this 对象。</text>
+<text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES5：先创造子类实例 this，再把父类方法加</text>
+<text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">到 this 上面（Parent.apply(this)）。</text>
+<text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6：先把父类实例属性和方法加到 this</text>
+<text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">上面（必须先调用 super），再用子类构造</text>
+<text x="64" y="466" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">函数修改 this。</text>
+<rect x="560" y="160" width="500" height="322" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="194" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：extends 与 super（节选）</text>
+<text x="580" y="226" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Point {</text>
+<text x="580" y="252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="580" y="304" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class ColorPoint extends Point {</text>
+<text x="580" y="330" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x, y, color) {</text>
+<text x="580" y="356" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super(x, y); // 调用父类的constructor(x, y)</text>
+<text x="580" y="382" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.color = color;</text>
+<text x="580" y="408" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="580" y="434" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<rect x="40" y="592" width="1040" height="460" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="592" width="8" height="460" rx="4" fill="#059669"/>
+<text x="64" y="636" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. constructor 与 super() 的规则</text>
+<text x="64" y="676" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类没有定义 constructor 时会被默认添加：</text>
+<text x="64" y="706" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">constructor(...args) { super(...args); }</text>
+<text x="64" y="736" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在子类构造函数中，只有调用 super 之后才</text>
+<text x="64" y="766" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可以使用 this 关键字，否则会报错。</text>
+<text x="64" y="796" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：this.color = color; // ReferenceError</text>
+<text x="64" y="826" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">放在 super(x, y); 之后就是正确的。</text>
+<text x="64" y="856" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">let cp = new ColorPoint(25, 8, &#x27;green&#x27;);</text>
+<text x="64" y="886" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">cp instanceof ColorPoint // true</text>
+<text x="64" y="916" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">cp instanceof Point // true</text>
+<text x="64" y="946" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">父类的静态方法，也会被子类继承。</text>
+<rect x="560" y="620" width="500" height="424" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="654" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：this 必须在 super 之后（节选）</text>
+<text x="580" y="686" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Point {</text>
+<text x="580" y="712" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x, y) {</text>
+<text x="580" y="738" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.x = x;</text>
+<text x="580" y="764" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.y = y;</text>
+<text x="580" y="790" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="580" y="816" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="842" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class ColorPoint extends Point {</text>
+<text x="580" y="868" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x, y, color) {</text>
+<text x="580" y="894" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.color = color; // ReferenceError</text>
+<text x="580" y="920" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    super(x, y);</text>
+<text x="580" y="946" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.color = color; // 正确</text>
+<text x="580" y="972" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="580" y="998" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<rect x="40" y="1072" width="1040" height="340" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1072" width="8" height="340" rx="4" fill="#EA580C"/>
+<text x="64" y="1116" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 父类静态方法继承与 Object.getPrototypeOf()</text>
+<text x="64" y="1156" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">父类的静态方法，也会被子类继承。</text>
+<text x="64" y="1186" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class B extends A 继承 A 的静态方法 hello()</text>
+<text x="64" y="1216" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">B.hello() // hello world</text>
+<text x="64" y="1246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Object.getPrototypeOf(ColorPoint) === Point</text>
+<text x="64" y="1276" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">// true：可以判断一个类是否继承了另一个类。</text>
+<rect x="560" y="1100" width="500" height="294" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="580" y="1134" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：静态方法与判断继承（节选）</text>
+<text x="580" y="1166" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class A {</text>
+<text x="580" y="1192" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static hello() {</text>
+<text x="580" y="1218" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    console.log(&#x27;hello world&#x27;);</text>
+<text x="580" y="1244" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="580" y="1270" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="1296" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class B extends A {</text>
+<text x="580" y="1322" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="580" y="1348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">B.hello()  // hello world</text>
+</svg>
