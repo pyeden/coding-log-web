@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1960" width="1120" height="1960" role="img" aria-label="图 1 简介：类的由来（class 本质是函数、constructor、prototype）、类的实例、getter/setter、属性表达式、Class 表达式与注意点（name、Generator 方法、this 指向），示例取自原文">
+  <title>Class 基本语法简介：类的由来、constructor 与类的实例、getter/setter、Class 表达式与注意点</title>
+  <desc>ES6 引入 class 关键字作为对象的模板，class 是语法糖，类的数据类型是函数，Point 等于 Point.prototype.constructor。类的方法定义在 prototype 上且不可枚举，constructor 是默认方法并在 new 时自动调用，类必须使用 new 调用。实例属性定义在 this 上，方法在原型上，所有实例共享一个原型对象。简介还包含 getter/setter、属性表达式、Class 表达式，以及严格模式、不存在提升、name 属性、Generator 方法和 this 指向五个注意点。示例取自原文。</desc>
+  <rect width="1120" height="1960" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 Class 的基本语法简介：类的由来、constructor 与注意点</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class 本质是函数 → constructor / prototype / 实例 → getter/setter、Class 表达式与注意点</text>
+  <rect x="40" y="110" width="1040" height="560" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="560" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 类的由来：class 是构造函数的语法糖</text>
+  <text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 引入 class 关键字，作为对象的模板。</text>
+  <text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class 是语法糖，绝大部分功能 ES5 也能做到。</text>
+  <text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类的方法前面不加 function，方法之间不加逗号。</text>
+  <text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类的数据类型就是函数：</text>
+  <text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">typeof Point // "function"</text>
+  <text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Point === Point.prototype.constructor // true</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类的所有方法都定义在 prototype 属性上。</text>
+  <text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类的内部所有定义的方法都不可枚举。</text>
+  <text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">constructor 是默认方法，new 时自动调用。</text>
+  <text x="64" y="466" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类必须使用 new 调用，否则报错。</text>
+  <text x="64" y="496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实例属性在 this 上，方法在原型上。</text>
+  <rect x="560" y="170" width="496" height="410" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="204" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：class Point（节选）</text>
+  <text x="580" y="236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Point {</text>
+  <text x="580" y="262" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x, y) {</text>
+  <text x="580" y="288" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.x = x;</text>
+  <text x="580" y="314" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.y = y;</text>
+  <text x="580" y="340" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="366" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  toString() {</text>
+  <text x="580" y="392" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return '(' + this.x + ', ' + this.y + ')';</text>
+  <text x="580" y="418" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="470" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="496" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">typeof Point // "function"</text>
+  <text x="580" y="522" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Point === Point.prototype.constructor</text>
+  <text x="580" y="548" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// true</text>
+  <rect x="40" y="690" width="1040" height="580" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="690" width="8" height="580" rx="4" fill="#059669"/>
+  <text x="64" y="734" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. constructor 方法与类的实例</text>
+  <text x="64" y="776" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">constructor 默认返回实例对象（this），</text>
+  <text x="64" y="806" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也可以指定返回另外一个对象：</text>
+  <text x="64" y="836" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">new Foo() instanceof Foo // false</text>
+  <text x="64" y="866" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">忘记 new 直接调用类会报错：</text>
+  <text x="64" y="896" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Foo() // TypeError: Class constructor Foo</text>
+  <text x="64" y="926" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">cannot be invoked without 'new'</text>
+  <text x="64" y="956" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实例属性定义在 this 上，方法在原型上：</text>
+  <text x="64" y="986" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">point.hasOwnProperty('x') // true</text>
+  <text x="64" y="1016" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">point.hasOwnProperty('toString') // false</text>
+  <text x="64" y="1046" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">所有实例共享一个原型对象：</text>
+  <text x="64" y="1076" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">p1.__proto__ === p2.__proto__ // true</text>
+  <text x="64" y="1106" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可通过实例 __proto__ 为类添加方法（不推荐）。</text>
+  <rect x="560" y="750" width="496" height="470" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="784" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：constructor 与实例（节选）</text>
+  <text x="580" y="816" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {</text>
+  <text x="580" y="842" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor() {</text>
+  <text x="580" y="868" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return Object.create(null);</text>
+  <text x="580" y="894" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="920" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="946" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">new Foo() instanceof Foo // false</text>
+  <text x="580" y="972" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="998" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Point {</text>
+  <text x="580" y="1024" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x, y) {</text>
+  <text x="580" y="1050" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.x = x;</text>
+  <text x="580" y="1076" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this.y = y;</text>
+  <text x="580" y="1102" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="1128" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1154" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">point.hasOwnProperty('x') // true</text>
+  <text x="580" y="1180" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">point.hasOwnProperty('toString') // false</text>
+  <text x="580" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">p1.__proto__ === p2.__proto__ // true</text>
+  <rect x="40" y="1290" width="1040" height="640" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1290" width="8" height="640" rx="4" fill="#EA580C"/>
+  <text x="64" y="1334" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. getter/setter、属性表达式、Class 表达式与注意点</text>
+  <text x="64" y="1374" font-size="18" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">getter / setter</text>
+  <text x="64" y="1406" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">get prop() { return 'getter'; }</text>
+  <text x="64" y="1434" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">set prop(value) {</text>
+  <text x="64" y="1462" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log('setter: '+value);</text>
+  <text x="64" y="1490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="64" y="1518" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">inst.prop = 123 // setter: 123</text>
+  <text x="64" y="1548" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">inst.prop // 'getter'</text>
+  <text x="64" y="1576" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">存值/取值函数设置在属性的 Descriptor 上。</text>
+  <text x="64" y="1612" font-size="18" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">属性表达式</text>
+  <text x="64" y="1642" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let methodName = 'getArea';</text>
+  <text x="64" y="1670" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Square { [methodName]() {} }</text>
+  <text x="64" y="1706" font-size="18" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Class 表达式</text>
+  <text x="64" y="1736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const MyClass = class Me {</text>
+  <text x="64" y="1764" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  getClassName() { return Me.name; }</text>
+  <text x="64" y="1792" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">};</text>
+  <text x="64" y="1822" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Me 只在 Class 内部可用，外部用 MyClass。</text>
+  <text x="64" y="1852" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可写出立即执行的 Class：</text>
+  <text x="64" y="1882" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let person = new class { ... }('张三');</text>
+  <text x="64" y="1910" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">person.sayName(); // "张三"</text>
+  <text x="580" y="1374" font-size="18" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">注意点（1）–（5）</text>
+  <text x="580" y="1406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（1）严格模式：类内部默认严格模式</text>
+  <text x="580" y="1436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（2）不存在提升：</text>
+  <text x="580" y="1464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">new Foo(); // ReferenceError</text>
+  <text x="580" y="1492" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {}</text>
+  <text x="580" y="1522" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类必须在父类之后定义：</text>
+  <text x="580" y="1550" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let Foo = class {};</text>
+  <text x="580" y="1578" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Bar extends Foo {}</text>
+  <text x="580" y="1606" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（3）name 属性：Point.name // "Point"</text>
+  <text x="580" y="1636" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（4）Generator 方法：方法前加 *</text>
+  <text x="580" y="1664" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">* [Symbol.iterator]() { yield arg; }</text>
+  <text x="580" y="1694" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（5）this 指向：方法内部 this 指向实例，</text>
+  <text x="580" y="1724" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">单独使用该方法时 this 指向 undefined，</text>
+  <text x="580" y="1754" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">会报 TypeError；解决：</text>
+  <text x="580" y="1784" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">this.printName = this.printName.bind(this);</text>
+  <text x="580" y="1812" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">或箭头函数 this.getThis = () =&gt; this，</text>
+  <text x="580" y="1840" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">或使用 Proxy 自动绑定 this。</text>
+</svg>

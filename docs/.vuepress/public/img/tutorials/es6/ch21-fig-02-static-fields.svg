@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1520" width="1120" height="1520" role="img" aria-label="图 2 静态方法、实例属性的新写法与静态属性：static 方法不被实例继承、this 指向类、父类静态方法可被子类继承并从 super 调用、实例属性顶层写法、Class.propName 与 static prop，示例取自原文">
+  <title>静态方法、实例属性的新写法与静态属性</title>
+  <desc>在方法前加上 static 关键字表示静态方法，不会被实例继承，而是直接通过类调用；静态方法包含 this 时指向类而不是实例；父类的静态方法可以被子类继承，也可以从 super 对象上调用。实例属性除了定义在 constructor 的 this 上，也可以定义在类的最顶层，不需要加 this。静态属性是 Class 本身的属性 Class.propName；ES6 只有静态方法没有静态属性，提案写法是在实例属性前加 static。示例取自原文。</desc>
+  <rect width="1120" height="1520" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 静态方法、实例属性的新写法与静态属性</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">static 静态方法 → 实例属性写在类最顶层 → 静态属性 Class.propName 与 static prop</text>
+  <rect x="40" y="110" width="1040" height="480" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="480" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 静态方法：static 关键字</text>
+  <text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在方法前加上 static，表示该方法不会被实例继承，</text>
+  <text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">而是直接通过类来调用，称为“静态方法”。</text>
+  <text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Foo.classMethod() // 'hello'</text>
+  <text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">foo.classMethod() // TypeError</text>
+  <text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态方法包含 this，this 指的是类而非实例。</text>
+  <text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Foo.bar() 中 this.baz() 调用 Foo.baz()，输出 hello</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态方法可以与非静态方法重名。</text>
+  <text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">父类的静态方法可以被子类继承：</text>
+  <text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Bar.classMethod() // 'hello'</text>
+  <text x="64" y="466" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态方法也可以从 super 对象上调用：</text>
+  <text x="64" y="496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">super.classMethod() + ', too' // "hello, too"</text>
+  <rect x="560" y="170" width="496" height="400" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="204" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：静态方法与继承（节选）</text>
+  <text x="580" y="236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {</text>
+  <text x="580" y="261" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static classMethod() { return 'hello'; }</text>
+  <text x="580" y="286" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="311" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Foo.classMethod() // 'hello'</text>
+  <text x="580" y="336" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var foo = new Foo();</text>
+  <text x="580" y="361" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">foo.classMethod() // TypeError</text>
+  <text x="580" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="411" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Bar extends Foo {</text>
+  <text x="580" y="436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static classMethod() {</text>
+  <text x="580" y="461" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return super.classMethod() + ', too';</text>
+  <text x="580" y="486" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="511" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="536" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Bar.classMethod() // "hello, too"</text>
+  <rect x="40" y="610" width="1040" height="500" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="610" width="8" height="500" rx="4" fill="#059669"/>
+  <text x="64" y="654" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 实例属性的新写法</text>
+  <text x="64" y="696" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实例属性除了定义在 constructor() 方法的 this 上，</text>
+  <text x="64" y="726" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也可以定义在类的最顶层，与 get value()、</text>
+  <text x="64" y="756" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">increment() 方法处于同一个层级。</text>
+  <text x="64" y="786" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">这时不需要在实例属性前面加上 this。</text>
+  <text x="64" y="816" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">好处：所有实例对象自身的属性都定义在类的头部，</text>
+  <text x="64" y="846" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">看上去比较整齐，一眼就能看出有哪些实例属性。</text>
+  <text x="64" y="876" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">写起来也比较简洁。</text>
+  <rect x="560" y="670" width="496" height="420" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="702" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：实例属性的新写法（节选）</text>
+  <text x="580" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class IncreasingCounter {</text>
+  <text x="580" y="762" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  _count = 0;</text>
+  <text x="580" y="788" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  get value() {</text>
+  <text x="580" y="814" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return this._count;</text>
+  <text x="580" y="840" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="866" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  increment() {</text>
+  <text x="580" y="892" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    this._count++;</text>
+  <text x="580" y="918" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="944" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="970" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="996" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class foo {</text>
+  <text x="580" y="1022" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  bar = 'hello';</text>
+  <text x="580" y="1048" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  baz = 'world';</text>
+  <text x="580" y="1074" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <rect x="40" y="1130" width="1040" height="360" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1130" width="8" height="360" rx="4" fill="#EA580C"/>
+  <text x="64" y="1174" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 静态属性：Class.propName</text>
+  <text x="64" y="1216" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态属性指 Class 本身的属性（Class.propName），</text>
+  <text x="64" y="1246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不是定义在实例对象（this）上的属性。</text>
+  <text x="64" y="1276" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Foo.prop = 1; Foo.prop // 1</text>
+  <text x="64" y="1306" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 规定 Class 内部只有静态方法，没有静态属性；</text>
+  <text x="64" y="1336" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">提案提供静态属性写法：在实例属性前加 static。</text>
+  <text x="64" y="1366" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">class MyClass { static myStaticProp = 42; }</text>
+  <text x="64" y="1396" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">新写法是显式声明（declarative），语义更好；</text>
+  <text x="64" y="1426" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">老写法定义在类外部，让人很容易忽略。</text>
+  <rect x="560" y="1160" width="496" height="310" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="1190" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：老写法与新写法（节选）</text>
+  <text x="580" y="1224" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 老写法</text>
+  <text x="580" y="1249" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {</text>
+  <text x="580" y="1274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // ...</text>
+  <text x="580" y="1299" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Foo.prop = 1;</text>
+  <text x="580" y="1349" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="1374" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 新写法</text>
+  <text x="580" y="1399" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {</text>
+  <text x="580" y="1424" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static prop = 1;</text>
+  <text x="580" y="1449" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+</svg>

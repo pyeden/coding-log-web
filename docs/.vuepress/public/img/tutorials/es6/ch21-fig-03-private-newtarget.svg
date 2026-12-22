@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 2000" width="1120" height="2000" role="img" aria-label="图 3 私有方法和私有属性、new.target 属性：下划线命名、移出模块、Symbol 三种现有方案，# 私有属性提案的语法与规则，new.target 返回 new 命令作用于的构造函数与子类，示例取自原文">
+  <title>私有方法和私有属性、new.target 属性</title>
+  <desc>私有方法和私有属性只能在类的内部访问，ES6 不提供，现有方案有三种：下划线命名不保险、将私有方法移出模块用 bar.call(this, baz)、用 Symbol 值的唯一性命名但 Reflect.ownKeys() 仍可拿到。私有属性提案在属性名前使用 # 表示，只能在类内部使用，也支持私有方法、getter/setter、类内部实例引用与 static 私有。new.target 返回 new 命令作用于的那个构造函数，不是通过 new 或 Reflect.construct() 调用时返回 undefined；Class 内部返回当前 Class，子类继承时返回子类；在函数外部使用会报错。示例取自原文。</desc>
+  <rect width="1120" height="2000" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 私有方法和私有属性、new.target 属性</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">现有三种变通方案 → # 私有属性提案 → new.target 返回构造函数与子类</text>
+  <rect x="40" y="110" width="1040" height="520" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="520" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 私有方法和私有属性：现有的解决方案</text>
+  <text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">私有方法和私有属性，是只能在类的内部访问的</text>
+  <text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">方法和属性，外部不能访问。</text>
+  <text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 不提供，只能通过变通方法模拟实现。</text>
+  <text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">做法一：命名上加下划线 _bar；不保险，</text>
+  <text x="64" y="316" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">类外部还是可以调用。</text>
+  <text x="64" y="346" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">做法二：将私有方法移出模块，</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">foo 内部用 bar.call(this, baz)。</text>
+  <text x="64" y="406" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">做法三：用 Symbol 值的唯一性命名私有方法，</text>
+  <text x="64" y="436" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">但 Reflect.ownKeys() 依然可以拿到它们。</text>
+  <rect x="560" y="170" width="496" height="380" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="204" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：三种现有方案（节选）</text>
+  <text x="580" y="236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 做法一：命名区别</text>
+  <text x="580" y="260" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Widget {</text>
+  <text x="580" y="284" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  foo(baz) { this._bar(baz); }</text>
+  <text x="580" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  _bar(baz) { return this.snaf = baz; }</text>
+  <text x="580" y="332" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="356" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="380" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 做法二：移出模块</text>
+  <text x="580" y="404" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function bar(baz) { return this.snaf = baz; }</text>
+  <text x="580" y="428" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="580" y="452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 做法三：Symbol</text>
+  <text x="580" y="476" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const bar = Symbol('bar');</text>
+  <text x="580" y="500" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Reflect.ownKeys(myClass.prototype)</text>
+  <text x="580" y="524" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// [ 'constructor', 'foo', Symbol(bar) ]</text>
+  <rect x="40" y="650" width="1040" height="800" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="650" width="8" height="800" rx="4" fill="#059669"/>
+  <text x="64" y="694" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 私有属性的提案：# 语法</text>
+  <text x="64" y="736" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">提案在属性名之前使用 # 表示私有属性。</text>
+  <text x="64" y="766" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">#count 只能在类内部使用（this.#count），</text>
+  <text x="64" y="796" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在类外部读写都会报错。</text>
+  <text x="64" y="826" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"># 是属性名的一部分，#x 和 x 是两个不同属性。</text>
+  <text x="64" y="856" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不采用 private 关键字的原因：JavaScript 是</text>
+  <text x="64" y="886" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">动态语言，没有类型声明；Ruby 用 @ 表示</text>
+  <text x="64" y="916" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">私有属性，ES6 将 @ 留给 Decorator。</text>
+  <text x="64" y="946" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">这种写法也可以写私有方法 #sum()。</text>
+  <text x="64" y="976" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">私有属性也可以设置 getter 和 setter。</text>
+  <text x="64" y="1006" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">私有属性不限于从 this 引用，在类内部，</text>
+  <text x="64" y="1036" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实例也可以引用私有属性（foo.#privateValue）。</text>
+  <text x="64" y="1066" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">私有属性/方法前也可加 static（静态私有）。</text>
+  <text x="64" y="1104" font-size="18" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">更多规则（原文）</text>
+  <text x="64" y="1136" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">#sum() { return #a + #b; }</text>
+  <text x="64" y="1162" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">get #x() { return #xValue; }</text>
+  <text x="64" y="1188" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">set #x(value) { this.#xValue = value; }</text>
+  <text x="64" y="1214" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">static #totallyRandomNumber = 4;</text>
+  <text x="64" y="1240" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">static #computeRandomNumber() { ... }</text>
+  <text x="64" y="1266" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">FakeMath.#totallyRandomNumber // 报错</text>
+  <text x="64" y="1292" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">FakeMath.#computeRandomNumber() // 报错</text>
+  <rect x="560" y="710" width="496" height="600" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="740" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：# 私有属性与私有方法（节选）</text>
+  <text x="580" y="768" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class IncreasingCounter {</text>
+  <text x="580" y="790" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  #count = 0;</text>
+  <text x="580" y="812" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  get value() {</text>
+  <text x="580" y="834" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return this.#count;</text>
+  <text x="580" y="856" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="878" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  increment() { this.#count++; }</text>
+  <text x="580" y="900" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="922" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const counter = new IncreasingCounter();</text>
+  <text x="580" y="944" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">counter.#count // 报错</text>
+  <text x="580" y="966" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">counter.#count = 42 // 报错</text>
+  <text x="580" y="988" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Point {</text>
+  <text x="580" y="1010" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  #x;</text>
+  <text x="580" y="1032" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(x = 0) { this.#x = +x; }</text>
+  <text x="580" y="1054" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  get x() { return this.#x; }</text>
+  <text x="580" y="1076" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  set x(value) { this.#x = +value; }</text>
+  <text x="580" y="1098" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1120" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Foo {</text>
+  <text x="580" y="1142" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  #privateValue = 42;</text>
+  <text x="580" y="1164" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  static getPrivateValue(foo) {</text>
+  <text x="580" y="1186" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return foo.#privateValue;</text>
+  <text x="580" y="1208" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="1230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">Foo.getPrivateValue(new Foo()); // 42</text>
+  <rect x="40" y="1470" width="1040" height="500" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1470" width="8" height="500" rx="4" fill="#EA580C"/>
+  <text x="64" y="1514" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. new.target 属性</text>
+  <text x="64" y="1556" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">new 是从构造函数生成实例对象的命令。</text>
+  <text x="64" y="1586" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">new.target 一般用在构造函数之中，返回 new 命令</text>
+  <text x="64" y="1616" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">作用于的那个构造函数；不是通过 new 或</text>
+  <text x="64" y="1646" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Reflect.construct() 调用时返回 undefined。</text>
+  <text x="64" y="1676" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Class 内部调用 new.target，返回当前 Class；</text>
+  <text x="64" y="1706" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类继承父类时，new.target 会返回子类。</text>
+  <text x="64" y="1736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">new Rectangle(3, 4) // 输出 true</text>
+  <text x="64" y="1766" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">new Square(3) // 输出 false（返回子类）</text>
+  <text x="64" y="1802" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">用途：不能独立使用、必须继承后才能使用的类：</text>
+  <text x="64" y="1832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">if (new.target === Shape) {</text>
+  <text x="64" y="1860" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  throw new Error('本类不能实例化');</text>
+  <text x="64" y="1888" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="64" y="1920" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">注意：在函数外部，使用 new.target 会报错。</text>
+  <rect x="560" y="1490" width="496" height="360" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="1520" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：Shape 不能实例化（节选）</text>
+  <text x="580" y="1556" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Shape {</text>
+  <text x="580" y="1580" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor() {</text>
+  <text x="580" y="1604" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    if (new.target === Shape) {</text>
+  <text x="580" y="1628" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      throw new Error('本类不能实例化');</text>
+  <text x="580" y="1652" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    }</text>
+  <text x="580" y="1676" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="1700" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1724" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">class Rectangle extends Shape {</text>
+  <text x="580" y="1748" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  constructor(length, width) { super(); }</text>
+  <text x="580" y="1772" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1796" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var x = new Shape(); // 报错</text>
+  <text x="580" y="1820" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var y = new Rectangle(3, 4); // 正确</text>
+</svg>
