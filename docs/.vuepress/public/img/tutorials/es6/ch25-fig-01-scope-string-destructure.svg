@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1676" width="1120" height="1676" role="img" aria-label="图 1：let 取代 var、优先 const → 单引号或反引号 → 数组成员、函数参数与返回值解构 → 对象四条书写约定">
+  <title>图 1：块级作用域、字符串、解构赋值与对象</title>
+  <desc>块级作用域：ES6 提出 let 和 const，let 完全可以取代 var，两者语义相同且 let 没有副作用；var 命令存在变量提升，let 命令没有这个问题；建议不再使用 var。在 let 和 const 之间建议优先使用 const，尤其在全局环境只应设置常量；const 可以提醒变量不应该改变，比较符合函数式编程思想，JavaScript 编译器会对 const 进行优化；所有的函数都应该设置为常量；let 表示的变量只应出现在单线程运行的代码中，不能是多线程共享的。原文示例：bad 为 var a = 1, b = 2, c = 3;，good 为 const a = 1; const b = 2; const c = 3;，best 为 const [a, b, c] = [1, 2, 3];。字符串：静态字符串一律使用单引号或反引号，不使用双引号；动态字符串使用反引号；原文示例包含 const a = "foobar";、const b = 'foo' + a + 'bar';、const c = `foobar`;、const a = 'foobar';、const b = `foo${a}bar`;。解构赋值：使用数组成员对变量赋值时优先使用解构赋值（const [first, second] = arr;）；函数的参数如果是对象的成员优先使用解构赋值（function getFullName({ firstName, lastName }) {}）；如果函数返回多个值，优先使用对象的解构赋值，便于以后添加返回值以及更改返回值的顺序（const { left, right } = processInput(input);）。对象：单行定义的对象最后一个成员不以逗号结尾，多行定义的对象最后一个成员以逗号结尾；对象尽量静态化，一旦定义不得随意添加新的属性，如果添加属性不可避免要使用 Object.assign 方法；属性名是动态的可以在创造对象的时候使用属性表达式定义；对象的属性和方法尽量采用简洁表达法。示例取自原文。</desc>
+  <rect width="1120" height="1676" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 块级作用域、字符串、解构赋值与对象</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">let 取代 var、优先 const → 单引号或反引号 → 数组成员、函数参数与返回值解构 → 对象四条书写约定</text>
+<rect x="40" y="120" width="1040" height="388" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="120" width="8" height="388" rx="4" fill="#2563EB"/>
+  <text x="64" y="164" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 块级作用域：let 取代 var，优先 const</text>
+  <text x="64" y="194" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• （1）let 取代 var：let 完全可以取代 var，两者语义相</text>
+  <text x="82" y="220" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">同，而且 let 没有副作用。</text>
+  <text x="64" y="246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• var 命令存在变量提升，let 命令没有这个问题；建议不再</text>
+  <text x="82" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使用 var，而是使用 let 命令取代。</text>
+  <text x="64" y="298" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• （2）全局常量和线程安全：在 let 和 const 之间，建议</text>
+  <text x="82" y="324" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">优先使用 const，尤其是在全局环境，不应该设置变量，只</text>
+  <text x="82" y="350" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">应设置常量。</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• const 可以提醒这个变量不应该改变，比较符合函数式编程</text>
+  <text x="82" y="402" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">思想；JavaScript 编译器会对 const 进行优化。</text>
+  <text x="64" y="428" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 所有的函数都应该设置为常量；let 表示的变量，只应出现</text>
+  <text x="82" y="454" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在单线程运行的代码中，不能是多线程共享的。</text>
+<rect x="580" y="174" width="480" height="301" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="206" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：const 声明（javascript）</text>
+  <text x="600" y="236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// bad</text>
+  <text x="600" y="259" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">var a = 1, b = 2, c = 3;</text>
+  <text x="600" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="305" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// good</text>
+  <text x="600" y="328" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a = 1;</text>
+  <text x="600" y="351" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const b = 2;</text>
+  <text x="600" y="374" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const c = 3;</text>
+  <text x="600" y="397" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="420" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// best</text>
+  <text x="600" y="443" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const [a, b, c] = [1, 2, 3];</text>
+<rect x="40" y="532" width="1040" height="361" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="532" width="8" height="361" rx="4" fill="#059669"/>
+  <text x="64" y="576" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 字符串：单引号或反引号</text>
+  <text x="64" y="606" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 静态字符串一律使用单引号或反引号，不使用双引号。</text>
+  <text x="64" y="632" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 动态字符串使用反引号。</text>
+<rect x="580" y="586" width="480" height="301" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="618" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：字符串写法（javascript）</text>
+  <text x="600" y="648" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// bad</text>
+  <text x="600" y="671" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a = "foobar";</text>
+  <text x="600" y="694" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const b = 'foo' + a + 'bar';</text>
+  <text x="600" y="717" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// acceptable</text>
+  <text x="600" y="763" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const c = `foobar`;</text>
+  <text x="600" y="786" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="809" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// good</text>
+  <text x="600" y="832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a = 'foobar';</text>
+  <text x="600" y="855" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const b = `foo${a}bar`;</text>
+<rect x="40" y="917" width="1040" height="292" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="917" width="8" height="292" rx="4" fill="#EA580C"/>
+  <text x="64" y="961" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 解构赋值：数组、参数与返回值</text>
+  <text x="64" y="991" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 使用数组成员对变量赋值时，优先使用解构赋值。</text>
+  <text x="64" y="1017" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 函数的参数如果是对象的成员，优先使用解构赋值。</text>
+  <text x="64" y="1043" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果函数返回多个值，优先使用对象的解构赋值，而不是数组</text>
+  <text x="82" y="1069" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的解构赋值：便于以后添加返回值，以及更改返回值的顺序。</text>
+<rect x="580" y="971" width="480" height="232" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="1003" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：解构赋值（javascript）</text>
+  <text x="600" y="1033" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const arr = [1, 2, 3, 4];</text>
+  <text x="600" y="1056" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const [first, second] = arr;</text>
+  <text x="600" y="1079" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="1102" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">function getFullName({ firstName, lastName }) {</text>
+  <text x="600" y="1125" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">}</text>
+  <text x="600" y="1148" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="1171" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const { left, right } = processInput(input);</text>
+<rect x="40" y="1233" width="1040" height="407" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1233" width="8" height="407" rx="4" fill="#2563EB"/>
+  <text x="64" y="1277" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 对象：逗号、静态化、属性表达式与简洁表达</text>
+  <text x="64" y="1307" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 单行定义的对象，最后一个成员不以逗号结尾；多行定义的对</text>
+  <text x="82" y="1333" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">象，最后一个成员以逗号结尾。</text>
+  <text x="64" y="1359" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 对象尽量静态化，一旦定义，就不得随意添加新的属性；如果</text>
+  <text x="82" y="1385" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">添加属性不可避免，要使用 Object.assign 方法。</text>
+  <text x="64" y="1411" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果对象的属性名是动态的，可以在创造对象的时候，使用属</text>
+  <text x="82" y="1437" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">性表达式定义。</text>
+  <text x="64" y="1463" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 对象的属性和方法，尽量采用简洁表达法，这样易于描述和书</text>
+  <text x="82" y="1489" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">写。</text>
+<rect x="580" y="1287" width="480" height="347" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="600" y="1319" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：对象写法（javascript）</text>
+  <text x="600" y="1349" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">// good</text>
+  <text x="600" y="1372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a = { k1: v1, k2: v2 };</text>
+  <text x="600" y="1395" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const b = {</text>
+  <text x="600" y="1418" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  k1: v1,</text>
+  <text x="600" y="1441" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  k2: v2,</text>
+  <text x="600" y="1464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">};</text>
+  <text x="600" y="1487" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="1510" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const obj = {</text>
+  <text x="600" y="1533" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  id: 5,</text>
+  <text x="600" y="1556" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  name: 'San Francisco',</text>
+  <text x="600" y="1579" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  [getKey('enabled')]: true,</text>
+  <text x="600" y="1602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">};</text>
+</svg>
