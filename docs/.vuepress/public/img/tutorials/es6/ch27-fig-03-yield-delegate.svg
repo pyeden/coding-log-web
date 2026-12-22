@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 992" width="1120" height="992" role="img" aria-label="图 3：yield* 语句。yield* 语句也可以跟一个异步遍历器。gen1 是异步 Generator 函数，yield a、yield b，return 2；gen2 中 const result = yield* gen1()，result 最后的值是 2。与同步 Generator 函数一样，for await...of 循环会展开 yield*；for await (const x of gen2()) 依次打印 a、b。">
+  <title>图 3 yield* 语句：委托异步遍历器</title>
+  <desc>yield* 语句也可以跟一个异步遍历器。原文示例：async function* gen1() { yield &quot;a&quot;; yield &quot;b&quot;; return 2; } async function* gen2() { // result 最终会等于 2 const result = yield* gen1(); } 上面代码中，gen2 函数里面的 result 变量，最后的值是 2。与同步 Generator 函数一样，for await...of 循环会展开 yield*。示例 (async function () { for await (const x of gen2()) { console.log(x); } })(); 输出 a、b。示例取自原文。</desc>
+  <rect width="1120" height="992" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">图 3 yield* 语句：委托异步遍历器</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">yield* 也可以跟一个异步遍历器 → gen2 中 const result = yield* gen1() → result 最终等于 2 → for await...of 会展开</text>
+  <text x="48" y="120" font-size="17" font-weight="400" fill="#475569" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">yield*</text>
+  <rect x="40" y="156" width="1040" height="422" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="156" width="8" height="422" rx="4" fill="#2563EB"/>
+  <text x="64" y="186" font-size="22" font-weight="700" fill="#2563EB" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">1. yield* 可以跟一个异步遍历器</text>
+  <text x="64" y="238" font-size="16" font-weight="400" fill="#334155" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">• yield* 语句也可以跟一个异步遍历器。</text>
+  <rect x="64" y="252" width="960" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">async function* gen1() {</text>
+  <text x="80" y="306" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  yield &#x27;a&#x27;;</text>
+  <text x="80" y="330" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  yield &#x27;b&#x27;;</text>
+  <text x="80" y="354" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  return 2;</text>
+  <text x="80" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">}</text>
+  <text x="80" y="402" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace"></text>
+  <text x="80" y="426" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">async function* gen2() {</text>
+  <text x="80" y="450" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  // result 最终会等于 2</text>
+  <text x="80" y="474" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  const result = yield* gen1();</text>
+  <text x="80" y="498" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">}</text>
+  <text x="64" y="546" font-size="16" font-weight="400" fill="#334155" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">• 上面代码中，gen2 函数里面的 result 变量，最后的值是 2。</text>
+  <rect x="40" y="598" width="1040" height="376" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="598" width="8" height="376" rx="4" fill="#059669"/>
+  <text x="64" y="628" font-size="22" font-weight="700" fill="#059669" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">2. for await...of 会展开 yield*</text>
+  <text x="64" y="680" font-size="16" font-weight="400" fill="#334155" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">• 与同步 Generator 函数一样，for await...of 循环会展开 yield*。</text>
+  <rect x="64" y="694" width="960" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="724" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">(async function () {</text>
+  <text x="80" y="748" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  for await (const x of gen2()) {</text>
+  <text x="80" y="772" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">    console.log(x);</text>
+  <text x="80" y="796" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">  }</text>
+  <text x="80" y="820" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">})();</text>
+  <text x="80" y="844" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">// a</text>
+  <text x="80" y="868" font-size="16" font-weight="400" fill="#0F172A" font-family="&#x27;SFMono-Regular&#x27;,&#x27;Menlo&#x27;,&#x27;Consolas&#x27;,monospace">// b</text>
+  <text x="64" y="916" font-size="16" font-weight="400" fill="#334155" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">• gen2() 返回异步遍历器；for await...of 依次取到 gen1 中 yield 的 a 和 b，并打印出来。gen1 的 return 2 由 yield* 委托，最</text>
+  <text x="64" y="942" font-size="16" font-weight="400" fill="#334155" font-family="&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,&#x27;Helvetica Neue&#x27;,Arial,sans-serif">  终成为 gen2 里 result 的值。</text>
+</svg>
