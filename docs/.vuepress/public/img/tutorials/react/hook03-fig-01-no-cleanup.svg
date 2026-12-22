@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1560" viewBox="0 0 1120 1560" role="img" aria-label="图 1 无需清除的 effect：class 示例、Hook 示例与不同之处。class 示例在 componentDidMount 和 componentDidUpdate 里重复写 document.title；Hook 示例用一个 useEffect 回调写 document.title，默认在第一次渲染之后和每次更新之后执行；不同之处是 useEffect 调度的 effect 不会阻塞浏览器更新屏幕，需要同步时用 useLayoutEffect。">
+<title>图 1 无需清除的 effect：class 示例、Hook 示例与不同之处</title>
+<desc>上部是使用 class 的示例，在 componentDidMount 与 componentDidUpdate 中重复设置 document.title；中部是使用 Hook 的示例，用一个 useEffect 回调设置 document.title；下部是不同之处：useEffect 调度的 effect 不会阻塞浏览器更新屏幕，个别情况下有 useLayoutEffect Hook 供你使用。</desc>
+<rect width="1120" height="1560" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 1 无需清除的 effect：class 示例、Hook 示例与不同之处</text>
+<text x="40" y="92" font-size="17" fill="#475569">数据获取、设置订阅以及手动更改 React 组件中的 DOM 都属于副作用</text>
+<rect x="32" y="110" width="1056" height="600" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="152" font-size="24" fill="#1D4ED8" font-weight="700">使用 class 的示例</text>
+<rect x="56" y="170" width="1008" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="200" font-size="16" fill="#0F172A">class Example extends React.Component {</text>
+<text x="78" y="222" font-size="16" fill="#0F172A">  constructor(props) {</text>
+<text x="78" y="244" font-size="16" fill="#0F172A">    super(props);</text>
+<text x="78" y="266" font-size="16" fill="#0F172A">    this.state = {</text>
+<text x="78" y="288" font-size="16" fill="#0F172A">      count: 0</text>
+<text x="78" y="310" font-size="16" fill="#0F172A">    };</text>
+<text x="78" y="332" font-size="16" fill="#0F172A">  }</text>
+<text x="78" y="376" font-size="16" fill="#C2410C">  // DOM挂载了</text>
+<text x="78" y="398" font-size="16" fill="#0F172A">  componentDidMount() {</text>
+<text x="78" y="420" font-size="16" fill="#0F172A">    document.title = `You clicked ${this.state.count} times`;</text>
+<text x="78" y="442" font-size="16" fill="#0F172A">  }</text>
+<text x="78" y="464" font-size="16" fill="#C2410C">  // DOM更新了</text>
+<text x="78" y="486" font-size="16" fill="#0F172A">  componentDidUpdate() {</text>
+<text x="78" y="508" font-size="16" fill="#0F172A">    document.title = `You clicked ${this.state.count} times`;</text>
+<text x="78" y="530" font-size="16" fill="#0F172A">  }</text>
+</g>
+<text x="56" y="650" font-size="16" fill="#1E293B">注意，在这个 class 中，我们需要在两个生命周期函数中编写重复的代码。</text>
+<text x="56" y="682" font-size="16" fill="#475569">从概念上说，我们希望它在每次渲染之后执行 —— 但 React 的 class 组件没有提供这样的方法。</text>
+<rect x="32" y="734" width="1056" height="570" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="776" font-size="24" fill="#047857" font-weight="700">使用 Hook 的示例</text>
+<rect x="56" y="794" width="1008" height="406" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="824" font-size="16" fill="#0F172A">import React, { useState, useEffect } from 'react';</text>
+<text x="78" y="846" font-size="16" fill="#0F172A">function Example() {</text>
+<text x="78" y="868" font-size="16" fill="#0F172A">  const [count, setCount] = useState(0);</text>
+<text x="78" y="912" font-size="16" fill="#0F172A">  useEffect(() =&gt; { // 每次渲染组件DOM后执行此回调函数</text>
+<text x="78" y="934" font-size="16" fill="#C2410C">    // （即，挂载完成和更新完成生命周期）</text>
+<text x="78" y="956" font-size="16" fill="#0F172A">    document.title = `You clicked ${count} times`;</text>
+<text x="78" y="978" font-size="16" fill="#0F172A">  });</text>
+<text x="78" y="1000" font-size="16" fill="#0F172A">  return (</text>
+<text x="78" y="1022" font-size="16" fill="#0F172A">    &lt;div&gt;</text>
+<text x="78" y="1044" font-size="16" fill="#0F172A">      &lt;p&gt;You clicked {count} times&lt;/p&gt;</text>
+<text x="78" y="1066" font-size="16" fill="#0F172A">      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;</text>
+<text x="78" y="1088" font-size="16" fill="#0F172A">        Click me</text>
+<text x="78" y="1110" font-size="16" fill="#0F172A">      &lt;/button&gt;</text>
+<text x="78" y="1132" font-size="16" fill="#0F172A">    &lt;/div&gt;</text>
+<text x="78" y="1154" font-size="16" fill="#0F172A">  );</text>
+<text x="78" y="1176" font-size="16" fill="#0F172A">}</text>
+</g>
+<text x="56" y="1240" font-size="16" fill="#1E293B">通过使用这个 Hook，你可以告诉 React 组件需要在渲染后执行某些操作。</text>
+<text x="56" y="1272" font-size="16" fill="#475569">默认情况下，它在第一次渲染之后和每次更新之后都会执行。</text>
+<rect x="32" y="1330" width="1056" height="204" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="1372" font-size="24" fill="#C2410C" font-weight="700">不同之处</text>
+<text x="56" y="1410" font-size="16" fill="#1E293B">与 componentDidMount 或 componentDidUpdate 不同，使用 useEffect 调度的 effect</text>
+<text x="56" y="1440" font-size="16" fill="#1E293B">不会阻塞浏览器更新屏幕，这让你的应用看起来响应更快。</text>
+<text x="56" y="1470" font-size="16" fill="#1E293B">大多数情况下，effect 不需要同步地执行。在个别情况下（例如测量布局），</text>
+<text x="56" y="1500" font-size="16" fill="#1E293B">有单独的 useLayoutEffect Hook 供你使用，其 API 与 useEffect 相同。</text>
+</g>
+</svg>

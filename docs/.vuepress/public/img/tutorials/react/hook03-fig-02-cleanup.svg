@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1620" viewBox="0 0 1120 1620" role="img" aria-label="图 2 需要清除的 effect：Class 示例与 Hook 示例。Class 示例在 componentDidMount 里调用 ChatAPI.subscribeToFriendStatus 订阅，在 componentWillUnmount 里调用 unsubscribeFromFriendStatus 取消订阅；Hook 示例在 useEffect 里订阅，并 return function cleanup() 取消订阅；原文注释说每次重新渲染前都会执行。">
+<title>图 2 需要清除的 effect：Class 示例与 Hook 示例</title>
+<desc>上部是使用 Class 的示例，componentDidMount 里订阅好友状态、componentWillUnmount 里取消订阅；中部是使用 Hook 的示例，useEffect 里定义 handleStatusChange、订阅，并返回 cleanup 函数取消订阅；下部强调清除工作非常重要，可以防止引起内存泄露。</desc>
+<rect width="1120" height="1620" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 2 需要清除的 effect：Class 示例与 Hook 示例</text>
+<text x="40" y="92" font-size="17" fill="#475569">例如订阅外部数据源；清除工作是非常重要的，可以防止引起内存泄露</text>
+<rect x="32" y="110" width="1056" height="634" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="152" font-size="24" fill="#1D4ED8" font-weight="700">使用 Class 的示例</text>
+<rect x="56" y="170" width="1008" height="506" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="200" font-size="16" fill="#0F172A">class FriendStatus extends React.Component {</text>
+<text x="78" y="222" font-size="16" fill="#0F172A">  constructor(props) {</text>
+<text x="78" y="244" font-size="16" fill="#0F172A">    super(props);</text>
+<text x="78" y="266" font-size="16" fill="#0F172A">    this.state = { isOnline: null };</text>
+<text x="78" y="288" font-size="16" fill="#0F172A">    this.handleStatusChange = this.handleStatusChange.bind(this);</text>
+<text x="78" y="310" font-size="16" fill="#0F172A">  }</text>
+<text x="78" y="354" font-size="16" fill="#C2410C">  // 挂载后</text>
+<text x="78" y="376" font-size="16" fill="#0F172A">  componentDidMount() {</text>
+<text x="78" y="398" font-size="16" fill="#0F172A">    ChatAPI.subscribeToFriendStatus(</text>
+<text x="78" y="420" font-size="16" fill="#0F172A">      this.props.friend.id,</text>
+<text x="78" y="442" font-size="16" fill="#0F172A">      this.handleStatusChange</text>
+<text x="78" y="464" font-size="16" fill="#0F172A">    );</text>
+<text x="78" y="486" font-size="16" fill="#0F172A">  }</text>
+<text x="78" y="530" font-size="16" fill="#C2410C">  // 即将卸载</text>
+<text x="78" y="552" font-size="16" fill="#0F172A">  componentWillUnmount() {</text>
+<text x="78" y="574" font-size="16" fill="#0F172A">    ChatAPI.unsubscribeFromFriendStatus(</text>
+<text x="78" y="596" font-size="16" fill="#0F172A">      this.props.friend.id,</text>
+<text x="78" y="618" font-size="16" fill="#0F172A">      this.handleStatusChange</text>
+<text x="78" y="640" font-size="16" fill="#0F172A">    );</text>
+<text x="78" y="662" font-size="16" fill="#0F172A">  }</text>
+</g>
+<text x="56" y="712" font-size="16" fill="#1E293B">componentDidMount 里订阅，componentWillUnmount 里取消订阅：</text>
+<text x="56" y="742" font-size="16" fill="#475569">这两个生命周期函数分开了同一件事的订阅与取消订阅。</text>
+<rect x="32" y="768" width="1056" height="642" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="810" font-size="24" fill="#047857" font-weight="700">使用 Hook 的示例</text>
+<rect x="56" y="828" width="1008" height="514" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="858" font-size="16" fill="#0F172A">import React, { useState, useEffect } from 'react';</text>
+<text x="78" y="902" font-size="16" fill="#0F172A">function FriendStatus(props) {</text>
+<text x="78" y="924" font-size="16" fill="#0F172A">  const [isOnline, setIsOnline] = useState(null);</text>
+<text x="78" y="968" font-size="16" fill="#0F172A">  useEffect(() =&gt; { // 每次渲染组件DOM后执行此回调函数</text>
+<text x="78" y="990" font-size="16" fill="#C2410C">    // （即，挂载完成和更新完成生命周期）</text>
+<text x="78" y="1012" font-size="16" fill="#0F172A">    function handleStatusChange(status) {</text>
+<text x="78" y="1034" font-size="16" fill="#0F172A">      setIsOnline(status.isOnline);</text>
+<text x="78" y="1056" font-size="16" fill="#0F172A">    }</text>
+<text x="78" y="1078" font-size="16" fill="#0F172A">    ChatAPI.subscribeToFriendStatus(props.friend.id, handleStatusChange);</text>
+<text x="78" y="1100" font-size="16" fill="#C2410C">    // 每次重新渲染前都会执行（class的 componentWillUnmount 只在卸载组件执行）</text>
+<text x="78" y="1122" font-size="16" fill="#0F172A">    return function cleanup() { // 函数名非必需，可使用箭头函数</text>
+<text x="78" y="1144" font-size="16" fill="#0F172A">      ChatAPI.unsubscribeFromFriendStatus(props.friend.id, handleStatusChange);</text>
+<text x="78" y="1166" font-size="16" fill="#0F172A">    };</text>
+<text x="78" y="1188" font-size="16" fill="#0F172A">  });</text>
+<text x="78" y="1232" font-size="16" fill="#0F172A">  if (isOnline === null) {</text>
+<text x="78" y="1254" font-size="16" fill="#0F172A">    return 'Loading...';</text>
+<text x="78" y="1276" font-size="16" fill="#0F172A">  }</text>
+<text x="78" y="1298" font-size="16" fill="#0F172A">  return isOnline ? 'Online' : 'Offline';</text>
+<text x="78" y="1320" font-size="16" fill="#0F172A">}</text>
+</g>
+<text x="56" y="1372" font-size="16" fill="#1E293B">在 effect 内部订阅，并 return function cleanup() 取消订阅。</text>
+<text x="56" y="1402" font-size="16" fill="#475569">订阅与取消订阅写在同一处，函数名非必需，可使用箭头函数。</text>
+<rect x="32" y="1434" width="1056" height="146" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="1476" font-size="24" fill="#C2410C" font-weight="700">清除工作非常重要</text>
+<text x="56" y="1514" font-size="16" fill="#1E293B">例如订阅外部数据源；清除工作是非常重要的，可以防止引起内存泄露！</text>
+<text x="56" y="1546" font-size="16" fill="#475569">注释：每次重新渲染前都会执行（class 的 componentWillUnmount 只在卸载组件执行）。</text>
+</g>
+</svg>
