@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1460" width="1120" height="1460" role="img" aria-label="图 2 props 传入组件与特例关系：SplitPane 用 props.left 与 props.right 两个洞，App 传 Contacts 与 Chat 两个 React 元素；WelcomeDialog 是 Dialog 的特殊实例，Dialog 用 props.title 与 props.message 字符串定制并渲染 FancyBorder，WelcomeDialog 传 Welcome 与 Thank you for visiting our spacecraft!。">
+  <title>图 2 props 传入组件与特例关系</title>
+  <desc>上半部是 props 传入组件（类似 vue 命名插槽）：SplitPane 在 SplitPane-left 与 SplitPane-right 两个 div 里分别渲染 props.left 与 props.right；App 渲染 SplitPane，left 传 Contacts 元素、right 传 Chat 元素，React 元素本质就是对象，可以当作 props 传递。下半部是特例关系（字符串与组件组合）：WelcomeDialog 可以说是 Dialog 的特殊实例，Dialog 渲染 FancyBorder，h1 里渲染 props.title（字符串），p 里渲染 props.message，WelcomeDialog 传 title 与 message 两个字符串。</desc>
+  <defs>
+    <marker id="f2B" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1460" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　props 传入组件与特例关系</text>
+    <text x="40" y="86" font-size="17">props 传入组件（命名插槽）· React 元素是对象 · 特殊组件通过 props 定制一般组件</text>
+
+    <rect x="40" y="110" width="1040" height="620" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="620" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">props传入组件（类似vue命名插槽）</text>
+    <text x="62" y="184" font-size="16">少数情况下，你可能需要在一个组件中预留出几个“洞”。这种情况下，我们可以不使用 children，</text>
+    <text x="62" y="212" font-size="16">而是自行约定：将所需内容传入 props，并使用相应的 prop。</text>
+
+    <rect x="62" y="240" width="470" height="330" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="272" font-size="18" font-weight="700" fill="#2563EB">SplitPane(props)</text>
+    <text x="82" y="304" font-family="Menlo, Consolas, monospace" font-size="16">function SplitPane(props) {</text>
+    <text x="82" y="328" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="82" y="352" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;div className="SplitPane"&gt;</text>
+    <text x="82" y="376" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;div className="SplitPane-left"&gt;</text>
+    <text x="82" y="400" font-family="Menlo, Consolas, monospace" font-size="16">        {props.left}</text>
+    <text x="82" y="424" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/div&gt;</text>
+    <text x="82" y="448" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;div className="SplitPane-right"&gt;</text>
+    <text x="82" y="472" font-family="Menlo, Consolas, monospace" font-size="16">        {props.right}</text>
+    <text x="82" y="496" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/div&gt;</text>
+    <text x="82" y="520" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/div&gt;</text>
+    <text x="82" y="544" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="82" y="568" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <rect x="586" y="240" width="472" height="330" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="606" y="272" font-size="18" font-weight="700" fill="#2563EB">App()</text>
+    <text x="606" y="304" font-family="Menlo, Consolas, monospace" font-size="16">function App() {</text>
+    <text x="606" y="328" font-family="Menlo, Consolas, monospace" font-size="16">  // props传入组件</text>
+    <text x="606" y="352" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="606" y="376" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;SplitPane</text>
+    <text x="606" y="400" font-family="Menlo, Consolas, monospace" font-size="16">      left={</text>
+    <text x="606" y="424" font-family="Menlo, Consolas, monospace" font-size="16">        &lt;Contacts /&gt;</text>
+    <text x="606" y="448" font-family="Menlo, Consolas, monospace" font-size="16">      }</text>
+    <text x="606" y="472" font-family="Menlo, Consolas, monospace" font-size="16">      right={</text>
+    <text x="606" y="496" font-family="Menlo, Consolas, monospace" font-size="16">        &lt;Chat /&gt;</text>
+    <text x="606" y="520" font-family="Menlo, Consolas, monospace" font-size="16">      } /&gt;</text>
+    <text x="606" y="544" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="606" y="568" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <line x1="586" y1="410" x2="538" y2="410" stroke="#2563EB" stroke-width="2" marker-end="url(#f2B)"/>
+    <text x="562" y="396" font-size="16" fill="#2563EB" text-anchor="middle">props</text>
+
+    <text x="62" y="610" font-size="16">原文：Contacts 和 Chat 之类的 React 元素本质就是对象（object），所以你可以把它们当作 props，</text>
+    <text x="62" y="640" font-size="16">像其他数据一样传递。你可以将任何格式的数据作为 props 进行传递。</text>
+    <text x="62" y="676" font-size="16" fill="#C2410C">原文 note：类似于vue中的命名插槽</text>
+
+    <rect x="40" y="760" width="1040" height="600" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="760" width="8" height="600" rx="4" fill="#EA580C"/>
+    <text x="62" y="796" font-size="22" font-weight="700" fill="#EA580C">特例关系（字符串与组件组合）</text>
+    <text x="62" y="834" font-size="16">有些时候，我们会把一些组件看作是其他组件的特殊实例，比如 WelcomeDialog 可以说是 Dialog 的特殊实例。</text>
+    <text x="62" y="864" font-size="16">在 React 中，我们也可以通过组合来实现这一点。“特殊”组件可以通过 props 定制并渲染“一般”组件：</text>
+
+    <rect x="62" y="890" width="500" height="370" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="922" font-size="18" font-weight="700" fill="#2563EB">Dialog(props)</text>
+    <text x="82" y="954" font-family="Menlo, Consolas, monospace" font-size="16">function Dialog(props) {</text>
+    <text x="82" y="978" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="82" y="1002" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;FancyBorder color="blue"&gt;</text>
+    <text x="82" y="1026" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;h1 className="Dialog-title"&gt;</text>
+    <text x="82" y="1050" font-family="Menlo, Consolas, monospace" font-size="16">        // 这里props.title非组件对象，而是字符串</text>
+    <text x="82" y="1074" font-family="Menlo, Consolas, monospace" font-size="16">        {props.title}</text>
+    <text x="82" y="1098" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/h1&gt;</text>
+    <text x="82" y="1122" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;p className="Dialog-message"&gt;</text>
+    <text x="82" y="1146" font-family="Menlo, Consolas, monospace" font-size="16">        {props.message}</text>
+    <text x="82" y="1170" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/p&gt;</text>
+    <text x="82" y="1194" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/FancyBorder&gt;</text>
+    <text x="82" y="1218" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="82" y="1242" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <rect x="630" y="890" width="428" height="280" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="650" y="922" font-size="18" font-weight="700" fill="#2563EB">WelcomeDialog()</text>
+    <text x="650" y="954" font-family="Menlo, Consolas, monospace" font-size="16">function WelcomeDialog() {</text>
+    <text x="650" y="978" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="650" y="1002" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;Dialog</text>
+    <text x="650" y="1026" font-family="Menlo, Consolas, monospace" font-size="16">      title="Welcome"</text>
+    <text x="650" y="1050" font-family="Menlo, Consolas, monospace" font-size="16">      message="Thank you for visiting</text>
+    <text x="650" y="1074" font-family="Menlo, Consolas, monospace" font-size="16">        our spacecraft!"</text>
+    <text x="650" y="1098" font-family="Menlo, Consolas, monospace" font-size="16">      /&gt;</text>
+    <text x="650" y="1122" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="650" y="1146" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <line x1="630" y1="1080" x2="568" y2="1080" stroke="#2563EB" stroke-width="2" marker-end="url(#f2B)"/>
+    <text x="599" y="1064" font-size="16" fill="#2563EB" text-anchor="middle">props</text>
+
+    <text x="62" y="1284" font-size="16">Dialog 用 {props.title} 与 {props.message} 定制内容；WelcomeDialog 传入 title="Welcome" 与</text>
+    <text x="62" y="1310" font-size="16">message="Thank you for visiting our spacecraft!"。</text>
+    <text x="62" y="1338" font-size="16">这里 props.title 非组件对象，而是字符串；原文注释写在 h1 里。</text>
+
+    <text x="40" y="1398" font-size="16">读图：App 把 Contacts 与 Chat 两个 React 元素作为 props 传入 SplitPane 的 left 与 right；</text>
+    <text x="40" y="1426" font-size="16">WelcomeDialog 通过 title 与 message 字符串定制 Dialog，WelcomeDialog 是 Dialog 的特殊实例。</text>
+  </g>
+</svg>

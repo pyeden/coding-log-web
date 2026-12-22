@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1080" width="1120" height="1080" role="img" aria-label="图 1 包含关系（组件组合）与 props.children：有些组件无法提前知晓子组件的具体内容，Sidebar 与 Dialog 等通用容器建议使用特殊的 children prop；FancyBorder 在 div 里渲染 props.children，WelcomeDialog 把 h1 与 p 写在 FancyBorder 标签之间，标签之间的内容被当做 props.children 传入；原文 note 说类似于vue中的插槽。">
+  <title>图 1 包含关系（组件组合）与 props.children</title>
+  <desc>上部引用原文：有些组件无法提前知晓它们子组件的具体内容，在 Sidebar（侧边栏）和 Dialog（对话框）等展现通用容器（box）的组件中特别容易遇到这种情况；建议使用特殊的 children prop 将子组件传递到渲染结果中。中部左框是 FancyBorder，div 的 className 由 FancyBorder FancyBorder- 加 props.color 拼成，内部写 props.children；右框是 WelcomeDialog，FancyBorder color 为 blue，标签之间是 h1 与 p，子组件标签之间的内容被当做 props.children 传入。底部 note 说类似于vue中的插槽。</desc>
+  <defs>
+    <marker id="f1G" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1080" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　包含关系（组件组合）与 props.children</text>
+    <text x="40" y="86" font-size="17">有些组件无法提前知晓子组件内容 · 特殊的 children prop · 类似 vue 的插槽</text>
+
+    <rect x="40" y="110" width="1040" height="210" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="210" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">包含关系（组件组合）</text>
+    <text x="62" y="184" font-size="16">有些组件无法提前知晓它们子组件的具体内容。</text>
+    <text x="62" y="214" font-size="16">在 Sidebar（侧边栏）和 Dialog（对话框）等展现通用容器（box）的组件中特别容易遇到这种情况。</text>
+    <text x="62" y="252" font-size="16">我们建议这些组件使用一个特殊的 children prop 来将他们的子组件传递到渲染结果中。</text>
+    <text x="62" y="282" font-size="16">FancyBorder 在 div 里写 {props.children}；children 是特殊的prop，在父组件中没有显式声明。</text>
+
+    <rect x="40" y="350" width="1040" height="530" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="350" width="8" height="530" rx="4" fill="#059669"/>
+    <text x="62" y="386" font-size="22" font-weight="700" fill="#059669">props 的 children 属性（类似 vue 的插槽）</text>
+
+    <rect x="62" y="410" width="410" height="300" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="442" font-size="18" font-weight="700" fill="#2563EB">FancyBorder(props)</text>
+    <text x="82" y="474" font-family="Menlo, Consolas, monospace" font-size="16">function FancyBorder(props) {</text>
+    <text x="82" y="500" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="82" y="524" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;div className={</text>
+    <text x="82" y="548" font-family="Menlo, Consolas, monospace" font-size="16">      'FancyBorder FancyBorder-' +</text>
+    <text x="82" y="572" font-family="Menlo, Consolas, monospace" font-size="16">      props.color}&gt;</text>
+    <text x="82" y="596" font-family="Menlo, Consolas, monospace" font-size="16">      {props.children}</text>
+    <text x="82" y="620" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/div&gt;</text>
+    <text x="82" y="644" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="82" y="668" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <rect x="574" y="410" width="484" height="380" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="594" y="442" font-size="18" font-weight="700" fill="#2563EB">WelcomeDialog()</text>
+    <text x="594" y="474" font-family="Menlo, Consolas, monospace" font-size="16">function WelcomeDialog() {</text>
+    <text x="594" y="500" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="594" y="526" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;FancyBorder color="blue"&gt;</text>
+    <text x="594" y="552" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;h1 className="Dialog-title"&gt;</text>
+    <text x="594" y="578" font-family="Menlo, Consolas, monospace" font-size="16">        Welcome</text>
+    <text x="594" y="604" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/h1&gt;</text>
+    <text x="594" y="630" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;p className="Dialog-message"&gt;</text>
+    <text x="594" y="656" font-family="Menlo, Consolas, monospace" font-size="16">        Thank you for visiting our spacecraft!</text>
+    <text x="594" y="680" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/p&gt;</text>
+    <text x="594" y="706" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/FancyBorder&gt;</text>
+    <text x="594" y="732" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="594" y="758" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <line x1="574" y1="580" x2="478" y2="580" stroke="#059669" stroke-width="2" marker-end="url(#f1G)"/>
+    <text x="523" y="540" font-size="16" fill="#059669" text-anchor="middle">props.</text>
+    <text x="523" y="560" font-size="16" fill="#059669" text-anchor="middle">children</text>
+
+    <text x="62" y="816" font-size="16">子组件标签之间的内容被当做 props.children 传入。</text>
+    <text x="62" y="848" font-size="16">FancyBorder 渲染 div 时把 {props.children} 放进结果中；children 是特殊的prop，在父组件中没有显式声明。</text>
+
+    <rect x="40" y="910" width="1040" height="90" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="62" y="944" font-size="16" fill="#C2410C">原文 note：类似于vue中的插槽</text>
+    <text x="62" y="976" font-size="16">组件无法提前知晓子组件内容 → 使用特殊的 children prop → 将子组件传递到渲染结果中</text>
+
+    <text x="40" y="1036" font-size="16">读图：标签之间的内容 → props.children → FancyBorder 在 div 中渲染 {props.children}。</text>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1400" width="1120" height="1400" role="img" aria-label="图 3 class 方式的组件组合与为什么不推荐继承：Dialog 渲染 h1 的 props.title、p 的 props.message 与 props.children；SignUpDialog 继承 React.Component，把 input 与 button 作为 Dialog 的 children；在 Facebook 成百上千个组件中没有发现需要继承构建组件层次，复用非 UI 功能建议提取为单独的 JavaScript 模块直接 import，无需通过 extend 继承。">
+  <title>图 3 class 方式的组件组合与为什么不推荐继承</title>
+  <desc>上半部是 class 方式的组件组合：组合也同样适用于以 class 形式定义的组件；Dialog 渲染 FancyBorder color 为 blue，h1 用 props.title，p 用 props.message，并额外渲染 props.children；SignUpDialog 继承 React.Component，constructor 绑定 handleChange 与 handleSignUp，this.state 为 login 空串，render 返回 Dialog，标签之间是 input 与 button。下半部是那么继承呢（不推荐）：在 Facebook 成百上千个组件中没有发现需要使用继承来构建组件层次的情况；组件可以接受任意 props；复用非 UI 的功能建议提取为单独的 JavaScript 模块，直接 import 而无需通过 extend 继承。</desc>
+  <defs>
+    <marker id="f3O" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1400" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　class 方式的组件组合与为什么不推荐继承</text>
+    <text x="40" y="86" font-size="17">class 形式同样适用组合 · SignUpDialog 继承 React.Component · 复用非 UI 功能用单独的 JavaScript 模块</text>
+
+    <rect x="40" y="110" width="1040" height="890" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="890" rx="4" fill="#059669"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#059669">class方式的组件组合</text>
+    <text x="62" y="184" font-size="16">组合也同样适用于以 class 形式定义的组件。</text>
+
+    <rect x="62" y="210" width="470" height="380" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="242" font-size="18" font-weight="700" fill="#2563EB">Dialog(props)</text>
+    <text x="82" y="274" font-family="Menlo, Consolas, monospace" font-size="16">function Dialog(props) {</text>
+    <text x="82" y="298" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="82" y="322" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;FancyBorder color="blue"&gt;</text>
+    <text x="82" y="346" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;h1 className="Dialog-title"&gt;</text>
+    <text x="82" y="370" font-family="Menlo, Consolas, monospace" font-size="16">        {props.title}</text>
+    <text x="82" y="394" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/h1&gt;</text>
+    <text x="82" y="418" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;p className="Dialog-message"&gt;</text>
+    <text x="82" y="442" font-family="Menlo, Consolas, monospace" font-size="16">        {props.message}</text>
+    <text x="82" y="466" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/p&gt;</text>
+    <text x="82" y="490" font-family="Menlo, Consolas, monospace" font-size="16">      {props.children}</text>
+    <text x="82" y="514" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/FancyBorder&gt;</text>
+    <text x="82" y="538" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="82" y="562" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <rect x="610" y="210" width="448" height="670" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="630" y="242" font-size="18" font-weight="700" fill="#2563EB">class SignUpDialog extends React.Component</text>
+    <text x="630" y="274" font-family="Menlo, Consolas, monospace" font-size="16">constructor(props) {</text>
+    <text x="630" y="298" font-family="Menlo, Consolas, monospace" font-size="16">  super(props);</text>
+    <text x="630" y="322" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleChange =</text>
+    <text x="630" y="346" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleChange.bind(this);</text>
+    <text x="630" y="370" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleSignUp =</text>
+    <text x="630" y="394" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleSignUp.bind(this);</text>
+    <text x="630" y="418" font-family="Menlo, Consolas, monospace" font-size="16">  this.state = {login: ''};</text>
+    <text x="630" y="442" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="466" font-family="Menlo, Consolas, monospace" font-size="16">render() {</text>
+    <text x="630" y="490" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="630" y="514" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;Dialog title="Mars Exploration Program"</text>
+    <text x="630" y="538" font-family="Menlo, Consolas, monospace" font-size="16">      message="How should we refer to you?"&gt;</text>
+    <text x="630" y="562" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;input value={this.state.login}</text>
+    <text x="630" y="586" font-family="Menlo, Consolas, monospace" font-size="16">        onChange={this.handleChange} /&gt;</text>
+    <text x="630" y="610" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;button onClick={this.handleSignUp}&gt;</text>
+    <text x="630" y="634" font-family="Menlo, Consolas, monospace" font-size="16">        Sign Me Up!</text>
+    <text x="630" y="658" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/button&gt;</text>
+    <text x="630" y="682" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/Dialog&gt;</text>
+    <text x="630" y="706" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="630" y="730" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="754" font-family="Menlo, Consolas, monospace" font-size="16">handleChange(e) {</text>
+    <text x="630" y="778" font-family="Menlo, Consolas, monospace" font-size="16">  this.setState({login: e.target.value});</text>
+    <text x="630" y="802" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="826" font-family="Menlo, Consolas, monospace" font-size="16">handleSignUp() {</text>
+    <text x="630" y="850" font-family="Menlo, Consolas, monospace" font-size="16">  alert(`Welcome aboard,</text>
+    <text x="630" y="874" font-family="Menlo, Consolas, monospace" font-size="16">    ${this.state.login}!`);</text>
+    <text x="630" y="898" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+
+    <line x1="610" y1="320" x2="540" y2="320" stroke="#EA580C" stroke-width="2" marker-end="url(#f3O)"/>
+    <text x="575" y="306" font-size="16" fill="#C2410C" text-anchor="middle">children</text>
+
+    <text x="62" y="910" font-size="16">Dialog 额外渲染 {props.children}；SignUpDialog 把 input 与 button 放在 Dialog 标签之间。</text>
+    <text x="62" y="940" font-size="16">SignUpDialog 继承 React.Component，constructor 绑定 handleChange 与 handleSignUp，this.state = {login: ''}。</text>
+    <text x="62" y="970" font-size="16">handleChange 里 this.setState({login: e.target.value})；button 文字是 Sign Me Up!。</text>
+
+    <rect x="40" y="1030" width="1040" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="1030" width="8" height="260" rx="4" fill="#EA580C"/>
+    <text x="62" y="1066" font-size="22" font-weight="700" fill="#EA580C">那么继承呢？（不推荐）</text>
+    <text x="62" y="1104" font-size="16">在 Facebook，我们在成百上千个组件中使用 React。我们并没有发现需要使用继承来构建组件层次的情况。</text>
+    <text x="62" y="1134" font-size="16">Props 和组合为你提供了清晰而安全地定制组件外观和行为的灵活方式。</text>
+    <text x="62" y="1164" font-size="16">注意：组件可以接受任意 props，包括基本数据类型，React 元素以及函数。</text>
+    <text x="62" y="1200" font-size="16">如果你想要在组件间复用非 UI 的功能，我们建议将其提取为一个单独的 JavaScript 模块，</text>
+    <text x="62" y="1230" font-size="16">如函数、对象或者类。组件可以直接引入（import）而无需通过 extend 继承它们。</text>
+
+    <text x="40" y="1350" font-size="16">读图：class 组件同样用组合；原文不推荐继承：没有发现需要继承构建组件层次，非 UI 功能提取为单独 JavaScript 模块直接 import。</text>
+  </g>
+</svg>
