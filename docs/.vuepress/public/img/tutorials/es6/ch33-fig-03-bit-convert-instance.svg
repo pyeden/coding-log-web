@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1190" width="1120" height="1190" role="img" aria-label="图 3：位运算、数据类型转换、实例方法与求平均值。位运算包括 and、or、xor、not 及原文中的 Int32x4 示例结果；数据类型转换列出 11 个方法，带 Bits 后缀原样拷贝二进制位，不带后缀进行转换；实例方法 toString 返回 SIMD 值的字符串形式；求平均值实例用 splat、load、add、extractLane 将计算次数减少到 n 次的四分之一。">
+  <title>图 3 位运算、数据类型转换、实例方法与求平均值</title>
+  <desc>位运算：a = SIMD.Int32x4(1, 2, 4, 8)，b = SIMD.Int32x4(5, 5, 5, 5) 时，and(a, b) 返回 Int32x4[1, 0, 4, 0]，or(a, b) 返回 Int32x4[5, 7, 5, 13]，xor(a, b) 返回 Int32x4[4, 7, 1, 13]，not(a) 返回 Int32x4[-2, -3, -5, -9]；负数用 2 的补码表示。数据类型转换：原文列出 11 个方法，带 Bits 后缀的方法原封不动拷贝二进制位，不带后缀的方法进行数据类型转换；Float32x4(1.0, 2.0, 3.0, 4.0) 经 fromFloat32x4 得到 Int32x4[1, 2, 3, 4]，经 fromFloat32x4Bits 得到 Int32x4[1065353216, 1073741824, 1077936128, 1082130432]；Bits 后缀还可用于通道数目不对等的拷贝，如 Int16x8.fromFloat32x4Bits 得到 8 个通道；原通道数据大小超过目标通道最大宽度会报错。实例方法：toString 返回 SIMD 值的字符串形式，如 a.toString() 返回 "SIMD.Float32x4(11, 22, 33, 44)"。求平均值：正常模式需要运算 n 次；SIMD 版本用 splat(0.0) 初始化 sum，循环 i += 4，每次 load 后 add 累加，再用 extractLane(sum, 0) 到 extractLane(sum, 3) 求和并除以 n，计算次数减少到 n 次的四分之一。</desc>
+  <rect width="1120" height="1190" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A">图 3 静态方法：位运算与类型转换、实例与求平均值</text>
+    <text x="48" y="94" font-size="17" fill="#475569">按原文 4 个部分：位运算、数据类型转换、实例方法、求平均值实例</text>
+
+    <rect x="40" y="124" width="1040" height="270" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="124" width="8" height="270" rx="4" fill="#2563EB"/>
+    <text x="64" y="164" font-size="22" font-weight="700" fill="#2563EB">1. 静态方法：位运算（and / or / xor / not）</text>
+    <text x="64" y="198" font-size="16" fill="#334155">• 对两个 SIMD 值的对应通道做二进制 AND、OR、异或、否运算（符号 &amp;、|、^、~）</text>
+    <text x="64" y="226" font-size="16" fill="#334155">• not 接受一个 SIMD 值，返回每个通道进行二进制“否”运算后得到的新 SIMD 值</text>
+    <text x="64" y="254" font-size="16" fill="#334155">• a = Int32x4(1, 2, 4, 8)，b = Int32x4(5, 5, 5, 5)：</text>
+    <text x="64" y="282" font-size="16" fill="#334155">  and(a,b) → Int32x4[1,0,4,0]；or(a,b) → Int32x4[5,7,5,13]</text>
+    <text x="64" y="310" font-size="16" fill="#334155">  xor(a,b) → Int32x4[4,7,1,13]；not(a) → Int32x4[-2,-3,-5,-9]</text>
+    <text x="64" y="338" font-size="16" fill="#334155">• 通道 0：1 的二进制 0001，5 的二进制 01001，AND 运算后得到 0001</text>
+    <text x="64" y="366" font-size="16" fill="#334155">• 负数用“2 的补码”表示：n 的负数 -n 是各位取反再加 1，直接取反相当于再减 1</text>
+
+    <rect x="40" y="414" width="1040" height="322" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="414" width="8" height="322" rx="4" fill="#059669"/>
+    <text x="64" y="454" font-size="22" font-weight="700" fill="#059669">2. 静态方法：数据类型转换（Bits 与不带 Bits）</text>
+    <text x="64" y="488" font-size="16" fill="#334155">• 原文列出 11 个方法：fromFloat32x4 / fromFloat32x4Bits / fromFloat64x2Bits /</text>
+    <text x="64" y="516" font-size="16" fill="#334155">  fromInt32x4 / fromInt32x4Bits / fromInt16x8Bits / fromInt8x16Bits /</text>
+    <text x="64" y="544" font-size="16" fill="#334155">  fromUint32x4 / fromUint32x4Bits / fromUint16x8Bits / fromUint8x16Bits</text>
+    <text x="64" y="572" font-size="16" fill="#334155">• 带 Bits 后缀：原封不动拷贝二进制位；不带后缀：进行数据类型转换</text>
+    <text x="64" y="600" font-size="16" fill="#334155">• t = Float32x4(1.0,2.0,3.0,4.0)：Int32x4.fromFloat32x4(t) → Int32x4[1,2,3,4]</text>
+    <text x="64" y="628" font-size="16" fill="#334155">  Int32x4.fromFloat32x4Bits(t) → [1065353216, 1073741824, 1077936128, 1082130432]</text>
+    <text x="64" y="656" font-size="16" fill="#334155">• Bits 后缀可用于通道数不对等的拷贝：Int16x8.fromFloat32x4Bits(t) →</text>
+    <text x="64" y="684" font-size="16" fill="#334155">  Int16x8[0, 16256, 0, 16384, 0, 16448, 0, 16512]（原 4 通道，目标 8 通道）</text>
+    <text x="64" y="712" font-size="16" fill="#C2410C">• 原通道的数据大小超过目标通道的最大宽度时会报错</text>
+
+    <rect x="40" y="756" width="1040" height="154" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="756" width="8" height="154" rx="4" fill="#2563EB"/>
+    <text x="64" y="796" font-size="22" font-weight="700" fill="#2563EB">3. 实例方法：SIMD.%type%.prototype.toString()</text>
+    <text x="64" y="830" font-size="16" fill="#334155">• 返回一个 SIMD 值的字符串形式</text>
+    <text x="64" y="858" font-size="16" fill="#334155">  var a = SIMD.Float32x4(11, 22, 33, 44);</text>
+    <text x="64" y="886" font-size="16" fill="#334155">  a.toString() // "SIMD.Float32x4(11, 22, 33, 44)"</text>
+
+    <rect x="40" y="930" width="1040" height="242" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="930" width="8" height="242" rx="4" fill="#EA580C"/>
+    <text x="64" y="970" font-size="22" font-weight="700" fill="#EA580C">4. 实例：求平均值（计算次数减少到 n 次的四分之一）</text>
+    <text x="64" y="1004" font-size="16" fill="#334155">• 正常模式：循环 n 次，sum += list[i]，返回 sum / n，需要运算 n 次</text>
+    <text x="64" y="1032" font-size="16" fill="#334155">• SIMD：sum = Float32x4.splat(0.0)；i 从 0 开始，每次 i += 4</text>
+    <text x="64" y="1060" font-size="16" fill="#334155">  sum = SIMD.Float32x4.add(sum, SIMD.Float32x4.load(list, i))</text>
+    <text x="64" y="1088" font-size="16" fill="#334155">• 循环结束后，用 extractLane(sum, 0) + extractLane(sum, 1) +</text>
+    <text x="64" y="1116" font-size="16" fill="#334155">  extractLane(sum, 2) + extractLane(sum, 3) 得到 total，再 return total / n</text>
+    <text x="64" y="1144" font-size="16" fill="#334155">• 原文：先每隔四位将值读入一个 SIMD 并立刻累加，再求四个通道总和除以 n</text>
+  </g>
+</svg>

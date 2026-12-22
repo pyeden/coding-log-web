@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1424" width="1120" height="1424" role="img" aria-label="图 1：SIMD 概述与 12 种数据类型。SIMD 是单指令多数据，是 JavaScript 操作 CPU 对应指令的接口，与单指令单数据的 SISD 相对；数组示例需要 4 次运算，而 Float32x4.add 只用一条指令、四个通道就得到同样结果，速度提高 4 倍；数据类型共 12 种，总长度都是 128 个二进制位，类型名由 x 分隔，后面是通道数，前面是每个通道的宽度和类型，可用函数方法创建但不能加 new。">
+  <title>图 1 SIMD 概述与 12 种数据类型</title>
+  <desc>SIMD 是 Single Instruction/Multiple Data 的缩写，意为单指令多数据，是 JavaScript 操作 CPU 对应指令的接口；SISD 是单指令单数据，是 JavaScript 默认运算模式。数组示例将两个长度为 4 的数组逐个相加，需要运算 4 次，结果 Array[6, 8, 10, 12]；SIMD.Float32x4.add 示例用一条指令完成，结果 Float32x4[6, 8, 10, 12]，速度提高 4 倍，四个数据就是四个通道。SIMD 提供 12 种数据类型，总长度都是 128 个二进制位，包括 Float32x4、Float64x2、Int32x4、Int16x8、Int8x16、Uint32x4、Uint16x8、Uint8x16、Bool32x4、Bool16x8、Bool8x16、Bool64x2；每个通道可放 float、Int、Uint、Bool 四种数据；数据类型是函数方法，不能加 new，否则报 TypeError。</desc>
+  <rect width="1120" height="1424" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A">图 1 SIMD 概述与 12 种数据类型</text>
+    <text x="48" y="94" font-size="17" fill="#475569">单指令、多数据：一条指令处理多个通道；12 种数据类型总长度都是 128 个二进制位</text>
+
+    <rect x="40" y="124" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="124" width="8" height="420" rx="4" fill="#2563EB"/>
+    <text x="64" y="166" font-size="22" font-weight="700" fill="#2563EB">1. SIMD 是什么：单指令，多数据</text>
+    <text x="64" y="198" font-size="16" fill="#334155">• SIMD（发音 /sim-dee/）= Single Instruction/Multiple Data，意为“单指令，多数据”</text>
+    <text x="64" y="226" font-size="16" fill="#334155">• 它是 JavaScript 操作 CPU 对应指令的接口，可看作一种不同的运算执行模式</text>
+    <text x="64" y="254" font-size="16" fill="#334155">• 与它相对的是 SISD（Single Instruction/Single Data），即“单指令，单数据”</text>
+
+    <rect x="64" y="274" width="480" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="304" font-size="18" font-weight="700" fill="#0F172A">SISD 默认模式：需要运算 4 次</text>
+    <text x="80" y="336" font-size="16" fill="#334155">var a = [1, 2, 3, 4];</text>
+    <text x="80" y="362" font-size="16" fill="#334155">var b = [5, 6, 7, 8];</text>
+    <text x="80" y="388" font-size="16" fill="#334155">c[0] = a[0] + b[0]; … c[3] = a[3] + b[3];</text>
+    <text x="80" y="414" font-size="16" fill="#334155">c // Array[6, 8, 10, 12]</text>
+    <text x="80" y="444" font-size="16" fill="#475569">依次处理每个成员，共 4 个，需运算 4 次</text>
+
+    <rect x="576" y="274" width="480" height="206" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="592" y="304" font-size="18" font-weight="700" fill="#2563EB">SIMD 模式：一条指令，4 个通道</text>
+    <text x="592" y="336" font-size="16" fill="#334155">var a = SIMD.Float32x4(1, 2, 3, 4);</text>
+    <text x="592" y="362" font-size="16" fill="#334155">var b = SIMD.Float32x4(5, 6, 7, 8);</text>
+    <text x="592" y="388" font-size="16" fill="#334155">var c = SIMD.Float32x4.add(a, b);</text>
+    <text x="592" y="414" font-size="16" fill="#059669">// Float32x4[6, 8, 10, 12]</text>
+    <text x="592" y="444" font-size="16" fill="#475569">只用一条指令；速度提高 4 倍</text>
+
+    <text x="64" y="516" font-size="16" fill="#334155">• 一次 SIMD 运算可处理多个数据，这些数据被称为“通道”（lane）</text>
+
+    <rect x="40" y="564" width="1040" height="220" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="564" width="8" height="220" rx="4" fill="#059669"/>
+    <text x="64" y="606" font-size="22" font-weight="700" fill="#059669">2. 用途与意义：运算量超大项目的加速手段</text>
+    <text x="64" y="640" font-size="16" fill="#334155">• 广泛用于 3D 图形运算、物理模拟等运算量超大的项目之中</text>
+    <text x="64" y="668" font-size="16" fill="#334155">• 对 3D 动画、图像处理、信号处理、数值处理、加密等运算非常重要</text>
+    <text x="64" y="696" font-size="16" fill="#334155">• Canvas 的 getImageData() 会将图像文件读成一个二进制数组，SIMD 适合这种数组的处理</text>
+    <text x="64" y="724" font-size="16" fill="#334155">• 是数据并行处理（parallelism）的一种手段，可以加速运算密集型操作的速度</text>
+    <text x="64" y="752" font-size="16" fill="#334155">• 将来与 WebAssembly 结合以后，可以让 JavaScript 达到二进制代码的运行速度</text>
+
+    <rect x="40" y="804" width="1040" height="600" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="40" y="804" width="8" height="600" rx="4" fill="#EA580C"/>
+    <text x="64" y="846" font-size="22" font-weight="700" fill="#EA580C">3. 数据类型：12 种，总长度都是 128 个二进制位</text>
+
+    <rect x="64" y="866" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="890" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Float32x4</tspan>  四个 32 位浮点数</text>
+    <rect x="576" y="866" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="890" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Uint16x8</tspan>  八个无符号的 16 位整数</text>
+
+    <rect x="64" y="910" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="934" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Float64x2</tspan>  两个 64 位浮点数</text>
+    <rect x="576" y="910" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="934" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Uint8x16</tspan>  十六个无符号的 8 位整数</text>
+
+    <rect x="64" y="954" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="978" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Int32x4</tspan>  四个 32 位整数</text>
+    <rect x="576" y="954" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="978" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Bool32x4</tspan>  四个 32 位布尔值</text>
+
+    <rect x="64" y="998" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="1022" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Int16x8</tspan>  八个 16 位整数</text>
+    <rect x="576" y="998" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="1022" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Bool16x8</tspan>  八个 16 位布尔值</text>
+
+    <rect x="64" y="1042" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="1066" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Int8x16</tspan>  十六个 8 位整数</text>
+    <rect x="576" y="1042" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="1066" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Bool8x16</tspan>  十六个 8 位布尔值</text>
+
+    <rect x="64" y="1086" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="80" y="1110" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Uint32x4</tspan>  四个无符号的 32 位整数</text>
+    <rect x="576" y="1086" width="480" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="592" y="1110" font-size="16" fill="#334155"><tspan font-weight="700" fill="#1E3A8A">Bool64x2</tspan>  两个 64 位布尔值</text>
+
+    <text x="64" y="1158" font-size="16" fill="#334155">• 每种类型被 x 符号分隔成两部分：后面是通道数，前面是每个通道的宽度和类型</text>
+    <text x="64" y="1186" font-size="16" fill="#334155">• 例如 Float32x4 表示 4 个通道，每个通道是一个 32 位浮点数</text>
+    <text x="64" y="1214" font-size="16" fill="#334155">• 每个通道可放四种数据：浮点数 float（如 1.0）、带符号整数 Int（如 -1）、</text>
+    <text x="64" y="1242" font-size="16" fill="#334155">  无符号整数 Uint（如 1）、布尔值 Bool（true 和 false）</text>
+    <text x="64" y="1270" font-size="16" fill="#334155">• 每种类型都是函数方法：var a = SIMD.Float32x4(1.0, 2.0, 3.0, 4.0);</text>
+    <text x="64" y="1298" font-size="16" fill="#334155">  变量 a 是一个 128 位、包含四个 32 位浮点数（即四个通道）的值</text>
+    <text x="64" y="1326" font-size="16" fill="#C2410C">• 不是构造函数，前面不能加 new：var v = new SIMD.Float32x4(0, 1, 2, 3);</text>
+    <text x="64" y="1354" font-size="16" fill="#C2410C">  // TypeError: SIMD.Float32x4 is not a constructor</text>
+  </g>
+</svg>
