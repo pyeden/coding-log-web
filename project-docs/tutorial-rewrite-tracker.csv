@@ -236,7 +236,7 @@
 235,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/09.状态提升.md,/pages/f0e3d2/,状态提升 (共享状态),0,938,已上线,pm,fa17ba5,2026-12-23-tutorial-react-ch09-fa17ba5,2026-12-23,3新图(概念+数据流/四步提升+tryConvert/小结+开发者工具)+教程骨架; 原文0个##+2个###+1个129行jsx代码块逐字保留(新增1个承接##); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/9ae8e8/ 200
 236,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/10.组合vs继承.md,/pages/9ae8e8/,组合vs继承,0,778,已上线,pm,057916e,2026-12-23-tutorial-react-ch10-057916e,2026-12-23,3新图(children组合/命名插槽+特例关系/class组合+继承不推荐)+教程骨架; 原文4节+2子节+4代码块逐字保留; ui PASS修图2图3文字溢出; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/4c13b9/ 200
 237,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/11.React哲学.md,/pages/c689bf/,React哲学,2,1239,已图文,,,,,
-238,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/01.Hook概述.md,/pages/4c13b9/,Hook概述,0,1846,开发中,coder,,,,
+238,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/01.Hook概述.md,/pages/4c13b9/,Hook概述,0,1846,已上线,pm,e98e820,2026-12-23-tutorial-react-hook01-e98e820,2026-12-23,3新图(什么是Hook+useState/useEffect+清除副作用/Hook规则+自定义Hook+其他Hook)+教程骨架; 原文6节+3子节+10代码块逐字保留; ui PASS修图3一处3px压线; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/82baa3/ 200
 239,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/02.使用State Hook.md,/pages/82baa3/,使用State Hook,0,1042,待改造,,,,,
 240,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/03.使用Effect Hook.md,/pages/72710d/,使用Effect Hook,0,2105,待改造,,,,,
 241,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/04.Hook规则.md,/pages/723be7/,Hook规则,0,329,待改造,,,,,
