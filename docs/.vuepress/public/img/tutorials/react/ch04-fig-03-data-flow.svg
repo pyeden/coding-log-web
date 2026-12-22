@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 3 数据是向下流动的（单向数据流）：state 是局部的、封装的，除了拥有并设置了它的组件其他组件都无法访问；组件把它的 state 作为 props 向下传递到子组件 FormattedDate，子组件无法知道它来自哪里；这被称为自上而下或单向的数据流，state 只能在组件树中向下流动，像瀑布一样。">
+  <title>图 3 数据是向下流动的（单向数据流）</title>
+  <desc>上半部讲 state 是局部的、封装的：不管是父组件或是子组件都无法知道某个组件是有状态的还是无状态的，也不关心它是函数组件还是 class 组件，除了拥有并设置了它的组件，其他组件都无法访问。中部讲组件可以选择把它的 state 作为 props 向下传递到它的子组件，示例是 FormattedDate 的 date 属性写 this.state.date，FormattedDate 在其 props 中接收参数 date，但是组件本身无法知道它是来自于 Clock 的 state、Clock 的 props，还是手动输入的。下半部讲这叫做自上而下或是单向的数据流，任何 state 总是所属于特定的组件，从该 state 派生的任何数据或 UI 只能影响树中低于它们的组件；把组件树想象成 props 的数据瀑布，每个组件的 state 就像是在任意一点上给瀑布增加额外的水源，但只能向下流动，每个组件都是真正独立的。</desc>
+  <rect x="0" y="0" width="1120" height="1140" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　数据是向下流动的（单向数据流）</text>
+    <text x="40" y="86" font-size="17">state 是局部的、封装的 · state 作为 props 向下传递 · 单向数据流</text>
+
+    <rect x="40" y="110" width="1040" height="180" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="180" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">state 是局部的、封装的</text>
+    <text x="62" y="178" font-size="16">不管是父组件或是子组件都无法知道某个组件是有状态的还是无状态的</text>
+    <text x="62" y="206" font-size="16">并且它们也并不关心它是函数组件还是 class 组件</text>
+    <text x="62" y="234" font-size="16">这就是为什么称 state 为局部的或是封装的的原因</text>
+    <text x="62" y="262" font-size="16">除了拥有并设置了它的组件，其他组件都无法访问</text>
+
+    <rect x="40" y="310" width="1040" height="250" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="310" width="8" height="250" rx="4" fill="#059669"/>
+    <text x="62" y="346" font-size="22" font-weight="700" fill="#059669">把 state 作为 props 向下传递到子组件</text>
+    <rect x="62" y="364" width="300" height="160" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="84" y="396" font-size="20" font-weight="700" fill="#2563EB">Clock</text>
+    <text x="84" y="426" font-size="16">拥有并设置 state 的组件</text>
+    <text x="84" y="452" font-size="16">state 是局部的、封装的</text>
+    <text x="84" y="478" font-size="16" font-family="Menlo, Consolas, monospace">this.state.date</text>
+    <text x="378" y="414" font-size="16">props 向下传递</text>
+    <line x1="362" y1="434" x2="508" y2="434" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <rect x="518" y="364" width="542" height="160" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="540" y="396" font-size="20" font-weight="700" fill="#059669">FormattedDate</text>
+    <text x="540" y="426" font-size="16">在其 props 中接收参数 date</text>
+    <text x="540" y="452" font-size="16" font-family="Menlo, Consolas, monospace">&lt;FormattedDate date={this.state.date} /&gt;</text>
+    <text x="540" y="478" font-size="16">无法知道它来自 Clock 的 state，</text>
+    <text x="540" y="504" font-size="16">或是 Clock 的 props，还是手动输入的</text>
+
+    <rect x="40" y="580" width="1040" height="320" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="580" width="8" height="320" rx="4" fill="#EA580C"/>
+    <text x="62" y="616" font-size="22" font-weight="700" fill="#EA580C">自上而下、单向的数据流</text>
+    <text x="62" y="648" font-size="16">这通常会被叫做“自上而下”或是“单向”的数据流</text>
+    <text x="62" y="676" font-size="16">任何的 state 总是所属于特定的组件</text>
+    <text x="62" y="704" font-size="16">从该 state 派生的任何数据或 UI 只能影响树中“低于”它们的组件</text>
+    <rect x="850" y="630" width="200" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="950" y="663" text-anchor="middle" font-size="18" font-weight="700" fill="#2563EB">Clock</text>
+    <line x1="950" y1="686" x2="950" y2="744" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-orange)"/>
+    <text x="968" y="722" font-size="16">只能向下</text>
+    <rect x="800" y="748" width="300" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="950" y="781" text-anchor="middle" font-size="18" font-weight="700" fill="#059669">FormattedDate</text>
+
+    <rect x="40" y="920" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <rect x="40" y="920" width="8" height="200" rx="4" fill="#475569"/>
+    <text x="62" y="956" font-size="22" font-weight="700" fill="#475569">瀑布比喻：只能向下流动</text>
+    <text x="62" y="988" font-size="16">如果你把一个以组件构成的树想象成一个 props 的数据瀑布的话</text>
+    <text x="62" y="1016" font-size="16">那么每一个组件的 state 就像是在任意一点上给瀑布增加额外的水源</text>
+    <text x="62" y="1044" font-size="16">但是它只能向下流动</text>
+    <text x="62" y="1080" font-size="18" font-weight="700" fill="#2563EB">每个组件都是真正独立的。</text>
+  </g>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+</svg>

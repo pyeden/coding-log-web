@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="图 2 正确地使用 State 的三件事：不要直接修改 State，应使用 setState() 方法，构造函数是唯一可以给 this.state 直接赋值的地方；State 的更新可能是异步的，React 可能会把多个 setState() 调用合并成一个调用，可以让 setState() 接收一个函数，参数是上一个 state 与此次更新被应用时的 props；State 的更新会被合并，合并是浅合并。">
+  <title>图 2 正确地使用 State 的三件事</title>
+  <desc>上半部讲不要直接修改 State：this.state.comment 等于 Hello 是 Wrong，应该用 this.setState({comment: Hello})，构造函数是唯一可以给 this.state 直接赋值的地方。中部讲 State 的更新可能是异步的：出于性能考虑，React 可能会把多个 setState() 调用合并成一个调用，不要依赖 this.props 和 this.state 的值来更新下一个状态，可以让 setState() 接收一个函数，示例为 this.setState((state, props) => ({counter: state.counter + props.increment}))。下半部讲 State 的更新会被合并：调用 setState() 时 React 会把提供的对象合并到当前的 state，合并是浅合并，this.setState({comments}) 完整保留了 this.state.posts，但是完全替换了 this.state.comments；示例初始 state 里 posts 与 comments 都是空数组，fetchPosts 与 fetchComments 各自单独调用 setState。</desc>
+  <rect x="0" y="0" width="1120" height="1160" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　正确地使用 State 的三件事</text>
+    <text x="40" y="86" font-size="17">不要直接修改 State · 更新可能是异步的 · 更新会被合并</text>
+
+    <rect x="40" y="110" width="1040" height="250" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="250" rx="4" fill="#EA580C"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#EA580C">① 不要直接修改 State</text>
+    <rect x="62" y="164" width="490" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="84" y="194" font-size="18" font-weight="700" fill="#C2410C">Wrong 不要直接修改state</text>
+    <text x="84" y="226" font-size="16" font-family="Menlo, Consolas, monospace">this.state.comment = &#39;Hello&#39;</text>
+    <text x="84" y="254" font-size="16">直接修改 state</text>
+    <rect x="568" y="164" width="490" height="110" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="590" y="194" font-size="18" font-weight="700" fill="#059669">Correct 应使用 setState() 方法</text>
+    <text x="590" y="226" font-size="16" font-family="Menlo, Consolas, monospace">this.setState({comment: &#39;Hello&#39;})</text>
+    <text x="590" y="254" font-size="16">通过 setState() 更新</text>
+    <text x="62" y="310" font-size="16">构造函数是唯一可以给 this.state 直接赋值的地方</text>
+
+    <rect x="40" y="380" width="1040" height="320" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="380" width="8" height="320" rx="4" fill="#2563EB"/>
+    <text x="62" y="416" font-size="22" font-weight="700" fill="#2563EB">② State 的更新可能是异步的</text>
+    <text x="62" y="448" font-size="16">出于性能考虑，React 可能会把多个 setState() 调用合并成一个调用</text>
+    <text x="62" y="476" font-size="16">因为 this.props 和 this.state 可能会异步更新，所以你不要依赖他们的值来更新下一个状态</text>
+    <text x="62" y="504" font-size="16">要解决这个问题，可以让 setState() 接收一个函数而不是一个对象</text>
+    <text x="62" y="532" font-size="16">这个函数用上一个 state 作为第一个参数，将此次更新被应用时的 props 做为第二个参数</text>
+    <rect x="62" y="548" width="660" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="84" y="580" font-size="16" font-family="Menlo, Consolas, monospace">// Correct</text>
+    <text x="84" y="606" font-size="16" font-family="Menlo, Consolas, monospace">this.setState((state, props) =&gt; ({</text>
+    <text x="84" y="632" font-size="16" font-family="Menlo, Consolas, monospace">  counter: state.counter + props.increment</text>
+    <text x="84" y="658" font-size="16" font-family="Menlo, Consolas, monospace">}));</text>
+    <rect x="746" y="548" width="312" height="124" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="768" y="578" font-size="18" font-weight="700" fill="#2563EB">函数的两个参数</text>
+    <text x="768" y="606" font-size="16">state：上一个 state</text>
+    <text x="768" y="634" font-size="16">props：更新被应用时的 props</text>
+
+    <rect x="40" y="720" width="1040" height="420" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="720" width="8" height="420" rx="4" fill="#059669"/>
+    <text x="62" y="756" font-size="22" font-weight="700" fill="#059669">③ State 的更新会被合并</text>
+    <text x="62" y="788" font-size="16">当你调用 setState() 的时候，React 会把你提供的对象合并到当前的 state</text>
+    <text x="62" y="816" font-size="16">这里的合并是浅合并，所以 this.setState({comments}) 完整保留了 this.state.posts，</text>
+    <text x="62" y="844" font-size="16">但是完全替换了 this.state.comments。</text>
+    <rect x="62" y="862" width="500" height="204" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="84" y="894" font-size="16" font-family="Menlo, Consolas, monospace">constructor(props) {</text>
+    <text x="84" y="920" font-size="16" font-family="Menlo, Consolas, monospace">  super(props);</text>
+    <text x="84" y="946" font-size="16" font-family="Menlo, Consolas, monospace">  this.state = {</text>
+    <text x="84" y="972" font-size="16" font-family="Menlo, Consolas, monospace">    posts: [],</text>
+    <text x="84" y="998" font-size="16" font-family="Menlo, Consolas, monospace">    comments: []</text>
+    <text x="84" y="1024" font-size="16" font-family="Menlo, Consolas, monospace">  };</text>
+    <text x="84" y="1050" font-size="16" font-family="Menlo, Consolas, monospace">}</text>
+    <rect x="586" y="862" width="472" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="608" y="892" font-size="16">fetchPosts() 后单独更新 posts</text>
+    <text x="608" y="918" font-size="16" font-family="Menlo, Consolas, monospace">this.setState({</text>
+    <text x="608" y="944" font-size="16" font-family="Menlo, Consolas, monospace">  posts: response.posts</text>
+    <text x="608" y="970" font-size="16" font-family="Menlo, Consolas, monospace">});</text>
+    <rect x="586" y="994" width="472" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="608" y="1024" font-size="16">fetchComments() 后单独更新 comments</text>
+    <text x="608" y="1050" font-size="16" font-family="Menlo, Consolas, monospace">this.setState({</text>
+    <text x="608" y="1076" font-size="16" font-family="Menlo, Consolas, monospace">  comments: response.comments</text>
+    <text x="608" y="1102" font-size="16" font-family="Menlo, Consolas, monospace">});</text>
+  </g>
+</svg>
