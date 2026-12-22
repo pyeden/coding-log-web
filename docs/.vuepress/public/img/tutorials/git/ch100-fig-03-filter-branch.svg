@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1360" width="1120" height="1360" role="img" aria-label="图 3 核武器级选项 filter-branch：Caution 警告与 git-filter-repo 建议，以及 --tree-filter 移除文件、--subdirectory-filter 子目录作为新根目录、--commit-filter 全局修改邮箱地址三个示例。">
+  <title>图 3 · 核武器级选项：filter-branch</title>
+  <desc>按原文「核武器级选项：filter-branch」画出 Caution 警告（不再推荐使用、考虑 git-filter-repo）与三个用途：--tree-filter 从每一个提交中移除 passwords.txt、--subdirectory-filter 使 trunk 成为新根目录、--commit-filter 全局修改邮箱地址，并保留原文关于 SHA-1 校验和的提醒。</desc>
+  <rect width="1120" height="1360" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 3 · 核武器级选项：filter-branch</text>
+    <text x="32" y="84" font-size="17" fill="#475569">原文警告与三个用途示例：移除文件、子目录作为新根目录、全局修改邮箱地址</text>
+
+    <rect x="32" y="112" width="1056" height="176" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <rect x="32" y="112" width="6" height="176" rx="3" fill="#EA580C"/>
+    <text x="56" y="146" font-size="22" font-weight="700" fill="#C2410C">Caution：不再推荐使用 filter-branch 重写历史</text>
+    <text x="56" y="176" font-size="16" fill="#475569">git filter-branch 有很多陷阱，不再推荐使用它来重写历史。请考虑使用 git-filter-repo，</text>
+    <text x="56" y="202" font-size="16" fill="#475569">它是一个 Python 脚本，相比大多数使用 filter-branch 的应用来说，它做得要更好。</text>
+    <text x="56" y="228" font-size="16" fill="#475569">它的文档和源码可访问 https://github.com/newren/git-filter-repo 获取。</text>
+    <text x="56" y="254" font-size="16" fill="#475569">除非你的项目还没有公开并且其他人没有基于要改写的工作的提交做的工作，否则你不应当使用它。</text>
+
+    <rect x="32" y="304" width="1056" height="300" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="342" font-size="24" font-weight="700" fill="#2563EB">① 从每一个提交中移除一个文件（--tree-filter）</text>
+    <text x="56" y="370" font-size="16" fill="#475569">有人粗心地通过 git add . 提交了一个巨大的二进制文件，你想要从所有地方删除；</text>
+    <text x="56" y="396" font-size="16" fill="#475569">可能偶然地提交了一个包括一个密码的文件，然而你想要开源项目。</text>
+    <rect x="56" y="412" width="1016" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="412" width="5" height="110" rx="2" fill="#2563EB"/>
+    <text x="72" y="442" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git filter-branch --tree-filter 'rm -f passwords.txt' HEAD</text>
+    <text x="72" y="468" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Rewrite 6b9b3cf04e7c5686a9cb838c3f36a8cb6a0fc2bd (21/21)</text>
+    <text x="72" y="494" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Ref 'refs/heads/master' was rewritten</text>
+    <text x="56" y="548" font-size="16" fill="#475569">使用 --tree-filter 在检出项目的每一个提交后运行指定的命令然后重新提交结果；</text>
+    <text x="56" y="574" font-size="16" fill="#475569">移除编辑器备份文件可用 'rm -f *~'；通常在测试分支中做，--all 让命令在所有分支上运行。</text>
+
+    <rect x="32" y="620" width="1056" height="248" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="658" font-size="24" font-weight="700" fill="#2563EB">② 使一个子目录做为新的根目录（--subdirectory-filter）</text>
+    <text x="56" y="686" font-size="16" fill="#475569">假设已经从另一个源代码控制系统中导入，并且有几个没意义的子目录（trunk、tags 等等）。</text>
+    <rect x="56" y="702" width="1016" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="702" width="5" height="110" rx="2" fill="#2563EB"/>
+    <text x="72" y="732" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git filter-branch --subdirectory-filter trunk HEAD</text>
+    <text x="72" y="758" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Rewrite 856f0bf61e41a27326cdae8f09fe708d679f596f (12/12)</text>
+    <text x="72" y="784" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Ref 'refs/heads/master' was rewritten</text>
+    <text x="56" y="838" font-size="16" fill="#475569">现在新项目根目录是 trunk 子目录了。Git 会自动移除所有不影响子目录的提交。</text>
+
+    <rect x="32" y="884" width="1056" height="440" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="922" font-size="24" font-weight="700" fill="#2563EB">③ 全局修改邮箱地址（--commit-filter）</text>
+    <text x="56" y="950" font-size="16" fill="#475569">需要小心的是只修改你自己的邮箱地址，所以你使用 --commit-filter：</text>
+    <rect x="56" y="966" width="1016" height="260" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="966" width="5" height="260" rx="2" fill="#2563EB"/>
+    <text x="72" y="992" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git filter-branch --commit-filter '</text>
+    <text x="72" y="1015" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">        if [ "$GIT_AUTHOR_EMAIL" = "schacon@localhost" ];</text>
+    <text x="72" y="1038" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">        then</text>
+    <text x="72" y="1061" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">                GIT_AUTHOR_NAME="Scott Chacon";</text>
+    <text x="72" y="1084" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">                GIT_AUTHOR_EMAIL="schacon@example.com";</text>
+    <text x="72" y="1107" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">                git commit-tree "$@";</text>
+    <text x="72" y="1130" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">        else</text>
+    <text x="72" y="1153" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">                git commit-tree "$@";</text>
+    <text x="72" y="1176" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">        fi' HEAD</text>
+    <text x="56" y="1254" font-size="16" fill="#475569">这会遍历并重写每一个提交来包含你的新邮箱地址。</text>
+    <text x="56" y="1280" font-size="16" fill="#475569">因为提交包含了它们父提交的 SHA-1 校验和，这个命令会修改你的历史中的每一个提交的 SHA-1 校验和，</text>
+    <text x="56" y="1306" font-size="16" fill="#475569">而不仅仅只是那些匹配邮箱地址的提交。</text>
+  </g>
+</svg>

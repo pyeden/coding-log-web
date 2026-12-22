@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 1 修改最后一次提交与修改多个提交信息：左栏为 git commit --amend、修改实际内容与 --no-edit；右栏为 git rebase -i HEAD~3、交互式提交列表、pick 改 edit 与 git rebase --continue。">
+  <title>图 1 · 修改最后一次提交与修改多个提交信息</title>
+  <desc>左栏按原文「修改最后一次提交」画出 git commit --amend 修改提交信息、修改实际内容会改变 SHA-1、git commit --amend --no-edit 与在满意之前不要推送；右栏按原文「修改多个提交信息」画出 git rebase -i HEAD~3、与 git log 相反顺序的 pick 列表、把 pick 改为 edit 后执行 git commit --amend 与 git rebase --continue。</desc>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · 修改最后一次提交与修改多个提交信息</text>
+    <text x="32" y="84" font-size="17" fill="#475569">左栏：git commit --amend；右栏：git rebase -i（示例取自原文）</text>
+
+    <rect x="32" y="112" width="464" height="732" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="150" font-size="22" font-weight="700" fill="#2563EB">修改最后一次提交</text>
+    <rect x="46" y="170" width="436" height="130" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="170" width="5" height="130" rx="2" fill="#2563EB"/>
+    <text x="62" y="200" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git commit --amend</text>
+    <text x="62" y="228" font-size="16" fill="#475569">将最后一次的提交信息载入到编辑器中供你修改</text>
+    <text x="62" y="254" font-size="16" fill="#475569">保存并关闭编辑器后，编辑器会将更新后的提交</text>
+    <text x="62" y="280" font-size="16" fill="#475569">信息写入新提交中，它会成为新的最后一次提交</text>
+
+    <rect x="46" y="316" width="436" height="180" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="316" width="5" height="180" rx="2" fill="#2563EB"/>
+    <text x="62" y="344" font-size="17" font-weight="700" fill="#2563EB">修改实际内容：替换最后一次提交</text>
+    <text x="62" y="372" font-size="16" fill="#475569">作出你想要补上的修改，暂存它们，然后用</text>
+    <text x="62" y="398" font-size="16" fill="#475569">git commit --amend 以新的改进后的提交来</text>
+    <text x="62" y="424" font-size="16" fill="#475569">替换掉旧有的最后一次提交</text>
+    <text x="62" y="456" font-size="16" fill="#C2410C">修正会改变提交的 SHA-1 校验和</text>
+    <text x="62" y="482" font-size="16" fill="#C2410C">如果已经推送了最后一次提交就不要修正它</text>
+
+    <rect x="46" y="512" width="436" height="130" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <rect x="46" y="512" width="5" height="130" rx="2" fill="#EA580C"/>
+    <text x="62" y="540" font-size="17" font-weight="700" fill="#C2410C">Tip：修补时也可同时修改提交信息</text>
+    <text x="62" y="568" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git commit --amend --no-edit</text>
+    <text x="62" y="596" font-size="16" fill="#475569">修补是琐碎的（如笔误）时，之前的提交信息</text>
+    <text x="62" y="622" font-size="16" fill="#475569">不必修改，避免不必要的编辑器环节</text>
+
+    <rect x="46" y="658" width="436" height="160" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="658" width="5" height="160" rx="2" fill="#EA580C"/>
+    <text x="62" y="686" font-size="17" font-weight="700" fill="#C2410C">在满意之前不要推送你的工作</text>
+    <text x="62" y="714" font-size="16" fill="#475569">由于克隆中有很多工作是本地的，因此你可以</text>
+    <text x="62" y="740" font-size="16" fill="#475569">在本地随便重写历史记录。然而一旦推送了</text>
+    <text x="62" y="766" font-size="16" fill="#475569">你的工作，那就完全是另一回事了，在对它</text>
+    <text x="62" y="792" font-size="16" fill="#475569">感到满意并准备与他人分享之前，避免推送</text>
+
+    <rect x="512" y="112" width="576" height="732" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="536" y="150" font-size="22" font-weight="700" fill="#2563EB">修改多个提交信息：git rebase -i</text>
+
+    <rect x="524" y="170" width="552" height="190" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="524" y="170" width="5" height="190" rx="2" fill="#2563EB"/>
+    <text x="538" y="200" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">$ git rebase -i HEAD~3</text>
+    <text x="538" y="226" font-size="16" fill="#475569">将想要修改的最近一次提交的父提交作为参数传递：</text>
+    <text x="538" y="252" font-size="16" fill="#475569">HEAD~2^ 或 HEAD~3（实际指定了以前的四次提交）</text>
+    <text x="538" y="278" font-size="16" fill="#475569">HEAD~3..HEAD 范围内的每一个提交及其所有后裔</text>
+    <text x="538" y="304" font-size="16" fill="#475569">都会被重写；不要涉及已经推送到中央服务器的</text>
+    <text x="538" y="330" font-size="16" fill="#475569">提交（否则会产生一次变更的两个版本，使他人困惑）</text>
+
+    <rect x="524" y="374" width="552" height="150" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="524" y="374" width="5" height="150" rx="2" fill="#2563EB"/>
+    <text x="538" y="404" font-size="16" font-weight="700" fill="#475569">交互式变基给出的提交列表（顺序与 git log 相反）</text>
+    <text x="538" y="432" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick f7f3f6d changed my name a bit</text>
+    <text x="538" y="458" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick 310154e updated README formatting and added blame</text>
+    <text x="538" y="484" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick a5f4a0d added cat-file</text>
+
+    <rect x="524" y="538" width="552" height="152" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="524" y="538" width="5" height="152" rx="2" fill="#2563EB"/>
+    <text x="538" y="566" font-size="16" font-weight="700" fill="#475569">把想修改的提交前面的 pick 改为 edit</text>
+    <text x="538" y="592" font-size="16" fill="#475569">（命令表中 reword：use commit, but edit the commit message）</text>
+    <text x="538" y="620" font-size="16" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">edit f7f3f6d changed my name a bit</text>
+    <text x="538" y="646" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick 310154e updated README formatting and added blame</text>
+    <text x="538" y="672" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick a5f4a0d added cat-file</text>
+
+    <rect x="524" y="704" width="552" height="124" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+    <rect x="524" y="704" width="5" height="124" rx="2" fill="#059669"/>
+    <text x="538" y="730" font-size="16" fill="#475569">Stopped at f7f3f6d... changed my name a bit</text>
+    <text x="538" y="756" font-size="16" font-weight="700" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">$ git commit --amend</text>
+    <text x="538" y="782" font-size="16" font-weight="700" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">$ git rebase --continue</text>
+    <text x="538" y="808" font-size="16" fill="#475569">自动地应用另外两个提交，然后就完成了</text>
+  </g>
+</svg>

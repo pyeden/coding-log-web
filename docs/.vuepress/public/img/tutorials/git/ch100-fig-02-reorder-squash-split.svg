@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1780" width="1120" height="1780" role="img" aria-label="图 2 重新排序提交、压缩提交与拆分提交：pick 列表改前后、squash 合并三次提交与提交信息、edit 后 git reset HEAD^ 拆分提交并 git rebase --continue。">
+  <title>图 2 · 重新排序提交、压缩提交与拆分提交</title>
+  <desc>按原文「重新排序提交」「压缩提交」「拆分提交」的三段示例画出：调整 pick 行顺序或移除提交、把两次 pick 改为 squash 合并三次提交并合并三条提交信息、把中间提交改为 edit 后用 git reset HEAD^ 与两次 git add / git commit 拆分，再 git rebase --continue，最后给出 SHA-1 校验和提醒。</desc>
+  <rect width="1120" height="1780" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 重新排序提交、压缩提交与拆分提交</text>
+    <text x="32" y="84" font-size="17" fill="#475569">全部示例与规则取自原文三段：重新排序提交、压缩提交、拆分提交</text>
+
+    <rect x="32" y="112" width="1056" height="390" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="150" font-size="24" font-weight="700" fill="#2563EB">① 重新排序提交：调整 pick 行的顺序，或完全移除提交</text>
+    <text x="56" y="178" font-size="16" fill="#475569">也可以使用交互式变基来重新排序或完全移除提交</text>
+    <rect x="56" y="194" width="1016" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="194" width="5" height="122" rx="2" fill="#2563EB"/>
+    <text x="72" y="220" font-size="16" font-weight="700" fill="#475569">变基脚本（改前）</text>
+    <text x="72" y="248" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick f7f3f6d changed my name a bit</text>
+    <text x="72" y="274" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick 310154e updated README formatting and added blame</text>
+    <text x="72" y="300" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick a5f4a0d added cat-file</text>
+    <rect x="56" y="328" width="1016" height="92" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+    <rect x="56" y="328" width="5" height="92" rx="2" fill="#059669"/>
+    <text x="72" y="354" font-size="16" font-weight="700" fill="#059669">改为这样</text>
+    <text x="72" y="380" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick 310154e updated README formatting and added blame</text>
+    <text x="72" y="406" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick f7f3f6d changed my name a bit</text>
+    <text x="56" y="446" font-size="16" fill="#475569">当保存并退出编辑器时，Git 将你的分支带回这些提交的父提交，应用 310154e 然后应用 f7f3f6d，最后停止。</text>
+    <text x="56" y="472" font-size="16" fill="#475569">事实修改了那些提交的顺序并完全地移除了 “added cat-file” 提交。</text>
+
+    <rect x="32" y="518" width="1056" height="606" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="556" font-size="24" font-weight="700" fill="#2563EB">② 压缩提交：squash 合并修改与提交信息</text>
+    <text x="56" y="584" font-size="16" fill="#475569">通过交互式变基工具，也可以将一连串提交压缩成一个单独的提交</text>
+    <rect x="56" y="600" width="1016" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="600" width="5" height="118" rx="2" fill="#2563EB"/>
+    <text x="72" y="626" font-size="16" font-weight="700" fill="#475569">变基脚本（三次提交变为一个）</text>
+    <text x="72" y="652" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick f7f3f6d changed my name a bit</text>
+    <text x="72" y="676" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">squash 310154e updated README formatting and added blame</text>
+    <text x="72" y="700" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">squash a5f4a0d added cat-file</text>
+    <text x="56" y="744" font-size="16" fill="#475569">如果，指定 “squash” 而不是 “pick” 或 “edit”，Git 将应用两者的修改并合并提交信息在一起。</text>
+    <text x="56" y="770" font-size="16" fill="#475569">所以，如果想要这三次提交变为一个提交，可以这样修改脚本：</text>
+    <rect x="56" y="786" width="1016" height="296" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="786" width="5" height="296" rx="2" fill="#2563EB"/>
+    <text x="72" y="812" font-size="16" font-weight="700" fill="#475569">Git 应用所有的三次修改，然后将你放到编辑器中来合并三次提交信息：</text>
+    <text x="72" y="838" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"># This is a combination of 3 commits.</text>
+    <text x="72" y="859" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"># The first commit's message is:</text>
+    <text x="72" y="880" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">changed my name a bit</text>
+    <text x="72" y="901" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"> </text>
+    <text x="72" y="922" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"># This is the 2nd commit message:</text>
+    <text x="72" y="943" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"> </text>
+    <text x="72" y="964" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">updated README formatting and added blame</text>
+    <text x="72" y="985" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"> </text>
+    <text x="72" y="1006" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"># This is the 3rd commit message:</text>
+    <text x="72" y="1027" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace"> </text>
+    <text x="72" y="1048" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">added cat-file</text>
+    <text x="56" y="1104" font-size="16" fill="#059669">当你保存之后，你就拥有了一个包含前三次提交的全部变更的提交。</text>
+
+    <rect x="32" y="1140" width="1056" height="600" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1178" font-size="24" font-weight="700" fill="#2563EB">③ 拆分提交：将三次提交的中间那次拆成两次</text>
+    <text x="56" y="1206" font-size="16" fill="#475569">通过修改 rebase -i 的脚本来做到这点，将要拆分的提交的指令修改为 “edit”</text>
+    <rect x="56" y="1222" width="1016" height="118" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="1222" width="5" height="118" rx="2" fill="#2563EB"/>
+    <text x="72" y="1248" font-size="16" font-weight="700" fill="#475569">变基脚本（中间提交改为 edit）</text>
+    <text x="72" y="1274" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick f7f3f6d changed my name a bit</text>
+    <text x="72" y="1298" font-size="16" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">edit 310154e updated README formatting and added blame</text>
+    <text x="72" y="1322" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">pick a5f4a0d added cat-file</text>
+    <rect x="56" y="1360" width="480" height="200" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="56" y="1360" width="5" height="200" rx="2" fill="#2563EB"/>
+    <text x="72" y="1386" font-size="16" font-weight="700" fill="#475569">命令行：重置并拆成两次提交</text>
+    <text x="72" y="1414" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git reset HEAD^</text>
+    <text x="72" y="1440" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git add README</text>
+    <text x="72" y="1466" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git commit -m 'updated README formatting'</text>
+    <text x="72" y="1492" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git add lib/simplegit.rb</text>
+    <text x="72" y="1518" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git commit -m 'added blame'</text>
+    <text x="72" y="1544" font-size="16" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">$ git rebase --continue</text>
+    <rect x="552" y="1360" width="520" height="200" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="552" y="1360" width="5" height="200" rx="2" fill="#059669"/>
+    <text x="568" y="1386" font-size="16" font-weight="700" fill="#475569">git log 输出（历史记录看起来像这样）</text>
+    <text x="568" y="1414" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">$ git log -4 --pretty=format:"%h %s"</text>
+    <text x="568" y="1440" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">1c002dd added cat-file</text>
+    <text x="568" y="1466" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">9b29157 added blame</text>
+    <text x="568" y="1492" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">35cfb2b updated README formatting</text>
+    <text x="568" y="1518" font-size="16" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">f3cc40e changed my name a bit</text>
+    <text x="56" y="1590" font-size="16" fill="#475569">当保存并退出编辑器时，Git 带你到列表中第一个提交的父提交，应用第一个提交（f7f3f6d），</text>
+    <text x="56" y="1616" font-size="16" fill="#475569">应用第二个提交（310154e），然后让你进入命令行。</text>
+    <text x="56" y="1642" font-size="16" fill="#475569">git reset HEAD^ 做一次针对那个提交的混合重置，实际上将会撤消那次提交并将修改的文件取消暂存。</text>
+    <text x="56" y="1668" font-size="16" fill="#475569">现在可以暂存并提交文件直到有几个提交，然后当完成时运行 git rebase --continue。</text>
+    <text x="56" y="1696" font-size="16" fill="#C2410C">再次强调，这些改动了所有在列表中的提交的 SHA-1 校验和，要确保列表中的提交还没有推送到共享仓库中。</text>
+  </g>
+</svg>
