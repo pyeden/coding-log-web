@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1528" width="1120" height="1528" role="img" aria-label="Git 基础与查看提交历史示意：左栏为全局配置、检查配置、获取帮助、初始化仓库、克隆远程仓库、检查文件状态、加入暂存区、忽略文件、查看修改、提交更新；右栏为 git log、-p -2、--stat、--pretty=oneline、--pretty=format 与 --graph。">
+  <title>图 1 · Git 基础与查看提交历史</title>
+  <desc>按原文「Git基础」的 10 组命令与「Git 基础 - 查看提交历史」的 6 组命令画出两栏要点卡片，命令与说明文字均取自原文；底部给出 add 加入暂存区、commit 提交到本地仓库、push 推送到远程仓库，以及 git status 与 git diff 区别的原文说明。</desc>
+  <rect width="1120" height="1528" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · Git 基础与查看提交历史</text>
+    <text x="32" y="84" font-size="17" fill="#475569">左栏：Git基础常用命令与文件状态；右栏：git log 查看提交历史</text>
+    <rect x="32" y="116" width="512" height="1284" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="52" y="150" font-size="20" font-weight="700" fill="#2563EB">Git基础：配置 → 仓库 → 暂存 → 提交</text>
+    <rect x="46" y="168" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="168" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --global user.name 'your name'</text>
+    <text x="68" y="222" font-size="16" fill="#475569">git config --global user.email 'xxx@xx.com'</text>
+    <text x="68" y="247" font-size="16" fill="#475569">自报家门：配置用户名称与邮箱</text>
+    <rect x="46" y="288" width="484" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="288" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="316" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --list</text>
+    <text x="68" y="342" font-size="16" fill="#475569">检查配置信息</text>
+    <rect x="46" y="382" width="484" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="382" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="68" y="410" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git help</text>
+    <text x="68" y="436" font-size="16" fill="#475569"># 获取全局帮助手册</text>
+    <text x="68" y="461" font-size="16" fill="#475569">git help &lt;某个命令&gt; · git &lt;某个命令&gt; --help</text>
+    <text x="68" y="486" font-size="16" fill="#475569">git &lt;某个命令&gt; -h  # 一个横杠，简明版帮助手册</text>
+    <rect x="46" y="528" width="484" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="528" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="556" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git init</text>
+    <text x="68" y="582" font-size="16" fill="#475569"># 本地目录初始化仓库</text>
+    <rect x="46" y="622" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="622" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="650" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git clone &lt;url&gt;</text>
+    <text x="68" y="676" font-size="16" fill="#475569"># 克隆远程仓库</text>
+    <text x="68" y="701" font-size="16" fill="#475569">git clone &lt;url&gt; &lt;name&gt;  # 克隆同时修改目录名</text>
+    <rect x="46" y="742" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="742" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="770" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git status</text>
+    <text x="68" y="796" font-size="16" fill="#475569">git status -s  # -s 或 --short，简明状态说明</text>
+    <text x="68" y="821" font-size="16" fill="#475569">M 靠左=已修改已暂存；靠右=已修改未暂存；?? 未跟踪</text>
+    <rect x="46" y="862" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="862" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="890" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git add &lt;files&gt;</text>
+    <text x="68" y="916" font-size="16" fill="#475569"># 文件加入暂存区（跟踪指定文件）</text>
+    <text x="68" y="941" font-size="16" fill="#475569">参数是目录时，递归地跟踪该目录下的所有文件</text>
+    <rect x="46" y="982" width="484" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="982" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="68" y="1010" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">.gitignore</text>
+    <text x="68" y="1036" font-size="16" fill="#475569">*.[oa] 忽略以 .o 或 .a 结尾的文件</text>
+    <text x="68" y="1061" font-size="16" fill="#475569">*~ 忽略以 ~ 结尾的文件</text>
+    <text x="68" y="1086" font-size="16" fill="#475569">空行或以 # 开头的行都会被 Git 忽略</text>
+    <rect x="46" y="1128" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="1128" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="1156" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git diff</text>
+    <text x="68" y="1182" font-size="16" fill="#475569">git diff  # 比较修改之后还没有暂存起来的变化内容</text>
+    <text x="68" y="1207" font-size="16" fill="#475569">git diff --staged  # 查看已暂存、将要提交的内容</text>
+    <rect x="46" y="1248" width="484" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="1248" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="68" y="1276" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git commit -m '提交说明'</text>
+    <text x="68" y="1302" font-size="16" fill="#475569">git commit  # 未带参数会打开默认文本编辑器</text>
+    <text x="68" y="1327" font-size="16" fill="#475569">git commit -a -m '提交说明'  # -a 跳过 git add</text>
+    <text x="68" y="1352" font-size="16" fill="#475569">注意：-a 无法提交未跟踪的文件</text>
+    <rect x="560" y="116" width="528" height="778" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="580" y="150" font-size="20" font-weight="700" fill="#2563EB">查看提交历史：git log 及常用参数</text>
+    <rect x="574" y="168" width="500" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="168" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="596" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log</text>
+    <text x="596" y="222" font-size="16" fill="#475569">按时间先后顺序列出所有提交</text>
+    <text x="596" y="247" font-size="16" fill="#475569">最近的更新排在最上面</text>
+    <text x="596" y="272" font-size="16" fill="#475569">打印的数据中有一项是 SHA-1 校验码</text>
+    <rect x="574" y="314" width="500" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="314" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="596" y="342" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log -p -2</text>
+    <text x="596" y="368" font-size="16" fill="#475569">-p 显示差异，-2 显示最近的提交次数</text>
+    <rect x="574" y="408" width="500" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="408" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="596" y="436" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log --stat</text>
+    <text x="596" y="462" font-size="16" fill="#475569">显示每次提交的差异统计</text>
+    <rect x="574" y="502" width="500" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="502" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="596" y="530" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log --pretty=oneline</text>
+    <text x="596" y="556" font-size="16" fill="#475569">每个提交放在一行显示，浏览大量提交时非常有用</text>
+    <text x="596" y="581" font-size="16" fill="#475569">另外还有 short、full 和 fuller 选项</text>
+    <rect x="574" y="622" width="500" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="622" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="596" y="650" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log --pretty=format:"%h - %an, %ar : %s"</text>
+    <text x="596" y="676" font-size="16" fill="#475569">format 可以定制记录的显示格式</text>
+    <text x="596" y="701" font-size="16" fill="#475569">输出格式不会随着 Git 的更新而发生改变</text>
+    <rect x="574" y="742" width="500" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="742" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="596" y="770" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git log --graph</text>
+    <text x="596" y="796" font-size="16" fill="#475569">与 oneline 或 format 结合使用时尤其有用</text>
+    <text x="596" y="821" font-size="16" fill="#475569">例：git log --pretty=format:"%h %s" --graph</text>
+    <text x="596" y="846" font-size="16" fill="#475569">添加 ASCII 字符串形象展示分支、合并历史</text>
+    <rect x="32" y="1420" width="1056" height="88" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="56" y="1454" font-size="17" fill="#059669" font-weight="700">add 命令是将文件加入到暂存区，commit 命令提交到本地仓库，push 命令推送到远程仓库</text>
+    <text x="56" y="1480" font-size="17" fill="#475569" font-weight="400">git status 只能查看文件变动的状态，使用 git diff 可以看到具体变动的内容</text>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1408" width="1120" height="1408" role="img" aria-label="打标签与 Git 命令别名示意：左栏为 git tag、git tag -a、git tag v1.4-lw、后期打标签、共享标签、删除标签、git checkout 2.0.0 与 git checkout -b version2 v2.0.0；右栏为 alias.co、alias.unstage、alias.last、alias.visual，以及轻量标签与附注标签的区别。">
+  <title>图 3 · 打标签与 Git 命令别名</title>
+  <desc>按原文「Git 基础 - 打标签」列出 git tag、附注标签 git tag -a v1.4 -m、轻量标签 git tag v1.4-lw、后期打标签 git tag -a v1.2 9fceb02、共享标签 git push origin v1.5 与 --tags、删除标签 git tag -d 与 git push origin --delete、检出标签 git checkout 2.0.0 与 git checkout -b version2 v2.0.0；按原文「Git 命令别名」列出 alias.co、alias.unstage、alias.last、alias.visual，并说明轻量标签与附注标签的区别。</desc>
+  <rect width="1120" height="1408" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 3 · 打标签与 Git 命令别名</text>
+    <text x="32" y="84" font-size="17" fill="#475569">左栏：列出 / 创建 / 共享 / 删除 / 检出标签；右栏：git config --global alias 设置别名</text>
+    <rect x="32" y="116" width="512" height="1164" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="52" y="150" font-size="20" font-weight="700" fill="#2563EB">打标签：轻量标签与附注标签</text>
+    <rect x="46" y="168" width="484" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="168" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="68" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git tag</text>
+    <text x="68" y="222" font-size="16" fill="#475569"># 完整标签列表</text>
+    <text x="68" y="247" font-size="16" fill="#475569">git tag -l "v2.0*"  # 只显示包含 v2.0 的标签</text>
+    <text x="68" y="272" font-size="16" fill="#475569">注意加星号(*)；-l 或 --list 都可以</text>
+    <rect x="46" y="314" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="314" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="342" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git tag -a v1.4 -m "my version 1.4"</text>
+    <text x="68" y="368" font-size="16" fill="#475569">附注标签：# -a 表示 add，-m 表示附件信息</text>
+    <text x="68" y="393" font-size="16" fill="#475569">git show v1.4 可以看到标签信息和与之对应的提交信息</text>
+    <rect x="46" y="434" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="434" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="462" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git tag v1.4-lw</text>
+    <text x="68" y="488" font-size="16" fill="#475569">轻量标签：不需要使用 -a、-s 或 -m 选项</text>
+    <text x="68" y="513" font-size="16" fill="#475569">git show v1.4-lw 只会显示出提交信息，没有额外标签信息</text>
+    <rect x="46" y="554" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="554" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="582" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git tag -a v1.2 9fceb02</text>
+    <text x="68" y="608" font-size="16" fill="#475569">后期打标签：在命令末尾指定提交的校验和</text>
+    <text x="68" y="633" font-size="16" fill="#475569">打出的标签属于附注标签</text>
+    <rect x="46" y="674" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="674" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="702" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git push origin v1.5</text>
+    <text x="68" y="728" font-size="16" fill="#475569"># 显式地推送标签到远程仓库</text>
+    <text x="68" y="753" font-size="16" fill="#475569">git push origin --tags  # 推送所有不在远程上的标签</text>
+    <rect x="46" y="794" width="484" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="794" width="5" height="134" rx="2" fill="#2563EB"/>
+    <text x="68" y="822" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git tag -d v1.4-lw</text>
+    <text x="68" y="848" font-size="16" fill="#475569"># 删除本地仓库上的标签</text>
+    <text x="68" y="873" font-size="16" fill="#475569">git push &lt;remote&gt; :refs/tags/&lt;tagname&gt;</text>
+    <text x="68" y="898" font-size="16" fill="#475569"># 更新远程仓库，将冒号前面的空值推送到远程标签名</text>
+    <rect x="46" y="940" width="484" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="940" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="968" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git push origin --delete &lt;tagname&gt;</text>
+    <text x="68" y="994" font-size="16" fill="#475569"># 第二种更直观的删除远程标签的方式</text>
+    <rect x="46" y="1034" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="1034" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="1062" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git checkout 2.0.0</text>
+    <text x="68" y="1088" font-size="16" fill="#475569">查看某个标签所指向的文件版本</text>
+    <text x="68" y="1113" font-size="16" fill="#475569">仓库处于“分离头指针（detached HEAD）”状态</text>
+    <rect x="46" y="1154" width="484" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="1154" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="68" y="1182" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git checkout -b version2 v2.0.0</text>
+    <text x="68" y="1208" font-size="16" fill="#475569">通常需要创建一个新分支</text>
+    <text x="68" y="1233" font-size="16" fill="#475569">之后再次提交，version2 会因为这个改动向前移动</text>
+    <rect x="560" y="116" width="528" height="712" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="580" y="150" font-size="20" font-weight="700" fill="#2563EB">Git 命令别名：alias</text>
+    <rect x="574" y="168" width="500" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="168" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="596" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --global alias.co checkout</text>
+    <text x="596" y="222" font-size="16" fill="#475569">alias.br branch · alias.ci commit</text>
+    <text x="596" y="247" font-size="16" fill="#475569">alias.st status；输入 git commit 只需输入 git ci</text>
+    <rect x="574" y="288" width="500" height="132" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="288" width="5" height="132" rx="2" fill="#2563EB"/>
+    <text x="596" y="316" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --global alias.unstage</text>
+    <text x="596" y="340" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">'reset HEAD --'</text>
+    <text x="596" y="366" font-size="16" fill="#475569">取消暂存别名，如 git unstage fileA</text>
+    <text x="596" y="391" font-size="16" fill="#475569">等价于 git reset HEAD -- fileA</text>
+    <rect x="574" y="432" width="500" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="432" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="596" y="460" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --global alias.last 'log -1 HEAD'</text>
+    <text x="596" y="486" font-size="16" fill="#475569">git last 可以轻松地看到最后一次提交</text>
+    <rect x="574" y="526" width="500" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="574" y="526" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="596" y="554" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git config --global alias.visual '!gitk'</text>
+    <text x="596" y="580" font-size="16" fill="#475569">在命令前面加入 ! 符号，可以执行外部命令</text>
+    <rect x="574" y="632" width="500" height="192" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+    <text x="596" y="662" font-size="17" font-weight="700" fill="#C2410C">两种标签的区别</text>
+    <text x="596" y="688" font-size="16" fill="#475569">轻量标签（lightweight）：只是一个不会改变的分支</text>
+    <text x="596" y="713" font-size="16" fill="#475569">它只是某个特定提交的引用</text>
+    <text x="596" y="738" font-size="16" fill="#475569">附注标签（annotated）：Git 数据库中的一个完整对象</text>
+    <text x="596" y="763" font-size="16" fill="#475569">包含打标签者的名字、电子邮件地址、日期时间</text>
+    <text x="596" y="788" font-size="16" fill="#475569">此外还有一个标签信息</text>
+    <text x="596" y="813" font-size="16" fill="#475569">可以使用 GNU Privacy Guard（GPG）签名并验证</text>
+    <rect x="32" y="1300" width="1056" height="88" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="56" y="1334" font-size="17" fill="#059669" font-weight="700">git push 命令并不会传送标签到远程仓库服务器上，创建完标签后必须显式地推送标签到共享服务器上</text>
+    <text x="56" y="1360" font-size="17" fill="#475569" font-weight="400">Git 只是简单地将别名替换为对应的命令；不想每次都输入完整的 Git 命令，可以通过 git config 文件设置别名</text>
+  </g>
+</svg>

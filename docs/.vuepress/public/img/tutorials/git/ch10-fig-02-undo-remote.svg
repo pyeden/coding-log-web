@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1106" width="1120" height="1106" role="img" aria-label="撤消操作与远程仓库示意：左栏为 git commit -m 'initial commit'、git add forgotten_file、git commit --amend 重新提交；右栏为 git remote、git remote add、git fetch、git pull、git push、git remote show、git remote rename 与 git remote remove。">
+  <title>图 2 · 撤消操作与远程仓库的使用</title>
+  <desc>按原文「Git 基础 - 撤消操作」画出 forgotten_file 经 git add 后 git commit --amend 重新提交、只有一次提交记录；按原文「Git 基础 - 远程仓库的使用」列出 git remote、git remote add、git fetch、git pull、git push、git remote show、git remote rename、git remote remove 等命令及原文说明。</desc>
+  <rect width="1120" height="1106" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 撤消操作与远程仓库的使用</text>
+    <text x="32" y="84" font-size="17" fill="#475569">左栏：git commit --amend 重新提交；右栏：remote / fetch / pull / push 等</text>
+    <rect x="32" y="116" width="440" height="862" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="52" y="150" font-size="20" font-weight="700" fill="#2563EB">撤消操作：重新提交</text>
+    <rect x="46" y="168" width="412" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="168" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git commit -m 'initial commit'</text>
+    <text x="68" y="222" font-size="16" fill="#475569">你提交后发现忘记了暂存某些需要的修改</text>
+    <rect x="46" y="262" width="412" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="262" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="290" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git add forgotten_file</text>
+    <text x="68" y="316" font-size="16" fill="#475569">把忘记的修改加入暂存区</text>
+    <rect x="46" y="356" width="412" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="46" y="356" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="68" y="384" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git commit --amend</text>
+    <text x="68" y="410" font-size="16" fill="#475569"># 重新提交，且只有一次提交记录</text>
+    <rect x="46" y="454" width="412" height="114" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="68" y="484" font-size="17" font-weight="700" fill="#059669">最终你只会有一个提交</text>
+    <text x="68" y="510" font-size="16" fill="#475569">第二次提交将代替第一次提交的结果</text>
+    <text x="68" y="536" font-size="16" fill="#475569">更多撤销操作请了解 reset 命令</text>
+    <rect x="488" y="116" width="600" height="862" rx="14" fill="#FBFCFE" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="508" y="150" font-size="20" font-weight="700" fill="#2563EB">远程仓库的使用：remote / fetch / pull / push</text>
+    <rect x="502" y="168" width="572" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="168" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="524" y="196" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git remote</text>
+    <text x="524" y="222" font-size="16" fill="#475569">git remote  # 仅显示远程仓库的名称</text>
+    <text x="524" y="247" font-size="16" fill="#475569">git remote -v  # 显示远程仓库的名称 + 地址</text>
+    <rect x="502" y="288" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="288" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="316" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git remote add &lt;远程仓库名&gt; &lt;url&gt;</text>
+    <text x="524" y="342" font-size="16" fill="#475569">添加远程仓库</text>
+    <rect x="502" y="382" width="572" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="382" width="5" height="108" rx="2" fill="#2563EB"/>
+    <text x="524" y="410" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git fetch &lt;remote&gt;</text>
+    <text x="524" y="436" font-size="16" fill="#475569">拉取所有你还没有的数据</text>
+    <text x="524" y="461" font-size="16" fill="#475569">只下载到本地仓库，并不会自动合并或修改你当前的工作</text>
+    <rect x="502" y="502" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="502" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="530" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git pull</text>
+    <text x="524" y="556" font-size="16" fill="#475569">自动抓取后合并该远程分支到当前分支</text>
+    <rect x="502" y="596" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="596" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="624" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git push &lt;remote&gt; &lt;branch&gt;</text>
+    <text x="524" y="650" font-size="16" fill="#475569"># git push origin master</text>
+    <rect x="502" y="690" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="690" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="718" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git remote show &lt;remote&gt;</text>
+    <text x="524" y="744" font-size="16" fill="#475569">查看远程仓库的详细信息，如 git remote show origin</text>
+    <rect x="502" y="784" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="784" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="812" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git remote rename &lt;原名&gt; &lt;新名&gt;</text>
+    <text x="524" y="838" font-size="16" fill="#475569"># 重命名远程仓库</text>
+    <rect x="502" y="878" width="572" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="502" y="878" width="5" height="82" rx="2" fill="#2563EB"/>
+    <text x="524" y="906" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">git remote remove paul &lt;remote&gt;</text>
+    <text x="524" y="932" font-size="16" fill="#475569"># 移除远程仓库</text>
+    <rect x="32" y="998" width="1056" height="88" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="56" y="1032" font-size="17" fill="#059669" font-weight="700">git fetch 只会将数据下载到你的本地仓库——它并不会自动合并或修改你当前的工作</text>
+    <text x="56" y="1058" font-size="17" fill="#475569" font-weight="400">运行 git pull 通常会从最初克隆的服务器上抓取数据并自动尝试合并到当前所在的分支</text>
+  </g>
+</svg>
