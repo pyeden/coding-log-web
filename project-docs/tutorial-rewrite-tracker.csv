@@ -234,7 +234,7 @@
 233,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/07.列表&Key.md,/pages/88f4b0/,列表&Key,0,955,已上线,pm,2017a62,2026-12-23-tutorial-react-ch07-2017a62,2026-12-23,3新图(渲染多个组件+基础列表/key+用key提取组件/key规则+JSX内嵌map)+教程骨架; 原文6节+1子节+9代码块逐字保留(原文空##行已删并在版本说明声明); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/002db7/ 200
 234,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/08.表单.md,/pages/002db7/,表单,0,1401,已上线,pm,a01ce35,2026-12-23-tutorial-react-ch08-a01ce35,2026-12-23,3新图(受控组件+textarea+select/文件input+多输入/受控空值+非受控替代)+教程骨架; 原文8节+2子节+9代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/f0e3d2/ 200
 235,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/09.状态提升.md,/pages/f0e3d2/,状态提升 (共享状态),0,938,已上线,pm,fa17ba5,2026-12-23-tutorial-react-ch09-fa17ba5,2026-12-23,3新图(概念+数据流/四步提升+tryConvert/小结+开发者工具)+教程骨架; 原文0个##+2个###+1个129行jsx代码块逐字保留(新增1个承接##); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/9ae8e8/ 200
-236,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/10.组合vs继承.md,/pages/9ae8e8/,组合vs继承,0,778,待改造,,,,,
+236,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/10.组合vs继承.md,/pages/9ae8e8/,组合vs继承,0,778,开发中,coder,,,,
 237,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/11.React哲学.md,/pages/c689bf/,React哲学,2,1239,已图文,,,,,
 238,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/01.Hook概述.md,/pages/4c13b9/,Hook概述,0,1846,待改造,,,,,
 239,P4,书稿/《React》笔记,docs/《React》笔记/03.Hook/02.使用State Hook.md,/pages/82baa3/,使用State Hook,0,1042,待改造,,,,,
