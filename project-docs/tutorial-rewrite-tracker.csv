@@ -226,7 +226,7 @@
 225,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/06.事件.md,/pages/10b2761db5a8e089,事件,3,25967,已图文,,,,,
 226,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/07.浏览器模型.md,/pages/bab4930124ad2c10,浏览器模型,2,53959,已图文,,,,,
 227,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/01.JSX简介.md,/pages/5df969/,JSX简介,1,514,已图文,,,,,
-228,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/02.元素渲染.md,/pages/b5d372/,元素渲染,0,405,开发中,coder,,,,
+228,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/02.元素渲染.md,/pages/b5d372/,元素渲染,0,405,已上线,pm,5cfe948,2026-12-23-tutorial-react-ch02-5cfe948,2026-12-23,3新图(元素+渲染/更新已渲染元素/只更新变化部分)+教程骨架; 原文3节+4代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/1e3ca2/ 200
 229,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/03.组件&Props.md,/pages/9ac43a/,组件&Props,2,849,已图文,,,,,
 230,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/04.State&生命周期.md,/pages/1e3ca2/,State&生命周期,0,1092,待改造,,,,,
 231,P4,书稿/《React》笔记,docs/《React》笔记/01.核心概念/05.事件处理.md,/pages/f27775/,事件处理,0,1135,待改造,,,,,
