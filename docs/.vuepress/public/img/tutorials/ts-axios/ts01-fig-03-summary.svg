@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="图 3 总结：TypeScript 在社区的流行度越来越高，适用于大型项目和基础库，极大地帮助提升开发效率和体验。">
+<title>图 3 总结：流行度、适用场景与效率</title>
+<desc>按原文总结段画出三点：TypeScript 在社区的流行度越来越高；它非常适用于一些大型项目，也非常适用于一些基础库；极大地帮助我们提升了开发效率和体验。原文最后鼓励读者一起学习并使用 TypeScript。</desc>
+<rect width="1120" height="620" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 3 总结：流行度、适用场景与效率</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文：TypeScript 在社区的流行度越来越高</text>
+<rect x="32" y="112" width="1056" height="100" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="150" font-size="22" fill="#1D4ED8" font-weight="700">社区的流行度越来越高</text>
+<text x="56" y="184" font-size="16" fill="#1E293B">原文：TypeScript 在社区的流行度越来越高</text>
+<rect x="32" y="228" width="1056" height="128" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="266" font-size="22" fill="#047857" font-weight="700">适用于大型项目和基础库</text>
+<text x="56" y="300" font-size="16" fill="#1E293B">它非常适用于一些大型项目</text>
+<text x="56" y="330" font-size="16" fill="#1E293B">也非常适用于一些基础库</text>
+<rect x="32" y="372" width="1056" height="168" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="410" font-size="22" fill="#C2410C" font-weight="700">提升开发效率和体验</text>
+<text x="56" y="444" font-size="16" fill="#1E293B">极大地帮助我们提升了开发效率和体验</text>
+<text x="56" y="474" font-size="16" fill="#1E293B">原文最后：快来和我一起学习并使用 TypeScript 吧</text>
+<text x="56" y="504" font-size="16" fill="#1E293B">来感受一下它为我们带来的奇妙体验</text>
+<text x="40" y="584" font-size="17" fill="#475569">读图顺序：先看流行度，再看适用场景（大型项目与基础库），最后看效率与体验。</text>
+</g>
+</svg>

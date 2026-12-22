@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="图 1 TypeScript 是 JavaScript 语言的超集：为 JavaScript 添加可选择的类型标注、增强可读性和可维护性、提供最新和不断发展的 JavaScript 特性，以及始于 JavaScript 归于 JavaScript 的编译产物与运行环境。">
+<title>图 1 TypeScript 是 JavaScript 语言的超集</title>
+<desc>按原文开头与第一个特点画出：TypeScript 为 JavaScript 添加可选择的类型标注，增强代码的可读性和可维护性；提供最新和不断发展的 JavaScript 特性，能建立更健壮的组件；始于 JavaScript，归于 JavaScript，编译出纯净、简洁的 JavaScript 代码，可运行在任何浏览器、Node.js 环境和支持 ECMAScript 3 或更高版本的引擎中。</desc>
+<rect width="1120" height="720" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 1 TypeScript 是 JavaScript 语言的超集</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文开头：添加可选择的类型标注，提供最新和不断发展的 JavaScript 特性</text>
+<rect x="32" y="112" width="1056" height="118" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="148" font-size="22" fill="#1D4ED8" font-weight="700">为 JavaScript 添加可选择的类型标注</text>
+<text x="56" y="184" font-size="16" fill="#1E293B">原文：它为 JavaScript 添加了可选择的类型标注</text>
+<text x="56" y="212" font-size="16" fill="#1E293B">大大增强了代码的可读性和可维护性</text>
+<rect x="32" y="248" width="1056" height="118" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="284" font-size="22" fill="#047857" font-weight="700">提供最新和不断发展的 JavaScript 特性</text>
+<text x="56" y="320" font-size="16" fill="#1E293B">同时，它提供最新和不断发展的 JavaScript 特性</text>
+<text x="56" y="348" font-size="16" fill="#1E293B">能让我们建立更健壮的组件</text>
+<rect x="32" y="384" width="1056" height="148" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="422" font-size="22" fill="#C2410C" font-weight="700">始于 JavaScript，归于 JavaScript</text>
+<text x="56" y="456" font-size="16" fill="#1E293B">编译出纯净、简洁的 JavaScript 代码</text>
+<text x="56" y="484" font-size="16" fill="#1E293B">可以运行在任何浏览器上、Node.js 环境中</text>
+<text x="56" y="512" font-size="16" fill="#1E293B">和任何支持 ECMAScript 3（或更高版本）的 JavaScript 引擎中</text>
+<rect x="32" y="552" width="1056" height="84" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="602" font-size="17" fill="#334155">一句话记：TypeScript 作为 JavaScript 语言的超集，始于 JavaScript，归于 JavaScript。</text>
+<text x="40" y="676" font-size="17" fill="#475569">读图顺序：先看超集与类型标注，再看最新 JavaScript 特性，最后看编译产物与三种运行环境。</text>
+</g>
+</svg>

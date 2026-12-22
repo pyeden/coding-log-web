@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图 2 TypeScript 的 3 大特点：始于 JavaScript 归于 JavaScript、强大的工具构建大型应用程序、先进的 JavaScript，逐条列出原文要点。">
+<title>图 2 TypeScript 的 3 大特点</title>
+<desc>按原文三个列表项块画出：始于 JavaScript 归于 JavaScript，编译出纯净简洁的 JavaScript 代码，可运行在浏览器、Node.js 环境和支持 ECMAScript 3 或更高版本的引擎中；强大的工具构建大型应用程序，类型带来静态检查和代码重构，类型可选、类型推断影响静态验证，类型定义组件接口并洞察现有 JavaScript 库；先进的 JavaScript，提供 2015 年 ECMAScript 与未来提案中的特性，比如异步功能和 Decorators，并编译成简洁的 ECMAScript3 或更新版本。</desc>
+<rect width="1120" height="760" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 2 TypeScript 的 3 大特点</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文：TypeScript 主要有 3 大特点</text>
+<rect x="32" y="112" width="1056" height="148" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="150" font-size="22" fill="#1D4ED8" font-weight="700">1. 始于 JavaScript，归于 JavaScript</text>
+<text x="56" y="184" font-size="16" fill="#1E293B">TypeScript 可以编译出纯净、简洁的 JavaScript 代码</text>
+<text x="56" y="214" font-size="16" fill="#1E293B">可以运行在任何浏览器上、Node.js 环境中</text>
+<text x="56" y="242" font-size="16" fill="#1E293B">和任何支持 ECMAScript 3（或更高版本）的 JavaScript 引擎中</text>
+<rect x="32" y="276" width="1056" height="190" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="314" font-size="22" fill="#047857" font-weight="700">2. 强大的工具构建大型应用程序</text>
+<text x="56" y="348" font-size="16" fill="#1E293B">类型允许 JavaScript 开发者使用高效的开发工具和常用操作</text>
+<text x="56" y="378" font-size="16" fill="#1E293B">比如静态检查和代码重构</text>
+<text x="56" y="408" font-size="16" fill="#1E293B">类型是可选的，类型推断让一些类型的注释使代码的静态验证有很大的不同</text>
+<text x="56" y="438" font-size="16" fill="#1E293B">类型让你定义软件组件之间的接口和洞察现有 JavaScript 库的行为</text>
+<rect x="32" y="482" width="1056" height="210" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="520" font-size="22" fill="#C2410C" font-weight="700">3. 先进的 JavaScript</text>
+<text x="56" y="554" font-size="16" fill="#1E293B">TypeScript 提供最新的和不断发展的 JavaScript 特性</text>
+<text x="56" y="584" font-size="16" fill="#1E293B">包括那些来自 2015 年的 ECMAScript 和未来的提案中的特性</text>
+<text x="56" y="614" font-size="16" fill="#1E293B">比如异步功能和 Decorators，以帮助建立健壮的组件</text>
+<text x="56" y="646" font-size="16" fill="#475569">这些特性会被编译成简洁的 ECMAScript3（或更新版本）的JavaScript</text>
+<text x="40" y="736" font-size="17" fill="#475569">原文 3 大特点：始于 JavaScript 归于 JavaScript、强大的工具构建大型应用程序、先进的 JavaScript。</text>
+</g>
+</svg>
