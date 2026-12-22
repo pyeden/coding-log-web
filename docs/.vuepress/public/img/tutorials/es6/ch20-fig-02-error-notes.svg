@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1960" width="1120" height="1960" role="img" aria-label="图 2 错误处理、使用注意点与实现原理总览：错误处理（try...catch、不 catch 的后果、多次重试）、使用注意点（原文四点）、async 函数的实现原理（Generator 函数 + spawn 自动执行器），示例取自原文">
+  <title>错误处理、使用注意点与 async 函数的实现原理</title>
+  <desc>await 后面的异步操作出错等同于 async 函数返回的 Promise 对象被 reject，用 try...catch 防止出错，多个 await 可统一放在 try...catch 中，原文用 try...catch 实现多次重复尝试（NUM_RETRIES = 3，输出 3）。使用注意点共四点：await 最好放在 try...catch 中；无继发关系的异步操作最好同时触发（Promise.all 或先创建 Promise）；await 只能用在 async 函数中（普通函数报错，forEach 改成 async 回调会并发而非继发，应用 for 循环）；async 函数可以保留运行堆栈。实现原理是把 Generator 函数和自动执行器包装在一个函数里，spawn 是自动执行器：spawn(genF) 返回 Promise，step(nextF) 中 try...catch 捕获错误并 reject，next.done 时 resolve(next.value)，否则 Promise.resolve(next.value).then 推进 gen.next 或 gen.throw。示例取自原文。</desc>
+  <rect width="1120" height="1960" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 错误处理、使用注意点与实现原理</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">try...catch 与重试 → 原文四点使用注意点 → Generator + spawn 自动执行器</text>
+
+  <rect x="40" y="110" width="1040" height="560" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="560" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 错误处理：try...catch 与多次重试</text>
+  <text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">await 后面的异步操作出错，</text>
+  <text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">等同于 async 函数返回的 Promise 被 reject。</text>
+  <text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">防止出错：把 await 放在 try...catch 中。</text>
+  <text x="64" y="296" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文 f() 抛出 Error('出错了')：</text>
+  <text x="64" y="326" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">f().then(...).catch(e =&gt; console.log(e))</text>
+  <text x="64" y="356" font-size="17" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">// Error：出错了</text>
+  <text x="64" y="396" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">多个 await 可统一放在 try...catch：</text>
+  <text x="64" y="426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const val1 = await firstStep();</text>
+  <text x="64" y="452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const val2 = await secondStep(val1);</text>
+  <text x="64" y="492" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">try...catch 实现多次重复尝试：</text>
+  <text x="64" y="522" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">NUM_RETRIES = 3；成功 break，失败进下一轮；</text>
+  <text x="64" y="552" font-size="17" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">console.log(i) // 3</text>
+  <text x="64" y="592" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">错误被 catch 回调接收，参数是抛出的错误对象。</text>
+  <text x="64" y="628" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">执行机制可参考后文「async 函数的实现原理」。</text>
+
+  <rect x="520" y="180" width="560" height="420" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="212" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：try...catch 与重试（节选）</text>
+  <text x="540" y="248" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">const NUM_RETRIES = 3;</text>
+  <text x="540" y="274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">async function test() {</text>
+  <text x="540" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  let i;</text>
+  <text x="540" y="326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for (i = 0; i &lt; NUM_RETRIES; ++i) {</text>
+  <text x="540" y="352" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    try {</text>
+  <text x="540" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      await superagent.get('...');</text>
+  <text x="540" y="404" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      break;</text>
+  <text x="540" y="430" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    } catch(err) {}</text>
+  <text x="540" y="456" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="540" y="482" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(i); // 3</text>
+  <text x="540" y="508" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="540" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">try { await ... } catch(e) { }</text>
+  <text x="540" y="568" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">catch 后可继续 return await Promise.resolve('hello world')</text>
+
+  <rect x="40" y="690" width="1040" height="600" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="690" width="8" height="600" rx="4" fill="#059669"/>
+  <text x="64" y="734" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 使用注意点：原文列出的四点</text>
+  <text x="64" y="776" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">① 最好把 await 放在 try...catch 代码块中</text>
+  <text x="64" y="806" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（await 后的 Promise 运行结果可能是 rejected）；</text>
+  <text x="64" y="836" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">另一种写法：await something...().catch(err =&gt; ...)</text>
+  <text x="64" y="876" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">② 多个 await 后的异步操作若无继发关系，</text>
+  <text x="64" y="906" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">最好让它们同时触发（并发）：</text>
+  <text x="64" y="936" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let [foo, bar] = await Promise.all(...);</text>
+  <text x="64" y="962" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">或先创建 fooPromise、barPromise，再分别 await。</text>
+  <text x="64" y="1002" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">③ await 只能用在 async 函数之中</text>
+  <text x="64" y="1032" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">普通函数会报错；forEach 改成 async 回调</text>
+  <text x="64" y="1062" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">会并发而不是继发，正确写法是 for 循环；</text>
+  <text x="64" y="1092" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">多个请求并发可用 Promise.all。</text>
+  <text x="64" y="1132" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">④ async 函数可以保留运行堆栈</text>
+  <text x="64" y="1162" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">b() 运行时 a() 暂停、上下文保存；</text>
+  <text x="64" y="1192" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">b() 或 c() 报错，错误堆栈将包括 a()。</text>
+  <text x="64" y="1234" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">对比：a 不是 async 时 b() 运行期间 a() 已结束，堆栈不包括 a()。</text>
+
+  <rect x="520" y="720" width="560" height="540" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="752" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：forEach 的 async 回调（并发，不是继发）</text>
+  <text x="540" y="788" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function dbFuc(db) { //这里不需要 async</text>
+  <text x="540" y="814" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  let docs = [{}, {}, {}];</text>
+  <text x="540" y="840" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="866" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // 可能得到错误结果</text>
+  <text x="540" y="892" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  docs.forEach(async function (doc) {</text>
+  <text x="540" y="918" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    await db.post(doc);</text>
+  <text x="540" y="944" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  });</text>
+  <text x="540" y="970" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="1002" font-size="16" font-weight="400" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">正确写法：for 循环（继发执行）</text>
+  <text x="540" y="1032" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">async function dbFuc(db) {</text>
+  <text x="540" y="1058" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  let docs = [{}, {}, {}];</text>
+  <text x="540" y="1084" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for (let doc of docs) {</text>
+  <text x="540" y="1110" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    await db.post(doc);</text>
+  <text x="540" y="1136" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="540" y="1162" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="1200" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">并发请求可用 Promise.all；</text>
+  <text x="540" y="1228" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">请求都 resolved 时两种写法效果相同。</text>
+
+  <rect x="40" y="1310" width="1040" height="610" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1310" width="8" height="610" rx="4" fill="#EA580C"/>
+  <text x="64" y="1354" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. async 函数的实现原理：Generator + spawn 自动执行器</text>
+  <text x="64" y="1396" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">实现原理：将 Generator 函数和自动执行器，</text>
+  <text x="64" y="1426" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">包装在一个函数里。</text>
+  <text x="64" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">async function fn(args) { ... }</text>
+  <text x="64" y="1486" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">等同于：</text>
+  <text x="64" y="1516" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function fn(args) {</text>
+  <text x="64" y="1542" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return spawn(function* () { ... });</text>
+  <text x="64" y="1568" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="64" y="1598" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">spawn 函数就是自动执行器。</text>
+  <text x="64" y="1638" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">spawn(genF) 返回 new Promise；</text>
+  <text x="64" y="1668" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">step(nextF) 先 next = nextF()，</text>
+  <text x="64" y="1698" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">try...catch 捕获错误 → reject(e)；</text>
+  <text x="64" y="1728" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">next.done → resolve(next.value)；</text>
+  <text x="64" y="1758" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则 Promise.resolve(next.value).then：</text>
+  <text x="64" y="1788" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">成功 step(gen.next(v))；</text>
+  <text x="64" y="1818" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">失败 step(gen.throw(e))。</text>
+  <text x="64" y="1848" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">最后 step(gen.next(undefined)) 启动。</text>
+  <text x="64" y="1888" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：基本就是前文自动执行器的翻版。</text>
+
+  <rect x="520" y="1340" width="560" height="540" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="1372" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：spawn 自动执行器</text>
+  <text x="540" y="1404" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function spawn(genF) {</text>
+  <text x="540" y="1426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return new Promise(function(resolve, reject) {</text>
+  <text x="540" y="1448" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    const gen = genF();</text>
+  <text x="540" y="1470" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    function step(nextF) {</text>
+  <text x="540" y="1492" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      let next;</text>
+  <text x="540" y="1514" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      try {</text>
+  <text x="540" y="1536" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        next = nextF();</text>
+  <text x="540" y="1558" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      } catch(e) {</text>
+  <text x="540" y="1580" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        return reject(e);</text>
+  <text x="540" y="1602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      }</text>
+  <text x="540" y="1624" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      if(next.done) {</text>
+  <text x="540" y="1646" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        return resolve(next.value);</text>
+  <text x="540" y="1668" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      }</text>
+  <text x="540" y="1690" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      Promise.resolve(next.value).then(function(v) {</text>
+  <text x="540" y="1712" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        step(function() { return gen.next(v); });</text>
+  <text x="540" y="1734" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      }, function(e) {</text>
+  <text x="540" y="1756" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">        step(function() { return gen.throw(e); });</text>
+  <text x="540" y="1778" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">      });</text>
+  <text x="540" y="1800" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    }</text>
+  <text x="540" y="1822" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    step(function() { return gen.next(undefined); });</text>
+  <text x="540" y="1844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  });</text>
+  <text x="540" y="1866" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+</svg>

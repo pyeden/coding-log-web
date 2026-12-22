@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1980" width="1120" height="1980" role="img" aria-label="图 3 方法比较、实例与顶层 await 总览：与其他异步处理方法的比较（Promise、Generator、async）、实例：按顺序完成异步操作（继发与并发）、顶层 await（行为与使用限制），示例取自原文">
+  <title>与其他异步处理方法的比较、按顺序完成异步操作与顶层 await</title>
+  <desc>同一个动画链例子有三种写法：Promise 写法全是 then、catch 等 Promise API，语义反而不容易看出来；Generator 写法语义更清晰，但必须有任务运行器，且 yield 后的表达式必须返回 Promise；async 写法最简洁、最符合语义，几乎没有语义不相关的代码，自动执行器改在语言层面提供。按顺序完成异步操作：Promise 写法用 fetch 同时读取再用 reduce 连起来依次输出，可读性差；async 写法 for...of 加 await 简化但继发、效率差；并发写法用 map 的 async 回调并发读取、for..of 里 await 按顺序输出。顶层 await：语法规格下 await 只能在 async 函数内部，否则报错；语法提案允许模块顶层独立使用 await，解决模块异步加载问题，保证异步操作完成模块才输出值；使用场景有 import()、数据库操作、依赖回滚；加载多个包含顶层 await 的模块时加载命令同步执行，z.js 打印 X1、Y、X2、Z。示例取自原文。</desc>
+  <rect width="1120" height="1980" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 方法比较、实例与顶层 await</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Promise / Generator / async 对比 → 按顺序完成异步操作 → 顶层 await 的行为与使用限制</text>
+
+  <rect x="40" y="110" width="1040" height="560" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="560" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 与其他异步处理方法的比较：同一动画链的三种写法</text>
+  <text x="64" y="196" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">例子：DOM 元素上一系列动画，前一个结束</text>
+  <text x="64" y="226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">才能开始后一个；中途出错就不再往下执行，</text>
+  <text x="64" y="256" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回上一个成功执行的动画的返回值。</text>
+  <text x="64" y="294" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Promise：chainAnimationsPromise</text>
+  <text x="64" y="324" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">全是 then、catch 等 Promise API，</text>
+  <text x="64" y="354" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">操作本身的语义反而不容易看出来。</text>
+  <text x="64" y="392" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator：chainAnimationsGenerator</text>
+  <text x="64" y="422" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">spawn(function*() { ... yield anim(elem); ... })</text>
+  <text x="64" y="452" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">语义更清晰；但必须有任务运行器，</text>
+  <text x="64" y="482" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">且 yield 后的表达式必须返回 Promise。</text>
+  <text x="64" y="520" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">async：chainAnimationsAsync</text>
+  <text x="64" y="550" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">最简洁、最符合语义、几乎没有无关代码；</text>
+  <text x="64" y="580" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">自动执行器改在语言层面提供，代码量最少。</text>
+
+  <rect x="520" y="180" width="560" height="430" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="212" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：三种写法的关键差异</text>
+  <text x="540" y="250" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Promise：全是 then、catch 等 Promise API，</text>
+  <text x="540" y="280" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">操作本身的语义反而不容易看出来。</text>
+  <text x="540" y="318" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator：return spawn(function*() {</text>
+  <text x="540" y="348" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  ... yield anim(elem); ...</text>
+  <text x="540" y="378" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">}) 语义更清晰，但必须有任务运行器，</text>
+  <text x="540" y="408" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">且 yield 后的表达式必须返回 Promise。</text>
+  <text x="540" y="446" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">async：ret = await anim(elem);</text>
+  <text x="540" y="476" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">最简洁、最符合语义，几乎没有语义</text>
+  <text x="540" y="506" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不相关的代码，代码量最少。</text>
+  <text x="540" y="542" font-size="17" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">自动执行器改在语言层面提供，不暴露给用户。</text>
+
+  <rect x="40" y="690" width="1040" height="620" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="690" width="8" height="620" rx="4" fill="#059669"/>
+  <text x="64" y="734" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 实例：按顺序完成异步操作（继发与并发）</text>
+  <text x="64" y="776" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">问题：依次远程读取一组 URL，</text>
+  <text x="64" y="806" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">然后按照读取的顺序输出结果。</text>
+  <text x="64" y="844" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Promise 写法：logInOrder(urls)</text>
+  <text x="64" y="874" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">fetch 同时读取，reduce 把 Promise</text>
+  <text x="64" y="904" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">连起来依次输出；可读性差。</text>
+  <text x="64" y="942" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">async 写法：for (const url of urls)</text>
+  <text x="64" y="972" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">const response = await fetch(url);</text>
+  <text x="64" y="1002" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">console.log(await response.text());</text>
+  <text x="64" y="1032" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">大大简化，但全部继发、效率差。</text>
+  <text x="64" y="1070" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">并发写法：urls.map(async url =&gt; { ... })</text>
+  <text x="64" y="1100" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">map 的 async 参数并发执行；</text>
+  <text x="64" y="1130" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for (const textPromise of textPromises)</text>
+  <text x="64" y="1160" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  console.log(await textPromise);</text>
+  <text x="64" y="1190" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">按顺序输出：只有 async 内部继发，</text>
+  <text x="64" y="1220" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">外部不受影响。</text>
+  <text x="64" y="1262" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：map 的 async 参数是并发执行的。</text>
+
+  <rect x="520" y="720" width="560" height="550" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="752" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：并发读取 + 按顺序输出</text>
+  <text x="540" y="786" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">async function logInOrder(urls) {</text>
+  <text x="540" y="809" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // 并发读取远程URL</text>
+  <text x="540" y="832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  const textPromises = urls.map(async url =&gt; {</text>
+  <text x="540" y="855" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    const response = await fetch(url);</text>
+  <text x="540" y="878" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return response.text();</text>
+  <text x="540" y="901" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  });</text>
+  <text x="540" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="947" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // 按次序输出</text>
+  <text x="540" y="970" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for (const textPromise of textPromises) {</text>
+  <text x="540" y="993" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    console.log(await textPromise);</text>
+  <text x="540" y="1016" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="540" y="1039" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="1076" font-size="16" font-weight="400" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：简化但继发（效率差）</text>
+  <text x="540" y="1106" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">async function logInOrder(urls) {</text>
+  <text x="540" y="1129" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for (const url of urls) {</text>
+  <text x="540" y="1152" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    const response = await fetch(url);</text>
+  <text x="540" y="1175" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    console.log(await response.text());</text>
+  <text x="540" y="1198" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="540" y="1221" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+
+  <rect x="40" y="1330" width="1040" height="610" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1330" width="8" height="610" rx="4" fill="#EA580C"/>
+  <text x="64" y="1374" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 顶层 await：行为与使用限制</text>
+  <text x="64" y="1416" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">语法规格：await 只能出现在 async 函数内部，</text>
+  <text x="64" y="1446" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则报错（const data = await fetch(...);）。</text>
+  <text x="64" y="1484" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">语法提案：允许在模块的顶层独立使用 await，</text>
+  <text x="64" y="1514" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">目的是借用 await 解决模块异步加载问题。</text>
+  <text x="64" y="1552" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">awaiting.js：output 取决于异步操作；</text>
+  <text x="64" y="1582" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">包装在 async 函数里调用后才有值，</text>
+  <text x="64" y="1612" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则返回 undefined。</text>
+  <text x="64" y="1650" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">目前：模块输出 Promise，使用时放在</text>
+  <text x="64" y="1680" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">promise.then() 里，比较麻烦，等于要求</text>
+  <text x="64" y="1710" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使用者遵守额外的使用协议。</text>
+  <text x="64" y="1748" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">顶层 await：保证只有异步操作完成，</text>
+  <text x="64" y="1778" font-size="17" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块才会输出值。</text>
+  <text x="64" y="1816" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使用场景：import() 加载、数据库操作、</text>
+  <text x="64" y="1846" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">依赖回滚（try 里 CDN-A，catch 里 CDN-B）。</text>
+  <text x="64" y="1886" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">交出执行权给其他模块加载，异步完成后拿回。</text>
+
+  <rect x="520" y="1360" width="560" height="540" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="1392" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：x.js / y.js / z.js 的打印顺序</text>
+  <text x="540" y="1426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// x.js</text>
+  <text x="540" y="1449" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log("X1");</text>
+  <text x="540" y="1472" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">await new Promise(r =&gt; setTimeout(r, 1000));</text>
+  <text x="540" y="1495" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log("X2");</text>
+  <text x="540" y="1518" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1541" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// y.js</text>
+  <text x="540" y="1564" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log("Y");</text>
+  <text x="540" y="1587" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1610" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// z.js</text>
+  <text x="540" y="1633" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import "./x.js";</text>
+  <text x="540" y="1656" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import "./y.js";</text>
+  <text x="540" y="1679" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log("Z");</text>
+  <text x="540" y="1702" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1725" font-size="16" font-weight="400" fill="#C2410C" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 输出：X1、Y、X2、Z</text>
+  <text x="540" y="1762" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">加载命令是同步执行的：z.js 并没有等待</text>
+  <text x="540" y="1790" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">x.js 加载完成，再去加载 y.js。</text>
+  <text x="540" y="1826" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">顶层 await 交出代码的执行权给其他模块加载，</text>
+  <text x="540" y="1854" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">等异步操作完成后，再拿回执行权，继续向下。</text>
+</svg>
