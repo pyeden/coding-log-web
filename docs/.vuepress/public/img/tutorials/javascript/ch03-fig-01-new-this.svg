@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1540" width="1120" height="1540" role="img" aria-label="图 1 实例对象、new 命令与 this 关键字：对象是什么、构造函数、new 命令与原理、new.target、Object.create()，以及 this 的涵义、实质、使用场合、注意点和 call/apply/bind 绑定方法">
+  <title>图 1 实例对象、new 命令与 this 关键字</title>
+  <desc>上半部讲对象是什么与构造函数，以及 new 命令的用法、五步原理、new.target 和 Object.create()；下半部讲 this 的涵义与实质、使用场合、注意点，以及 call、apply、bind 三个绑定 this 的方法。</desc>
+  <rect x="0" y="0" width="1120" height="1540" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　实例对象、new 命令与 this 关键字</text>
+  <text x="40" y="86" font-size="17">对象是什么 · 构造函数 · new 命令 · Object.create() · this 的涵义、实质、场合、注意点与绑定</text>
+
+  <rect x="40" y="110" width="510" height="230" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="230" rx="4" fill="#2563EB"/>
+  <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">对象是什么（OOP）</text>
+  <text x="62" y="178" font-size="16">对象是单个实物的抽象，也是封装属性与方法的容器</text>
+  <text x="62" y="203" font-size="16">属性是对象的状态；方法是对象的行为（完成某种任务）</text>
+  <text x="62" y="228" font-size="16">OOP 把复杂关系抽象为对象，靠分工与合作模拟现实</text>
+  <text x="62" y="253" font-size="16">对象可复用、可定制：灵活、代码可复用、高度模块化</text>
+  <text x="62" y="278" font-size="16">var person = { name: '张三', ... }</text>
+  <text x="62" y="303" font-size="16">person.interest() // 张三正在喝酒</text>
+
+  <rect x="570" y="110" width="510" height="230" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="110" width="8" height="230" rx="4" fill="#059669"/>
+  <text x="592" y="146" font-size="22" font-weight="700" fill="#059669">构造函数（constructor）</text>
+  <text x="592" y="178" font-size="16">专门用来生成实例对象的函数，是对象的模板</text>
+  <text x="592" y="203" font-size="16">JavaScript 对象体系基于构造函数和原型链</text>
+  <text x="592" y="228" font-size="16">构造函数就是一个普通函数，名字首字母通常大写</text>
+  <text x="592" y="253" font-size="16">特点一：函数体内部使用 this，代表要生成的对象实例</text>
+  <text x="592" y="278" font-size="16">特点二：生成对象的时候，必须使用 new 命令</text>
+  <text x="592" y="303" font-size="16">var Vehicle = function () { this.price = 1000; };</text>
+
+  <rect x="40" y="365" width="510" height="330" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="365" width="8" height="330" rx="4" fill="#059669"/>
+  <text x="62" y="401" font-size="22" font-weight="700" fill="#059669">new 命令的基本用法</text>
+  <text x="62" y="428" font-size="16">作用：执行构造函数，返回一个实例对象</text>
+  <text x="62" y="452" font-size="16">var v = new Vehicle(); v.price // 1000</text>
+  <text x="62" y="476" font-size="16">构造函数也可以接受参数：new Vehicle(500)</text>
+  <text x="62" y="500" font-size="16">可省略括号，但推荐写成 new Vehicle()</text>
+  <text x="62" y="524" font-size="16">忘了 new：构造函数变成普通函数，v 为 undefined</text>
+  <text x="62" y="548" font-size="16">this 指向全局对象，price 变成全局属性 1000</text>
+  <text x="62" y="572" font-size="16">办法一：构造函数第一行加 'use strict'，直接调用报错</text>
+  <text x="62" y="596" font-size="16">办法二：if (!(this instanceof Fubar)) 时</text>
+  <text x="62" y="620" font-size="16">return new Fubar(foo, bar)</text>
+  <text x="62" y="644" font-size="16">也可用 if (!new.target) 判断（new.target 见下方）</text>
+
+  <rect x="570" y="365" width="510" height="330" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="570" y="365" width="8" height="330" rx="4" fill="#2563EB"/>
+  <text x="592" y="401" font-size="22" font-weight="700" fill="#2563EB">new 命令的原理（五步）</text>
+  <text x="592" y="428" font-size="16">① 创建一个空对象，作为将要返回的实例对象</text>
+  <text x="592" y="452" font-size="16">② 将这个空对象的原型指向构造函数的 prototype</text>
+  <text x="592" y="476" font-size="16">③ 将这个空对象赋值给函数内部的 this</text>
+  <text x="592" y="500" font-size="16">④ 执行构造函数内部的代码（this 指向空对象）</text>
+  <text x="592" y="524" font-size="16">⑤ 返回实例对象（或自定义对象）</text>
+  <text x="592" y="548" font-size="16">return 跟对象 → 返回该对象；否则返回 this 对象</text>
+  <text x="592" y="572" font-size="16">return 1000 被忽略，仍返回 this 对象</text>
+  <text x="592" y="596" font-size="16">return { price: 2000 } 时返回新对象</text>
+  <text x="592" y="620" font-size="16">对普通函数用 new，返回空对象：msg // {}</text>
+
+  <rect x="40" y="710" width="510" height="200" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="710" width="8" height="200" rx="4" fill="#2563EB"/>
+  <text x="62" y="746" font-size="22" font-weight="700" fill="#2563EB">new.target 属性</text>
+  <text x="62" y="778" font-size="16">new.target 在 new 调用时指向当前函数</text>
+  <text x="62" y="802" font-size="16">否则为 undefined：f() // false；new f() // true</text>
+  <text x="62" y="826" font-size="16">可判断函数调用时是否使用 new 命令</text>
+  <text x="62" y="850" font-size="16">f() 报错：Uncaught Error: 请使用 new 命令调用！</text>
+
+  <rect x="570" y="710" width="510" height="200" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="710" width="8" height="200" rx="4" fill="#059669"/>
+  <text x="592" y="746" font-size="22" font-weight="700" fill="#059669">Object.create() 创建实例对象</text>
+  <text x="592" y="778" font-size="16">拿不到构造函数、只有现有对象时，用它作模板</text>
+  <text x="592" y="802" font-size="16">var person2 = Object.create(person1);</text>
+  <text x="592" y="826" font-size="16">person2.name // 张三</text>
+  <text x="592" y="850" font-size="16">person2.greeting() // Hi! I'm 张三.</text>
+  <text x="592" y="874" font-size="16">以参数对象为原型返回实例，完全继承其属性和方法</text>
+
+  <rect x="40" y="935" width="510" height="355" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="935" width="8" height="355" rx="4" fill="#EA580C"/>
+  <text x="62" y="971" font-size="22" font-weight="700" fill="#EA580C">this 的涵义与实质</text>
+  <text x="62" y="1003" font-size="16">涵义：this 就是属性或方法“当前”所在的对象</text>
+  <text x="62" y="1028" font-size="16">不论什么场合，this 总是返回一个对象</text>
+  <text x="62" y="1053" font-size="16">指向可变：A.describe 赋给 B，this 指向 B</text>
+  <text x="62" y="1078" font-size="16">var name = '李四'; var f = A.describe;</text>
+  <text x="62" y="1103" font-size="16">f() // 姓名：李四</text>
+  <text x="62" y="1128" font-size="16">实质：在函数体内部指代函数当前的运行环境</text>
+  <text x="62" y="1153" font-size="16">函数在内存中单独保存，可在不同环境执行</text>
+  <text x="62" y="1178" font-size="16">var x = 1; f() // 1；obj.f() // 2</text>
+  <text x="62" y="1210" font-size="16" fill="#C2410C">this 的指向是动态的，无法事先确定，最让初学者困惑</text>
+
+  <rect x="570" y="935" width="510" height="355" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="570" y="935" width="8" height="355" rx="4" fill="#EA580C"/>
+  <text x="592" y="971" font-size="22" font-weight="700" fill="#EA580C">this 的使用场合与注意点</text>
+  <text x="592" y="1003" font-size="16">① 全局环境：this === window // true</text>
+  <text x="592" y="1028" font-size="16">② 构造函数：this 指实例对象，this.p = p</text>
+  <text x="592" y="1053" font-size="16">③ 对象的方法：this 指运行时所在的对象</text>
+  <text x="592" y="1078" font-size="16">只指当前一层：a.b.m() 中 this 指向 a.b</text>
+  <text x="592" y="1103" font-size="16">(obj.foo = obj.foo)()、(false || obj.foo)()、</text>
+  <text x="592" y="1128" font-size="16">(1, obj.foo)() 直接取出后调用，this 指向全局</text>
+  <text x="592" y="1153" font-size="16">避免多层：内层 this 指向 window，用 var that = this</text>
+  <text x="592" y="1178" font-size="16">数组回调：用 that、第二个参数 this、箭头函数或 bind</text>
+  <text x="592" y="1203" font-size="16">回调函数中的 this 易变：$('#button').on('click', o.f)</text>
+  <text x="592" y="1228" font-size="16">回调的 this 指向按钮 DOM 对象，输出 false</text>
+
+  <rect x="40" y="1310" width="440" height="210" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="1310" width="8" height="210" rx="4" fill="#059669"/>
+  <text x="62" y="1346" font-size="22" font-weight="700" fill="#059669">注意点</text>
+  <text x="62" y="1378" font-size="16">避免多层 this：内层 f2 的 this 指向 window</text>
+  <text x="62" y="1402" font-size="16">用 var that = this 保存外层 this</text>
+  <text x="62" y="1426" font-size="16">避免数组方法回调：forEach 回调 this 指向 window</text>
+  <text x="62" y="1450" font-size="16">解决：that、forEach 第二个参数 this、箭头函数</text>
+  <text x="62" y="1474" font-size="16">避免回调中的 this：绑定后指向 DOM 对象</text>
+
+  <rect x="500" y="1310" width="580" height="210" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="500" y="1310" width="8" height="210" rx="4" fill="#2563EB"/>
+  <text x="522" y="1346" font-size="22" font-weight="700" fill="#2563EB">绑定 this 的方法（call / apply / bind）</text>
+  <text x="522" y="1378" font-size="16">call(thisValue, arg1, ...)：指定 this 后调用</text>
+  <text x="522" y="1402" font-size="16">apply(thisValue, [arg1, arg2, ...])：参数用数组</text>
+  <text x="522" y="1426" font-size="16">例：Math.max.apply(null, a) // 15</text>
+  <text x="522" y="1450" font-size="16">bind(thisValue, arg1, ...)：返回新函数，不立即执行</text>
+  <text x="522" y="1474" font-size="16">例：var func = counter.inc.bind(counter); func()</text>
+  <text x="522" y="1498" font-size="16">call / apply 立即执行；bind 每次返回一个新函数</text>
+  </g>
+</svg>

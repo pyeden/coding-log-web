@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1470" width="1120" height="1470" role="img" aria-label="图 2 对象的继承：原型对象概述、prototype 属性、原型链、constructor 属性、instanceof 运算符、构造函数的继承、多重继承 Mixin 与模块">
+  <title>图 2 对象的继承</title>
+  <desc>覆盖原型对象概述、prototype 属性与原型链、constructor 属性、instanceof 运算符、构造函数的继承两步、多重继承 Mixin，以及模块的对象写法、私有变量、放大模式和输入全局变量。</desc>
+  <rect x="0" y="0" width="1120" height="1470" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　对象的继承</text>
+  <text x="40" y="86" font-size="17">原型对象 · prototype · 原型链 · constructor · instanceof · 构造函数的继承 · 多重继承 · 模块</text>
+
+  <rect x="40" y="110" width="510" height="300" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="300" rx="4" fill="#2563EB"/>
+  <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">构造函数的缺点与 prototype 属性</text>
+  <text x="62" y="178" font-size="16">构造函数可以视为对象的模板</text>
+  <text x="62" y="203" font-size="16">缺点：同一构造函数的多个实例无法共享属性</text>
+  <text x="62" y="228" font-size="16">cat1.meow === cat2.meow // false</text>
+  <text x="62" y="253" font-size="16">每个函数都有 prototype 属性，指向一个对象</text>
+  <text x="62" y="278" font-size="16">构造函数的 prototype 会成为实例对象的原型</text>
+  <text x="62" y="303" font-size="16">Animal.prototype.color = 'white' 后实例共享该属性</text>
+  <text x="62" y="328" font-size="16">实例自身有同名属性时，不再去原型寻找（覆盖）</text>
+  <text x="62" y="353" font-size="16">原型对象的作用：定义所有实例共享的属性和方法</text>
+
+  <rect x="570" y="110" width="510" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="110" width="8" height="300" rx="4" fill="#059669"/>
+  <text x="592" y="146" font-size="22" font-weight="700" fill="#059669">原型链（prototype chain）</text>
+  <text x="592" y="178" font-size="16">对象到原型、再到原型的原型……形成原型链</text>
+  <text x="592" y="203" font-size="16">所有对象的原型最终可上溯到 Object.prototype</text>
+  <text x="592" y="228" font-size="16">Object.getPrototypeOf(Object.prototype) // null</text>
+  <text x="592" y="253" font-size="16">原型链的尽头是 null；null 没有属性和方法</text>
+  <text x="592" y="278" font-size="16">读取属性：先找对象本身，再沿原型链向上找</text>
+  <text x="592" y="303" font-size="16">直到 Object.prototype 仍找不到，返回 undefined</text>
+  <text x="592" y="328" font-size="16">原型指向数组时：mine instanceof Array // true</text>
+  <text x="592" y="353" font-size="16">对象自身与原型同名时优先自身，称为覆盖</text>
+
+  <rect x="40" y="435" width="510" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="435" width="8" height="300" rx="4" fill="#059669"/>
+  <text x="62" y="471" font-size="22" font-weight="700" fill="#059669">constructor 属性</text>
+  <text x="62" y="503" font-size="16">prototype 对象的 constructor 默认指向其构造函数</text>
+  <text x="62" y="528" font-size="16">P.prototype.constructor === P // true</text>
+  <text x="62" y="553" font-size="16">p.constructor === P // true</text>
+  <text x="62" y="578" font-size="16">作用：得知实例对象是哪一个构造函数产生的</text>
+  <text x="62" y="603" font-size="16">可从实例新建实例：var y = new x.constructor()</text>
+  <text x="62" y="628" font-size="16">修改原型对象时要同时修改 constructor 指向</text>
+  <text x="62" y="653" font-size="16">f.constructor.name // "Foo"</text>
+
+  <rect x="570" y="435" width="510" height="300" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="570" y="435" width="8" height="300" rx="4" fill="#EA580C"/>
+  <text x="592" y="471" font-size="22" font-weight="700" fill="#EA580C">instanceof 运算符</text>
+  <text x="592" y="503" font-size="16">判断对象是否为某个构造函数的实例，返回布尔值</text>
+  <text x="592" y="528" font-size="16">语法：实例对象 instanceof 构造函数</text>
+  <text x="592" y="553" font-size="16">检查构造函数的 prototype 是否在对象原型链上</text>
+  <text x="592" y="578" font-size="16">d instanceof Date // true；d instanceof Object // true</text>
+  <text x="592" y="603" font-size="16">原始类型的值不适用，undefined 和 null 返回 false</text>
+  <text x="592" y="628" font-size="16">Object.create(null) instanceof Object // false</text>
+  <text x="592" y="653" font-size="16">用于解决忘加 new：this instanceof Fubar</text>
+
+  <rect x="40" y="760" width="1040" height="330" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="760" width="8" height="330" rx="4" fill="#2563EB"/>
+  <text x="62" y="796" font-size="22" font-weight="700" fill="#2563EB">构造函数的继承（两步）</text>
+  <text x="62" y="828" font-size="16">第一步：在子类构造函数中调用父类构造函数</text>
+  <text x="62" y="852" font-size="16">function Sub(value) {</text>
+  <text x="62" y="876" font-size="16">  Super.call(this); this.prop = value;</text>
+  <text x="62" y="900" font-size="16">}</text>
+  <text x="62" y="924" font-size="16">第二步：让子类原型指向父类原型</text>
+  <text x="62" y="948" font-size="16">Sub.prototype = Object.create(Super.prototype);</text>
+  <text x="62" y="972" font-size="16">Sub.prototype.constructor = Sub;</text>
+  <text x="580" y="828" font-size="16">不要直接写 Sub.prototype = Super.prototype</text>
+  <text x="580" y="852" font-size="16">（否则会连父类原型一起修改）</text>
+  <text x="580" y="876" font-size="16">不推荐 Sub.prototype = new Super()</text>
+  <text x="580" y="900" font-size="16">var rect = new Rectangle();</text>
+  <text x="580" y="924" font-size="16">rect instanceof Rectangle // true</text>
+  <text x="580" y="948" font-size="16">rect instanceof Shape // true</text>
+  <text x="580" y="972" font-size="16">单个方法继承：ClassA.prototype.print.call(this)</text>
+
+  <rect x="40" y="1115" width="1040" height="330" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="1115" width="8" height="330" rx="4" fill="#059669"/>
+  <text x="62" y="1151" font-size="22" font-weight="700" fill="#059669">多重继承（Mixin）与模块</text>
+  <text x="62" y="1183" font-size="16">JavaScript 不提供多重继承功能</text>
+  <text x="62" y="1207" font-size="16">function S() { M1.call(this); M2.call(this); }</text>
+  <text x="62" y="1231" font-size="16">S.prototype = Object.create(M1.prototype);</text>
+  <text x="62" y="1255" font-size="16">Object.assign(S.prototype, M2.prototype);</text>
+  <text x="62" y="1279" font-size="16">S.prototype.constructor = S;</text>
+  <text x="62" y="1303" font-size="16">var s = new S(); s.hello // 'hello'; s.world // 'world'</text>
+  <text x="62" y="1327" font-size="16">这种模式又称为 Mixin（混入）</text>
+  <text x="580" y="1183" font-size="16">模块是实现特定功能的一组属性和方法的封装</text>
+  <text x="580" y="1207" font-size="16">对象写法会暴露成员：module1._count = 5</text>
+  <text x="580" y="1231" font-size="16">私有变量：构造函数写法 / 立即执行函数（IIFE）</text>
+  <text x="580" y="1255" font-size="16">放大模式：mod.m3 = function () {}; return mod;</text>
+  <text x="580" y="1279" font-size="16">宽放大模式：立即执行函数的参数可以是空对象</text>
+  <text x="580" y="1303" font-size="16">输入全局变量：})(jQuery, YAHOO); 保证独立性</text>
+  <text x="580" y="1327" font-size="16">IIFE 还可起命名空间作用，只暴露 init 与 destroy</text>
+  </g>
+</svg>

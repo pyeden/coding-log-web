@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1575" width="1120" height="1575" role="img" aria-label="图 3 Object 对象的相关方法与严格模式：getPrototypeOf、setPrototypeOf、create、isPrototypeOf、__proto__、getOwnPropertyNames、hasOwnProperty、in 与 for...in、对象的拷贝，以及严格模式的设计目的和启用方法">
+  <title>图 3 Object 对象的相关方法与严格模式</title>
+  <desc>覆盖 Object.getPrototypeOf、Object.setPrototypeOf、Object.create、isPrototypeOf、__proto__ 与三种获取原型方法比较，属性遍历与判断与对象拷贝，以及严格模式的设计目的和 'use strict' 启用方法。</desc>
+  <rect x="0" y="0" width="1120" height="1575" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+  <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　Object 对象的相关方法与严格模式</text>
+  <text x="40" y="86" font-size="17">getPrototypeOf / setPrototypeOf / create / isPrototypeOf / __proto__ / 属性遍历与判断 / 对象拷贝 / 严格模式</text>
+
+  <rect x="40" y="110" width="510" height="280" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="280" rx="4" fill="#2563EB"/>
+  <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">获取与设置原型</text>
+  <text x="62" y="178" font-size="16">Object.getPrototypeOf(obj)：返回参数对象的原型</text>
+  <text x="62" y="203" font-size="16">Object.getPrototypeOf(f) === F.prototype // true</text>
+  <text x="62" y="228" font-size="16">空对象的原型是 Object.prototype；其原型是 null</text>
+  <text x="62" y="253" font-size="16">函数的原型是 Function.prototype</text>
+  <text x="62" y="278" font-size="16">Object.setPrototypeOf(a, b)：设置原型并返回 a</text>
+  <text x="62" y="303" font-size="16">a.x // 1；模拟 new：先 setPrototypeOf({}, F.prototype)</text>
+  <text x="62" y="328" font-size="16">再 F.call(f)</text>
+
+  <rect x="570" y="110" width="510" height="280" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="110" width="8" height="280" rx="4" fill="#059669"/>
+  <text x="592" y="146" font-size="22" font-weight="700" fill="#059669">Object.create()</text>
+  <text x="592" y="178" font-size="16">以参数对象为原型，返回一个实例对象</text>
+  <text x="592" y="203" font-size="16">B.print === A.print // true；B.print() // hello</text>
+  <text x="592" y="228" font-size="16">等价：Object.create({}) 与 new Object()</text>
+  <text x="592" y="253" font-size="16">Object.create(null)：原型为 null，没有 valueOf</text>
+  <text x="592" y="278" font-size="16">参数不能为空或非对象，否则 TypeError</text>
+  <text x="592" y="303" font-size="16">可接受第二个参数：属性描述对象，加到实例自身</text>
+  <text x="592" y="328" font-size="16">生成的对象继承了原型对象的构造函数</text>
+
+  <rect x="40" y="410" width="510" height="260" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="40" y="410" width="8" height="260" rx="4" fill="#059669"/>
+  <text x="62" y="446" font-size="22" font-weight="700" fill="#059669">isPrototypeOf()</text>
+  <text x="62" y="478" font-size="16">判断该对象是否为参数对象的原型</text>
+  <text x="62" y="503" font-size="16">o2.isPrototypeOf(o3) // true</text>
+  <text x="62" y="528" font-size="16">只要处在参数对象的原型链上，就返回 true</text>
+  <text x="62" y="553" font-size="16">Object.prototype.isPrototypeOf({}) // true</text>
+  <text x="62" y="578" font-size="16">Object.prototype.isPrototypeOf(Object.create(null)) // false</text>
+
+  <rect x="570" y="410" width="510" height="260" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="570" y="410" width="8" height="260" rx="4" fill="#EA580C"/>
+  <text x="592" y="446" font-size="22" font-weight="700" fill="#EA580C">__proto__ 属性与三种获取方法</text>
+  <text x="592" y="478" font-size="16">实例对象的 __proto__ 返回该对象的原型，可读写</text>
+  <text x="592" y="503" font-size="16">obj.__proto__ = p 后 Object.getPrototypeOf(obj) === p</text>
+  <text x="592" y="528" font-size="16">获取原型三种方法：obj.__proto__、</text>
+  <text x="592" y="553" font-size="16">obj.constructor.prototype、Object.getPrototypeOf(obj)</text>
+  <text x="592" y="578" font-size="16">推荐第三种：__proto__ 只有浏览器才需要部署</text>
+  <text x="592" y="603" font-size="16">__proto__ 是内部属性，应尽量少用</text>
+
+  <rect x="40" y="690" width="510" height="340" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="690" width="8" height="340" rx="4" fill="#2563EB"/>
+  <text x="62" y="726" font-size="22" font-weight="700" fill="#2563EB">属性遍历与判断</text>
+  <text x="62" y="758" font-size="16">Object.getOwnPropertyNames(obj)：返回自身所有属性键名</text>
+  <text x="62" y="782" font-size="16">不包含继承的属性键名，也不管是否可枚举</text>
+  <text x="62" y="806" font-size="16">Object.keys(Date) // [] 只取可遍历属性</text>
+  <text x="62" y="830" font-size="16">Object.getOwnPropertyNames(Date) 返回 8 个自身属性名</text>
+  <text x="62" y="854" font-size="16">hasOwnProperty(name)：判断属性在自身还是原型链上</text>
+  <text x="62" y="878" font-size="16">Date.hasOwnProperty('length') // true</text>
+  <text x="62" y="902" font-size="16">Date.hasOwnProperty('toString') // false</text>
+  <text x="62" y="926" font-size="16">in 运算符：不区分自身属性与继承属性</text>
+  <text x="62" y="950" font-size="16">'length' in Date // true；'toString' in Date // true</text>
+
+  <rect x="570" y="690" width="510" height="340" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <rect x="570" y="690" width="8" height="340" rx="4" fill="#059669"/>
+  <text x="592" y="726" font-size="22" font-weight="700" fill="#059669">for...in 与获取全部属性</text>
+  <text x="592" y="758" font-size="16">for...in 遍历所有可遍历属性（含继承属性）</text>
+  <text x="592" y="782" font-size="16">for (p in o2) 输出 p2、p1（p1 为继承）</text>
+  <text x="592" y="806" font-size="16">过滤自身属性：if (object.hasOwnProperty(name))</text>
+  <text x="592" y="830" font-size="16">inheritedPropertyNames(obj) 沿原型链收集所有属性</text>
+  <text x="592" y="854" font-size="16">包括不可枚举的；用 while(obj) 逐级 getPrototypeOf</text>
+  <text x="592" y="878" font-size="16">hasOwnProperty 是唯一不遍历原型链的属性处理方法</text>
+
+  <rect x="40" y="1055" width="1040" height="230" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="40" y="1055" width="8" height="230" rx="4" fill="#2563EB"/>
+  <text x="62" y="1091" font-size="22" font-weight="700" fill="#2563EB">对象的拷贝</text>
+  <text x="62" y="1123" font-size="16">目标：拷贝后的对象与原对象具有同样的原型和同样的实例属性</text>
+  <text x="62" y="1147" font-size="16">var copy = Object.create(Object.getPrototypeOf(orig));</text>
+  <text x="62" y="1171" font-size="16">copyOwnPropertiesFrom 遍历 Object.getOwnPropertyNames(source)</text>
+  <text x="62" y="1195" font-size="16">用 Object.getOwnPropertyDescriptor 取描述对象，再 defineProperty</text>
+  <text x="62" y="1219" font-size="16">ES2017：Object.create(Object.getPrototypeOf(orig),</text>
+  <text x="62" y="1243" font-size="16">Object.getOwnPropertyDescriptors(orig))</text>
+
+  <rect x="40" y="1310" width="1040" height="240" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="1310" width="8" height="240" rx="4" fill="#EA580C"/>
+  <text x="62" y="1346" font-size="22" font-weight="700" fill="#EA580C">严格模式（strict mode）</text>
+  <text x="62" y="1378" font-size="16">从 ES5 进入标准；同样的代码可能有不一样的运行结果</text>
+  <text x="62" y="1402" font-size="16">设计目的：明确禁止不合理、不严谨的语法，减少怪异行为</text>
+  <text x="62" y="1426" font-size="16">增加更多报错场合，消除不安全之处；提高编译器效率</text>
+  <text x="62" y="1450" font-size="16">为未来新版本的 JavaScript 语法做好铺垫</text>
+  <text x="62" y="1474" font-size="16">启用方法：'use strict';（脚本或函数的第一行）</text>
+  </g>
+</svg>
