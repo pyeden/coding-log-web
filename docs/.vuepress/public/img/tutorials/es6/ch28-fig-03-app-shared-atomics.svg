@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1560" width="1120" height="1560" role="img" aria-label="图 3：二进制数组的应用、SharedArrayBuffer 与 Atomics 对象。原文列出的应用：AJAX 的 responseType 设为 arraybuffer 或 blob；Canvas 的 imageData.data 是 Uint8ClampedArray，取值 0 到 255；WebSocket 的 binaryType 设为 arraybuffer；Fetch API 的 response.arrayBuffer()；File API 的 reader.readAsArrayBuffer(file)。SharedArrayBuffer 在 ES2017 引入，API 与 ArrayBuffer 一模一样，唯一区别是后者无法共享数据；postMessage 的参数是 SharedArrayBuffer 对象，Worker 从事件的 data 属性取到数据；本身无法读写，必须建立视图。Atomics 保证共享内存操作是原子性的：ia[112]++ 错误，Atomics.add(ia, 112, 1) 正确；store 与 load 保证读写原子性，exchange 返回被替换的值，wait 与 wake 用于等待通知，add、sub、and、or、xor 返回旧值，还有 compareExchange 与 isLockFree。">
+  <title>图 3 二进制数组的应用、SharedArrayBuffer 与 Atomics 对象</title>
+  <desc>二进制数组的应用：AJAX、Canvas、WebSocket、Fetch API、File API。AJAX 把 xhr.responseType 设为 arraybuffer，不知道类型设为 blob；Canvas 的 ctx.getImageData() 返回的 imageData.data 是 Uint8ClampedArray，只能取值 0 到 255，运算时自动过滤高位溢出；WebSocket 设 socket.binaryType = arraybuffer；Fetch API 用 response.arrayBuffer()；File API 用 reader.readAsArrayBuffer(file)。SharedArrayBuffer：const sharedBuffer = new SharedArrayBuffer(1024); w.postMessage(sharedBuffer); const sharedArray = new Int32Array(sharedBuffer); Worker 线程通过 ev.data 取到共享内存。Atomics：ia[112]++ 错误，Atomics.add(ia, 112, 1) 正确；Atomics.store 与 Atomics.load 保证读写原子性；Atomics.exchange 返回被替换的值；Atomics.wait 与 Atomics.wake 用于等待通知；Atomics.add、Atomics.sub、Atomics.and、Atomics.or、Atomics.xor 返回旧值；Atomics.compareExchange 与 Atomics.isLockFree。示例取自原文。</desc>
+  <rect width="1120" height="1560" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 二进制数组的应用、SharedArrayBuffer 与 Atomics 对象</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">AJAX / Canvas / WebSocket / Fetch API / File API → SharedArrayBuffer 共享内存 → Atomics 原子操作</text>
+  <rect x="40" y="132" width="1040" height="386" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="132" width="8" height="386" rx="4" fill="#2563EB"/>
+  <text x="64" y="176" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 二进制数组的应用：原文列出的 5 个</text>
+  <text x="64" y="210" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• AJAX：如果明确知道返回的二进制数据类型，把 responseType 设为 arraybuffer；如果不知道，就设为 blob</text>
+  <text x="64" y="240" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Canvas：ctx.getImageData() 返回的 imageData.data 是 Uint8ClampedArray，专门针对颜色，只能取值 0 ～ 255，运算时</text>
+  <text x="82" y="266" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">自动过滤高位溢出</text>
+  <text x="64" y="296" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• WebSocket：socket.binaryType = &#x27;arraybuffer&#x27;，可以通过 ArrayBuffer 发送或接收二进制数据</text>
+  <text x="64" y="326" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Fetch API：response.arrayBuffer()，取回的数据就是 ArrayBuffer 对象</text>
+  <text x="64" y="356" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• File API：reader.readAsArrayBuffer(file)，bmp 文件头与图像元信息用 DataView 读取</text>
+  <rect x="64" y="376" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="402" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">xhr.responseType = &#x27;arraybuffer&#x27;;</text>
+  <text x="80" y="426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">socket.binaryType = &#x27;arraybuffer&#x27;;</text>
+  <text x="80" y="450" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">fetch(url).then(response =&gt; response.arrayBuffer());</text>
+  <text x="80" y="474" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">reader.readAsArrayBuffer(file);</text>
+  <rect x="40" y="542" width="1040" height="466" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="542" width="8" height="466" rx="4" fill="#059669"/>
+  <text x="64" y="586" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. SharedArrayBuffer：主线程与 Worker 线程共享同一块内存</text>
+  <text x="64" y="620" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ES2017 引入；API 与 ArrayBuffer 一模一样，唯一的区别是后者无法共享数据；本身无法读写，必须在上面建立视图，然后通过视</text>
+  <text x="82" y="646" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图读写</text>
+  <text x="64" y="676" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Worker 线程与主线程通过 postMessage() 通信；postMessage 的参数是 SharedArrayBuffer 对象，Worker 线程从事件的 da</text>
+  <text x="82" y="702" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ta 属性取到数据</text>
+  <rect x="64" y="722" width="960" height="266" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="748" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 主线程</text>
+  <text x="80" y="772" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const sharedBuffer = new SharedArrayBuffer(1024);</text>
+  <text x="80" y="796" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">w.postMessage(sharedBuffer);</text>
+  <text x="80" y="820" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const sharedArray = new Int32Array(sharedBuffer);</text>
+  <text x="80" y="844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"></text>
+  <text x="80" y="868" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// Worker 线程</text>
+  <text x="80" y="892" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">onmessage = function (ev) {</text>
+  <text x="80" y="916" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  const sharedBuffer = ev.data;</text>
+  <text x="80" y="940" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  const sharedArray = new Int32Array(sharedBuffer);</text>
+  <text x="80" y="964" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <rect x="40" y="1032" width="1040" height="504" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1032" width="8" height="504" rx="4" fill="#C2410C"/>
+  <text x="64" y="1076" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Atomics 对象：保证共享内存的操作都是“原子性”的</text>
+  <text x="64" y="1110" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ia[112]++ 是不正确的：这行语句会被编译成多条机器指令，无法保证不会插入其他线程的指令；要改写成 Atomics.add(ia, 112, </text>
+  <text x="82" y="1136" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1)</text>
+  <rect x="64" y="1156" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">ia[112]++;               // 错误</text>
+  <text x="80" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Atomics.add(ia, 112, 1); // 正确</text>
+  <text x="64" y="1258" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Atomics.store() 向共享内存写入数据，Atomics.load() 从共享内存读出数据，保证读写操作的原子性；Atomics.exchange() </text>
+  <text x="82" y="1284" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回被替换的值</text>
+  <text x="64" y="1314" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Atomics.wait(sharedArray, index, value, timeout) 与 Atomics.wake(sharedArray, index, count) 用于等待通知</text>
+  <text x="64" y="1344" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 运算方法：Atomics.add、Atomics.sub、Atomics.and、Atomics.or、Atomics.xor，都返回旧的值</text>
+  <text x="64" y="1374" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 其他方法：Atomics.compareExchange(sharedArray, index, oldval, newval)、Atomics.isLockFree(size)</text>
+  <rect x="64" y="1394" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1420" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Atomics.store(ia, 37, 123456);</text>
+  <text x="80" y="1444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">while (Atomics.load(ia, 37) == 163);</text>
+  <text x="80" y="1468" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Atomics.wait(ia, 37, 163); // 返回 not-equal、ok 或 timed-out</text>
+  <text x="80" y="1492" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Atomics.wake(ia, 37, 1);</text>
+</svg>

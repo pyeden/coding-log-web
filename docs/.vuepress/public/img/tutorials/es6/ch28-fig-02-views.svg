@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1762" width="1120" height="1762" role="img" aria-label="图 2：复合视图与 DataView 视图。复合视图把 24 字节的 ArrayBuffer 分成三段：字节 0 到 3 是 Uint32Array(buffer, 0, 1) 的 1 个 32 位无符号整数，字节 4 到 19 是 Uint8Array(buffer, 4, 16) 的 16 个 8 位整数，字节 20 到 23 是 Float32Array(buffer, 20, 1) 的 1 个 32 位浮点数，对应 C 语言的 struct someStruct。DataView 是构造函数，接受 ArrayBuffer 对象作为参数，有 buffer、byteLength、byteOffset 三个属性，8 个 get 方法与 8 个 set 方法；get 的参数是字节序号，不能是负数。字节序规则：get 默认大端字节序，第二个参数为 true 才是小端；set 的第三个参数 false 或 undefined 表示大端，true 表示小端；判断字节序的自执行函数返回 true 为小端。">
+  <title>图 2 复合视图与 DataView 视图</title>
+  <desc>复合视图示例：const buffer = new ArrayBuffer(24); const idView = new Uint32Array(buffer, 0, 1); const usernameView = new Uint8Array(buffer, 4, 16); const amountDueView = new Float32Array(buffer, 20, 1); 字节 0 到字节 3 是 1 个 32 位无符号整数，字节 4 到字节 19 是 16 个 8 位整数，字节 20 到字节 23 是 1 个 32 位浮点数；C 语言结构体 struct someStruct { unsigned long id; char username[16]; float amountDue; }。DataView(ArrayBuffer buffer [, 字节起始位置 [, 长度]]); const dv = new DataView(buffer); 3 个属性 buffer、byteLength、byteOffset；8 个 get 方法与 8 个 set 方法。dv.getUint16(1, true) 小端，dv.getUint16(3, false) 与 dv.getUint16(3) 大端；dv.setInt32(0, 25, false) 大端，dv.setFloat32(8, 2.5, true) 小端；判断字节序的自执行函数返回 true 为小端。示例取自原文。</desc>
+  <rect width="1120" height="1762" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 复合视图与 DataView 视图</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">同一段内存依次存放不同类型的数据 → 复合视图；需要自定义字节序时用 DataView 视图</text>
+  <rect x="40" y="132" width="1040" height="530" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="132" width="8" height="530" rx="4" fill="#2563EB"/>
+  <text x="64" y="176" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 复合视图：24 字节内存的三段</text>
+  <rect x="64" y="200" width="160" height="48" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="110" y="230" font-size="16" font-weight="600" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">字节 0–3</text>
+  <rect x="224" y="200" width="640" height="48" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="505" y="230" font-size="16" font-weight="600" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">字节 4–19</text>
+  <rect x="864" y="200" width="160" height="48" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="901" y="230" font-size="16" font-weight="600" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">字节 20–23</text>
+  <rect x="64" y="272" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const buffer = new ArrayBuffer(24);</text>
+  <text x="80" y="322" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"></text>
+  <text x="80" y="346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const idView = new Uint32Array(buffer, 0, 1);</text>
+  <text x="80" y="370" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const usernameView = new Uint8Array(buffer, 4, 16);</text>
+  <text x="80" y="394" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const amountDueView = new Float32Array(buffer, 20, 1);</text>
+  <text x="64" y="446" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 字节 0 到字节 3：1 个 32 位无符号整数；字节 4 到字节 19：16 个 8 位整数；字节 20 到字节 23：1 个 32 位浮点数</text>
+  <text x="64" y="476" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这种数据结构可以用如下的 C 语言描述：</text>
+  <rect x="64" y="496" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="522" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">struct someStruct {</text>
+  <text x="80" y="546" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  unsigned long id;</text>
+  <text x="80" y="570" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  char username[16];</text>
+  <text x="80" y="594" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  float amountDue;</text>
+  <text x="80" y="618" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <rect x="40" y="686" width="1040" height="472" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="686" width="8" height="472" rx="4" fill="#059669"/>
+  <text x="64" y="730" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. DataView 视图：构造、属性与 8 个 get / 8 个 set 方法</text>
+  <rect x="64" y="754" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="780" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">DataView(ArrayBuffer buffer [, 字节起始位置 [, 长度]]);</text>
+  <text x="80" y="804" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"></text>
+  <text x="80" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const buffer = new ArrayBuffer(24);</text>
+  <text x="80" y="852" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const dv = new DataView(buffer);</text>
+  <text x="64" y="904" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 3 个属性：buffer（返回对应的 ArrayBuffer 对象）、byteLength（返回占据的内存字节长度）、byteOffset（返回当前视图从对</text>
+  <text x="82" y="930" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">应的 ArrayBuffer 对象的哪个字节开始）</text>
+  <text x="64" y="960" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 8 个 get：getInt8、getUint8、getInt16、getUint16、getInt32、getUint32、getFloat32、getFloat64</text>
+  <text x="64" y="990" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 8 个 set：setInt8、setUint8、setInt16、setUint16、setInt32、setUint32、setFloat32、setFloat64</text>
+  <text x="64" y="1020" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• get 的参数都是一个字节序号（不能是负数，否则会报错）；set 的第一个参数是字节序号，第二个参数为写入的数据</text>
+  <rect x="64" y="1040" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1066" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v1 = dv.getUint8(0);   // 从第1个字节读取一个8位无符号整数</text>
+  <text x="80" y="1090" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v2 = dv.getUint16(1);  // 从第2个字节读取一个16位无符号整数</text>
+  <text x="80" y="1114" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v3 = dv.getUint16(3);  // 从第4个字节读取一个16位无符号整数</text>
+  <rect x="40" y="1182" width="1040" height="556" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1182" width="8" height="556" rx="4" fill="#C2410C"/>
+  <text x="64" y="1226" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 字节序：默认大端字节序，可指定小端字节序</text>
+  <text x="64" y="1260" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 一次读取两个或两个以上字节，必须明确数据的存储方式；默认情况下，DataView 的 get 方法使用大端字节序解读数据</text>
+  <rect x="64" y="1280" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1306" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v1 = dv.getUint16(1, true);   // 小端字节序</text>
+  <text x="80" y="1330" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v2 = dv.getUint16(3, false);  // 大端字节序</text>
+  <text x="80" y="1354" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v3 = dv.getUint16(3);         // 大端字节序</text>
+  <text x="64" y="1406" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• set 的第三个参数：false 或者 undefined 表示使用大端字节序写入，true 表示使用小端字节序写入</text>
+  <rect x="64" y="1426" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">dv.setInt32(0, 25, false);   // 在第1个字节，以大端字节序写入值为25的32位整数</text>
+  <text x="80" y="1476" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">dv.setInt32(4, 25);          // 在第5个字节，以大端字节序写入值为25的32位整数</text>
+  <text x="80" y="1500" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">dv.setFloat32(8, 2.5, true); // 在第9个字节，以小端字节序写入值为2.5的32位浮点数</text>
+  <text x="64" y="1552" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 判断当前计算机的字节序：返回 true 就是小端字节序，返回 false 就是大端字节序</text>
+  <rect x="64" y="1572" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const littleEndian = (function() {</text>
+  <text x="80" y="1622" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  const buffer = new ArrayBuffer(2);</text>
+  <text x="80" y="1646" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  new DataView(buffer).setInt16(0, 256, true);</text>
+  <text x="80" y="1670" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return new Int16Array(buffer)[0] === 256;</text>
+  <text x="80" y="1694" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">})();</text>
+</svg>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1656" width="1120" height="1656" role="img" aria-label="图 1：ArrayBuffer 对象与 TypedArray 视图。ArrayBuffer 对象代表储存二进制数据的一段内存，不能直接读写，只能通过视图读写；new ArrayBuffer(32) 分配 32 字节、每个字节默认都是 0；byteLength 返回字节长度，slice(0, 3) 拷贝生成新的 ArrayBuffer，ArrayBuffer.isView 判断是否为视图。TypedArray 视图有 9 种构造函数，与普通数组的差异是成员同一种类型、连续无空位、默认值为 0、只是一层视图。构造函数可接受 buffer、length、typedArray、arrayLikeObject；同一段 8 字节内存上的三个视图重叠；byteOffset 必须与数据类型一致，否则报 RangeError；实例属性有 buffer、byteLength、byteOffset、length，方法有 set、subarray、slice、of、from。">
+  <title>图 1 ArrayBuffer 对象与 TypedArray 视图</title>
+  <desc>ArrayBuffer 对象代表储存二进制数据的一段内存，只能通过视图读写。new ArrayBuffer(32) 生成 32 字节内存，每个字节默认都是 0。DataView(buf).getUint8(0) 返回 0。同一段 12 字节内存上的 Int32Array 与 Uint8Array 视图，x1[0] = 1、x2[0] = 2 后 x1[0] 为 2。buffer.byteLength 为 32；buffer.slice(0, 3) 拷贝前 3 个字节。ArrayBuffer.isView(buffer) 为 false，ArrayBuffer.isView(v) 为 true。TypedArray 视图的 9 种构造函数与字节长度：Int8Array 1、Uint8Array 1、Uint8ClampedArray 1、Int16Array 2、Uint16Array 2、Int32Array 4、Uint32Array 4、Float32Array 4、Float64Array 8。与普通数组的差异：成员都是同一种类型；成员连续，不会有空位；成员默认值为 0；只是一层视图，数据在底层 ArrayBuffer 中，用 buffer 属性获取。四种构造用法，以及 8 字节 b 上 v1、v2、v3 三个重叠视图；new Int16Array(buffer, 1) 报 Uncaught RangeError: start offset of Int16Array should be a multiple of 2。实例属性与方法：buffer、byteLength、byteOffset、length、set()、subarray()、slice()、of()、from()、BYTES_PER_ELEMENT。示例取自原文。</desc>
+  <rect width="1120" height="1656" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 ArrayBuffer 对象与 TypedArray 视图</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ArrayBuffer 代表一段二进制内存，不能直接读写 → 在它上面建立 TypedArray 视图（9 种构造函数）</text>
+  <rect x="40" y="132" width="1040" height="574" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="132" width="8" height="574" rx="4" fill="#2563EB"/>
+  <text x="64" y="176" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. ArrayBuffer 对象：内存区域与视图</text>
+  <text x="64" y="210" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• new ArrayBuffer(32) 分配 32 字节内存，每个字节的值默认都是 0；DataView 视图的创建需要提供 ArrayBuffer 对象实例作为</text>
+  <text x="82" y="236" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">参数</text>
+  <rect x="64" y="256" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const buf = new ArrayBuffer(32);</text>
+  <text x="80" y="306" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const dataView = new DataView(buf);</text>
+  <text x="80" y="330" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">dataView.getUint8(0) // 0</text>
+  <text x="64" y="382" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 同一段内存可建立多个视图：一个视图修改底层内存，会影响到另一个视图</text>
+  <rect x="64" y="402" width="960" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="428" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const buffer = new ArrayBuffer(12);</text>
+  <text x="80" y="452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const x1 = new Int32Array(buffer);</text>
+  <text x="80" y="476" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">x1[0] = 1;</text>
+  <text x="80" y="500" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const x2 = new Uint8Array(buffer);</text>
+  <text x="80" y="524" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">x2[0]  = 2;</text>
+  <text x="80" y="548" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"></text>
+  <text x="80" y="572" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">x1[0] // 2</text>
+  <text x="64" y="624" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• buffer.byteLength // 32；buffer.slice(0, 3) 拷贝前 3 个字节，生成一个新的 ArrayBuffer 对象</text>
+  <text x="64" y="654" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ArrayBuffer.isView(buffer) // false；ArrayBuffer.isView(v) // true</text>
+  <text x="64" y="684" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">除了 slice 方法，ArrayBuffer 对象不提供任何直接读写内存的方法，只允许在其上方建立视图，然后通过视图读写。</text>
+  <rect x="40" y="730" width="1040" height="322" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="730" width="8" height="322" rx="4" fill="#059669"/>
+  <text x="64" y="774" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. TypedArray 视图：9 种类型，每种类型都是一种构造函数</text>
+  <rect x="64" y="796" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="76" y="819" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Int8Array（1 字节）</text>
+  <rect x="384" y="796" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="396" y="819" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Uint8Array（1 字节）</text>
+  <rect x="704" y="796" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="716" y="819" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Uint8ClampedArray（1 字节）</text>
+  <rect x="64" y="838" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="76" y="861" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Int16Array（2 字节）</text>
+  <rect x="384" y="838" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="396" y="861" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Uint16Array（2 字节）</text>
+  <rect x="704" y="838" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="716" y="861" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Int32Array（4 字节）</text>
+  <rect x="64" y="880" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="76" y="903" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Uint32Array（4 字节）</text>
+  <rect x="384" y="880" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="396" y="903" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Float32Array（4 字节）</text>
+  <rect x="704" y="880" width="304" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="716" y="903" font-size="16" font-weight="400" fill="#065F46" font-family="'SFMono-Regular',Menlo,Consolas,monospace">Float64Array（8 字节）</text>
+  <text x="64" y="944" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 与普通数组的差异：成员都是同一种类型；成员是连续的，不会有空位；成员默认值为 0（new Uint8Array(10) 的 10 个成员都是 0</text>
+  <text x="82" y="970" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">）；只是一层视图，数据在底层 ArrayBuffer 中，用 buffer 属性获取</text>
+  <text x="64" y="1000" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 都像普通数组：有 length 属性，能用方括号运算符（[]）获取单个元素，所有数组的方法在它们上面都能使用</text>
+  <text x="64" y="1030" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Uint8ClampedArray：8 位无符号整数，长度 1 个字节，溢出处理不同</text>
+  <rect x="40" y="1076" width="1040" height="556" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1076" width="8" height="556" rx="4" fill="#EA580C"/>
+  <text x="64" y="1120" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 构造函数、实例方法与越界</text>
+  <text x="64" y="1154" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 四种用法：TypedArray(buffer, byteOffset=0, length?)；TypedArray(length)；TypedArray(typedArray)；TypedArray</text>
+  <text x="82" y="1180" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">(arrayLikeObject)</text>
+  <rect x="64" y="1200" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1226" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const b = new ArrayBuffer(8);</text>
+  <text x="80" y="1250" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v1 = new Int32Array(b);        // 字节 0 ～ 末尾</text>
+  <text x="80" y="1274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v2 = new Uint8Array(b, 2);     // 字节 2 ～ 末尾</text>
+  <text x="80" y="1298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const v3 = new Int16Array(b, 2, 2);  // 字节 2 开始，长度 2</text>
+  <text x="64" y="1350" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• v1[0] 指向字节 0 ～ 字节 3，v2[0] 指向字节 2，v3[0] 指向字节 2 ～ 字节 3；只要任何一个视图对内存有所修改，就会在另外</text>
+  <text x="82" y="1376" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">两个视图上反应出来</text>
+  <text x="64" y="1406" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• byteOffset 必须与所要建立的数据类型一致，否则报错；想从任意字节开始解读 ArrayBuffer，必须使用 DataView 视图</text>
+  <rect x="64" y="1426" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const i16 = new Int16Array(buffer, 1);</text>
+  <text x="80" y="1476" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// Uncaught RangeError: start offset of Int16Array should be a multiple of 2</text>
+  <text x="64" y="1528" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 实例属性与方法：buffer、byteLength、byteOffset、length、set()、subarray()、slice()；静态方法 of()、from()；每种</text>
+  <text x="82" y="1554" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">视图都有 BYTES_PER_ELEMENT</text>
+  <text x="64" y="1584" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• TypedArray 数组没有 concat 方法；部署了 Iterator 接口可被遍历；溢出时抛弃溢出的位，再按视图类型解释（uint8[0] = 25</text>
+  <text x="82" y="1610" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">6 得 0）</text>
+</svg>
