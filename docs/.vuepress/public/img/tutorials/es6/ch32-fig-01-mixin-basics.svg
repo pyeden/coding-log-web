@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1560" width="1120" height="1560" role="img" aria-label="图 1：Mixin 的由来与含义。JavaScript 语言的设计是单一继承，子类只能继承一个父类，继承层次结构是树状的；实际开发中有时子类需要继承多个父类，Java 用 Interface 间接实现多重继承，JavaScript 通过代理 delegation 从其他类引入方法；Mixin 名字来自冰淇淋，允许向类注入代码、把功能混入另一个类，原文示例包括 Enumerable_first.call(list)、Lodash 的 _.mixin、Underscore 的 _.extend 与 extend 实现。">
+  <title>图 1 Mixin 的由来与含义</title>
+  <desc>为什么需要 Mixin：JavaScript 语言的设计是单一继承，即子类只能继承一个父类，不允许继承多个父类；这保证了对象继承的层次结构是树状的，而不是复杂的网状结构；但大大降低了编程的灵活性，实际开发中子类需要继承多个父类，例如猫可以继承哺乳类动物，也可以继承宠物。Java 允许继承多个界面（interface），Interface 只定义接口（method signature）、不定义实现，因此又被称为抽象类；凡是继承于 Interface 的方法必须自己定义实现，否则报错；这避免了多重继承的最大问题：多个父类的同名方法的碰撞（naming collision）。JavaScript 没有采用 Interface 的方案，而是通过代理（delegation）实现了从其他类引入方法：var Enumerable_first = function () { this.first = function () { return this[0]; }; }; var list = ["foo", "bar", "baz"]; Enumerable_first.call(list); // explicit delegation；list.first() // "foo"。list 本身没有 first 方法，通过 call 把 Enumerable_first 里面的方法绑定到 list，list 对象代理了 Enumerable_first 的 first 方法。Mixin 的名字来自于冰淇淋，在基本口味的冰淇淋上面混入其他口味，这就叫做 Mix-in；它允许向一个类里面注入一些代码，使得一个类的功能能够混入另一个类；实质上是多重继承的一种解决方案，避免了多重继承的复杂性，而且有利于代码复用；Mixin 就是一个正常的类，不仅定义了接口，还定义了接口的实现；子类通过在 this 对象上面绑定方法，达到多重继承的目的。Lodash 示例：function vowels(string) { return /[aeiou]/i.test(this.value); } var obj = { value: 'hello' }; _.mixin(obj, {vowels: vowels})；obj.vowels() // true。Underscore 的类似方法是 _.extend：_.extend(Person.prototype, NameMixin); sam.rename('Samwise', 'Gamgee'); sam.fullName() // "Samwise Gamgee"。extend 方法：for (var k in source) { if (source.hasOwnProperty(k)) { destination[k] = source[k]; } } return destination; 将 source 对象的所有方法添加到 destination 对象。</desc>
+  <rect width="1120" height="1560" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 Mixin 的由来与含义：单一继承、代理与混入</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">为什么需要 Mixin、JavaScript 如何用代理引入方法，以及 Mixin 的含义与原文示例</text>
+
+  <rect x="40" y="124" width="1040" height="300" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="300" rx="4" fill="#2563EB"/>
+  <text x="64" y="166" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 为什么需要：单一继承的灵活性限制</text>
+  <text x="64" y="198" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• JavaScript 语言的设计是单一继承，即子类只能继承一个父类，不允许继承多个父类</text>
+  <text x="64" y="224" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这种设计保证了对象继承的层次结构是树状的，而不是复杂的网状结构</text>
+  <text x="64" y="250" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 但实际开发中，有时不可避免，子类需要继承多个父类：例如“猫”可以继承“哺乳类动物”，也可以继承“宠物”</text>
+  <rect x="64" y="266" width="960" height="94" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="292" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Java 方案：允许继承多个界面（interface），间接实现多重继承</text>
+  <text x="80" y="316" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Interface 只定义接口（method signature），不定义实现，因此又被称为“抽象类”</text>
+  <text x="80" y="340" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">凡是继承于 Interface 的方法，都必须自己定义实现，否则就会报错</text>
+  <text x="64" y="388" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这样就避免了多重继承的最大问题：多个父类的同名方法的碰撞（naming collision）</text>
+
+  <rect x="40" y="444" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="444" width="8" height="420" rx="4" fill="#059669"/>
+  <text x="64" y="486" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 代理（delegation）：从其他类引入方法</text>
+  <text x="64" y="518" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• JavaScript 没有采用 Interface 的方案，而是通过代理（delegation）实现了从其他类引入方法</text>
+  <rect x="64" y="534" width="960" height="248" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="560" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var Enumerable_first = function () {</text>
+  <text x="80" y="584" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  this.first = function () {</text>
+  <text x="80" y="608" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    return this[0];</text>
+  <text x="80" y="632" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  };</text>
+  <text x="80" y="656" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <text x="80" y="704" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var list = ["foo", "bar", "baz"];</text>
+  <text x="80" y="728" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Enumerable_first.call(list); // explicit delegation</text>
+  <text x="80" y="752" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">list.first() // "foo"</text>
+  <text x="64" y="812" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• list 是一个数组，本身并没有 first 方法；通过 call 方法，可以把 Enumerable_first 里面的方法绑定到 list</text>
+  <text x="64" y="838" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 从而 list 就具有 first 方法；这就叫做“代理”（delegation），list 对象代理了 Enumerable_first 的 first 方法</text>
+
+  <rect x="40" y="884" width="1040" height="654" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="884" width="8" height="654" rx="4" fill="#C2410C"/>
+  <text x="64" y="926" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Mixin 的含义：名字来自冰淇淋，功能混入另一个类</text>
+  <text x="64" y="958" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin 这个名字来自于冰淇淋：在基本口味的冰淇淋上面混入其他口味，这就叫做 Mix-in</text>
+  <text x="64" y="984" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 允许向一个类里面注入一些代码，使得一个类的功能能够“混入”另一个类</text>
+  <text x="64" y="1010" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 实质上是多重继承的一种解决方案，避免了多重继承的复杂性，而且有利于代码复用</text>
+  <text x="64" y="1036" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin 就是一个正常的类，不仅定义了接口，还定义了接口的实现</text>
+  <text x="64" y="1062" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 子类通过在 this 对象上面绑定方法，达到多重继承的目的</text>
+  <rect x="64" y="1078" width="960" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1104" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">function vowels(string) {</text>
+  <text x="80" y="1128" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return /[aeiou]/i.test(this.value);</text>
+  <text x="80" y="1152" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="1200" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var obj = { value: 'hello' };</text>
+  <text x="80" y="1224" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">_.mixin(obj, {vowels: vowels})</text>
+  <text x="80" y="1248" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">obj.vowels() // true</text>
+  <text x="64" y="1308" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 通过 Lodash 库的 _.mixin 方法，让 obj 对象继承了 vowels 方法</text>
+  <text x="64" y="1334" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Underscore 的类似方法是 _.extend：准确说是在 sam 的原型对象 Person.prototype 上混入 NameMixin 类</text>
+  <rect x="64" y="1350" width="960" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1376" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">_.extend(Person.prototype, NameMixin);</text>
+  <text x="80" y="1400" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">sam.rename('Samwise', 'Gamgee');</text>
+  <text x="80" y="1424" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">sam.fullName() // "Samwise Gamgee"</text>
+  <text x="64" y="1480" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• extend(destination, source)：在 for (var k in source) 中判断 source.hasOwnProperty(k)</text>
+  <text x="64" y="1506" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 成立则 destination[k] = source[k]，最后 return destination；将 source 的所有方法添加到 destination</text>
+</svg>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1240" width="1120" height="1240" role="img" aria-label="图 3：Mixin 与 Trait 对比小结。两者都是多重继承的解决方案，Trait 与 Mixin 很相似；Mixin 是正常的类，不仅定义接口还定义实现，子类通过在 this 对象上绑定方法达到多重继承目的，可以包含状态，同名方法碰撞时包含解决规则；Trait 不包含状态，方法互不相干、可以线性包含，同名方法碰撞时则是报错；原文示例包括 Enumerable_first.call(list)、Lodash 的 _.mixin、Underscore 的 _.extend、extend 实现，以及 Trait1 的 A、B 与继承它并含 C 的 Trait2。">
+  <title>图 3 Mixin 与 Trait 对比小结</title>
+  <desc>共同点与定位：Mixin 允许向一个类里面注入一些代码，使一个类的功能能够混入另一个类；实质上是多重继承的一种解决方案，避免了多重继承的复杂性，有利于代码复用；Trait 是另外一种多重继承的解决方案，与 Mixin 很相似，但是有一些细微的差别；Mixin 是一个正常的类，不仅定义了接口，还定义了接口的实现；子类通过在 this 对象上面绑定方法，达到多重继承的目的。逐项对比：定位上，Mixin 是多重继承的一种解决方案，避免复杂性、有利于代码复用，Trait 是另外一种多重继承的解决方案，与 Mixin 很相似、有细微差别；是否包含状态（state）上，Mixin 可以包含状态，Trait 不包含，方法互不相干、可以线性包含；同名方法的碰撞上，Mixin 包含了解决规则，Trait 则是报错；组合方式上，Mixin 通过子类在 this 对象上面绑定方法达到多重继承目的，Trait 用 Trait1 含 A、B 与 Trait2 继承 Trait1 并含 C 的例子说明等同于直接包含 A、B、C；原文示例上，Mixin 有 Enumerable_first.call(list)、_.mixin(obj, {vowels: vowels})、_.extend(Person.prototype, NameMixin) 与 extend 实现，Trait 有 Trait1 包含 A 和 B、Trait2 继承 Trait1 并包含自己的方法 C 的说明。原文示例速记：Enumerable_first.call(list) // explicit delegation；list.first() // "foo"；_.mixin 后 obj.vowels() // true；_.extend(Person.prototype, NameMixin) 后 sam.fullName() // "Samwise Gamgee"；extend 用 for (var k in source) 与 source.hasOwnProperty(k) 将 source 的所有方法添加到 destination；Trait1 含 A、B，Trait2 继承 Trait1 并含 C，等同于直接包含 A、B、C；同名方法碰撞时 Mixin 包含解决规则、Trait 报错。</desc>
+  <rect width="1120" height="1240" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 Mixin 与 Trait 对比小结</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">按原文提到的差异与示例归纳：两者都是多重继承的解决方案，Trait 与 Mixin 很相似</text>
+
+  <rect x="40" y="124" width="1040" height="190" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="190" rx="4" fill="#2563EB"/>
+  <text x="64" y="166" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 共同点与定位</text>
+  <text x="64" y="198" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin：允许向一个类里面注入一些代码，使一个类的功能能够“混入”另一个类</text>
+  <text x="64" y="224" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin 实质上是多重继承的一种解决方案，避免了多重继承的复杂性，而且有利于代码复用</text>
+  <text x="64" y="250" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Trait：另外一种多重继承的解决方案；与 Mixin 很相似，但是有一些细微的差别</text>
+  <text x="64" y="276" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin 是正常的类，不仅定义接口，还定义了接口的实现；子类在 this 对象上绑定方法</text>
+
+  <rect x="40" y="334" width="1040" height="600" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="334" width="8" height="600" rx="4" fill="#059669"/>
+  <text x="64" y="376" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 逐项对比（只列原文提到的内容）</text>
+
+  <rect x="64" y="396" width="960" height="48" fill="#E0E7FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="426" font-size="17" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">对比项</text>
+  <text x="300" y="426" font-size="17" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Mixin</text>
+  <text x="670" y="426" font-size="17" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Trait</text>
+
+  <rect x="64" y="444" width="960" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="484" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">定位</text>
+  <text x="300" y="472" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">多重继承的一种解决方案；</text>
+  <text x="300" y="496" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">避免复杂性、有利于代码复用</text>
+  <text x="670" y="472" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">另外一种多重继承的解决方案；</text>
+  <text x="670" y="496" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">与 Mixin 很相似，有细微差别</text>
+
+  <rect x="64" y="520" width="960" height="84" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="548" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">是否包含</text>
+  <text x="80" y="572" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">状态（state）</text>
+  <text x="300" y="560" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可以包含状态（state）</text>
+  <text x="670" y="548" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不包含；方法互不相干，</text>
+  <text x="670" y="572" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可以线性包含</text>
+
+  <rect x="64" y="604" width="960" height="72" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="646" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">同名方法的碰撞</text>
+  <text x="300" y="646" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">包含了解决规则</text>
+  <text x="670" y="646" font-size="16" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">则是报错</text>
+
+  <rect x="64" y="676" width="960" height="92" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="716" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">组合方式</text>
+  <text x="300" y="704" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">子类通过在 this 对象上面</text>
+  <text x="300" y="728" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">绑定方法，达到多重继承的目的</text>
+  <text x="670" y="704" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Trait1 含 A、B；Trait2 继承</text>
+  <text x="670" y="728" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Trait1 并含 C，等同于 A、B、C</text>
+
+  <rect x="64" y="768" width="960" height="120" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="804" font-size="16" font-weight="700" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文示例</text>
+  <text x="300" y="796" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Enumerable_first.call(list)</text>
+  <text x="300" y="820" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">_.mixin(obj, {vowels: vowels})</text>
+  <text x="300" y="844" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">_.extend(Person.prototype, NameMixin)</text>
+  <text x="300" y="868" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">extend 方法实现</text>
+  <text x="670" y="796" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Trait1 包含 A 和 B；Trait2 继承</text>
+  <text x="670" y="820" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Trait1 并包含自己的方法 C，</text>
+  <text x="670" y="844" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">等同于直接包含 A、B、C</text>
+
+  <line x1="284" y1="396" x2="284" y2="888" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="654" y1="396" x2="654" y2="888" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="40" y="954" width="1040" height="262" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="954" width="8" height="262" rx="4" fill="#C2410C"/>
+  <text x="64" y="996" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 原文示例速记</text>
+  <text x="64" y="1028" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 代理（delegation）：Enumerable_first.call(list) // explicit delegation；list.first() // "foo"</text>
+  <text x="64" y="1054" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Lodash：_.mixin(obj, {vowels: vowels})；obj.vowels() // true</text>
+  <text x="64" y="1080" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Underscore：_.extend(Person.prototype, NameMixin)；sam.fullName() // "Samwise Gamgee"</text>
+  <text x="64" y="1106" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• extend(destination, source)：在 for (var k in source) 中判断 source.hasOwnProperty(k)</text>
+  <text x="64" y="1132" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 成立则 destination[k] = source[k]，最后 return destination：将 source 的所有方法添加到 destination</text>
+  <text x="64" y="1158" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Trait：Trait1 含 A、B；Trait2 继承 Trait1 并含 C，等同于直接包含 A、B、C</text>
+  <text x="64" y="1184" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 同名方法碰撞：Mixin 包含解决规则，Trait 报错；Mixin 可含状态，Trait 不包含</text>
+</svg>
