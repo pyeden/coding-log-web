@@ -190,7 +190,7 @@
 189,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/17.Iterator 和 for-of 循环.md,/pages/48df907ad3570f3d,Iterator 和 for-of 循环,0,5230,已上线,pm,fb38076,2026-12-22-tutorial-es6-ch17-fb38076,2026-12-22,3新图(Iterator概念+默认接口+调用场合/字符串接口+Generator+return-throw/for...of)+教程骨架; 原文7节+41代码块逐字保留; ui PASS修图2行距26->24; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/718b48ed9ce0adce 200
 190,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/18.Generator 函数的语法.md,/pages/718b48ed9ce0adce,Generator 函数的语法,0,10159,已上线,pm,f93073c,2026-12-22-tutorial-es6-ch18-f93073c,2026-12-22,3新图(简介+next参数+for...of/throw+return+共同点/yield*+this+含义+应用)+教程骨架; 原文11节+10子节+76代码块逐字保留; ui PASS修图3标题重叠; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/75af7031eb66847b 200
 191,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/19.Generator 函数的异步应用.md,/pages/75af7031eb66847b,Generator 函数的异步应用,0,5729,已上线,pm,5f7dfbb,2026-12-22-tutorial-es6-ch19-5f7dfbb,2026-12-22,3新图(传统方法+基本概念+Generator异步封装/Thunk函数/co模块)+教程骨架; 原文5节+19子节+40代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/3777253e65bac487 200
-192,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/20.async 函数.md,/pages/3777253e65bac487,async 函数,0,4911,待改造,,,,,
+192,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/20.async 函数.md,/pages/3777253e65bac487,async 函数,0,4911,开发中,coder,,,,
 193,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/21.Class 的基本语法.md,/pages/e831e1593c82bbe0,Class 的基本语法,0,5146,待改造,,,,,
 194,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/22.Class 的继承.md,/pages/83f8c3a0cd87dd83,Class 的继承,0,3850,待改造,,,,,
 195,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/23.Module 的语法.md,/pages/efe2fb04eb8ac5fb,Module 的语法,0,5529,待改造,,,,,
