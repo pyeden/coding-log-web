@@ -23,7 +23,7 @@
     <circle cx="560" cy="292" r="10" fill="#EA580C"/>
     <text x="690" y="230" font-size="20" font-weight="700" fill="#2563EB">dev</text>
     <text x="690" y="298" font-size="20" font-weight="700" fill="#EA580C">v2</text>
-    <text x="120" y="318" font-size="16" fill="#475569">v2 基于 dev 分支签出；两条分支各自有新的提交</text>
+    <text x="120" y="323" font-size="16" fill="#475569">v2 基于 dev 分支签出；两条分支各自有新的提交</text>
 
     <rect x="40" y="354" width="1040" height="230" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="64" y="392" font-size="22" font-weight="700" fill="#2563EB">rebase 后：v2 的提交被重放到 dev 顶端</text>
