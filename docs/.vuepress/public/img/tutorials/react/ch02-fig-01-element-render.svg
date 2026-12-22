@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="图 1 React 元素与渲染到 DOM：元素是构成 React 应用的最小砖块，React 元素是创建开销极小的普通对象；HTML 文件里的 div 根节点 id 为 root，ReactDOM.render(el, document.getElementById('root')) 把元素渲染到根节点。">
+  <title>图 1 React 元素与渲染到 DOM</title>
+  <desc>上半部左栏讲元素是构成 React 应用的最小砖块，用 const element 等于 h1 Hello, world 创建一个 React 元素；右栏讲与浏览器的 DOM 元素不同，React 元素是创建开销极小的普通对象，React DOM 负责更新 DOM 来与 React 元素保持一致。下半部讲将一个元素渲染为 DOM：HTML 文件里有一个 id 为 root 的 div，这是根节点，React 应用只有单一根 DOM 节点，再用 ReactDOM.render(el, document.getElementById('root')) 把 const el 等于 h1 Hello 渲染到根节点。</desc>
+  <rect x="0" y="0" width="1120" height="660" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　React 元素与渲染到 DOM</text>
+    <text x="40" y="86" font-size="17">React 元素是普通对象 · HTML 根节点 div#root · ReactDOM.render</text>
+
+    <rect x="40" y="110" width="500" height="180" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="180" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">元素：React 应用的最小砖块</text>
+    <text x="62" y="178" font-size="16">元素是构成 React 应用的最小砖块</text>
+    <text x="62" y="204" font-size="16">描述了你在屏幕上想看到的内容</text>
+    <text x="62" y="232" font-size="16" font-family="Menlo, Consolas, monospace">const element = &lt;h1&gt;Hello, world&lt;/h1&gt;;</text>
+
+    <rect x="580" y="110" width="500" height="180" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="580" y="110" width="8" height="180" rx="4" fill="#059669"/>
+    <text x="602" y="146" font-size="22" font-weight="700" fill="#059669">React 元素是普通对象</text>
+    <text x="602" y="178" font-size="16">与浏览器的 DOM 元素不同</text>
+    <text x="602" y="204" font-size="16">React 元素是创建开销极小的普通对象</text>
+    <text x="602" y="230" font-size="16">React DOM 会负责更新 DOM 来与 React 元素保持一致</text>
+
+    <rect x="40" y="320" width="1040" height="300" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="320" width="8" height="300" rx="4" fill="#EA580C"/>
+    <text x="62" y="356" font-size="22" font-weight="700" fill="#EA580C">将一个元素渲染为 DOM</text>
+
+    <rect x="70" y="384" width="290" height="130" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="215" y="414" text-anchor="middle" font-size="20" font-weight="700" fill="#2563EB">HTML 文件</text>
+    <text x="215" y="446" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</text>
+    <text x="215" y="478" text-anchor="middle" font-size="16">根节点</text>
+    <text x="215" y="506" text-anchor="middle" font-size="16">单一根 DOM 节点</text>
+
+    <rect x="396" y="384" width="380" height="130" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="586" y="414" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">ReactDOM.render</text>
+    <text x="586" y="444" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">const el = &lt;h1&gt;Hello&lt;/h1&gt;</text>
+    <text x="586" y="470" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">ReactDOM.render(el,</text>
+    <text x="586" y="496" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">document.getElementById('root'))</text>
+
+    <rect x="812" y="384" width="238" height="130" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="931" y="414" text-anchor="middle" font-size="20" font-weight="700" fill="#EA580C">渲染到 DOM</text>
+    <text x="931" y="446" text-anchor="middle" font-size="16">根节点 div#root 中</text>
+    <text x="931" y="478" text-anchor="middle" font-size="16">出现 h1：Hello</text>
+
+    <line x1="366" y1="449" x2="390" y2="449" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <line x1="782" y1="449" x2="806" y2="449" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <text x="62" y="552" font-size="16">根节点，React应用只有单一根DOM节点；但一个html页面可以有多个React应用，每个应用对应一个独立根节点。</text>
+    <text x="62" y="580" font-size="16">第一个参数 el 是要渲染的元素，第二个参数 document.getElementById('root') 是根节点。</text>
+  </g>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+</svg>

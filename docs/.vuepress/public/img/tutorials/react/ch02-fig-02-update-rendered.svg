@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 850" width="1120" height="850" role="img" aria-label="图 2 更新已渲染的元素：React 元素是不可变对象，一旦被创建无法更改它的子元素或者属性，一个元素就像电影的单帧；更新 UI 唯一的方式是创建一个全新的元素并传入 ReactDOM.render()；计时器的例子每 1 秒调用一次 tick，新建 element 并再次传入 ReactDOM.render，实践中大多数 React 应用只会调用一次 ReactDOM.render()。">
+  <title>图 2 更新已渲染的元素</title>
+  <desc>上方左栏讲 React 元素是不可变对象，一旦被创建无法更改它的子元素或者属性，一个元素就像电影的单帧，代表了某个特定时刻的 UI；右栏讲更新 UI 唯一的方式是创建一个全新的元素，并将其传入 ReactDOM.render()。下方是计时器的例子：tick 里新建 element 并调用 ReactDOM.render，setInterval 每 1 秒执行一次 tick；实践中大多数 React 应用只会调用一次 ReactDOM.render()，下一章将把这些代码封装到有状态组件中。</desc>
+  <rect x="0" y="0" width="1120" height="850" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　更新已渲染的元素</text>
+    <text x="40" y="86" font-size="17">React 元素是不可变对象 · 创建全新的元素 · 再传入 ReactDOM.render()</text>
+
+    <rect x="40" y="110" width="500" height="180" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="180" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">React 元素是不可变对象</text>
+    <text x="62" y="178" font-size="16">一旦被创建，你就无法更改它的子元素或者属性</text>
+    <text x="62" y="204" font-size="16">一个元素就像电影的单帧</text>
+    <text x="62" y="230" font-size="16">它代表了某个特定时刻的 UI</text>
+
+    <rect x="580" y="110" width="500" height="180" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="580" y="110" width="8" height="180" rx="4" fill="#059669"/>
+    <text x="602" y="146" font-size="22" font-weight="700" fill="#059669">更新 UI 唯一的方式</text>
+    <text x="602" y="178" font-size="16">创建一个全新的元素</text>
+    <text x="602" y="204" font-size="16">并将其传入 ReactDOM.render()</text>
+
+    <rect x="40" y="320" width="1040" height="490" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="320" width="8" height="490" rx="4" fill="#EA580C"/>
+    <text x="62" y="356" font-size="22" font-weight="700" fill="#EA580C">计时器的例子</text>
+
+    <rect x="70" y="378" width="680" height="310" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16" fill="#334155">
+      <text x="84" y="406">function tick() {</text>
+      <text x="84" y="432">  // element是一个React元素</text>
+      <text x="84" y="458">  const element = (</text>
+      <text x="84" y="484">    &lt;div&gt;</text>
+      <text x="84" y="510">      &lt;h1&gt;Hello, world!&lt;/h1&gt;</text>
+      <text x="84" y="536">      &lt;h2&gt;It is {new Date().toLocaleTimeString()}.&lt;/h2&gt;</text>
+      <text x="84" y="562">    &lt;/div&gt;</text>
+      <text x="84" y="588">  );</text>
+      <text x="84" y="614">  ReactDOM.render(element, document.getElementById('root'));}</text>
+      <text x="84" y="666">setInterval(tick, 1000);</text>
+    </g>
+
+    <rect x="780" y="378" width="270" height="310" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="915" y="412" text-anchor="middle" font-size="18" font-weight="700" fill="#EA580C">每 1 秒一次</text>
+    <text x="915" y="448" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">setInterval(tick, 1000)</text>
+    <text x="915" y="488" text-anchor="middle" font-size="16">调用一次 tick</text>
+    <text x="915" y="520" text-anchor="middle" font-size="16">新建一个 element</text>
+    <text x="915" y="552" text-anchor="middle" font-size="16">传入</text>
+    <text x="915" y="580" text-anchor="middle" font-size="16" font-family="Menlo, Consolas, monospace">ReactDOM.render</text>
+    <text x="915" y="612" text-anchor="middle" font-size="16">渲染到根节点</text>
+
+    <text x="62" y="752" font-size="16">注意：在实践中，大多数 React 应用只会调用一次 ReactDOM.render()。</text>
+    <text x="62" y="780" font-size="16">在下一个章节，我们将学习如何将这些代码封装到有状态组件中。</text>
+  </g>
+</svg>
