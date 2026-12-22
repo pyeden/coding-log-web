@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1220" width="1120" height="1220" role="img" aria-label="图 1 状态提升的概念与数据流：多个组件需要反映相同的变化数据时，把共享状态提升到最近的共同父组件；例子中 Calculator 父组件持有 state，通过 props 把 temperature 与 onTemperatureChange 传给两个 TemperatureInput，子组件 onChange 调用父组件回调把值传出。">
+  <title>图 1 状态提升的概念与数据流</title>
+  <desc>上部引用原文：通常，多个组件需要反映相同的变化数据，这时我们建议将共享状态提升到最近的共同父组件中去；在 React 中，将多个组件中需要共享的 state 向上移动到它们的最近共同父组件中，便可实现共享 state，这就是所谓的“状态提升”。中部画出 Calculator 父组件的 this.state 为 temperature 空串与 scale 为 c，两个 TemperatureInput 子组件分别拿到 scale c 与 f、temperature celsius 与 fahrenheit 以及 onTemperatureChange；蓝色箭头向下表示 props，橙色箭头向上表示 onChange 回调；底部是 BoilingVerdict 收到 celsius 与回路的说明。</desc>
+  <defs>
+    <marker id="arrowB" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowO" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1220" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　状态提升：共享状态提升到最近共同父组件</text>
+    <text x="40" y="86" font-size="17">多个组件反映相同的变化数据 · 提升到最近共同父组件 · props 与 onChange</text>
+
+    <rect x="40" y="110" width="1040" height="250" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="250" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">为什么要状态提升</text>
+    <text x="62" y="184" font-size="16">原文：通常，多个组件需要反映相同的变化数据，这时我们建议将共享状态提升到最近的共同父组件中去。</text>
+    <text x="62" y="214" font-size="16">在 React 中，将多个组件中需要共享的 state 向上移动到它们的最近共同父组件中，便可实现共享 state。</text>
+    <text x="62" y="244" font-size="16">这就是所谓的“状态提升”。</text>
+    <text x="62" y="278" font-size="16">例子：两个输入框共享数据 —— 摄氏度与华氏度两个 TemperatureInput 由 Calculator 统一持有 state。</text>
+    <text x="62" y="308" font-size="16">子组件只读 props 显示，输入变化时调用父组件传来的回调把值传出。</text>
+
+    <rect x="40" y="380" width="1040" height="700" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="380" width="8" height="700" rx="4" fill="#059669"/>
+    <text x="62" y="416" font-size="22" font-weight="700" fill="#059669">数据流示意：Calculator 父组件与两个 TemperatureInput 子组件</text>
+
+    <rect x="270" y="450" width="600" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="570" y="488" font-size="18" font-weight="700" fill="#2563EB" text-anchor="middle">Calculator（父组件）</text>
+    <text x="570" y="518" font-family="Menlo, Consolas, monospace" font-size="16" text-anchor="middle">this.state = {temperature: '', scale: 'c'}</text>
+
+    <line x1="320" y1="546" x2="320" y2="682" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowB)"/>
+    <text x="332" y="622" font-size="16" fill="#2563EB">props</text>
+    <line x1="440" y1="690" x2="440" y2="554" stroke="#EA580C" stroke-width="2" marker-end="url(#arrowO)"/>
+    <text x="452" y="622" font-size="16" fill="#C2410C">onChange</text>
+    <line x1="820" y1="546" x2="820" y2="682" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowB)"/>
+    <text x="832" y="622" font-size="16" fill="#2563EB">props</text>
+    <line x1="700" y1="690" x2="700" y2="554" stroke="#EA580C" stroke-width="2" marker-end="url(#arrowO)"/>
+    <text x="688" y="622" font-size="16" fill="#C2410C" text-anchor="end">onChange</text>
+
+    <rect x="140" y="690" width="360" height="150" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="160" y="718" font-size="18" font-weight="700">TemperatureInput（子组件）</text>
+    <text x="160" y="746" font-family="Menlo, Consolas, monospace" font-size="16">scale="c"</text>
+    <text x="160" y="768" font-family="Menlo, Consolas, monospace" font-size="16">temperature={celsius}</text>
+    <text x="160" y="790" font-family="Menlo, Consolas, monospace" font-size="16">onTemperatureChange=</text>
+    <text x="160" y="812" font-family="Menlo, Consolas, monospace" font-size="16">  {this.handleCelsiusChange}</text>
+
+    <rect x="620" y="690" width="360" height="150" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="640" y="718" font-size="18" font-weight="700">TemperatureInput（子组件）</text>
+    <text x="640" y="746" font-family="Menlo, Consolas, monospace" font-size="16">scale="f"</text>
+    <text x="640" y="768" font-family="Menlo, Consolas, monospace" font-size="16">temperature={fahrenheit}</text>
+    <text x="640" y="790" font-family="Menlo, Consolas, monospace" font-size="16">onTemperatureChange=</text>
+    <text x="640" y="812" font-family="Menlo, Consolas, monospace" font-size="16">  {this.handleFahrenheitChange}</text>
+
+    <line x1="320" y1="840" x2="320" y2="862" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowB)"/>
+    <line x1="820" y1="840" x2="820" y2="862" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowB)"/>
+
+    <rect x="190" y="870" width="760" height="110" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="212" y="898" font-size="18" font-weight="700" fill="#2563EB">BoilingVerdict（子组件）</text>
+    <text x="212" y="926" font-family="Menlo, Consolas, monospace" font-size="16">celsius={parseFloat(celsius)}</text>
+    <text x="212" y="954" font-size="16">props.celsius &gt;= 100 时返回 水会沸腾.，否则返回 水不会沸腾.</text>
+
+    <rect x="62" y="1002" width="14" height="14" fill="#2563EB"/>
+    <text x="86" y="1016" font-size="16">蓝色向下箭头：props —— 父组件给所有子组件传入 state 的值（temperature 与 onTemperatureChange）</text>
+    <rect x="62" y="1034" width="14" height="14" fill="#EA580C"/>
+    <text x="86" y="1048" font-size="16">橙色向上箭头：onChange —— 子组件修改值时调用父组件的方法并把值传出（e.target.value）</text>
+
+    <rect x="40" y="1100" width="1040" height="100" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="62" y="1136" font-size="16">回路的四步：父组件传入 state 的值 → 子组件 onChange 调父组件方法传值 → 父组件修改 state → 重新执行 render，回到第 1 步</text>
+    <text x="62" y="1166" font-size="16">小结：依靠自上而下的数据流，而不是尝试在不同组件间同步 state；任何可变数据应当只有一个相对应的唯一“数据源”。</text>
+  </g>
+</svg>

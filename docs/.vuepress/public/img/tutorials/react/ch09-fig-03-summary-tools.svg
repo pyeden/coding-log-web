@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 3 小结与 React 开发者工具（debug）：任何可变数据应当只有一个唯一的数据源，依靠自上而下的数据流；存在于组件中的任何 state 仅有组件自己能够修改；能由 props 或 state 推导出的数据不应存在于 state 中；在 UI 中发现错误时用 React 开发者工具检查问题组件的 props，并按组件树结构逐级向上搜寻，直到定位到负责更新 state 的那个组件。">
+  <title>图 3 小结与 React 开发者工具（debug）</title>
+  <desc>上部「小结」：任何可变数据应当只有一个相对应的唯一“数据源”；通常 state 都是首先添加到需要渲染数据的组件中去；然后，如果其他组件也需要这个 state，那么你可以将它提升至这些组件的最近共同父组件中；你应当依靠自上而下的数据流，而不是尝试在不同组件间同步 state；“存在”于组件中的任何 state，仅有组件自己能够修改它；如果某些数据可以由 props 或 state 推导得出，那么它就不应该存在于 state 中，如上例中经过 tryConvert 方法转换的后的值。下部「React开发者工具（debug）」：当你在 UI 中发现错误时，可以使用 React 开发者工具来检查问题组件的 props，并且按照组件树结构逐级向上搜寻，直到定位到负责更新 state 的那个组件。</desc>
+  <defs>
+    <marker id="arrowO" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="1140" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　小结与 React 开发者工具（debug）</text>
+    <text x="40" y="86" font-size="17">唯一“数据源” · 自上而下的数据流 · 按组件树逐级向上搜寻</text>
+
+    <rect x="40" y="110" width="1040" height="450" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="450" rx="4" fill="#059669"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#059669">小结</text>
+    <text x="62" y="186" font-size="17" font-weight="700">• 任何可变数据应当只有一个相对应的唯一“数据源”</text>
+    <text x="86" y="218" font-size="16">· 通常，state 都是首先添加到需要渲染数据的组件中去</text>
+    <text x="86" y="246" font-size="16">· 然后，如果其他组件也需要这个 state，那么你可以将它提升至这些组件的最近共同父组件中</text>
+    <text x="86" y="274" font-size="16">· 你应当依靠自上而下的数据流，而不是尝试在不同组件间同步 state。</text>
+    <text x="62" y="314" font-size="17" font-weight="700">• “存在”于组件中的任何 state，仅有组件自己能够修改它</text>
+    <text x="62" y="354" font-size="17" font-weight="700">• 如果某些数据可以由 props 或 state 推导得出，那么它就不应该存在于 state 中。</text>
+    <text x="86" y="382" font-size="16">（如上例中，经过tryConvert方法转换的后的值。）</text>
+
+    <rect x="62" y="406" width="996" height="126" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="438" font-size="18" font-weight="700" fill="#059669">唯一“数据源”与自上而下的数据流</text>
+    <text x="84" y="468" font-size="16">state 首先添加到需要渲染数据的组件 → 其他组件也需要 → 提升至最近共同父组件</text>
+    <text x="84" y="494" font-size="16">子组件把值交给父组件传入的回调，由持有 state 的组件 setState</text>
+    <text x="84" y="518" font-size="16">“存在”于组件中的任何 state，仅有组件自己能够修改它</text>
+
+    <rect x="40" y="580" width="1040" height="440" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="580" width="8" height="440" rx="4" fill="#EA580C"/>
+    <text x="62" y="616" font-size="22" font-weight="700" fill="#C2410C">React开发者工具（debug）</text>
+    <text x="62" y="652" font-size="16">当你在 UI 中发现错误时，可以使用 React 开发者工具来检查问题组件的 props，</text>
+    <text x="62" y="678" font-size="16">并且按照组件树结构逐级向上搜寻，直到定位到负责更新 state 的那个组件。</text>
+
+    <rect x="300" y="706" width="520" height="96" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="560" y="740" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">负责更新 state 的那个组件</text>
+    <text x="560" y="770" font-size="16" text-anchor="middle">按组件树结构逐级向上搜寻，直到定位到它</text>
+    <line x1="560" y1="890" x2="560" y2="812" stroke="#EA580C" stroke-width="2" marker-end="url(#arrowO)"/>
+    <text x="580" y="856" font-size="16" fill="#C2410C">逐级向上搜寻</text>
+
+    <rect x="250" y="890" width="620" height="96" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="560" y="924" font-size="18" font-weight="700" text-anchor="middle">发现错误时：检查问题组件的 props</text>
+    <text x="560" y="954" font-size="16" text-anchor="middle">在 UI 中发现错误 → 用 React 开发者工具查看组件树</text>
+
+    <rect x="40" y="1040" width="1040" height="80" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="62" y="1076" font-size="16">参考链接：React 开发者工具 https://github.com/facebook/react/tree/master/packages/react-devtools</text>
+    <text x="62" y="1102" font-size="16">配合小结：依靠自上而下的数据流，而不是尝试在不同组件间同步 state。</text>
+  </g>
+</svg>
