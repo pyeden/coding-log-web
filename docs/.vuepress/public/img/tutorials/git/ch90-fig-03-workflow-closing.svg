@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 880" width="1120" height="880" role="img" aria-label="图 3 交互式暂存的工作流小结：git add -i 进入交互模式，用 s、u、r、d 处理暂存区，用 p 或 git add -p 暂存补丁逐个区块确认，退出交互式添加脚本后用 git commit 提交部分暂存的文件。">
+  <title>图 3 · 交互式暂存的工作流小结</title>
+  <desc>按原文出现的命令与步骤画出交互式暂存四步工作流，并在收尾提示中指出本页是《Git》学习笔记最后一篇。</desc>
+  <rect width="1120" height="880" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 3 · 交互式暂存的工作流小结</text>
+    <text x="32" y="84" font-size="17" font-weight="400" fill="#475569">命令与步骤均取自原文出现的写法</text>
+    <rect x="32" y="112" width="1056" height="112" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="112" width="5" height="112" rx="2" fill="#2563EB"/>
+    <circle cx="76" cy="168" r="20" fill="#2563EB"/>
+    <text x="76" y="175" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="114" y="156" font-size="19" font-weight="700" fill="#2563EB">git add -i（或 --interactive）：进入交互式终端模式</text>
+    <text x="114" y="192" font-size="16" font-weight="400" fill="#475569">显示 staged / unstaged 两列与 *** Commands *** 菜单，与 git status 的信息相同但更简明扼要。</text>
+    <rect x="32" y="240" width="1056" height="112" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="240" width="5" height="112" rx="2" fill="#2563EB"/>
+    <circle cx="76" cy="296" r="20" fill="#2563EB"/>
+    <text x="76" y="303" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="114" y="284" font-size="19" font-weight="700" fill="#2563EB">在 What now&gt; 里：s 状态 / u 暂存 / r 取消暂存 / d 看暂存区别</text>
+    <text x="114" y="320" font-size="16" font-weight="400" fill="#475569">u 或 2（更新）暂存文件；r 或 3（撤消）取消暂存；d 或 6（区别）查看已暂存内容的区别。</text>
+    <rect x="32" y="368" width="1056" height="112" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="368" width="5" height="112" rx="2" fill="#2563EB"/>
+    <circle cx="76" cy="424" r="20" fill="#2563EB"/>
+    <text x="76" y="431" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="114" y="412" font-size="19" font-weight="700" fill="#2563EB">只暂存一部分：p（补丁），或命令行 git add -p / git add --patch</text>
+    <text x="114" y="448" font-size="16" font-weight="400" fill="#475569">对每个区块回答 Stage this hunk [y,n,a,d,/,j,J,g,e,?]?，通常用 y 或 n 决定是否暂存。</text>
+    <rect x="32" y="496" width="1056" height="112" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="496" width="5" height="112" rx="2" fill="#2563EB"/>
+    <circle cx="76" cy="552" r="20" fill="#2563EB"/>
+    <text x="76" y="559" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="114" y="540" font-size="19" font-weight="700" fill="#2563EB">退出交互式添加脚本，运行 git commit 提交部分暂存的文件</text>
+    <text x="114" y="576" font-size="16" font-weight="400" fill="#475569">部分暂存后同一个文件会同时有已暂存与未暂存的行。</text>
+    <rect x="32" y="628" width="1056" height="132" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <rect x="32" y="628" width="5" height="132" rx="2" fill="#059669"/>
+    <text x="60" y="668" font-size="19" font-weight="700" fill="#059669">收尾提示</text>
+    <text x="60" y="700" font-size="16" font-weight="400" fill="#475569">本页是《Git》学习笔记的最后一篇：把修改了大量文件的改动拆分为若干提交，从交互式暂存开始。</text>
+    <text x="60" y="728" font-size="16" font-weight="400" fill="#475569">至此《Git》学习笔记全部篇目完成；上一章是 40.Git分支管理-查看分支。</text>
+    <rect x="32" y="776" width="1056" height="72" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="32" y="776" width="5" height="72" rx="2" fill="#2563EB"/>
+    <text x="60" y="806" font-size="16" font-weight="400" fill="#475569">对照读法：按 1 → 2 → 3 → 4 的顺序读；第 1、2 步的界面与输出见图 1，</text>
+    <text x="60" y="832" font-size="16" font-weight="400" fill="#475569">第 3 步的区块提示与 ? 选项见图 2；第 4 步对应原文最后一段与「暂存补丁」的状态输出。</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 2 暂存补丁：git add -p 与 p 补丁流程逐个区块显示 simplegit.rb 的改动并提示 Stage this hunk，问号展开 13 个选项，部分暂存后同一文件同时有已暂存与未暂存行，末尾列出 git reset --patch 等三个补丁模式。">
+  <title>图 2 · 暂存补丁</title>
+  <desc>按原文「暂存补丁」画出 p / git add -p 的区块询问、? 选项列表与部分暂存后的状态输出。</desc>
+  <rect width="1120" height="1260" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 暂存补丁</text>
+    <text x="32" y="84" font-size="17" font-weight="400" fill="#475569">命令与输出取自原文「暂存补丁」</text>
+    <rect x="32" y="108" width="1056" height="390" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="108" width="5" height="390" rx="2" fill="#059669"/>
+    <text x="60" y="148" font-size="20" font-weight="700" fill="#059669">p / 5（补丁），或命令行 git add -p / git add --patch：启动同样的脚本</text>
+    <text x="60" y="184" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">diff --git a/lib/simplegit.rb b/lib/simplegit.rb</text>
+    <text x="60" y="210" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">index dd5ecc4..57399e0 100644</text>
+    <text x="60" y="236" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">--- a/lib/simplegit.rb</text>
+    <text x="60" y="262" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">+++ b/lib/simplegit.rb</text>
+    <text x="60" y="288" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">@@ -22,7 +22,7 @@ class SimpleGit</text>
+    <text x="60" y="314" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">   end</text>
+    <text x="60" y="340" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">   def log(treeish = 'master')</text>
+    <text x="60" y="366" font-size="16" font-weight="400" fill="#EA580C" font-family="ui-monospace,Menlo,Consolas,monospace">-    command("git log -n 25 #{treeish}")</text>
+    <text x="60" y="392" font-size="16" font-weight="400" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">+    command("git log -n 30 #{treeish}")</text>
+    <text x="60" y="418" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">   end</text>
+    <text x="60" y="444" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">   def blame(path)</text>
+    <text x="60" y="470" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">Stage this hunk [y,n,a,d,/,j,J,g,e,?]?</text>
+    <rect x="32" y="514" width="1056" height="410" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="514" width="5" height="410" rx="2" fill="#2563EB"/>
+    <text x="60" y="554" font-size="18" font-weight="700" fill="#2563EB">? 显示所有可以使用的命令列表</text>
+    <text x="60" y="590" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">y - stage this hunk</text>
+    <text x="60" y="616" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">n - do not stage this hunk</text>
+    <text x="60" y="642" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">a - stage this and all the remaining hunks in the file</text>
+    <text x="60" y="668" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">d - do not stage this hunk nor any of the remaining hunks in the file</text>
+    <text x="60" y="694" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">g - select a hunk to go to</text>
+    <text x="60" y="720" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">/ - search for a hunk matching the given regex</text>
+    <text x="60" y="746" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">j - leave this hunk undecided, see next undecided hunk</text>
+    <text x="60" y="772" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">J - leave this hunk undecided, see next hunk</text>
+    <text x="60" y="798" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">k - leave this hunk undecided, see previous undecided hunk</text>
+    <text x="60" y="824" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">K - leave this hunk undecided, see previous hunk</text>
+    <text x="60" y="850" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">s - split the current hunk into smaller hunks</text>
+    <text x="60" y="876" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">e - manually edit the current hunk</text>
+    <text x="60" y="902" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">? - print help</text>
+    <rect x="32" y="940" width="604" height="200" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="940" width="5" height="200" rx="2" fill="#2563EB"/>
+    <text x="60" y="978" font-size="18" font-weight="700" fill="#2563EB">只暂存文件的一部分之后：What now&gt; 1</text>
+    <text x="60" y="1014" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">What now&gt; 1</text>
+    <text x="60" y="1040" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">           staged     unstaged path</text>
+    <text x="60" y="1066" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  1:    unchanged        +0/-1 TODO</text>
+    <text x="60" y="1092" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  2:        +1/-1      nothing index.html</text>
+    <text x="60" y="1118" font-size="16" font-weight="700" fill="#059669" font-family="ui-monospace,Menlo,Consolas,monospace">  3:        +1/-1        +4/-0 lib/simplegit.rb</text>
+    <rect x="652" y="940" width="436" height="200" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="652" y="940" width="5" height="200" rx="2" fill="#EA580C"/>
+    <text x="680" y="978" font-size="18" font-weight="700" fill="#C2410C">更进一步地：其他补丁模式</text>
+    <text x="680" y="1016" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">git reset --patch</text>
+    <text x="906" y="1016" font-size="16" font-weight="400" fill="#475569">部分重置文件</text>
+    <text x="680" y="1046" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">git checkout --patch</text>
+    <text x="906" y="1046" font-size="16" font-weight="400" fill="#475569">部分检出文件</text>
+    <text x="680" y="1076" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">git stash save --patch</text>
+    <text x="906" y="1076" font-size="16" font-weight="400" fill="#475569">部分暂存文件</text>
+    <rect x="32" y="1156" width="1056" height="76" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="32" y="1156" width="5" height="76" rx="2" fill="#2563EB"/>
+    <text x="60" y="1188" font-size="16" font-weight="400" fill="#475569">对照读法：先看区块逐个询问的那一行 Stage this hunk，再对 ? 展开的 13 个选项逐个对照；</text>
+    <text x="60" y="1214" font-size="16" font-weight="400" fill="#475569">下部右侧的三个 --patch 模式（git reset / git checkout / git stash save）是原文末尾提到的进一步用法。</text>
+  </g>
+</svg>

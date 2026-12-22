@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" width="1120" height="1060" role="img" aria-label="图 1 暂存与取消暂存文件：git add -i 主界面的 staged / unstaged 两列与 Commands 菜单，u 后 Update&gt;&gt; 1,2 出现星号标记，r 后 Revert&gt;&gt; 1 输出 reverted one path，d 后 Review diff&gt;&gt; 1 显示已暂存区别。">
+  <title>图 1 · 暂存与取消暂存文件</title>
+  <desc>按原文「暂存与取消暂存文件」画出 git add -i 主界面、u 暂存文件、r 取消暂存与 d 查看暂存区别的菜单与输出。</desc>
+  <rect width="1120" height="1060" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · 暂存与取消暂存文件</text>
+    <text x="32" y="84" font-size="17" font-weight="400" fill="#475569">命令与输出取自原文「暂存与取消暂存文件」</text>
+    <rect x="32" y="108" width="1056" height="310" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="108" width="5" height="310" rx="2" fill="#2563EB"/>
+    <text x="60" y="148" font-size="20" font-weight="700" fill="#2563EB">主界面：git add -i（暂存区一览 + Commands 命令区）</text>
+    <text x="60" y="186" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">           staged     unstaged path</text>
+    <text x="60" y="214" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  1:    unchanged        +0/-1 TODO</text>
+    <text x="60" y="242" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  2:    unchanged        +1/-1 index.html</text>
+    <text x="60" y="270" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  3:    unchanged        +5/-1 lib/simplegit.rb</text>
+    <text x="60" y="308" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">*** Commands ***</text>
+    <text x="60" y="336" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  1: [s]tatus     2: [u]pdate      3: [r]evert     4: [a]dd untracked</text>
+    <text x="60" y="364" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  5: [p]atch      6: [d]iff        7: [q]uit       8: [h]elp</text>
+    <text x="60" y="392" font-size="16" font-weight="700" fill="#2563EB" font-family="ui-monospace,Menlo,Consolas,monospace">What now&gt;</text>
+    <rect x="32" y="442" width="516" height="244" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="442" width="5" height="244" rx="2" fill="#2563EB"/>
+    <text x="60" y="482" font-size="18" font-weight="700" fill="#2563EB">u / 2（更新）：暂存文件</text>
+    <text x="60" y="518" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">What now&gt; u</text>
+    <text x="60" y="546" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Update&gt;&gt; 1,2</text>
+    <text x="60" y="574" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">* 1:    unchanged        +0/-1 TODO</text>
+    <text x="60" y="602" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">* 2:    unchanged        +1/-1 index.html</text>
+    <text x="60" y="630" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  3:    unchanged        +5/-1 lib/simplegit.rb</text>
+    <text x="60" y="660" font-size="16" font-weight="400" fill="#475569">* 选中的文件会被暂存；空回车输出 updated 2 paths。</text>
+    <rect x="572" y="442" width="516" height="244" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="572" y="442" width="5" height="244" rx="2" fill="#EA580C"/>
+    <text x="600" y="482" font-size="18" font-weight="700" fill="#C2410C">r / 3（撤消）：取消暂存</text>
+    <text x="600" y="518" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">What now&gt; r</text>
+    <text x="600" y="546" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Revert&gt;&gt; 1</text>
+    <text x="600" y="574" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">* 1:        +0/-1      nothing TODO</text>
+    <text x="600" y="602" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  2:        +1/-1      nothing index.html</text>
+    <text x="600" y="630" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">reverted one path</text>
+    <text x="600" y="660" font-size="16" font-weight="400" fill="#475569">空回车确认；再次 s 可看到 TODO 已回到 unchanged。</text>
+    <rect x="32" y="702" width="1056" height="236" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="702" width="5" height="236" rx="2" fill="#059669"/>
+    <text x="60" y="742" font-size="18" font-weight="700" fill="#059669">d / 6（区别）：查看已暂存内容的区别</text>
+    <text x="60" y="778" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">What now&gt; d</text>
+    <text x="60" y="806" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">           staged     unstaged path</text>
+    <text x="60" y="834" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  1:        +1/-1      nothing index.html</text>
+    <text x="60" y="862" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Review diff&gt;&gt; 1</text>
+    <text x="60" y="890" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">diff --git a/index.html b/index.html</text>
+    <text x="60" y="922" font-size="16" font-weight="400" fill="#475569">这跟你在命令行指定 git diff --cached 非常相似。</text>
+    <rect x="32" y="954" width="1056" height="78" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="32" y="954" width="5" height="78" rx="2" fill="#2563EB"/>
+    <text x="60" y="986" font-size="16" font-weight="400" fill="#475569">对照读法：先看主界面的 staged / unstaged 两列与 Commands 菜单，再看 u 暂存、r 取消暂存、d 看区别。</text>
+    <text x="60" y="1012" font-size="16" font-weight="400" fill="#475569">主界面基本上与 git status 是相同的信息，但是更简明扼要一些；d 跟 git diff --cached 非常相似。</text>
+  </g>
+</svg>
