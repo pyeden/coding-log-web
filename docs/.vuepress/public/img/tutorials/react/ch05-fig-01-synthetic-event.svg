@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 990" width="1120" height="990" role="img" aria-label="图 1 与传统HTML绑定事件的区别，以及阻止默认事件（合成事件对象）：传统 HTML 用 onclick 传字符串，React 用 onClick 传函数；ActionLink 示例在 handleClick 中调用 e.preventDefault()，这里的 e 是一个合成事件，React 根据 W3C 规范来定义这些合成事件，所以不需要担心跨浏览器的兼容性问题，React 事件与原生事件不完全相同。">
+  <title>图 1 与传统HTML绑定事件的区别与阻止默认事件</title>
+  <desc>上半部对照传统 HTML 与 React 的写法：传统 HTML 的按钮用 onclick 属性传入字符串 activateLasers()，事件名为纯小写；React 写成 onClick={activateLasers}，注释写明事件名为小驼峰、传入函数以大括号包裹函数名形式，要点是 React 事件的命名采用小驼峰式（camelCase）而不是纯小写，使用 JSX 语法时传入一个函数作为事件处理函数而不是一个字符串。下半部给出 ActionLink 示例：handleClick(e) 里先调用 e.preventDefault()，再 console.log('The link was clicked.')，返回一个 href 为 # 且 onClick 为 handleClick 的链接元素，文案是 Click me。右侧说明在这里 e 是一个合成事件，React 根据 W3C 规范来定义这些合成事件，所以不需要担心跨浏览器的兼容性问题，React 事件与原生事件不完全相同，想了解更多可查看 SyntheticEvent 参考指南。</desc>
+  <rect x="0" y="0" width="1120" height="990" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　与传统HTML绑定事件的区别与阻止默认事件</text>
+    <text x="40" y="86" font-size="17">小驼峰事件名 · 传入函数而不是字符串 · e.preventDefault() 与合成事件</text>
+
+    <rect x="40" y="110" width="1040" height="280" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="280" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">与传统HTML绑定事件的区别</text>
+
+    <rect x="62" y="162" width="470" height="118" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="188" font-size="16" font-weight="700" fill="#475569">传统 HTML</text>
+    <text x="82" y="216" font-size="16" font-family="Menlo, Consolas, monospace">&lt;button onclick="activateLasers()"&gt;</text>
+    <text x="82" y="240" font-size="16" font-family="Menlo, Consolas, monospace">  Activate Lasers</text>
+    <text x="82" y="264" font-size="16" font-family="Menlo, Consolas, monospace">&lt;/button&gt;</text>
+
+    <rect x="570" y="162" width="470" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="590" y="188" font-size="16" font-weight="700" fill="#2563EB">React（JSX）</text>
+    <text x="590" y="216" font-size="16" font-family="Menlo, Consolas, monospace">&lt;button onClick={activateLasers}&gt;</text>
+    <text x="590" y="240" font-size="16" font-family="Menlo, Consolas, monospace">  Activate Lasers</text>
+    <text x="590" y="264" font-size="16" font-family="Menlo, Consolas, monospace">&lt;/button&gt;</text>
+
+    <text x="62" y="316" font-size="16">• React 事件的命名采用小驼峰式（camelCase），而不是纯小写。</text>
+    <text x="62" y="346" font-size="16">• 使用 JSX 语法时你需要传入一个函数作为事件处理函数，而不是一个字符串。</text>
+
+    <rect x="40" y="410" width="1040" height="450" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="410" width="8" height="450" rx="4" fill="#059669"/>
+    <text x="62" y="446" font-size="22" font-weight="700" fill="#059669">阻止默认事件 (合成事件对象)</text>
+
+    <rect x="62" y="460" width="520" height="310" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.5"/>
+    <text x="82" y="492" font-size="16" font-family="Menlo, Consolas, monospace">function ActionLink() {</text>
+    <text x="82" y="516" font-size="16" font-family="Menlo, Consolas, monospace">  function handleClick(e) {</text>
+    <text x="82" y="540" font-size="16" font-family="Menlo, Consolas, monospace">    e.preventDefault();</text>
+    <text x="82" y="564" font-size="16" font-family="Menlo, Consolas, monospace">    console.log('The link was clicked.');</text>
+    <text x="82" y="588" font-size="16" font-family="Menlo, Consolas, monospace">  }</text>
+    <text x="82" y="612" font-size="16" font-family="Menlo, Consolas, monospace"> </text>
+    <text x="82" y="636" font-size="16" font-family="Menlo, Consolas, monospace">  return (</text>
+    <text x="82" y="660" font-size="16" font-family="Menlo, Consolas, monospace">    &lt;a href="#" onClick={handleClick}&gt;</text>
+    <text x="82" y="684" font-size="16" font-family="Menlo, Consolas, monospace">      Click me</text>
+    <text x="82" y="708" font-size="16" font-family="Menlo, Consolas, monospace">    &lt;/a&gt;</text>
+    <text x="82" y="732" font-size="16" font-family="Menlo, Consolas, monospace">  );</text>
+    <text x="82" y="756" font-size="16" font-family="Menlo, Consolas, monospace">}</text>
+
+    <rect x="610" y="460" width="430" height="310" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="630" y="492" font-size="16" font-weight="700" fill="#059669">在这里，e 是一个合成事件</text>
+    <text x="630" y="522" font-size="16">• React 根据 W3C 规范来定义这些合成事件，</text>
+    <text x="630" y="548" font-size="16">  所以你不需要担心跨浏览器的兼容性问题。</text>
+    <text x="630" y="578" font-size="16">• React 事件与原生事件不完全相同。</text>
+    <text x="630" y="608" font-size="16">• 如果想了解更多，请查看</text>
+    <text x="630" y="634" font-size="16">  SyntheticEvent 参考指南。</text>
+
+    <rect x="40" y="880" width="1040" height="90" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="62" y="914" font-size="18" font-weight="700" fill="#2563EB">记住：事件名为小驼峰（camelCase），传入一个函数作为事件处理函数，而不是一个字符串</text>
+    <text x="62" y="942" font-size="16">阻止默认事件调用 e.preventDefault()；e 是一个合成事件，React 根据 W3C 规范来定义这些合成事件</text>
+  </g>
+</svg>

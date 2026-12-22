@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" role="img" aria-label="图 3 向事件处理程序传递参数：在循环中通常为事件处理函数传递额外的参数，若 id 是你要删除那一行的 ID，两种等价写法分别是箭头函数 onClick={(e) => this.deleteRow(id, e)} 与 this.deleteRow.bind(this, id)；在这两种情况下，React 的事件对象 e 会被作为第二个参数传递，箭头函数方式必须显式的进行传递，bind 方式事件对象以及更多的参数将会被隐式的进行传递。">
+  <title>图 3 向事件处理程序传递参数</title>
+  <desc>上部讲两种等价的写法：两个按钮示例都渲染 Delete Row 文案，一个写 onClick={(e) => this.deleteRow(id, e)}，另一个写 onClick={this.deleteRow.bind(this, id)}；上述两种方式是等价的，分别通过箭头函数和 Function.prototype.bind 来实现。中部讲事件对象 e：在这两种情况下，React 的事件对象 e 会被作为第二个参数传递；如果通过箭头函数的方式，事件对象必须显式的进行传递，而通过 bind 的方式，事件对象以及更多的参数将会被隐式的进行传递。下部讲场景：在循环中，通常我们会为事件处理函数传递额外的参数；例如，若 id 是你要删除那一行的 ID，以下两种方式都可以向事件处理函数传递参数。</desc>
+  <rect x="0" y="0" width="1120" height="900" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　向事件处理程序传递参数</text>
+    <text x="40" y="86" font-size="17">箭头函数与 Function.prototype.bind · 事件对象 e 作为第二个参数 · 显式与隐式传递</text>
+
+    <rect x="40" y="110" width="1040" height="250" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="250" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">两种等价的写法</text>
+
+    <rect x="62" y="160" width="490" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="82" y="186" font-size="16" font-weight="700" fill="#2563EB">方式一：箭头函数</text>
+    <text x="82" y="216" font-size="16" font-family="Menlo, Consolas, monospace">&lt;button onClick={(e) =&gt; this.deleteRow(id, e)}&gt;</text>
+    <text x="82" y="240" font-size="16" font-family="Menlo, Consolas, monospace">  Delete Row</text>
+    <text x="82" y="264" font-size="16" font-family="Menlo, Consolas, monospace">&lt;/button&gt;</text>
+
+    <rect x="572" y="160" width="490" height="140" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="592" y="186" font-size="16" font-weight="700" fill="#059669">方式二：Function.prototype.bind</text>
+    <text x="592" y="216" font-size="16" font-family="Menlo, Consolas, monospace">&lt;button onClick={this.deleteRow.bind(this, id)}&gt;</text>
+    <text x="592" y="240" font-size="16" font-family="Menlo, Consolas, monospace">  Delete Row</text>
+    <text x="592" y="264" font-size="16" font-family="Menlo, Consolas, monospace">&lt;/button&gt;</text>
+
+    <text x="62" y="332" font-size="16">上述两种方式是等价的，分别通过箭头函数和 Function.prototype.bind 来实现。</text>
+
+    <rect x="40" y="380" width="1040" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="380" width="8" height="300" rx="4" fill="#059669"/>
+    <text x="62" y="416" font-size="22" font-weight="700" fill="#059669">事件对象 e 会被作为第二个参数传递</text>
+    <text x="62" y="446" font-size="16">在这两种情况下，React 的事件对象 e 会被作为第二个参数传递。</text>
+
+    <rect x="62" y="465" width="480" height="170" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="82" y="496" font-size="18" font-weight="700" fill="#2563EB">箭头函数方式：显式传递</text>
+    <text x="82" y="528" font-size="16" font-family="Menlo, Consolas, monospace">(e) =&gt; this.deleteRow(id, e)</text>
+    <text x="82" y="558" font-size="16">事件对象必须显式的进行传递</text>
+
+    <rect x="578" y="465" width="480" height="170" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="598" y="496" font-size="18" font-weight="700" fill="#059669">bind 方式：隐式传递</text>
+    <text x="598" y="528" font-size="16" font-family="Menlo, Consolas, monospace">this.deleteRow.bind(this, id)</text>
+    <text x="598" y="558" font-size="16">事件对象以及更多的参数</text>
+    <text x="598" y="584" font-size="16">将会被隐式的进行传递</text>
+
+    <rect x="40" y="700" width="1040" height="180" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="700" width="8" height="180" rx="4" fill="#EA580C"/>
+    <text x="62" y="736" font-size="22" font-weight="700" fill="#EA580C">向事件处理程序传递参数</text>
+    <text x="62" y="768" font-size="16">• 在循环中，通常我们会为事件处理函数传递额外的参数。</text>
+    <text x="62" y="796" font-size="16">• 例如，若 id 是你要删除那一行的 ID。</text>
+    <text x="62" y="824" font-size="16">• 以下两种方式都可以向事件处理函数传递参数。</text>
+    <text x="62" y="852" font-size="16" fill="#C2410C">• 两个按钮示例的文案都是 Delete Row。</text>
+  </g>
+</svg>
