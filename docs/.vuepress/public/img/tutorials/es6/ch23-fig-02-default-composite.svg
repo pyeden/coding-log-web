@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1924" width="1120" height="1924" role="img" aria-label="图 2 模块的整体加载、export default、export 与 import 的复合写法、模块的继承：import * as 用星号指定对象且不允许运行时改变；export default 指定默认输出且每模块只能一个；复合写法只转发接口；export * 继承 circle 并忽略 default，示例取自原文">
+  <title>图 2 整体加载、export default、复合写法与模块继承</title>
+  <desc>模块整体加载用星号指定一个对象，所有输出值都加载在这个对象上面，该对象应可静态分析，不允许运行时改变。export default 为模块指定默认输出，import 不需要大括号且可任意命名，一个模块只能有一个默认输出，本质上是输出一个叫做 default 的变量或方法。复合写法先输入后输出同一模块，写成一行后只是转发接口，当前模块不能直接使用这些接口。模块之间可以继承，export * 会忽略 circle 模块的 default 方法，也可以改名输出。示例取自原文。</desc>
+  <rect width="1120" height="1924" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 整体加载、export default、复合写法与模块继承</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import * as → export default → export ... from 复合写法 → export * 模块继承</text>
+<rect x="40" y="118" width="1040" height="412" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="118" width="8" height="412" rx="4" fill="#059669"/>
+<text x="64" y="162" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 模块的整体加载：用星号（*）指定一个对象</text>
+<text x="64" y="202" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">除了指定加载某个输出值，还可以使用</text>
+<text x="64" y="232" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">整体加载：用星号（*）指定一个对象，</text>
+<text x="64" y="262" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">所有输出值都加载在这个对象上面。</text>
+<text x="64" y="292" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">circle.js 输出 area 和 circumference 两个方法。</text>
+<text x="64" y="322" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">逐一指定：import { area, circumference }</text>
+<text x="64" y="352" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">整体加载：import * as circle from &#x27;./circle&#x27;;</text>
+<text x="64" y="382" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">调用 circle.area(4)、circle.circumference(14)。</text>
+<text x="64" y="412" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">注意：整体加载所在的那个对象应该可以</text>
+<text x="64" y="442" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">静态分析，所以不允许运行时改变：</text>
+<text x="64" y="472" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">circle.foo = &#x27;hello&#x27;; 等写法不允许。</text>
+<rect x="530" y="138" width="550" height="372" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：circle.js 与整体加载（节选）</text>
+<text x="550" y="204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// circle.js</text>
+<text x="550" y="230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function area(radius) {</text>
+<text x="550" y="256" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.PI * radius * radius;</text>
+<text x="550" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function circumference(radius) {</text>
+<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return 2 * Math.PI * radius;</text>
+<text x="550" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as circle from &#x27;./circle&#x27;;</text>
+<text x="550" y="438" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(circle.area(4));</text>
+<text x="550" y="464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 下面两行都是不允许的</text>
+<text x="550" y="490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.foo = &#x27;hello&#x27;;</text>
+<text x="550" y="516" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">circle.area = function () {};</text>
+<rect x="40" y="552" width="1040" height="464" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="552" width="8" height="464" rx="4" fill="#2563EB"/>
+<text x="64" y="596" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. export default 命令：为模块指定默认输出</text>
+<text x="64" y="636" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export default 命令为模块指定默认输出，</text>
+<text x="64" y="666" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">让用户不用阅读文档就能加载模块。</text>
+<text x="64" y="696" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import 可为该匿名函数指定任意名字，</text>
+<text x="64" y="726" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">这时 import 命令后面不使用大括号。</text>
+<text x="64" y="756" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">非匿名函数的名字在模块外部无效，加载</text>
+<text x="64" y="786" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的时候视同匿名函数加载。</text>
+<text x="64" y="816" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个模块只能有一个默认输出，因此 export</text>
+<text x="64" y="846" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">default 命令只能使用一次。</text>
+<text x="64" y="876" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">本质是输出一个叫做 default 的变量或方法，</text>
+<text x="64" y="906" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">后面不能跟变量声明语句。</text>
+<rect x="530" y="572" width="550" height="424" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="604" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：export default 的规则（节选）</text>
+<text x="550" y="638" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// export-default.js</text>
+<text x="550" y="664" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function () {</text>
+<text x="550" y="690" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  console.log(&#x27;foo&#x27;);</text>
+<text x="550" y="716" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="742" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// import-default.js</text>
+<text x="550" y="768" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import customName from &#x27;./export-default&#x27;;</text>
+<text x="550" y="794" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">customName(); // &#x27;foo&#x27;</text>
+<text x="550" y="820" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 本质是 default 变量</text>
+<text x="550" y="846" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {add as default};</text>
+<text x="550" y="872" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
+<text x="550" y="898" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// export default add;</text>
+<text x="550" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确</text>
+<text x="550" y="950" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default 42;</text>
+<text x="550" y="976" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 报错</text>
+<text x="550" y="1002" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export 42;</text>
+<rect x="40" y="1038" width="1040" height="438" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1038" width="8" height="438" rx="4" fill="#059669"/>
+<text x="64" y="1082" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. export 与 import 的复合写法：只转发接口</text>
+<text x="64" y="1122" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果在一个模块之中，先输入后输出同一个</text>
+<text x="64" y="1152" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块，import 语句可以与 export 写在一起。</text>
+<text x="64" y="1182" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">写成一行以后，foo 和 bar 实际上并没有被</text>
+<text x="64" y="1212" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">导入当前模块，只是相当于对外转发这两个</text>
+<text x="64" y="1242" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">接口，导致当前模块不能直接使用它们。</text>
+<text x="64" y="1272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">接口改名和整体输出也可采用这种写法；</text>
+<text x="64" y="1302" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">默认接口写法：export { default } from &#x27;foo&#x27;;</text>
+<text x="64" y="1332" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">具名接口可改为默认接口，默认接口也可</text>
+<text x="64" y="1362" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">改名为具名接口；下面三种 import 语句</text>
+<text x="64" y="1392" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">没有对应的复合写法（提案提出补上）。</text>
+<rect x="530" y="1058" width="550" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1090" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：复合写法（节选）</text>
+<text x="550" y="1124" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo, bar } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1150" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 可以简单理解为</text>
+<text x="550" y="1176" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo, bar } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1202" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo, bar };</text>
+<text x="550" y="1228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 接口改名</text>
+<text x="550" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { foo as myFoo } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1280" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 整体输出</text>
+<text x="550" y="1306" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;my_module&#x27;;</text>
+<text x="550" y="1332" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口</text>
+<text x="550" y="1358" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default } from &#x27;foo&#x27;;</text>
+<text x="550" y="1384" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 具名接口改为默认接口</text>
+<text x="550" y="1410" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { es6 as default } from &#x27;./someModule&#x27;;</text>
+<text x="550" y="1436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 默认接口改名为具名接口</text>
+<text x="550" y="1462" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { default as es6 } from &#x27;./someModule&#x27;;</text>
+<rect x="40" y="1498" width="1040" height="386" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1498" width="8" height="386" rx="4" fill="#2563EB"/>
+<text x="64" y="1542" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 模块的继承：export * 与改名输出</text>
+<text x="64" y="1582" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块之间也可以继承。</text>
+<text x="64" y="1612" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">假设 circleplus 模块继承了 circle 模块：</text>
+<text x="64" y="1642" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export * 表示再输出 circle 模块的所有</text>
+<text x="64" y="1672" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">属性和方法；注意它会忽略 circle 模块的</text>
+<text x="64" y="1702" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">default 方法。</text>
+<text x="64" y="1732" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">然后输出自定义的 e 变量和默认方法。</text>
+<text x="64" y="1762" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也可将 circle 的属性或方法改名后再输出：</text>
+<text x="64" y="1792" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export { area as circleArea } from &#x27;circle&#x27;;</text>
+<text x="64" y="1822" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">加载：import * as math from &#x27;circleplus&#x27;;</text>
+<text x="64" y="1852" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import exp from &#x27;circleplus&#x27;; 调用 exp(math.e)。</text>
+<rect x="530" y="1518" width="550" height="346" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1550" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：circleplus.js 与加载（节选）</text>
+<text x="550" y="1584" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// circleplus.js</text>
+<text x="550" y="1610" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export * from &#x27;circle&#x27;;</text>
+<text x="550" y="1636" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var e = 2.71828182846;</text>
+<text x="550" y="1662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export default function(x) {</text>
+<text x="550" y="1688" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return Math.exp(x);</text>
+<text x="550" y="1714" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="1740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 改名输出</text>
+<text x="550" y="1766" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { area as circleArea } from &#x27;circle&#x27;;</text>
+<text x="550" y="1792" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="1818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import * as math from &#x27;circleplus&#x27;;</text>
+<text x="550" y="1844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import exp from &#x27;circleplus&#x27;;</text>
+<text x="550" y="1870" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(exp(math.e));</text>
+</svg>

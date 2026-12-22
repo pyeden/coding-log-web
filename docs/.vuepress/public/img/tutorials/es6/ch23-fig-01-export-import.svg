@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1832" width="1120" height="1832" role="img" aria-label="图 1 概述、严格模式与 export / import：ES6 模块是编译时加载、不是对象；模块自动采用严格模式，顶层 this 指向 undefined；export 输出对外接口、import 输入其他模块功能，含 as 重命名、只读、提升与静态执行等规则，示例取自原文">
+  <title>图 1 概述、严格模式与 export / import</title>
+  <desc>ES6 模块的设计思想是尽量的静态化，编译时就能确定依赖关系以及输入输出的变量；CommonJS 只能在运行时确定，称为运行时加载。ES6 模块自动采用严格模式，顶层 this 指向 undefined。export 规定模块的对外接口，必须与模块内部变量建立一一对应关系，输出的接口与值是动态绑定关系，只能出现在模块顶层。import 用于输入其他模块提供的功能，变量名必须与被导入模块对外接口的名称相同，输入变量只读，具有提升效果且静态执行，不能使用表达式和变量。示例取自原文。</desc>
+  <rect width="1120" height="1832" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 概述、严格模式与 export / import</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块独立文件 → 编译时加载 → 自动严格模式 → export 输出接口 → import 输入接口</text>
+<rect x="40" y="118" width="1040" height="380" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="118" width="8" height="380" rx="4" fill="#2563EB"/>
+<text x="64" y="162" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 概述：编译时加载 vs 运行时加载</text>
+<text x="64" y="202" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 模块不是对象，而是通过 export 命令</text>
+<text x="64" y="232" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">显式指定输出的代码，再通过 import 输入。</text>
+<text x="64" y="262" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">设计思想尽量静态化，编译时确定依赖关系</text>
+<text x="64" y="292" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">以及输入输出的变量。</text>
+<text x="64" y="322" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块是对象，只能在运行时确定，</text>
+<text x="64" y="352" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">称为“运行时加载”；ES6 在编译时就完成</text>
+<text x="64" y="382" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块加载，称为“编译时加载”或静态加载，</text>
+<text x="64" y="412" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">效率更高，且没法引用 ES6 模块本身。</text>
+<text x="64" y="442" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">好处：不再需要 UMD；浏览器新 API 可用</text>
+<text x="64" y="472" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块格式提供；不再需要对象作命名空间。</text>
+<rect x="530" y="138" width="550" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：CommonJS 模块与 ES6 模块（节选）</text>
+<text x="550" y="204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// CommonJS模块</text>
+<text x="550" y="230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let { stat, exists, readFile } = require(&#x27;fs&#x27;);</text>
+<text x="550" y="256" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 等同于</text>
+<text x="550" y="282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let _fs = require(&#x27;fs&#x27;);</text>
+<text x="550" y="308" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let stat = _fs.stat;</text>
+<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let exists = _fs.exists;</text>
+<text x="550" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">let readfile = _fs.readfile;</text>
+<text x="550" y="386" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6模块</text>
+<text x="550" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { stat, exists, readFile } from &#x27;fs&#x27;;</text>
+<rect x="40" y="520" width="1040" height="410" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="520" width="8" height="410" rx="4" fill="#059669"/>
+<text x="64" y="564" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 严格模式：模块自动采用，顶层 this 为 undefined</text>
+<text x="64" y="604" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 的模块自动采用严格模式，不管你</text>
+<text x="64" y="634" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">有没有在模块头部加上 &quot;use strict&quot;;。</text>
+<text x="64" y="664" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">限制：变量必须声明后再使用；函数参数</text>
+<text x="64" y="694" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不能有同名属性；不能使用 with 语句；</text>
+<text x="64" y="724" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不能对只读属性赋值；不能用前缀 0 表示</text>
+<text x="64" y="754" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">八进制数；不能删除不可删除的属性；</text>
+<text x="64" y="784" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">eval 和 arguments 不能被重新赋值；</text>
+<text x="64" y="814" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不能使用 arguments.callee；禁止 this</text>
+<text x="64" y="844" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">指向全局对象；增加了保留字。</text>
+<text x="64" y="874" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">尤其注意 this：ES6 模块顶层 this 指向</text>
+<text x="64" y="904" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">undefined，不应在顶层代码使用 this。</text>
+<rect x="530" y="540" width="550" height="370" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="572" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：严格模式的限制（节选）与顶层 this</text>
+<text x="550" y="606" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 严格模式由 ES5 引入，不属于 ES6</text>
+<text x="550" y="632" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 限制（节选）</text>
+<text x="550" y="658" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete prop          // 报错</text>
+<text x="550" y="684" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">delete global[prop]  // 只能删除属性</text>
+<text x="550" y="710" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">arguments.callee     // 不能使用</text>
+<text x="550" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">fn.caller / fn.arguments // 不能获取堆栈</text>
+<text x="550" y="762" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6 模块之中</text>
+<text x="550" y="788" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">this // undefined</text>
+<rect x="40" y="952" width="1040" height="438" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="952" width="8" height="438" rx="4" fill="#2563EB"/>
+<text x="64" y="996" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. export 命令：规定模块的对外接口</text>
+<text x="64" y="1036" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块功能主要由 export 和 import 构成：</text>
+<text x="64" y="1066" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export 用于规定模块的对外接口。</text>
+<text x="64" y="1096" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个模块就是一个独立的文件，内部所有</text>
+<text x="64" y="1126" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">变量外部无法获取，必须用 export 输出。</text>
+<text x="64" y="1156" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">可输出变量、函数或类；优先用大括号在</text>
+<text x="64" y="1186" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">脚本尾部集中输出；可用 as 关键字重命名。</text>
+<text x="64" y="1216" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export 规定的是对外接口，必须与模块</text>
+<text x="64" y="1246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内部变量建立一一对应关系：</text>
+<text x="64" y="1276" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export 1 报错；var m = 1; export m 报错。</text>
+<text x="64" y="1306" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">输出接口与值是动态绑定关系；export 只能</text>
+<text x="64" y="1336" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">出现在模块顶层，放函数/代码块内报错。</text>
+<rect x="530" y="972" width="550" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1004" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：export 的写法与规则（节选）</text>
+<text x="550" y="1038" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// profile.js</text>
+<text x="550" y="1064" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var firstName = &#x27;Michael&#x27;;</text>
+<text x="550" y="1090" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var lastName = &#x27;Jackson&#x27;;</text>
+<text x="550" y="1116" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var year = 1958;</text>
+<text x="550" y="1142" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 另一种写法</text>
+<text x="550" y="1168" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var firstName = &#x27;Michael&#x27;;</text>
+<text x="550" y="1194" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { firstName, lastName, year };</text>
+<text x="550" y="1220" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// as 重命名</text>
+<text x="550" y="1246" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export { v1 as streamV1, v2 as streamV2 };</text>
+<text x="550" y="1272" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正确接口</text>
+<text x="550" y="1298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {n as m};</text>
+<text x="550" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 动态绑定</text>
+<text x="550" y="1350" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export var foo = &#x27;bar&#x27;;</text>
+<text x="550" y="1376" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">setTimeout(() =&gt; foo = &#x27;baz&#x27;, 500);</text>
+<rect x="40" y="1412" width="1040" height="380" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1412" width="8" height="380" rx="4" fill="#059669"/>
+<text x="64" y="1456" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. import 命令：输入模块提供的功能</text>
+<text x="64" y="1496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import 接受一对大括号，变量名必须与被</text>
+<text x="64" y="1526" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">导入模块对外接口的名称相同；可用 as</text>
+<text x="64" y="1556" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">为输入变量重新取名字；输入的变量只读。</text>
+<text x="64" y="1586" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">from 指定模块位置，.js 后缀可以省略；</text>
+<text x="64" y="1616" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">只写模块名必须有配置文件。</text>
+<text x="64" y="1646" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import 具有提升效果，会提升到整个模块</text>
+<text x="64" y="1676" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">头部首先执行；静态执行，不能使用表达式</text>
+<text x="64" y="1706" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">和变量，也不能放在 if 结构中。</text>
+<text x="64" y="1736" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import 语句会执行所加载的模块；重复执行</text>
+<text x="64" y="1766" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">同一句只执行一次，import 语句是 Singleton。</text>
+<rect x="530" y="1432" width="550" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1464" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：import 的写法与规则（节选）</text>
+<text x="550" y="1498" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="1524" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { firstName, lastName, year }</text>
+<text x="550" y="1550" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  from &#x27;./profile.js&#x27;;</text>
+<text x="550" y="1576" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { lastName as surname } from &#x27;./profile.js&#x27;;</text>
+<text x="550" y="1602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {a} from &#x27;./xxx.js&#x27;</text>
+<text x="550" y="1628" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">a = {}; // Syntax Error : &#x27;a&#x27; is read-only;</text>
+<text x="550" y="1654" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 提升</text>
+<text x="550" y="1680" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">foo();</text>
+<text x="550" y="1706" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { foo } from &#x27;my_module&#x27;;</text>
+<text x="550" y="1732" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 仅执行模块</text>
+<text x="550" y="1758" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import &#x27;lodash&#x27;;</text>
+</svg>
