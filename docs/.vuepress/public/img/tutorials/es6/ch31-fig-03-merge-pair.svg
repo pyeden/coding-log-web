@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1848" width="1120" height="1848" role="img" aria-label="图 3：合并操作、配对操作与参考链接。合并操作分为 concat 和 concatMap 两种，前者将多个数组合成一个，后者先处理参数再将处理结果合成一个数组；配对操作分为 zip 和 zipWith 两种方法，zip 将两个队列的成员一一配对合成新队列并忽略较长队列多出的成员，zipWith 的第一个参数是函数；原文参考链接为 Mateo Gianolio 的 Haskell in ES6: Part 1。示例取自原文。">
+  <title>图 3 合并操作、配对操作与参考链接</title>
+  <desc>合并操作：f.concat([5], [27], [3]) 为 [5, 27, 3]，f.concatMap(x => 'hi ' + x, 1, [[2]], 3) 为 ['hi 1', 'hi 2', 'hi 3']；实现 let f = {}; f.concat = (...xs) => xs.reduce((a, b) => a.concat(b)); f.concatMap = (f, ...xs) => f.concat(xs.map(f));。配对操作：配对操作分为 zip 和 zipWith 两种方法；zip 操作将两个队列的成员一一配对，合成一个新的队列，如果两个队列不等长，较长的那个队列多出来的成员会被忽略；zipWith 操作的第一个参数是一个函数，然后会将后面的队列成员一一配对，输入该函数，返回值就组成一个新的队列；let a = [0, 1, 2]; let b = [3, 4, 5]; let c = [6, 7, 8]; f.zip(a, b) 为 [[0, 3], [1, 4], [2, 5]]，f.zipWith((a, b) => a + b, a, b, c) 为 [9, 12, 15]；zip 实现用 Math.min.apply(null, xs.map(x => x.length)) 取最短长度，zipWith 实现对 f.zip 的结果 map 后用 x.reduce(op)。参考链接：Mateo Gianolio, Haskell in ES6: Part 1，http://casualjavascript.com/?1。</desc>
+  <rect width="1120" height="1848" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 合并操作、配对操作与参考链接</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">concat 与 concatMap 合并数组，zip 与 zipWith 配对队列成员；示例取自原文</text>
+  <rect x="40" y="124" width="1040" height="432" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="432" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 合并操作：concat 与 concatMap</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 合并操作分为 concat 和 concatMap 两种</text>
+  <text x="64" y="232" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 前者就是将多个数组合成一个，后者则是先处理一下参数，然后再将处理结果合成一个数组</text>
+  <rect x="64" y="244" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="270" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.concat([5], [27], [3]) // [5, 27, 3]</text>
+  <text x="80" y="294" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.concatMap(x => 'hi ' + x, 1, [[2]], 3) // ['hi 1', 'hi 2', 'hi 3']</text>
+  <text x="64" y="378" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这两种方法的实现代码如下。</text>
+  <rect x="64" y="390" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="416" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let f = {};</text>
+  <text x="80" y="440" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.concat =</text>
+  <text x="80" y="464" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  (...xs) => xs.reduce((a, b) => a.concat(b));</text>
+  <text x="80" y="488" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.concatMap =</text>
+  <text x="80" y="512" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  (f, ...xs) => f.concat(xs.map(f));</text>
+  <rect x="40" y="576" width="1040" height="1086" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="576" width="8" height="1086" rx="4" fill="#059669"/>
+  <text x="64" y="620" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 配对操作：zip 与 zipWith</text>
+  <text x="64" y="654" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 配对操作分为 zip 和 zipWith 两种方法。</text>
+  <text x="64" y="684" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• zip 操作将两个队列的成员，一一配对，合成一个新的队列。</text>
+  <text x="64" y="714" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果两个队列不等长，较长的那个队列多出来的成员，会被忽略。</text>
+  <text x="64" y="744" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• zipWith 操作的第一个参数是一个函数，然后会将后面的队列成员一一配对</text>
+  <text x="64" y="774" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  输入该函数，返回值就组成一个新的队列。</text>
+  <text x="64" y="804" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 下面是例子。</text>
+  <rect x="64" y="816" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="842" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let a = [0, 1, 2];</text>
+  <text x="80" y="866" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let b = [3, 4, 5];</text>
+  <text x="80" y="890" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let c = [6, 7, 8];</text>
+  <text x="80" y="938" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.zip(a, b) // [[0, 3], [1, 4], [2, 5]]</text>
+  <text x="80" y="962" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.zipWith((a, b) => a + b, a, b, c) // [9, 12, 15]</text>
+  <text x="64" y="1022" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 上面代码中，zipWith 方法的第一个参数是一个求和函数，它将后面三个队列的成员，一一配对进行相加</text>
+  <text x="64" y="1052" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这两个方法的实现如下。</text>
+  <rect x="64" y="1064" width="960" height="578" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1090" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let f = {};</text>
+  <text x="80" y="1138" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.zip = (...xs) => {</text>
+  <text x="80" y="1162" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  let r = [];</text>
+  <text x="80" y="1186" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  let nple = [];</text>
+  <text x="80" y="1210" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  let length = Math.min.apply(null, xs.map(x => x.length));</text>
+  <text x="80" y="1258" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  for (var i = 0; i &lt; length; i++) {</text>
+  <text x="80" y="1282" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    xs.forEach(</text>
+  <text x="80" y="1306" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">      x => nple.push(x[i])</text>
+  <text x="80" y="1330" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    );</text>
+  <text x="80" y="1378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    r.push(nple);</text>
+  <text x="80" y="1402" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    nple = [];</text>
+  <text x="80" y="1426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  }</text>
+  <text x="80" y="1474" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return r;</text>
+  <text x="80" y="1498" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <text x="80" y="1546" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.zipWith = (op, ...xs) =></text>
+  <text x="80" y="1570" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  f.zip.apply(null, xs).map(</text>
+  <text x="80" y="1594" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    (x) => x.reduce(op)</text>
+  <text x="80" y="1618" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  );</text>
+  <rect x="40" y="1682" width="1040" height="148" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1682" width="8" height="148" rx="4" fill="#C2410C"/>
+  <text x="64" y="1726" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 参考链接</text>
+  <text x="64" y="1760" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mateo Gianolio, Haskell in ES6: Part 1</text>
+  <text x="64" y="1790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• http://casualjavascript.com/?1</text>
+</svg>

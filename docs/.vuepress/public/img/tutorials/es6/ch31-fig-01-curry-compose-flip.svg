@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1600" width="1120" height="1600" role="img" aria-label="图 1：柯里化、函数合成与参数倒置。柯里化将一个多参数的函数拆分成一系列函数，每个拆分后的函数都只接受一个参数；函数合成将多个函数合成一个函数；参数倒置改变函数前两个参数的顺序。示例取自原文。">
+  <title>图 1 柯里化、函数合成与参数倒置</title>
+  <desc>柯里化：function add (a, b) 返回 a + b，add(1, 1) 为 2；拆分成 function add (a) 返回 function (b) 返回 a + b，或 const add = x => y => x + y，const f = add(1)，f(1) 为 2。函数合成：const compose = f => g => x => f(g(x))，const f = compose (x => x * 4) (x => x + 3)，f(2) 为 20；compose 是函数合成器；柯里化用于将一个函数拆成多个函数，函数合成用于将多个函数合并成一个函数。参数倒置：var divide = (a, b) => a / b，var flip = f.flip(divide)，flip(10, 5) 为 0.5，flip(1, 10) 为 10；var three = (a, b, c) => [a, b, c]，flip(1, 2, 3) 为 [2, 1, 3]；实现为 fn => (a, b, ...args) => fn(b, a, ...args.reverse())。</desc>
+  <rect width="1120" height="1600" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 柯里化、函数合成与参数倒置</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">柯里化拆函数，函数合成合并函数，参数倒置改变前两个参数顺序；示例取自原文</text>
+  <rect x="40" y="124" width="1040" height="500" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="500" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 柯里化：把多参数函数拆成一系列单参数函数</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 柯里化（currying）指的是将一个多参数的函数拆分成一系列函数，每个拆分后的函数都只接受一个参数（unary）</text>
+  <rect x="64" y="214" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="240" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">function add (a, b) {</text>
+  <text x="80" y="264" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return a + b;</text>
+  <text x="80" y="288" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="336" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">add(1, 1) // 2</text>
+  <text x="64" y="392" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 拆分后的每个函数都只接受一个参数；也可以采用箭头函数写法：</text>
+  <rect x="64" y="404" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="430" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const add = x => y => x + y;</text>
+  <text x="80" y="454" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const f = add(1);</text>
+  <text x="80" y="478" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f(1) // 2</text>
+  <text x="64" y="566" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 函数 add 只接受一个参数 a，返回一个函数 f；函数 f 也只接受一个参数 b</text>
+  <rect x="40" y="644" width="1040" height="330" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="644" width="8" height="330" rx="4" fill="#059669"/>
+  <text x="64" y="688" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 函数合成：将多个函数合成一个函数</text>
+  <text x="64" y="722" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 函数合成（function composition）指的是，将多个函数合成一个函数</text>
+  <rect x="64" y="734" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="760" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const compose = f => g => x => f(g(x));</text>
+  <text x="80" y="808" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const f = compose (x => x * 4) (x => x + 3);</text>
+  <text x="80" y="832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f(2) // 20</text>
+  <text x="64" y="896" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 上面代码中，compose 就是一个函数合成器，用于将两个函数合成一个函数</text>
+  <text x="64" y="926" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 柯里化用于将一个函数拆成多个函数，函数合成用于将多个函数合并成一个函数</text>
+  <rect x="40" y="994" width="1040" height="580" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="994" width="8" height="580" rx="4" fill="#C2410C"/>
+  <text x="64" y="1038" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 参数倒置：改变函数前两个参数的顺序</text>
+  <text x="64" y="1072" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 参数倒置（flip）指的是改变函数前两个参数的顺序</text>
+  <rect x="64" y="1084" width="960" height="242" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1110" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var divide = (a, b) => a / b;</text>
+  <text x="80" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var flip = f.flip(divide);</text>
+  <text x="80" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">flip(10, 5) // 0.5</text>
+  <text x="80" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">flip(1, 10) // 10</text>
+  <text x="80" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var three = (a, b, c) => [a, b, c];</text>
+  <text x="80" y="1278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var flip = f.flip(three);</text>
+  <text x="80" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">flip(1, 2, 3); // => [2, 1, 3]</text>
+  <text x="64" y="1360" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 正常顺序 10 除以 5 等于 2；参数倒置以后得到的新函数，结果是 5 除以 10，得到 0.5</text>
+  <text x="64" y="1390" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果原函数有 3 个参数，则只颠倒前两个参数的位置</text>
+  <text x="64" y="1420" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 参数倒置的代码非常简单：</text>
+  <rect x="64" y="1432" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let f = {};</text>
+  <text x="80" y="1482" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.flip =</text>
+  <text x="80" y="1506" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  fn =></text>
+  <text x="80" y="1530" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    (a, b, ...args) => fn(b, a, ...args.reverse());</text>
+</svg>

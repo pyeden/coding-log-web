@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1464" width="1120" height="1464" role="img" aria-label="图 2：执行边界与队列操作。执行边界 until 指的是函数执行到满足条件为止，实现中如果满足条件就返回结果，否则不断递归执行；队列操作 head、last、tail、init 分别取出队列第一个非空成员、有限队列最后一个非空成员、除了队列头以外的其他非空成员、除了队列尾以外的其他非空成员。示例取自原文。">
+  <title>图 2 执行边界与队列操作</title>
+  <desc>执行边界：let condition = x => x > 100; let inc = x => x + 1; let until = f.until(condition, inc); until(0) 为 101；condition = x => x === 5; until = f.until(condition, inc); until(3) 为 5。实现：let f = {}; f.until = (condition, f) => (...args) => { var r = f.apply(null, args); return condition(r) ? r : f.until(condition, f)(r); }; 关键就是如果满足条件就返回结果，否则不断递归执行。队列操作：head 取出队列的第一个非空成员，last 取出有限队列的最后一个非空成员，tail 取出除了队列头以外的其他非空成员，init 取出除了队列尾以外的其他非空成员；例子 f.head(5, 27, 3, 1) 为 5，f.last(5, 27, 3, 1) 为 1，f.tail(5, 27, 3, 1) 为 [27, 3, 1]，f.init(5, 27, 3, 1) 为 [5, 27, 3]；实现为 xs[0]、xs.slice(-1)、Array.prototype.slice.call(xs, 1)、xs.slice(0, -1)。</desc>
+  <rect width="1120" height="1464" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 执行边界与队列操作</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">until 执行到满足条件为止并递归；队列操作 head、last、tail、init 取出首尾与其余成员；示例取自原文</text>
+  <rect x="40" y="124" width="1040" height="686" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="686" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 执行边界：函数执行到满足条件为止</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 执行边界（until）指的是函数执行到满足条件为止</text>
+  <rect x="64" y="214" width="960" height="266" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="240" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let condition = x => x > 100;</text>
+  <text x="80" y="264" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let inc = x => x + 1;</text>
+  <text x="80" y="288" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let until = f.until(condition, inc);</text>
+  <text x="80" y="336" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">until(0) // 101</text>
+  <text x="80" y="384" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">condition = x => x === 5;</text>
+  <text x="80" y="408" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">until = f.until(condition, inc);</text>
+  <text x="80" y="456" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">until(3) // 5</text>
+  <text x="64" y="512" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第一段的条件是执行到 x 大于 100 为止，所以 x 初值为 0 时，会一直执行到 101</text>
+  <text x="64" y="542" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第二段的条件是执行到等于 5 为止，所以 x 最后的值是 5</text>
+  <text x="64" y="572" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 执行边界的实现如下。</text>
+  <rect x="64" y="584" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="610" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let f = {};</text>
+  <text x="80" y="634" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.until = (condition, f) =></text>
+  <text x="80" y="658" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  (...args) => {</text>
+  <text x="80" y="682" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    var r = f.apply(null, args);</text>
+  <text x="80" y="706" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    return condition(r) ? r : f.until(condition, f)(r);</text>
+  <text x="80" y="730" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  };</text>
+  <text x="64" y="790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 上面代码的关键就是，如果满足条件就返回结果，否则不断递归执行。</text>
+  <rect x="40" y="844" width="1040" height="600" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="844" width="8" height="600" rx="4" fill="#059669"/>
+  <text x="64" y="888" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 队列操作：head、last、tail、init</text>
+  <text x="64" y="922" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 队列（list）操作包括以下几种。</text>
+  <rect x="64" y="934" width="960" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="962" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">head： 取出队列的第一个非空成员。</text>
+  <text x="80" y="988" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">last： 取出有限队列的最后一个非空成员。</text>
+  <text x="80" y="1014" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">tail： 取出除了“队列头”以外的其他非空成员。</text>
+  <text x="80" y="1040" font-size="16" font-weight="400" fill="#0F172A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">init： 取出除了“队列尾”以外的其他非空成员。</text>
+  <text x="64" y="1096" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 下面是例子。</text>
+  <rect x="64" y="1108" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.head(5, 27, 3, 1) // 5</text>
+  <text x="80" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.last(5, 27, 3, 1) // 1</text>
+  <text x="80" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.tail(5, 27, 3, 1) // [27, 3, 1]</text>
+  <text x="80" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.init(5, 27, 3, 1) // [5, 27, 3]</text>
+  <text x="64" y="1262" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 这些方法的实现如下。</text>
+  <rect x="64" y="1274" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let f = {};</text>
+  <text x="80" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.head = (...xs) => xs[0];</text>
+  <text x="80" y="1348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.last = (...xs) => xs.slice(-1);</text>
+  <text x="80" y="1372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.tail = (...xs) => Array.prototype.slice.call(xs, 1);</text>
+  <text x="80" y="1396" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f.init = (...xs) => xs.slice(0, -1);</text>
+</svg>
