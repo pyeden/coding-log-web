@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1474" width="1120" height="1474" role="img" aria-label="图 3：a1 = [undefined, undefined, undefined] 与 a2 = [, , ,] 在 length、in、hasOwnProperty、Object.keys、map 上的差异，规格 12.2.5 空位规则，以及 map 的 HasProperty 与 kPresent 流程和示例">
+  <title>图 3：数组的空位与数组的 map 方法</title>
+  <desc>数组的空位：a1 = [undefined, undefined, undefined]，a2 = [, , ,]；a1.length 与 a2.length 都是 3，a1[0] 与 a2[0] 都是 undefined，a1[0] === a2[0] 为 true；但 0 in a1 为 true、0 in a2 为 false，a1.hasOwnProperty(0) 为 true、a2.hasOwnProperty(0) 为 false，Object.keys(a1) 为 ["0", "1", "2"]、Object.keys(a2) 为 []，a1.map(n =&gt; 1) 为 [1, 1, 1]、a2.map(n =&gt; 1) 为 [, , ,]。规格 12.2.5 小节《数组的初始化》说：Array elements may be elided at the beginning, middle or end of the element list；被省略的成员不会被定义；如果被省略的成员是数组最后一个成员，则不会导致数组 length 属性增加；空位反映在 length 属性，位置的值是未定义、不存在，规格没说要为空位分配属性名，只为下一个元素的位置索引加 1。数组的 map 方法：规格 22.1.3.15 小节定义，算法 1 Let O be ToObject(this value). 2 ReturnIfAbrupt(O). 3 Let len be ToLength(Get(O, "length")). 4 ReturnIfAbrupt(len). 5 If IsCallable(callbackfn) is false, throw a TypeError exception. 6 If thisArg was supplied, let T be thisArg; else let T be undefined. 7 Let A be ArraySpeciesCreate(O, len). 8 ReturnIfAbrupt(A). 9 Let k be 0. 10 Repeat, while k &lt; len: 1 Let Pk be ToString(k). 2 Let kPresent be HasProperty(O, Pk). 3 ReturnIfAbrupt(kPresent). 4 If kPresent is true, then 1 Let kValue be Get(O, Pk). 2 ReturnIfAbrupt(kValue). 3 Let mappedValue be Call(callbackfn, T, «kValue, k, O»). 4 ReturnIfAbrupt(mappedValue). 5 Let status be CreateDataPropertyOrThrow (A, Pk, mappedValue). 6 ReturnIfAbrupt(status). 5 Increase k by 1. 11 Return A. 示例：const arr = [, , ,]; arr.map(n =&gt; { console.log(n); return 1; }) 返回 [, , ,]，回调里的 console.log 不会执行；V8 引擎的 ArrayMap / InnerArrayMap 实现与规格算法描述完全一致。示例取自原文。</desc>
+  <rect width="1120" height="1474" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 数组的空位与数组的 map 方法</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">长度都为 3、读取都是 undefined → 四种运算结果不同 → 12.2.5 空位规则与 22.1.3.15 map 流程</text>
+  <rect x="40" y="120" width="1040" height="560" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="120" width="8" height="560" rx="4" fill="#059669"/>
+  <text x="64" y="164" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 数组的空位：a1 与 a2 的四个差异</text>
+  <text x="64" y="194" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• a1 的成员是三个 undefined；a2 的成员是三个空位。</text>
+  <text x="64" y="220" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 两者 length 都是 3，a1[0] 与 a2[0] 读取都是</text>
+  <text x="64" y="246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  undefined，a1[0] === a2[0] 为 true。</text>
+  <text x="64" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 但 0 in a1 为 true、0 in a2 为 false；</text>
+  <text x="64" y="298" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  a1.hasOwnProperty(0) 为 true、a2.hasOwnProperty(0)</text>
+  <text x="64" y="324" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  为 false。</text>
+  <text x="64" y="350" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Object.keys(a1) 为 ["0", "1", "2"]，</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  Object.keys(a2) 为 []。</text>
+  <text x="64" y="402" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• a1.map(n =&gt; 1) 为 [1, 1, 1]，</text>
+  <text x="64" y="428" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  a2.map(n =&gt; 1) 为 [, , ,]。</text>
+  <text x="64" y="454" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 规格 12.2.5 小节《数组的初始化》：逗号前没有任何</text>
+  <text x="64" y="480" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  表达式时，数组 length 加 1，并相应增加其后成员的</text>
+  <text x="64" y="506" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  位置索引；被省略的成员不会被定义；如果被省略的</text>
+  <text x="64" y="532" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  成员是数组最后一个成员，则不会导致 length 增加。</text>
+  <text x="64" y="558" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 空位的值未定义、不存在；读取得到 undefined；规格</text>
+  <text x="64" y="584" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  没说要为空位分配属性名（位置索引），只说要为下一个</text>
+  <text x="64" y="610" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  元素的位置索引加 1。</text>
+  <rect x="570" y="160" width="470" height="500" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="590" y="190" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：四种运算结果（a1 与 a2）</text>
+  <text x="590" y="226" font-size="16" font-weight="700" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">运算</text>
+  <text x="770" y="226" font-size="16" font-weight="700" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">a1</text>
+  <text x="940" y="226" font-size="16" font-weight="700" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">a2</text>
+  <line x1="590" y1="238" x2="1020" y2="238" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="590" y="268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">0 in</text>
+  <text x="770" y="268" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">true</text>
+  <text x="940" y="268" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">false</text>
+  <line x1="590" y1="280" x2="1020" y2="280" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="590" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">hasOwnProperty(0)</text>
+  <text x="770" y="300" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">true</text>
+  <text x="940" y="300" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">false</text>
+  <line x1="590" y1="312" x2="1020" y2="312" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="590" y="332" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">Object.keys</text>
+  <text x="770" y="332" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">["0", "1", "2"]</text>
+  <text x="940" y="332" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">[]</text>
+  <line x1="590" y1="344" x2="1020" y2="344" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="590" y="364" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">map(n =&gt; 1)</text>
+  <text x="770" y="364" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">[1, 1, 1]</text>
+  <text x="940" y="364" font-size="16" font-weight="400" fill="#334155" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">[, , ,]</text>
+  <line x1="590" y1="376" x2="1020" y2="376" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="590" y="394" width="430" height="100" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="604" y="424" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a1 = [undefined, undefined,</text>
+  <text x="604" y="446" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">              undefined];</text>
+  <text x="604" y="468" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const a2 = [, , ,];</text>
+  <text x="590" y="526" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">a1 与 a2 长度都是 3，每个位置读取都是 undefined</text>
+  <text x="590" y="556" font-size="16" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">但四种运算结果都不一样（原文）</text>
+  <text x="590" y="590" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">a2 取不到属性名；a2 的 map 没有发生遍历</text>
+  <text x="590" y="624" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">→ 空位位置的值是未定义，即这个值是不存在的</text>
+  <rect x="40" y="704" width="1040" height="746" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="704" width="8" height="746" rx="4" fill="#2563EB"/>
+  <text x="64" y="748" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 数组的 map 方法（22.1.3.15 小节）：规格流程解读</text>
+  <rect x="56" y="766" width="492" height="660" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="796" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let O be ToObject(this value).</text>
+  <text x="76" y="818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. ReturnIfAbrupt(O).</text>
+  <text x="76" y="840" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">3. Let len be ToLength(Get(O, "length")).</text>
+  <text x="76" y="862" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">4. ReturnIfAbrupt(len).</text>
+  <text x="76" y="884" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">5. If IsCallable(callbackfn) is false,</text>
+  <text x="76" y="906" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   throw a TypeError exception.</text>
+  <text x="76" y="928" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">6. If thisArg was supplied, let T be thisArg;</text>
+  <text x="76" y="950" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   else let T be undefined.</text>
+  <text x="76" y="972" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">7. Let A be ArraySpeciesCreate(O, len).</text>
+  <text x="76" y="994" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">8. ReturnIfAbrupt(A).</text>
+  <text x="76" y="1016" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">9. Let k be 0.</text>
+  <text x="76" y="1038" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">10. Repeat, while k &lt; len</text>
+  <text x="76" y="1060" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   1. Let Pk be ToString(k).</text>
+  <text x="76" y="1082" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   2. Let kPresent be HasProperty(O, Pk).</text>
+  <text x="76" y="1104" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   3. ReturnIfAbrupt(kPresent).</text>
+  <text x="76" y="1126" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   4. If kPresent is true, then</text>
+  <text x="76" y="1148" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      1. Let kValue be Get(O, Pk).</text>
+  <text x="76" y="1170" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      2. ReturnIfAbrupt(kValue).</text>
+  <text x="76" y="1192" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      3. Let mappedValue be Call(callbackfn,</text>
+  <text x="76" y="1214" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">         T, «kValue, k, O»).</text>
+  <text x="76" y="1236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      4. ReturnIfAbrupt(mappedValue).</text>
+  <text x="76" y="1258" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      5. Let status be CreateDataPropertyOrThrow</text>
+  <text x="76" y="1280" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">         (A, Pk, mappedValue).</text>
+  <text x="76" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">      6. ReturnIfAbrupt(status).</text>
+  <text x="76" y="1324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   5. Increase k by 1.</text>
+  <text x="76" y="1346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">11. Return A.</text>
+  <rect x="572" y="766" width="492" height="660" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="592" y="798" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：全是空位的数组与 map（示例）</text>
+  <rect x="592" y="814" width="452" height="146" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="606" y="846" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const arr = [, , ,];</text>
+  <text x="606" y="872" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">arr.map(n =&gt; {</text>
+  <text x="606" y="898" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  console.log(n);</text>
+  <text x="606" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  return 1;</text>
+  <text x="606" y="950" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">}) // [, , ,]</text>
+  <text x="592" y="1042" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 全是空位的数组，前面步骤都没有问题。</text>
+  <text x="592" y="1072" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 进入第 10 步中第 2 步时，kPresent 会报错，</text>
+  <text x="592" y="1098" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  因为空位对应的属性名，对于数组来说是不</text>
+  <text x="592" y="1124" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  存在的，因此就会返回，不会进行后面的步骤。</text>
+  <text x="592" y="1158" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 回调函数里的 console.log 根本不会执行，</text>
+  <text x="592" y="1184" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  整个 map 方法返回一个全是空位的新数组。</text>
+  <text x="592" y="1218" font-size="16" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 原文：V8 引擎对 map 方法的实现，与规格的</text>
+  <text x="592" y="1244" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  算法描述完全一致（ArrayMap / InnerArrayMap）。</text>
+  <text x="592" y="1278" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 关键判断：HasProperty(O, Pk) 决定 kPresent；</text>
+  <text x="592" y="1304" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  只有为 true 才 Get(O, Pk) 并 Call(callbackfn,</text>
+  <text x="592" y="1330" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  T, «kValue, k, O»)。</text>
+</svg>

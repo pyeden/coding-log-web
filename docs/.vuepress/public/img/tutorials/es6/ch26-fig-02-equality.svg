@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1754" width="1120" height="1754" role="img" aria-label="图 2：相等运算符 == 的总体描述、12 步算法与译文、=== 出现在第 3 步的 Strict Equality Comparison，以及 0 == null 走到第 12 步返回 false 的走查">
+  <title>图 2：相等运算符 == 的 12 步算法与严格相等 ===</title>
+  <desc>相等运算符：== 是一个很让人头痛的运算符，语法行为多变、不符合直觉；规格 7.2.12 小节描述它。规格对每种语法行为的描述分两部分：先是总体的行为描述，然后是实现的算法细节。总体描述只有一句话：The comparison x == y, where x and y are values, produces true or false. 意思是相等运算符用于比较两个值，返回 true 或 false。算法共 12 步：1 ReturnIfAbrupt(x). 2 ReturnIfAbrupt(y). 3 If Type(x) is the same as Type(y), then Return the result of performing Strict Equality Comparison x === y. 4 If x is null and y is undefined, return true. 5 If x is undefined and y is null, return true. 6 If Type(x) is Number and Type(y) is String, return the result of the comparison x == ToNumber(y). 7 If Type(x) is String and Type(y) is Number, return the result of the comparison ToNumber(x) == y. 8 If Type(x) is Boolean, return the result of the comparison ToNumber(x) == y. 9 If Type(y) is Boolean, return the result of the comparison x == ToNumber(y). 10 If Type(x) is either String, Number, or Symbol and Type(y) is Object, then return the result of the comparison x == ToPrimitive(y). 11 If Type(x) is Object and Type(y) is either String, Number, or Symbol, then return the result of the comparison ToPrimitive(x) == y. 12 Return false. 走查 0 == null：0 的类型是数值，null 的类型是 Null（规格 4.3.13 小节的规定，是内部 Type 运算的结果，跟 typeof 运算符无关），前 11 步都得不到结果，要到第 12 步才能得到 false，原文示例为 0 == null // false。示例取自原文。</desc>
+  <rect width="1120" height="1754" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 相等运算符：== 的 12 步算法与严格相等 ===</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">规格 7.2.12 小节：先总体描述，后算法细节 → Type 相同转入 Strict Equality Comparison → 走查 0 == null</text>
+  <rect x="40" y="120" width="1040" height="360" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="120" width="8" height="360" rx="4" fill="#2563EB"/>
+  <text x="64" y="164" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 规格对相等运算符（==）的描述</text>
+  <text x="64" y="194" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 相等运算符（==）语法行为多变、不符合直觉。</text>
+  <text x="64" y="221" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 规格对每种语法行为的描述分两部分：先总体的</text>
+  <text x="64" y="248" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  行为描述，然后是实现的算法细节。</text>
+  <text x="64" y="275" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 7.2.12 小节是对相等运算符（==）的描述。</text>
+  <text x="64" y="302" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 总体描述只有一句话（见右）。</text>
+  <text x="64" y="329" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 原文问：0 == null 的值是多少？</text>
+  <rect x="590" y="160" width="450" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="610" y="190" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：总体描述（7.2.12 小节）</text>
+  <text x="610" y="224" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">The comparison x == y, where x and y are</text>
+  <text x="610" y="250" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">values, produces true or false.</text>
+  <text x="610" y="286" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">相等运算符用于比较两个值，返回 true 或 false。</text>
+  <text x="610" y="326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">0 == null</text>
+  <text x="610" y="354" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">请问它的值是多少？</text>
+  <rect x="40" y="504" width="1040" height="838" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="504" width="8" height="838" rx="4" fill="#2563EB"/>
+  <text x="64" y="548" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 算法细节（7.2.12 小节）：12 步逐条读（原文与译文）</text>
+  <rect x="56" y="566" width="492" height="752" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="76" y="598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. ReturnIfAbrupt(x).</text>
+  <text x="76" y="622" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 x 不是正常值（比如抛出一个错误），中断执行。</text>
+  <text x="76" y="652" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. ReturnIfAbrupt(y).</text>
+  <text x="76" y="676" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 y 不是正常值，中断执行。</text>
+  <text x="76" y="712" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">3. If Type(x) is the same as Type(y), then</text>
+  <text x="76" y="734" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   Return the result of performing Strict</text>
+  <text x="76" y="756" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   Equality Comparison x === y.</text>
+  <text x="76" y="782" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 与 Type(y) 相同，执行严格</text>
+  <text x="76" y="806" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">相等运算 x === y。</text>
+  <text x="76" y="838" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">4. If x is null and y is undefined,</text>
+  <text x="76" y="860" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   return true.</text>
+  <text x="76" y="886" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 x 是 null，y 是 undefined，返回 true。</text>
+  <text x="76" y="916" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">5. If x is undefined and y is null,</text>
+  <text x="76" y="938" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   return true.</text>
+  <text x="76" y="964" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 x 是 undefined，y 是 null，返回 true。</text>
+  <text x="76" y="994" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">6. If Type(x) is Number and Type(y) is String,</text>
+  <text x="76" y="1016" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   return the result of the comparison</text>
+  <text x="76" y="1038" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   x == ToNumber(y).</text>
+  <text x="76" y="1064" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 是数值，Type(y) 是字符串，</text>
+  <text x="76" y="1088" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回 x == ToNumber(y) 的结果。</text>
+  <rect x="572" y="566" width="492" height="752" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="592" y="598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">7. If Type(x) is String and Type(y) is Number,</text>
+  <text x="592" y="620" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   return the result of the comparison</text>
+  <text x="592" y="642" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   ToNumber(x) == y.</text>
+  <text x="592" y="668" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 是字符串，Type(y) 是数值，</text>
+  <text x="592" y="692" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回 ToNumber(x) == y 的结果。</text>
+  <text x="592" y="722" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">8. If Type(x) is Boolean, return the result of</text>
+  <text x="592" y="744" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   the comparison ToNumber(x) == y.</text>
+  <text x="592" y="770" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 是布尔值，返回 ToNumber(x) == y</text>
+  <text x="592" y="794" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的结果。</text>
+  <text x="592" y="824" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">9. If Type(y) is Boolean, return the result of</text>
+  <text x="592" y="846" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   the comparison x == ToNumber(y).</text>
+  <text x="592" y="872" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(y) 是布尔值，返回 x == ToNumber(y)</text>
+  <text x="592" y="896" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的结果。</text>
+  <text x="592" y="926" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">10. If Type(x) is either String, Number, or</text>
+  <text x="592" y="948" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    Symbol and Type(y) is Object, then return</text>
+  <text x="592" y="970" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    the result of the comparison</text>
+  <text x="592" y="992" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    x == ToPrimitive(y).</text>
+  <text x="592" y="1018" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 是字符串或数值或 Symbol 值，</text>
+  <text x="592" y="1042" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Type(y) 是对象，返回 x == ToPrimitive(y) 的</text>
+  <text x="592" y="1066" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">结果。</text>
+  <text x="592" y="1096" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">11. If Type(x) is Object and Type(y) is either</text>
+  <text x="592" y="1118" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    String, Number, or Symbol, then return the</text>
+  <text x="592" y="1140" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    result of the comparison</text>
+  <text x="592" y="1162" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">    ToPrimitive(x) == y.</text>
+  <text x="592" y="1188" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果 Type(x) 是对象，Type(y) 是字符串或数值或</text>
+  <text x="592" y="1212" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Symbol 值，返回 ToPrimitive(x) == y 的</text>
+  <text x="592" y="1236" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">结果。</text>
+  <text x="592" y="1266" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">12. Return false.</text>
+  <text x="592" y="1290" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回 false。</text>
+  <rect x="40" y="1366" width="1040" height="364" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1366" width="8" height="364" rx="4" fill="#EA580C"/>
+  <text x="64" y="1410" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 走查 0 == null：前 11 步都得不到结果，第 12 步返回 false</text>
+  <text x="64" y="1444" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 0 的类型是数值，null 的类型是 Null（规格 4.3.13</text>
+  <text x="64" y="1471" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  小节；这是内部 Type 运算的结果，跟 typeof 无关）。</text>
+  <text x="64" y="1498" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 1、2 步 ReturnIfAbrupt：0 与 null 都是正常值。</text>
+  <text x="64" y="1525" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 3 步 Type(0) 与 Type(null) 不同，不进入严格相等。</text>
+  <text x="64" y="1552" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 4、5 步要求 null 与 undefined 互比，都不匹配。</text>
+  <text x="64" y="1579" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 6 到 11 步：Type(0) 为 Number、Type(null) 为</text>
+  <text x="64" y="1606" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  Null，均不满足。</text>
+  <text x="64" y="1633" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第 12 步：Return false。</text>
+  <rect x="590" y="1406" width="450" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="610" y="1438" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：0 == null 与两种相等算法</text>
+  <text x="610" y="1470" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">0 == null // false</text>
+  <text x="610" y="1504" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">“The comparison x == y, where x and y are</text>
+  <text x="610" y="1528" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">values, produces true or false.”</text>
+  <text x="610" y="1564" font-size="16" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">== 与 === 的衔接：</text>
+  <text x="610" y="1594" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">==：7.2.12 小节，算法共 12 步</text>
+  <text x="610" y="1620" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">===：== 算法第 3 步，Type(x) 与 Type(y) 相同</text>
+  <text x="610" y="1646" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">时，返回执行严格相等运算 x === y 的结果</text>
+  <text x="610" y="1672" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">即 Strict Equality Comparison。</text>
+</svg>

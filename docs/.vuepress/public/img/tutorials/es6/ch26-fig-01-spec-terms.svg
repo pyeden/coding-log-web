@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1762" width="1120" height="1762" role="img" aria-label="图 1：规格文件 26 章 545 页、抽象操作、Record 和 field、[[Notation]]、Completion Record，以及 ReturnIfAbrupt 与 ?、! 三种标准流程写法">
+  <title>图 1：读懂 ECMAScript 规格的概述、术语与抽象操作标准流程</title>
+  <desc>概述：规格文件是计算机语言的官方标准，详细描述语法规则和实现方法；一般没有必要阅读规格，除非你要写编译器；遇到疑难的语法问题可以查看规格，规格是解决问题的“最后一招”；ES6 规格共 26 章，A4 打印 545 页，第 1 到 3 章介绍文件本身，第 4 章总体设计，第 5 到 8 章宏观描述（第 5 章名词解释和写法、第 6 章数据类型、第 7 章抽象操作、第 8 章代码如何运行），第 9 到 26 章具体语法。术语：抽象操作是引擎的内部方法，外部不能调用，例 Boolean(value) 第一步 Let b be ToBoolean(value). 中 ToBoolean 是抽象操作；Record 的每组键值对称为 field，包含键名 key 和键值 value；[[Notation]] 用来指代 field 的键名，obj 的 Prototype 写成 obj.[[Prototype]]，这类属性一般是对象的内部属性，所有 JavaScript 函数都有内部属性 [[Call]]，示例 F.[[Call]](V, argumentsList)；Completion Record 的 [[Type]] 有 normal、return、throw、break、continue 五种值，normal 为 normal completion，其他为 abrupt completion，开发者只需关注 throw。标准流程：完整 4 步 Let resultCompletionRecord be AbstractOp().、If resultCompletionRecord is an abrupt completion, return resultCompletionRecord.、Let result be resultCompletionRecord.[[Value]].、return result.；简写 Let result be AbstractOp().、ReturnIfAbrupt(result).、return result.，ReturnIfAbrupt 代表第二步和第三步，有报错返回错误，否则取出值；? AbstractOp() 表示可能报错，! AbstractOp() 表示不会报错、返回一定是 normal completion。示例取自原文。</desc>
+  <rect width="1120" height="1762" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 读懂 ECMAScript 规格：概述、术语与标准流程</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">规格文件 26 章 545 页 → 抽象操作、Record 和 field、[[Notation]]、Completion Record → ReturnIfAbrupt 与 ? / ! 简写</text>
+  <rect x="40" y="120" width="1040" height="360" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="120" width="8" height="360" rx="4" fill="#2563EB"/>
+  <text x="64" y="164" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 概述：规格文件是什么、什么时候查</text>
+  <text x="64" y="194" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 规格文件是计算机语言的官方标准，详细描述语法</text>
+  <text x="64" y="220" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  规则和实现方法。</text>
+  <text x="64" y="246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 一般没有必要阅读规格，除非你要写编译器：规格写得</text>
+  <text x="64" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  非常抽象和精炼，又缺乏实例，不容易理解。</text>
+  <text x="64" y="298" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 遇到疑难的语法问题、实在找不到答案，可以查看规格，</text>
+  <text x="64" y="324" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  了解语言标准是怎么说的；规格是解决问题的「最后</text>
+  <text x="64" y="350" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  一招」。</text>
+  <text x="64" y="376" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ES6 规格共 26 章，A4 打印足足 545 页；第 1 到 3 章</text>
+  <text x="64" y="402" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  介绍文件本身；第 4 章总体设计；第 5 到 8 章是语</text>
+  <text x="64" y="428" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  言宏观层面的描述；第 9 到 26 章介绍具体的语法。</text>
+  <text x="64" y="454" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 一般用户除第 4 章外，用到时查阅相关章节即可。</text>
+  <rect x="590" y="160" width="450" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="610" y="190" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：规格文件的章节（概述）</text>
+  <text x="610" y="222" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 1–3 章：对文件本身的介绍</text>
+  <text x="610" y="252" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 4 章：对这门语言总体设计的描述</text>
+  <text x="610" y="282" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 5 章：规格的名词解释和写法的介绍</text>
+  <text x="610" y="312" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 6 章：数据类型</text>
+  <text x="610" y="342" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 7 章：语言内部用到的抽象操作</text>
+  <text x="610" y="372" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 8 章：代码如何运行</text>
+  <text x="610" y="402" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第 9–26 章：介绍具体的语法</text>
+  <text x="610" y="434" font-size="16" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">26 章 · A4 打印 545 页</text>
+  <rect x="40" y="504" width="1040" height="520" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="504" width="8" height="520" rx="4" fill="#059669"/>
+  <text x="64" y="548" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 术语：抽象操作、Record 和 field、[[Notation]]、Completion Record</text>
+  <text x="64" y="584" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 抽象操作（abstract operations）：引擎的一些内部</text>
+  <text x="64" y="610" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  方法，外部不能调用；规格定义行为，留给引擎自己</text>
+  <text x="64" y="636" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  实现。例：Boolean(value) 的第一步</text>
+  <text x="82" y="656" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let b be ToBoolean(value).</text>
+  <text x="64" y="696" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Record 和 field：键值对（key-value map）的数据</text>
+  <text x="64" y="722" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  结构称为 Record，每组键值对称为 field，包含键名</text>
+  <text x="64" y="748" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  key 和键值 value。</text>
+  <text x="64" y="782" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• [[Notation]] 用来指代 field 的键名：obj 的</text>
+  <text x="64" y="808" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  Prototype 属性写成 obj.[[Prototype]]；这类属性一般</text>
+  <text x="64" y="834" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  是对象的内部属性；所有 JavaScript 函数都有内部属性</text>
+  <text x="64" y="860" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  [[Call]]。</text>
+  <text x="64" y="894" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Completion Record：每个语句都会返回一个，表示运行</text>
+  <text x="64" y="920" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  结果；[[Type]] 有 normal、return、throw、break、</text>
+  <text x="64" y="946" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  continue 五种值。normal 称 normal completion；</text>
+  <text x="64" y="972" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">  其他为 abrupt completion，开发者只需关注 throw。</text>
+  <rect x="590" y="544" width="450" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="610" y="576" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：[[Call]] 与 Completion Record</text>
+  <text x="610" y="608" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">F.[[Call]](V, argumentsList)</text>
+  <text x="610" y="636" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">F 是函数对象，[[Call]] 是内部方法</text>
+  <text x="610" y="664" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">V 是 [[Call]] 运行时 this 的值</text>
+  <text x="610" y="692" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">argumentsList 是调用时传入的参数</text>
+  <text x="610" y="724" font-size="16" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">[[Type]] 的五种取值：</text>
+  <text x="610" y="754" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">normal</text>
+  <text x="610" y="780" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">return</text>
+  <text x="610" y="806" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">throw</text>
+  <text x="610" y="832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">break</text>
+  <text x="610" y="858" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">continue</text>
+  <text x="610" y="892" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">[[Type]] 为 normal：normal completion</text>
+  <text x="610" y="920" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">其他值：abrupt completion</text>
+  <text x="610" y="948" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">开发者只需关注 throw（运行出错）</text>
+  <text x="610" y="976" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">break、continue、return 只在特定场景</text>
+  <rect x="40" y="1048" width="1040" height="690" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1048" width="8" height="690" rx="4" fill="#EA580C"/>
+  <text x="64" y="1092" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 抽象操作的标准流程：完整写法、ReturnIfAbrupt 与 ? / !</text>
+  <text x="64" y="1128" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">完整流程（原文）</text>
+  <text x="64" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let resultCompletionRecord be AbstractOp().</text>
+  <text x="64" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. If resultCompletionRecord is an abrupt</text>
+  <text x="64" y="1204" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">   completion, return resultCompletionRecord.</text>
+  <text x="64" y="1228" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">3. Let result be resultCompletionRecord.[[Value]].</text>
+  <text x="64" y="1252" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">4. return result.</text>
+  <text x="64" y="1288" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">简写一：ReturnIfAbrupt</text>
+  <text x="64" y="1318" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let result be AbstractOp().</text>
+  <text x="64" y="1342" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. ReturnIfAbrupt(result).</text>
+  <text x="64" y="1366" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">3. return result.</text>
+  <text x="64" y="1398" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ReturnIfAbrupt(result) 代表上面的第二步和第三步：</text>
+  <text x="64" y="1424" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">有报错就返回错误，否则取出值。</text>
+  <text x="64" y="1460" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">简写二：? 与 !</text>
+  <text x="64" y="1490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let result be ? AbstractOp().</text>
+  <text x="64" y="1514" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. return result.</text>
+  <text x="64" y="1546" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">? 代表 AbstractOp() 可能会报错，一旦报错就返回错误，</text>
+  <text x="64" y="1572" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则取出值。</text>
+  <text x="64" y="1604" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">1. Let result be ! AbstractOp().</text>
+  <text x="64" y="1628" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">2. return result.</text>
+  <text x="64" y="1660" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">! 代表 AbstractOp() 不会报错，返回的一定是 normal</text>
+  <text x="64" y="1686" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">completion，总是可以取出值。</text>
+  <rect x="590" y="1088" width="450" height="610" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="610" y="1120" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文示例阅读步骤（标准流程）</text>
+  <rect x="610" y="1140" width="410" height="64" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="628" y="1168" font-size="16" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">① 调用 AbstractOp()</text>
+  <text x="628" y="1192" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">得到 resultCompletionRecord</text>
+  <line x1="815" y1="1206" x2="815" y2="1216" stroke="#64748B" stroke-width="2"/>
+  <polygon points="809,1214 821,1214 815,1224" fill="#64748B"/>
+  <rect x="610" y="1226" width="410" height="64" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="628" y="1254" font-size="16" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">② 是 abrupt completion？</text>
+  <text x="628" y="1278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">返回 resultCompletionRecord</text>
+  <line x1="815" y1="1292" x2="815" y2="1302" stroke="#64748B" stroke-width="2"/>
+  <polygon points="809,1300 821,1300 815,1310" fill="#64748B"/>
+  <rect x="610" y="1312" width="410" height="64" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="628" y="1340" font-size="16" font-weight="700" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">③ 否则取 [[Value]]</text>
+  <text x="628" y="1364" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">记为 result</text>
+  <line x1="815" y1="1378" x2="815" y2="1388" stroke="#64748B" stroke-width="2"/>
+  <polygon points="809,1386 821,1386 815,1396" fill="#64748B"/>
+  <rect x="610" y="1398" width="410" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="628" y="1430" font-size="16" font-weight="700" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">④ return result</text>
+  <text x="610" y="1482" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">② 是分岔点，对应 ReturnIfAbrupt(result)</text>
+  <text x="610" y="1512" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">? 在调用处表示可能报错；! 表示不会报错</text>
+  <text x="610" y="1546" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">完整流程第 3 步从 resultCompletionRecord 取出</text>
+  <text x="610" y="1572" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">[[Value]] 记为 result，第 4 步 return result。</text>
+  <text x="610" y="1608" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">Let result be ! AbstractOp().</text>
+  <text x="610" y="1638" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回一定是 normal completion，总能取出值。</text>
+</svg>
