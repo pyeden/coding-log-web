@@ -22,10 +22,10 @@
   <rect x="40" y="542" width="1040" height="466" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="542" width="8" height="466" rx="4" fill="#059669"/>
   <text x="64" y="586" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. SharedArrayBuffer：主线程与 Worker 线程共享同一块内存</text>
-  <text x="64" y="620" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ES2017 引入；API 与 ArrayBuffer 一模一样，唯一的区别是后者无法共享数据；本身无法读写，必须在上面建立视图，然后通过视</text>
-  <text x="82" y="646" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图读写</text>
-  <text x="64" y="676" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Worker 线程与主线程通过 postMessage() 通信；postMessage 的参数是 SharedArrayBuffer 对象，Worker 线程从事件的 da</text>
-  <text x="82" y="702" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ta 属性取到数据</text>
+  <text x="64" y="620" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ES2017 引入；API 与 ArrayBuffer 一模一样，唯一的区别是后者无法共享数据；本身无法读写，必须在上面建立视图，然后通过</text>
+  <text x="82" y="646" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">视图读写</text>
+  <text x="64" y="676" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Worker 线程与主线程通过 postMessage() 通信；postMessage 的参数是 SharedArrayBuffer 对象，Worker 线程从事件的</text>
+  <text x="82" y="702" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">data 属性取到数据</text>
   <rect x="64" y="722" width="960" height="266" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="80" y="748" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 主线程</text>
   <text x="80" y="772" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const sharedBuffer = new SharedArrayBuffer(1024);</text>
@@ -40,8 +40,8 @@
   <rect x="40" y="1032" width="1040" height="504" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
   <rect x="40" y="1032" width="8" height="504" rx="4" fill="#C2410C"/>
   <text x="64" y="1076" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Atomics 对象：保证共享内存的操作都是“原子性”的</text>
-  <text x="64" y="1110" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ia[112]++ 是不正确的：这行语句会被编译成多条机器指令，无法保证不会插入其他线程的指令；要改写成 Atomics.add(ia, 112, </text>
-  <text x="82" y="1136" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1)</text>
+  <text x="64" y="1110" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• ia[112]++ 是不正确的：这行语句会被编译成多条机器指令，无法保证不会插入其他线程的指令；要改写成</text>
+  <text x="82" y="1136" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Atomics.add(ia, 112, 1)</text>
   <rect x="64" y="1156" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="80" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">ia[112]++;               // 错误</text>
   <text x="80" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Atomics.add(ia, 112, 1); // 正确</text>

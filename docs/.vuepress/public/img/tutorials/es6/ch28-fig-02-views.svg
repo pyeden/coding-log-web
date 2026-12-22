@@ -36,8 +36,8 @@
   <text x="80" y="804" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"></text>
   <text x="80" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const buffer = new ArrayBuffer(24);</text>
   <text x="80" y="852" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const dv = new DataView(buffer);</text>
-  <text x="64" y="904" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 3 个属性：buffer（返回对应的 ArrayBuffer 对象）、byteLength（返回占据的内存字节长度）、byteOffset（返回当前视图从对</text>
-  <text x="82" y="930" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">应的 ArrayBuffer 对象的哪个字节开始）</text>
+  <text x="64" y="904" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 3 个属性：buffer（返回对应的 ArrayBuffer 对象）、byteLength（返回占据的内存字节长度）、byteOffset（返回当前视图</text>
+  <text x="82" y="930" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">从对应的 ArrayBuffer 对象的哪个字节开始）</text>
   <text x="64" y="960" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 8 个 get：getInt8、getUint8、getInt16、getUint16、getInt32、getUint32、getFloat32、getFloat64</text>
   <text x="64" y="990" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 8 个 set：setInt8、setUint8、setInt16、setUint16、setInt32、setUint32、setFloat32、setFloat64</text>
   <text x="64" y="1020" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• get 的参数都是一个字节序号（不能是负数，否则会报错）；set 的第一个参数是字节序号，第二个参数为写入的数据</text>
