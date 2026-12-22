@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1264" viewBox="0 0 1120 1264" role="img" aria-label="图 3 理解 useState 与使用多个 state 变量：React 在重复渲染时记住 count 当前的值并提供最新值，setCount 更新 count；ExampleWithManyStates 声明 age 42、fruit banana、todos 学习 Hook，handleOrangeClick 调用 setFruit 传入 orange；更新 state 变量总是替换它而不是合并它">
+<title>图 3 理解 useState 与使用多个 state 变量</title>
+<desc>上部是理解 useState：声明 count 并设为 0，React 在重复渲染时记住当前值，以及为什么叫 useState 而不叫 createState；中部是 ExampleWithManyStates 的三个 state 变量与 handleOrangeClick；下部说明更新 state 变量总是替换它而不是合并它。</desc>
+<rect width="1120" height="1264" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="60" font-size="28" fill="#2563EB" font-weight="700">图 3 理解 useState 与使用多个 state 变量</text>
+<text x="40" y="94" font-size="17" fill="#475569">React 会在重复渲染时记住 state 当前的值；更新 state 变量总是替换它而不是合并它</text>
+<rect x="32" y="110" width="1056" height="420" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="150" font-size="24" fill="#1D4ED8" font-weight="700">理解useState</text>
+<text x="56" y="188" font-size="16" fill="#1E293B">我们声明了一个叫 count 的 state 变量，然后把它设为 0。</text>
+<text x="56" y="220" font-size="16" fill="#1E293B">React 会在重复渲染时记住它当前的值，并且提供最新的值给我们的函数。</text>
+<text x="56" y="252" font-size="16" fill="#1E293B">我们可以通过调用 setCount 来更新当前的 count。</text>
+<rect x="56" y="270" width="1008" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="300" font-size="16" fill="#0F172A">import React, { useState } from 'react';</text>
+<text x="78" y="330" font-size="16" fill="#0F172A">function Example() {</text>
+<text x="78" y="352" font-size="16" fill="#0F172A">  // 声明一个叫 "count" 的 state 变量</text>
+<text x="78" y="374" font-size="16" fill="#0F172A">  const [count, setCount] = useState(0);</text>
+</g>
+<text x="56" y="444" font-size="16" fill="#1E293B">为什么叫 useState 而不叫 createState？“Create” 可能不是很准确，因为 state 只在组件首次渲染的时候被创建。</text>
+<text x="56" y="476" font-size="16" fill="#1E293B">在下一次重新渲染时，useState 返回给我们当前的 state。否则它就不是 “state”了！</text>
+<text x="56" y="508" font-size="16" fill="#1E293B">这也是 Hook 的名字总是以 use 开头的一个原因。</text>
+<rect x="32" y="554" width="1056" height="410" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="594" font-size="24" fill="#047857" font-weight="700">使用多个 state 变量</text>
+<text x="56" y="630" font-size="16" fill="#1E293B">将 state 变量声明为一对 [something, setSomething] 也很方便，允许给不同的 state 变量取不同的名称：</text>
+<rect x="56" y="644" width="1008" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="672" font-size="16" fill="#0F172A">function ExampleWithManyStates() {</text>
+<text x="78" y="694" font-size="16" fill="#0F172A">  // 声明多个 state 变量</text>
+<text x="78" y="716" font-size="16" fill="#0F172A">  const [age, setAge] = useState(42);</text>
+<text x="78" y="738" font-size="16" fill="#0F172A">  const [fruit, setFruit] = useState('banana');</text>
+<text x="78" y="760" font-size="16" fill="#0F172A">  const [todos, setTodos] = useState([{ text: '学习 Hook' }]);</text>
+</g>
+<text x="56" y="812" font-size="16" fill="#1E293B">在以上组件中，我们有局部变量 age，fruit 和 todos，并且我们可以单独更新它们：</text>
+<rect x="56" y="826" width="1008" height="118" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="854" font-size="16" fill="#0F172A">  function handleOrangeClick() {</text>
+<text x="78" y="876" font-size="16" fill="#0F172A">    // 和 this.setState({ fruit: 'orange' }) 类似</text>
+<text x="78" y="898" font-size="16" fill="#0F172A">    setFruit('orange');</text>
+<text x="78" y="920" font-size="16" fill="#0F172A">  }</text>
+</g>
+<rect x="32" y="988" width="1056" height="256" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="1028" font-size="24" fill="#C2410C" font-weight="700">更新 state 变量总是替换它而不是合并它</text>
+<text x="56" y="1064" font-size="16" fill="#1E293B">你不必使用多个 state 变量。State 变量可以很好地存储对象和数组，</text>
+<text x="56" y="1096" font-size="16" fill="#1E293B">因此，你仍然可以将相关数据分为一组。然而，不像 class 中的 this.setState，</text>
+<text x="56" y="1128" font-size="16" fill="#1E293B">更新 state 变量总是替换它而不是合并它。</text>
+<text x="56" y="1160" font-size="16" fill="#1E293B">把所有 state 都放在同一个 useState 调用中，或是每一个字段都对应一个 useState 调用，</text>
+<text x="56" y="1192" font-size="16" fill="#1E293B">这两方式都能跑通；如果 state 的逻辑开始变得复杂，推荐用 reducer 来管理它，或使用自定义 Hook。</text>
+<text x="56" y="1224" font-size="16" fill="#475569">原文在 FAQ 中提供了更多关于分离独立 state 变量的建议。</text>
+</g>
+</svg>
