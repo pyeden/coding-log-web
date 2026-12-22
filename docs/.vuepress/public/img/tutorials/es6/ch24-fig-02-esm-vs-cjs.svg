@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1910" width="1120" height="1910" role="img" aria-label="图 2 ES6 模块与 CommonJS 模块的差异：值的拷贝 vs 值的引用 → 运行时加载 vs 编译时输出接口 → 动态引用与只读接口">
+  <title>图 2 ES6 模块与 CommonJS 模块的差异</title>
+  <desc>两个重大差异：CommonJS 模块输出的是一个值的拷贝、是运行时加载；ES6 模块输出的是值的引用、是编译时输出接口。CommonJS 加载的是一个对象（module.exports 属性），只有在脚本运行完才会生成；ES6 模块不是对象，对外接口是静态定义，在代码静态解析阶段生成。值的拷贝：lib.js 输出 counter 与 incCounter，main.js 中 mod.counter 两次都是 3，因为原始类型的值会被缓存；改成取值器 get counter() 后输出 3 和 4。值的引用：import 生成只读引用，执行时到被加载模块取值，像 Unix 系统的符号连接，ES6 模块是动态引用且不会缓存值；lib.js 的 counter 输出 3、4，m1.js 的 foo 由 bar 变 baz。只读与同一实例：obj.prop = 123 可以，obj = {} 报 TypeError；export 通过接口输出同一个值，x.js 的 c.add() 与 y.js 的 c.show() 让 main.js 输出 1。示例取自原文。</desc>
+  <rect width="1120" height="1910" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 ES6 模块与 CommonJS 模块的差异</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">值的拷贝 vs 值的引用 → 运行时加载 vs 编译时输出接口 → 动态引用与只读接口</text>
+<rect x="40" y="118" width="1040" height="370" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="118" width="8" height="370" rx="4" fill="#2563EB"/>
+<text x="64" y="162" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 两个重大差异</text>
+<text x="64" y="202" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块输出的是一个值的拷贝，ES6 模块输出</text>
+<text x="64" y="230" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的是值的引用。</text>
+<text x="64" y="258" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块是运行时加载，ES6 模块是编译时输出</text>
+<text x="64" y="286" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">接口。</text>
+<text x="64" y="314" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第二个差异是因为 CommonJS 加载的是一个对象（即 </text>
+<text x="64" y="342" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">module.exports 属性），该对象只有在脚本运行完才会</text>
+<text x="64" y="370" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">生成。</text>
+<text x="64" y="398" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">而 ES6 模块不是对象，它的对外接口只是一种静态定义</text>
+<text x="64" y="426" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">，在代码静态解析阶段就会生成。</text>
+<rect x="530" y="138" width="550" height="330" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：值的拷贝 vs 值的引用（main.js 节选）</text>
+<text x="550" y="202" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// CommonJS：main.js</text>
+<text x="550" y="226" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var mod = require('./lib');</text>
+<text x="550" y="250" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(mod.counter);  // 3</text>
+<text x="550" y="274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">mod.incCounter();</text>
+<text x="550" y="298" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(mod.counter); // 3</text>
+<text x="550" y="322" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6：main.js</text>
+<text x="550" y="370" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { counter, incCounter } from './lib';</text>
+<text x="550" y="394" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(counter); // 3</text>
+<text x="550" y="418" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">incCounter();</text>
+<text x="550" y="442" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(counter); // 4</text>
+<rect x="40" y="512" width="1040" height="466" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="512" width="8" height="466" rx="4" fill="#059669"/>
+<text x="64" y="556" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. CommonJS：输出的是值的拷贝</text>
+<text x="64" y="596" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块输出的是值的拷贝，也就是说，一旦输</text>
+<text x="64" y="624" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">出一个值，模块内部的变化就影响不到这个值。</text>
+<text x="64" y="652" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">lib.js 输出内部变量 counter 和改写这个变量的内部方</text>
+<text x="64" y="680" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">法 incCounter。</text>
+<text x="64" y="708" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main.js 中 mod.counter 先输出 3，调用 </text>
+<text x="64" y="736" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">mod.incCounter() 后再输出仍然是 3。</text>
+<text x="64" y="764" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">这是因为 mod.counter 是一个原始类型的值，会被缓存</text>
+<text x="64" y="792" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">；除非写成一个函数，才能得到内部变动后的值。</text>
+<text x="64" y="820" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">把 counter 写成取值器函数 get counter() 后，再执</text>
+<text x="64" y="848" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">行 main.js 就可以正确读取内部变量 counter 的变动，</text>
+<text x="64" y="876" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">输出 3 和 4。</text>
+<rect x="530" y="532" width="550" height="426" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="564" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：lib.js 的取值器与 main.js 输出（javascript）</text>
+<text x="550" y="596" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// lib.js</text>
+<text x="550" y="620" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var counter = 3;</text>
+<text x="550" y="644" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function incCounter() {</text>
+<text x="550" y="668" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  counter++;</text>
+<text x="550" y="692" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="716" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">module.exports = {</text>
+<text x="550" y="740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  get counter() {</text>
+<text x="550" y="764" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return counter</text>
+<text x="550" y="788" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  },</text>
+<text x="550" y="812" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  incCounter: incCounter,</text>
+<text x="550" y="836" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">};</text>
+<text x="550" y="860" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="884" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">$ node main.js</text>
+<text x="550" y="908" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">3</text>
+<text x="550" y="932" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">4</text>
+<rect x="40" y="1002" width="1040" height="450" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1002" width="8" height="450" rx="4" fill="#2563EB"/>
+<text x="64" y="1046" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. ES6：输出的是值的引用（动态引用）</text>
+<text x="64" y="1086" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">JS 引擎对脚本静态分析的时候，遇到模块加载命令 </text>
+<text x="64" y="1114" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import，就会生成一个只读引用；等到脚本真正执行时</text>
+<text x="64" y="1142" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">，再根据这个只读引用，到被加载的那个模块里面去取值</text>
+<text x="64" y="1170" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">。</text>
+<text x="64" y="1198" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 的 import 有点像 Unix 系统的“符号连接”，原始</text>
+<text x="64" y="1226" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">值变了，import 加载的值也会跟着变。</text>
+<text x="64" y="1254" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">因此 ES6 模块是动态引用，并且不会缓存值，模块里面</text>
+<text x="64" y="1282" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的变量绑定其所在的模块。</text>
+<text x="64" y="1310" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">lib.js 用 export let counter = 3; 与 export </text>
+<text x="64" y="1338" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">function incCounter()，main.js 先输出 3，调用 </text>
+<text x="64" y="1366" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">incCounter() 再输出 4。</text>
+<text x="64" y="1394" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">m1.js 的 foo 刚加载时等于 bar，过了 500 毫秒又变为 </text>
+<text x="64" y="1422" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">baz；m2.js 输出 bar、baz。</text>
+<rect x="530" y="1022" width="550" height="330" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1054" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：ES6 版本的 lib.js 与 main.js（javascript）</text>
+<text x="550" y="1086" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// lib.js</text>
+<text x="550" y="1110" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export let counter = 3;</text>
+<text x="550" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export function incCounter() {</text>
+<text x="550" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  counter++;</text>
+<text x="550" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1230" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="1254" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { counter, incCounter } from './lib';</text>
+<text x="550" y="1278" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(counter); // 3</text>
+<text x="550" y="1302" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">incCounter();</text>
+<text x="550" y="1326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(counter); // 4</text>
+<rect x="40" y="1476" width="1040" height="394" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1476" width="8" height="394" rx="4" fill="#EA580C"/>
+<text x="64" y="1520" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. 只读接口与同一实例</text>
+<text x="64" y="1560" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">由于 ES6 输入的模块变量只是一个“符号连接”，所以</text>
+<text x="64" y="1588" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">这个变量是只读的，对它进行重新赋值会报错。</text>
+<text x="64" y="1616" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">obj.prop = 123; 可以；obj = {}; 报 TypeError。因为</text>
+<text x="64" y="1644" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">变量 obj 指向的地址是只读的，不能重新赋值，好比 </text>
+<text x="64" y="1672" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main.js 创造了一个名为 obj 的 const 变量。</text>
+<text x="64" y="1700" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">最后，export 通过接口输出的是同一个值；不同的脚本</text>
+<text x="64" y="1728" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">加载这个接口，得到的都是同样的实例。</text>
+<text x="64" y="1756" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">mod.js 输出 C 的实例 c；x.js 调用 c.add()，y.js 调</text>
+<text x="64" y="1784" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">用 c.show()，main.js 依次加载 x 与 y，输出 1。</text>
+<rect x="530" y="1496" width="550" height="354" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1528" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：只读接口与同一实例（javascript 节选）</text>
+<text x="550" y="1560" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// lib.js</text>
+<text x="550" y="1584" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export let obj = {};</text>
+<text x="550" y="1608" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1632" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js</text>
+<text x="550" y="1656" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import { obj } from './lib';</text>
+<text x="550" y="1680" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">obj.prop = 123; // OK</text>
+<text x="550" y="1704" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">obj = {}; // TypeError</text>
+<text x="550" y="1728" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1752" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// mod.js</text>
+<text x="550" y="1776" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export let c = new C();</text>
+<text x="550" y="1800" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// x.js: c.add(); y.js: c.show();</text>
+<text x="550" y="1824" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// main.js: import './x'; import './y';</text>
+</svg>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1998" width="1120" height="1998" role="img" aria-label="图 3 Node.js 加载与循环加载：.mjs / type 规则 → main / exports → 互相加载 → 内部变量 → CommonJS 与 ES6 循环加载对比">
+  <title>图 3 Node.js 加载与循环加载</title>
+  <desc>Node.js 加载：Node.js 有自己的 CommonJS 格式，与 ES6 模块不兼容，从 v13.2 开始默认打开 ES6 模块支持；ES6 模块采用 .mjs 后缀，或在 package.json 指定 type 字段为 module；.mjs 总是 ES6 模块，.cjs 总是 CommonJS，.js 取决于 type 设置；require 不能加载 .mjs，.mjs 里也不能用 require；main 指定入口，exports 优先级高于 main，支持子目录别名、main 的别名与条件加载；ES6 加载 CommonJS 只能整体加载或使用 module.createRequire()，CommonJS 加载 ES6 只能 import()；加载路径必须完整，.mjs 支持 URL 路径，只支持本地 file: 与 data: 协议和相对路径，import 是异步加载；ES6 模块顶层 this 指向 undefined，arguments、require、module、exports、__filename、__dirname 不存在。循环加载：CommonJS require 第一次加载执行整个脚本并生成内存对象，之后到缓存取值；循环加载只输出已经执行的部分，b.js 看到 a.done = false，main.js 最后看到 a.done=true, b.done=true。ES6 模块是动态引用，变量不被缓存；a.mjs 与 b.mjs 循环时直接 console.log(foo) 报 ReferenceError: foo is not defined；把 foo 写成函数利用提升后输出 b.mjs、foo、a.mjs、bar，改成函数表达式会报错；SystemJS 的 even / odd 例子中 m.even(10) 后 m.counter 为 6，m.even(20) 后为 17，改写成 CommonJS 报 TypeError: even is not a function。示例取自原文。</desc>
+  <rect width="1120" height="1998" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 Node.js 加载与循环加载</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">.mjs / type 规则 → main / exports → 互相加载 → 内部变量 → CommonJS 与 ES6 循环加载对比</text>
+<rect x="40" y="118" width="1040" height="514" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="118" width="8" height="514" rx="4" fill="#2563EB"/>
+<text x="64" y="162" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 概述：.mjs、package.json type 与混用</text>
+<text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Node.js 有自己的 CommonJS 模块格式，与 ES6 模块不兼容</text>
+<text x="64" y="227" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">；从 v13.2 版本开始默认打开了 ES6 模块支持。</text>
+<text x="64" y="252" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Node.js 要求 ES6 模块采用 .mjs 后缀文件名；遇到 .mjs 就</text>
+<text x="64" y="277" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">认为它是 ES6 模块，默认启用严格模式，不必在每个模块文件</text>
+<text x="64" y="302" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">顶部指定 "use strict"。</text>
+<text x="64" y="327" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果不希望将后缀名改成 .mjs，可以在项目的 package.json</text>
+<text x="64" y="352" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"> 中指定 type 字段为 module，该目录里面的 JS 脚本就被解</text>
+<text x="64" y="377" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">释成 ES6 模块。</text>
+<text x="64" y="402" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果还要使用 CommonJS，需要将后缀名都改成 .cjs；没有 </text>
+<text x="64" y="427" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">type 字段或 type 字段为 commonjs，则 .js 脚本会被解释</text>
+<text x="64" y="452" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">成 CommonJS 模块。</text>
+<text x="64" y="477" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">总结：.mjs 文件总是以 ES6 模块加载，.cjs 文件总是以 </text>
+<text x="64" y="502" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块加载，.js 文件的加载取决于 package.json </text>
+<text x="64" y="527" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">里面 type 字段的设置。</text>
+<text x="64" y="552" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不要混用：require 命令不能加载 .mjs 文件，会报错，只有 </text>
+<text x="64" y="577" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import 命令才可以；反过来 .mjs 文件里面也不能使用 </text>
+<text x="64" y="602" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">require 命令，必须使用 import。</text>
+<rect x="530" y="138" width="550" height="266" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="170" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：type 字段与运行（javascript / bash）</text>
+<text x="550" y="202" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// package.json</text>
+<text x="550" y="224" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">{</text>
+<text x="550" y="246" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">   "type": "module"</text>
+<text x="550" y="268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="290" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="312" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"># 解释成 ES6 模块</text>
+<text x="550" y="334" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">$ node my-app.js</text>
+<text x="550" y="356" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// .js → CommonJS；.cjs → CommonJS；.mjs → ES6 模块</text>
+<rect x="40" y="656" width="1040" height="614" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="656" width="8" height="614" rx="4" fill="#059669"/>
+<text x="64" y="700" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Node.js 加载：main / exports、互相加载、路径与内部变量</text>
+<text x="64" y="740" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main 字段指定入口文件：import 时 Node.js 会到 </text>
+<text x="64" y="765" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">./node_modules 目录寻找模块，再按 package.json 的 </text>
+<text x="64" y="790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">main 字段执行入口文件；用 require() 加载会报错，因为 </text>
+<text x="64" y="815" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 不能处理 export 命令。</text>
+<text x="64" y="840" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">exports 字段优先级高于 main 字段：支持子目录别名、main</text>
+<text x="64" y="865" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"> 的别名（别名为 .，还可简写成 exports 字段的值）、条件加</text>
+<text x="64" y="890" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">载（require 与 default）；只有支持 ES6 的 Node.js 才认</text>
+<text x="64" y="915" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">识，可用来兼容旧版本。</text>
+<text x="64" y="940" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 模块加载 CommonJS：只能整体加载，不能只加载单一的</text>
+<text x="64" y="965" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">输出项；也可用 Node.js 内置的 module.createRequire() </text>
+<text x="64" y="990" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">方法变通。</text>
+<text x="64" y="1015" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 模块加载 ES6：require 命令不能加载 ES6 模块</text>
+<text x="64" y="1040" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">，会报错，只能使用 import() 这个方法加载。</text>
+<text x="64" y="1065" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Node.js 的内置模块可以整体加载，也可以加载指定的输出项</text>
+<text x="64" y="1090" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">。</text>
+<text x="64" y="1115" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">加载路径必须给出脚本的完整路径、不能省略后缀；.mjs 支</text>
+<text x="64" y="1140" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">持 URL 路径，参数不同会加载多次并保存成不同的缓存；只支</text>
+<text x="64" y="1165" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">持本地 file: / data: 协议与相对路径；import 是异步加载。</text>
+<text x="64" y="1190" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内部变量：ES6 模块顶层 this 指向 undefined；arguments</text>
+<text x="64" y="1215" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">、require、module、exports、__filename、__dirname </text>
+<text x="64" y="1240" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在 ES6 模块中不存在。</text>
+<rect x="530" y="676" width="550" height="552" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="708" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：main / exports 与互相加载（节选）</text>
+<text x="550" y="740" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ./node_modules/es-module-package/package.json</text>
+<text x="550" y="762" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">{</text>
+<text x="550" y="784" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  "type": "module",</text>
+<text x="550" y="806" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  "main": "./src/index.js"</text>
+<text x="550" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="850" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="872" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// exports 字段的优先级高于 main 字段</text>
+<text x="550" y="894" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">{</text>
+<text x="550" y="916" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  "exports": {</text>
+<text x="550" y="938" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    "require": "./main.cjs",</text>
+<text x="550" y="960" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    "default": "./main.js"</text>
+<text x="550" y="982" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+<text x="550" y="1004" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+<text x="550" y="1026" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1048" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6 加载 CommonJS：只能整体加载</text>
+<text x="550" y="1070" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import packageMain from 'commonjs-package';</text>
+<text x="550" y="1092" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 报错：import { method } from 'commonjs-package';</text>
+<text x="550" y="1114" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1136" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// CommonJS 加载 ES6：只能 import()</text>
+<text x="550" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">(async () =&gt; {</text>
+<text x="550" y="1180" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  await import('./my-app.mjs');</text>
+<text x="550" y="1202" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">})();</text>
+<rect x="40" y="1294" width="1040" height="680" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+<rect x="40" y="1294" width="8" height="680" rx="4" fill="#EA580C"/>
+<text x="64" y="1338" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 循环加载：CommonJS 与 ES6 模块的对比</text>
+<text x="64" y="1378" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 加载原理：require 第一次加载执行整个脚本，在</text>
+<text x="64" y="1403" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内存生成对象 { id, exports, loaded, ... }；以后到 exports </text>
+<text x="64" y="1428" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">取值，不再执行模块，而是到缓存取值。</text>
+<text x="64" y="1453" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">CommonJS 循环加载只输出已经执行的部分：a.js 先 </text>
+<text x="64" y="1478" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">exports.done = false 再 require('./b.js')；b.js 取到的 </text>
+<text x="64" y="1503" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">a.done 为 false；main.js 最后看到 a.done=true, </text>
+<text x="64" y="1528" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">b.done=true。</text>
+<text x="64" y="1553" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">危险写法 var foo = require('a').foo; 用的是部分加载时的</text>
+<text x="64" y="1578" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">值；安全写法 var a = require('a');。</text>
+<text x="64" y="1603" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ES6 模块是动态引用，变量不会被缓存；a.mjs 与 b.mjs 循</text>
+<text x="64" y="1628" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">环时直接 console.log(foo) 报 ReferenceError: foo is </text>
+<text x="64" y="1653" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">not defined。</text>
+<text x="64" y="1678" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">解决：把 foo 写成函数利用提升，输出 b.mjs、foo、a.mjs</text>
+<text x="64" y="1703" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">、bar；改成函数表达式会报错。</text>
+<text x="64" y="1728" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">SystemJS 的 even / odd：m.even(10) 后 m.counter 为 6</text>
+<text x="64" y="1753" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">；m.even(20) 后为 17；改写成 CommonJS 报 TypeError: </text>
+<text x="64" y="1778" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">even is not a function。</text>
+<rect x="530" y="1314" width="550" height="640" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="1346" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：CommonJS 与 ES6 循环加载（节选）</text>
+<text x="550" y="1378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// CommonJS：a.js</text>
+<text x="550" y="1400" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">exports.done = false;</text>
+<text x="550" y="1422" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var b = require('./b.js');</text>
+<text x="550" y="1444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('在 a.js 之中，b.done = %j', b.done);</text>
+<text x="550" y="1466" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">exports.done = true;</text>
+<text x="550" y="1488" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('a.js 执行完毕');</text>
+<text x="550" y="1510" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1532" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// b.js</text>
+<text x="550" y="1554" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">exports.done = false;</text>
+<text x="550" y="1576" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var a = require('./a.js');</text>
+<text x="550" y="1598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('在 b.js 之中，a.done = %j', a.done);</text>
+<text x="550" y="1620" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">exports.done = true;</text>
+<text x="550" y="1642" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('b.js 执行完毕');</text>
+<text x="550" y="1664" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+<text x="550" y="1686" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// ES6：a.mjs</text>
+<text x="550" y="1708" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {bar} from './b';</text>
+<text x="550" y="1730" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('a.mjs');</text>
+<text x="550" y="1752" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(bar());</text>
+<text x="550" y="1774" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function foo() { return 'foo' }</text>
+<text x="550" y="1796" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {foo};</text>
+<text x="550" y="1818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// b.mjs</text>
+<text x="550" y="1840" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">import {foo} from './a';</text>
+<text x="550" y="1862" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log('b.mjs');</text>
+<text x="550" y="1884" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">console.log(foo());</text>
+<text x="550" y="1906" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function bar() { return 'bar' }</text>
+<text x="550" y="1928" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">export {bar};</text>
+</svg>
