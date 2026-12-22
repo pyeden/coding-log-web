@@ -219,7 +219,7 @@
 218,P4,书稿/《Git》学习笔记,docs/《Git》学习笔记/20.文档笔记/80.Git工具-查看修订版本.md,/pages/c984d1/,Git工具-查看修订版本,1,3286,已图文,,,,,
 219,P4,书稿/《Git》学习笔记,docs/《Git》学习笔记/20.文档笔记/90.Git工具-交互式暂存.md,/pages/76d859/,Git工具-交互式暂存,0,1306,已上线,pm,1093507,2026-12-23-tutorial-git-ch90-1093507,2026-12-23,3新图(git add -i/git add -p与hunk选项/工作流小结)+教程骨架; 原文2节+10代码块逐字保留; 结尾本书完结段(Git共14篇)+上一章/pages/a399b3/; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200
 220,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/01.基础.md,/pages/0796ba76b4b55368,基础,0,4638,已上线,pm,1e2a9cd,2026-12-23-tutorial-js-ch01-1e2a9cd,2026-12-23,3新图(名词概念+类型转换/错误类型/throw+try-catch-finally+console)+教程骨架; 原文5节+9子节+22四级+40代码块逐字保留; ui PASS改图1加原文已有String({a:1}); QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/74d2ab3fbfeaaa68 200
-221,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/02.内置对象.md,/pages/74d2ab3fbfeaaa68,内置对象,0,34045,开发中,coder,,,,
+221,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/02.内置对象.md,/pages/74d2ab3fbfeaaa68,内置对象,0,34045,已上线,pm,c44e3a1,2026-12-23-tutorial-js-ch02-c44e3a1,2026-12-23,3新图(Object要点/RegExp+JSON/本篇地图)+教程骨架; 原文59节+94子节+28四级+375代码块逐字保留(168KB超大章分段组装); ui PASS修图2错字图3箭头压线; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/659b5af5e2e704e0 200
 222,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/03.面向对象.md,/pages/659b5af5e2e704e0,面向对象,0,17640,待改造,,,,,
 223,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/04.异步操作.md,/pages/d61b1cb4cdac1f63,异步操作,0,3465,待改造,,,,,
 224,P4,书稿/《JavaScript教程》笔记,docs/《JavaScript教程》笔记/05.DOM.md,/pages/7d961b8030c6099e,DOM,3,36630,已图文,,,,,
