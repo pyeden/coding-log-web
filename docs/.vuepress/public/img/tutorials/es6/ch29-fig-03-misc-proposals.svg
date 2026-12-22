@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1936" width="1120" height="1936" role="img" aria-label="图 3：双冒号运算符、Realm API、#! 命令与 import.meta。函数绑定运算符是并排的两个冒号 ::，左边是对象、右边是函数，foo::bar 等同于 bar.bind(foo)，foo::bar(...arguments) 等同于 bar.apply(foo, arguments)，结果还是对象时可链式写法；Realm API 提供沙箱功能，new Realm().global 提供新的顶层对象，evaluate() 运行代码，沙箱只运行 ECMAScript 提供的 API，console 是宿主环境提供的，可用 intrinsics inherit 继承；提案为 JavaScript 脚本引入 #! 命令，写在脚本或模块文件第一行，引擎把它当作注释；import.meta 只能在模块内部使用，返回对象，一般有 import.meta.url 与 import.meta.scriptElement。示例取自原文。">
+  <title>图 3 双冒号运算符、Realm API、#! 命令与 import.meta</title>
+  <desc>双冒号运算符：foo::bar 等同于 bar.bind(foo)，foo::bar(...arguments) 等同于 bar.apply(foo, arguments)，const hasOwnProperty = Object.prototype.hasOwnProperty 与 obj::hasOwnProperty(key)；左边为空时 ::obj.foo 等同于 obj::obj.foo，let log = ::console.log 等同于 console.log.bind(console)；链式写法 getPlayers() ::map ::takeWhile ::forEach。Realm API：const globalOne = window; const globalTwo = new Realm().global; globalOne.evaluate('1 + 2') 与 globalTwo.evaluate('1 + 2') 都为 3；a1.prototype === a2.prototype 为 false；globalTwo.evaluate('console.log(1)') 报错 console is undefined；globalTwo.console = globalOne.console；new Realm({ intrinsics: 'inherit' }) 的 r2.global.JSON === JSON 为 true。#!/bin/sh、#!/usr/bin/env python；#!/usr/bin/env node、export {}、console.log(1)；$ node hello.js 与 $ hello.js。import.meta：new URL('data.txt', import.meta.url)；import.meta.url 在 Node.js 返回 file:///home/user/foo.js；import.meta.scriptElement.dataset.foo 返回 abc。</desc>
+  <rect width="1120" height="1936" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 双冒号运算符、Realm API、#! 命令与 import.meta</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">双冒号运算符用来取代 call、apply、bind；Realm API 提供沙箱；#! 指定脚本执行器；import.meta 返回模块元信息</text>
+  <rect x="40" y="132" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="132" width="8" height="420" rx="4" fill="#2563EB"/>
+  <text x="64" y="176" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 双冒号运算符：函数绑定（function bind）</text>
+  <text x="64" y="210" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 箭头函数可以绑定 this 对象，但箭头函数并不适用于所有场合；提案提出“函数绑定”运算符</text>
+  <text x="64" y="236" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 函数绑定运算符是并排的两个冒号（::）；左边是一个对象，右边是一个函数，自动将左边对象绑定为 this</text>
+  <rect x="64" y="246" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="272" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">foo::bar;</text>
+  <text x="80" y="296" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 等同于</text>
+  <text x="80" y="320" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">bar.bind(foo);</text>
+  <text x="64" y="370" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果双冒号左边为空，右边是一个对象的方法，则等于将该方法绑定在该对象上面：::obj.foo 等同于 obj::obj.foo</text>
+  <text x="64" y="396" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果运算结果还是一个对象，就可以采用链式写法：::map、::takeWhile、::forEach</text>
+  <rect x="64" y="406" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="432" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">getPlayers()</text>
+  <text x="80" y="456" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">::map(x =&gt; x.character())</text>
+  <text x="80" y="480" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">::takeWhile(x =&gt; x.strength &gt; 100)</text>
+  <text x="80" y="504" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">::forEach(x =&gt; console.log(x));</text>
+  <rect x="40" y="572" width="1040" height="450" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="572" width="8" height="450" rx="4" fill="#C2410C"/>
+  <text x="64" y="616" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Realm API：提供沙箱功能（sandbox）</text>
+  <text x="64" y="650" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Realm API 提供沙箱功能，允许隔离代码，防止那些被隔离的代码拿到全局对象</text>
+  <text x="64" y="676" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 以前经常使用 iframe 作为沙箱（全局对象是 iframe.contentWindow）；Realm API 可以取代这个功能</text>
+  <rect x="64" y="686" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="712" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const globalOne = window;</text>
+  <text x="80" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const globalTwo = new Realm().global;</text>
+  <text x="64" y="786" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Realm() 构造函数生成一个 Realm 对象；global 属性指向一个新的顶层对象，跟原始顶层对象类似</text>
+  <text x="64" y="812" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 顶层对象的 evaluate() 方法可以运行代码：globalOne.evaluate('1 + 2') 与 globalTwo.evaluate('1 + 2') 都返回 3</text>
+  <text x="64" y="838" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 两个顶层对象是不同的：a1.prototype === a2.prototype; // false；a1 instanceof globalTwo.Array; // false</text>
+  <text x="64" y="864" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 沙箱只能运行 ECMAScript 语法提供的 API，不能运行宿主环境提供的 API</text>
+  <rect x="64" y="874" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="900" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">globalTwo.evaluate('console.log(1)')</text>
+  <text x="80" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// throw an error: console is undefined</text>
+  <text x="80" y="948" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">globalTwo.console = globalOne.console;</text>
+  <text x="64" y="998" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Realm({ intrinsics: 'inherit' }) 会继承原始顶层对象的方法；用户可以自定义 Realm 的子类</text>
+  <rect x="40" y="1042" width="1040" height="504" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1042" width="8" height="504" rx="4" fill="#059669"/>
+  <text x="64" y="1086" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. #! 命令：Shebang 或 Hashbang</text>
+  <text x="64" y="1120" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Unix 的命令行脚本都支持 #! 命令，又称为 Shebang 或 Hashbang；放在脚本第一行，指定脚本的执行器</text>
+  <rect x="64" y="1130" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1156" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">#!/bin/sh</text>
+  <text x="80" y="1180" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">#!/usr/bin/env python</text>
+  <text x="64" y="1230" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 提案为 JavaScript 脚本引入 #! 命令，写在脚本文件或者模块文件的第一行</text>
+  <rect x="64" y="1240" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1266" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">#!/usr/bin/env node</text>
+  <text x="80" y="1290" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">'use strict';</text>
+  <text x="80" y="1314" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">console.log(1);</text>
+  <text x="64" y="1364" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 有了这一行以后，Unix 命令行就可以直接执行脚本</text>
+  <rect x="64" y="1374" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1400" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"># 以前执行脚本的方式</text>
+  <text x="80" y="1424" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">$ node hello.js</text>
+  <text x="80" y="1448" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve"># hashbang 的方式</text>
+  <text x="80" y="1472" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">$ hello.js</text>
+  <text x="64" y="1522" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 对于 JavaScript 引擎来说，会把 #! 理解成注释，忽略掉这一行</text>
+  <rect x="40" y="1566" width="1040" height="350" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1566" width="8" height="350" rx="4" fill="#2563EB"/>
+  <text x="64" y="1610" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. import.meta：返回当前模块的元信息</text>
+  <text x="64" y="1644" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 提案为 import 命令添加了一个元属性 import.meta，返回当前模块的元信息</text>
+  <text x="64" y="1670" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• import.meta 只能在模块内部使用，如果在模块外部使用会报错</text>
+  <text x="64" y="1696" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 返回一个对象，具体属性由各个运行环境自行决定；一般至少有 url 与 scriptElement 两个属性</text>
+  <text x="64" y="1722" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• import.meta.url 返回当前模块的 URL 路径；Node.js 中返回的总是本地路径，如 file:///home/user/foo.js</text>
+  <rect x="64" y="1732" width="960" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1758" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">new URL('data.txt', import.meta.url)</text>
+  <text x="64" y="1808" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• import.meta.scriptElement 是浏览器特有的元属性，返回加载模块的那个 script 元素，相当于 document.currentScript</text>
+  <rect x="64" y="1818" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1844" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">import.meta.scriptElement.dataset.foo</text>
+  <text x="80" y="1868" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// &quot;abc&quot;</text>
+</svg>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1992" width="1120" height="1992" role="img" aria-label="图 2：管道运算符、数值分隔符与 Math.signbit()。管道运算符写作 |&gt;，左边是表达式、右边是函数，x |&gt; f 等同于 f(x)，可把嵌套函数写成从左到右的链式表达式，只能传递一个值，多参数函数必须柯里化，也适用于 await；数值分隔符允许使用下划线，不指定间隔位数，小数和科学计数法可用，有四项注意点，二进制和十六进制可用但不能紧跟进制前缀，Number()、parseInt()、parseFloat() 不支持；Math.signbit() 判断符号位是否设置，NaN 返回 false，-0 返回 true，负值返回 true。示例取自原文。">
+  <title>图 2 管道运算符、数值分隔符与 Math.signbit()</title>
+  <desc>管道运算符：x |&gt; f 等同于 f(x)；exclaim(capitalize(doubleSay('hello'))) 与 'hello' |&gt; doubleSay |&gt; capitalize |&gt; exclaim 都得到 &quot;Hello, hello!&quot;；person.score |&gt; double |&gt; (_ =&gt; add(7, _)) 得到 57；x |&gt; await f 等同于 await f(x)；const userAge = userId |&gt; await fetchUserById |&gt; getAgeFromUser 等同于 getAgeFromUser(await fetchUserById(userId))。数值分隔符：let budget = 1_000_000_000_000; budget === 10 ** 12 为 true；123_00 === 12_300、12345_00 === 123_4500、12345_00 === 1_234_500 为 true；0.000_001、1e10_000；规则：不能在数值最前面或最后面、不能两个或以上连在一起、小数点前后不能有、e 或 E 前后不能有；二进制 0b1010_0001_1000_0101、十六进制 0xA0_B0_C0；Number('123_456') 为 NaN，parseInt('123_456') 为 123。Math.signbit()：Math.sign(-0) 为 -0，+0 === -0 为 true；Math.signbit(2) 为 false、Math.signbit(-2) 为 true、Math.signbit(0) 为 false、Math.signbit(-0) 为 true。</desc>
+  <rect width="1120" height="1992" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 管道运算符、数值分隔符与 Math.signbit()</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">管道运算符 |&gt; 把左边的值传入右边的函数；数值分隔符用 _ 增加可读性；Math.signbit() 判断符号位</text>
+  <rect x="40" y="132" width="1040" height="758" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="132" width="8" height="758" rx="4" fill="#2563EB"/>
+  <text x="64" y="176" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 管道运算符：x |&gt; f 等同于 f(x)</text>
+  <text x="64" y="210" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Unix 操作系统有一个管道机制，把前一个操作的值传给后一个操作；提案让 JavaScript 也拥有管道机制</text>
+  <text x="64" y="236" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• JavaScript 的管道是一个运算符，写作 |&gt;；左边是一个表达式，右边是一个函数，把左边的值传入右边的函数</text>
+  <rect x="64" y="246" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="272" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">x |&gt; f</text>
+  <text x="80" y="296" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 等同于</text>
+  <text x="80" y="320" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">f(x)</text>
+  <text x="64" y="370" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 最大的好处：可以把嵌套的函数，写成从左到右的链式表达式</text>
+  <rect x="64" y="380" width="960" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="406" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">exclaim(capitalize(doubleSay('hello')))</text>
+  <text x="80" y="430" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// &quot;Hello, hello!&quot;</text>
+  <text x="80" y="454" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">'hello'</text>
+  <text x="80" y="478" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  |&gt; doubleSay</text>
+  <text x="80" y="502" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  |&gt; capitalize</text>
+  <text x="80" y="526" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  |&gt; exclaim</text>
+  <text x="80" y="550" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// &quot;Hello, hello!&quot;</text>
+  <text x="64" y="600" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 只能传递一个值，右边必须是单参数函数；多参数函数必须柯里化，改成单参数的版本</text>
+  <rect x="64" y="610" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="636" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">person.score</text>
+  <text x="80" y="660" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  |&gt; double</text>
+  <text x="80" y="684" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  |&gt; (_ =&gt; add(7, _))</text>
+  <text x="80" y="708" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 57</text>
+  <text x="64" y="758" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 对 await 函数也适用：x |&gt; await f 等同于 await f(x)</text>
+  <rect x="64" y="768" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="794" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const userAge = userId |&gt; await fetchUserById |&gt; getAgeFromUser;</text>
+  <text x="80" y="818" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 等同于</text>
+  <text x="80" y="842" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const userAge = getAgeFromUser(await fetchUserById(userId));</text>
+  <rect x="40" y="910" width="1040" height="618" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="910" width="8" height="618" rx="4" fill="#C2410C"/>
+  <text x="64" y="954" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 数值分隔符：用下划线 _ 分隔数值</text>
+  <text x="64" y="988" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 提案允许 JavaScript 的数值使用下划线（_）作为分隔符</text>
+  <rect x="64" y="998" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1024" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let budget = 1_000_000_000_000;</text>
+  <text x="80" y="1048" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">budget === 10 ** 12 // true</text>
+  <text x="64" y="1098" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 没有指定间隔的位数：可以每三位、每一位、每两位、每四位添加一个分隔符</text>
+  <rect x="64" y="1108" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1134" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">123_00 === 12_300 // true</text>
+  <text x="80" y="1158" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">12345_00 === 123_4500 // true</text>
+  <text x="80" y="1182" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">12345_00 === 1_234_500 // true</text>
+  <text x="64" y="1232" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 小数和科学计数法也可以使用，如 0.000_001、1e10_000</text>
+  <text x="64" y="1258" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 使用注意点：不能在数值的最前面或最后面；不能两个或两个以上的分隔符连在一起</text>
+  <text x="64" y="1284" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 小数点的前后不能有分隔符；科学计数法里表示指数的 e 或 E 前后不能有分隔符</text>
+  <text x="64" y="1310" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 二进制、十六进制也可以使用；分隔符不能紧跟着进制的前缀 0b、0B、0o、0O、0x、0X</text>
+  <rect x="64" y="1320" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1346" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">0b1010_0001_1000_0101</text>
+  <text x="80" y="1370" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">0xA0_B0_C0</text>
+  <text x="64" y="1420" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Number()、parseInt()、parseFloat() 不支持数值分隔符</text>
+  <rect x="64" y="1430" width="960" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1456" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Number('123_456') // NaN</text>
+  <text x="80" y="1480" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">parseInt('123_456') // 123</text>
+  <rect x="40" y="1548" width="1040" height="424" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1548" width="8" height="424" rx="4" fill="#059669"/>
+  <text x="64" y="1592" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Math.signbit()：判断一个数的符号位是否设置了</text>
+  <text x="64" y="1626" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Math.sign() 用来判断一个值的正负，但是如果参数是 -0，它会返回 -0</text>
+  <rect x="64" y="1636" width="960" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Math.sign(-0) // -0</text>
+  <text x="64" y="1712" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• JavaScript 内部使用 64 位浮点数（IEEE 754）表示数值；第一位是符号位，0 表示正数、1 表示负数</text>
+  <text x="64" y="1738" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 所以会有两种零：+0 是符号位为 0 时的零值，-0 是符号位为 1 时的零值</text>
+  <text x="64" y="1764" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 实际编程中，判断一个值是 +0 还是 -0 非常麻烦，因为它们是相等的（+0 === -0 为 true）</text>
+  <text x="64" y="1790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 提案引入 Math.signbit() 方法判断一个数的符号位是否设置了</text>
+  <rect x="64" y="1800" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1826" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Math.signbit(2) //false</text>
+  <text x="80" y="1850" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Math.signbit(-2) //true</text>
+  <text x="80" y="1874" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Math.signbit(0) //false</text>
+  <text x="80" y="1898" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Math.signbit(-0) //true</text>
+  <text x="64" y="1948" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 算法：如果参数是 NaN，返回 false；如果参数是 -0，返回 true；如果是负值，返回 true；其他情况返回 false</text>
+</svg>
