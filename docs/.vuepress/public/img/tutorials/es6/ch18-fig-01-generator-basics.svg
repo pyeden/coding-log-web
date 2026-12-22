@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1760" width="1120" height="1760" role="img" aria-label="图 1 Generator 函数基础总览：function* 与 yield 暂停恢复、next() 返回 value 与 done、next 方法的参数、for...of 循环，示例取自原文">
+  <title>Generator 函数基础：function*、yield、next 参数与 for...of</title>
+  <desc>Generator 函数是 ES6 提供的异步编程解决方案：function 与函数名之间有星号，函数体内用 yield 表达式定义内部状态；调用后返回遍历器对象，next() 返回 {value, done}，yield 是暂停标记；next 方法的参数是上一个 yield 表达式的返回值，第一次 next 传参无效；for...of 自动遍历且不包含 return 值。示例取自原文。</desc>
+  <rect width="1120" height="1760" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 Generator 函数基础：function*、yield、next 参数与 for...of</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">调用 Generator 返回遍历器对象；yield 暂停、next 恢复；for...of 自动遍历且不包含 return 值</text>
+  <rect x="40" y="110" width="1040" height="450" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="450" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 简介：function* 与 yield（原文 helloWorldGenerator）</text>
+  <text x="64" y="200" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator 函数是 ES6 提供的一种异步编程解决方案，</text>
+  <text x="64" y="230" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">语法行为与传统函数完全不同。</text>
+  <text x="64" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">两个特征：function 与函数名之间有一个星号；</text>
+  <text x="64" y="302" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">函数体内部使用 yield 表达式定义不同的内部状态。</text>
+  <text x="64" y="348" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">调用 Generator 函数并不执行，返回一个指向内部状态</text>
+  <text x="64" y="378" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">的指针对象，也就是遍历器对象；yield 是暂停标记，</text>
+  <text x="64" y="408" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">next 方法可以恢复执行。</text>
+  <text x="64" y="454" font-size="17" font-weight="400" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个 yield 一个状态：hello、world 和 return 语句。</text>
+  <text x="64" y="496" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">语法上是一个状态机，封装了多个内部状态；也是</text>
+  <text x="64" y="526" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个遍历器对象生成函数。</text>
+  <rect x="520" y="180" width="540" height="350" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="212" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：helloWorldGenerator</text>
+  <text x="540" y="248" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function* helloWorldGenerator() {</text>
+  <text x="540" y="274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 'hello';</text>
+  <text x="540" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 'world';</text>
+  <text x="540" y="326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return 'ending';</text>
+  <text x="540" y="352" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var hw = helloWorldGenerator();</text>
+  <text x="540" y="426" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">hw.next() // { value: 'hello', done: false }</text>
+  <text x="540" y="452" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">hw.next() // { value: 'world', done: false }</text>
+  <text x="540" y="478" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">hw.next() // { value: 'ending', done: true }</text>
+  <text x="540" y="504" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">hw.next() // { value: undefined, done: true }</text>
+  <rect x="40" y="580" width="1040" height="300" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="580" width="8" height="300" rx="4" fill="#059669"/>
+  <text x="64" y="624" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. yield 表达式：暂停标志与惰性求值</text>
+  <text x="64" y="668" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">遇到 yield 就暂停，把紧跟其后表达式的值作为 value；</text>
+  <text x="64" y="698" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">下一次 next 再继续往下执行，直到下一个 yield。</text>
+  <text x="64" y="740" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">没有 return 语句时，返回对象的 value 为 undefined。</text>
+  <text x="64" y="782" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">yield 后面的表达式，只有 next 指向该语句时才执行</text>
+  <text x="64" y="812" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">（惰性求值 Lazy Evaluation）：yield 123 + 456 不立即求值。</text>
+  <text x="64" y="854" font-size="17" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">yield 只能用在 Generator 函数里面，用在其他地方会报错。</text>
+  <rect x="600" y="640" width="460" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="620" y="672" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：普通函数里的 yield 报错</text>
+  <text x="620" y="704" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">(function (){</text>
+  <text x="620" y="730" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 1;</text>
+  <text x="620" y="756" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">})()</text>
+  <text x="620" y="782" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// SyntaxError: Unexpected number</text>
+  <rect x="40" y="900" width="1040" height="400" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="900" width="8" height="400" rx="4" fill="#EA580C"/>
+  <text x="64" y="944" font-size="22" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. next 方法的参数：参数是上一个 yield 表达式的返回值</text>
+  <text x="64" y="988" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">next 方法可以带一个参数，该参数会被当作上一个</text>
+  <text x="64" y="1018" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">yield 表达式的返回值；yield 本身总是返回 undefined。</text>
+  <text x="64" y="1060" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第一次调用 next 方法时，传递参数是无效的；</text>
+  <text x="64" y="1090" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">V8 引擎直接忽略，第一个 next 用来启动遍历器对象。</text>
+  <text x="64" y="1132" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">通过 next 的参数，可以在运行的不同阶段从外部</text>
+  <text x="64" y="1162" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">向函数内部注入值，从而调整函数行为。</text>
+  <rect x="560" y="960" width="500" height="320" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="992" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：f() 与 next(true)</text>
+  <text x="580" y="1024" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function* f() {</text>
+  <text x="580" y="1050" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  for(var i = 0; true; i++) {</text>
+  <text x="580" y="1076" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    var reset = yield i;</text>
+  <text x="580" y="1102" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    if(reset) { i = -1; }</text>
+  <text x="580" y="1128" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="580" y="1154" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1180" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var g = f();</text>
+  <text x="580" y="1206" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 0, done: false }</text>
+  <text x="580" y="1232" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 1, done: false }</text>
+  <text x="580" y="1258" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next(true) // { value: 0, done: false }</text>
+  <rect x="40" y="1320" width="1040" height="420" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1320" width="8" height="420" rx="4" fill="#2563EB"/>
+  <text x="64" y="1364" font-size="22" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">4. for...of 循环：自动遍历，不包含 return 值</text>
+  <text x="64" y="1408" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">for...of 自动遍历 Generator 运行时生成的 Iterator</text>
+  <text x="64" y="1438" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">对象，不需要再调用 next 方法。</text>
+  <text x="64" y="1480" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一旦 next 返回对象的 done 为 true，循环就中止，</text>
+  <text x="64" y="1510" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">且不包含该返回对象。</text>
+  <text x="64" y="1552" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">扩展运算符、解构赋值和 Array.from 内部调用的，</text>
+  <text x="64" y="1582" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也都是遍历器接口。</text>
+  <text x="64" y="1624" font-size="17" font-weight="400" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">例中 return 6 不在 1 2 3 4 5 之内。</text>
+  <rect x="560" y="1380" width="500" height="260" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="580" y="1412" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：foo() 与 for...of</text>
+  <text x="580" y="1444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function* foo() {</text>
+  <text x="580" y="1470" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 1; yield 2; yield 3; yield 4; yield 5;</text>
+  <text x="580" y="1496" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return 6;</text>
+  <text x="580" y="1522" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="580" y="1548" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">for (let v of foo()) { console.log(v); }</text>
+  <text x="580" y="1574" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 1 2 3 4 5</text>
+  <text x="580" y="1672" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一旦 done 为 true 循环中止，return 的 6 不包含在内。</text>
+</svg>

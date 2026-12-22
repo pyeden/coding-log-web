@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1640" width="1120" height="1640" role="img" aria-label="图 2 Generator.prototype.throw()、Generator.prototype.return() 与 next()、throw()、return() 的共同点总览，示例取自原文">
+  <title>throw()、return() 与 next()、throw()、return() 的共同点</title>
+  <desc>Generator.prototype.throw() 在函数体外抛出错误并在 Generator 函数体内捕获，错误要被内部捕获必须至少执行过一次 next 方法，被捕获后会附带执行一次 next 方法；return() 返回给定的值并终结遍历 Generator 函数，遇到 try...finally 会立刻进入 finally 代码块；next()、throw()、return() 本质上是同一件事，都是让 Generator 函数恢复执行并用不同语句替换 yield 表达式。示例取自原文。</desc>
+  <rect width="1120" height="1640" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 throw()、return() 与 next()、throw()、return() 的共同点</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">throw 体外抛错、体内捕获；return 返回值并终结遍历；三者都让 Generator 恢复执行并替换 yield</text>
+  <rect x="40" y="110" width="1040" height="460" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="460" rx="4" fill="#EA580C"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. Generator.prototype.throw()：函数体外抛错、函数体内捕获</text>
+  <text x="64" y="200" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">遍历器对象都有 throw 方法，可以在函数体外抛出错误，</text>
+  <text x="64" y="230" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">然后在 Generator 函数体内捕获。</text>
+  <text x="64" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">throw 方法接受一个参数，被 catch 语句接收，建议</text>
+  <text x="64" y="302" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">抛出 Error 对象的实例。</text>
+  <text x="64" y="344" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">被内部捕获以后，会附带执行下一条 yield 表达式，</text>
+  <text x="64" y="374" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也就是附带执行一次 next 方法。</text>
+  <text x="64" y="416" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">错误要被内部捕获，前提是至少执行过一次 next 方法。</text>
+  <text x="64" y="458" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内部没有 try...catch，错误被外部 catch 捕获；</text>
+  <text x="64" y="488" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">内外都没有，程序报错，直接中断执行。</text>
+  <text x="64" y="530" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator 体内抛出的错误，也可以被体外 catch 捕获。</text>
+  <rect x="550" y="180" width="510" height="320" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="570" y="212" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：内部捕获一个，外部捕获另一个</text>
+  <text x="570" y="244" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var g = function* () {</text>
+  <text x="570" y="268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  try { yield; } catch (e) {</text>
+  <text x="570" y="292" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    console.log('内部捕获', e);</text>
+  <text x="570" y="316" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="570" y="340" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">};</text>
+  <text x="570" y="364" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var i = g(); i.next();</text>
+  <text x="570" y="388" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">try { i.throw('a'); i.throw('b'); }</text>
+  <text x="570" y="412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">catch (e) { console.log('外部捕获', e); }</text>
+  <text x="570" y="436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 内部捕获 a</text>
+  <text x="570" y="460" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 外部捕获 b</text>
+  <rect x="40" y="590" width="1040" height="540" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="590" width="8" height="540" rx="4" fill="#059669"/>
+  <text x="64" y="634" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Generator.prototype.return()：返回给定的值并终结遍历</text>
+  <text x="64" y="678" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">return 方法可以返回给定的值，并且终结遍历 Generator 函数。</text>
+  <text x="64" y="708" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">返回值的 value 属性就是 return 方法的参数；done 为 true，</text>
+  <text x="64" y="738" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">以后再调用 next 方法，done 属性总是返回 true。</text>
+  <text x="584" y="678" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">不提供参数时，返回值的 value 属性为 undefined。</text>
+  <text x="584" y="708" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">如果正在执行 try 代码块，且有 try...finally 代码块，</text>
+  <text x="584" y="738" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">return 方法会导致立刻进入 finally 代码块，</text>
+  <text x="584" y="768" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">执行完以后，整个函数才会结束。</text>
+  <rect x="64" y="800" width="1036" height="320" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="84" y="832" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：numbers() 的 return(7) 与 try...finally</text>
+  <text x="84" y="864" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function* numbers () {</text>
+  <text x="84" y="888" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 1;</text>
+  <text x="84" y="912" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  try { yield 2; yield 3; } finally { yield 4; yield 5; }</text>
+  <text x="84" y="936" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  yield 6;</text>
+  <text x="84" y="960" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="84" y="984" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var g = numbers();</text>
+  <text x="84" y="1008" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 1, done: false }</text>
+  <text x="84" y="1032" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 2, done: false }</text>
+  <text x="84" y="1056" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.return(7) // { value: 4, done: false }</text>
+  <text x="84" y="1080" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 5, done: false }</text>
+  <text x="84" y="1104" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">g.next() // { value: 7, done: true }</text>
+  <rect x="40" y="1150" width="1040" height="470" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1150" width="8" height="470" rx="4" fill="#2563EB"/>
+  <text x="64" y="1194" font-size="22" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. next()、throw()、return() 的共同点：恢复执行并替换 yield 表达式</text>
+  <text x="64" y="1234" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">next()、throw()、return() 这三个方法本质上是同一件事，可以放在一起理解。</text>
+  <text x="64" y="1264" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">它们的作用都是让 Generator 函数恢复执行，并且使用不同的语句替换 yield 表达式。</text>
+  <text x="64" y="1298" font-size="16" font-weight="400" fill="#475569" font-family="'SFMono-Regular','Menlo','Consolas',monospace">原文：const gen = g(1, 2); gen.next(); // Object {value: 3, done: false}</text>
+  <rect x="64" y="1320" width="320" height="250" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="84" y="1358" font-size="22" font-weight="700" fill="#1D4ED8" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">next()</text>
+  <text x="84" y="1394" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">将 yield 表达式替换成一个值</text>
+  <text x="84" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">gen.next(1);</text>
+  <text x="84" y="1486" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// {value: 1, done: true}</text>
+  <text x="84" y="1516" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">没有参数就相当于</text>
+  <text x="84" y="1542" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">替换成 undefined</text>
+  <rect x="400" y="1320" width="320" height="250" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="420" y="1358" font-size="22" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">throw()</text>
+  <text x="420" y="1394" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">将 yield 表达式替换成</text>
+  <text x="420" y="1422" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个 throw 语句</text>
+  <text x="420" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">gen.throw(</text>
+  <text x="420" y="1486" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  new Error('出错了'));</text>
+  <text x="420" y="1516" font-size="16" font-weight="400" fill="#475569" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// Uncaught Error: 出错了</text>
+  <rect x="736" y="1320" width="320" height="250" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="756" y="1358" font-size="22" font-weight="700" fill="#047857" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">return()</text>
+  <text x="756" y="1394" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">将 yield 表达式替换成</text>
+  <text x="756" y="1422" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一个 return 语句</text>
+  <text x="756" y="1458" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">gen.return(2);</text>
+  <text x="756" y="1486" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// {value: 2, done: true}</text>
+  <text x="756" y="1516" font-size="16" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">相当于 let result = return 2;</text>
+</svg>
