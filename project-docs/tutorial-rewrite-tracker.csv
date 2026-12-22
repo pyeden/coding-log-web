@@ -196,7 +196,7 @@
 195,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/23.Module 的语法.md,/pages/efe2fb04eb8ac5fb,Module 的语法,0,5529,已上线,pm,0c96332,2026-12-22-tutorial-es6-ch23-0c96332,2026-12-22,3新图(概述+严格模式+export/import/整体加载+default+复合写法+模块继承/跨模块常量+import())+教程骨架; 原文10节+3子节+63代码块逐字保留; ui PASS调行距与标题; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/a79ca2e64ceae213 200
 196,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/24.Module 的加载实现.md,/pages/a79ca2e64ceae213,Module 的加载实现,0,5851,已上线,pm,26b093b,2026-12-22-tutorial-es6-ch24-26b093b,2026-12-22,3新图(浏览器加载/ES6模块与CommonJS差异/Node.js加载+循环加载)+教程骨架; 原文4节+13子节+60代码块逐字保留; ui PASS修图3标题重叠; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/984bf549204bb266 200
 197,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/25.编程风格.md,/pages/984bf549204bb266,编程风格,0,2234,已上线,pm,6948590,2026-12-22-tutorial-es6-ch25-6948590,2026-12-22,3新图(块级作用域+字符串+解构+对象/数组+函数+Map/Class+模块+ESLint)+教程骨架; 原文10节+32代码块逐字保留; ui PASS修图2图3断词与出框; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/32c35f7651d6e58e 200
-198,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/26.读懂 ECMAScript 规格.md,/pages/32c35f7651d6e58e,读懂 ECMAScript 规格,0,3222,开发中,coder,,,,
+198,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/26.读懂 ECMAScript 规格.md,/pages/32c35f7651d6e58e,读懂 ECMAScript 规格,0,3222,已上线,pm,381dba9,2026-12-22-tutorial-es6-ch26-381dba9,2026-12-22,3新图(概述+术语+抽象操作流程/相等运算符/数组空位+map)+教程骨架; 原文6节+7代码块逐字保留; ui PASS修3处标题压线; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/16121351be68691b 200
 199,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/27.异步遍历器.md,/pages/16121351be68691b,异步遍历器,0,3139,待改造,,,,,
 200,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/28.ArrayBuffer.md,/pages/a2ba314746bfdbdd,ArrayBuffer,0,10518,待改造,,,,,
 201,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/29.最新提案.md,/pages/7188882b8d65af1b,最新提案,0,3812,待改造,,,,,
