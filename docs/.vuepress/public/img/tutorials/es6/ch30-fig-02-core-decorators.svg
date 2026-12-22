@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1864" width="1120" height="1864" role="img" aria-label="图 2：core-decorators.js 与使用装饰器实现自动发布事件。core-decorators.js 是第三方模块，提供 @autobind、@readonly、@override、@deprecate（别名 @deprecated）、@suppressWarnings 等常见装饰器：@autobind 使方法中的 this 对象绑定原始对象，@readonly 使属性或方法不可写，@override 检查子类方法是否正确覆盖父类同名方法，@deprecate 在控制台显示警告，@suppressWarnings 抑制 deprecated 装饰器导致的 console.warn() 调用。publish 装饰器通过改写 descriptor.value，使得原方法被调用时自动发出事件，事件库为 Postal.js。示例取自原文。">
+  <title>图 2 core-decorators.js 与使用装饰器实现自动发布事件</title>
+  <desc>core-decorators.js：@autobind 使方法中的 this 对象绑定原始对象，示例中 getPerson() === person 为 true；@readonly 使属性或方法不可写，dinner.entree = 'salmon' 报 Cannot assign to read only property 'entree' of [object Object]；@override 检查子类的方法是否正确覆盖父类的同名方法，不正确会报 SyntaxError: Child#speak() does not properly override Parent#speak(first, second)；@deprecate（别名 @deprecated）在控制台显示一条警告，表示该方法将废除，例如 DEPRECATION Person#facepalmHard: We stopped facepalming；@suppressWarnings 抑制 deprecated 装饰器导致的 console.warn() 调用，但是异步代码发出的调用除外。使用装饰器实现自动发布事件：publish(topic, channel) 返回 function(target, name, descriptor)，通过改写 descriptor.value，在原方法被调用时执行 fn.apply(this, arguments) 并调用 msgChannel.publish(topic, value)；@publish('foo.some.message', 'component') 装饰 someMethod，@publish('foo.some.other') 装饰 anotherMethod；输出频道: component、事件: foo.some.message、数据: { my: 'data' }，以及频道: /、事件: foo.some.other、数据: undefined。</desc>
+  <rect width="1120" height="1864" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 core-decorators.js 与使用装饰器实现自动发布事件</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">core-decorators.js 提供 5 个常见装饰器；publish 装饰器改写 descriptor.value，让方法被调用时自动发出事件</text>
+  <rect x="40" y="124" width="1040" height="950" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="950" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. core-decorators.js：五个常见装饰器</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• core-decorators.js 是一个第三方模块，提供了几个常见的装饰器，通过它可以更好地理解装饰器</text>
+  <text x="64" y="236" font-size="18" font-weight="700" fill="#2563EB" font-family="'SFMono-Regular',Menlo,Consolas,monospace">@autobind</text>
+  <text x="64" y="262" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使方法中的 this 对象，绑定原始对象；示例中 getPerson() === person 为 true</text>
+  <rect x="64" y="274" width="960" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">import { autobind } from 'core-decorators';</text>
+  <text x="80" y="324" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class Person {</text>
+  <text x="80" y="348" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @autobind</text>
+  <text x="80" y="372" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  getPerson() { return this; }</text>
+  <text x="80" y="396" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="420" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let getPerson = person.getPerson;</text>
+  <text x="80" y="444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">getPerson() === person; // true</text>
+  <text x="64" y="502" font-size="18" font-weight="700" fill="#2563EB" font-family="'SFMono-Regular',Menlo,Consolas,monospace">@readonly</text>
+  <text x="64" y="528" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">使属性或方法不可写；给 dinner.entree 赋值会报 Cannot assign to read only property</text>
+  <rect x="64" y="540" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="566" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class Meal {</text>
+  <text x="80" y="590" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @readonly</text>
+  <text x="80" y="614" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  entree = 'steak';</text>
+  <text x="80" y="638" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="662" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">dinner.entree = 'salmon';</text>
+  <text x="80" y="686" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// Cannot assign to read only property 'entree' of [object Object]</text>
+  <text x="64" y="744" font-size="18" font-weight="700" fill="#2563EB" font-family="'SFMono-Regular',Menlo,Consolas,monospace">@override</text>
+  <text x="64" y="770" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">检查子类的方法是否正确覆盖父类的同名方法，如果不正确会报错</text>
+  <rect x="64" y="782" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="808" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class Child extends Parent {</text>
+  <text x="80" y="832" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @override</text>
+  <text x="80" y="856" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  speak() {}</text>
+  <text x="80" y="880" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  // SyntaxError: Child#speak() does not properly override Parent#speak(first, second)</text>
+  <text x="80" y="904" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="64" y="962" font-size="18" font-weight="700" fill="#2563EB" font-family="'SFMono-Regular',Menlo,Consolas,monospace">@deprecate（别名 @deprecated）</text>
+  <text x="64" y="988" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在控制台显示一条警告，表示该方法将废除，例如 DEPRECATION Person#facepalmHard: We stopped facepalming</text>
+  <text x="64" y="1018" font-size="18" font-weight="700" fill="#2563EB" font-family="'SFMono-Regular',Menlo,Consolas,monospace">@suppressWarnings</text>
+  <text x="64" y="1044" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">抑制 deprecated 装饰器导致的 console.warn() 调用；但是，异步代码发出的调用除外</text>
+  <rect x="40" y="1098" width="1040" height="742" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1098" width="8" height="742" rx="4" fill="#059669"/>
+  <text x="64" y="1142" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 使用装饰器实现自动发布事件</text>
+  <text x="64" y="1176" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 使用装饰器，使得对象的方法被调用时，自动发出一个事件；事件发布/订阅库是 Postal.js</text>
+  <text x="64" y="1206" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• publish(topic, channel) 返回一个方法装饰器，通过改写 descriptor.value 发布事件</text>
+  <rect x="64" y="1218" width="960" height="290" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1244" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">export default function publish(topic, channel) {</text>
+  <text x="80" y="1268" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  const channelName = channel || '/';</text>
+  <text x="80" y="1292" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  const msgChannel = postal.channel(channelName);</text>
+  <text x="80" y="1316" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return function(target, name, descriptor) {</text>
+  <text x="80" y="1340" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    const fn = descriptor.value;</text>
+  <text x="80" y="1364" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    descriptor.value = function() {</text>
+  <text x="80" y="1388" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">      let value = fn.apply(this, arguments);</text>
+  <text x="80" y="1412" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">      msgChannel.publish(topic, value);</text>
+  <text x="80" y="1436" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    };</text>
+  <text x="80" y="1460" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  };</text>
+  <text x="80" y="1484" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="64" y="1538" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 用法：@publish('foo.some.message', 'component') 装饰 someMethod；调用时返回 { my: 'data' }</text>
+  <text x="64" y="1568" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• @publish('foo.some.other') 装饰 anotherMethod；调用这两个方法都会自动发出事件</text>
+  <rect x="64" y="1580" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1606" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class FooComponent {</text>
+  <text x="80" y="1630" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @publish('foo.some.message', 'component')</text>
+  <text x="80" y="1654" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  someMethod() { return { my: 'data' }; }</text>
+  <text x="80" y="1678" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @publish('foo.some.other')</text>
+  <text x="80" y="1702" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  anotherMethod() { /* ... */ }</text>
+  <text x="80" y="1726" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="64" y="1780" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 输出：频道: component / 事件: foo.some.message / 数据: { my: 'data' }</text>
+  <text x="64" y="1810" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 输出：频道: / / 事件: foo.some.other / 数据: undefined</text>
+</svg>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1924" width="1120" height="1924" role="img" aria-label="图 3：Mixin 与 Trait。Mixin 模式是对象继承的一种替代方案，中文译为混入，意为在一个对象之中混入另外一个对象的方法；可以用 Object.assign 把对象方法混入类的 prototype，也可以用 mixins 装饰器，或通过类继承的混入类生成器 MyMixin 实现，后者可以调用 super 避免覆盖父类的同名方法。Trait 也是一种装饰器，效果与 Mixin 类似，但提供更多功能：防止同名方法的冲突、排除混入某些方法、为混入的方法起别名等；traits-decorator 的 traits 装饰器可以接受对象和 ES6 类作为参数，同名方法会报错，可用 excludes、alias 或 as 处理。示例取自原文。">
+  <title>图 3 Mixin 与 Trait</title>
+  <desc>Mixin：const Foo = { foo() { console.log('foo') } }，class MyClass {}，Object.assign(MyClass.prototype, Foo) 后，let obj = new MyClass()，obj.foo() 返回 'foo'；通用脚本 mixins.js 的 export function mixins(...list) 返回 function (target)，执行 Object.assign(target.prototype, ...list)；@mixins(Foo) 装饰 class MyClass {} 后，obj.foo() 为 "foo"；不改写 prototype 时可通过类继承实现 Mixin：let MyMixin = (superclass) => class extends superclass { foo() { console.log('foo from MyMixin'); } }；class MyClass extends MyMixin(MyBaseClass) {}，c.foo() 为 "foo from MyMixin"；多个方法写成 class MyClass extends Mixin1(Mixin2(MyBaseClass)) {}；可以调用 super，避免覆盖父类同名方法，new C().foo() 依次输出 foo from C、foo from Mixin1、foo from Mixin2、foo from S。Trait：traits-decorator 的 traits 装饰器可接受对象和 ES6 类作为参数；@traits(TFoo, TBar) 装饰 class MyClass {} 后，obj.foo() 为 foo、obj.bar() 为 bar；Trait 不允许混入同名方法，TFoo 和 TBar 都有 foo 方法时报错 Error: Method named: foo is defined twice.；解决方法包括 TBar::excludes('foo') 排除方法、TBar::alias({foo: 'aliasFoo'}) 起别名，或结合使用 TExample::excludes('foo','bar')::alias({baz:'exampleBaz'})，以及 as 写法 TExample::as({excludes:['foo','bar'], alias: {baz: 'exampleBaz'}})。</desc>
+  <rect width="1120" height="1924" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 3 Mixin 与 Trait：混入模式与 traits-decorator</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Mixin 在一个对象中混入另一个对象的方法；Trait 也是一种装饰器，效果类似但功能更多</text>
+  <rect x="40" y="124" width="1040" height="1094" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="1094" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. Mixin：在一个对象之中混入另外一个对象的方法</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Mixin 模式是对象继承的一种替代方案，中文译为“混入”（mix in）</text>
+  <text x="64" y="232" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 简单实现：对象 Foo 有 foo 方法，通过 Object.assign 混入 MyClass，实例 obj 都有 foo 方法</text>
+  <rect x="64" y="244" width="960" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="270" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const Foo = {</text>
+  <text x="80" y="294" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  foo() { console.log('foo') }</text>
+  <text x="80" y="318" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <text x="80" y="342" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyClass {}</text>
+  <text x="80" y="366" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">Object.assign(MyClass.prototype, Foo);</text>
+  <text x="80" y="390" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let obj = new MyClass();</text>
+  <text x="80" y="414" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">obj.foo() // 'foo'</text>
+  <text x="64" y="468" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 部署通用脚本 mixins.js，将 Mixin 写成一个装饰器</text>
+  <rect x="64" y="480" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="506" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">export function mixins(...list) {</text>
+  <text x="80" y="530" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return function (target) {</text>
+  <text x="80" y="554" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    Object.assign(target.prototype, ...list);</text>
+  <text x="80" y="578" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  };</text>
+  <text x="80" y="602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <rect x="64" y="638" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="664" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@mixins(Foo)</text>
+  <text x="80" y="688" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyClass {}</text>
+  <text x="80" y="712" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let obj = new MyClass();</text>
+  <text x="80" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">obj.foo() // "foo"</text>
+  <text x="64" y="790" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 上面的方法会改写 MyClass 类的 prototype 对象；不喜欢这一点时，也可通过类的继承实现 Mixin</text>
+  <rect x="64" y="802" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="828" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let MyMixin = (superclass) =&gt; class extends superclass {</text>
+  <text x="80" y="852" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  foo() {</text>
+  <text x="80" y="876" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    console.log('foo from MyMixin');</text>
+  <text x="80" y="900" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  }</text>
+  <text x="80" y="924" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">};</text>
+  <text x="80" y="948" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyClass extends MyMixin(MyBaseClass) { /* ... */ }</text>
+  <text x="64" y="1002" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 混入多个方法：class MyClass extends Mixin1(Mixin2(MyBaseClass)) { /* ... */ }</text>
+  <text x="64" y="1032" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 好处是可以调用 super，因此可以避免在“混入”过程中覆盖父类的同名方法</text>
+  <rect x="64" y="1044" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1070" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">new C().foo()</text>
+  <text x="80" y="1094" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// foo from C</text>
+  <text x="80" y="1118" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// foo from Mixin1</text>
+  <text x="80" y="1142" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// foo from Mixin2</text>
+  <text x="80" y="1166" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// foo from S</text>
+  <rect x="40" y="1242" width="1040" height="658" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1242" width="8" height="658" rx="4" fill="#059669"/>
+  <text x="64" y="1286" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Trait：效果与 Mixin 类似，但提供更多功能</text>
+  <text x="64" y="1320" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Trait 也是一种装饰器，效果与 Mixin 类似，但是提供更多功能</text>
+  <text x="64" y="1350" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 功能：防止同名方法的冲突、排除混入某些方法、为混入的方法起别名等等</text>
+  <text x="64" y="1380" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 采用 traits-decorator 模块；traits 装饰器不仅可接受对象，还可接受 ES6 类作为参数</text>
+  <rect x="64" y="1392" width="960" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1418" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">import { traits } from 'traits-decorator';</text>
+  <text x="80" y="1442" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class TFoo { foo() { console.log('foo') } }</text>
+  <text x="80" y="1466" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">const TBar = { bar() { console.log('bar') } };</text>
+  <text x="80" y="1490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@traits(TFoo, TBar)</text>
+  <text x="80" y="1514" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyClass { }</text>
+  <text x="80" y="1538" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">let obj = new MyClass();</text>
+  <text x="80" y="1562" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">obj.foo() // foo</text>
+  <text x="80" y="1586" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">obj.bar() // bar</text>
+  <text x="64" y="1640" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• Trait 不允许“混入”同名方法：TFoo 和 TBar 都有 foo 方法时，traits 装饰器报错</text>
+  <rect x="64" y="1652" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1678" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@traits(TFoo, TBar)</text>
+  <text x="80" y="1702" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyClass { }</text>
+  <text x="80" y="1726" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// Error: Method named: foo is defined twice.</text>
+  <text x="64" y="1780" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 方法一：排除 TBar 的 foo 方法 @traits(TFoo, TBar::excludes('foo'))</text>
+  <text x="64" y="1810" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 方法二：为 TBar 的 foo 起别名 @traits(TFoo, TBar::alias({foo: 'aliasFoo'}))</text>
+  <text x="64" y="1840" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 结合使用 @traits(TExample::excludes('foo','bar')::alias({baz:'exampleBaz'}))</text>
+  <text x="64" y="1870" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• as 写法 @traits(TExample::as({excludes:['foo','bar'], alias: {baz: 'exampleBaz'}}))</text>
+</svg>

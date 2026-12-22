@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1972" width="1120" height="1972" role="img" aria-label="图 1：类的装饰、方法的装饰与为什么装饰器不能用于函数。装饰器是一种函数，写成 @ + 函数名，可以用来装饰整个类；类装饰器的第一个参数是目标类，装饰器本质是编译时执行的函数；方法装饰器接收目标原型对象、属性名和描述对象三个参数，可以修改 descriptor；多个装饰器先从外到内进入，再由内向外执行；装饰器不能用于函数，因为存在函数提升。示例取自原文。">
+  <title>图 1 类的装饰、方法的装饰与为什么装饰器不能用于函数</title>
+  <desc>类的装饰：@testable class MyTestableClass 中，testable(target) 的 target 是类本身，target.isTestable = true，MyTestableClass.isTestable 为 true；@decorator class A 等同于 class A {} 后执行 A = decorator(A) || A；装饰器是处理类的函数，第一个参数是目标类；可在装饰器外再封装一层函数接收参数；添加实例属性可操作 target.prototype；装饰器对类的行为的改变是代码编译时发生的。方法的装饰：@readonly 装饰 name 方法；readonly(target, name, descriptor) 三个参数依次为类的原型对象 Person.prototype、属性名、描述对象；descriptor 原有 value、enumerable、configurable、writable；readonly 把 descriptor.writable 设为 false 并返回 descriptor；@nonenumerable 把 descriptor.enumerable 设为 false；@log 改写 descriptor.value 输出日志；多个装饰器像剥洋葱，先从外到内进入，然后由内向外执行，@dec(1)、@dec(2) 输出 evaluated 1、evaluated 2、executed 2、executed 1。为什么装饰器不能用于函数：因为存在函数提升，var counter = 0、var add 先声明，@add 在 add 赋值之前执行，counter 实际为 0 而不是 1；类不会提升；一定要装饰函数时可采用高阶函数的形式直接执行。</desc>
+  <rect width="1120" height="1972" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 1 类的装饰、方法的装饰与为什么装饰器不能用于函数</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">装饰器是写成 @ + 函数名的函数；类装饰器处理目标类，方法装饰器处理描述对象；装饰器在编译时执行</text>
+  <rect x="40" y="124" width="1040" height="700" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="124" width="8" height="700" rx="4" fill="#2563EB"/>
+  <text x="64" y="168" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 类的装饰：@ + 函数名</text>
+  <text x="64" y="202" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器是一种函数，写成 @ + 函数名；可以放在类和类方法的定义前面</text>
+  <rect x="64" y="214" width="960" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="240" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@testable</text>
+  <text x="80" y="264" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class MyTestableClass {</text>
+  <text x="80" y="288" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  // ...</text>
+  <text x="80" y="312" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="336" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">function testable(target) {</text>
+  <text x="80" y="360" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  target.isTestable = true;</text>
+  <text x="80" y="384" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="408" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">MyTestableClass.isTestable // true</text>
+  <text x="64" y="462" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• @testable 修改了 MyTestableClass 的行为，为它加上静态属性 isTestable；target 是类本身</text>
+  <text x="64" y="492" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器的行为等同于 class A {} 之后执行 A = decorator(A) || A；它是处理类的函数</text>
+  <rect x="64" y="504" width="960" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="530" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@decorator</text>
+  <text x="80" y="554" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class A {}</text>
+  <text x="80" y="578" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">// 等同于</text>
+  <text x="80" y="602" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class A {}</text>
+  <text x="80" y="626" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">A = decorator(A) || A;</text>
+  <text x="64" y="704" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第一个参数就是所要装饰的目标类；参数不够时，可以在装饰器外面再封装一层函数</text>
+  <text x="64" y="734" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 可带参数：testable(isTestable) 返回 function(target)，@testable(true) / @testable(false) 修改行为</text>
+  <text x="64" y="764" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 添加实例属性可通过目标类的 prototype 操作：target.prototype.isTestable = true</text>
+  <text x="64" y="794" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器对类的改变是代码编译时发生的，而不是运行时；装饰器本质就是编译时执行的函数</text>
+  <rect x="40" y="848" width="1040" height="798" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="848" width="8" height="798" rx="4" fill="#059669"/>
+  <text x="64" y="892" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. 方法的装饰：接收 target、name、descriptor</text>
+  <text x="64" y="926" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器不仅可以装饰类，还可以装饰类的属性；@readonly 用来装饰类的 name 方法</text>
+  <rect x="64" y="938" width="960" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="964" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class Person {</text>
+  <text x="80" y="988" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  @readonly</text>
+  <text x="80" y="1012" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  name() { return `${this.first} ${this.last}` }</text>
+  <text x="80" y="1036" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="64" y="1090" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• readonly 函数一共可以接受三个参数：target、name、descriptor</text>
+  <text x="64" y="1120" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第一个参数是类的原型对象 Person.prototype（这时实例还没生成，所以只能去装饰原型）</text>
+  <text x="64" y="1150" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 第二个参数是所要装饰的属性名，第三个参数是该属性的描述对象 descriptor</text>
+  <text x="64" y="1180" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• descriptor 原来的值：value: specifiedFunction；enumerable: false；configurable: true；writable: true</text>
+  <rect x="64" y="1192" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1218" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">function readonly(target, name, descriptor){</text>
+  <text x="80" y="1242" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  descriptor.writable = false;</text>
+  <text x="80" y="1266" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">  return descriptor;</text>
+  <text x="80" y="1290" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="80" y="1314" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">readonly(Person.prototype, 'name', descriptor);</text>
+  <text x="64" y="1368" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器修改属性的描述对象 descriptor，被修改的描述对象再用来定义属性；类似 Object.defineProperty</text>
+  <text x="64" y="1398" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• @nonenumerable 把 descriptor.enumerable 设为 false，使属性不可遍历；@log 输出日志</text>
+  <text x="64" y="1428" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器有注释作用；多个装饰器像剥洋葱：先从外到内进入，然后由内向外执行</text>
+  <rect x="64" y="1440" width="960" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1466" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">class Example {</text>
+  <text x="80" y="1490" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    @dec(1)</text>
+  <text x="80" y="1514" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    @dec(2)</text>
+  <text x="80" y="1538" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">    method(){}</text>
+  <text x="80" y="1562" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">}</text>
+  <text x="64" y="1616" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 输出顺序：evaluated 1 → evaluated 2 → executed 2 → executed 1（外层先进入，内层先执行）</text>
+  <rect x="40" y="1670" width="1040" height="278" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1670" width="8" height="278" rx="4" fill="#C2410C"/>
+  <text x="64" y="1714" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. 为什么装饰器不能用于函数？</text>
+  <text x="64" y="1748" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 装饰器只能用于类和类的方法，不能用于函数，因为存在函数提升</text>
+  <rect x="64" y="1760" width="960" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="80" y="1786" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">var counter = 0;  var add = function () { counter++; };</text>
+  <text x="80" y="1810" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">@add</text>
+  <text x="80" y="1834" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular',Menlo,Consolas,monospace" xml:space="preserve">function foo() {}</text>
+  <text x="64" y="1888" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 意图 counter 等于 1，实际是 0：var counter、var add 先声明，@add 先于 add 赋值执行</text>
+  <text x="64" y="1918" font-size="16" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 类是不会提升的，所以没有这个问题；如果一定要装饰函数，可以采用高阶函数的形式直接执行</text>
+</svg>
