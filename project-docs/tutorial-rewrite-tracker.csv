@@ -200,7 +200,7 @@
 199,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/27.异步遍历器.md,/pages/16121351be68691b,异步遍历器,0,3139,已上线,pm,c96e22e,2026-12-22-tutorial-es6-ch27-c96e22e,2026-12-22,3新图(同步遍历器问题+异步接口/for await...of+async Generator/yield*委托)+教程骨架; 原文5节+27代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/a2ba314746bfdbdd 200
 200,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/28.ArrayBuffer.md,/pages/a2ba314746bfdbdd,ArrayBuffer,0,10518,已上线,pm,a1860aa,2026-12-22-tutorial-es6-ch28-a1860aa,2026-12-22,3新图(ArrayBuffer+TypedArray/复合视图+DataView/应用+SharedArrayBuffer+Atomics)+教程骨架; 原文7节+24子节+85代码块逐字保留; ui PASS修图1-3断行; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/7188882b8d65af1b 200
 201,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/29.最新提案.md,/pages/7188882b8d65af1b,最新提案,0,3812,已上线,pm,94b397d,2026-12-22-tutorial-es6-ch29-94b397d,2026-12-22,3新图(do/throw表达式+部分执行/管道运算符+数值分隔符+Math.signbit/双冒号+Realm+#!+import.meta)+教程骨架; 原文10节+2子节+50代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/e97bc1e5626b082c 200
-202,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/30.装饰器.md,/pages/e97bc1e5626b082c,装饰器,0,3417,开发中,coder,,,,
+202,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/30.装饰器.md,/pages/e97bc1e5626b082c,装饰器,0,3417,已上线,pm,3241aed,2026-12-22-tutorial-es6-ch30-3241aed,2026-12-22,3新图(类/方法装饰器+函数不能装饰原因/core-decorators+自动发布事件/Mixin+Trait)+教程骨架; 原文7节+45代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/1cf50330655efc69 200
 203,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/31.函数式编程.md,/pages/1cf50330655efc69,函数式编程,0,1059,待改造,,,,,
 204,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/32.Mixin.md,/pages/6a8e2dc558da1b39,Mixin,0,854,待改造,,,,,
 205,P4,书稿/《ES6 教程》笔记,docs/《ES6 教程》笔记/33.SIMD.md,/pages/8e8f80f69b775a56,SIMD,0,4232,待改造,,,,,
