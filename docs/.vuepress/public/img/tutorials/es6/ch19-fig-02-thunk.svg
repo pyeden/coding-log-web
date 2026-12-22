@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1820" width="1120" height="1820" role="img" aria-label="图 2 Thunk 函数总览：参数的求值策略、Thunk 函数的含义、JavaScript 的 Thunk 函数、Thunkify 模块、Generator 函数的流程管理与 Thunk 函数的自动流程管理，示例取自原文">
+  <title>Thunk 函数：求值策略、Thunk 的含义、JavaScript 的 Thunk、Thunkify 与自动流程管理</title>
+  <desc>函数参数何时求值有传值调用与传名调用两种策略：C 语言用传值调用，进入函数体前先算出 x + 5 等于 6；Haskell 用传名调用，只在用到时求值。Thunk 函数是传名调用的一种实现策略，把参数放进临时函数，用来替换某个表达式。JavaScript 是传值调用，Thunk 函数把多参数函数替换成只接受回调函数作为参数的单参数函数。Thunkify 模块的源码用变量 called 确保回调函数只运行一次。Generator 函数可以自动执行同步步骤，但不适合异步；Thunk 函数用于 Generator 函数的自动流程管理，run 函数是自动执行器。示例取自原文。</desc>
+  <rect width="1120" height="1820" fill="#ffffff"/>
+  <text x="48" y="58" font-size="28" font-weight="700" fill="#1E3A8A" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">图 2 Thunk 函数：求值策略、含义、JavaScript 实现与自动流程管理</text>
+  <text x="48" y="94" font-size="17" font-weight="400" fill="#475569" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传值调用与传名调用 → Thunk 函数与 JavaScript 的单参数版本 → Thunkify 的 called 保护 → run 执行器</text>
+  <rect x="40" y="110" width="1040" height="480" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="110" width="8" height="480" rx="4" fill="#2563EB"/>
+  <text x="64" y="154" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. 参数的求值策略：传值调用与传名调用</text>
+  <text x="64" y="200" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">问题：函数的参数到底应该何时求值？</text>
+  <text x="64" y="230" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传值调用（call by value）：进入函数体前</text>
+  <text x="64" y="260" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">计算 x + 5 的值（等于 6），再传入 f；</text>
+  <text x="64" y="290" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">C 语言采用这种策略。</text>
+  <text x="64" y="320" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传名调用（call by name）：直接把 x + 5</text>
+  <text x="64" y="350" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传入函数体，只在用到它的时候求值；</text>
+  <text x="64" y="380" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Haskell 语言采用这种策略。</text>
+  <text x="64" y="410" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">各有利弊：传值调用比较简单，</text>
+  <text x="64" y="440" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">但对参数求值时还没用到它，可能造成性能损失。</text>
+  <text x="64" y="470" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">第一个复杂实参在函数体内根本没用到。</text>
+  <text x="64" y="500" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">一些计算机学家倾向传名调用：只在执行时求值。</text>
+  <rect x="520" y="180" width="560" height="330" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="212" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：f(x + 5) 的两种策略</text>
+  <text x="540" y="248" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">f(x + 5)</text>
+  <text x="540" y="274" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 传值调用时，等同于</text>
+  <text x="540" y="300" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">f(6)</text>
+  <text x="540" y="326" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="352" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">f(x + 5)</text>
+  <text x="540" y="378" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 传名调用时，等同于</text>
+  <text x="540" y="404" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">(x + 5) * 2</text>
+  <text x="540" y="448" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传值调用：先算 6，再传入函数 f。</text>
+  <text x="540" y="480" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">传名调用：把表达式直接传进函数体。</text>
+  <rect x="40" y="610" width="1040" height="520" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="610" width="8" height="520" rx="4" fill="#059669"/>
+  <text x="64" y="654" font-size="22" font-weight="700" fill="#059669" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">2. Thunk 函数的含义与 JavaScript 的 Thunk 函数</text>
+  <text x="64" y="700" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Thunk：编译器实现「传名调用」，把参数</text>
+  <text x="64" y="730" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">放到临时函数中，再把这个临时函数传入函数体。</text>
+  <text x="64" y="760" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">临时函数就叫做 Thunk 函数。</text>
+  <text x="64" y="790" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">定义：它是「传名调用」的一种实现策略，</text>
+  <text x="64" y="820" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">用来替换某个表达式。</text>
+  <text x="64" y="850" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">JavaScript 是传值调用，Thunk 函数含义不同：</text>
+  <text x="64" y="880" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">替换的不是表达式，而是多参数函数，</text>
+  <text x="64" y="910" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">将其替换成只接受回调函数作为参数的单参数函数。</text>
+  <text x="64" y="940" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">多参数的 fs.readFile 变成单参数版本：</text>
+  <text x="64" y="970" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Thunk(fileName)(callback)。</text>
+  <text x="64" y="1000" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">任何函数，只要参数有回调函数，</text>
+  <text x="64" y="1030" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">就能写成 Thunk 函数的形式。</text>
+  <rect x="520" y="680" width="560" height="400" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="712" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：JavaScript 的 Thunk 版本</text>
+  <text x="540" y="748" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// 正常版本的readFile（多参数版本）</text>
+  <text x="540" y="774" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">fs.readFile(fileName, callback);</text>
+  <text x="540" y="800" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="826" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">// Thunk版本的readFile（单参数版本）</text>
+  <text x="540" y="852" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var Thunk = function (fileName) {</text>
+  <text x="540" y="878" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  return function (callback) {</text>
+  <text x="540" y="904" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    return fs.readFile(fileName, callback);</text>
+  <text x="540" y="930" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  };</text>
+  <text x="540" y="956" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">};</text>
+  <text x="540" y="982" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1008" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">var readFileThunk = Thunk(fileName);</text>
+  <text x="540" y="1034" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">readFileThunk(callback);</text>
+  <rect x="40" y="1150" width="1040" height="640" rx="16" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="2"/>
+  <rect x="40" y="1150" width="8" height="640" rx="4" fill="#EA580C"/>
+  <text x="64" y="1194" font-size="22" font-weight="700" fill="#EA580C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">3. Thunkify 与 Generator 函数的流程管理</text>
+  <text x="64" y="1240" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">生产环境建议使用 Thunkify 模块：</text>
+  <text x="64" y="1270" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">$ npm install thunkify</text>
+  <text x="64" y="1300" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">thunkify(fs.readFile) 得到单参数版本。</text>
+  <text x="64" y="1330" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">源码多了变量 called，确保回调函数只运行一次。</text>
+  <text x="64" y="1360" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">f(a, b, callback) 连续调用两次 callback，</text>
+  <text x="64" y="1390" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">经 thunkify 只输出一行结果 3。</text>
+  <text x="64" y="1420" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Generator 可以自动执行同步步骤：</text>
+  <text x="64" y="1450" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">while(!res.done) 循环调用 g.next()；</text>
+  <text x="64" y="1480" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">但不适合异步：必须保证前一步执行完</text>
+  <text x="64" y="1510" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">才能执行后一步，所以需要 Thunk 函数。</text>
+  <text x="64" y="1540" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">手动执行：g.next() 的 value 是 Thunk，</text>
+  <text x="64" y="1570" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">在它的回调里再 g.next(data)，层层嵌套。</text>
+  <text x="64" y="1600" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">run(fn) 自动执行器：next(err, data)</text>
+  <text x="64" y="1630" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">先 gen.next(data)，result.done 就 return，</text>
+  <text x="64" y="1660" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">否则 result.value(next)；前提是</text>
+  <text x="64" y="1690" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">yield 命令后必须是 Thunk 函数。</text>
+  <text x="64" y="1720" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">Thunk 不是唯一方案：回调函数、Promise 对象</text>
+  <text x="64" y="1750" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">也能控制流程、接收和交还执行权。</text>
+  <rect x="520" y="1220" width="560" height="520" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="540" y="1252" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：run(fn) 自动执行器</text>
+  <text x="540" y="1288" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function run(fn) {</text>
+  <text x="540" y="1314" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  var gen = fn();</text>
+  <text x="540" y="1340" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1366" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  function next(err, data) {</text>
+  <text x="540" y="1392" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    var result = gen.next(data);</text>
+  <text x="540" y="1418" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    if (result.done) return;</text>
+  <text x="540" y="1444" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">    result.value(next);</text>
+  <text x="540" y="1470" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  }</text>
+  <text x="540" y="1496" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1522" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  next();</text>
+  <text x="540" y="1548" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="1574" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1600" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">function* g() {</text>
+  <text x="540" y="1626" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">  // ...</text>
+  <text x="540" y="1652" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">}</text>
+  <text x="540" y="1678" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace"></text>
+  <text x="540" y="1704" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace">run(g);</text>
+</svg>
