@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1400" viewBox="0 0 1120 1400" role="img" aria-label="图 1 什么是 Hook 与 useState：Hook 是特殊的函数，可在函数组件里钩入 React state 及生命周期；useState 模式为解构取值与设值并传入初始值，示例 Example 用 useState(0)，ExampleWithManyStates 声明 age、fruit、todos 三个 state 变量">
+<title>图 1 什么是 Hook 与 useState</title>
+<desc>上部解释 Hook 是特殊的函数、不能在 class 组件中使用、内置 useState 等 Hook；中部给出 useState 模式与三个可自定义名称；下部是 Example 与 ExampleWithManyStates 两个原文示例的要点。</desc>
+<rect width="1120" height="1400" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="60" font-size="28" fill="#2563EB" font-weight="700">图 1 什么是 Hook 与 useState</text>
+<text x="40" y="94" font-size="17" fill="#475569">Hook 可以让你在不编写 class 的情况下使用 state 以及其他的 React 特性</text>
+<rect x="32" y="116" width="1056" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="156" font-size="24" fill="#1D4ED8" font-weight="700">什么是 Hook?</text>
+<text x="56" y="196" font-size="16" fill="#1E293B">Hook 是一个特殊的函数，可以让你在函数组件里“钩入” React state 及 生命周期 等特性的函数。</text>
+<text x="56" y="232" font-size="16" fill="#1E293B">1. Hook 不能在 class 组件中使用 —— 这使得你不使用 class 也能使用 React。</text>
+<text x="56" y="268" font-size="16" fill="#1E293B">2. React 内置了一些像 useState 这样的 Hook，也可以创建自己的 Hook 来复用状态逻辑。</text>
+<rect x="32" y="386" width="1056" height="250" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="428" font-size="24" fill="#047857" font-weight="700">useState（状态钩子）</text>
+<rect x="56" y="444" width="1008" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="480" font-size="20" fill="#0F172A">const [&lt;取值&gt;, &lt;设值&gt;] = useState(&lt;初始值&gt;)</text>
+</g>
+<text x="56" y="536" font-size="16" fill="#1E293B">上面的三个值均可自定义名称：state取值变量名 · state设值方法名 · 初始值</text>
+<text x="56" y="572" font-size="16" fill="#475569">初始值可以是数字、字符串、对象、数组等</text>
+<rect x="32" y="656" width="1056" height="440" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="696" font-size="24" fill="#C2410C" font-weight="700">例子：Example（useState 声明 count）</text>
+<rect x="56" y="712" width="1008" height="364" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="740" font-size="16" fill="#0F172A">import React, { useState } from 'react';</text>
+<text x="78" y="763" font-size="16" fill="#0F172A"></text>
+<text x="78" y="786" font-size="16" fill="#0F172A">function Example() {</text>
+<text x="78" y="809" font-size="16" fill="#0F172A">  // 声明一个新的叫做 “count” 的 state 变量</text>
+<text x="78" y="832" font-size="16" fill="#0F172A">  const [count, setCount] = useState(0);</text>
+<text x="78" y="855" font-size="16" fill="#0F172A"></text>
+<text x="78" y="878" font-size="16" fill="#0F172A">  return (</text>
+<text x="78" y="901" font-size="16" fill="#0F172A">    &lt;div&gt;</text>
+<text x="78" y="924" font-size="16" fill="#0F172A">      &lt;p&gt;You clicked {count} times&lt;/p&gt;</text>
+<text x="78" y="947" font-size="16" fill="#0F172A">      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;</text>
+<text x="78" y="970" font-size="16" fill="#0F172A">        Click me</text>
+<text x="78" y="993" font-size="16" fill="#0F172A">      &lt;/button&gt;</text>
+<text x="78" y="1016" font-size="16" fill="#0F172A">    &lt;/div&gt;</text>
+<text x="78" y="1039" font-size="16" fill="#0F172A">  );</text>
+<text x="78" y="1062" font-size="16" fill="#0F172A">}</text>
+</g>
+<rect x="32" y="1116" width="1056" height="260" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="1156" font-size="24" fill="#334155" font-weight="700">声明多个 state 变量</text>
+<rect x="56" y="1172" width="1008" height="186" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+<text x="78" y="1204" font-size="16" fill="#0F172A">function ExampleWithManyStates() {</text>
+<text x="78" y="1227" font-size="16" fill="#0F172A">  // 声明多个 state 变量！</text>
+<text x="78" y="1250" font-size="16" fill="#0F172A">  const [age, setAge] = useState(42);</text>
+<text x="78" y="1273" font-size="16" fill="#0F172A">  const [fruit, setFruit] = useState('banana');</text>
+<text x="78" y="1296" font-size="16" fill="#0F172A">  const [todos, setTodos] = useState([{ text: 'Learn Hooks' }]);</text>
+<text x="78" y="1319" font-size="16" fill="#0F172A">  // ...</text>
+<text x="78" y="1342" font-size="16" fill="#0F172A">}</text>
+</g>
+</g>
+</svg>
