@@ -10,8 +10,8 @@
   <text x="64" y="164" font-size="22" font-weight="700" fill="#2563EB" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">1. Class：取代 prototype 操作，用 extends 继承</text>
   <text x="64" y="194" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 总是用 Class，取代需要 prototype 的操作；因为 Class</text>
   <text x="82" y="220" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"> 的写法更简洁，更易于理解。</text>
-  <text x="64" y="246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 使用 extends 实现继承，因为这样更简单，不会有破坏 in</text>
-  <text x="82" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">stanceof 运算的危险。</text>
+  <text x="64" y="246" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 使用 extends 实现继承，因为这样更简单，不会有破坏</text>
+  <text x="82" y="272" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">instanceof 运算的危险。</text>
 <rect x="580" y="174" width="480" height="439" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="600" y="206" font-size="17" font-weight="700" fill="#C2410C" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">原文：Queue 与 PeekableQueue（javascript）</text>
   <text x="600" y="236" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">class Queue {</text>
@@ -37,10 +37,10 @@
   <text x="82" y="743" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">种写法；使用 import 取代 require，使用 export 取代 </text>
   <text x="82" y="769" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">module.exports。</text>
   <text x="64" y="795" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果模块只有一个输出值，就使用 export default；如果</text>
-  <text x="82" y="821" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块有多个输出值，就不使用 export default；export d</text>
-  <text x="82" y="847" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">efault 与普通的 export 不要同时使用。</text>
-  <text x="64" y="873" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 不要在模块输入中使用通配符，改用默认输出：import myOb</text>
-  <text x="82" y="899" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">ject from './importModule';。</text>
+  <text x="82" y="821" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块有多个输出值，就不使用 export default；</text>
+  <text x="82" y="847" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">export default 与普通的 export 不要同时使用。</text>
+  <text x="64" y="873" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 不要在模块输入中使用通配符，改用默认输出：</text>
+  <text x="82" y="899" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">import myObject from './importModule';。</text>
   <text x="64" y="925" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 如果模块默认输出一个函数，函数名的首字母应该小写；如果</text>
   <text x="82" y="951" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">模块默认输出一个对象，对象名的首字母应该大写。</text>
 <rect x="580" y="697" width="480" height="416" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
@@ -67,8 +67,8 @@
   <text x="82" y="1243" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">证写出语法正确、风格统一的代码。</text>
   <text x="64" y="1269" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 安装 ESLint：npm i -g eslint；安装 Airbnb 语法规则，</text>
   <text x="82" y="1295" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">以及 import、a11y、react 插件。</text>
-  <text x="64" y="1321" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 在项目的根目录下新建一个 .eslintrc 文件，配置 extend</text>
-  <text x="82" y="1347" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">s 为 eslint-config-airbnb。</text>
+  <text x="64" y="1321" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 在项目的根目录下新建一个 .eslintrc 文件，配置</text>
+  <text x="82" y="1347" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">extends 为 eslint-config-airbnb。</text>
   <text x="64" y="1373" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 检查 index.js 会报出错误：原文件有五个错误，其中两个</text>
   <text x="82" y="1399" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">是不应该使用 var 命令，而要使用 let 或 const；一个是</text>
   <text x="82" y="1425" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">定义了变量，却没有使用；另外两个是行首缩进为 4 个空格，</text>

@@ -23,8 +23,8 @@
   <text x="64" y="464" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 立即执行函数可以写成箭头函数的形式。</text>
   <text x="64" y="490" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 那些使用匿名函数当作参数的场合，尽量用箭头函数代替：更</text>
   <text x="82" y="516" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">简洁，而且绑定了 this。</text>
-  <text x="64" y="542" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 箭头函数取代 Function.prototype.bind，不应再用 sel</text>
-  <text x="82" y="568" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">f、_this、that 绑定 this。</text>
+  <text x="64" y="542" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 箭头函数取代 Function.prototype.bind，不应再用</text>
+  <text x="82" y="568" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">self、_this、that 绑定 this。</text>
   <text x="64" y="594" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 简单的、单行的、不会复用的函数，建议采用箭头函数；如果</text>
   <text x="82" y="620" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">函数体较为复杂，行数较多，还是应该采用传统的函数写法。</text>
   <text x="64" y="646" font-size="17" font-weight="400" fill="#334155" font-family="'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif">• 所有配置项都应该集中在一个对象，放在最后一个参数，布尔</text>
@@ -39,9 +39,9 @@
   <text x="600" y="552" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">const boundMethod = (...params) =&gt;</text>
   <text x="600" y="575" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  method.apply(this, params);</text>
   <text x="600" y="598" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
-  <text x="600" y="621" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">function divide(a, b, { option = false } = {}) {</text>
-  <text x="600" y="644" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">}</text>
-  <text x="600" y="667" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve"></text>
+  <text x="600" y="621" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">function divide(a, b,</text>
+  <text x="600" y="644" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  { option = false } = {}) {</text>
+  <text x="600" y="667" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">}</text>
   <text x="600" y="690" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">function concatenateAll(...args) {</text>
   <text x="600" y="713" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">  return args.join('');</text>
   <text x="600" y="736" font-size="16" font-weight="400" fill="#0F172A" font-family="'SFMono-Regular','Menlo','Consolas',monospace" xml:space="preserve">}</text>
