@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图 2 为什么不可变性很重要：左侧直接修改数据写成 player.score = 2，右侧新数据替换旧数据使用 Object.assign 或对象展开语法，player 的值没有改变，两种方式结果一样。">
+<title>图 2 为什么不可变性很重要：直接修改数据 vs 新数据替换旧数据</title>
+<desc>按原文对比两种改变数据的方式：直接修改数据把 player.score 改为 2，player 修改后的值为 {score: 2, name: 'Jeff'}；新数据替换旧数据用 Object.assign({}, player, {score: 2}) 或 {...player, score: 2}，player 的值没有改变，newPlayer 的值为 {score: 2, name: 'Jeff'}。底部说明两种方式结果一样，以及案例中用 slice 创建数组副本再用 setState 替换整个数组。</desc>
+<rect width="1120" height="760" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 2 为什么不可变性很重要：直接修改 vs 新数据替换</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文对比：两种改变数据的方式，结果一样，但替换保留了旧数据</text>
+<rect x="32" y="112" width="512" height="310" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="150" font-size="22" fill="#C2410C" font-weight="700">直接修改数据</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1E293B">
+<text x="56" y="190">var player = {score: 1, name: 'Jeff'};</text>
+<text x="56" y="220">player.score = 2;</text>
+<text x="56" y="250">// player 修改后的值为</text>
+<text x="56" y="280">{score: 2, name: 'Jeff'}</text>
+</g>
+<text x="56" y="320" font-size="16" fill="#475569">旧对象被改写</text>
+<rect x="576" y="112" width="512" height="310" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="600" y="150" font-size="22" fill="#047857" font-weight="700">新数据替换旧数据</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1E293B">
+<text x="600" y="190">var player = {score: 1, name: 'Jeff'};</text>
+<text x="600" y="220">var newPlayer = Object.assign({}, player,</text>
+<text x="600" y="250">  {score: 2});</text>
+<text x="600" y="280">// player 的值没有改变</text>
+<text x="600" y="310">// newPlayer 的值是 {score: 2, name: 'Jeff'}</text>
+<text x="600" y="340">// 展开语法：{...player, score: 2}</text>
+</g>
+<text x="600" y="380" font-size="16" fill="#475569">新对象替换旧对象，旧对象不变</text>
+<rect x="32" y="446" width="1056" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="484" font-size="22" fill="#1D4ED8" font-weight="700">原文的两点衔接</text>
+<text x="56" y="520" font-size="16" fill="#1E293B">不直接修改（或改变底层数据）这种方式和前一种方式的结果是一样的，这种方式有以下几点好处：</text>
+<text x="56" y="554" font-size="16" fill="#1E293B">案例中修改 state 时：先用 .slice() 创建数组副本，再通过 setState() 替换掉整个数组。</text>
+<text x="56" y="584" font-size="16" fill="#1E293B">代码注释：concat 不会改变原数组，而 push 会改变原数组。</text>
+<text x="56" y="614" font-size="16" fill="#1E293B">案例的 Game 中，squares[i] 写在新副本上，history 通过 concat 替换为新数组。</text>
+<text x="56" y="644" font-size="16" fill="#475569">好处见「图 3」：简化复杂的功能、跟踪数据的改变、确定何时重新渲染。</text>
+</g>
+</svg>

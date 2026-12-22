@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="970" viewBox="0 0 1120 970" role="img" aria-label="图 1 案例代码：井字棋示例的 Square、Board、Game 与 calculateWinner 四部分，以及 Game 的三个 state 字段和 slice、concat 的新数据替换方式。">
+<title>图 1 案例代码：井字棋案例的四个部分</title>
+<desc>按原文 jsx 代码分四块画出：Square 是接收 props.value 与 props.onClick 的函数组件；Board 通过 renderSquare(i) 用 3 个 board-row 渲染 9 个格子；Game 的 state 保存 history、stepNumber、xIsNext，handleClick 用 slice 取副本并用 concat 生成新数组后 setState；calculateWinner 用 lines 的 8 种排列判断获胜者并返回 null。</desc>
+<rect width="1120" height="970" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 1 案例代码：井字棋案例的四个部分</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文 jsx 示例：Square、Board、Game 与 calculateWinner</text>
+<rect x="32" y="112" width="1056" height="146" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="150" font-size="22" fill="#1D4ED8" font-weight="700">Square：函数组件（没有 state 时可以使用函数组件）</text>
+<text x="56" y="184" font-size="16" fill="#1E293B">return 返回一个 React 元素；内置 button 组件规定 onClick 点击方法</text>
+<text x="56" y="214" font-size="16" fill="#1E293B">props.value 决定内容，props.onClick 作为点击回调</text>
+<text x="56" y="240" font-size="16" fill="#475569">原文代码：&lt;button className="square" onClick={props.onClick}&gt;{props.value}&lt;/button&gt;</text>
+<rect x="32" y="272" width="1056" height="140" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="310" font-size="22" fill="#047857" font-weight="700">Board：棋盘组件（格子集合）</text>
+<text x="56" y="344" font-size="16" fill="#1E293B">renderSquare(i) 向 Square 传递两个参数 value 和 onClick</text>
+<text x="56" y="374" font-size="16" fill="#1E293B">onClick 是传参，而不是直接绑定点击事件；render 用 3 个 board-row，每行 3 格</text>
+<rect x="32" y="426" width="1056" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="464" font-size="22" fill="#C2410C" font-weight="700">Game：棋盘游戏组件（最外层）</text>
+<text x="56" y="498" font-size="16" fill="#1E293B">state 保存 history、stepNumber: 0、xIsNext: true；history[0].squares 为 Array(9).fill(null)</text>
+<text x="56" y="528" font-size="16" fill="#1E293B">handleClick(i)：history.slice(0, stepNumber + 1) 与 current.squares.slice() 取副本</text>
+<text x="56" y="558" font-size="16" fill="#1E293B">squares[i] 写为 xIsNext ? 'X' : 'O'；setState 用 history.concat([{ squares }]) 替换</text>
+<text x="56" y="588" font-size="16" fill="#1E293B">stepNumber: history.length，xIsNext 取反；concat 不会改变原数组，而 push 会改变原数组</text>
+<text x="56" y="618" font-size="16" fill="#1E293B">jumpTo(step) 只 setState 修改 stepNumber 与 xIsNext，并未修改 history</text>
+<text x="56" y="648" font-size="16" fill="#475569">render 根据 winner 或 xIsNext 拼 status，并用 history.map 生成历史步骤按钮</text>
+<rect x="32" y="700" width="1056" height="180" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="738" font-size="22" fill="#334155" font-weight="700">calculateWinner(squares)：判胜</text>
+<text x="56" y="772" font-size="16" fill="#1E293B">lines 列出 8 种获胜排列：三行、三列、两条对角线</text>
+<text x="56" y="802" font-size="16" fill="#1E293B">遍历 lines，const [a, b, c] = lines[i]；三者相同且非空即返回 squares[a]</text>
+<text x="56" y="832" font-size="16" fill="#1E293B">没有获胜者时 return null</text>
+<text x="40" y="930" font-size="17" fill="#475569">主线：state 不直接改，先用 slice 取副本，再 setState 用新数据替换旧数据。</text>
+</g>
+</svg>

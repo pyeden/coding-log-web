@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-label="图 3 不可变性的三点好处：简化复杂的功能包含时间旅行与撤销和恢复；跟踪数据的改变可直接修改需遍历对象树对比，不可变数据发现新对象即可；确定在 React 中何时重新渲染借助 pure components 与 shouldComponentUpdate。">
+<title>图 3 简化复杂的功能、跟踪数据的改变、确定在 React 中何时重新渲染</title>
+<desc>按原文三点好处画出：简化复杂的功能提到时间旅行、撤销和恢复以及追溯并复用游戏的历史记录；跟踪数据的改变说直接修改需要遍历整个对象树对比，不可变数据发现对象变成新对象即可；确定何时重新渲染说不可变性帮助创建 pure components，轻松确定不可变数据是否改变，并提示查阅性能优化章节了解 shouldComponentUpdate()。</desc>
+<rect width="1120" height="960" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 3 简化功能、跟踪改变、确定重新渲染</text>
+<text x="40" y="92" font-size="17" fill="#475569">原文列举的三点好处：时间旅行、发现新对象、pure components</text>
+<rect x="32" y="112" width="1056" height="210" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="150" font-size="22" fill="#1D4ED8" font-weight="700">1. 简化复杂的功能</text>
+<text x="56" y="186" font-size="16" fill="#1E293B">不可变性使得复杂的特性更容易实现。</text>
+<text x="56" y="216" font-size="16" fill="#1E293B">时间旅行：回顾井字棋的历史步骤，并且可以“跳回”之前的步骤。</text>
+<text x="56" y="246" font-size="16" fill="#1E293B">这个功能并不是只有游戏才会用到——撤销和恢复功能在开发中是一个很常见的需求。</text>
+<text x="56" y="276" font-size="16" fill="#1E293B">不直接在数据上修改可以让我们追溯并复用游戏的历史记录。</text>
+<rect x="32" y="338" width="1056" height="210" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="376" font-size="22" fill="#047857" font-weight="700">2. 跟踪数据的改变</text>
+<text x="56" y="412" font-size="16" fill="#1E293B">如果直接修改数据，那么就很难跟踪到数据的改变。</text>
+<text x="56" y="442" font-size="16" fill="#1E293B">跟踪数据的改变需要可变对象与改变之前的版本进行对比，整个对象树都需要被遍历一次。</text>
+<text x="56" y="472" font-size="16" fill="#1E293B">跟踪不可变数据的变化相对来说就容易多了。</text>
+<text x="56" y="502" font-size="16" fill="#1E293B">如果发现对象变成了一个新对象，那么我们就可以说对象发生改变了。</text>
+<rect x="32" y="564" width="1056" height="220" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="602" font-size="22" fill="#C2410C" font-weight="700">3. 确定在 React 中何时重新渲染</text>
+<text x="56" y="638" font-size="16" fill="#1E293B">不可变性最主要的优势在于它可以帮助我们在 React 中创建 pure components。</text>
+<text x="56" y="668" font-size="16" fill="#1E293B">我们可以很轻松的确定不可变数据是否发生了改变，从而确定何时对组件进行重新渲染。</text>
+<text x="56" y="698" font-size="16" fill="#1E293B">查阅性能优化章节，了解更多有关 shouldComponentUpdate() 函数及如何构建 pure components 的内容。</text>
+<rect x="32" y="800" width="1056" height="120" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="840" font-size="16" fill="#1E293B">三点串起来：不可变数据让时间旅行与撤销恢复可实现、让变化检测只需看是否变成新对象、</text>
+<text x="56" y="874" font-size="16" fill="#1E293B">也让 pure components 能确定不可变数据是否改变，从而确定何时重新渲染。</text>
+</g>
+</svg>
