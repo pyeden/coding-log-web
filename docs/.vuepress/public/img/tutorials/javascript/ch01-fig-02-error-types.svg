@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1400" width="1120" height="1400" role="img" aria-label="图 2 错误处理机制：上部 Error 实例对象的 message、name、stack 与程序中断说明，中部 SyntaxError、ReferenceError、RangeError、TypeError、URIError、EvalError 六种原生错误类型及原文示例，下部自定义错误 UserError 继承 Error 的构造函数代码。">
+  <title>图 2 · 错误处理机制：Error 实例、原生错误类型与自定义错误</title>
+  <desc>按原文「三、错误处理机制」的 1、2、3 小节画出 Error 实例对象属性、6 种派生错误对象与 UserError 自定义错误。</desc>
+  <rect width="1120" height="1400" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 2 · 错误处理机制：Error 实例、原生错误类型与自定义错误</text>
+    <text x="32" y="84" font-size="17" font-weight="400" fill="#475569">代码与要点取自原文「三、错误处理机制」1、2、3 小节</text>
+    <rect x="32" y="108" width="1056" height="300" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="108" width="5" height="300" rx="2" fill="#2563EB"/>
+    <text x="60" y="144" font-size="22" font-weight="700" fill="#2563EB">1、Error 实例对象（Error 构造函数，所有抛出的错误都是它的实例）</text>
+    <text x="60" y="176" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">var err = new Error('出错了');</text>
+    <text x="60" y="202" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">err.message // "出错了"</text>
+    <text x="60" y="228" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">err.name + ': ' + err.message // Error: 出错了</text>
+    <text x="60" y="260" font-size="16" font-weight="400" fill="#475569">message：错误提示信息；name：错误名称（非标准属性）；</text>
+    <text x="60" y="284" font-size="16" font-weight="400" fill="#475569">stack：错误的堆栈（非标准属性）。</text>
+    <text x="60" y="314" font-size="16" font-weight="400" fill="#475569">抛出 Error 实例对象以后，整个程序就中断在发生错误的地方，不再往下执行。</text>
+    <text x="60" y="344" font-size="16" font-weight="400" fill="#475569">stack 示例：throwit 抛出 Error('')，catchit 捕获后 console.log(e.stack)。</text>
+    <text x="60" y="374" font-size="16" font-weight="400" fill="#475569">使用 name 和 message 这两个属性，可以对发生什么错误有一个大概的了解。</text>
+    <rect x="32" y="428" width="1056" height="500" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="428" width="5" height="500" rx="2" fill="#EA580C"/>
+    <text x="60" y="466" font-size="22" font-weight="700" fill="#C2410C">2、原生错误类型（存在 Error 的 6 个派生对象）</text>
+    <rect x="52" y="484" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="72" y="512" font-size="18" font-weight="700" fill="#C2410C">SyntaxError 对象（语法错误）</text>
+    <text x="72" y="538" font-size="16" font-weight="400" fill="#475569">解析代码时发生的语法错误。</text>
+    <text x="72" y="564" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">var 1a; // Uncaught SyntaxError:</text>
+    <text x="72" y="588" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Invalid or unexpected token</text>
+    <rect x="572" y="484" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="592" y="512" font-size="18" font-weight="700" fill="#C2410C">ReferenceError 对象（引用错误）</text>
+    <text x="592" y="538" font-size="16" font-weight="400" fill="#475569">引用一个不存在的变量时发生的错误。</text>
+    <text x="592" y="564" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">unknownVariable // Uncaught ReferenceError:</text>
+    <text x="592" y="588" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">unknownVariable is not defined</text>
+    <rect x="52" y="622" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="72" y="650" font-size="18" font-weight="700" fill="#C2410C">RangeError 对象（范围错误）</text>
+    <text x="72" y="676" font-size="16" font-weight="400" fill="#475569">一个值超出有效范围时发生的错误。</text>
+    <text x="72" y="702" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">new Array(-1) // Uncaught RangeError:</text>
+    <text x="72" y="726" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Invalid array length</text>
+    <rect x="572" y="622" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="592" y="650" font-size="18" font-weight="700" fill="#C2410C">TypeError 对象（类型错误）</text>
+    <text x="592" y="676" font-size="16" font-weight="400" fill="#475569">变量或参数不是预期类型时发生的错误。</text>
+    <text x="592" y="702" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">new 123 // Uncaught TypeError:</text>
+    <text x="592" y="726" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">number is not a function</text>
+    <rect x="52" y="760" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="72" y="788" font-size="18" font-weight="700" fill="#C2410C">URIError 对象（URI错误）</text>
+    <text x="72" y="814" font-size="16" font-weight="400" fill="#475569">URI 相关函数的参数不正确时抛出的错误。</text>
+    <text x="72" y="840" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">decodeURI('%2')</text>
+    <text x="72" y="864" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">// URIError: URI malformed</text>
+    <rect x="572" y="760" width="496" height="128" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="592" y="788" font-size="18" font-weight="700" fill="#C2410C">EvalError 对象（eval错误）</text>
+    <text x="592" y="814" font-size="16" font-weight="400" fill="#475569">eval 函数没有被正确执行时会抛出。</text>
+    <text x="592" y="840" font-size="16" font-weight="400" fill="#475569">该错误类型已经不再使用了，只是为了保证</text>
+    <text x="592" y="864" font-size="16" font-weight="400" fill="#475569">与以前代码兼容，才继续保留。</text>
+    <rect x="32" y="948" width="1056" height="280" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="948" width="5" height="280" rx="2" fill="#059669"/>
+    <text x="60" y="986" font-size="22" font-weight="700" fill="#059669">3、自定义错误（UserError 继承 Error 对象）</text>
+    <text x="60" y="1018" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">function UserError(message) {</text>
+    <text x="60" y="1042" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  this.message = message || '默认信息';</text>
+    <text x="60" y="1066" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">  this.name = 'UserError';</text>
+    <text x="60" y="1090" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">}</text>
+    <text x="60" y="1114" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">UserError.prototype = new Error(); // 原型继承 Error对象</text>
+    <text x="60" y="1146" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">UserError.prototype.constructor = UserError;</text>
+    <text x="60" y="1174" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">new UserError('这是自定义的错误！');</text>
+    <text x="60" y="1204" font-size="16" font-weight="400" fill="#475569">6 种派生错误连同原始的 Error 对象都是构造函数，都接受一个 message 参数，可手动生成实例。</text>
+    <rect x="32" y="1248" width="1056" height="104" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="32" y="1248" width="5" height="104" rx="2" fill="#2563EB"/>
+    <text x="60" y="1280" font-size="16" font-weight="400" fill="#475569">对照读法：先看 Error 实例的 message / name / stack，再看 6 种原生错误类型的示例，最后看 UserError 的写法。</text>
+    <text x="60" y="1310" font-size="16" font-weight="400" fill="#475569">原文：这些构造函数都接受一个参数，代表错误提示信息（message）；开发者可以手动生成错误对象的实例。</text>
+  </g>
+</svg>

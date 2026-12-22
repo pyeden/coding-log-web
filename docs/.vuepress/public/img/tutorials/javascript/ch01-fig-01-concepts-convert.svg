@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 1 JS 的一些名词概念与数据类型的转换：上半部 3×3 卡片列出作用域、闭包、构造函数、实例对象、this、原型、原型链、constructor、包装对象；下半部左侧列出 Number、String、Boolean 的强制转换示例，右侧列出自动转换的三种情况、预期类型规则与五个假值。">
+  <title>图 1 · JS 的一些名词概念与数据类型的转换</title>
+  <desc>按原文「一、JS的一些名词概念」与「二、数据类型的转换」画出 9 个概念卡、强制转换三组示例、自动转换的三种情况与规则。</desc>
+  <rect width="1120" height="1340" fill="#FFFFFF"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif">
+    <text x="32" y="50" font-size="28" font-weight="700" fill="#2563EB">图 1 · JS 的一些名词概念与数据类型的转换</text>
+    <text x="32" y="84" font-size="17" font-weight="400" fill="#475569">概念与示例取自原文「一、JS的一些名词概念」与「二、数据类型的转换」</text>
+    <rect x="32" y="108" width="1056" height="446" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="108" width="5" height="446" rx="2" fill="#2563EB"/>
+    <text x="60" y="146" font-size="22" font-weight="700" fill="#2563EB">一、JS 的一些名词概念（原文 9 个名词）</text>
+    <rect x="52" y="162" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="68" y="190" font-size="18" font-weight="700" fill="#2563EB">作用域</text>
+    <text x="68" y="218" font-size="16" font-weight="400" fill="#475569">变量存在的范围。</text>
+    <text x="68" y="242" font-size="16" font-weight="400" fill="#475569">可分为全局作用域和函数作用域，</text>
+    <text x="68" y="266" font-size="16" font-weight="400" fill="#475569">ES6 新增块级作用域。</text>
+    <rect x="396" y="162" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="412" y="190" font-size="18" font-weight="700" fill="#2563EB">闭包</text>
+    <text x="412" y="218" font-size="16" font-weight="400" fill="#475569">能够读取其他函数内部变量的函数。</text>
+    <text x="412" y="242" font-size="16" font-weight="400" fill="#475569">形式：函数内部定义函数；本质是</text>
+    <text x="412" y="266" font-size="16" font-weight="400" fill="#475569">连接函数内部和外部的桥梁。</text>
+    <rect x="740" y="162" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="756" y="190" font-size="18" font-weight="700" fill="#2563EB">构造函数</text>
+    <text x="756" y="218" font-size="16" font-weight="400" fill="#475569">用于构造(生成)实例的一个函数，使</text>
+    <text x="756" y="242" font-size="16" font-weight="400" fill="#475569">实例拥有构造函数内定于的属性和</text>
+    <text x="756" y="266" font-size="16" font-weight="400" fill="#475569">方法。</text>
+    <rect x="52" y="288" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="68" y="316" font-size="18" font-weight="700" fill="#2563EB">实例对象</text>
+    <text x="68" y="344" font-size="16" font-weight="400" fill="#475569">通过 new 构造函数生成的，拥有构造</text>
+    <text x="68" y="368" font-size="16" font-weight="400" fill="#475569">函数内定于的属性和方法的一个对象。</text>
+    <rect x="396" y="288" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="412" y="316" font-size="18" font-weight="700" fill="#2563EB">this</text>
+    <text x="412" y="344" font-size="16" font-weight="400" fill="#475569">就是属性或方法当前所在的对象，</text>
+    <text x="412" y="368" font-size="16" font-weight="400" fill="#475569">指向当前运行环境（对象）。</text>
+    <rect x="740" y="288" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="756" y="316" font-size="18" font-weight="700" fill="#2563EB">原型</text>
+    <text x="756" y="344" font-size="16" font-weight="400" fill="#475569">每个函数都有一个 prototype 属性，</text>
+    <text x="756" y="368" font-size="16" font-weight="400" fill="#475569">指向一个对象，该对象称为原型对象。</text>
+    <rect x="52" y="414" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="68" y="442" font-size="18" font-weight="700" fill="#2563EB">原型链</text>
+    <text x="68" y="470" font-size="16" font-weight="400" fill="#475569">所有对象都有自己的原型对象，它也有</text>
+    <text x="68" y="494" font-size="16" font-weight="400" fill="#475569">自己的原型，形成原型链；最顶层是</text>
+    <text x="68" y="518" font-size="16" font-weight="400" fill="#475569">Object.prototype。</text>
+    <rect x="396" y="414" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="412" y="442" font-size="18" font-weight="700" fill="#2563EB">constructor</text>
+    <text x="412" y="470" font-size="16" font-weight="400" fill="#475569">prototype 原型对象都有一个</text>
+    <text x="412" y="494" font-size="16" font-weight="400" fill="#475569">constructor 属性，默认指向</text>
+    <text x="412" y="518" font-size="16" font-weight="400" fill="#475569">prototype 对象所在的构造函数。</text>
+    <rect x="740" y="414" width="328" height="118" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="756" y="442" font-size="18" font-weight="700" fill="#2563EB">包装对象</text>
+    <text x="756" y="470" font-size="16" font-weight="400" fill="#475569">将原始类型（数字、字符串、布尔值）</text>
+    <text x="756" y="494" font-size="16" font-weight="400" fill="#475569">进行实例化。</text>
+    <rect x="32" y="574" width="1056" height="630" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="32" y="574" width="5" height="630" rx="2" fill="#2563EB"/>
+    <text x="60" y="610" font-size="22" font-weight="700" fill="#2563EB">二、数据类型的转换（强制转换与自动转换）</text>
+    <rect x="52" y="630" width="496" height="550" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="76" y="664" font-size="19" font-weight="700" fill="#2563EB">1、强制（手动）转换</text>
+    <text x="76" y="692" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number() / String() / Boolean()</text>
+    <text x="76" y="724" font-size="17" font-weight="700" fill="#059669">Number()</text>
+    <text x="76" y="750" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number(324) // 324</text>
+    <text x="76" y="774" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number('324abc') // NaN</text>
+    <text x="76" y="798" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number('') // 0</text>
+    <text x="76" y="822" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number(null) // 0</text>
+    <text x="76" y="846" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number([5]) // 5</text>
+    <text x="76" y="870" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Number([]) // 0</text>
+    <text x="76" y="900" font-size="17" font-weight="700" fill="#059669">String()</text>
+    <text x="76" y="926" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">String(123) // "123"</text>
+    <text x="76" y="950" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">String(null) // "null"</text>
+    <text x="76" y="974" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">String([1, 2, 3]) // "1,2,3"</text>
+    <text x="76" y="998" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">String([]) // "" 空字符串</text>
+    <text x="76" y="1028" font-size="17" font-weight="700" fill="#059669">Boolean()</text>
+    <text x="76" y="1054" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Boolean(0) // false</text>
+    <text x="76" y="1078" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Boolean('') // false</text>
+    <text x="76" y="1102" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Boolean([]) // true</text>
+    <text x="76" y="1126" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">Boolean(new Boolean(false)) // true</text>
+    <text x="76" y="1156" font-size="16" font-weight="400" fill="#475569">五个假值：undefined、null、+0 或 -0、NaN、''</text>
+    <rect x="572" y="630" width="496" height="550" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="596" y="664" font-size="19" font-weight="700" fill="#C2410C">2、自动转换</text>
+    <text x="596" y="694" font-size="16" font-weight="400" fill="#475569">以强制转换为基础的三种情况：</text>
+    <text x="596" y="724" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">123 + 'abc' // "123abc"</text>
+    <text x="596" y="748" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">if ('abc') console.log('hello') // "hello"</text>
+    <text x="596" y="772" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">+ {foo: 'bar'} // NaN</text>
+    <text x="596" y="796" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">- [1, 2, 3] // NaN</text>
+    <text x="596" y="828" font-size="16" font-weight="400" fill="#475569">规则：预期什么类型的值，就调用该类型的</text>
+    <text x="596" y="852" font-size="16" font-weight="400" fill="#475569">转换函数；既可能是字符串也可能是数值时，</text>
+    <text x="596" y="876" font-size="16" font-weight="400" fill="#475569">默认转为数值。建议显式使用 Boolean、</text>
+    <text x="596" y="900" font-size="16" font-weight="400" fill="#475569">Number、String 转换。</text>
+    <text x="596" y="932" font-size="16" font-weight="400" fill="#475569">五个假值（其余自动转为 true）：</text>
+    <text x="596" y="956" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">undefined、null、+0 或 -0、NaN、''</text>
+    <text x="596" y="988" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">'5' + 1 // '51'</text>
+    <text x="596" y="1012" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">'5' - '2' // 3 ；'5' * '2' // 10</text>
+    <text x="596" y="1044" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">obj.width + 20 // "10020"</text>
+    <text x="596" y="1068" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">null + 1 // 1 ；undefined + 1 // NaN</text>
+    <text x="596" y="1100" font-size="16" font-weight="400" fill="#475569" font-family="ui-monospace,Menlo,Consolas,monospace">+'abc' // NaN ；+true // 1</text>
+    <text x="596" y="1128" font-size="16" font-weight="400" fill="#475569">注意：null 转为数值时为 0，undefined</text>
+    <text x="596" y="1152" font-size="16" font-weight="400" fill="#475569">转为数值时为 NaN。</text>
+    <rect x="32" y="1224" width="1056" height="84" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="32" y="1224" width="5" height="84" rx="2" fill="#2563EB"/>
+    <text x="60" y="1256" font-size="16" font-weight="400" fill="#475569">对照读法：先看上半部的 9 张概念卡，再看下半部强制转换与自动转换的原文示例，最后核对五个假值。</text>
+    <text x="60" y="1284" font-size="16" font-weight="400" fill="#475569">规则：预期什么类型的值就调用该类型的转换函数；自动转换不确定且不易除错，建议显式转换。</text>
+  </g>
+</svg>
