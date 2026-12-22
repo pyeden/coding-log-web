@@ -11,7 +11,7 @@
     <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">阻止组件渲染：return null</text>
     <text x="62" y="176" font-size="16">通过让 render 方法直接返回 null 阻止渲染：</text>
 
-    <rect x="62" y="192" width="610" height="270" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <rect x="62" y="192" width="610" height="282" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
     <g font-family="Menlo, Consolas, monospace" font-size="16">
       <text x="80" y="218">function WarningBanner(props) {</text>
       <text x="80" y="242">  if (!props.warn) {</text>
@@ -26,7 +26,7 @@
       <text x="80" y="458">}</text>
     </g>
 
-    <rect x="688" y="192" width="370" height="270" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <rect x="688" y="192" width="370" height="282" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
     <text x="708" y="224" font-size="18" font-weight="700" fill="#059669">返回 null</text>
     <text x="708" y="258" font-size="16">返回null则不渲染此组件</text>
     <text x="708" y="294" font-size="16">在组件的 render 方法中</text>
