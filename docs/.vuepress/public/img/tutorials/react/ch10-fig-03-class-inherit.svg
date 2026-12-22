@@ -35,32 +35,32 @@
     <rect x="610" y="210" width="448" height="670" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
     <text x="630" y="242" font-size="18" font-weight="700" fill="#2563EB">class SignUpDialog extends React.Component</text>
     <text x="630" y="274" font-family="Menlo, Consolas, monospace" font-size="16">constructor(props) {</text>
-    <text x="630" y="298" font-family="Menlo, Consolas, monospace" font-size="16">  super(props);</text>
-    <text x="630" y="322" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleChange =</text>
-    <text x="630" y="346" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleChange.bind(this);</text>
-    <text x="630" y="370" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleSignUp =</text>
-    <text x="630" y="394" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleSignUp.bind(this);</text>
-    <text x="630" y="418" font-family="Menlo, Consolas, monospace" font-size="16">  this.state = {login: ''};</text>
-    <text x="630" y="442" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
-    <text x="630" y="466" font-family="Menlo, Consolas, monospace" font-size="16">render() {</text>
-    <text x="630" y="490" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
-    <text x="630" y="514" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;Dialog title="Mars Exploration Program"</text>
-    <text x="630" y="538" font-family="Menlo, Consolas, monospace" font-size="16">      message="How should we refer to you?"&gt;</text>
-    <text x="630" y="562" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;input value={this.state.login}</text>
-    <text x="630" y="586" font-family="Menlo, Consolas, monospace" font-size="16">        onChange={this.handleChange} /&gt;</text>
-    <text x="630" y="610" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;button onClick={this.handleSignUp}&gt;</text>
-    <text x="630" y="634" font-family="Menlo, Consolas, monospace" font-size="16">        Sign Me Up!</text>
-    <text x="630" y="658" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/button&gt;</text>
-    <text x="630" y="682" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/Dialog&gt;</text>
-    <text x="630" y="706" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
-    <text x="630" y="730" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
-    <text x="630" y="754" font-family="Menlo, Consolas, monospace" font-size="16">handleChange(e) {</text>
-    <text x="630" y="778" font-family="Menlo, Consolas, monospace" font-size="16">  this.setState({login: e.target.value});</text>
-    <text x="630" y="802" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
-    <text x="630" y="826" font-family="Menlo, Consolas, monospace" font-size="16">handleSignUp() {</text>
-    <text x="630" y="850" font-family="Menlo, Consolas, monospace" font-size="16">  alert(`Welcome aboard,</text>
-    <text x="630" y="874" font-family="Menlo, Consolas, monospace" font-size="16">    ${this.state.login}!`);</text>
-    <text x="630" y="898" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="296" font-family="Menlo, Consolas, monospace" font-size="16">  super(props);</text>
+    <text x="630" y="318" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleChange =</text>
+    <text x="630" y="340" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleChange.bind(this);</text>
+    <text x="630" y="362" font-family="Menlo, Consolas, monospace" font-size="16">  this.handleSignUp =</text>
+    <text x="630" y="384" font-family="Menlo, Consolas, monospace" font-size="16">    this.handleSignUp.bind(this);</text>
+    <text x="630" y="406" font-family="Menlo, Consolas, monospace" font-size="16">  this.state = {login: ''};</text>
+    <text x="630" y="428" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="450" font-family="Menlo, Consolas, monospace" font-size="16">render() {</text>
+    <text x="630" y="472" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
+    <text x="630" y="494" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;Dialog title="Mars Exploration Program"</text>
+    <text x="630" y="516" font-family="Menlo, Consolas, monospace" font-size="16">      message="How should we refer to you?"&gt;</text>
+    <text x="630" y="538" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;input value={this.state.login}</text>
+    <text x="630" y="560" font-family="Menlo, Consolas, monospace" font-size="16">        onChange={this.handleChange} /&gt;</text>
+    <text x="630" y="582" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;button onClick={this.handleSignUp}&gt;</text>
+    <text x="630" y="604" font-family="Menlo, Consolas, monospace" font-size="16">        Sign Me Up!</text>
+    <text x="630" y="626" font-family="Menlo, Consolas, monospace" font-size="16">      &lt;/button&gt;</text>
+    <text x="630" y="648" font-family="Menlo, Consolas, monospace" font-size="16">    &lt;/Dialog&gt;</text>
+    <text x="630" y="670" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
+    <text x="630" y="692" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="714" font-family="Menlo, Consolas, monospace" font-size="16">handleChange(e) {</text>
+    <text x="630" y="736" font-family="Menlo, Consolas, monospace" font-size="16">  this.setState({login: e.target.value});</text>
+    <text x="630" y="758" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
+    <text x="630" y="780" font-family="Menlo, Consolas, monospace" font-size="16">handleSignUp() {</text>
+    <text x="630" y="802" font-family="Menlo, Consolas, monospace" font-size="16">  alert(`Welcome aboard,</text>
+    <text x="630" y="824" font-family="Menlo, Consolas, monospace" font-size="16">    ${this.state.login}!`);</text>
+    <text x="630" y="846" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
 
     <line x1="610" y1="320" x2="540" y2="320" stroke="#EA580C" stroke-width="2" marker-end="url(#f3O)"/>
     <text x="575" y="306" font-size="16" fill="#C2410C" text-anchor="middle">children</text>

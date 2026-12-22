@@ -17,7 +17,7 @@
     <text x="62" y="184" font-size="16">少数情况下，你可能需要在一个组件中预留出几个“洞”。这种情况下，我们可以不使用 children，</text>
     <text x="62" y="212" font-size="16">而是自行约定：将所需内容传入 props，并使用相应的 prop。</text>
 
-    <rect x="62" y="240" width="470" height="330" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <rect x="62" y="240" width="470" height="340" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
     <text x="82" y="272" font-size="18" font-weight="700" fill="#2563EB">SplitPane(props)</text>
     <text x="82" y="304" font-family="Menlo, Consolas, monospace" font-size="16">function SplitPane(props) {</text>
     <text x="82" y="328" font-family="Menlo, Consolas, monospace" font-size="16">  return (</text>
@@ -32,7 +32,7 @@
     <text x="82" y="544" font-family="Menlo, Consolas, monospace" font-size="16">  );</text>
     <text x="82" y="568" font-family="Menlo, Consolas, monospace" font-size="16">}</text>
 
-    <rect x="586" y="240" width="472" height="330" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <rect x="586" y="240" width="472" height="340" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
     <text x="606" y="272" font-size="18" font-weight="700" fill="#2563EB">App()</text>
     <text x="606" y="304" font-family="Menlo, Consolas, monospace" font-size="16">function App() {</text>
     <text x="606" y="328" font-family="Menlo, Consolas, monospace" font-size="16">  // props传入组件</text>
