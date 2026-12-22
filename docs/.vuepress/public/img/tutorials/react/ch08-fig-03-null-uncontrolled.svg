@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1600" width="1120" height="1600" role="img" aria-label="图 3 受控输入空值、非受控组件替代品与成熟解决方案：在受控组件上指定 value 的 prop 会阻止用户更改输入，若输入仍可编辑，可能是将 value 设为 undefined 或 null；受控组件需要为每种数据变化写事件处理函数并传递输入 state，较麻烦时可使用非受控组件；完整解决方案 Formik 建立在受控组件和管理 state 的基础之上。">
+  <title>图 3 受控输入空值、非受控组件替代品与成熟解决方案</title>
+  <desc>上部「受控输入空值」：在受控组件上指定 value 的 prop 会阻止用户更改输入；如果你指定了 value，但输入仍可编辑，则可能是你意外地将 value 设置为 undefined 或 null；示例先 ReactDOM.render input value 为 hi，1 秒后在 setTimeout 中渲染 value 为 null，输入最初被锁定，短时间延迟后变为可编辑。中部「受控组件的替代品 (非受控组件)」：你需要为数据变化的每种方式都编写事件处理函数，并通过一个 React 组件传递所有的输入 state；将之前的代码库转换为 React 或与非 React 库集成时可能令人厌烦；这些情况下可能希望使用非受控组件。下部「成熟的解决方案」：完整解决方案包含验证、追踪访问字段以及处理表单提交，推荐 Formik，但它建立在受控组件和管理 state 的基础之上。</desc>
+  <rect x="0" y="0" width="1120" height="1600" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　受控输入空值、非受控组件替代品与成熟解决方案</text>
+    <text x="40" y="86" font-size="17">value 的 prop 阻止用户更改输入 · 非受控组件 · Formik</text>
+
+    <rect x="40" y="110" width="1040" height="430" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="430" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">受控输入空值</text>
+    <text x="62" y="178" font-size="16">在受控组件上指定 value 的 prop 会阻止用户更改输入。</text>
+    <text x="62" y="206" font-size="16">如果你指定了 value，但输入仍可编辑，则可能是你意外地将 value 设置为 undefined 或 null。</text>
+
+    <rect x="62" y="226" width="640" height="200" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="258">ReactDOM.render(&lt;input value="hi" /&gt;, mountNode);</text>
+      <text x="80" y="288"> </text>
+      <text x="80" y="318">setTimeout(function() {</text>
+      <text x="80" y="348">  ReactDOM.render(&lt;input value={null} /&gt;, mountNode);</text>
+      <text x="80" y="378">}, 1000);</text>
+    </g>
+    <text x="80" y="408" font-size="16">输入最初被锁定，但在短时间延迟后变为可编辑。</text>
+
+    <rect x="722" y="226" width="336" height="200" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="742" y="258" font-size="18" font-weight="700" fill="#C2410C">value 与锁定</text>
+    <text x="742" y="292" font-size="16">value="hi"：阻止更改</text>
+    <text x="742" y="322" font-size="16">value={null}：输入可编辑</text>
+    <text x="742" y="358" font-size="16">value 为 undefined 或 null</text>
+    <text x="742" y="386" font-size="16">时，输入会变为可编辑。</text>
+    <text x="62" y="480" font-size="16" fill="#059669">原文：指定 value 的 prop 会阻止用户更改输入；输入仍可编辑时，检查 value 是否被设成了 undefined 或 null。</text>
+
+    <rect x="40" y="560" width="1040" height="440" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="560" width="8" height="440" rx="4" fill="#059669"/>
+    <text x="62" y="596" font-size="22" font-weight="700" fill="#059669">受控组件的替代品 (非受控组件)</text>
+    <text x="62" y="628" font-size="16">有时使用受控组件会很麻烦，因为你需要为数据变化的每种方式都编写事件处理函数，</text>
+    <text x="62" y="654" font-size="16">并通过一个 React 组件传递所有的输入 state。</text>
+    <text x="62" y="686" font-size="16">当你将之前的代码库转换为 React 或将 React 应用程序与非 React 库集成时，这可能会令人厌烦。</text>
+    <text x="62" y="718" font-size="16">在这些情况下，你可能希望使用非受控组件，这是实现输入表单的另一种方式。</text>
+
+    <rect x="62" y="744" width="470" height="200" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="82" y="776" font-size="18" font-weight="700">受控组件：麻烦之处</text>
+    <text x="82" y="810" font-size="16">为数据变化的每种方式都编写</text>
+    <text x="82" y="836" font-size="16">事件处理函数</text>
+    <text x="82" y="868" font-size="16">通过一个 React 组件传递</text>
+    <text x="82" y="894" font-size="16">所有的输入 state</text>
+
+    <rect x="552" y="744" width="506" height="200" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="572" y="776" font-size="18" font-weight="700" fill="#059669">非受控组件：另一种方式</text>
+    <text x="572" y="810" font-size="16">实现输入表单的另一种方式</text>
+    <text x="572" y="842" font-size="16">将之前的代码库转换为 React 时</text>
+    <text x="572" y="868" font-size="16">或与非 React 库集成时</text>
+    <text x="572" y="900" font-size="16">可能希望使用非受控组件</text>
+
+    <text x="62" y="976" font-size="16">原文：这是实现输入表单的另一种方式。</text>
+
+    <rect x="40" y="1020" width="1040" height="540" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="1020" width="8" height="540" rx="4" fill="#EA580C"/>
+    <text x="62" y="1056" font-size="22" font-weight="700" fill="#C2410C">成熟的解决方案</text>
+    <text x="62" y="1090" font-size="16">如果你想寻找包含验证、追踪访问字段以及处理表单提交的完整解决方案，</text>
+    <text x="62" y="1118" font-size="16">使用 Formik 是不错的选择。</text>
+
+    <rect x="62" y="1140" width="996" height="150" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="82" y="1184" font-size="28" font-weight="700" fill="#C2410C">Formik</text>
+    <text x="82" y="1220" font-size="16">包含验证、追踪访问字段以及处理表单提交的完整解决方案</text>
+    <text x="82" y="1254" font-size="16">原文外链：https://jaredpalmer.com/formik</text>
+
+    <rect x="62" y="1310" width="996" height="210" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="82" y="1348" font-size="18" font-weight="700" fill="#2563EB">不要忽视学习受控组件</text>
+    <text x="82" y="1384" font-size="16">然而，它也是建立在受控组件和管理 state 的基础之上 ——</text>
+    <text x="82" y="1412" font-size="16">所以不要忽视学习它们。</text>
+    <text x="82" y="1454" font-size="16" fill="#475569">也就是说：形成完整解决方案的 Formik，仍以受控组件与 state 管理为基础。</text>
+  </g>
+</svg>

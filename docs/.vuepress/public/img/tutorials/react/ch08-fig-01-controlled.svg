@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1600" width="1120" height="1600" role="img" aria-label="图 1 受控组件、textarea 与 select：React 把 state 作为唯一数据源，input 用 value 与 onChange 控制；textarea 使用 value 属性赋值；select 在根标签用 value 代替 option 的 selected 属性，多选时把数组传给 value。">
+  <title>图 1 受控组件、textarea 与 select</title>
+  <desc>上部「受控组件（双向数据绑定）」：Name 的 state.value 为空串，handleChange 用 setState 把 event.target.value 写入 state，input 绑定 value 与 onChange，handleSubmit 中 alert 并 preventDefault；右侧写明 HTML 表单元素通常自己维护 state，React 把 state 作为唯一数据源，被控制取值的输入元素叫受控组件，备注类似 vue 的 v-model。中部「textarea 标签（使用value定义值）」对比 HTML 通过子元素定义文本与 React 的 value 属性写法，说明 this.state.value 初始化于构造函数中。下部「select 标签（value代替选中属性）」给出 FlavorForm 的根 select value 与四个 option，说明 selected 属性不被使用，并给出 select 多选 multiple=true value 为 B、C 数组与小总结。</desc>
+  <rect x="0" y="0" width="1120" height="1600" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　受控组件、textarea 与 select</text>
+    <text x="40" y="86" font-size="17">state 是唯一数据源 · value + onChange · select 用 value 代替 selected</text>
+
+    <rect x="40" y="110" width="1040" height="700" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="700" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">受控组件（双向数据绑定）</text>
+    <text x="62" y="176" font-size="16">原文：在 HTML 中，表单元素（如 input、textarea 和 select）通常自己维护 state，并根据用户输入进行更新。</text>
+    <text x="62" y="202" font-size="16">React 把 state 作为「唯一数据源」；被 React 以这种方式控制取值的表单输入元素就叫做「受控组件」。</text>
+
+    <rect x="62" y="220" width="600" height="560" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="246">class Name extends React.Component {</text>
+      <text x="80" y="266">  constructor(props) {</text>
+      <text x="80" y="286">    super(props);</text>
+      <text x="80" y="306">    this.state = {value: ''}</text>
+      <text x="80" y="326">    this.handleChange = this.handleChange.bind(this)</text>
+      <text x="80" y="346">    this.handleSubmit = this.handleSubmit.bind(this)</text>
+      <text x="80" y="366">  }</text>
+      <text x="80" y="386">  handleChange(event) {</text>
+      <text x="80" y="406">    this.setState({value: event.target.value})</text>
+      <text x="80" y="426">  }</text>
+      <text x="80" y="446">  handleSubmit(event) {</text>
+      <text x="80" y="466">    alert(this.state.value)</text>
+      <text x="80" y="486">    event.preventDefault();</text>
+      <text x="80" y="506">  }</text>
+      <text x="80" y="526">  render() {</text>
+      <text x="80" y="546">    return (</text>
+      <text x="80" y="566">      &lt;form onSubmit={this.handleSubmit}&gt;</text>
+      <text x="80" y="586">        &lt;label&gt;</text>
+      <text x="80" y="606">          名字:</text>
+      <text x="80" y="626">          &lt;input type="text" value={this.state.value}</text>
+      <text x="80" y="646">                 onChange={this.handleChange} /&gt;</text>
+      <text x="80" y="666">        &lt;/label&gt;</text>
+      <text x="80" y="686">        &lt;input type="submit" value="提交" /&gt;</text>
+      <text x="80" y="706">      &lt;/form&gt;</text>
+      <text x="80" y="726">    )</text>
+      <text x="80" y="746">  }</text>
+      <text x="80" y="766">}</text>
+    </g>
+
+    <rect x="678" y="220" width="380" height="560" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="698" y="250" font-size="18" font-weight="700" fill="#059669">要点</text>
+    <text x="698" y="282" font-size="16">HTML 表单元素通常自己维护 state，</text>
+    <text x="698" y="308" font-size="16">并根据用户输入进行更新。</text>
+    <text x="698" y="340" font-size="16">React 中可变状态保存在组件的</text>
+    <text x="698" y="366" font-size="16">state 属性中，只能通过 setState()</text>
+    <text x="698" y="392" font-size="16">来更新。</text>
+    <text x="698" y="424" font-size="16">两者结合，使 React 的 state 成为</text>
+    <text x="698" y="450" font-size="16">「唯一数据源」；渲染表单的</text>
+    <text x="698" y="476" font-size="16">React 组件控制着用户输入过程中</text>
+    <text x="698" y="502" font-size="16">表单发生的操作。</text>
+    <text x="698" y="534" font-size="16" fill="#059669">被 React 以这种方式控制取值的</text>
+    <text x="698" y="560" font-size="16" fill="#059669">表单输入元素就叫「受控组件」。</text>
+    <line x1="698" y1="586" x2="1038" y2="586" stroke="#059669" stroke-width="1"/>
+    <text x="698" y="620" font-size="16" fill="#C2410C">原文备注：类似于 vue 中的</text>
+    <text x="698" y="646" font-size="16" fill="#C2410C">双向绑定，v-model</text>
+    <text x="698" y="690" font-size="16">value：state 流入输入框的值</text>
+    <text x="698" y="716" font-size="16">onChange：输入变化写回 state</text>
+    <text x="698" y="742" font-size="16">handleSubmit：alert 当前 state.value</text>
+
+    <rect x="40" y="830" width="1040" height="300" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="830" width="8" height="300" rx="4" fill="#059669"/>
+    <text x="62" y="866" font-size="22" font-weight="700" fill="#059669">textarea 标签（使用value定义值）</text>
+
+    <rect x="62" y="884" width="430" height="146" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="80" y="910" font-size="16" font-weight="700">HTML：通过子元素定义文本</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="938">&lt;textarea&gt;</text>
+      <text x="80" y="962">  你好， 这是在 text area 里的文本</text>
+      <text x="80" y="986">&lt;/textarea&gt;</text>
+    </g>
+
+    <rect x="512" y="884" width="546" height="146" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="530" y="910" font-size="16" font-weight="700" fill="#059669">React：使用 value 属性赋值</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="530" y="938">&lt;textarea value={this.state.value}</text>
+      <text x="530" y="962">          onChange={this.handleChange} /&gt;</text>
+    </g>
+    <text x="530" y="1004" font-size="16">这样，使用 textarea 的表单和使用单行 input 的表单非常类似。</text>
+
+    <text x="62" y="1072" font-size="16">原文：注意，this.state.value 初始化于构造函数中，因此文本区域默认有初值。</text>
+    <text x="62" y="1100" font-size="16">EssayForm 示例：state.value 为「请撰写一篇关于你喜欢的 DOM 元素的文章.」，textarea 绑定 value 与 onChange。</text>
+
+    <rect x="40" y="1150" width="1040" height="430" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="1150" width="8" height="430" rx="4" fill="#EA580C"/>
+    <text x="62" y="1186" font-size="22" font-weight="700" fill="#C2410C">select 标签（value 代替选中属性）</text>
+    <text x="62" y="1214" font-size="16">React 在根 select 标签上使用 value 属性代替 option 元素上的 selected 属性（选中属性）。</text>
+
+    <rect x="62" y="1232" width="600" height="200" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="80" y="1256" font-size="16" font-weight="700" fill="#C2410C">FlavorForm：state.value = 'coconut'</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="1282">&lt;select value={this.state.value}</text>
+      <text x="80" y="1302">        onChange={this.handleChange}&gt;</text>
+      <text x="80" y="1322">  &lt;option value="grapefruit"&gt;葡萄柚&lt;/option&gt;</text>
+      <text x="80" y="1342">  &lt;option value="lime"&gt;酸橙&lt;/option&gt;</text>
+      <text x="80" y="1362">  &lt;option value="coconut"&gt;椰子&lt;/option&gt;</text>
+      <text x="80" y="1382">  &lt;option value="mango"&gt;芒果&lt;/option&gt;</text>
+      <text x="80" y="1402">&lt;/select&gt;</text>
+    </g>
+
+    <rect x="678" y="1232" width="380" height="200" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="698" y="1258" font-size="18" font-weight="700" fill="#C2410C">select 多选</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="698" y="1286">&lt;select multiple={true}</text>
+      <text x="698" y="1310">        value={['B', 'C']}&gt;</text>
+    </g>
+    <text x="698" y="1340" font-size="16">将数组传递到 value 属性中，</text>
+    <text x="698" y="1366" font-size="16">以支持选择多个选项。</text>
+    <text x="698" y="1398" font-size="16">HTML 中 selected 决定默认选中</text>
+    <text x="698" y="1420" font-size="16">椰子；React 不使用 selected。</text>
+
+    <rect x="62" y="1440" width="996" height="110" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="80" y="1470" font-size="18" font-weight="700" fill="#C2410C">小总结</text>
+    <text x="80" y="1498" font-size="16">input type="text"、textarea 和 select 之类的标签都非常相似——它们都接受一个 value 属性，</text>
+    <text x="80" y="1524" font-size="16">你可以使用它来实现受控组件。</text>
+  </g>
+</svg>

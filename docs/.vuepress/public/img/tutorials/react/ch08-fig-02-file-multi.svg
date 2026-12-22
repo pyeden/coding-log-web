@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1240" width="1120" height="1240" role="img" aria-label="图 2 文件 input 与处理多个输入：input type=file 的 value 只读，是 React 中的非受控组件；Reservation 给每个元素添加 name 属性，在 handleInputChange 中根据 event.target.name 更新 state，checkbox 取 target.checked，其他取 target.value，并用 ES6 计算属性名称 [name]: value。">
+  <title>图 2 文件 input 与处理多个输入</title>
+  <desc>上部「文件 input 标签（非受控组件）」：引用原文 input type=file 允许用户从存储设备中选择一个或多个文件上传到服务器，或通过 JavaScript 的 File API 控制；因为它的 value 只读，所以它是 React 中的一个非受控组件。下部「处理多个输入」：Reservation 的 state 有 isGoing 与 numberOfGuests，handleInputChange 取 event.target，按 target.type 为 checkbox 时取 target.checked 否则取 target.value，取 target.name，再用 ES6 计算属性名称 [name]: value 调用 setState；render 中两个输入分别绑定 name 为 isGoing 与 numberOfGuests，并共用 handleInputChange。</desc>
+  <rect x="0" y="0" width="1120" height="1240" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　文件 input 与处理多个输入</text>
+    <text x="40" y="86" font-size="17">文件 input 的 value 只读 · 非受控组件 · name 属性 + event.target.name</text>
+
+    <rect x="40" y="110" width="1040" height="330" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="330" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">文件 input 标签（非受控组件）</text>
+    <text x="62" y="176" font-size="16">在 HTML 中，input type="file" 允许用户从存储设备中选择一个或多个文件，将其上传到服务器，</text>
+    <text x="62" y="202" font-size="16">或通过使用 JavaScript 的 File API 进行控制。</text>
+
+    <rect x="62" y="222" width="360" height="80" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="84" y="268">&lt;input type="file" /&gt;</text>
+    </g>
+
+    <rect x="446" y="222" width="612" height="80" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="468" y="256" font-size="16" fill="#C2410C">因为它的 value 只读，所以它是 React 中的一个</text>
+    <text x="468" y="282" font-size="16" fill="#C2410C">非受控组件。</text>
+
+    <text x="62" y="350" font-size="16">原文：因为它的 value 只读，所以它是 React 中的一个非受控组件。</text>
+    <text x="62" y="378" font-size="16">将与其他非受控组件在后续文档中一起讨论。</text>
+    <text x="62" y="414" font-size="16" fill="#059669">对比：文件 input 的 value 只读，不能像受控输入那样用 value + onChange 由 state 管理。</text>
+
+    <rect x="40" y="460" width="1040" height="740" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="460" width="8" height="740" rx="4" fill="#059669"/>
+    <text x="62" y="496" font-size="22" font-weight="700" fill="#059669">处理多个输入</text>
+    <text x="62" y="526" font-size="16">当需要处理多个 input 元素时，我们可以给每个元素添加 name 属性，并让处理函数根据 event.target.name 的值选择要执行的操作。</text>
+
+    <rect x="62" y="544" width="640" height="580" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="570">handleInputChange(event) {</text>
+      <text x="80" y="590">  const target = event.target;</text>
+      <text x="80" y="610">  const value = target.type === 'checkbox'</text>
+      <text x="80" y="630">    ? target.checked : target.value;</text>
+      <text x="80" y="650">  const name = target.name;</text>
+      <text x="80" y="670">  this.setState({</text>
+      <text x="80" y="690">    // ES6 计算属性名称</text>
+      <text x="80" y="710">    [name]: value</text>
+      <text x="80" y="730">  });</text>
+      <text x="80" y="750">}</text>
+      <text x="80" y="770">render() {</text>
+      <text x="80" y="790">  return (</text>
+      <text x="80" y="810">    &lt;form&gt;</text>
+      <text x="80" y="830">      &lt;label&gt;</text>
+      <text x="80" y="850">        参与:</text>
+      <text x="80" y="870">        &lt;input name="isGoing" type="checkbox"</text>
+      <text x="80" y="890">               checked={this.state.isGoing}</text>
+      <text x="80" y="910">               onChange={this.handleInputChange} /&gt;</text>
+      <text x="80" y="930">      &lt;/label&gt;</text>
+      <text x="80" y="950">      &lt;label&gt;</text>
+      <text x="80" y="970">        来宾人数:</text>
+      <text x="80" y="990">        &lt;input name="numberOfGuests" type="number"</text>
+      <text x="80" y="1010">               value={this.state.numberOfGuests}</text>
+      <text x="80" y="1030">               onChange={this.handleInputChange} /&gt;</text>
+      <text x="80" y="1050">      &lt;/label&gt;</text>
+      <text x="80" y="1070">    &lt;/form&gt;</text>
+      <text x="80" y="1090">  );</text>
+      <text x="80" y="1110">}</text>
+    </g>
+
+    <rect x="722" y="544" width="336" height="580" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="742" y="574" font-size="18" font-weight="700" fill="#059669">Reservation 要点</text>
+    <text x="742" y="606" font-size="16">state：</text>
+    <text x="742" y="630" font-size="16">isGoing: true</text>
+    <text x="742" y="654" font-size="16">numberOfGuests: 2</text>
+    <text x="742" y="686" font-size="16">构造函数中绑定</text>
+    <text x="742" y="710" font-size="16">this.handleInputChange</text>
+    <text x="742" y="742" font-size="16">event.target.name 得到 name</text>
+    <text x="742" y="766" font-size="16">按 name 更新对应字段</text>
+    <text x="742" y="790" font-size="16">state 有两个字段</text>
+    <line x1="742" y1="814" x2="1038" y2="814" stroke="#059669" stroke-width="1"/>
+    <text x="742" y="846" font-size="16" fill="#059669">checkbox 取 target.checked</text>
+    <text x="742" y="870" font-size="16" fill="#059669">其他输入取 target.value</text>
+    <text x="742" y="902" font-size="16">[name]: value</text>
+    <text x="742" y="926" font-size="16">// ES6 计算属性名称</text>
+    <text x="742" y="958" font-size="16">两个输入共用同一个</text>
+    <text x="742" y="982" font-size="16">handleInputChange</text>
+    <text x="742" y="1014" font-size="16">checked 用</text>
+    <text x="742" y="1038" font-size="16">this.state.isGoing</text>
+    <text x="742" y="1070" font-size="16">value 用</text>
+    <text x="742" y="1094" font-size="16">this.state.numberOfGuests</text>
+
+    <text x="62" y="1176" font-size="16">原文：给每个元素添加 name 属性，并让处理函数根据 event.target.name 的值选择要执行的操作。</text>
+  </g>
+</svg>
