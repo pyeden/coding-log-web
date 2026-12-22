@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="图 2 接口：用 interface Person 描述 firstName 与 lastName 字段，greeter 接收 person: Person，user 对象提供两个字段；两个类型内部结构兼容即兼容，不必明确地使用 implements 语句。">
+<title>图 2 接口</title>
+<desc>按原文「接口」一节画出：interface Person 描述拥有 firstName 和 lastName 字段的对象；greeter 的参数类型为 Person；let user 提供 firstName 为 Yee 与 lastName 为 Huang，再 console.log(greeter(user))；原文说只在两个类型内部的结构兼容，那么这两个类型就是兼容的，实现接口时不必明确地使用 implements 语句。</desc>
+<rect width="1120" height="820" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="56" font-size="26" fill="#2563EB" font-weight="700">图 2 接口：描述拥有 firstName 和 lastName 字段的对象</text>
+<text x="40" y="90" font-size="17" fill="#475569">原文示例：interface Person + function greeter (person: Person)</text>
+<rect x="32" y="112" width="1056" height="270" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="148" font-size="22" fill="#1D4ED8" font-weight="700">接口 Person 与 greeter 函数</text>
+<rect x="56" y="162" width="1008" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Person {</text>
+<text x="96" y="216" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">firstName: string</text>
+<text x="96" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">lastName: string</text>
+<text x="72" y="268" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="72" y="294" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function greeter (person: Person) {</text>
+<text x="96" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">return 'Hello, ' + person.firstName + ' ' + person.lastName</text>
+<text x="72" y="346" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="32" y="402" width="1056" height="220" rx="16" fill="#F0FDF4" stroke="#059669" stroke-width="2"/>
+<text x="56" y="438" font-size="22" fill="#047857" font-weight="700">user 对象：提供 firstName 与 lastName</text>
+<rect x="56" y="452" width="1008" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let user = {</text>
+<text x="96" y="506" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">firstName: 'Yee',</text>
+<text x="96" y="532" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">lastName: 'Huang'</text>
+<text x="72" y="558" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="72" y="584" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(greeter(user))</text>
+<rect x="32" y="642" width="1056" height="100" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="676" font-size="16" fill="#1E293B">只在两个类型内部的结构兼容，那么这两个类型就是兼容的。</text>
+<text x="56" y="706" font-size="16" fill="#1E293B">只要保证包含了接口要求的结构就可以，不必明确地使用 implements 语句。</text>
+<text x="40" y="798" font-size="17" fill="#475569">读图顺序：先看 interface Person 与 greeter 的参数类型，再看 user 对象，最后看结构兼容与 implements 说明。</text>
+</g>
+</svg>
