@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="图 3 阻止组件渲染：通过让 render 方法直接返回 null 阻止渲染。WarningBanner 在 !props.warn 时返回 null（返回null则不渲染此组件），否则返回 className 为 warning 的 div，内容为 Warning!。Page 的 state 里 showWarning 初始为 true，按钮点击调用 handleToggleClick 把 showWarning 取反，文案由 showWarning ? Hide : Show 决定。在组件的 render 方法中返回 null 并不会影响组件的生命周期，componentDidUpdate 依然会被调用。">
+  <title>图 3 阻止组件渲染</title>
+  <desc>上部给出 WarningBanner 示例：如果 !props.warn 就 return null，注释写返回null则不渲染此组件；否则返回 className 为 warning 的 div，内容为 Warning!。右侧说明通过让 render 方法直接返回 null 阻止渲染，并引用原文：在组件的 render 方法中返回 null 并不会影响组件的生命周期；例如上面这个示例中，componentDidUpdate 依然会被调用。下部给出 Page 示例：state 里 showWarning 初始为 true，handleToggleClick 用 this.setState 把 showWarning 取反，button 的文案写 this.state.showWarning ? 'Hide' : 'Show'。</desc>
+  <rect x="0" y="0" width="1120" height="860" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 3　阻止组件渲染</text>
+    <text x="40" y="86" font-size="17">让 render 方法直接返回 null 阻止渲染 · 返回 null 并不影响组件的生命周期</text>
+
+    <rect x="40" y="110" width="1040" height="380" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="380" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">阻止组件渲染：return null</text>
+    <text x="62" y="176" font-size="16">通过让 render 方法直接返回 null 阻止渲染：</text>
+
+    <rect x="62" y="192" width="610" height="270" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="218">function WarningBanner(props) {</text>
+      <text x="80" y="242">  if (!props.warn) {</text>
+      <text x="80" y="266">    // 返回null则不渲染此组件</text>
+      <text x="80" y="290">    return null;</text>
+      <text x="80" y="314">  }</text>
+      <text x="80" y="338">  return (</text>
+      <text x="80" y="362">    &lt;div className="warning"&gt;</text>
+      <text x="80" y="386">      Warning!</text>
+      <text x="80" y="410">    &lt;/div&gt;</text>
+      <text x="80" y="434">  );</text>
+      <text x="80" y="458">}</text>
+    </g>
+
+    <rect x="688" y="192" width="370" height="270" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="708" y="224" font-size="18" font-weight="700" fill="#059669">返回 null</text>
+    <text x="708" y="258" font-size="16">返回null则不渲染此组件</text>
+    <text x="708" y="294" font-size="16">在组件的 render 方法中</text>
+    <text x="708" y="318" font-size="16">返回 null 并不会影响组件</text>
+    <text x="708" y="342" font-size="16">的生命周期</text>
+    <text x="708" y="378" font-size="16">例如，上面这个示例中，</text>
+    <text x="708" y="402" font-size="16">componentDidUpdate</text>
+    <text x="708" y="426" font-size="16">依然会被调用。</text>
+
+    <rect x="40" y="510" width="1040" height="310" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="510" width="8" height="310" rx="4" fill="#059669"/>
+    <text x="62" y="546" font-size="22" font-weight="700" fill="#059669">Page 示例：切换 showWarning</text>
+    <text x="62" y="576" font-size="16">state 里 showWarning 初始为 true；按钮文案由三目运算符决定：</text>
+
+    <rect x="62" y="592" width="996" height="210" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="618">this.state = {showWarning: true};</text>
+      <text x="80" y="640">handleToggleClick() {</text>
+      <text x="80" y="662">  this.setState(state =&gt; ({</text>
+      <text x="80" y="684">    showWarning: !state.showWarning</text>
+      <text x="80" y="706">  }));</text>
+      <text x="80" y="728">}</text>
+      <text x="80" y="750">&lt;button onClick={this.handleToggleClick}&gt;</text>
+      <text x="80" y="772">  {this.state.showWarning ? 'Hide' : 'Show'}</text>
+      <text x="80" y="794">&lt;/button&gt;</text>
+    </g>
+  </g>
+</svg>

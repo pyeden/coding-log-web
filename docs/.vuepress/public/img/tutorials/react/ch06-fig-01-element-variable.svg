@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="图 1 元素变量：你可以使用变量来储存元素，它可以帮助你有条件地渲染组件的一部分，而其他的渲染部分并不会因此而改变。LoginControl 在 render 中根据 this.state.isLoggedIn 给变量 button 赋值 LogoutButton 或 LoginButton，再把 Greeting 与 button 一起返回；原文注明此方式有些复杂。">
+  <title>图 1 元素变量</title>
+  <desc>上部给出原文要点：你可以使用变量来储存元素，它可以帮助你有条件地渲染组件的一部分，而其他的渲染部分并不会因此而改变。中部给出 LoginControl 的 render 片段：const isLoggedIn = this.state.isLoggedIn; let button; if (isLoggedIn) 时 button 赋值为 LogoutButton，否则为 LoginButton；右侧说明 isLoggedIn 来自 this.state.isLoggedIn，return 里渲染 Greeting 与 button。下部说明 return 中把 Greeting 与 button 一起返回，并引用原文：此方式有些复杂~。</desc>
+  <rect x="0" y="0" width="1120" height="760" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 1　元素变量</text>
+    <text x="40" y="86" font-size="17">用变量储存元素 · 有条件地渲染组件的一部分 · 其他渲染部分并不会因此而改变</text>
+
+    <rect x="40" y="110" width="1040" height="130" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="130" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">元素变量</text>
+    <text x="62" y="180" font-size="17">你可以使用变量来储存元素。</text>
+    <text x="62" y="212" font-size="17">它可以帮助你有条件地渲染组件的一部分，而其他的渲染部分并不会因此而改变。</text>
+
+    <rect x="40" y="260" width="1040" height="340" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="260" width="8" height="340" rx="4" fill="#059669"/>
+    <text x="62" y="296" font-size="22" font-weight="700" fill="#059669">LoginControl 示例</text>
+
+    <rect x="62" y="312" width="600" height="268" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="340">render() {</text>
+      <text x="80" y="366">  const isLoggedIn = this.state.isLoggedIn;</text>
+      <text x="80" y="392">  let button;</text>
+      <text x="80" y="418">  if (isLoggedIn) {</text>
+      <text x="80" y="444">    button =</text>
+      <text x="80" y="470">      &lt;LogoutButton onClick={this.handleLogoutClick} /&gt;;</text>
+      <text x="80" y="496">  } else {</text>
+      <text x="80" y="522">    button =</text>
+      <text x="80" y="548">      &lt;LoginButton onClick={this.handleLoginClick} /&gt;;</text>
+      <text x="80" y="574">  }</text>
+    </g>
+
+    <rect x="678" y="312" width="380" height="268" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="698" y="342" font-size="18" font-weight="700" fill="#059669">变量 button</text>
+    <text x="698" y="376" font-size="16">isLoggedIn 来自</text>
+    <text x="698" y="400" font-size="16">this.state.isLoggedIn</text>
+    <text x="698" y="434" font-size="16">isLoggedIn 为 true 时：</text>
+    <text x="698" y="458" font-size="16">button 是 LogoutButton</text>
+    <text x="698" y="492" font-size="16">isLoggedIn 为 false 时：</text>
+    <text x="698" y="516" font-size="16">button 是 LoginButton</text>
+    <text x="698" y="550" font-size="16">return 里渲染 {button}</text>
+
+    <rect x="40" y="620" width="1040" height="120" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="620" width="8" height="120" rx="4" fill="#EA580C"/>
+    <text x="62" y="654" font-size="18" font-weight="700" fill="#EA580C">return 中把 Greeting 与 button 一起返回</text>
+    <text x="62" y="686" font-size="16" font-family="Menlo, Consolas, monospace">&lt;div&gt;&lt;Greeting isLoggedIn={isLoggedIn} /&gt;{button}&lt;/div&gt;</text>
+    <text x="62" y="716" font-size="16" fill="#C2410C">此方式有些复杂~</text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 2 与运算符 && 与三目运算符：Mailbox 示例用 unreadMeg.length && 条件渲染 h2，条件是 true 时渲染右侧元素，是 false 时 React 会忽略并跳过它；原文提醒返回 false 的表达式会使 && 后面的元素被跳过，但会返回 false 表达式，count 为 0 时 render 方法的返回值是 div 包裹的 0。三目运算符示例分别用 isLoggedIn ? currently : not 与 isLoggedIn ? LogoutButton : LoginButton 条件渲染，可通过三目运算符来条件渲染相应组件。">
+  <title>图 2 与运算符 &amp;&amp; 与三目运算符</title>
+  <desc>上部给出原文示例 Mailbox：通过花括号包裹代码在 JSX 中嵌入表达式，包括逻辑与运算符；unreadMeg 为 props.unreadMeg，使用 unreadMeg.length 与 h2 做条件渲染；如果条件是 true，右侧的元素就会被渲染，如果是 false，React 会忽略并跳过它。中部给出原文对 0 的说明与示例：返回 false 的表达式会使 && 后面的元素被跳过，但会返回 false 表达式；在 render 方法的示例中 count 为 0，返回值是 div 包裹的 0。下部给出三目运算符的两个示例：文本示例写 isLoggedIn ? currently : not，组件示例写 isLoggedIn ? LogoutButton : LoginButton，并引用原文：可通过三目运算符来条件渲染相应组件。</desc>
+  <rect x="0" y="0" width="1120" height="1340" fill="#FFFFFF"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#475569">
+    <text x="40" y="54" font-size="28" font-weight="700" fill="#2563EB">图 2　与运算符 &amp;&amp; 与三目运算符</text>
+    <text x="40" y="86" font-size="17">在 JSX 中嵌入表达式 · 条件为 true 渲染右侧元素 · 三目运算符条件渲染</text>
+
+    <rect x="40" y="110" width="1040" height="490" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="40" y="110" width="8" height="490" rx="4" fill="#2563EB"/>
+    <text x="62" y="146" font-size="22" font-weight="700" fill="#2563EB">与运算符 &amp;&amp;</text>
+    <text x="62" y="176" font-size="16">通过花括号包裹代码，可以在 JSX 中嵌入表达式，这也包括 JavaScript 中的逻辑与 (&amp;&amp;) 运算符。</text>
+
+    <rect x="62" y="190" width="620" height="370" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="216">function Mailbox(props){</text>
+      <text x="80" y="238">  const unreadMeg = props.unreadMeg</text>
+      <text x="80" y="260">  return (</text>
+      <text x="80" y="282">    &lt;div&gt;</text>
+      <text x="80" y="304">      {</text>
+      <text x="80" y="326">        unreadMeg.length &amp;&amp;</text>
+      <text x="80" y="348">          &lt;h2&gt;You have {unreadMeg.length} unread messages&lt;/h2&gt;</text>
+      <text x="80" y="370">      }</text>
+      <text x="80" y="392">    &lt;/div&gt;</text>
+      <text x="80" y="414">  )</text>
+      <text x="80" y="436">}</text>
+      <text x="80" y="458">const meg = ['1','22','33']</text>
+      <text x="80" y="480">ReactDOM.render(</text>
+      <text x="80" y="502">  &lt;Mailbox unreadMeg={meg} /&gt;,</text>
+      <text x="80" y="524">  document.getElementById('root')</text>
+      <text x="80" y="546">)</text>
+    </g>
+
+    <rect x="698" y="190" width="360" height="370" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="718" y="222" font-size="18" font-weight="700" fill="#059669">条件与渲染结果</text>
+    <text x="718" y="256" font-size="16">unreadMeg 为</text>
+    <text x="718" y="280" font-size="16">['1','22','33']</text>
+    <text x="718" y="308" font-size="16">unreadMeg.length 为 3</text>
+    <text x="718" y="342" font-size="16">条件是 true 时：</text>
+    <text x="718" y="366" font-size="16">&amp;&amp; 右侧的元素会被渲染</text>
+    <text x="718" y="400" font-size="16">条件是 false 时：</text>
+    <text x="718" y="424" font-size="16">React 会忽略并跳过它</text>
+    <text x="718" y="470" font-size="16">花括号包裹代码，</text>
+    <text x="718" y="494" font-size="16">在 JSX 中嵌入表达式</text>
+
+    <text x="62" y="584" font-size="16">如果条件是 true，&amp;&amp; 右侧的元素就会被渲染，如果是 false，React 会忽略并跳过它。</text>
+
+    <rect x="40" y="620" width="1040" height="260" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <rect x="40" y="620" width="8" height="260" rx="4" fill="#EA580C"/>
+    <text x="62" y="656" font-size="22" font-weight="700" fill="#EA580C">注意事项：返回 false 的表达式与 0</text>
+    <text x="62" y="688" font-size="16">返回 false 的表达式会使 &amp;&amp; 后面的元素被跳过，但会返回 false 表达式。</text>
+    <text x="62" y="716" font-size="16">在下面示例中，render 方法的返回值是 &lt;div&gt;0&lt;/div&gt;。</text>
+    <rect x="62" y="734" width="996" height="112" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="760">render() {</text>
+      <text x="80" y="784">  const count = 0;</text>
+      <text x="80" y="808">  // 这里会渲染count的值</text>
+      <text x="80" y="832">  { count &amp;&amp; &lt;h1&gt;Messages: {count}&lt;/h1&gt;}</text>
+    </g>
+
+    <rect x="40" y="900" width="1040" height="410" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="40" y="900" width="8" height="410" rx="4" fill="#059669"/>
+    <text x="62" y="936" font-size="22" font-weight="700" fill="#059669">三目运算符</text>
+    <text x="62" y="966" font-size="16">可通过三目运算符来条件渲染相应组件。</text>
+
+    <rect x="62" y="982" width="996" height="188" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="1008">render() {</text>
+      <text x="80" y="1030">  const isLoggedIn = this.state.isLoggedIn;</text>
+      <text x="80" y="1052">  return (</text>
+      <text x="80" y="1074">    &lt;div&gt;</text>
+      <text x="80" y="1096">      The user is &lt;b&gt;{isLoggedIn ? 'currently' : 'not'}&lt;/b&gt; logged in.</text>
+      <text x="80" y="1118">    &lt;/div&gt;</text>
+      <text x="80" y="1140">  );</text>
+      <text x="80" y="1162">}</text>
+    </g>
+
+    <rect x="62" y="1182" width="996" height="112" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="16">
+      <text x="80" y="1208">{isLoggedIn</text>
+      <text x="80" y="1230">  ? &lt;LogoutButton onClick={this.handleLogoutClick} /&gt;</text>
+      <text x="80" y="1252">  : &lt;LoginButton onClick={this.handleLoginClick} /&gt;</text>
+      <text x="80" y="1274">}</text>
+    </g>
+  </g>
+</svg>
