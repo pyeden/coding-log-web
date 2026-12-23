@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1084" width="1120" height="1084" role="img" aria-label="图 3 对比速查与总结：进入离开过渡与排序过渡对照、三个代码块速查、原文实测数字与下一篇">
+  <title>图 3 对比速查与总结</title>
+  <desc>图 3 分三块：① 两节对照——列表的进入/离开过渡（transition-group tag ul、:key、.v-enter,.v-leave-to、.v-enter-active,.v-leave-active）与列表的排序过渡（.v-move、两个 CodePen gOpMwXN 与 VwLjmmw）；② 三个代码块速查（html 第 18–22 行、css 第 25–33 行、css 第 44–48 行）与 3 个 CodePen；③ 全篇总结与数字：原文 2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行；本页新增 3 张 SVG、9 条读图指引、3 个练习（9 个验收点）、5 题自检、15 条术语表；下一篇 Mixin混入 /pages/bd36a3c1bc3e0821。</desc>
+  <rect width="1120" height="1084" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 对比速查与总结：进入/离开过渡 vs 排序过渡</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：2 个二级小节（列表的进入/离开过渡、列表的排序过渡），3 个代码块，3 个 CodePen</text>
+    <rect x="40" y="116" width="1040" height="384" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 两节对照：列表的进入/离开过渡 vs 列表的排序过渡</text>
+    <rect x="64" y="176" width="468" height="260" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="212" font-size="18" fill="#2563EB" font-weight="700">## 列表的进入/离开过渡</text>
+    <text x="86" y="246" font-size="16" fill="#1E293B">transition-group tag="ul"</text>
+    <text x="86" y="276" font-size="16" fill="#1E293B">li v-for :key="item"（子元素要有key）</text>
+    <text x="86" y="306" font-size="16" fill="#1E293B">注意：列表元素一定要有 key</text>
+    <text x="86" y="342" font-size="16" fill="#1E293B">.v-enter,.v-leave-to</text>
+    <text x="86" y="372" font-size="16" fill="#1E293B">→ opacity: 0; translateX(30px)</text>
+    <text x="86" y="402" font-size="16" fill="#1E293B">.v-enter-active,.v-leave-active → all 1s</text>
+    <rect x="564" y="176" width="492" height="260" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="586" y="212" font-size="18" fill="#059669" font-weight="700">## 列表的排序过渡</text>
+    <text x="586" y="246" font-size="16" fill="#1E293B">.v-move {</text>
+    <text x="586" y="276" font-size="16" fill="#1E293B">&#160;&#160;transition: transform 1s;</text>
+    <text x="586" y="306" font-size="16" fill="#1E293B">}</text>
+    <text x="586" y="342" font-size="16" fill="#1E293B">原文仅 1 个 css 块 + 2 个 CodePen</text>
+    <text x="586" y="372" font-size="16" fill="#1E293B">gOpMwXN（313px）vue列表过渡-排序过渡</text>
+    <text x="586" y="402" font-size="16" fill="#1E293B">VwLjmmw（265px）列表过渡&amp;排序过渡</text>
+    <text x="64" y="472" font-size="16" fill="#475569">共同点：transition-group 包 v-for、子元素带 :key；差别：进入/离开用 .v-enter/.v-leave-*，排序用 .v-move</text>
+    <rect x="40" y="520" width="1040" height="296" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="560" font-size="22" fill="#059669" font-weight="700">② 三个代码块速查（按原文顺序）</text>
+    <rect x="64" y="580" width="992" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="610" font-size="16" fill="#1E293B">1. html（第 18–22 行）：&lt;transition-group tag="ul"&gt; 包 li v-for :key，注释 tag转为ul / 子元素要有key</text>
+    <rect x="64" y="636" width="992" height="76" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="666" font-size="16" fill="#1E293B">2. css（第 25–33 行，8 行）</text>
+    <text x="86" y="694" font-size="16" fill="#1E293B">.v-enter,.v-leave-to → opacity: 0、translateX(30px)；.v-enter-active,.v-leave-active → transition: all 1s</text>
+    <rect x="64" y="720" width="992" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="750" font-size="16" fill="#1E293B">3. css（第 44–48 行，4 行）：.v-move → transition: transform 1s（原文排序过渡唯一规则）</text>
+    <text x="64" y="800" font-size="16" fill="#475569">另：3 个 CodePen —— WNvxGjQ（345px）、gOpMwXN（313px）、VwLjmmw（265px），均以 ei.js 收尾</text>
+    <rect x="40" y="836" width="1040" height="216" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="876" font-size="22" fill="#EA580C" font-weight="700">③ 全篇总结与数字（命令实测）</text>
+    <text x="64" y="914" font-size="16" fill="#1E293B">原文结构：## 列表的进入/离开过渡 → ## 列表的排序过渡（无 ###、无 ####）</text>
+    <text x="64" y="946" font-size="16" fill="#1E293B">原文：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行</text>
+    <text x="64" y="978" font-size="16" fill="#1E293B">本页新增：3 张 SVG、9 条读图指引、3 个练习（9 个验收点）、5 题自检、15 条术语表</text>
+    <text x="64" y="1010" font-size="16" fill="#C2410C">下一篇：Mixin混入（《Vue》笔记 04.可复用性&amp;组合）/pages/bd36a3c1bc3e0821</text>
+  </g>
+</svg>

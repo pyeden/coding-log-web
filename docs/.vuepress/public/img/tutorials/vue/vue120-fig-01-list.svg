@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 1 列表的进入/离开过渡：transition-group 的 tag 与 key、进入离开的 8 行 css、第 1 节 CodePen 与原文实测数字">
+  <title>图 1 列表的进入/离开过渡：transition-group / tag / key</title>
+  <desc>图 1 分三块：① html 示例——transition-group tag 为 ul，li 用 v-for 与 :key，注释 tag转为ul 与 子元素要有key，注意列表元素一定要有 key；② css 代码块——.v-enter,.v-leave-to 写 opacity 0 与 translateX(30px)，.v-enter-active,.v-leave-active 写 transition all 1s；③ 原文位置与命令实测数字：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行，第 1 节 CodePen 为 WNvxGjQ。</desc>
+  <rect width="1120" height="1260" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 列表的进入/离开过渡：transition-group / tag / key</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：## 列表的进入/离开过渡（html 示例 + 注意 key + &lt;!-- more --&gt; + css 示例 + CodePen）</text>
+    <rect x="40" y="116" width="1040" height="504" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ## 列表的进入/离开过渡：html 代码块（逐字）</text>
+    <rect x="64" y="176" width="992" height="200" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve" style="white-space: pre">
+      <text x="86" y="214">&lt;transition-group tag="ul"&gt; &lt;!--tag转为ul--&gt;</text>
+      <text x="86" y="244">&#160;&#160;&#160;&#160;&lt;li v-for="item in list" :key="item"&gt;{{item}}&lt;/li&gt; &lt;!--子元素要有key--&gt;</text>
+      <text x="86" y="274">&lt;/transition-group&gt;</text>
+    </g>
+    <text x="86" y="312" font-size="16" fill="#475569">行内注释逐字：&lt;!--tag转为ul--&gt; 与 &lt;!--子元素要有key--&gt;</text>
+    <text x="86" y="344" font-size="16" fill="#1E293B">tag="ul" 决定外层标签；:key="item" 给每个 li 唯一标记</text>
+    <rect x="64" y="392" width="992" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="428" font-size="17" fill="#1E293B">注意：列表元素一定要有 key（原文加粗「注意」，key 为行内代码）</text>
+    <text x="86" y="460" font-size="16" fill="#475569">原文位置：第 23 行；下一行是 &lt;!-- more --&gt;（第 24 行）</text>
+    <text x="64" y="528" font-size="16" fill="#475569">代码块位置：html 在第 18–22 行（4 行）；css 在第 25–33 行（8 行）</text>
+    <text x="64" y="560" font-size="16" fill="#475569">第 1 节 CodePen：data-slug-hash="WNvxGjQ"，data-pen-title="vue列表过渡"，data-height="345"</text>
+    <text x="64" y="592" font-size="16" fill="#475569">读法：外层 transition-group 加 tag，子元素 li 必须带 key；两者缺一示例就不完整</text>
+    <rect x="40" y="640" width="1040" height="396" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="680" font-size="22" fill="#059669" font-weight="700">② css 代码块（逐字，8 行）：进入 / 离开各一组类名</text>
+    <rect x="64" y="700" width="520" height="270" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve" style="white-space: pre">
+      <text x="86" y="736">.v-enter,.v-leave-to{</text>
+      <text x="86" y="766">&#160;&#160;opacity: 0;</text>
+      <text x="86" y="796">&#160;&#160;transform: translateX(30px);</text>
+      <text x="86" y="826">}</text>
+      <text x="86" y="856">.v-enter-active,.v-leave-active{</text>
+      <text x="86" y="886">&#160;&#160;transition: all 1s;</text>
+      <text x="86" y="916">}</text>
+    </g>
+    <rect x="608" y="700" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="630" y="736" font-size="17" fill="#059669" font-weight="700">两组选择器各管什么</text>
+    <text x="630" y="772" font-size="16" fill="#1E293B">.v-enter,.v-leave-to：</text>
+    <text x="630" y="800" font-size="16" fill="#1E293B">opacity: 0;</text>
+    <text x="630" y="828" font-size="16" fill="#1E293B">transform: translateX(30px);</text>
+    <text x="630" y="864" font-size="16" fill="#1E293B">.v-enter-active,</text>
+    <text x="630" y="892" font-size="16" fill="#1E293B">.v-leave-active：</text>
+    <text x="630" y="920" font-size="16" fill="#1E293B">transition: all 1s;</text>
+    <text x="64" y="1004" font-size="16" fill="#475569">原文照写两组类名，没有额外说明文字；css 紧接在 &lt;!-- more --&gt; 之后（第 25 行）</text>
+    <rect x="40" y="1056" width="1040" height="172" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1096" font-size="22" fill="#EA580C" font-weight="700">③ 原文位置与命令实测数字</text>
+    <text x="64" y="1132" font-size="16" fill="#1E293B">原文：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）</text>
+    <text x="64" y="1162" font-size="16" fill="#1E293B">0 张图、2665 字节、66 行；第 1 节 CodePen：WNvxGjQ（data-height="345"）</text>
+    <text x="64" y="1192" font-size="16" fill="#C2410C">本页新增：3 张 SVG、9 条读图指引、3 个练习（9 个验收点）、5 题自检、15 条术语表</text>
+  </g>
+</svg>
