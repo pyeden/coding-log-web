@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1260" viewBox="0 0 1120 1260" role="img" aria-label="图 2 接口添加泛型参数：AxiosResponse&lt;T = any&gt; 的 data 变为 T，AxiosPromise&lt;T = any&gt; extends Promise&lt;AxiosResponse&lt;T&gt;&gt;，Axios 的 8 个方法与 AxiosInstance 的两个签名都加泛型参数 T">
+  <title>图 2 接口添加泛型参数：types/index.ts 的类型改动</title>
+  <desc>对应原文「接口添加泛型参数」小节：types/index.ts 中 AxiosResponse&lt;T = any&gt; 的 data: T；AxiosPromise&lt;T = any&gt; extends Promise&lt;AxiosResponse&lt;T&gt;&gt;；Axios 的 request、get、delete、head、options、post、put、patch 全部返回 AxiosPromise&lt;T&gt;；AxiosInstance 的两个调用签名 &lt;T = any&gt; 也返回 AxiosPromise&lt;T&gt;。</desc>
+  <rect x="0" y="0" width="1120" height="1260" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 接口添加泛型参数：types/index.ts 的类型改动</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「接口添加泛型参数」小节：AxiosResponse / AxiosPromise / Axios / AxiosInstance 都加上 T</text>
+  <rect x="48" y="116" width="1024" height="346" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① AxiosResponse&lt;T = any&gt;：data 的类型改成 T</text>
+  <rect x="72" y="178" width="976" height="228" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="208" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosResponse&lt;T = any&gt; {</text>
+  <text x="92" y="234" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  data: T</text>
+  <text x="92" y="260" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  status: number</text>
+  <text x="92" y="286" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  statusText: string</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  headers: any</text>
+  <text x="92" y="338" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config: AxiosRequestConfig</text>
+  <text x="92" y="364" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request: any</text>
+  <text x="92" y="390" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="440" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">这里我们先给 AxiosResponse 接口添加了泛型参数 T，其余字段保持原样。</text>
+  <rect x="48" y="488" width="1024" height="442" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="532" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② AxiosPromise&lt;T = any&gt; 与 Axios 的 8 个方法</text>
+  <rect x="72" y="550" width="976" height="358" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="580" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosPromise&lt;T = any&gt; extends Promise&lt;AxiosResponse&lt;T&gt;&gt; {</text>
+  <text x="92" y="606" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="658" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface Axios {</text>
+  <text x="92" y="684" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request&lt;T = any&gt;(config: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="710" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  get&lt;T = any&gt;(url: string, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="736" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  delete&lt;T = any&gt;(url: string, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="762" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  head&lt;T = any&gt;(url: string, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="788" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  options&lt;T = any&gt;(url: string, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="814" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  post&lt;T = any&gt;(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="840" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  put&lt;T = any&gt;(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="866" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  patch&lt;T = any&gt;(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="892" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <rect x="48" y="956" width="1024" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1000" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ AxiosInstance：两个调用签名也加上泛型参数</text>
+  <rect x="72" y="1018" width="976" height="124" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1048" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosInstance extends Axios {</text>
+  <text x="92" y="1074" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  &lt;T = any&gt;(config: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="1100" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  &lt;T = any&gt;(url: string, config?: AxiosRequestConfig): AxiosPromise&lt;T&gt;</text>
+  <text x="92" y="1126" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="1176" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">T=any 表示泛型的类型参数默认值为 any；这些请求的返回类型都变成了 AxiosPromise&lt;T&gt;，</text>
+  <text x="80" y="1204" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">也就是 Promise&lt;AxiosResponse&lt;T&gt;&gt;，这样我们就可以从响应中拿到了类型 T 了。</text>
+</svg>

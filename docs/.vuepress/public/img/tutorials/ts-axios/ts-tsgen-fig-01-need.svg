@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1164" viewBox="0 0 1120 1164" role="img" aria-label="图 1 需求分析：把后端返回数据格式单独放入 ResponseData&lt;T = any&gt; 接口，抽离 API 模块 getUser&lt;T&gt;() 调用 axios.get&lt;ResponseData&lt;T&gt;&gt;，写入 User 类型后 TypeScript 能推断 user 的类型">
+  <title>图 1 需求分析：为什么响应数据要支持泛型</title>
+  <desc>对应原文「需求分析」小节：ResponseData&lt;T = any&gt; 有 code、result: T、message 字段；getUser&lt;T&gt;() 调用 axios.get&lt;ResponseData&lt;T&gt;&gt;('/somepath') 并返回 res.data；interface User 后 test() 里 const user = await getUser&lt;User&gt;()，user 类型被推断出来。</desc>
+  <rect x="0" y="0" width="1120" height="1164" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 需求分析：为什么响应数据要支持泛型</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「需求分析」小节：先定义 ResponseData&lt;T = any&gt;，再抽离 API 模块并推断 user 类型</text>
+  <rect x="48" y="116" width="1024" height="268" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求：后端返回数据格式单独放入一个接口</text>
+  <rect x="72" y="178" width="976" height="150" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="208" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface ResponseData&lt;T = any&gt; {</text>
+  <text x="92" y="234" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  code: number</text>
+  <text x="92" y="260" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  result: T</text>
+  <text x="92" y="286" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  message: string</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="362" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">原文注释：code 状态码 / result 数据 / message 消息；result 的类型用泛型 T 表示。</text>
+  <rect x="48" y="410" width="1024" height="320" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="454" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② API 模块：getUser&lt;T&gt;() 中使用 ResponseData&lt;T&gt;</text>
+  <rect x="72" y="472" width="976" height="202" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="502" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { ResponseData } from './interface.ts';</text>
+  <text x="92" y="554" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export function getUser&lt;T&gt;() {</text>
+  <text x="92" y="580" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return axios.get&lt;ResponseData&lt;T&gt;&gt;('/somepath')</text>
+  <text x="92" y="606" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    .then(res =&gt; res.data)</text>
+  <text x="92" y="632" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    .catch(err =&gt; console.error(err))</text>
+  <text x="92" y="658" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="708" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们可以把 API 抽离成单独的模块，泛型 T 一路透传给 ResponseData&lt;T&gt; 与 axios.get。</text>
+  <rect x="48" y="756" width="1024" height="374" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="800" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 目标：写入 User 后 TypeScript 顺利推断出类型</text>
+  <rect x="72" y="818" width="976" height="228" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="848" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">interface User {</text>
+  <text x="92" y="874" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  name: string</text>
+  <text x="92" y="900" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  age: number</text>
+  <text x="92" y="926" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="978" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">async function test() {</text>
+  <text x="92" y="1004" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const user = await getUser&lt;User&gt;()</text>
+  <text x="92" y="1030" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="1080" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">user 被推断为 { code: number, result: { name: string, age: number }, message: string }</text>
+  <text x="80" y="1108" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">接下来就要给相关的接口定义添加泛型参数。</text>
+</svg>

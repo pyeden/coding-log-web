@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1464" viewBox="0 0 1120 1464" role="img" aria-label="图 3 demo 编写与要点总览：examples/extend/app.ts 中 getUser&lt;T&gt;() 调用 axios&lt;ResponseData&lt;T&gt;&gt;('/extend/user')，getUser&lt;User&gt;() 相当于 axios&lt;ResponseData&lt;User&gt;&gt;，user 的数据类型是 ResponseData&lt;User&gt;">
+  <title>图 3 demo 编写：examples/extend/app.ts 与要点总览</title>
+  <desc>对应原文「demo 编写」小节：examples/extend/app.ts 定义 ResponseData&lt;T = any&gt;、User、getUser&lt;T&gt;() 与 test()，getUser&lt;User&gt;() 相当于 axios&lt;ResponseData&lt;User&gt;&gt;，返回值 AxiosPromise&lt;T&gt; 即 Promise&lt;AxiosResponse&lt;T&gt;&gt; 的 T 是 ResponseData&lt;User&gt;，响应 data 类型为 ResponseData&lt;User&gt;，能正确推断 user。</desc>
+  <rect x="0" y="0" width="1120" height="1464" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 demo 编写：examples/extend/app.ts 与要点总览</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「demo 编写」小节：getUser&lt;User&gt;() 相当于 axios&lt;ResponseData&lt;User&gt;&gt;</text>
+  <rect x="48" y="116" width="1024" height="754" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① examples/extend/app.ts：demo 完整代码</text>
+  <rect x="72" y="178" width="976" height="670" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="208" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">interface ResponseData&lt;T = any&gt; {</text>
+  <text x="92" y="234" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  code: number</text>
+  <text x="92" y="260" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  result: T</text>
+  <text x="92" y="286" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  message: string</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="364" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">interface User {</text>
+  <text x="92" y="390" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  name: string</text>
+  <text x="92" y="416" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  age: number</text>
+  <text x="92" y="442" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="494" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function getUser&lt;T&gt;() {</text>
+  <text x="92" y="520" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return axios&lt;ResponseData&lt;T&gt;&gt;('/extend/user')</text>
+  <text x="92" y="546" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    .then(res =&gt; res.data)</text>
+  <text x="92" y="572" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    .catch(err =&gt; console.error(err))</text>
+  <text x="92" y="598" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="650" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">async function test() {</text>
+  <text x="92" y="676" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const user = await getUser&lt;User&gt;()</text>
+  <text x="92" y="702" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (user) {</text>
+  <text x="92" y="728" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    console.log(user.result.name)</text>
+  <text x="92" y="754" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="780" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="832" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">test()</text>
+  <rect x="48" y="896" width="1024" height="184" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="940" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 推断链：getUser&lt;User&gt;() 相当于 axios&lt;ResponseData&lt;User&gt;&gt;</text>
+  <text x="80" y="974" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">getUser&lt;User&gt;() 相当于调用了 axios&lt;ResponseData&lt;User&gt;&gt;，</text>
+  <text x="80" y="1002" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">也就是我们传入给 axios 函数的类型 T 为 ResponseData&lt;User&gt;；</text>
+  <text x="80" y="1030" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">返回值 AxiosPromise&lt;T&gt; 也就是 Promise&lt;AxiosResponse&lt;T&gt;&gt;，其中 T 的类型也是 ResponseData&lt;User&gt;</text>
+  <text x="80" y="1058" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">所以响应数据中的 data 类型就是 ResponseData&lt;User&gt;</text>
+  <rect x="48" y="1106" width="1024" height="324" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1150" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 要点：user 的数据类型与要点总览</text>
+  <rect x="72" y="1168" width="976" height="150" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1198" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">{</text>
+  <text x="92" y="1224" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  code: number</text>
+  <text x="92" y="1250" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  result: User</text>
+  <text x="92" y="1276" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  message: string</text>
+  <text x="92" y="1302" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="1352" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">const user = await getUser&lt;User&gt;() 返回值 user 的数据类型就是这个结构</text>
+  <text x="80" y="1380" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">所以 TypeScript 能正确推断出 user 的类型；</text>
+  <text x="80" y="1408" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">ts-axios 接口扩展章节告一段落，下一章我们来实现 axios 的一个非常好用的功能 —— 拦截器。</text>
+</svg>
