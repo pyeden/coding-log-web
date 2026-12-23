@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1674" width="1120" height="1674" role="img" aria-label="图 2 作用域插槽：子组件用 v-for 把 item 绑到 slot 上，父组件用 slot-scope 或 v-slot:default 接收，数据由子组件提供但渲染什么元素由父组件决定，并附插槽 prop 要点">
+  <title>图 2 作用域插槽：子组件提供数据，父组件决定渲染什么</title>
+  <desc>图 2 分三块：① 旧写法 &lt;template slot-scope="dataObj"&gt;（自 2.6.0 起废弃），子组件用 &lt;slot v-for="item of list" :dataItem=item&gt; 把数据传出去，父组件用 {{dataObj.dataItem}} 取用；② 作用是「数据由子组件提供，但渲染什么元素由父组件决定，并且可以对数据做二次处理」，并给出 子组件 list → slot 绑定 → 父组件渲染 的数据流；③ 新写法要点：&lt;slot v-bind:user="user"&gt; 绑定的 attribute 称为插槽 prop，父级用带值的 v-slot 给这个对象起名（原文用 slotProps，示例里是 dataObj），default 是默认具名可省略。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1674" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 作用域插槽：子组件提供数据，父组件决定渲染什么</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文：数据由子组件提供，但渲染什么元素由父组件决定，并且可以对数据做二次处理。</text>
+
+    <rect x="40" y="124" width="1040" height="520" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="166" font-size="22" fill="#2563EB" font-weight="700">① 旧写法 slot-scope="dataObj"（自 2.6.0 起废弃）</text>
+    <rect x="64" y="186" width="992" height="300" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="222" font-size="16" fill="#1E293B">&lt;template slot-scope="dataObj"&gt; &lt;!--可使用其他标签，但注意其他标签将会被带到插槽里面--&gt;</text>
+    <text x="88" y="254" font-size="16" fill="#1E293B">    &lt;li&gt;{{dataObj.dataItem}}&lt;/li&gt;</text>
+    <text x="88" y="286" font-size="16" fill="#1E293B">&lt;/template&gt;</text>
+    <text x="88" y="318" font-size="16" fill="#1E293B">&lt;slot</text>
+    <text x="88" y="350" font-size="16" fill="#1E293B">    v-for="item of list"</text>
+    <text x="88" y="382" font-size="16" fill="#1E293B">    :dataItem=item</text>
+    <text x="88" y="414" font-size="16" fill="#1E293B">&gt;</text>
+    <text x="88" y="446" font-size="16" fill="#1E293B">&lt;/slot&gt;</text>
+    <text x="64" y="522" font-size="16" fill="#1E293B">上面代码中，组件标签内需要使用 template 标签并且设置 slot-scope 属性 用于接收子组件内传递的值，</text>
+    <text x="64" y="552" font-size="16" fill="#1E293B">template 标签内的 li 标签是传入插槽的元素，dataObj.dataItem 数据由子组件内提供。</text>
+    <text x="64" y="582" font-size="16" fill="#1E293B">子组件内通过 v-for 循环插入父组件提供的 li 标签，并且通过 :dataItem=item 把每个 item 数据传递出去。</text>
+    <text x="64" y="612" font-size="16" fill="#475569">原文注释：可使用其他标签，但注意其他标签将会被带到插槽里面。</text>
+
+    <rect x="40" y="668" width="1040" height="430" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="710" font-size="22" fill="#059669" font-weight="700">② 作用：子组件提供数据，但渲染什么元素由父组件决定</text>
+    <rect x="64" y="730" width="992" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="764" font-size="17" fill="#1E293B">子组件提供数据，父组件中接收数据，可以对数据处理并插入到元素，</text>
+    <text x="88" y="796" font-size="17" fill="#1E293B">然后把元素放入子组件插槽。</text>
+    <text x="64" y="862" font-size="17" fill="#1E293B">数据由子组件提供，但渲染什么元素由父组件决定，并且可以对数据做二次处理。</text>
+    <rect x="64" y="886" width="280" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="918" font-size="18" fill="#059669" font-weight="700">子组件 data</text>
+    <text x="88" y="952" font-size="16" fill="#1E293B">list: [1, 2, 3, 4]</text>
+    <text x="88" y="982" font-size="16" fill="#1E293B">v-for="item of list"</text>
+    <rect x="420" y="886" width="280" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="444" y="918" font-size="18" fill="#059669" font-weight="700">&lt;slot&gt; 绑定</text>
+    <text x="444" y="952" font-size="16" fill="#1E293B">:dataItem=item</text>
+    <text x="444" y="982" font-size="16" fill="#1E293B">把每个 item 传出去</text>
+    <rect x="776" y="886" width="280" height="150" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="800" y="918" font-size="18" fill="#059669" font-weight="700">父组件插槽内容</text>
+    <text x="800" y="952" font-size="16" fill="#1E293B">slot-scope="dataObj"</text>
+    <text x="800" y="982" font-size="16" fill="#1E293B">{{dataObj.dataItem}} → &lt;li&gt;</text>
+    <line x1="348" y1="961" x2="412" y2="961" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <line x1="704" y1="961" x2="768" y2="961" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="64" y="1068" font-size="16" fill="#475569">原文引用块（行首 &gt; 后有两个空格）：子组件提供数据，父组件中接收数据…</text>
+
+    <rect x="40" y="1122" width="1040" height="518" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1164" font-size="22" fill="#EA580C" font-weight="700">③ 新写法 v-slot 与插槽 prop 要点</text>
+    <rect x="64" y="1184" width="992" height="300" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="88" y="1218" font-size="16" fill="#1E293B">&lt;slot v-bind:user="user"&gt;</text>
+    <text x="88" y="1248" font-size="16" fill="#1E293B">  {{ user.lastName }}</text>
+    <text x="88" y="1278" font-size="16" fill="#1E293B">&lt;/slot&gt;</text>
+    <text x="88" y="1308" font-size="16" fill="#1E293B">&lt;template v-slot:default="slotProps"&gt;</text>
+    <text x="88" y="1338" font-size="16" fill="#1E293B">  {{ slotProps.user.firstName }}</text>
+    <text x="88" y="1368" font-size="16" fill="#1E293B">&lt;/template&gt;</text>
+    <text x="88" y="1398" font-size="16" fill="#1E293B">&lt;template v-slot:default="dataObj"&gt; &lt;!--default是默认具名，可省略。但有多个插槽时不能省略。--&gt;</text>
+    <text x="88" y="1428" font-size="16" fill="#1E293B">  &lt;li&gt;{{dataObj.dataItem}}&lt;/li&gt;</text>
+    <text x="88" y="1458" font-size="16" fill="#1E293B">&lt;/template&gt;</text>
+    <text x="64" y="1520" font-size="16" fill="#1E293B">插槽 prop：绑定在 &lt;slot&gt; 元素上的 attribute 被称为插槽 prop。</text>
+    <text x="64" y="1550" font-size="16" fill="#1E293B">父级用带值的 v-slot 定义插槽 prop 的名字；原文把对象命名为 slotProps，也可以用任意名字。</text>
+    <text x="64" y="1580" font-size="16" fill="#1E293B">为了让 user 在父级的插槽内容中可用，可将 user 作为 &lt;slot&gt; 元素的一个 attribute 绑定上去。</text>
+    <text x="64" y="1610" font-size="16" fill="#475569">v-slot 只能添加在 &lt;template 上（只有一种例外：独占默认插槽的缩写语法）。</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1578" width="1120" height="1578" role="img" aria-label="图 1 插槽基础与具名插槽：组件标签里的内容进入子组件的 slot 位置，slot 里可写默认值，具名插槽用 name 接收、父组件用 slot 属性或 v-slot 指定，并附原文数字">
+  <title>图 1 插槽基础与具名插槽：组件标签里的内容进入 &lt;slot&gt;</title>
+  <desc>图 1 分三块：① 插槽基础——父组件在 &lt;child&gt; 标签里写 &lt;h1&gt;hello&lt;/h1&gt;，子组件模板是 &lt;div&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/div&gt;，组件标签内的元素就插入 slot 的位置；② 默认值与具名插槽——&lt;slot&gt;默认值&lt;/slot&gt; 只在父组件没有传入内容时渲染，具名插槽由子组件 &lt;slot name="header"&gt; 与父组件 &lt;div slot="header"&gt;（旧写法）或 &lt;template v-slot:header&gt;（新写法）配合；③ 新写法 v-slot、两条硬规则与命令实测的原文数字。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1578" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 插槽基础与具名插槽：组件标签里的内容进入 &lt;slot&gt;</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文：组件标签内的 h1 是要插入子组件内部的元素</text>
+
+    <rect x="40" y="124" width="1040" height="384" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="166" font-size="22" fill="#2563EB" font-weight="700">① 插槽基础：组件标签里的内容 → 子组件 &lt;slot&gt;</text>
+    <rect x="64" y="186" width="992" height="152" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="222" font-size="17" fill="#1E293B">&lt;child&gt; &lt;!-- 组件标签 --&gt;</text>
+    <text x="88" y="254" font-size="17" fill="#1E293B">    &lt;h1&gt;hello&lt;/h1&gt;</text>
+    <text x="88" y="286" font-size="17" fill="#1E293B">&lt;/child&gt;</text>
+    <text x="88" y="318" font-size="17" fill="#1E293B">template: '&lt;div&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/div&gt;'</text>
+    <text x="64" y="372" font-size="18" fill="#1E293B">上面代码中，组件标签内的h1是要插入子组件内部的元素，</text>
+    <text x="64" y="404" font-size="18" fill="#1E293B">子组件内使用slot标签接收父组件插入的h1标签。</text>
+    <text x="64" y="444" font-size="16" fill="#475569">父组件在 &lt;child&gt; 里写什么，子组件 &lt;slot&gt; 的位置就显示什么。</text>
+    <text x="64" y="474" font-size="16" fill="#475569">子组件模板逐字：template: '&lt;div&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/div&gt;'</text>
+
+    <rect x="40" y="532" width="1040" height="452" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="574" font-size="22" fill="#059669" font-weight="700">② 默认值 + 具名插槽：不传就渲染默认值，分位置用 name</text>
+    <rect x="64" y="594" width="992" height="110" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="628" font-size="17" fill="#1E293B">template: '&lt;div&gt;&lt;slot&gt;默认值&lt;/slot&gt;&lt;/div&gt;'</text>
+    <text x="88" y="660" font-size="17" fill="#1E293B">它只会在父组件没有传入内容的时候被渲染。</text>
+    <text x="64" y="732" font-size="17" fill="#1E293B">子组件 slot 标签内可以添加默认值，它只会在父组件没有传入内容的时候被渲染。</text>
+    <text x="64" y="764" font-size="17" fill="#1E293B">具名插槽：父组件给内容起名字，子组件用 name 分别接收。</text>
+    <rect x="64" y="782" width="470" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="812" font-size="18" fill="#059669" font-weight="700">父组件（旧写法，已废弃）</text>
+    <text x="88" y="844" font-size="16" fill="#1E293B">&lt;div slot="header"&gt;header&lt;/div&gt;</text>
+    <text x="88" y="876" font-size="16" fill="#1E293B">&lt;div slot="footer"&gt;footer&lt;/div&gt;</text>
+    <rect x="554" y="782" width="502" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="812" font-size="18" fill="#059669" font-weight="700">子组件</text>
+    <text x="578" y="844" font-size="16" fill="#1E293B">&lt;slot name="header"&gt;&lt;/slot&gt;</text>
+    <text x="578" y="876" font-size="16" fill="#1E293B">&lt;slot name="footer"&gt;&lt;/slot&gt;</text>
+    <text x="64" y="926" font-size="16" fill="#475569">原文：分别添加了 slot 属性赋予不同的值，添加了对应的 name 属性，用于分别接收父组件传入的内容。</text>
+    <text x="64" y="956" font-size="16" fill="#475569">未具名的插槽接收未使用 v-slot 指定的内容。</text>
+
+    <rect x="40" y="1008" width="1040" height="536" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1050" font-size="22" fill="#EA580C" font-weight="700">③ 具名插槽的新写法 v-slot + 两条硬规则 + 原文数字</text>
+    <rect x="64" y="1070" width="992" height="272" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="88" y="1108" font-size="16" fill="#1E293B">&lt;template v-slot:header&gt; &lt;!-- 新语法 只能使用template标签 --&gt;</text>
+    <text x="88" y="1140" font-size="16" fill="#1E293B">    &lt;h1&gt;标题&lt;/h1&gt;</text>
+    <text x="88" y="1172" font-size="16" fill="#1E293B">&lt;/template&gt;</text>
+    <text x="88" y="1204" font-size="16" fill="#1E293B">&lt;p&gt;内容&lt;/p&gt;</text>
+    <text x="88" y="1236" font-size="16" fill="#1E293B">&lt;template v-slot:footer&gt;</text>
+    <text x="88" y="1268" font-size="16" fill="#1E293B">    &lt;p&gt;页脚&lt;/p&gt;</text>
+    <text x="88" y="1300" font-size="16" fill="#1E293B">&lt;/template&gt;</text>
+    <text x="64" y="1378" font-size="16" fill="#1E293B">硬规则 1：v-slot 只能添加在 &lt;template 上（只有一种例外情况：独占默认插槽的缩写语法）。</text>
+    <text x="64" y="1408" font-size="16" fill="#1E293B">硬规则 2：具名插槽同样可以使用默认值；自 2.6.0 起用 v-slot 代替 slot attribute。</text>
+    <text x="64" y="1438" font-size="16" fill="#1E293B">原文数字（命令实测）：5 个 ##、0 个 ###、2 个 ####、11 个围栏代码块（10 html + 1 js）</text>
+    <text x="64" y="1468" font-size="16" fill="#1E293B">0 张图；## 下直接 ####（## 插槽 → #### 默认值），原文没有三级标题</text>
+    <text x="64" y="1498" font-size="16" fill="#475569">本页新增 3 张图（图 1 在此处），原文文字与代码块未改；7404 字节、296 行。</text>
+  </g>
+</svg>
