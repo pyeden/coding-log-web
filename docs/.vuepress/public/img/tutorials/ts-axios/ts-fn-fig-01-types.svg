@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1456" viewBox="0 0 1120 1456" role="img" aria-label="图 1 基本示例与函数类型：命名函数 function add(x, y) 与匿名函数 let myAdd = function(x, y)、捕获外部变量 let z = 100 与 addToZ；为函数定义类型 function add(x: number, y: number): number 与 let myAdd = function(x: number, y: number): number；书写完整函数类型 let myAdd: (x: number, y: number) => number = 与 baseValue / increment 版本；推断类型 let myAdd: (baseValue: number, increment: number) => number = 后跟 function(x, y)，按上下文归类。">
+<title>图 1 基本示例与函数类型</title>
+<desc>按原文画出：基本示例的命名函数与匿名函数、let z = 100 的 addToZ 捕获变量；为函数定义类型的 add 与 myAdd；书写完整函数类型的 let myAdd: (x: number, y: number) => number = 及参数名换成 baseValue / increment 的版本；推断类型里赋值语句一边写类型一边不写类型，这叫做按上下文归类。</desc>
+<rect width="1120" height="1456" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 基本示例与函数类型</text>
+<text x="40" y="88" font-size="17" fill="#475569">add / myAdd 的命名函数与匿名函数、函数类型两部分、按上下文归类</text>
+
+<rect x="32" y="104" width="1056" height="310" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">基本示例：命名函数、匿名函数与捕获变量</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 基本示例</text>
+<rect x="56" y="160" width="480" height="224" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="182" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// 命名函数</text>
+<text x="74" y="204" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function add(x, y) {</text>
+<text x="74" y="226" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="248" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="292" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// 匿名函数</text>
+<text x="74" y="314" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd = function(x, y) {</text>
+<text x="74" y="336" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y;</text>
+<text x="74" y="358" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="560" y="160" width="504" height="136" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="578" y="182" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let z = 100</text>
+<text x="578" y="226" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function addToZ(x, y) {</text>
+<text x="578" y="248" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y + z</text>
+<text x="578" y="270" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="560" y="334" font-size="16" fill="#334155">函数可以使用函数体外部的变量</text>
+<text x="560" y="364" font-size="16" fill="#334155">这时说它‘捕获’了这些变量</text>
+
+<rect x="32" y="438" width="1056" height="278" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="472" font-size="22" fill="#047857" font-weight="700">为函数定义类型：给参数和返回值加类型</text>
+<text x="1064" y="472" font-size="16" fill="#475569" text-anchor="end">原文 § 为函数定义类型</text>
+<rect x="56" y="492" width="740" height="198" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="514" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function add(x: number, y: number): number {</text>
+<text x="74" y="536" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="558" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="602" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd = function(x: number, y: number): number {</text>
+<text x="74" y="624" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="646" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="820" y="524" font-size="16" fill="#334155">给每个参数添加类型之后</text>
+<text x="820" y="556" font-size="16" fill="#334155">再为函数本身添加</text>
+<text x="820" y="588" font-size="16" fill="#334155">返回值类型</text>
+<text x="820" y="628" font-size="16" fill="#334155">TypeScript 能够根据</text>
+<text x="820" y="660" font-size="16" fill="#334155">返回语句自动推断出</text>
+<text x="820" y="692" font-size="16" fill="#334155">返回值类型</text>
+
+<rect x="32" y="740" width="1056" height="326" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="774" font-size="22" fill="#C2410C" font-weight="700">书写完整函数类型：参数类型与返回值类型</text>
+<text x="1064" y="774" font-size="16" fill="#475569" text-anchor="end">原文 § 书写完整函数类型</text>
+<rect x="56" y="794" width="760" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="816" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd: (x: number, y: number) =&gt; number =</text>
+<text x="74" y="838" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function(x: number, y: number): number {</text>
+<text x="74" y="860" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="882" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="56" y="926" width="760" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="948" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd: (baseValue: number, increment: number) =&gt; number =</text>
+<text x="74" y="970" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function(x: number, y: number): number {</text>
+<text x="74" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="1014" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="840" y="830" font-size="16" fill="#334155">函数类型包含两部分</text>
+<text x="840" y="862" font-size="16" fill="#334155">参数类型和返回值类型</text>
+<text x="840" y="894" font-size="16" fill="#334155">参数名只是为了增加可读性</text>
+<text x="840" y="926" font-size="16" fill="#334155">参数名也可换成 baseValue</text>
+<text x="840" y="966" font-size="16" fill="#334155">返回值类型是必要部分</text>
+<text x="840" y="998" font-size="16" fill="#334155">没有返回值必须指定 void</text>
+<text x="840" y="1034" font-size="16" fill="#334155">捕获变量不会体现在类型里</text>
+
+<rect x="32" y="1090" width="1056" height="344" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1124" font-size="22" fill="#1D4ED8" font-weight="700">推断类型：按上下文归类</text>
+<text x="1064" y="1124" font-size="16" fill="#475569" text-anchor="end">原文 § 推断类型</text>
+<rect x="56" y="1144" width="1008" height="198" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1166" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd = function(x: number, y: number): number {</text>
+<text x="74" y="1188" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="1210" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1254" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myAdd: (baseValue: number, increment: number) =&gt; number =</text>
+<text x="74" y="1276" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function(x, y) {</text>
+<text x="74" y="1298" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x + y</text>
+<text x="74" y="1320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1378" font-size="16" fill="#334155">如果你在赋值语句的一边指定了类型但是另一边没有类型的话，TypeScript 编译器会自动识别出类型。</text>
+<text x="56" y="1408" font-size="16" fill="#334155">这叫做“按上下文归类”，是类型推论的一种。它帮助我们更好地为程序指定类型。</text>
+</g>
+</svg>

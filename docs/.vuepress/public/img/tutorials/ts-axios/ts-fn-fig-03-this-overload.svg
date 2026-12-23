@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1800" viewBox="0 0 1120 1800" role="img" aria-label="图 3 this 与重载：createCardPicker 返回 function() 时 this 被设置成了 global 而不是 deck 对象，改成箭头函数 return () => 保存创建时的 this；this 参数 function f(this: void) 与 interface Deck 的 createCardPicker (this: Deck): () => Card；回调函数里 addClickListener 要求 this: void，onClickBad (this: Handler, e: Event) 报 error!，可改 this: void 或用箭头函数 onClickGood；重载 function pickCard(x: {suit: string; card: number }[]): number 与 function pickCard(x: number): {suit: string; card: number }。">
+<title>图 3 this 与重载</title>
+<desc>按原文画出：this 和箭头函数里 createCardPicker 返回 function() 时 this 被设置成 global 而不是 deck 对象，改用 return () => 的箭头函数保存创建时的 this；this 参数是假的参数、出现在参数列表最前面，function f(this: void) 与 createCardPicker (this: Deck): () => Card；this 参数在回调函数里，UIElement 的 addClickListener 要求 (this: void, e: Event) => void，onClickBad (this: Handler, e: Event) 报 error!，可改 this 类型为 void 或用箭头函数 onClickGood；重载为 pickCard 提供两个函数类型定义，编译器查找重载列表并尝试第一个，function pickCard(x): any 并不是重载列表的一部分。</desc>
+<rect width="1120" height="1800" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 this 与重载</text>
+<text x="40" y="88" font-size="17" fill="#475569">this 和箭头函数、this 参数、this 参数在回调函数里，以及 pickCard 的重载</text>
+
+<rect x="32" y="104" width="1056" height="550" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="138" font-size="22" fill="#1D4ED8" font-weight="700">this 和箭头函数：this 的值在函数被调用的时候才会指定</text>
+<text x="1064" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § this 和箭头函数</text>
+<rect x="56" y="154" width="1008" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="176" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">createCardPicker: function() {</text>
+<text x="74" y="198" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return function() {</text>
+<text x="74" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let pickedCard = Math.floor(Math.random() * 52)</text>
+<text x="74" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let pickedSuit = Math.floor(pickedCard / 13)</text>
+<text x="74" y="264" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return {suit: this.suits[pickedSuit], card: pickedCard % 13}</text>
+<text x="74" y="286" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="308" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="368" font-size="16" fill="#334155">createCardPicker 返回的函数里的 this 被设置成了 global 而不是 deck 对象</text>
+<rect x="56" y="392" width="1008" height="206" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="414" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">createCardPicker: function() {</text>
+<text x="74" y="436" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  // 注意：这里使用箭头函数</text>
+<text x="74" y="458" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return () =&gt; {</text>
+<text x="74" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let pickedCard = Math.floor(Math.random() * 52)</text>
+<text x="74" y="502" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let pickedSuit = Math.floor(pickedCard / 13)</text>
+<text x="74" y="524" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return {suit: this.suits[pickedSuit], card: pickedCard % 13}</text>
+<text x="74" y="546" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="568" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="628" font-size="16" fill="#334155">箭头函数能保存函数创建时的 this 值，而不是调用时的值；顶级的非方法式调用会将 this 视为 global</text>
+
+<rect x="32" y="674" width="1056" height="394" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="708" font-size="22" fill="#047857" font-weight="700">this 参数：这个假的参数出现在参数列表的最前面</text>
+<text x="1064" y="708" font-size="16" fill="#475569" text-anchor="end">原文 § this 参数</text>
+<rect x="56" y="724" width="1008" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="746" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(this: void) {</text>
+<text x="74" y="768" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  // 确保“this”在此独立函数中不可用</text>
+<text x="74" y="790" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="850" font-size="16" fill="#334155">在上述的例子中 this.suits[pickedSuit] 的类型为 any，因为它来自对象字面量里的函数表达式</text>
+<rect x="56" y="870" width="1008" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="892" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Deck {</text>
+<text x="74" y="914" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  suits: string[]</text>
+<text x="74" y="936" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  cards: number[]</text>
+<text x="74" y="958" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  createCardPicker (this: Deck): () =&gt; Card</text>
+<text x="74" y="980" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1042" font-size="16" fill="#334155">修改的方法是提供一个显式的 this 参数；this 是 Deck 类型的，而非 any</text>
+
+<rect x="32" y="1088" width="1056" height="424" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="1122" font-size="22" fill="#C2410C" font-weight="700">this 参数在回调函数里：回调被当成普通函数调用时 this 为 undefined</text>
+<text x="1064" y="1122" font-size="16" fill="#475569" text-anchor="end">原文 § this 参数在回调函数里</text>
+<rect x="56" y="1138" width="1008" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1160" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface UIElement {</text>
+<text x="74" y="1182" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  addClickListener (onclick: (this: void, e: Event) =&gt; void): void</text>
+<text x="74" y="1204" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1264" font-size="16" fill="#C2410C">this: void 意味着 addClickListener 期望传入的 onclick 方法不需要 this</text>
+<rect x="56" y="1284" width="1008" height="154" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1306" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Handler {</text>
+<text x="74" y="1328" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  type: string</text>
+<text x="74" y="1350" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  onClickBad (this: Handler, e: Event) {</text>
+<text x="74" y="1372" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.type = e.type</text>
+<text x="74" y="1394" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1416" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1456" font-size="16" fill="#334155">uiElement.addClickListener(h.onClickBad) // error! 指定了 this 类型后，onClickBad 必须在 Handler 的实例上调用</text>
+<text x="56" y="1486" font-size="16" fill="#334155">改变 this 类型为 void（onClickBad），或用箭头函数 onClickGood = (e: Event) =&gt; { this.type = e.type }</text>
+
+<rect x="32" y="1532" width="1056" height="240" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1566" font-size="22" fill="#1D4ED8" font-weight="700">重载：为同一个函数提供多个函数类型定义</text>
+<text x="1064" y="1566" font-size="16" fill="#475569" text-anchor="end">原文 § 重载</text>
+<rect x="56" y="1582" width="1008" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1604" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function pickCard(x: {suit: string; card: number }[]): number</text>
+<text x="74" y="1626" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function pickCard(x: number): {suit: string; card: number }</text>
+<text x="56" y="1686" font-size="16" fill="#334155">编译器查找重载列表，尝试使用第一个重载定义，匹配的话就使用这个</text>
+<text x="56" y="1716" font-size="16" fill="#334155">function pickCard(x): any 并不是重载列表的一部分，这里只有两个重载</text>
+<text x="56" y="1746" font-size="16" fill="#334155">在定义重载的时候，一定要把最精确的定义放在最前面</text>
+</g>
+</svg>

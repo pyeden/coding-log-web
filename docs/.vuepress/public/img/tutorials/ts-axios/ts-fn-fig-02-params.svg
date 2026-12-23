@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1730" viewBox="0 0 1120 1730" role="img" aria-label="图 2 可选参数、默认参数与剩余参数：function buildName(firstName: string, lastName: string) 的 result1 参数过少与 result2 参数过多；lastName?: string 的可选参数；lastName = 'Smith' 与 firstName = 'Will' 的默认参数，buildName(undefined, 'Adams') 返回 Will Adams；...restOfName: string[] 与 let buildNameFun: (fname: string, ...rest: string[]) => string = buildName。">
+<title>图 2 可选参数、默认参数与剩余参数</title>
+<desc>按原文画出：必需参数 buildName(firstName: string, lastName: string) 时 result1 参数过少、result2 参数过多、result3 OK；可选参数 lastName?: string 让 buildName('Bob') 正常；默认参数 lastName = 'Smith' 让 buildName('Bob', undefined) 同样返回 Bob Smith，firstName = 'Will' 时必须明确传入 undefined 值来获得默认值；剩余参数 ...restOfName: string[] 把参数收集成数组，省略号也用在函数类型定义上。</desc>
+<rect width="1120" height="1730" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 可选参数、默认参数与剩余参数</text>
+<text x="40" y="88" font-size="17" fill="#475569">buildName 的四个版本：必需参数、可选参数 ?、默认值、剩余参数 ...</text>
+
+<rect x="32" y="104" width="1056" height="296" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="138" font-size="22" fill="#1D4ED8" font-weight="700">必需参数：每个函数参数都是必须的</text>
+<text x="1064" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § 可选参数和默认参数</text>
+<rect x="56" y="154" width="1008" height="162" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="176" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function buildName(firstName: string, lastName: string) {</text>
+<text x="74" y="198" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return firstName + ' ' + lastName;</text>
+<text x="74" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result1 = buildName('Bob')                  // Error, 参数过少</text>
+<text x="74" y="264" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result2 = buildName('Bob', 'Adams', 'Sr.');  // Error, 参数过多</text>
+<text x="74" y="286" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result3 = buildName('Bob', 'Adams');         // OK</text>
+<text x="56" y="344" font-size="16" fill="#334155">编译器检查用户是否为每个参数都传入了值</text>
+<text x="56" y="374" font-size="16" fill="#334155">传递给一个函数的参数个数必须与函数期望的参数个数一致</text>
+
+<rect x="32" y="424" width="1056" height="384" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="458" font-size="22" fill="#047857" font-weight="700">可选参数：在参数名旁使用 ?</text>
+<text x="1064" y="458" font-size="16" fill="#475569" text-anchor="end">原文 § 可选参数和默认参数</text>
+<rect x="56" y="474" width="1008" height="250" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="496" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function buildName(firstName: string, lastName?: string): string {</text>
+<text x="74" y="518" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  if (lastName)</text>
+<text x="74" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return firstName + ' ' + lastName</text>
+<text x="74" y="562" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  else</text>
+<text x="74" y="584" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return firstName</text>
+<text x="74" y="606" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="650" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result1 = buildName('Bob');  // 现在正常了</text>
+<text x="74" y="672" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result2 = buildName('Bob', 'Adams', 'Sr.')  // Error, 参数过多</text>
+<text x="74" y="694" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result3 = buildName('Bob', 'Adams')  // OK</text>
+<text x="56" y="752" font-size="16" fill="#334155">可选参数必须跟在必须参数后面</text>
+<text x="56" y="782" font-size="16" fill="#334155">如果想让 firstName 是可选的，就必须调整它们的位置，把 firstName 放在后面</text>
+
+<rect x="32" y="832" width="1056" height="378" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="866" font-size="22" fill="#C2410C" font-weight="700">默认参数：用户没有传递或传递的值是 undefined</text>
+<text x="1064" y="866" font-size="16" fill="#475569" text-anchor="end">原文 § 可选参数和默认参数</text>
+<rect x="56" y="882" width="1008" height="206" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="904" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function buildName(firstName: string, lastName = 'Smith'): string {</text>
+<text x="74" y="926" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return firstName + ' ' + lastName</text>
+<text x="74" y="948" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result1 = buildName('Bob')                  // 返回 "Bob Smith"</text>
+<text x="74" y="1014" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result2 = buildName('Bob', undefined)     // 正常, 同样 "Bob Smith"</text>
+<text x="74" y="1036" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result3 = buildName('Bob', 'Adams', 'Sr.')  // 错误, 参数过多</text>
+<text x="74" y="1058" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let result4 = buildName('Bob', 'Adams')        // OK</text>
+<text x="56" y="1116" font-size="16" fill="#334155">与普通可选参数不同的是，带默认值的参数不需要放在必须参数的后面</text>
+<text x="56" y="1146" font-size="16" fill="#334155">如果带默认值的参数出现在必须参数前面，用户必须明确的传入 undefined 值来获得默认值</text>
+<text x="56" y="1176" font-size="16" fill="#C2410C">例如：function buildName(firstName = 'Will', lastName: string): string</text>
+
+<rect x="32" y="1234" width="1056" height="462" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1268" font-size="22" fill="#047857" font-weight="700">剩余参数：省略号（...）收集所有参数</text>
+<text x="1064" y="1268" font-size="16" fill="#475569" text-anchor="end">原文 § 剩余参数</text>
+<rect x="56" y="1284" width="1008" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1306" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function buildName(firstName: string, ...restOfName: string[]): string {</text>
+<text x="74" y="1328" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return firstName + ' ' + restOfName.join(' ')</text>
+<text x="74" y="1350" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1394" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let employeeName = buildName('Joseph', 'Samuel', 'Lucas', 'MacKinzie')</text>
+<text x="56" y="1452" font-size="16" fill="#334155">这个省略号也会在带有剩余参数的函数类型定义上使用到</text>
+<rect x="56" y="1472" width="1008" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1494" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function buildName(firstName: string, ...restOfName: string[]): string {</text>
+<text x="74" y="1516" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return firstName + ' ' + restOfName.join(' ')</text>
+<text x="74" y="1538" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1582" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let buildNameFun: (fname: string, ...rest: string[]) =&gt; string = buildName</text>
+<text x="56" y="1640" font-size="16" fill="#334155">剩余参数会被当做个数不限的可选参数，可以一个都没有，同样也可以有任意个</text>
+<text x="56" y="1670" font-size="16" fill="#334155">在 JavaScript 里你可以使用 arguments 来访问所有传入的参数</text>
+</g>
+</svg>
