@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 3 Prop 验证与非 Prop 的 Attribute 对比速查：对比表、三行速查与原文数字，Prop 验证校验父组件传来的参数，非 Prop 的 Attribute 落在组件根元素上">
+  <title>图 3 Prop 验证 vs 非 Prop 的 Attribute：对比与速查</title>
+  <desc>图 3 分三块：① 对比表，三列为对比项、Prop 验证、非 Prop 的 Attribute，四行为是什么、写法、关键点、原文例子；② 三行速查——校验规则写在 props 里、默认值规则（数字直接写、对象或数组用工厂函数）、非 Prop 的 Attribute 落在组件根元素的 Attribute 上面；③ 原文数字——2 个二级小节、1 个三级小节、0 个四级小节、2 个代码块、0 张插图、1982 字节、74 行。</desc>
+  <rect width="1120" height="1340" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 Prop 验证 vs 非 Prop 的 Attribute：对比与速查</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文两节整理：校验规则写在 props 里；没被 props 接收的值落到组件根元素的 Attribute 上</text>
+
+    <rect x="40" y="124" width="1040" height="520" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="166" font-size="22" fill="#2563EB" font-weight="700">① 对比：Prop 验证 vs 非 Prop 的 Attribute</text>
+
+    <rect x="64" y="186" width="992" height="50" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="84" y="218" font-size="18" fill="#1E293B" font-weight="700">对比项</text>
+    <text x="264" y="218" font-size="18" fill="#1E293B" font-weight="700">Prop 验证</text>
+    <text x="684" y="218" font-size="18" fill="#1E293B" font-weight="700">非 Prop 的 Attribute</text>
+
+    <line x1="64" y1="236" x2="1056" y2="236" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="64" y1="324" x2="1056" y2="324" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="64" y1="412" x2="1056" y2="412" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="64" y1="500" x2="1056" y2="500" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="64" y1="600" x2="1056" y2="600" stroke="#2563EB" stroke-width="1.5"/>
+    <line x1="244" y1="186" x2="244" y2="600" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="664" y1="186" x2="664" y2="600" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="64" y1="186" x2="64" y2="600" stroke="#2563EB" stroke-width="1.5"/>
+    <line x1="1056" y1="186" x2="1056" y2="600" stroke="#2563EB" stroke-width="1.5"/>
+
+    <text x="84" y="282" font-size="17" fill="#1E293B" font-weight="700">是什么</text>
+    <text x="264" y="264" font-size="16" fill="#1E293B">子组件对父组件传递来的参数进行校验</text>
+    <text x="684" y="260" font-size="16" fill="#1E293B">当子组件没有定义对应的Prop来接收</text>
+    <text x="684" y="284" font-size="16" fill="#1E293B">父组件传来的值时，这个值将会出现在</text>
+    <text x="684" y="308" font-size="16" fill="#1E293B">组件根元素的 Attribute 上面。</text>
+
+    <text x="84" y="376" font-size="17" fill="#1E293B" font-weight="700">写法</text>
+    <text x="264" y="364" font-size="16" fill="#1E293B">写在 props: { ... } 里，</text>
+    <text x="264" y="388" font-size="16" fill="#1E293B">每个 prop 一条规则</text>
+    <text x="684" y="364" font-size="16" fill="#1E293B">写在组件标签上的 attribute</text>
+    <text x="684" y="388" font-size="16" fill="#1E293B">（如 data-date-picker）</text>
+
+    <text x="84" y="462" font-size="17" fill="#1E293B" font-weight="700">关键点</text>
+    <text x="264" y="440" font-size="16" fill="#1E293B">type · required · default · validator</text>
+    <text x="264" y="466" font-size="16" fill="#1E293B">对象或数组默认值必须从工厂函数获取</text>
+    <text x="684" y="440" font-size="16" fill="#1E293B">落在组件根元素的 Attribute 上面</text>
+    <text x="684" y="466" font-size="16" fill="#1E293B">第三方组件常用（Bootstrap 插件）</text>
+
+    <text x="84" y="560" font-size="17" fill="#1E293B" font-weight="700">原文例子</text>
+    <text x="264" y="538" font-size="16" fill="#1E293B">propA–propF 六个 prop</text>
+    <text x="264" y="564" font-size="16" fill="#1E293B">（1 个 js 代码块）</text>
+    <text x="684" y="530" font-size="16" fill="#1E293B">&lt;bootstrap-date-input</text>
+    <text x="684" y="556" font-size="16" fill="#1E293B">data-date-picker="activated"&gt;</text>
+    <text x="684" y="582" font-size="16" fill="#1E293B">自动添加到根元素上</text>
+
+    <rect x="40" y="672" width="1040" height="390" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="714" font-size="22" fill="#059669" font-weight="700">② 三行速查（照原文代码与说明）</text>
+    <rect x="64" y="734" width="992" height="88" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="764" font-size="18" fill="#1E293B" font-weight="700">校验规则</text>
+    <text x="88" y="796" font-size="16" fill="#1E293B">在 props 里写 type / required / default / validator；null 和 undefined 会通过任何类型验证</text>
+    <rect x="64" y="834" width="992" height="88" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="864" font-size="18" fill="#1E293B" font-weight="700">默认值</text>
+    <text x="88" y="896" font-size="16" fill="#1E293B">数字直接 default: 100；对象或数组默认值必须从一个工厂函数获取（propE）</text>
+    <rect x="64" y="934" width="992" height="88" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="964" font-size="18" fill="#1E293B" font-weight="700">非 Prop 的 Attribute</text>
+    <text x="88" y="996" font-size="16" fill="#1E293B">子组件没有定义对应的 Prop 接收 → 值出现在组件根元素的 Attribute 上面</text>
+
+    <rect x="40" y="1090" width="1040" height="220" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1132" font-size="22" fill="#EA580C" font-weight="700">③ 原文数字（命令实测）</text>
+    <text x="64" y="1170" font-size="17" fill="#1E293B">2 个 ##（Prop 验证 / 非 Prop 的 Attribute）· 1 个 ###（用处）· 0 个 ####</text>
+    <text x="64" y="1204" font-size="17" fill="#1E293B">2 个代码块（1 个 js 的 propA–propF 示例 + 1 个 html 的 bootstrap-date-input 示例）</text>
+    <text x="64" y="1238" font-size="17" fill="#1E293B">0 张插图 · 1982 字节 · 74 行 · 2 行 [API] 链接</text>
+    <text x="64" y="1280" font-size="16" fill="#C2410C">本图只转述原文两节与 ### 用处，不补原文之外的 API。</text>
+  </g>
+</svg>

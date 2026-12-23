@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 2 非 Prop 的 Attribute：子组件没有定义对应的 Prop 接收时，父组件传来的值会出现在组件根元素的 Attribute 上面；用处里用 Bootstrap 插件的 bootstrap-date-input 与 data-date-picker attribute 举例，说明它自动添加到组件根元素上">
+  <title>图 2 非 Prop 的 Attribute（含用处）</title>
+  <desc>图 2 分三块：① 原文定义句——当子组件没有定义对应的 Prop 来接收父组件传来的值时，这个值将会出现在组件根元素的 Attribute 上面，并用框图表示父组件传值到组件根元素的路径；② 用处——Bootstrap 插件使用第三方 bootstrap-date-input 组件，需要在其 input 上用到一个 data-date-picker attribute，代码为 bootstrap-date-input data-date-picker="activated"，结尾说明它自动添加到组件的根元素上；③ 速查三行：规则、用处、结果。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1340" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 非 Prop 的 Attribute：值落在组件根元素上</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：子组件没有定义对应的 Prop 接收时，值会出现在组件根元素的 Attribute 上面</text>
+
+    <rect x="40" y="124" width="1040" height="310" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文定义句：没被 props 接收的值去哪了</text>
+    <text x="64" y="206" font-size="17" fill="#1E293B">当子组件没有定义对应的Prop来接收父组件传来的值</text>
+    <text x="64" y="236" font-size="17" fill="#1E293B">时，这个值将会出现在组件根元素的 Attribute 上面。</text>
+    <rect x="64" y="262" width="420" height="110" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="84" y="296" font-size="18" fill="#2563EB" font-weight="700">父组件传来的值</text>
+    <text x="84" y="326" font-size="16" fill="#1E293B">子组件没有定义对应的 Prop 接收</text>
+    <line x1="492" y1="317" x2="632" y2="317" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <text x="562" y="300" font-size="16" fill="#475569" text-anchor="middle">没有 props 接收</text>
+    <rect x="644" y="262" width="412" height="110" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="664" y="296" font-size="18" fill="#2563EB" font-weight="700">组件的根元素</text>
+    <text x="664" y="326" font-size="16" fill="#1E293B">值的落点：Attribute</text>
+    <text x="64" y="404" font-size="16" fill="#475569">原文这一节开头有一行 [API] 链接，指向 vuejs.org 的「非 Prop 的 Attribute」一节。</text>
+
+    <rect x="40" y="462" width="1040" height="548" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="506" font-size="22" fill="#059669" font-weight="700">② 用处（原文 ### 用处）：Bootstrap 插件与第三方组件</text>
+    <text x="64" y="542" font-size="17" fill="#1E293B">例如，想象一下你通过一个 Bootstrap 插件使用了一个第三方的 &lt;bootstrap-date-input&gt; 组件，</text>
+    <text x="64" y="570" font-size="17" fill="#1E293B">这个插件需要在其 &lt;input&gt; 上用到一个 data-date-picker attribute。</text>
+    <text x="64" y="598" font-size="17" fill="#1E293B">我们可以将这个 attribute 添加到你的组件实例上：</text>
+    <rect x="64" y="616" width="992" height="76" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="662" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;bootstrap-date-input data-date-picker="activated"&gt;&lt;/bootstrap-date-input&gt;</text>
+    <text x="64" y="724" font-size="17" fill="#1E293B">然后这个 data-date-picker="activated" attribute 就会自动添加到</text>
+    <text x="64" y="752" font-size="17" fill="#1E293B">&lt;bootstrap-date-input&gt;组件的根元素上。</text>
+    <rect x="64" y="780" width="470" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="814" font-size="18" fill="#059669" font-weight="700">你写下的（组件实例上）</text>
+    <text x="84" y="846" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">data-date-picker="activated"</text>
+    <text x="84" y="874" font-size="16" fill="#475569">写在 &lt;bootstrap-date-input&gt; 标签上</text>
+    <rect x="558" y="780" width="498" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="814" font-size="18" fill="#059669" font-weight="700">自动添加到的（根元素）</text>
+    <text x="578" y="846" font-size="16" fill="#1E293B">&lt;bootstrap-date-input&gt; 组件的根元素上</text>
+    <text x="578" y="874" font-size="16" fill="#475569">原文：「就会自动添加到…根元素上」</text>
+    <text x="64" y="944" font-size="16" fill="#475569">原文「用处」一节只给了这一个例子：第三方插件需要的 attribute 直接写在组件标签上，</text>
+    <text x="64" y="972" font-size="16" fill="#475569">子组件没有定义对应 Prop 接收，它就会落在组件根元素上。</text>
+
+    <rect x="40" y="1038" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1082" font-size="22" fill="#EA580C" font-weight="700">③ 速查：非 Prop 的 Attribute 怎么走</text>
+    <circle cx="74" cy="1112" r="5" fill="#EA580C"/>
+    <text x="92" y="1118" font-size="17" fill="#1E293B">规则：子组件没有定义对应的 Prop 接收 → 值出现在组件根元素的 Attribute 上面</text>
+    <circle cx="74" cy="1150" r="5" fill="#EA580C"/>
+    <text x="92" y="1156" font-size="17" fill="#1E293B">用处：第三方组件需要的 attribute（如 data-date-picker）可以直接写在组件标签上</text>
+    <circle cx="74" cy="1188" r="5" fill="#EA580C"/>
+    <text x="92" y="1194" font-size="17" fill="#1E293B">结果：data-date-picker="activated" 自动添加到 &lt;bootstrap-date-input&gt; 组件的根元素上</text>
+    <text x="64" y="1238" font-size="16" fill="#475569">原文「非 Prop 的 Attribute」小节 = 1 句说明 + ### 用处（1 段说明 + 1 个 html 代码块 + 1 句结尾）。</text>
+    <text x="64" y="1268" font-size="16" fill="#475569">本图只转述原文这一节与 ### 用处，不补原文之外的 API。</text>
+  </g>
+</svg>

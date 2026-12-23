@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1510" width="1120" height="1510" role="img" aria-label="图 1 Prop 验证：原文一句话与组件定义、propA 到 propF 六个 prop 写法、四条规则速览">
+  <title>图 1 Prop 验证（propA–propF 六个示例）</title>
+  <desc>图 1 分三块：① 原文一句话「子组件对父组件传递来的参数进行校验」与 Vue.component('my-component', { props: { ... } }) 代码骨架；② propA 到 propF 六个 prop 的写法与原文注释，包括基础类型检查、多个可能的类型、required、default、工厂函数与 validator；③ type、required、default、validator 四条规则速览。</desc>
+  <rect width="1120" height="1510" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 Prop 验证：propA–propF 六种写法与四条规则</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：子组件对父组件传递来的参数进行校验，规则写在 Vue.component 的 props 里</text>
+
+    <rect x="40" y="124" width="1040" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="166" font-size="22" fill="#2563EB" font-weight="700">① 原文一句话 + 组件定义</text>
+    <text x="64" y="204" font-size="17" fill="#1E293B">子组件对父组件传递来的参数进行校验</text>
+    <rect x="64" y="220" width="992" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="254" font-size="19" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.component('my-component', {</text>
+    <text x="88" y="284" font-size="19" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  props: { ... }</text>
+    <text x="88" y="312" font-size="19" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+    <text x="64" y="350" font-size="16" fill="#475569">原文这一节开头有一行 [API] 链接，指向 vuejs.org 的「Prop 验证」一节；六个 prop 都写在 props 对象里。</text>
+
+    <rect x="40" y="402" width="1040" height="730" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="446" font-size="22" fill="#059669" font-weight="700">② 六个 prop 写法（原文 propA–propF）</text>
+
+    <rect x="64" y="466" width="470" height="170" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="500" font-size="18" fill="#1E293B" font-weight="700">propA：基础的类型检查</text>
+    <text x="84" y="534" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propA: Number</text>
+    <text x="84" y="570" font-size="16" fill="#475569">原文注释：null 和 undefined</text>
+    <text x="84" y="596" font-size="16" fill="#475569">会通过任何类型验证</text>
+
+    <rect x="558" y="466" width="498" height="170" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="500" font-size="18" fill="#1E293B" font-weight="700">propB：多个可能的类型</text>
+    <text x="578" y="534" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propB: [String, Number]</text>
+    <text x="578" y="570" font-size="16" fill="#475569">原文注释：多个可能的类型</text>
+    <text x="578" y="596" font-size="16" fill="#475569">方括号 [] 里列出多个类型</text>
+
+    <rect x="64" y="656" width="470" height="170" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="690" font-size="18" fill="#1E293B" font-weight="700">propC：必填的字符串</text>
+    <text x="84" y="724" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propC: { type: String, required: true }</text>
+    <text x="84" y="760" font-size="16" fill="#475569">原文注释：必填的字符串</text>
+    <text x="84" y="786" font-size="16" fill="#475569">type 与 required 写在同一个 prop 里</text>
+
+    <rect x="558" y="656" width="498" height="170" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="690" font-size="18" fill="#1E293B" font-weight="700">propD：带有默认值的数字</text>
+    <text x="578" y="724" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propD: { type: Number, default: 100 }</text>
+    <text x="578" y="760" font-size="16" fill="#475569">原文注释：带有默认值的数字</text>
+    <text x="578" y="786" font-size="16" fill="#475569">数字默认值直接写 100</text>
+
+    <rect x="64" y="846" width="470" height="196" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="880" font-size="18" fill="#1E293B" font-weight="700">propE：带有默认值的对象</text>
+    <text x="84" y="914" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propE: { type: Object, default: function () {</text>
+    <text x="84" y="940" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  return { message: 'hello' }</text>
+    <text x="84" y="966" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">} }</text>
+    <text x="84" y="1002" font-size="16" fill="#475569">原文注释：对象或数组默认值必须从一个工厂函数获取</text>
+
+    <rect x="558" y="846" width="498" height="196" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="578" y="880" font-size="18" fill="#1E293B" font-weight="700">propF：自定义验证函数</text>
+    <text x="578" y="914" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">propF: { validator: function (value) {</text>
+    <text x="578" y="940" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  return ['success', 'warning', 'danger']</text>
+    <text x="578" y="966" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    .indexOf(value) !== -1</text>
+    <text x="578" y="1002" font-size="16" fill="#475569">原文注释：这个值必须匹配下列字符串中的一个</text>
+
+    <text x="64" y="1074" font-size="16" fill="#475569">原文用 propA–propF 六个 prop 演示以上写法，六个都写在 props 对象里；</text>
+    <text x="64" y="1104" font-size="16" fill="#475569">注释逐字保留：基础的类型检查（null 和 undefined 会通过任何类型验证）· 对象或数组默认值必须从一个工厂函数获取。</text>
+
+    <rect x="40" y="1160" width="1040" height="320" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1204" font-size="22" fill="#EA580C" font-weight="700">③ 四条规则速览（原文代码里的四个键）</text>
+
+    <rect x="64" y="1224" width="236" height="112" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1262" font-size="20" fill="#1E293B" font-weight="700" font-family="'SFMono-Regular', Menlo, Consolas, monospace">type</text>
+    <text x="84" y="1294" font-size="16" fill="#1E293B">基础的类型检查</text>
+    <text x="84" y="1318" font-size="16" fill="#475569">示例 propA / propB</text>
+
+    <rect x="314" y="1224" width="236" height="112" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="334" y="1262" font-size="20" fill="#1E293B" font-weight="700" font-family="'SFMono-Regular', Menlo, Consolas, monospace">required</text>
+    <text x="334" y="1294" font-size="16" fill="#1E293B">必填的字符串</text>
+    <text x="334" y="1318" font-size="16" fill="#475569">示例 propC</text>
+
+    <rect x="564" y="1224" width="236" height="112" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="584" y="1262" font-size="20" fill="#1E293B" font-weight="700" font-family="'SFMono-Regular', Menlo, Consolas, monospace">default</text>
+    <text x="584" y="1294" font-size="16" fill="#1E293B">数字可以直接写值</text>
+    <text x="584" y="1318" font-size="16" fill="#475569">对象与数组用工厂函数</text>
+
+    <rect x="814" y="1224" width="236" height="112" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="834" y="1262" font-size="20" fill="#1E293B" font-weight="700" font-family="'SFMono-Regular', Menlo, Consolas, monospace">validator</text>
+    <text x="834" y="1294" font-size="16" fill="#1E293B">自定义验证函数</text>
+    <text x="834" y="1318" font-size="16" fill="#475569">示例 propF</text>
+
+    <text x="64" y="1376" font-size="16" fill="#1E293B">原文注释要点：基础的类型检查（null 和 undefined 会通过任何类型验证）· 多个可能的类型</text>
+    <text x="64" y="1404" font-size="16" fill="#1E293B">· 对象或数组默认值必须从一个工厂函数获取 · 这个值必须匹配下列字符串中的一个</text>
+    <text x="64" y="1446" font-size="16" fill="#C2410C">原文共 1 个 js 代码块（propA–propF 六个 prop 示例），0 张图；本图只转述原文代码与注释。</text>
+  </g>
+</svg>
