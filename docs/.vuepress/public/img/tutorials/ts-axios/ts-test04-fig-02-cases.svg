@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1186" width="1120" height="1186" role="img" aria-label="图 2 测试代码编写：requests.spec.ts 的一个 describe、10 个 test 分四类与测试工具链">
+  <title>图 2 测试代码编写：describe / test 分组与用例要点</title>
+  <desc>图 2 分三张卡片：describe('requests') 与 beforeEach / afterEach 两个钩子；10 个 test 分四类（参数与请求形态 2 个、错误与超时 4 个、响应数据 3 个、请求头大小写 1 个）；测试工具链（getAjaxRequest、respondWith、异步测试两种方案、expect.any、eventBus.trigger）。</desc>
+  <rect width="1120" height="1186" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 测试代码编写：describe / test 分组与用例要点</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「测试代码编写」小节 · test/requests.spec.ts 共 10 个 test</text>
+  <rect x="40" y="132" width="1040" height="176" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① describe('requests') 与两个钩子</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">beforeEach：每个用例运行前执行 jasmine.Ajax.install()</text>
+  <text x="64" y="242" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">afterEach：每个用例运行后执行 jasmine.Ajax.uninstall()</text>
+  <text x="64" y="276" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「测试代码编写」代码块 · 要点 1</text>
+  <rect x="40" y="336" width="1040" height="520" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="376" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 10 个 test 分四类（原文 describe('requests') 内）</text>
+  <text x="64" y="414" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" font-weight="700">参数与请求形态（2 个）</text>
+  <text x="84" y="442" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should treat single string arg as url</text>
+  <text x="84" y="470" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should treat method value as lowercase string</text>
+  <text x="64" y="504" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" font-weight="700">错误与超时（4 个）</text>
+  <text x="84" y="532" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should reject on network errors</text>
+  <text x="84" y="560" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should reject when request timeout</text>
+  <text x="84" y="588" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should reject when validateStatus returns false</text>
+  <text x="84" y="616" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should resolve when validateStatus returns true</text>
+  <text x="64" y="650" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" font-weight="700">响应数据（3 个）</text>
+  <text x="84" y="678" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should return JSON when resolved</text>
+  <text x="84" y="706" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should return JSON when rejecting</text>
+  <text x="84" y="734" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should supply correct response</text>
+  <text x="64" y="768" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" font-weight="700">请求头（1 个）</text>
+  <text x="84" y="796" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">should allow overriding Content-Type header case-insensitive</text>
+  <text x="64" y="834" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「测试代码编写」代码块的 10 个 test 名 · 2 + 4 + 3 + 1 = 10</text>
+  <rect x="40" y="884" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="924" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 测试工具链与要点</text>
+  <text x="64" y="962" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">getAjaxRequest()：通过 jasmine.Ajax.requests.mostRecent() 拿最近一次请求</text>
+  <text x="64" y="992" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">request 是 jasmine-ajax 伪造的 xhr 对象，respondWith 返回响应</text>
+  <text x="64" y="1022" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">异步测试：done 参数，或测试函数返回 Promise（resolve 即结束）</text>
+  <text x="64" y="1052" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">expect.any(constructor)：匹配任意由 constructor 创建的对象实例</text>
+  <text x="64" y="1082" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">eventBus.trigger('timeout') 绕开 jasmine.clock，要加 // @ts-ignore</text>
+  <text x="64" y="1116" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「测试代码编写」要点 2–5</text>
+</svg>
