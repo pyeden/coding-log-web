@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 1 列表的进入/离开过渡：transition-group 的 tag 与 key、进入离开的 8 行 css、第 1 节 CodePen 与原文实测数字">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 1 列表的进入/离开过渡：transition-group 的 tag 与 key、进入离开的 7 行 css、第 1 节 CodePen 与原文实测数字">
   <title>图 1 列表的进入/离开过渡：transition-group / tag / key</title>
   <desc>图 1 分三块：① html 示例——transition-group tag 为 ul，li 用 v-for 与 :key，注释 tag转为ul 与 子元素要有key，注意列表元素一定要有 key；② css 代码块——.v-enter,.v-leave-to 写 opacity 0 与 translateX(30px)，.v-enter-active,.v-leave-active 写 transition all 1s；③ 原文位置与命令实测数字：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行，第 1 节 CodePen 为 WNvxGjQ。</desc>
   <rect width="1120" height="1260" fill="#ffffff"/>
@@ -18,11 +18,11 @@
     <rect x="64" y="392" width="992" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
     <text x="86" y="428" font-size="17" fill="#1E293B">注意：列表元素一定要有 key（原文加粗「注意」，key 为行内代码）</text>
     <text x="86" y="460" font-size="16" fill="#475569">原文位置：第 23 行；下一行是 &lt;!-- more --&gt;（第 24 行）</text>
-    <text x="64" y="528" font-size="16" fill="#475569">代码块位置：html 在第 18–22 行（4 行）；css 在第 25–33 行（8 行）</text>
+    <text x="64" y="528" font-size="16" fill="#475569">代码块位置：html 在第 18–22 行（3 行）；css 在第 25–33 行（7 行）</text>
     <text x="64" y="560" font-size="16" fill="#475569">第 1 节 CodePen：data-slug-hash="WNvxGjQ"，data-pen-title="vue列表过渡"，data-height="345"</text>
     <text x="64" y="592" font-size="16" fill="#475569">读法：外层 transition-group 加 tag，子元素 li 必须带 key；两者缺一示例就不完整</text>
     <rect x="40" y="640" width="1040" height="396" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-    <text x="64" y="680" font-size="22" fill="#059669" font-weight="700">② css 代码块（逐字，8 行）：进入 / 离开各一组类名</text>
+    <text x="64" y="680" font-size="22" fill="#059669" font-weight="700">② css 代码块（逐字，7 行）：进入 / 离开各一组类名</text>
     <rect x="64" y="700" width="520" height="270" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
     <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve" style="white-space: pre">
       <text x="86" y="736">.v-enter,.v-leave-to{</text>

@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1016" width="1120" height="1016" role="img" aria-label="图 2 列表的排序过渡：.v-move 的 transition transform 1s、gOpMwXN 与 VwLjmmw 两个 CodePen、原文位置与数字">
   <title>图 2 列表的排序过渡：.v-move 与两个 CodePen</title>
-  <desc>图 2 分三块：① css 代码块逐字 4 行 .v-move 与 transition: transform 1s，原文该节只有 1 个 css 代码块与 2 个 CodePen；② 两个 CodePen 属性：gOpMwXN（vue列表过渡-排序过渡、313px）与 VwLjmmw（vue列表过渡与排序过渡、265px），中间第 59 行为加粗段列表过渡与排序过渡；③ 原文位置与数字：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行，并注明原文没有 position 等其它属性说明。</desc>
+  <desc>图 2 分三块：① css 代码块逐字 3 行 .v-move 与 transition: transform 1s，原文该节只有 1 个 css 代码块与 2 个 CodePen；② 两个 CodePen 属性：gOpMwXN（vue列表过渡-排序过渡、313px）与 VwLjmmw（vue列表过渡与排序过渡、265px），中间第 59 行为加粗段列表过渡与排序过渡；③ 原文位置与数字：2 个 ##、0 个 ###、0 个 ####、3 个围栏代码块（1 html、2 css）、0 张图、2665 字节、66 行，并注明原文没有 position 等其它属性说明。</desc>
   <rect width="1120" height="1016" fill="#ffffff"/>
   <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
     <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 列表的排序过渡：.v-move 与两个 CodePen</text>
     <text x="40" y="94" font-size="18" fill="#475569">原文：## 列表的排序过渡（css 块 + 2 个 CodePen，无正文说明）</text>
     <rect x="40" y="116" width="1040" height="300" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ## 列表的排序过渡：css 代码块（逐字，4 行）</text>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ## 列表的排序过渡：css 代码块（逐字，3 行）</text>
     <rect x="64" y="176" width="992" height="140" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
     <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve" style="white-space: pre">
       <text x="86" y="214">.v-move {</text>
       <text x="86" y="244">&#160;&#160;transition: transform 1s;</text>
       <text x="86" y="274">}</text>
     </g>
-    <text x="64" y="352" font-size="16" fill="#475569">原文这一节只有 1 个 css 代码块（4 行）与 2 个 CodePen，没有额外正文说明</text>
+    <text x="64" y="352" font-size="16" fill="#475569">原文这一节只有 1 个 css 代码块（3 行）与 2 个 CodePen，没有额外正文说明</text>
     <text x="64" y="388" font-size="16" fill="#475569">读法：排序时用 .v-move 给位置变化加 transition: transform 1s</text>
     <rect x="40" y="436" width="1040" height="360" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
     <text x="64" y="476" font-size="22" fill="#059669" font-weight="700">② 两个 CodePen 嵌入（属性逐字）</text>

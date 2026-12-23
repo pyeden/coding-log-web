@@ -29,10 +29,10 @@
     <rect x="64" y="580" width="992" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
     <text x="86" y="610" font-size="16" fill="#1E293B">1. html（第 18–22 行）：&lt;transition-group tag="ul"&gt; 包 li v-for :key，注释 tag转为ul / 子元素要有key</text>
     <rect x="64" y="636" width="992" height="76" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
-    <text x="86" y="666" font-size="16" fill="#1E293B">2. css（第 25–33 行，8 行）</text>
+    <text x="86" y="666" font-size="16" fill="#1E293B">2. css（第 25–33 行，7 行）</text>
     <text x="86" y="694" font-size="16" fill="#1E293B">.v-enter,.v-leave-to → opacity: 0、translateX(30px)；.v-enter-active,.v-leave-active → transition: all 1s</text>
     <rect x="64" y="720" width="992" height="48" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
-    <text x="86" y="750" font-size="16" fill="#1E293B">3. css（第 44–48 行，4 行）：.v-move → transition: transform 1s（原文排序过渡唯一规则）</text>
+    <text x="86" y="750" font-size="16" fill="#1E293B">3. css（第 44–48 行，3 行）：.v-move → transition: transform 1s（原文排序过渡唯一规则）</text>
     <text x="64" y="800" font-size="16" fill="#475569">另：3 个 CodePen —— WNvxGjQ（345px）、gOpMwXN（313px）、VwLjmmw（265px），均以 ei.js 收尾</text>
     <rect x="40" y="836" width="1040" height="216" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
     <text x="64" y="876" font-size="22" fill="#EA580C" font-weight="700">③ 全篇总结与数字（命令实测）</text>
