@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1120" viewBox="0 0 1120 1120" role="img" aria-label="图 2 新建 xhr.ts、函数体四步与引入 xhr 模块。先新建 src/xhr.ts 导出 xhr 方法，接受 AxiosRequestConfig 类型的 config；函数体四步是解构默认值 data = null、url、method = 'get'，实例化 new XMLHttpRequest()，调用 request.open(method.toUpperCase(), url, true)，最后 request.send(data)；再在 index.ts 里 import xhr from './xhr' 并在 axios 中调用 xhr(config)。">
+<title>图 2 新建 xhr.ts、函数体四步与引入 xhr 模块</title>
+<desc>上部蓝卡新建 src/xhr.ts，引入 AxiosRequestConfig 并导出 default function xhr(config: AxiosRequestConfig)。中部绿卡是函数体四步：const { data = null, url, method = 'get' } = config、const request = new XMLHttpRequest()、request.open(method.toUpperCase(), url, true)、request.send(data)，以及原文对解构默认值、实例化、open 传参、send 发送的解释。下部橙卡是引入 xhr 模块：index.ts 里 import xhr from './xhr'，function axios(config: AxiosRequestConfig): void 中调用 xhr(config)。</desc>
+<rect width="1120" height="1120" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 新建 xhr.ts、函数体四步与引入 xhr 模块</text>
+<text x="40" y="88" font-size="17" fill="#475569">新建 src/xhr.ts → 解构 → new XMLHttpRequest() → open → send → index.ts 引入 xhr</text>
+
+<rect x="32" y="104" width="1056" height="224" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">新建 src/xhr.ts：导出 xhr 方法接受 config</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 利用 XMLHttpRequest 发送请求</text>
+<rect x="56" y="160" width="1008" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">import { AxiosRequestConfig } from './types'</text>
+<text x="72" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">export default function xhr(config: AxiosRequestConfig) {</text>
+<text x="72" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="292" font-size="16" fill="#334155">我们并不想在 index.ts 中去实现发送请求的逻辑，我们利用模块化的编程思想，把这个功能拆分到一个单独的模块中。</text>
+<text x="56" y="320" font-size="16" fill="#334155">于是我们在 src 目录下创建一个 xhr.ts 文件，我们导出一个 xhr 方法，它接受一个 config 参数，类型也是 AxiosRequestConfig 类型。</text>
+
+<rect x="32" y="348" width="1056" height="430" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="384" font-size="22" fill="#047857" font-weight="700">函数体四步：解构 → 实例化 → open → send</text>
+<text x="1064" y="384" font-size="16" fill="#475569" text-anchor="end">原文 § 利用 XMLHttpRequest 发送请求</text>
+<rect x="56" y="404" width="1008" height="214" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="434" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#047857">export default function xhr(config: AxiosRequestConfig): void {</text>
+<text x="72" y="462" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  const { data = null, url, method = 'get' } = config</text>
+<text x="72" y="490" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B"></text>
+<text x="72" y="518" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  const request = new XMLHttpRequest()</text>
+<text x="72" y="546" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  request.open(method.toUpperCase(), url, true)</text>
+<text x="72" y="574" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  request.send(data)</text>
+<text x="72" y="602" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="648" font-size="16" fill="#334155">我们首先通过解构赋值的语法从 config 中拿到对应的属性值赋值给我的变量，并且还定义了一些默认值，</text>
+<text x="56" y="676" font-size="16" fill="#334155">因为在 AxiosRequestConfig 接口的定义中，有些属性是可选的。</text>
+<text x="56" y="704" font-size="16" fill="#334155">接着我们实例化了一个 XMLHttpRequest 对象，然后调用了它的 open 方法，传入了对应的一些参数，</text>
+<text x="56" y="732" font-size="16" fill="#334155">最后调用 send 方法发送请求。</text>
+<text x="56" y="760" font-size="16" fill="#475569">对于 XMLHttpRequest 的学习，希望同学们去 mdn 上系统地学习一下它的一些属性和方法，当做参考资料。</text>
+
+<rect x="32" y="798" width="1056" height="294" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="834" font-size="22" fill="#C2410C" font-weight="700">引入 xhr 模块：index.ts 中 import xhr from './xhr'</text>
+<text x="1064" y="834" font-size="16" fill="#475569" text-anchor="end">原文 § 引入 xhr 模块</text>
+<rect x="56" y="854" width="1008" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="884" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">import { AxiosRequestConfig } from './types'</text>
+<text x="72" y="912" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">import xhr from './xhr'</text>
+<text x="72" y="940" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B"></text>
+<text x="72" y="968" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">function axios(config: AxiosRequestConfig): void {</text>
+<text x="72" y="996" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">  xhr(config)</text>
+<text x="72" y="1024" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1074" font-size="16" fill="#334155">那么至此，我们基本的发送请求代码就编写完毕了，接下来我们来写一个小 demo，来使用我们编写的 axios 库去发送请求。</text>
+</g>
+</svg>

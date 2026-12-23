@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1400" viewBox="0 0 1120 1400" role="img" aria-label="图 1 入口文件、tsconfig.json 与 AxiosRequestConfig 接口类型。先在 src/index.ts 建入口文件并导出 axios，TypeScript 报出 config 隐含 any 与代码块为空两处错误，原因是 strict 设为 true；tsconfig.json 的 --strict 相当于启用 6 个选项；接着在 types/index.ts 定义 AxiosRequestConfig 的四个字段与 Method 的 14 个字面量，最后在 index.ts 引入 AxiosRequestConfig 作为 config 的参数类型。">
+<title>图 1 入口文件、tsconfig.json 与 AxiosRequestConfig 接口类型</title>
+<desc>上部蓝卡是创建入口文件：src/index.ts 里 function axios(config) 与 export default axios，两处报错为 config 的声明上有隐含的 any 报错以及代码块为空，原因是 strict 设为 true。中部绿卡是编译配置文件 tsconfig.json：tsc 从当前目录查找 tsconfig.json，strict 设为 true 相当于启用 --noImplicitAny、--noImplicitThis、--alwaysStrict、--strictNullChecks、--strictFunctionTypes、--strictPropertyInitialization 六个选项。下部橙卡是定义 AxiosRequestConfig 接口类型：url、method?、data?、params? 四个字段，data 放 request body、params 拼 query string，Method 有 14 个字面量，最后 index.ts 引入 AxiosRequestConfig。</desc>
+<rect width="1120" height="1400" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 入口文件、tsconfig.json 与 AxiosRequestConfig 接口类型</text>
+<text x="40" y="88" font-size="17" fill="#475569">删 src 下文件 → 建 index.ts → strict 两处报错 → 定义接口与 Method → index.ts 引入类型</text>
+
+<rect x="32" y="104" width="1056" height="274" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">创建入口文件：src/index.ts 导出 axios</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 创建入口文件</text>
+<rect x="56" y="160" width="520" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="188" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function axios(config) {</text>
+<text x="72" y="214" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="72" y="254" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">export default axios</text>
+<rect x="600" y="160" width="464" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="616" y="186" font-size="16" fill="#334155">我们删除 src 目录下的文件，先创建一个</text>
+<text x="616" y="212" font-size="16" fill="#334155">index.ts 文件，作为整个库的入口文件，</text>
+<text x="616" y="238" font-size="16" fill="#334155">然后我们先定义一个 axios 方法，并把它导出</text>
+<rect x="56" y="286" width="1008" height="76" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1"/>
+<text x="72" y="314" font-size="17" fill="#C2410C">TypeScript 编译器会检查到错误：① config 的声明上有隐含的 any 报错；② 代码块为空</text>
+<text x="72" y="342" font-size="17" fill="#334155">第一个错误的原因是因为我们给 TypeScript 编译配置的 strict 设置为 true 导致</text>
+
+<rect x="32" y="398" width="1056" height="322" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="434" font-size="22" fill="#047857" font-weight="700">编译配置文件 tsconfig.json：strict 设为 true</text>
+<text x="1064" y="434" font-size="16" fill="#475569" text-anchor="end">原文 § 编译配置文件 tsconfig.json</text>
+<rect x="56" y="454" width="460" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="482" font-size="16" fill="#334155">运行 tsc 命令去编译 TypeScript 文件时，</text>
+<text x="72" y="508" font-size="16" fill="#334155">编译器会从当前目录开始去查找</text>
+<text x="72" y="534" font-size="16" fill="#334155">tsconfig.json 文件，作为编译选项</text>
+<rect x="540" y="454" width="524" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="556" y="482" font-size="16" fill="#334155">tsconfig.json 文件中指定了用来编译这个项目的</text>
+<text x="556" y="508" font-size="16" fill="#334155">根文件和编译选项</text>
+<text x="556" y="534" font-size="16" fill="#334155">我们把 strict 设置为 true，相当于启用所有严格类型的检查选项</text>
+<rect x="56" y="574" width="1008" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="602" font-size="16" fill="#047857" font-weight="700">启用 --strict 相当于启用以下 6 个选项：</text>
+<text x="72" y="630" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">--noImplicitAny、--noImplicitThis、--alwaysStrict、</text>
+<text x="72" y="656" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">--strictNullChecks、--strictFunctionTypes、--strictPropertyInitialization</text>
+<text x="56" y="700" font-size="16" fill="#334155">我们讲 TypeScript 的基础时提到了 --strictNullChecks，其它的编译配置建议去官网文档查阅。</text>
+
+<rect x="32" y="740" width="1056" height="630" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="776" font-size="22" fill="#C2410C" font-weight="700">定义 AxiosRequestConfig 接口类型：types/index.ts</text>
+<text x="1064" y="776" font-size="16" fill="#475569" text-anchor="end">原文 § 定义 AxiosRequestConfig 接口类型</text>
+<rect x="56" y="796" width="470" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="826" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">export interface AxiosRequestConfig {</text>
+<text x="72" y="854" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  url: string</text>
+<text x="72" y="882" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  method?: Method</text>
+<text x="72" y="910" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  data?: any</text>
+<text x="72" y="938" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  params?: any</text>
+<text x="72" y="966" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="546" y="796" width="518" height="190" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="562" y="826" font-size="16" fill="#334155">url 为请求的地址，必选属性</text>
+<text x="562" y="852" font-size="16" fill="#334155">其余属性都是可选属性</text>
+<text x="562" y="878" font-size="16" fill="#334155">method 是请求的 HTTP 方法</text>
+<text x="562" y="904" font-size="16" fill="#334155">data 是 post、patch 等类型请求的数据，</text>
+<text x="562" y="930" font-size="16" fill="#334155">放到 request body 中的</text>
+<text x="562" y="956" font-size="16" fill="#334155">params 是 get、head 等类型请求的数据，</text>
+<text x="562" y="982" font-size="16" fill="#334155">拼接到 url 的 query string 中的</text>
+<rect x="56" y="1006" width="1008" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1032" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">export type Method = 'get' | 'GET'</text>
+<text x="72" y="1058" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'delete' | 'Delete'</text>
+<text x="72" y="1084" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'head' | 'HEAD'</text>
+<text x="72" y="1110" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'options' | 'OPTIONS'</text>
+<text x="72" y="1136" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'post' | 'POST'</text>
+<text x="72" y="1162" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'put' | 'PUT'</text>
+<text x="72" y="1188" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  | 'patch' | 'PATCH'</text>
+<rect x="56" y="1226" width="1008" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1254" font-size="16" fill="#334155">然后回到 index.ts，我们引入 AxiosRequestConfig 类型，作为 config 的参数类型：</text>
+<text x="72" y="1282" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">import { AxiosRequestConfig } from './types'</text>
+<text x="72" y="1308" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function axios(config: AxiosRequestConfig) {</text>
+<text x="56" y="1350" font-size="16" fill="#334155">那么接下来，我们就来实现这个函数体内部的逻辑——发送请求。</text>
+</g>
+</svg>
