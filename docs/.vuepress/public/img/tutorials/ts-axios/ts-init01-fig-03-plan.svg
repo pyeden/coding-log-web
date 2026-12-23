@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="920" viewBox="0 0 1120 920" role="img" aria-label="图 3 路线：本篇需求分析，列出 7 项 feature；下一步是初始化项目；接下来的章节用 TypeScript 重构 axios，支持 7 项 feature 和一些其它的 feature，不包括 axios 在 Node 中的实现">
+<title>图 3 路线：需求分析之后，下一步是初始化项目</title>
+<desc>上部蓝卡是第 1 步：本篇需求分析，引用原文开头段并指出产出是 Features 小节的 7 项 feature。中部绿卡是第 2 步：引用原文末句，链接下一篇 02.初始化项目，permalink 为 /pages/6e11ac76475a2b3e。下部橙卡是第 3 步：接下来的章节用 TypeScript 重构 axios，支持 Features 小节的 7 项 feature 和其它的 feature，不包括 axios 在 Node 中的实现；Node 部分可能按反馈作为课程补充内容加到后期扩展。</desc>
+<rect width="1120" height="920" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 路线：需求分析之后，下一步是初始化项目</text>
+<text x="40" y="88" font-size="17" fill="#475569">本篇只做需求分析；接下来的章节用 TypeScript 重构 axios，本次不包括 Node 中的实现</text>
+
+<rect x="32" y="104" width="1056" height="230" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">第 1 步：本篇「需求分析」</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 开头段</text>
+<text x="56" y="190" font-size="17" fill="#334155">接下来的章节，我们会使用 TypeScript 来重构 axios。</text>
+<text x="56" y="220" font-size="17" fill="#334155">重构之前，我们需要简单地做一些需求分析，</text>
+<text x="56" y="250" font-size="17" fill="#334155">看一下我们这次重构需要支持哪些 feature。</text>
+<text x="56" y="288" font-size="16" fill="#475569">产出：Features 小节列出的 7 项 feature（如浏览器端 XMLHttpRequest 通讯）。</text>
+
+<text x="560" y="364" font-size="26" fill="#2563EB" font-weight="700" text-anchor="middle">↓</text>
+
+<rect x="32" y="378" width="1056" height="210" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="414" font-size="22" fill="#047857" font-weight="700">第 2 步：初始化项目</text>
+<text x="1064" y="414" font-size="16" fill="#475569" text-anchor="end">原文 § 结尾段</text>
+<text x="56" y="450" font-size="17" fill="#334155">原文末句：「那么接下来我们就开始初始化项目吧！」</text>
+<text x="56" y="484" font-size="16" fill="#334155">下一篇：03.ts-axios 项目初始化 02.初始化项目</text>
+<text x="56" y="514" font-size="16" fill="#475569">链接：/pages/6e11ac76475a2b3e</text>
+
+<text x="560" y="620" font-size="26" fill="#EA580C" font-weight="700" text-anchor="middle">↓</text>
+
+<rect x="32" y="632" width="1056" height="250" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="668" font-size="22" fill="#C2410C" font-weight="700">第 3 步：接下来的章节（按原文线索）</text>
+<text x="1064" y="668" font-size="16" fill="#475569" text-anchor="end">原文 § 开头段 + Features 结尾段</text>
+<text x="56" y="704" font-size="17" fill="#334155">接下来的章节：用 TypeScript 重构 axios</text>
+<text x="56" y="734" font-size="16" fill="#334155">支持 Features 小节的 7 项 feature；还会支持一些 axios 库支持的一些其它的 feature</text>
+<text x="56" y="764" font-size="16" fill="#334155">本次重构不包括 axios 在 Node 中的实现</text>
+<text x="56" y="800" font-size="16" fill="#475569">如果大家很感兴趣想学习：可能作为课程的补充内容加到后期扩展</text>
+<text x="56" y="830" font-size="16" fill="#475569">（原文：根据同学们学习的反馈）</text>
+</g>
+</svg>

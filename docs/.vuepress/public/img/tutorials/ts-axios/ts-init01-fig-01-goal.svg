@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1060" viewBox="0 0 1120 1060" role="img" aria-label="图 1 目标：用 TypeScript 重构 axios；重构之前先做需求分析，看一下这次重构需要支持哪些 feature；本次重构不包括 axios 在 Node 中的实现">
+<title>图 1 目标：先做需求分析，用 TypeScript 重构 axios</title>
+<desc>上部蓝卡摘录原文开头段：接下来的章节，我们会使用 TypeScript 来重构 axios，重构之前，我们需要简单地做一些需求分析，看一下我们这次重构需要支持哪些 feature；并在右边列出两个关键动作。中部绿卡用三张小卡说明重构之前、要看清楚、产出的清单：Features 小节共 7 项 feature。下部橙卡说明范围边界：本次重构不包括 axios 在 Node 中的实现，以及原文给出的理由与可能作为课程补充内容的说明。</desc>
+<rect width="1120" height="1060" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 目标：先做需求分析，用 TypeScript 重构 axios</text>
+<text x="40" y="88" font-size="17" fill="#475569">接下来的章节用 TypeScript 重构 axios；重构之前先看这次重构需要支持哪些 feature</text>
+
+<rect x="32" y="104" width="1056" height="300" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">目标：接下来的章节，用 TypeScript 重构 axios</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 开头段</text>
+<rect x="56" y="160" width="620" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="188" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">接下来的章节，我们会使用 TypeScript</text>
+<text x="74" y="214" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">来重构 axios，重构之前，我们需要简单地</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">做一些需求分析，看一下我们这次重构</text>
+<text x="74" y="266" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">需要支持哪些 feature。</text>
+<rect x="700" y="160" width="364" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="718" y="190" font-size="16" fill="#334155">原文的两个关键动作：</text>
+<text x="718" y="218" font-size="16" fill="#334155">① 重构之前先做需求分析</text>
+<text x="718" y="246" font-size="16" fill="#334155">② 看一下这次重构需要支持哪些 feature</text>
+<text x="56" y="326" font-size="17" fill="#334155">需求分析要回答：这次重构需要支持哪些 feature？</text>
+<text x="56" y="360" font-size="16" fill="#475569">本篇只做需求分析，还没有开始写代码（原文 0 个代码块）。</text>
+
+<rect x="32" y="428" width="1056" height="270" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="464" font-size="22" fill="#047857" font-weight="700">为什么先做需求分析：先把要支持的 feature 写清楚</text>
+<text x="1064" y="464" font-size="16" fill="#475569" text-anchor="end">原文 § 开头段 + Features</text>
+<rect x="56" y="484" width="310" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="514" font-size="18" fill="#047857" font-weight="700">重构之前</text>
+<text x="72" y="548" font-size="16" fill="#334155">简单地做一些需求分析</text>
+<rect x="386" y="484" width="310" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="402" y="514" font-size="18" fill="#047857" font-weight="700">要看清楚</text>
+<text x="402" y="548" font-size="16" fill="#334155">这次重构需要支持</text>
+<text x="402" y="576" font-size="16" fill="#334155">哪些 feature</text>
+<rect x="716" y="484" width="348" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="732" y="514" font-size="18" fill="#047857" font-weight="700">产出的清单</text>
+<text x="732" y="548" font-size="16" fill="#334155">Features 小节：</text>
+<text x="732" y="576" font-size="16" fill="#334155">7 项 feature</text>
+<text x="376" y="574" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<text x="706" y="574" font-size="22" fill="#475569" text-anchor="middle">→</text>
+<text x="56" y="678" font-size="16" fill="#334155">原文顺序：先「重构之前」的需求分析，再进入「接下来的章节」。</text>
+
+<rect x="32" y="722" width="1056" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="758" font-size="22" fill="#C2410C" font-weight="700">范围边界：不包括 axios 在 Node 中的实现</text>
+<text x="1064" y="758" font-size="16" fill="#475569" text-anchor="end">原文 § Features 结尾段</text>
+<rect x="56" y="778" width="300" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="806" font-size="18" fill="#C2410C" font-weight="700">本次重构不包括</text>
+<text x="72" y="838" font-size="17" fill="#334155">axios 在 Node 中的实现</text>
+<rect x="376" y="778" width="688" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="392" y="806" font-size="17" fill="#334155">原文给的理由：</text>
+<text x="392" y="834" font-size="16" fill="#334155">平时项目中应用很少；涉及很多 Node.js 知识</text>
+<text x="392" y="860" font-size="16" fill="#334155">比较占用时间；可能会喧宾夺主</text>
+<text x="56" y="920" font-size="16" fill="#334155">原文：这部分知识点会根据同学们学习的反馈，如果大家很感兴趣想学习，</text>
+<text x="56" y="948" font-size="16" fill="#334155">就作为课程的补充内容加到后期视频的扩展中。</text>
+<text x="56" y="982" font-size="16" fill="#475569">这张图只画原文的范围边界：本次 7 项 feature + 一些其它的 feature，不含 Node 实现。</text>
+</g>
+</svg>
