@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1130" viewBox="0 0 1120 1130" role="img" aria-label="图 1 路线：创建代码仓库与关联远程分支。先在 GitHub 上创建一个 repo，再关联远程分支 git remote add origin 仓库地址，git pull origin master 遇到 README.md 冲突就删掉再拉，最后 git add .、npm run commit、git push origin master。">
+<title>图 1 路线：创建代码仓库与关联远程分支</title>
+<desc>上部蓝卡摘录原文「创建代码仓库」段落并列出初始化要配的 package.json、.editorconfig、.gitignore、rollup、webpack、tsconfig.json、tslint.json，以及 TypeScript library starter 登场。中部绿卡给出关联远程分支的三条命令：git remote -v、git remote add origin 仓库地址、再 git remote -v。下部橙卡给出拉取代码的 git pull origin master 与 README.md 冲突报错，以及提交代码的 git add .、npm run commit、git push origin master。</desc>
+<rect width="1120" height="1130" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 路线：创建代码仓库与关联远程分支</text>
+<text x="40" y="88" font-size="17" fill="#475569">GitHub 上创建 repo → git remote add origin 关联 → git pull 拉取 → npm run commit 提交</text>
+
+<rect x="32" y="104" width="1056" height="270" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">创建代码仓库：先在 GitHub 上创建一个 repo</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 创建代码仓库</text>
+<rect x="56" y="160" width="520" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">接下来，我们开始初始化项目，首先我们先去</text>
+<text x="72" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">GitHub 上创建一个 repo，填好 repo 名称，</text>
+<text x="72" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">以及写一下 README，对项目先做个简单的描述。</text>
+<rect x="600" y="160" width="464" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="616" y="186" font-size="16" fill="#334155">初始化一个项目要配的一堆东西：</text>
+<text x="616" y="212" font-size="16" fill="#334155">package.json、.editorconfig、.gitignore</text>
+<text x="616" y="238" font-size="16" fill="#334155">构建工具 rollup、webpack 以及它们的配置</text>
+<text x="616" y="264" font-size="16" fill="#334155">TypeScript：tsconfig.json 以及 tslint.json</text>
+<text x="56" y="316" font-size="16" fill="#334155">这些茫茫多的配置往往会让一个想从零开始写项目的同学望而却步，如果有一个脚手架工具帮我们生成好</text>
+<text x="56" y="348" font-size="16" fill="#334155">这些初始化文件该多好。好在确实有这样的工具，接下来我们的主角 TypeScript library starter 隆重登场。</text>
+
+<rect x="32" y="398" width="1056" height="270" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="434" font-size="22" fill="#047857" font-weight="700">关联远程分支：git remote add origin 仓库地址</text>
+<text x="1064" y="434" font-size="16" fill="#475569" text-anchor="end">原文 § 关联远程分支</text>
+<rect x="56" y="454" width="300" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="484" font-size="18" fill="#047857" font-weight="700">① 查看远程分支</text>
+<text x="72" y="514" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git remote -v</text>
+<text x="72" y="552" font-size="16" fill="#475569">还没有关联，不会有输出</text>
+<text x="372" y="526" font-size="22" fill="#059669">→</text>
+<rect x="410" y="454" width="300" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="426" y="484" font-size="18" fill="#047857" font-weight="700">② 关联远程仓库</text>
+<text x="426" y="514" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git remote add origin</text>
+<text x="426" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">仓库地址</text>
+<text x="426" y="572" font-size="16" fill="#475569">地址在 GitHub 仓库里找</text>
+<text x="726" y="526" font-size="22" fill="#059669">→</text>
+<rect x="764" y="454" width="300" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="780" y="484" font-size="18" fill="#047857" font-weight="700">③ 再查看关联结果</text>
+<text x="780" y="514" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git remote -v</text>
+<text x="780" y="542" font-size="16" fill="#475569">远程库的名字就是 origin</text>
+<text x="780" y="570" font-size="16" fill="#475569">Git 默认叫法，也可以改成别的</text>
+<text x="56" y="616" font-size="16" fill="#334155">关联后，远程库的名字就是 origin，这是 Git 默认的叫法，也可以改成别的，但是 origin 这个名字一看就知道是远程库。</text>
+<text x="56" y="646" font-size="16" fill="#334155">接着你就可以继续运行 git remote -v 查看关联结果了。</text>
+
+<rect x="32" y="692" width="1056" height="410" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="728" font-size="22" fill="#C2410C" font-weight="700">拉取代码与提交代码：git pull → npm run commit → git push</text>
+<text x="1064" y="728" font-size="16" fill="#475569" text-anchor="end">原文 § 拉取代码 / 提交代码</text>
+<rect x="56" y="748" width="470" height="310" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="778" font-size="18" fill="#C2410C" font-weight="700">拉取代码</text>
+<text x="72" y="806" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git pull origin master</text>
+<text x="72" y="832" font-size="16" fill="#334155">这个时候会报错（README.md 冲突）：</text>
+<text x="72" y="860" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">error: The following untracked working</text>
+<text x="72" y="886" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">tree files would be overwritten by merge:</text>
+<text x="72" y="912" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  README.md</text>
+<text x="72" y="938" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Please move or remove them before you merge.</text>
+<text x="72" y="964" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Aborting</text>
+<text x="72" y="996" font-size="16" fill="#334155">删除 README.md，再次运行：</text>
+<text x="72" y="1024" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git pull origin master</text>
+<rect x="548" y="748" width="516" height="310" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="564" y="778" font-size="18" fill="#C2410C" font-weight="700">提交代码</text>
+<text x="564" y="806" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git add .</text>
+<text x="564" y="832" font-size="16" fill="#334155">把提交的代码从工作区添加到暂存区，</text>
+<text x="564" y="858" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">npm run commit</text>
+<text x="564" y="884" font-size="16" fill="#334155">依次询问几个问题：修改的范围包括哪些、提交的描述、</text>
+<text x="564" y="910" font-size="16" fill="#334155">是否有 break change、影响了哪些 issue 等等；</text>
+<text x="564" y="936" font-size="16" fill="#334155">工具会帮我们运行 git commit 并合成一条提交注释。</text>
+<text x="564" y="964" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git push origin master</text>
+<text x="564" y="990" font-size="16" fill="#334155">接着去 GitHub 仓库中就可以看到刚才这条提交记录。</text>
+<text x="564" y="1024" font-size="16" fill="#475569">拉取成功后，本地也创建了一个 master 分支。</text>
+<text x="56" y="1080" font-size="16" fill="#334155">至此，我们项目已经初始化完毕，接下来我们就开始编写源码实现 axios 了。</text>
+</g>
+</svg>

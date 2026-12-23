@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="920" viewBox="0 0 1120 920" role="img" aria-label="图 2 TypeScript library starter 的使用方式与目录文件介绍。使用方式是 git clone、cd ts-axios、npm install 三条命令；生成的目录共 13 行，带注释的有 rollup.config.ts、src、test、tools、tsconfig.json、tslint.json。">
+<title>图 2 TypeScript library starter：使用方式与目录结构</title>
+<desc>上部蓝卡是使用方式：git clone https://github.com/alexjoverm/typescript-library-starter.git ts-axios、cd ts-axios、npm install。下部绿卡是目录文件介绍：左边逐行给出原文的 13 行目录树，右边把原文注释逐条抄出，并列出其余未加注释的条目。</desc>
+<rect width="1120" height="920" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 TypeScript library starter：使用方式与目录结构</text>
+<text x="40" y="88" font-size="17" fill="#475569">git clone 下来 → cd ts-axios → npm install；再看一眼它生成的 13 行目录结构</text>
+
+<rect x="32" y="104" width="1056" height="244" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">使用方式：git clone 下来，再 npm install</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 使用方式</text>
+<rect x="56" y="160" width="1008" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">git clone https://github.com/alexjoverm/typescript-library-starter.git ts-axios</text>
+<text x="72" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">cd ts-axios</text>
+<text x="72" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">npm install</text>
+<text x="56" y="328" font-size="16" fill="#334155">先 git clone 把项目代码拉下来到 ts-axios 目录，再 npm install 安装依赖，并给项目命名（仍然使用 ts-axios）。</text>
+
+<rect x="32" y="372" width="1056" height="524" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="408" font-size="22" fill="#047857" font-weight="700">目录文件介绍：TypeScript library starter 生成的 13 行目录</text>
+<text x="1064" y="408" font-size="16" fill="#475569" text-anchor="end">原文 § 目录文件介绍</text>
+<rect x="56" y="428" width="660" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="460" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── CONTRIBUTING.md</text>
+<text x="72" y="489" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── LICENSE</text>
+<text x="72" y="518" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── README.md</text>
+<text x="72" y="547" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── code-of-conduct.md</text>
+<text x="72" y="576" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── node_modules</text>
+<text x="72" y="605" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── package-lock.json</text>
+<text x="72" y="634" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── package.json</text>
+<text x="72" y="663" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── rollup.config.ts // rollup 配置文件</text>
+<text x="72" y="692" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── src // 源码目录</text>
+<text x="72" y="721" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── test // 测试目录</text>
+<text x="72" y="750" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── tools // 发布到 GitHup pages 以及 发布到 npm 的一些配置脚本工具</text>
+<text x="72" y="779" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">├── tsconfig.json // TypeScript 编译配置文件</text>
+<text x="72" y="808" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">└── tslint.json // TypeScript lint 文件</text>
+<rect x="740" y="428" width="324" height="440" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="756" y="456" font-size="17" fill="#047857" font-weight="700">目录里的注释（原文逐字）</text>
+<text x="756" y="484" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">rollup.config.ts</text>
+<text x="756" y="506" font-size="16" fill="#334155">// rollup 配置文件</text>
+<text x="756" y="532" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">src / test</text>
+<text x="756" y="554" font-size="16" fill="#334155">// 源码目录 / 测试目录</text>
+<text x="756" y="580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">tools</text>
+<text x="756" y="602" font-size="16" fill="#334155">// 发布到 GitHup pages 以及</text>
+<text x="756" y="624" font-size="16" fill="#334155">// 发布到 npm 的一些配置脚本工具</text>
+<text x="756" y="650" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">tsconfig.json</text>
+<text x="756" y="672" font-size="16" fill="#334155">// TypeScript 编译配置文件</text>
+<text x="756" y="698" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">tslint.json</text>
+<text x="756" y="720" font-size="16" fill="#334155">// TypeScript lint 文件</text>
+<text x="756" y="754" font-size="16" fill="#475569">其余条目（原文未加注释）：</text>
+<text x="756" y="778" font-size="16" fill="#475569">CONTRIBUTING.md、LICENSE、</text>
+<text x="756" y="802" font-size="16" fill="#475569">README.md、code-of-conduct.md、</text>
+<text x="756" y="826" font-size="16" fill="#475569">node_modules、package-lock.json</text>
+<text x="756" y="850" font-size="16" fill="#475569">package.json</text>
+</g>
+</svg>

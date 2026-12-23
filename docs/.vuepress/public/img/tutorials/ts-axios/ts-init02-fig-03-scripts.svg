@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1300" viewBox="0 0 1120 1300" role="img" aria-label="图 3 优秀工具集成与 Npm Scripts。优秀工具集成按原文列出 RollupJS、Prettier 和 TSLint、TypeDoc、Jest、Commitizen、Semantic release、husky、Conventional changelog 共 8 个工具；Npm Scripts 列出 npm run lint、npm start、npm test、npm run commit、npm run build 共 5 条脚本及说明。">
+<title>图 3 优秀工具集成与 Npm Scripts</title>
+<desc>上部蓝卡是优秀工具集成：八个小卡按原文顺序给出 8 个开源工具与一句话用途，卡底引原文「这里我们列举了很多工具」。下部绿卡是 Npm Scripts：五行依次给出 npm run lint、npm start、npm test、npm run commit、npm run build 五条脚本与原文说明。</desc>
+<rect width="1120" height="1300" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 优秀工具集成与 Npm Scripts</text>
+<text x="40" y="88" font-size="17" fill="#475569">原文列出的 8 个开源工具，以及 package.json 里的 5 条常用 npm scripts</text>
+
+<rect x="32" y="104" width="1056" height="520" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">优秀工具集成：TypeScript library starter 集成的 8 个开源工具</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 优秀工具集成</text>
+<rect x="56" y="164" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="194" font-size="18" fill="#1D4ED8" font-weight="700">① RollupJS</text>
+<text x="72" y="222" font-size="16" fill="#334155">帮助我们打包</text>
+<rect x="574" y="164" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="590" y="194" font-size="18" fill="#1D4ED8" font-weight="700">② Prettier 和 TSLint</text>
+<text x="590" y="222" font-size="16" fill="#334155">帮助我们格式化代码以及保证</text>
+<text x="590" y="246" font-size="16" fill="#334155">代码风格一致性</text>
+<rect x="56" y="268" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="298" font-size="18" fill="#1D4ED8" font-weight="700">③ TypeDoc</text>
+<text x="72" y="326" font-size="16" fill="#334155">帮助我们自动生成文档并部署到</text>
+<text x="72" y="350" font-size="16" fill="#334155">GitHub pages</text>
+<rect x="574" y="268" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="590" y="298" font-size="18" fill="#1D4ED8" font-weight="700">④ Jest</text>
+<text x="590" y="326" font-size="16" fill="#334155">帮助我们做单元测试</text>
+<rect x="56" y="372" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="402" font-size="18" fill="#1D4ED8" font-weight="700">⑤ Commitizen</text>
+<text x="72" y="430" font-size="16" fill="#334155">帮助我们生成规范化的提交注释</text>
+<rect x="574" y="372" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="590" y="402" font-size="18" fill="#1D4ED8" font-weight="700">⑥ Semantic release</text>
+<text x="590" y="430" font-size="16" fill="#334155">帮助我们管理版本和发布</text>
+<rect x="56" y="476" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="506" font-size="18" fill="#1D4ED8" font-weight="700">⑦ husky</text>
+<text x="72" y="534" font-size="16" fill="#334155">帮助我们更简单地使用 git hooks</text>
+<rect x="574" y="476" width="490" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="590" y="506" font-size="18" fill="#1D4ED8" font-weight="700">⑧ Conventional changelog</text>
+<text x="590" y="534" font-size="16" fill="#334155">帮助我们通过代码提交信息自动</text>
+<text x="590" y="558" font-size="16" fill="#334155">生成 change log</text>
+<text x="56" y="600" font-size="16" fill="#334155">这里我们列举了很多工具，感兴趣的同学们可以点开他们的链接对这些工具做进一步学习。</text>
+
+<rect x="32" y="648" width="1056" height="624" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="684" font-size="22" fill="#047857" font-weight="700">Npm Scripts：package.json 里帮我们配好的常用脚本</text>
+<text x="1064" y="684" font-size="16" fill="#475569" text-anchor="end">原文 § Npm Scripts</text>
+<rect x="56" y="700" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="732" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1D4ED8" font-weight="700">npm run lint</text>
+<text x="72" y="760" font-size="16" fill="#334155">使用 TSLint 工具检查 src 和 test 目录下 TypeScript 代码的可读性、</text>
+<text x="72" y="784" font-size="16" fill="#334155">可维护性和功能性错误。</text>
+<rect x="56" y="812" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="844" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1D4ED8" font-weight="700">npm start</text>
+<text x="72" y="872" font-size="16" fill="#334155">观察者模式运行 rollup 工具打包代码。</text>
+<rect x="56" y="924" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="956" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1D4ED8" font-weight="700">npm test</text>
+<text x="72" y="984" font-size="16" fill="#334155">运行 jest 工具跑单元测试。</text>
+<rect x="56" y="1036" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1068" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1D4ED8" font-weight="700">npm run commit</text>
+<text x="72" y="1096" font-size="16" fill="#334155">运行 commitizen 工具提交格式化的 git commit 注释。</text>
+<rect x="56" y="1148" width="1008" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1180" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1D4ED8" font-weight="700">npm run build</text>
+<text x="72" y="1208" font-size="16" fill="#334155">运行 rollup 编译打包 TypeScript 代码，并运行 typedoc 工具生成文档。</text>
+</g>
+</svg>
