@@ -31,7 +31,7 @@
   <text x="64" y="1032" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
   <text x="64" y="1072" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">core/dispatchRequest.ts：最后修改 buildURL 调用的逻辑</text>
   <text x="64" y="1106" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">function transformURL(config: AxiosRequestConfig): string {</text>
-  <text x="64" y="1138" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  const { url, params, paramsSerializer } = config</text>
-  <text x="64" y="1170" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return buildURL(url!, params, paramsSerializer)</text>
-  <text x="64" y="1202" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="1134" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  const { url, params, paramsSerializer } = config</text>
+  <text x="64" y="1162" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return buildURL(url!, params, paramsSerializer)</text>
+  <text x="64" y="1190" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
 </svg>

@@ -19,13 +19,13 @@
   <text x="64" y="554" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; {</text>
   <text x="64" y="582" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
   <text x="64" y="610" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
-  <text x="64" y="640" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 3：axios.create 里配置 paramsSerializer，用 qs.stringify 的 brackets 格式</text>
-  <text x="64" y="672" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const instance = axios.create({</text>
-  <text x="64" y="700" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  paramsSerializer(params) {</text>
-  <text x="64" y="728" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return qs.stringify(params, { arrayFormat: 'brackets' })</text>
-  <text x="64" y="756" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
-  <text x="64" y="784" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
-  <text x="64" y="812" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">instance.get('/more/get', { params: { a: 1, b: 2, c: ['a', 'b', 'c'] } })</text>
+  <text x="64" y="638" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 3：axios.create 里配置 paramsSerializer，用 qs.stringify 的 brackets 格式</text>
+  <text x="64" y="668" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const instance = axios.create({</text>
+  <text x="64" y="696" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  paramsSerializer(params) {</text>
+  <text x="64" y="724" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return qs.stringify(params, { arrayFormat: 'brackets' })</text>
+  <text x="64" y="752" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="780" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="808" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">instance.get('/more/get', { params: { a: 1, b: 2, c: ['a', 'b', 'c'] } })</text>
   <rect x="40" y="858" width="1040" height="280" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="64" y="898" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 结果与要点总览</text>
   <text x="64" y="936" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">后两种请求的结果主要区别在于</text>
