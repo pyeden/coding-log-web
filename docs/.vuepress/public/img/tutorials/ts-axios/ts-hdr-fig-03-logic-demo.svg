@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1400" viewBox="0 0 1120 1400" role="img" aria-label="图3 实现请求 header 处理逻辑与 demo：types/index.ts 的 AxiosRequestConfig 加 headers?: any；index.ts 的 processConfig 依次处理 url、headers、data，transformHeaders 调用 processHeaders(headers, data)；xhr.ts 遍历 headers 调用 setRequestHeader，data 为 null 且名字是 content-type 时删除；demo 中普通对象自动补 application/json;charset=utf-8，URLSearchParams 由浏览器自动补合适的 Content-Type" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 实现请求 header 处理逻辑与 demo 编写</title>
+  <desc>types/index.ts 给 AxiosRequestConfig 添加 headers?: any；index.ts 的 processConfig 里 config.url、config.headers、config.data 依次处理，transformHeaders 解构 headers 与 data 后调用 processHeaders；xhr.ts 里遍历 headers，data 为 null 且 name 小写为 content-type 时 delete headers[name]，否则 setRequestHeader；demo 的 3 段请求里，普通对象自动得到 Content-Type:application/json;charset=utf-8，URLSearchParams 由浏览器自动加合适的 Content-Type。</desc>
+  <rect x="0" y="0" width="1120" height="1400" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 实现请求 header 处理逻辑与 demo 编写</text>
+  <text x="40" y="82" font-size="17" fill="#475569">types/index.ts 加 headers → index.ts 处理 header → xhr.ts 写入请求 → demo 看结果</text>
+
+  <rect x="40" y="104" width="1040" height="262" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="262" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① types/index.ts：AxiosRequestConfig 添加 headers 可选属性</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export interface AxiosRequestConfig {</text>
+  <text x="66" y="200" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  url: string</text>
+  <text x="66" y="228" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  method?: Method</text>
+  <text x="66" y="256" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  data?: any</text>
+  <text x="66" y="284" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  params?: any</text>
+  <text x="66" y="312" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  headers?: any</text>
+  <text x="66" y="340" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="386" width="1040" height="352" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="386" width="10" height="352" rx="5" fill="#059669"/>
+  <text x="66" y="420" font-size="20" font-weight="700" fill="#059669">② index.ts：processConfig 里加 transformHeaders</text>
+  <text x="66" y="454" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function processConfig (config: AxiosRequestConfig): void {</text>
+  <text x="66" y="482" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config.url = transformURL(config)</text>
+  <text x="66" y="510" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config.headers = transformHeaders(config)</text>
+  <text x="66" y="538" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config.data = transformRequestData(config)</text>
+  <text x="66" y="566" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="594" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function transformHeaders (config: AxiosRequestConfig) {</text>
+  <text x="66" y="622" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  const { headers = {}, data } = config</text>
+  <text x="66" y="650" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return processHeaders(headers, data)</text>
+  <text x="66" y="678" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="714" font-size="16" fill="#059669">处理 header 的时候依赖了 data，所以要在处理请求 body 数据之前处理请求 header</text>
+
+  <rect x="40" y="758" width="1040" height="464" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="758" width="10" height="464" rx="5" fill="#EA580C"/>
+  <text x="66" y="792" font-size="20" font-weight="700" fill="#EA580C">③ xhr.ts：遍历 headers 设置请求头，data 为空时删掉 content-type</text>
+  <text x="66" y="826" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export default function xhr (config: AxiosRequestConfig): void {</text>
+  <text x="66" y="854" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  const { data = null, url, method = 'get', headers } = config</text>
+  <text x="66" y="882" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  const request = new XMLHttpRequest()</text>
+  <text x="66" y="910" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  request.open(method.toUpperCase(), url, true)</text>
+  <text x="66" y="938" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  Object.keys(headers).forEach((name) => {</text>
+  <text x="66" y="966" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (data === null &amp;&amp; name.toLowerCase() === 'content-type') {</text>
+  <text x="66" y="994" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      delete headers[name]</text>
+  <text x="66" y="1022" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    } else {</text>
+  <text x="66" y="1050" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      request.setRequestHeader(name, headers[name])</text>
+  <text x="66" y="1078" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    }</text>
+  <text x="66" y="1106" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  })</text>
+  <text x="66" y="1134" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  request.send(data)</text>
+  <text x="66" y="1162" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="1198" font-size="16" fill="#EA580C">当 data 为空的时候，请求 header 配置 Content-Type 是没有意义的，于是我们把它删除</text>
+
+  <rect x="40" y="1242" width="1040" height="128" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="1242" width="10" height="128" rx="5" fill="#2563EB"/>
+  <text x="66" y="1276" font-size="20" font-weight="700" fill="#2563EB">④ demo 编写：3 段请求的 Content-Type 结果</text>
+  <text x="66" y="1308" font-size="16" fill="#475569">普通对象且没配置 headers → 自动添加 Content-Type:application/json;charset=utf-8</text>
+  <text x="66" y="1336" font-size="16" fill="#475569">headers 配了 'content-type': 'application/json;'；data 是 URLSearchParams 时浏览器自动加合适的 Content-Type</text>
+</svg>

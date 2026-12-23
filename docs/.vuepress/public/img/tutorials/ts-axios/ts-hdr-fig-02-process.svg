@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1060" viewBox="0 0 1120 1060" role="img" aria-label="图2 processHeaders 函数实现：helpers/headers.ts 里 normalizeHeaderName 用 toUpperCase 比较把同名 header 规范化为 Content-Type，processHeaders 在 data 为普通对象且 headers 没有 Content-Type 时自动设置 application/json;charset=utf-8，请求 header 属性大小写不敏感所以先规范化" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 processHeaders 函数实现</title>
+  <desc>在 helpers 目录新建 headers.ts：normalizeHeaderName 遍历 headers 的键，名字不是规范化名但大写相同就把值挪到 headers[normalizedName] 并 delete headers[name]；processHeaders 先 normalizeHeaderName(headers, 'Content-Type')，再在 isPlainObject(data) 且 headers 没有 Content-Type 时设置 application/json;charset=utf-8，最后返回 headers。</desc>
+  <rect x="0" y="0" width="1120" height="1060" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 processHeaders 函数实现</text>
+  <text x="40" y="82" font-size="17" fill="#475569">helpers/headers.ts 里两个函数：normalizeHeaderName 做规范化，processHeaders 补 Content-Type</text>
+
+  <rect x="40" y="104" width="1040" height="404" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="404" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① helpers/headers.ts：normalizeHeaderName 先规范化 header 名字</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">import { isPlainObject } from './util'</text>
+  <text x="66" y="200" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function normalizeHeaderName (headers: any, normalizedName: string): void {</text>
+  <text x="66" y="228" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  if (!headers) {</text>
+  <text x="66" y="256" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    return</text>
+  <text x="66" y="284" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  }</text>
+  <text x="66" y="312" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  Object.keys(headers).forEach(name => {</text>
+  <text x="66" y="340" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (name !== normalizedName &amp;&amp; name.toUpperCase() === normalizedName.toUpperCase()) {</text>
+  <text x="66" y="368" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      headers[normalizedName] = headers[name]</text>
+  <text x="66" y="396" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      delete headers[name]</text>
+  <text x="66" y="424" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    }</text>
+  <text x="66" y="452" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  })</text>
+  <text x="66" y="480" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="528" width="1040" height="320" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="528" width="10" height="320" rx="5" fill="#059669"/>
+  <text x="66" y="562" font-size="20" font-weight="700" fill="#059669">② processHeaders：普通对象 data 且没配 Content-Type 时自动补值</text>
+  <text x="66" y="596" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function processHeaders (headers: any, data: any): any {</text>
+  <text x="66" y="624" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  normalizeHeaderName(headers, 'Content-Type')</text>
+  <text x="66" y="652" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  if (isPlainObject(data)) {</text>
+  <text x="66" y="680" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (headers &amp;&amp; !headers['Content-Type']) {</text>
+  <text x="66" y="708" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      headers['Content-Type'] = 'application/json;charset=utf-8'</text>
+  <text x="66" y="736" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    }</text>
+  <text x="66" y="764" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  }</text>
+  <text x="66" y="792" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return headers</text>
+  <text x="66" y="820" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="868" width="1040" height="144" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="868" width="10" height="144" rx="5" fill="#EA580C"/>
+  <text x="66" y="902" font-size="20" font-weight="700" fill="#EA580C">③ 为什么要先规范化</text>
+  <text x="66" y="934" font-size="16" fill="#475569">请求 header 属性是大小写不敏感的，比如之前的例子传入的属性名 content-type 就是全小写的</text>
+  <text x="66" y="962" font-size="16" fill="#475569">所以我们先要把一些 header 属性名规范化，再判断 Content-Type 是否已配置</text>
+  <text x="66" y="990" font-size="16" fill="#C2410C">→ 规范化后再补值，就不会出现两个大小写不同的同名 header</text>
+</svg>

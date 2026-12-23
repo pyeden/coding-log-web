@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图1 需求分析：请求 header 处理规则，上节课把 data 转换成 JSON 字符串但没有给请求 header 设置正确的 Content-Type，服务端不能正常解析；要支持 headers 配置，并在 data 为普通对象且未配置 Content-Type 时自动设为 application/json;charset=utf-8" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：请求 header 处理规则</title>
+  <desc>上节课把 data 转换成 JSON 字符串，但并没有给请求 header 设置正确的 Content-Type，服务端不能正常解析数据；所以发送请求时要支持配置 headers，并且当传入的 data 为普通对象、headers 没有配置 Content-Type 时，自动设置请求 header 的 Content-Type 为 application/json;charset=utf-8。</desc>
+  <rect x="0" y="0" width="1120" height="760" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：请求 header 处理规则</text>
+  <text x="40" y="82" font-size="17" fill="#475569">问题：data 已转成 JSON 字符串，服务端却不能正常解析；目标：支持 headers 并自动补 Content-Type</text>
+
+  <rect x="40" y="104" width="1040" height="168" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="168" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① 上节课遗留的问题：服务端不能正常解析请求数据</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post', data: { a: 1, b: 2 } })</text>
+  <text x="66" y="204" font-size="16" fill="#475569">我们做了请求数据的处理，把 data 转换成了 JSON 字符串</text>
+  <text x="66" y="234" font-size="16" fill="#475569">但是并没有给请求 header 设置正确的 Content-Type</text>
+  <text x="66" y="262" font-size="16" fill="#C2410C">→ 数据发送到服务端的时候，服务端并不能正常解析我们发送的数据</text>
+
+  <rect x="40" y="292" width="1040" height="236" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="292" width="10" height="236" rx="5" fill="#059669"/>
+  <text x="66" y="326" font-size="20" font-weight="700" fill="#059669">② 目标：发送请求时可以配置 headers 属性</text>
+  <text x="66" y="358" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({</text>
+  <text x="66" y="386" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  method: 'post',</text>
+  <text x="66" y="414" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  url: '/base/post',</text>
+  <text x="66" y="442" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  headers: { 'content-type': 'application/json;charset=utf-8' },</text>
+  <text x="66" y="470" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  data: { a: 1, b: 2 }</text>
+  <text x="66" y="498" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">})</text>
+
+  <rect x="40" y="548" width="1040" height="172" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="548" width="10" height="172" rx="5" fill="#EA580C"/>
+  <text x="66" y="582" font-size="20" font-weight="700" fill="#EA580C">③ 自动设置规则：普通对象 data 且未配置 Content-Type</text>
+  <text x="66" y="614" font-size="16" fill="#475569">传入的 data 为普通对象的时候，headers 如果没有配置 Content-Type 属性</text>
+  <text x="66" y="644" font-size="16" fill="#475569">需要自动设置请求 header 的 Content-Type 字段为：</text>
+  <text x="66" y="678" font-size="17" font-weight="700" fill="#C2410C" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">application/json;charset=utf-8</text>
+  <text x="66" y="706" font-size="16" fill="#475569">→ 下一节实现 helpers/headers.ts 的 processHeaders</text>
+</svg>
