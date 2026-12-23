@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="740" viewBox="0 0 1120 740" role="img" aria-label="图 1 基础：没有明确指出类型的地方，类型推断会帮助提供类型；let x = 3 里变量 x 的类型被推断为数字；这种推断发生在初始化变量和成员、设置默认参数值和决定函数返回值时；后面的小节是类型推断时的细微差别。">
+<title>图 1 基础：类型推断与发生的时机</title>
+<desc>按原文画出「基础」小节：let x = 3 让变量 x 的类型被推断为数字；在有些没有明确指出类型的地方，类型推断会帮助提供类型；这种推断发生在初始化变量和成员、设置默认参数值和决定函数返回值时；大多数情况下类型推断是直截了当的。</desc>
+<rect width="1120" height="740" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 基础：类型推断与发生的时机</text>
+<text x="40" y="88" font-size="17" fill="#475569">没有明确指出类型的地方，类型推断会帮助提供类型</text>
+
+<rect x="32" y="104" width="1056" height="220" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">基础：类型推断是什么</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 基础</text>
+<rect x="56" y="160" width="520" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="210" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="20" fill="#1E293B">let x = 3</text>
+<text x="600" y="192" font-size="17" fill="#334155">变量 x 的类型被推断为数字</text>
+<text x="600" y="228" font-size="16" fill="#475569">在有些没有明确指出类型的地方，</text>
+<text x="600" y="254" font-size="16" fill="#475569">类型推断会帮助提供类型。</text>
+<text x="56" y="290" font-size="16" fill="#475569">这节介绍 TypeScript 里的类型推断。即，类型是在哪里如何被推断的。</text>
+
+<rect x="32" y="340" width="1056" height="176" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="376" font-size="22" fill="#047857" font-weight="700">类型推断发生的时机</text>
+<text x="1064" y="376" font-size="16" fill="#475569" text-anchor="end">原文 § 基础</text>
+<rect x="56" y="398" width="320" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="216" y="440" font-size="18" fill="#065F46" font-weight="700" text-anchor="middle">初始化变量和成员</text>
+<text x="216" y="472" font-size="16" fill="#475569" text-anchor="middle">let x = 3</text>
+<rect x="396" y="398" width="320" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="556" y="440" font-size="18" fill="#065F46" font-weight="700" text-anchor="middle">设置默认参数值</text>
+<text x="556" y="472" font-size="16" fill="#475569" text-anchor="middle">参数默认值</text>
+<rect x="736" y="398" width="320" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="896" y="440" font-size="18" fill="#065F46" font-weight="700" text-anchor="middle">决定函数返回值</text>
+<text x="896" y="472" font-size="16" fill="#475569" text-anchor="middle">函数返回值</text>
+
+<rect x="32" y="532" width="1056" height="180" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="568" font-size="22" fill="#C2410C" font-weight="700">后面小节的细微差别</text>
+<text x="1064" y="568" font-size="16" fill="#475569" text-anchor="end">原文 § 基础</text>
+<text x="56" y="604" font-size="16" fill="#475569">大多数情况下，类型推断是直截了当的。</text>
+<text x="56" y="634" font-size="16" fill="#475569">后面的小节，我们会浏览类型推断时的细微差别。</text>
+<rect x="56" y="654" width="240" height="42" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="176" y="681" font-size="17" fill="#C2410C" font-weight="700" text-anchor="middle">最佳通用类型</text>
+<rect x="316" y="654" width="240" height="42" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="436" y="681" font-size="17" fill="#C2410C" font-weight="700" text-anchor="middle">上下文类型</text>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1320" viewBox="0 0 1120 1320" role="img" aria-label="图 3 上下文类型：window.onmousedown 的函数类型推断出右边函数表达式的类型与 mouseEvent 参数的类型，mouseEvent.clickTime 报错；mouseEvent:any 有明确的参数类型注解时上下文类型被忽略；上下文类型的使用场合包含函数的参数、赋值表达式的右边、类型断言、对象成员、数组字面量和返回值语句；底部是基础、最佳通用类型、上下文类型三节要点总览。">
+<title>图 3 上下文类型与三节要点总览</title>
+<desc>按原文画出「上下文类型」小节：window.onmousedown 赋值右侧的函数表达式里 mouseEvent 没有类型注解，TypeScript 类型检查器使用 window.onmousedown 函数的类型来推断右边函数表达式的类型，因此推断出 mouseEvent 参数的类型，访问不存在的 clickTime 就报错；写成 mouseEvent:any 时这个函数表达式有明确的参数类型注解，上下文类型被忽略、不报错；上下文类型通常包含函数的参数、赋值表达式的右边、类型断言、对象成员、数组字面量和返回值语句，也会做为最佳通用类型的候选类型。底部总览基础的 let x = 3、最佳通用类型的候选类型与联合数组类型、上下文类型的事件回调。</desc>
+<rect width="1120" height="1320" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 上下文类型与三节要点总览</text>
+<text x="40" y="88" font-size="17" fill="#475569">上下文类型的出现和表达式的类型以及所处的位置相关</text>
+
+<rect x="32" y="104" width="1056" height="260" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">事件回调：window.onmousedown</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 上下文类型</text>
+<rect x="56" y="160" width="600" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="194" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">window.onmousedown = function(mouseEvent) {</text>
+<text x="74" y="222" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(mouseEvent.clickTime)  // Error</text>
+<text x="74" y="250" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="680" y="190" font-size="16" fill="#334155">TypeScript 类型检查器使用</text>
+<text x="680" y="216" font-size="16" fill="#475569">window.onmousedown 函数的类型</text>
+<text x="680" y="242" font-size="16" fill="#475569">来推断右边函数表达式的类型</text>
+<text x="680" y="268" font-size="16" fill="#475569">因此，就能推断出</text>
+<text x="680" y="294" font-size="16" fill="#475569">mouseEvent 参数的类型</text>
+<text x="680" y="320" font-size="16" fill="#475569">访问了一个不存在的属性，就报错了</text>
+
+<rect x="32" y="384" width="1056" height="210" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="420" font-size="22" fill="#047857" font-weight="700">明确的类型信息：上下文类型被忽略</text>
+<text x="1064" y="420" font-size="16" fill="#475569" text-anchor="end">原文 § 上下文类型</text>
+<rect x="56" y="440" width="600" height="100" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="474" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">window.onmousedown = function(mouseEvent:any) {</text>
+<text x="74" y="502" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(mouseEvent.clickTime)  // OK</text>
+<text x="74" y="530" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="680" y="478" font-size="16" fill="#334155">这个函数表达式有明确的参数类型注解</text>
+<text x="680" y="508" font-size="16" fill="#475569">上下文类型被忽略</text>
+<text x="680" y="538" font-size="16" fill="#475569">这样的话就不报错了</text>
+<text x="680" y="568" font-size="16" fill="#475569">因为这里不会使用到上下文类型</text>
+
+<rect x="32" y="614" width="1056" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="650" font-size="22" fill="#C2410C" font-weight="700">上下文类型会在很多情况下使用到</text>
+<text x="1064" y="650" font-size="16" fill="#475569" text-anchor="end">原文 § 上下文类型</text>
+<rect x="56" y="670" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="216" y="709" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">函数的参数</text>
+<rect x="396" y="670" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="556" y="709" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">赋值表达式的右边</text>
+<rect x="736" y="670" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="896" y="709" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">类型断言</text>
+<rect x="56" y="748" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="216" y="787" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">对象成员</text>
+<rect x="396" y="748" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="556" y="787" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">数组字面量</text>
+<rect x="736" y="748" width="320" height="64" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+<text x="896" y="787" font-size="18" fill="#7C2D12" font-weight="700" text-anchor="middle">返回值语句</text>
+<text x="56" y="856" font-size="16" fill="#475569">上下文类型也会做为最佳通用类型的候选类型。</text>
+<text x="56" y="886" font-size="16" fill="#475569">例：createZoo 的 3 个候选者 Animal、Bee、Lion，其中 Animal 会被做为最佳通用类型。</text>
+
+<rect x="32" y="934" width="1056" height="356" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+<text x="56" y="970" font-size="22" fill="#334155" font-weight="700">三节要点总览</text>
+<text x="1064" y="970" font-size="16" fill="#475569" text-anchor="end">原文 § 基础 / § 最佳通用类型 / § 上下文类型</text>
+<rect x="56" y="990" width="320" height="270" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="72" y="1024" font-size="22" fill="#1D4ED8" font-weight="700">基础</text>
+<text x="72" y="1056" font-size="16" fill="#475569">没有明确指出类型的地方，</text>
+<text x="72" y="1084" font-size="16" fill="#475569">类型推断会帮助提供类型。</text>
+<text x="72" y="1112" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let x = 3</text>
+<text x="72" y="1140" font-size="16" fill="#334155">变量 x 的类型被推断为数字。</text>
+<text x="72" y="1168" font-size="16" fill="#475569">这种推断发生在初始化变量和成员、</text>
+<text x="72" y="1196" font-size="16" fill="#475569">设置默认参数值</text>
+<text x="72" y="1224" font-size="16" fill="#475569">和决定函数返回值时。</text>
+<rect x="396" y="990" width="320" height="270" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="412" y="1024" font-size="22" fill="#047857" font-weight="700">最佳通用类型</text>
+<text x="412" y="1056" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let x = [0, 1, null]</text>
+<text x="412" y="1084" font-size="16" fill="#475569">候选类型：number 和 null</text>
+<text x="412" y="1112" font-size="16" fill="#475569">计算通用类型算法给出</text>
+<text x="412" y="1140" font-size="16" fill="#475569">兼容所有候选类型的类型</text>
+<text x="412" y="1168" font-size="16" fill="#475569">没有超级类型时，</text>
+<text x="412" y="1196" font-size="16" fill="#475569">需明确声明 let zoo: Animal[]</text>
+<text x="412" y="1224" font-size="16" fill="#475569">否则结果为 (Bee &#124; Lion)[]</text>
+<rect x="736" y="990" width="320" height="270" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="752" y="1024" font-size="22" fill="#C2410C" font-weight="700">上下文类型</text>
+<text x="752" y="1056" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">window.onmousedown</text>
+<text x="752" y="1084" font-size="16" fill="#475569">函数的类型推断出参数类型</text>
+<text x="752" y="1112" font-size="16" fill="#475569">mouseEvent:any 忽略上下文类型</text>
+<text x="752" y="1140" font-size="16" fill="#475569">上下文类型的使用场合：</text>
+<text x="752" y="1168" font-size="16" fill="#475569">函数的参数、赋值表达式的右边、</text>
+<text x="752" y="1196" font-size="16" fill="#475569">类型断言、对象成员、</text>
+<text x="752" y="1224" font-size="16" fill="#475569">数组字面量和返回值语句</text>
+</g>
+</svg>
