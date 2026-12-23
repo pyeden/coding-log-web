@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 846" width="1120" height="846" role="img" aria-label="图 1 需求分析：官方 axios 库实现了 axios.all、axios.spread 等方法；axios.all 就是 Promise.all 的封装，返回 Promise 数组；axios.spread 接收一个函数返回新函数，新函数结构满足 then 函数的参数结构；官方还通过 axios.Axios 对外暴露 Axios 类，实例提供 getUri 不发送请求根据配置返回 url；为了保持与官网 axios API 一致，ts-axios 也实现它们。">
+  <title>图 1 需求分析：要实现的静态方法与语义</title>
+  <desc>图 1 分三张卡片：目标是与官网 axios API 保持一致（官方 axios 实现了 axios.all、axios.spread 等方法，通过 axios.Axios 对外暴露 Axios 类，实例还提供 getUri）；axios.all 就是 Promise.all 的封装，axios.spread 接收一个函数返回新函数，新函数结构满足 then 函数的参数结构；axios.Axios 与 getUri 的语义（不发送请求，根据配置返回 url，以及 fakeConfig 示例输出）。</desc>
+  <rect width="1120" height="846" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析：要实现的静态方法与语义</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · axios.all、axios.spread、axios.Axios 与 getUri</text>
+  <rect x="40" y="122" width="1040" height="192" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 目标：与官网 axios API 保持一致</text>
+  <text x="64" y="200" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">官方 axios 库实现了 axios.all、axios.spread 等方法</text>
+  <text x="64" y="230" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">官方 axios 库也通过 axios.Axios 对外暴露了 Axios 类</text>
+  <text x="64" y="260" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">另外对于 axios 实例，官网还提供了 getUri 方法</text>
+  <text x="64" y="290" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">目的：为了保持与官网 axios API 一致（原文原话）</text>
+  <rect x="40" y="342" width="1040" height="222" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="382" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② axios.all 与 axios.spread 的语义</text>
+  <text x="64" y="420" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">axios.all 就是 Promise.all 的封装，返回一个 Promise 数组</text>
+  <text x="64" y="450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">then 的参数本应是参数为 Promise resolves（数组）的函数</text>
+  <text x="64" y="480" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">axios.spread 接收一个函数，返回一个新的函数</text>
+  <text x="64" y="510" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">新函数的结构满足 then 函数的参数结构</text>
+  <text x="64" y="540" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文观点：这俩静态方法很鸡肋，用 Promise 一样可以完成</text>
+  <rect x="40" y="592" width="1040" height="222" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="632" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ axios.Axios 与 axios.getUri</text>
+  <text x="64" y="670" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">axios.Axios：对外暴露 Axios 类（原文：感觉也没有啥使用场景，但保持一致）</text>
+  <text x="64" y="700" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">getUri：不发送请求，根据传入的配置返回一个 url</text>
+  <text x="64" y="730" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const fakeConfig = { baseURL: 'https://www.baidu.com/', url: '/user/12345', params: { ... } }</text>
+  <text x="64" y="760" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.getUri(fakeConfig)</text>
+  <text x="64" y="790" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#C2410C">→ https://www.baidu.com/user/12345?idClient=1&amp;idTest=2&amp;testString=thisIsATest</text>
+</svg>

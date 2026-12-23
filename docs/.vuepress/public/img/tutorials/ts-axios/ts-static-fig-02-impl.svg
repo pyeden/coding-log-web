@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1358" width="1120" height="1358" role="img" aria-label="图 2 代码实现：types/index.ts 新增 AxiosClassStatic、AxiosStatic 的 all、spread、Axios 成员与 Axios 的 getUri；axios.ts 实现 axios.all 返回 Promise.all、axios.spread 返回 wrap 函数用 callback.apply 展开数组、axios.Axios 等于 Axios；core/Axios.ts 的 getUri 先 mergeConfig(this.defaults, config) 再 return transformURL(config)。">
+  <title>图 2 代码实现：三个文件与静态方法</title>
+  <desc>图 2 分三张卡片：types/index.ts 修改类型定义（AxiosClassStatic、AxiosStatic 的 all/spread/Axios、Axios 的 getUri）；axios.ts 实现 axios.all、axios.spread、axios.Axios = Axios；core/Axios.ts 的 getUri 先 mergeConfig(this.defaults, config) 再 return transformURL(config)。</desc>
+  <rect width="1120" height="1358" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：三个文件与静态方法</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · types/index.ts、axios.ts、core/Axios.ts</text>
+  <rect x="40" y="122" width="1040" height="522" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① types/index.ts：修改类型定义</text>
+  <text x="64" y="200" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export interface AxiosClassStatic {</text>
+  <text x="64" y="230" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  new (config: AxiosRequestConfig): Axios</text>
+  <text x="64" y="260" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="290" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="320" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export interface AxiosStatic extends AxiosInstance {</text>
+  <text x="64" y="350" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  // ...</text>
+  <text x="64" y="380" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  all&lt;T&gt;(promises: Array&lt;T | Promise&lt;T&gt;&gt;): Promise&lt;T[]&gt;</text>
+  <text x="64" y="410" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  spread&lt;T, R&gt;(callback: (...args: T[]) =&gt; R): (arr: T[]) =&gt; R</text>
+  <text x="64" y="440" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  Axios: AxiosClassStatic</text>
+  <text x="64" y="470" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="500" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="530" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export interface Axios {</text>
+  <text x="64" y="560" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  // ...</text>
+  <text x="64" y="590" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  getUri(config?: AxiosRequestConfig): string</text>
+  <text x="64" y="620" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <rect x="40" y="672" width="1040" height="402" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="712" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② axios.ts：实现静态方法</text>
+  <text x="64" y="750" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.all = function all(promises) {</text>
+  <text x="64" y="780" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return Promise.all(promises)</text>
+  <text x="64" y="810" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="840" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="870" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.spread = function spread(callback) {</text>
+  <text x="64" y="900" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return function wrap(arr) {</text>
+  <text x="64" y="930" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return callback.apply(null, arr)</text>
+  <text x="64" y="960" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="990" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="1020" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="1050" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.Axios = Axios</text>
+  <rect x="40" y="1102" width="1040" height="224" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1142" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ core/Axios.ts：添加实例方法 getUri</text>
+  <text x="64" y="1180" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">getUri(config?: AxiosRequestConfig): string {</text>
+  <text x="64" y="1210" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  config = mergeConfig(this.defaults, config)</text>
+  <text x="64" y="1240" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return transformURL(config)</text>
+  <text x="64" y="1270" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="1304" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#C2410C">先和默认配置合并，然后再通过 dispatchRequest 中实现的 transformURL 返回一个新的 url</text>
+</svg>

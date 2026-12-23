@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1446" width="1120" height="1446" role="img" aria-label="图 3 demo 编写：getA 与 getB 分别请求 /more/A 与 /more/B，axios.all 同时发出 2 个请求；第一种写法 then(axios.spread(function(resA, resB)))，第二种写法 then(([resA, resB]) 箭头函数)，均可拿到结果；fakeConfig 配置 baseURL、url 与 params 后 console.log(axios.getUri(fakeConfig))；至此 ts-axios 实现了官网 axios 库在浏览器端的所有需求，下一章开始学习单元测试。">
+  <title>图 3 demo 编写：两种取值写法与要点总览</title>
+  <desc>图 3 分三张卡片：demo 用 axios.all + axios.spread 同时发 2 个请求；第二种 then 解构写法与 axios.getUri(fakeConfig)；要点总览（返回 Promise 数组、两种拿结果方式、getUri 不发送请求、实现浏览器端所有需求、下一章单元测试）。</desc>
+  <rect width="1120" height="1446" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写：两种取值写法与要点总览</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · axios.all 发 2 个请求，axios.spread 与解构拿结果</text>
+  <rect x="40" y="122" width="1040" height="462" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① demo：axios.all + axios.spread</text>
+  <text x="64" y="200" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">function getA() {</text>
+  <text x="64" y="230" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return axios.get('/more/A')</text>
+  <text x="64" y="260" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="290" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="320" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">function getB() {</text>
+  <text x="64" y="350" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return axios.get('/more/B')</text>
+  <text x="64" y="380" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="410" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="440" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.all([getA(), getB()])</text>
+  <text x="64" y="470" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  .then(axios.spread(function(resA, resB) {</text>
+  <text x="64" y="500" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    console.log(resA.data)</text>
+  <text x="64" y="530" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    console.log(resB.data)</text>
+  <text x="64" y="560" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }))</text>
+  <rect x="40" y="612" width="1040" height="552" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="652" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 第二种写法与 axios.getUri</text>
+  <text x="64" y="690" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.all([getA(), getB()])</text>
+  <text x="64" y="720" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  .then(([resA, resB]) =&gt; {</text>
+  <text x="64" y="750" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    console.log(resA.data)</text>
+  <text x="64" y="780" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    console.log(resB.data)</text>
+  <text x="64" y="810" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  })</text>
+  <text x="64" y="840" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569"></text>
+  <text x="64" y="870" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const fakeConfig = {</text>
+  <text x="64" y="900" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  baseURL: 'https://www.baidu.com/',</text>
+  <text x="64" y="930" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  url: '/user/12345',</text>
+  <text x="64" y="960" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  params: {</text>
+  <text x="64" y="990" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    idClient: 1,</text>
+  <text x="64" y="1020" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    idTest: 2,</text>
+  <text x="64" y="1050" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    testString: 'thisIsATest'</text>
+  <text x="64" y="1080" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="1110" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="1140" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">console.log(axios.getUri(fakeConfig))</text>
+  <rect x="40" y="1192" width="1040" height="222" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1232" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 要点总览</text>
+  <text x="64" y="1270" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">通过 axios.all 同时发出了 2 个请求，返回了 Promise 数组</text>
+  <text x="64" y="1300" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在 axios.spread 的参数函数中拿结果，或直接在 then 的参数函数中拿结果</text>
+  <text x="64" y="1330" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">axios.getUri 不发送请求，根据配置得到最终请求的 url</text>
+  <text x="64" y="1360" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此，ts-axios 实现了官网 axios 库在浏览器端的所有需求</text>
+  <text x="64" y="1390" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下一章：开始学习编写单元测试来保证代码正确性</text>
+</svg>
