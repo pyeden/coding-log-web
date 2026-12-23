@@ -248,7 +248,7 @@
 247,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/02.变量声明.md,/pages/54add7f5cf78088e,变量声明,0,3184,已上线,pm,1f10f84,2026-12-23-tutorial-ts-axios-var-1f10f84,2026-12-23,3新图(var+let/const+letvsconst/解构)+教程骨架; 原文6节+10子节+41代码块逐字保留; ui PASS未改图; QA 6/6 PASS(指出图1位置说明不符后coder 1f10f84修正); 线上200/5details/3SVG 200; 下一篇/pages/54ea89b497ec3bb3 200
 248,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/03.接口.md,/pages/54ea89b497ec3bb3,接口,0,3733,已上线,pm,c567246,2026-12-23-tutorial-ts-axios-interface-c567246,2026-12-23,3新图(basic/function-index/class-hybrid)+教程骨架; 原文10节+3子节+29代码块逐字保留; ui PASS改图3代码框432→440; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/fad060bd9a8bfac6 200
 249,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/04.类.md,/pages/fad060bd9a8bfac6,类,0,3566,已上线,pm,57d2317,2026-12-23-tutorial-ts-axios-class-57d2317,2026-12-23,3新图(base-inherit/modifiers/accessor-abstract)+教程骨架; 原文8节+6子节+20代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/870a51ba2a9edfad 200
-250,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/05.函数.md,/pages/870a51ba2a9edfad,函数,0,3151,待改造,,,,,
+250,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/05.函数.md,/pages/870a51ba2a9edfad,函数,0,3151,开发中,coder,,,,
 251,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/06.泛型.md,/pages/8045759ec4ad3c01,泛型,0,2242,待改造,,,,,
 252,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/07.类型推断.md,/pages/7279420c899c505d,类型推断,0,788,待改造,,,,,
 253,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/02.TypeScript 常用语法/08.高级类型.md,/pages/3fb6c2f52ab398e3,高级类型,0,2531,待改造,,,,,
