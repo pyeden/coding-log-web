@@ -309,7 +309,7 @@
 308,P4,书稿/《Vue》笔记,docs/《Vue》笔记/04.可复用性&组合/01.Mixin混入.md,/pages/bd36a3c1bc3e0821,Mixin混入,0,686,已上线,pm,469f423,2026-12-24-tutorial-vue-mixin-469f423,2026-12-24,3新图(vue/mixin basic 1120×1486/merge 1470/demo 1650)+骨架; ui改图2 `469f423`; 原文3##+6代码块逐字保留; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/d00311f8174119b2 200
 309,P4,书稿/《Vue》笔记,docs/《Vue》笔记/05.工具/10.Vue CLi v3 创建项目使用记录.md,/pages/d00311f8174119b2,Vue CLi v3 创建项目使用记录,0,850,已上线,pm,5ceae50,2026-12-24-tutorial-vue-cli-v3-5ceae50,2026-12-24,3新图(vue/vuecli3-fig-01-create 1120×1420/02-gui 1140/03-summary 1250)+骨架; 原文2##+10代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/d9d62d6ab8ff99a6 200
 310,P4,书稿/《Vue》笔记,docs/《Vue》笔记/06.规模化/100.vuex操作相关.md,/pages/d9d62d6ab8ff99a6,vuex操作相关,0,112,已上线,pm,6061788,2026-12-24-tutorial-vue-vuex-operations-6061788,2026-12-24,极短文958字节; 3新图(vue/vuexops-fig-01-getters 1120×1230/02-actions 1240/03-mutations 1380)+骨架; 原文1个js代码块逐字保留; 新增1个承接##并声明; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/38ecac9a9b92f037 200
-311,P4,书稿/《Vue》笔记,docs/《Vue》笔记/06.规模化/140.路由懒加载.md,/pages/38ecac9a9b92f037,路由懒加载,0,155,待改造,,,,,
+311,P4,书稿/《Vue》笔记,docs/《Vue》笔记/06.规模化/140.路由懒加载.md,/pages/38ecac9a9b92f037,路由懒加载,0,155,开发中,coder,,,,
 312,P4,书稿/《Vue》笔记,docs/《Vue》笔记/10.Vuex/01.Vuex.md,/pages/b30620/,Vuex,0,3127,待改造,,,,,
 313,P4,书稿/《Vue》笔记,docs/《Vue》笔记/99.其他/80.Vue中的防抖函数封装和使用.md,/pages/fb08e252dfd8fdfd,Vue中的防抖函数封装和使用,0,156,待改造,,,,,
 314,P4,书稿/前端学习笔记,docs/01.前端/40.学习笔记/05.《JavaScript高级程序设计》笔记.md,/note/js/,《JavaScript高级程序设计》笔记,0,3289,待改造,,,,,
