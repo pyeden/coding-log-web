@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 858" width="1120" height="858" role="img" aria-label="图 1 Jest 的安装：项目用 typescript-library-starter 初始化，已内置 Jest 的安装但版本不是最新的；对 package.json 中的相关依赖版本做修改，依赖为 @types/jest ^24.0.13、jest ^24.8.0、jest-config ^24.8.0、ts-jest ^24.0.2、typescript ^3.4.5；更改版本后在命令行再次执行 npm install 即可安装到相应版本；原文提醒这里都是目前最新的版本，未来有升级可自行更新。">
+  <title>图 1 Jest 的安装：改依赖版本再 npm install</title>
+  <desc>图 1 分三张卡片：为什么还要改版本（typescript-library-starter 已内置 Jest，但版本不是最新）；package.json 里要改的 5 个依赖版本；改完再次执行 npm install 安装到相应版本。</desc>
+  <rect width="1120" height="858" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 Jest 的安装：改依赖版本，再 npm install</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「Jest 安装」小节 · typescript-library-starter 已内置 Jest，但版本不是最新的</text>
+  <rect x="40" y="132" width="1040" height="190" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 项目已内置 Jest，但安装的版本却不是最新的</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">由于我们的项目是使用 typescript-library-starter 初始化的</text>
+  <text x="64" y="240" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">已经内置了 Jest 的安装，但是安装的版本却不是最新的</text>
+  <text x="64" y="270" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">我们可以对 package.json 中的相关依赖版本做修改，重新安装</text>
+  <text x="64" y="302" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「Jest 安装」第 1 段</text>
+  <rect x="40" y="352" width="1040" height="272" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="392" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② package.json 里要改的 5 个依赖版本（原文 json 代码块）</text>
+  <text x="88" y="444" font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="18" fill="#1E293B">"@types/jest": "^24.0.13",</text>
+  <text x="88" y="474" font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="18" fill="#1E293B">"jest": "^24.8.0",</text>
+  <text x="88" y="504" font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="18" fill="#1E293B">"jest-config": "^24.8.0",</text>
+  <text x="88" y="534" font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="18" fill="#1E293B">"ts-jest": "^24.0.2"</text>
+  <text x="88" y="564" font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="18" fill="#1E293B">"typescript": "^3.4.5"</text>
+  <text x="64" y="606" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文 json 代码块 · 共 5 个依赖，版本号按原文逐字照抄</text>
+  <rect x="40" y="654" width="1040" height="188" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="694" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 更改版本后，在命令行再次执行 npm install</text>
+  <text x="64" y="732" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">更改版本后，在命令行再次执行 npm install 即可安装到相应版本。</text>
+  <text x="64" y="768" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">注意，这里都是目前最新的版本，未来如果有版本升级的话，可以自行更新到最新版本。</text>
+  <text x="64" y="802" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「Jest 安装」第 3–4 段</text>
+</svg>

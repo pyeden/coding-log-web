@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 816" width="1120" height="816" role="img" aria-label="图 3 要点总览：安装上，项目用 typescript-library-starter 初始化，已内置 Jest 但版本不是最新，改 package.json 中 5 个依赖的版本后再次执行 npm install；配置上，package.json 的 jest 字段里有 transform、testEnvironment、testRegex、moduleFileExtensions、coverageThreshold、collectCoverageFrom、setupFilesAfterEnv 共 7 个配置项，覆盖率达不到阈值测试会失败；下一步开始编写 ts-axios 库的单元测试，其他配置可去官网扩展学习。">
+  <title>图 3 要点总览：安装、配置、下一步</title>
+  <desc>图 3 分三张卡片：安装（改依赖版本后再次执行 npm install）；配置（jest 字段的 7 个配置项与覆盖率阈值）；下一步（开始编写 ts-axios 库的单元测试，可去 Jest 官网扩展学习）。</desc>
+  <rect width="1120" height="816" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 要点总览：安装、配置、下一步</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「Jest 安装」与「Jest 配置」两节 · 要点汇总</text>
+  <rect x="40" y="132" width="1040" height="190" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 安装：内置的 Jest 版本不是最新，改依赖版本再重装</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">项目用 typescript-library-starter 初始化，已经内置了 Jest 的安装，但版本不是最新</text>
+  <text x="64" y="240" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">改 package.json 里 @types/jest、jest、jest-config、ts-jest、typescript 的版本</text>
+  <text x="64" y="270" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">改完在命令行再次执行 npm install，即可安装到相应版本</text>
+  <text x="64" y="302" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「Jest 安装」</text>
+  <rect x="40" y="350" width="1040" height="226" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="390" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 配置：package.json 的 jest 字段，一共 7 个配置项</text>
+  <text x="64" y="428" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">transform（ts-jest）、testEnvironment（jsdom）、testRegex、moduleFileExtensions</text>
+  <text x="64" y="458" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">coverageThreshold（branches 90 / functions 95 / lines 95 / statements 95）</text>
+  <text x="64" y="488" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">collectCoverageFrom（src 目录及其子目录）、setupFilesAfterEnv（&lt;rootDir&gt;/test/boot.ts）</text>
+  <text x="64" y="518" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">达不到覆盖率阈值测试会失败；boot.ts 在每次跑具体测试代码之前先运行</text>
+  <text x="64" y="552" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「Jest 配置」</text>
+  <rect x="40" y="604" width="1040" height="196" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="644" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 下一步：开始编写 ts-axios 库的单元测试</text>
+  <text x="64" y="682" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此，我们学习了 Jest 的安装和配置</text>
+  <text x="64" y="712" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下节课我们就开始编写 ts-axios 库的单元测试</text>
+  <text x="64" y="746" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#C2410C">本篇是 11.ts-axios 单元测试 第 2 篇 · 下一篇：03.辅助模块单元测试</text>
+  <text x="64" y="776" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">其他关于 Jest 的配置，可去官网 jestjs.io/docs/en/configuration 做扩展学习</text>
+</svg>
