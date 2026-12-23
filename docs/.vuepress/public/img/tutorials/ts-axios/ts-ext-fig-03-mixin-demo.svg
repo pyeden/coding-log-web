@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1674" viewBox="0 0 1120 1674" role="img" aria-label="图 3 混合对象实现与 demo：helpers/util.ts 的 extend 用 for in 逐个拷贝属性并返回交叉类型；axios.ts 的 createInstance 创建 context、把 Axios.prototype.request.bind(context) 作为 instance，再用 extend(instance, context) 合并并断言为 AxiosInstance；examples/extend 的 demo 用 axios(...)、axios.request 与各方法验证">
+  <title>图 3 混合对象实现与 demo：extend 与 createInstance</title>
+  <desc>对应原文「混合对象实现」与「demo 编写」两个小节：extend 辅助函数、axios.ts 工厂模式，以及 examples/extend 的 demo 调用。</desc>
+  <rect x="0" y="0" width="1120" height="1674" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 混合对象实现与 demo：extend 与 createInstance</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「混合对象实现」与「demo 编写」两个小节</text>
+  <rect x="48" y="116" width="1024" height="406" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① helpers/util.ts：extend 辅助函数</text>
+  <text x="80" y="206" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">混合对象实现思路很简单，首先这个对象是一个函数，其次这个对象要包括 Axios 类的所有原型属性和实例属性，</text>
+  <text x="80" y="236" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们首先来实现一个辅助函数 extend。</text>
+  <rect x="72" y="248" width="976" height="186" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="280" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export function extend&lt;T, U&gt;(to: T, from: U): T &amp; U {</text>
+  <text x="92" y="306" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  for (const key in from) {</text>
+  <text x="92" y="332" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    ;(to as T &amp; U)[key] = from[key] as any</text>
+  <text x="92" y="358" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="384" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return to as T &amp; U</text>
+  <text x="92" y="410" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="476" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">extend 方法的实现用到了交叉类型，并且用到了类型断言；</text>
+  <text x="80" y="506" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">extend 的最终目的是把 from 里的属性都扩展到 to 中，包括原型上的属性。</text>
+  <rect x="48" y="542" width="1024" height="604" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="586" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② axios.ts：工厂模式创建 axios 混合对象</text>
+  <rect x="72" y="604" width="976" height="394" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="636" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { AxiosInstance } from './types'</text>
+  <text x="92" y="662" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import Axios from './core/Axios'</text>
+  <text x="92" y="688" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { extend } from './helpers/util'</text>
+  <text x="92" y="714" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="740" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function createInstance(): AxiosInstance {</text>
+  <text x="92" y="766" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const context = new Axios()</text>
+  <text x="92" y="792" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const instance = Axios.prototype.request.bind(context)</text>
+  <text x="92" y="818" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="844" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  extend(instance, context)</text>
+  <text x="92" y="870" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="896" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return instance as AxiosInstance</text>
+  <text x="92" y="922" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="948" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="974" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const axios = createInstance()</text>
+  <text x="80" y="1040" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">instance 指向 Axios.prototype.request 方法，并绑定了上下文 context；</text>
+  <text x="80" y="1070" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">extend 把 context 中的原型方法和实例方法全部拷贝到 instance 上。</text>
+  <text x="80" y="1100" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">这样 instance 本身是一个函数，又拥有了 Axios 类的所有原型和实例属性；</text>
+  <text x="80" y="1130" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">TypeScript 不能正确推断类型，断言成 AxiosInstance。</text>
+  <rect x="48" y="1166" width="1024" height="484" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1210" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ demo：examples/extend/app.ts 与运行验证</text>
+  <text x="80" y="1256" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">在 examples 目录下创建 extend 目录，其中 index.html 引入 /__build__/extend.js，app.ts 作为入口文件：</text>
+  <rect x="72" y="1268" width="976" height="264" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1300" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios({ url: '/extend/post', method: 'post', data: { msg: 'hi' } })</text>
+  <text x="92" y="1326" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.request({ url: '/extend/post', method: 'post', data: { msg: 'hello' } })</text>
+  <text x="92" y="1352" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.get('/extend/get')</text>
+  <text x="92" y="1378" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.options('/extend/options')</text>
+  <text x="92" y="1404" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.delete('/extend/delete')</text>
+  <text x="92" y="1430" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.head('/extend/head')</text>
+  <text x="92" y="1456" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.post('/extend/post', { msg: 'post' })</text>
+  <text x="92" y="1482" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.put('/extend/put', { msg: 'put' })</text>
+  <text x="92" y="1508" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.patch('/extend/patch', { msg: 'patch' })</text>
+  <text x="80" y="1574" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">运行 npm run dev，打开 http://localhost:8080/，点到 Extend 目录，</text>
+  <text x="80" y="1604" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">在开发者工具 network 部分查看每个请求的发送情况。</text>
+  <text x="80" y="1634" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">结尾预告：官方 axios 实例还支持 axios(url, config) 两个参数，下一节实现函数重载。</text>
+</svg>

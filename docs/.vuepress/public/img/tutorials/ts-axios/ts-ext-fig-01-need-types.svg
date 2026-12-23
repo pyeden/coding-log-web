@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1150" viewBox="0 0 1120 1150" role="img" aria-label="图 1 扩展接口的需求分析与接口类型定义：为 request/get/delete/head/options/post/put/patch 扩展接口，不必在 config 指定 url、method、data；types/index.ts 定义 Axios 接口与继承它的 AxiosInstance 混合接口，AxiosRequestConfig 的 url 变为可选">
+  <title>图 1 扩展接口：需求分析与接口类型定义</title>
+  <desc>对应原文「需求分析」与「接口类型定义」两个小节：axios 不再单单是一个方法，而是混合对象；types/index.ts 定义 Axios、AxiosInstance 与 AxiosRequestConfig。</desc>
+  <rect x="0" y="0" width="1120" height="1150" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 扩展接口：需求分析与接口类型定义</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「需求分析」与「接口类型定义」两个小节</text>
+  <rect x="48" y="116" width="1024" height="256" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求：为所有支持的请求方法扩展接口</text>
+  <text x="80" y="206" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">为了用户更加方便地使用 axios 发送请求，我们可以为所有支持请求方法扩展一些接口：</text>
+  <text x="80" y="236" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">axios.request(config) / axios.get(url[, config]) / axios.delete(url[, config])</text>
+  <text x="80" y="266" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">axios.head(url[, config]) / axios.options(url[, config])</text>
+  <text x="80" y="296" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">axios.post(url[, data[, config]]) / axios.put(...) / axios.patch(...)</text>
+  <text x="80" y="326" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">如果使用了这些方法，我们就不必在 config 中指定 url、method、data 这些属性了。</text>
+  <text x="80" y="356" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">从需求上来看，axios 不再单单是一个方法，更像是一个混合对象，本身是一个方法，又有很多方法属性。</text>
+  <rect x="48" y="392" width="1024" height="548" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="436" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② types/index.ts：Axios 接口与 AxiosInstance</text>
+  <rect x="72" y="454" width="976" height="368" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="486" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface Axios {</text>
+  <text x="92" y="512" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request(config: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="538" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  get(url: string, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="564" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  delete(url: string, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="590" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  head(url: string, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="616" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  options(url: string, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="642" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  post(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="668" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  put(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="694" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  patch(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="720" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="746" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosInstance extends Axios {</text>
+  <text x="92" y="772" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (config: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="798" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="864" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">首先定义一个 Axios 类型接口，它描述了 Axios 类中的公共方法；</text>
+  <text x="80" y="894" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">接着定义了 AxiosInstance 接口继承 Axios，它就是一个混合类型的接口。</text>
+  <text x="80" y="924" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">另外 AxiosRequestConfig 类型接口中的 url 属性变成了可选属性：url?: string</text>
+  <rect x="48" y="960" width="1024" height="166" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1004" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 混合对象思路：函数 + 类属性一起拷贝到 axios</text>
+  <text x="80" y="1050" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">根据需求分析，混合对象 axios 本身是一个函数，我们再实现一个包括它属性方法的类，</text>
+  <text x="80" y="1080" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">然后把这个类的原型属性和自身属性再拷贝到 axios 上。</text>
+  <text x="80" y="1110" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">接口层面：Axios 描述公共方法 → AxiosInstance 继承 Axios，并带上可调用的函数签名。</text>
+</svg>

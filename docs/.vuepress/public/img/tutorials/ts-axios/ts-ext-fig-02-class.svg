@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1268" viewBox="0 0 1120 1268" role="img" aria-label="图 2 创建 Axios 类：创建 core 目录存放发送请求核心流程；core/Axios.ts 实现 request 与 get/delete/head/options/post/put/patch，通过 _requestMethodWithoutData 与 _requestMethodWithData 用 Object.assign 合并 config 后调用 request；dispatchRequest 承担原 axios 函数职责">
+  <title>图 2 创建 Axios 类：core 目录、类方法与语法糖</title>
+  <desc>对应原文「创建 Axios 类」小节：core/Axios.ts 的类方法、两个辅助方法与 dispatchRequest 的职责。</desc>
+  <rect x="0" y="0" width="1120" height="1268" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 创建 Axios 类：core 目录、类方法与语法糖</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「创建 Axios 类」小节</text>
+  <rect x="48" y="116" width="1024" height="226" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 代码组织：core 目录与文件分工</text>
+  <text x="80" y="206" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们创建一个 Axios 类，来实现接口定义的公共方法。</text>
+  <text x="80" y="236" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们创建了一个 core 目录，用来存放发送请求核心流程的代码，在 core 目录下创建 Axios.ts 文件。</text>
+  <text x="80" y="266" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">其中 request 方法的功能和我们之前的 axios 函数功能是一致；基于模块化编程的思想，把这部分功能抽成单独模块。</text>
+  <text x="80" y="296" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">在 core 目录下创建 dispatchRequest 方法，把之前 axios.ts 的相关代码拷贝过去；</text>
+  <text x="80" y="326" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">另外我们把 xhr.ts 文件也迁移到 core 目录下。</text>
+  <rect x="48" y="362" width="1024" height="552" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="406" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② core/Axios.ts：Axios 类方法与辅助方法</text>
+  <rect x="72" y="424" width="976" height="472" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="456" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default class Axios {</text>
+  <text x="92" y="482" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request(config: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="92" y="508" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return dispatchRequest(config)</text>
+  <text x="92" y="534" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="560" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  get(url: string, config?: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="92" y="586" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return this._requestMethodWithoutData('get', url, config)</text>
+  <text x="92" y="612" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="638" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  post(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="92" y="664" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return this._requestMethodWithData('post', url, data, config)</text>
+  <text x="92" y="690" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="716" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  _requestMethodWithoutData(method: Method, url: string, config?: AxiosRequestConfig) {</text>
+  <text x="92" y="742" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return this.request(Object.assign(config || {}, { method, url }))</text>
+  <text x="92" y="768" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="794" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  _requestMethodWithData(method: Method, url: string, data?: any, config?: AxiosRequestConfig) {</text>
+  <text x="92" y="820" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return this.request(Object.assign(config || {}, { method, url, data }))</text>
+  <text x="92" y="846" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="872" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <rect x="48" y="934" width="1024" height="310" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="978" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 语法糖与 dispatchRequest</text>
+  <text x="80" y="1024" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">get / delete / head / options / post / patch / put 这些方法，都是对外提供的语法糖。</text>
+  <text x="80" y="1054" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">内部都是通过调用 request 方法实现发送请求，只不过在调用之前对 config 做了一层合并处理。</text>
+  <rect x="72" y="1066" width="976" height="160" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1098" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function processConfig(config: AxiosRequestConfig): void {</text>
+  <text x="92" y="1124" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.url = transformURL(config)</text>
+  <text x="92" y="1150" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.headers = transformHeaders(config)</text>
+  <text x="92" y="1176" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.data = transformRequestData(config)</text>
+  <text x="92" y="1202" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+</svg>
