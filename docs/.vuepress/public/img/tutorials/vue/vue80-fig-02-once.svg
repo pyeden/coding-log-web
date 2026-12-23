@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1505" width="1120" height="1505" role="img" aria-label="图 2 v-once 指令：不需要表达式、只渲染一次，四种示例与通过 v-once 创建低开销静态组件，以及过度使用它的代价">
+  <title>图 2 v-once 指令与低开销的静态组件</title>
+  <desc>图 2 分三块：① v-once 的 API 与四种示例——不需要表达式、只渲染一次、随后视为静态内容并跳过，示例覆盖单个元素、有子元素、组件、v-for；② 参考与低开销静态组件——根元素上加 v-once attribute 让大量静态内容只计算一次然后缓存，示例是 terms-of-service；③ 过度使用的代价——原文 danger 提醒会带来困惑、其他开发者可能花很多个小时排查模板不更新，并附实测数字。</desc>
+  <rect width="1120" height="1505" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 v-once 指令与低开销的静态组件</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：不需要表达式；只渲染元素和组件一次，随后的重新渲染跳过</text>
+  <rect x="40" y="116" width="1040" height="609" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 不需要表达式 + 四种示例</text>
+    <text x="64" y="199" font-size="17" fill="#1E293B">原文：不需要表达式</text>
+    <text x="64" y="230" font-size="17" fill="#1E293B">详细：只渲染元素和组件一次。随后的重新渲染，元素/组件及其所有的子节点将被视为静态内容并跳过。</text>
+    <text x="64" y="261" font-size="17" fill="#1E293B">这可以用于优化更新性能。</text>
+    <rect x="64" y="273" width="992" height="364" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="301" font-size="16" fill="#1E293B">&lt;!-- 单个元素 --&gt;</text>
+    <text x="86" y="327" font-size="16" fill="#1E293B">&lt;span v-once&gt;This will never change: {{msg}}&lt;/span&gt;</text>
+    <text x="86" y="353" font-size="16" fill="#1E293B">&lt;!-- 有子元素 --&gt;</text>
+    <text x="86" y="379" font-size="16" fill="#1E293B">&lt;div v-once&gt;</text>
+    <text x="86" y="405" font-size="16" fill="#1E293B">  &lt;h1&gt;comment&lt;/h1&gt;</text>
+    <text x="86" y="431" font-size="16" fill="#1E293B">  &lt;p&gt;{{msg}}&lt;/p&gt;</text>
+    <text x="86" y="457" font-size="16" fill="#1E293B">&lt;/div&gt;</text>
+    <text x="86" y="483" font-size="16" fill="#1E293B">&lt;!-- 组件 --&gt;</text>
+    <text x="86" y="509" font-size="16" fill="#1E293B">&lt;my-component v-once :comment="msg"&gt;&lt;/my-component&gt;</text>
+    <text x="86" y="535" font-size="16" fill="#1E293B">&lt;!-- `v-for` 指令--&gt;</text>
+    <text x="86" y="561" font-size="16" fill="#1E293B">&lt;ul&gt;</text>
+    <text x="86" y="587" font-size="16" fill="#1E293B">  &lt;li v-for="i in list" v-once&gt;{{i}}&lt;/li&gt;</text>
+    <text x="86" y="613" font-size="16" fill="#1E293B">&lt;/ul&gt;</text>
+    <text x="64" y="670" font-size="17" fill="#1E293B">四种用法：单个元素 &lt;span v-once&gt;、有子元素 &lt;div v-once&gt;、组件 &lt;my-component v-once&gt;。</text>
+    <text x="64" y="701" font-size="17" fill="#1E293B">最后一种是 v-for 指令：&lt;li&gt; 上同时写 v-for="i in list" 与 v-once。</text>
+  <rect x="40" y="745" width="1040" height="417" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="785" font-size="22" fill="#059669" font-weight="700">② 参考 与 通过 v-once 创建低开销的静态组件</text>
+    <text x="64" y="828" font-size="17" fill="#1E293B">参考：数据绑定语法- 插值 / 组件 - 对低开销的静态组件使用 v-once</text>
+    <text x="64" y="859" font-size="17" fill="#1E293B">渲染普通的 HTML 元素在 Vue 中是非常快速的，但有的时候你可能有一个组件，这个组件包含了大量静态内容。</text>
+    <text x="64" y="890" font-size="17" fill="#1E293B">在这种情况下，你可以在根元素上添加 v-once attribute 以确保这些内容只计算一次然后缓存起来：</text>
+    <rect x="64" y="902" width="992" height="234" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="930" font-size="16" fill="#1E293B">Vue.component('terms-of-service', {</text>
+    <text x="86" y="956" font-size="16" fill="#1E293B">  template: `</text>
+    <text x="86" y="982" font-size="16" fill="#1E293B">    &lt;div v-once&gt;</text>
+    <text x="86" y="1008" font-size="16" fill="#1E293B">      &lt;h1&gt;Terms of Service&lt;/h1&gt;</text>
+    <text x="86" y="1034" font-size="16" fill="#1E293B">      ... a lot of static content ...</text>
+    <text x="86" y="1060" font-size="16" fill="#1E293B">    &lt;/div&gt;</text>
+    <text x="86" y="1086" font-size="16" fill="#1E293B">  `</text>
+    <text x="86" y="1112" font-size="16" fill="#1E293B">})</text>
+  <rect x="40" y="1182" width="1040" height="293" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1222" font-size="22" fill="#EA580C" font-weight="700">③ 过度使用的代价（原文 :::danger）</text>
+    <text x="64" y="1265" font-size="17" fill="#1E293B">再说一次，试着不要过度使用这个模式。</text>
+    <text x="64" y="1296" font-size="17" fill="#1E293B">当你需要渲染大量静态内容时，极少数的情况下它会给你带来便利，除非你非常留意渲染变慢了，不然它完全是没有必要的</text>
+    <text x="64" y="1327" font-size="17" fill="#1E293B">——再加上它在后期会带来很多困惑。</text>
+    <text x="64" y="1358" font-size="17" fill="#1E293B">例如，设想另一个开发者并不熟悉 v-once 或漏看了它在模板中，他们可能会花很多个小时去找出</text>
+    <text x="64" y="1389" font-size="17" fill="#1E293B">模板为什么无法正确更新。</text>
+    <text x="64" y="1420" font-size="17" fill="#1E293B">原文结构（实测）：2 个 ##、2 个 ###、0 个 ####、3 个围栏代码块（2 html + 1 js）、0 张图</text>
+    <text x="64" y="1451" font-size="17" fill="#1E293B">3576 字节、111 行；v-once 两个代码块分属 ## v-once 指令 与低开销静态组件小节</text>
+  </g>
+</svg>
