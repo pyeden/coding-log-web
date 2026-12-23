@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 1 Axios 实例模块单元测试的结构：测试文件、describe 层级与 12 个用例的分组">
+  <title>图 1 Axios 实例模块单元测试的结构</title>
+  <desc>图 1 分三张卡片：test/instance.spec.ts 的导入与依赖；describe('instance') 的 beforeEach 与 afterEach 钩子、12 个 test 用例；12 个用例分成请求类、实例选项与默认值、实例拦截器与 getUri 四组。</desc>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 Axios 实例单元测试的结构：一个 describe、两个钩子、12 个用例</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · test/instance.spec.ts</text>
+
+    <rect x="40" y="132" width="1040" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 测试文件与依赖</text>
+    <text x="64" y="208" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test/instance.spec.ts</text>
+    <text x="64" y="240" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import axios, { AxiosRequestConfig, AxiosResponse } from '../src/index'</text>
+    <text x="64" y="272" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import { getAjaxRequest } from './helper'</text>
+    <text x="64" y="310" font-size="18" fill="#1E293B">describe('instance') 下有 12 个用例</text>
+    <text x="64" y="352" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="414" width="1040" height="300" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="454" font-size="22" fill="#059669" font-weight="700">② describe('instance') 的层级</text>
+    <text x="64" y="494" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">describe('instance')</text>
+    <text x="80" y="528" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">beforeEach → jasmine.Ajax.install()</text>
+    <text x="80" y="560" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">afterEach → jasmine.Ajax.uninstall()</text>
+    <text x="80" y="592" font-size="18" fill="#1E293B">12 个 test：8 个请求 + 2 个选项/默认值 + 2 个拦截器/getUri</text>
+    <text x="64" y="628" font-size="18" fill="#475569">每个用例发请求后，在 getAjaxRequest().then(request =&gt; …) 中</text>
+    <text x="64" y="660" font-size="18" fill="#475569">断言伪造请求的 request.url / request.method / request.timeout</text>
+    <text x="64" y="696" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="746" width="1040" height="232" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="786" font-size="22" fill="#EA580C" font-weight="700">③ 12 个用例的四个分组</text>
+    <text x="64" y="820" font-size="18" fill="#1E293B">① 裸调用：instance('/foo') 只断言 request.url</text>
+    <text x="64" y="852" font-size="18" fill="#475569">② 动词方法：get / post / put / patch / options / delete / head 断言 method</text>
+    <text x="64" y="884" font-size="18" fill="#475569">③ 实例选项与默认值：timeout 1000；defaults.headers 与 common 为 object</text>
+    <text x="64" y="916" font-size="18" fill="#1E293B">④ 实例拦截器（done + setTimeout 100）与 axios.getUri 计算出的 uri</text>
+    <text x="64" y="948" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+  </g>
+</svg>

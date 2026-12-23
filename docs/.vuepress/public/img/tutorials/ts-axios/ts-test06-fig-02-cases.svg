@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="图 2 Axios 实例模块单元测试的用例与断言要点：8 个请求类用例、2 个实例选项与默认值用例、2 个拦截器与 getUri 用例">
+  <title>图 2 Axios 实例模块单元测试的用例与断言要点</title>
+  <desc>图 2 分三张卡片：8 个请求类用例断言 request.url 与 request.method；2 个用例断言 request.timeout 为 1000、instance.defaults.headers 与 common 是对象；2 个用例用 done 与 setTimeout 断言 response.config，以及 axios.getUri 拼出的完整 uri。</desc>
+  <rect width="1120" height="1160" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 用例与断言要点：请求方法、实例选项、拦截器与 getUri</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · test/instance.spec.ts 的 12 个 test</text>
+
+    <rect x="40" y="132" width="1040" height="320" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 8 个请求类用例：URL 与 method 断言</text>
+    <text x="64" y="208" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance('/foo') → request.url toBe('/foo')（无动词辅助方法）</text>
+    <text x="64" y="237" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.get('/foo') → url '/foo'，method 'GET'</text>
+    <text x="64" y="266" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.post('/foo') → method 'POST'</text>
+    <text x="64" y="295" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.put('/foo') → method 'PUT'</text>
+    <text x="64" y="324" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.patch('/foo') → method 'PATCH'</text>
+    <text x="64" y="353" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.options('/foo') → method 'OPTIONS'</text>
+    <text x="64" y="382" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.delete('/foo') → method 'DELETE'</text>
+    <text x="64" y="411" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.head('/foo') → method 'HEAD'</text>
+    <text x="64" y="438" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="484" width="1040" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="524" font-size="22" fill="#059669" font-weight="700">② 实例选项与默认值（2 个用例）</text>
+    <text x="64" y="560" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios.create({ timeout: 1000 }) → request.timeout toBe(1000)</text>
+    <text x="64" y="592" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios.create({ baseURL: 'https://api.example.com' })</text>
+    <text x="64" y="624" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">expect(typeof instance.defaults.headers).toBe('object')</text>
+    <text x="64" y="656" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">expect(typeof instance.defaults.headers.common).toBe('object')</text>
+    <text x="64" y="692" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="756" width="1040" height="360" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="796" font-size="22" fill="#EA580C" font-weight="700">③ 拦截器（done + setTimeout）与 getUri（2 个用例）</text>
+    <text x="64" y="830" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios.interceptors.request.use：config.timeout = 2000</text>
+    <text x="64" y="860" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">instance.interceptors.request.use：config.withCredentials = true</text>
+    <text x="64" y="890" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">let response: AxiosResponse；instance.get('/foo') 后回填 response</text>
+    <text x="64" y="920" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">getAjaxRequest() → request.respondWith({ status: 200 })</text>
+    <text x="64" y="950" font-size="17" fill="#059669" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">setTimeout 100ms 后：response.config.timeout toEqual(0)</text>
+    <text x="64" y="980" font-size="17" fill="#059669" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">response.config.withCredentials toEqual(true)</text>
+    <text x="64" y="1014" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios.getUri(fakeConfig) 期望串：</text>
+    <text x="64" y="1046" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">'https://www.baidu.com/user/12345?idClient=1&amp;idTest=2&amp;testString=thisIsATest'</text>
+    <text x="64" y="1082" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+  </g>
+</svg>
