@@ -41,6 +41,6 @@
   <text x="66" y="962" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo=bar&amp;bar=baz</text>
   <rect x="40" y="1000" width="1040" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
   <text x="64" y="1030" font-size="16" fill="#475569">落点：helpers/url.ts 的 bulidURL(url, params)；原文函数名拼写为 bulidURL，正文文字写作 buildURL。</text>
-  <text x="64" y="1058" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">parts.push(encode(key)=encode(val)) → join('&amp;') 得到 serializedParams</text>
+  <text x="64" y="1058" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">parts.push(`${encode(key)}=${encode(val)}`) → join('&amp;') 得到 serializedParams</text>
 
 </svg>
