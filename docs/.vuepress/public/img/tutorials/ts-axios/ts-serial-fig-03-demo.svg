@@ -14,18 +14,18 @@
   <rect x="40" y="390" width="1040" height="440" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="64" y="430" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 请求 2 与请求 3：数组参数 c: ['a', 'b', 'c']</text>
   <text x="64" y="468" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 2：params 直接传对象，数组 c 由默认解析规则处理</text>
-  <text x="64" y="500" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/get', {</text>
-  <text x="64" y="532" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  params: { a: 1, b: 2, c: ['a', 'b', 'c'] }</text>
-  <text x="64" y="564" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; {</text>
-  <text x="64" y="596" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
-  <text x="64" y="628" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
-  <text x="64" y="636" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 3：axios.create 里配置 paramsSerializer，用 qs.stringify 的 brackets 格式</text>
-  <text x="64" y="668" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const instance = axios.create({</text>
+  <text x="64" y="498" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/get', {</text>
+  <text x="64" y="526" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  params: { a: 1, b: 2, c: ['a', 'b', 'c'] }</text>
+  <text x="64" y="554" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; {</text>
+  <text x="64" y="582" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
+  <text x="64" y="610" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="640" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 3：axios.create 里配置 paramsSerializer，用 qs.stringify 的 brackets 格式</text>
+  <text x="64" y="672" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const instance = axios.create({</text>
   <text x="64" y="700" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  paramsSerializer(params) {</text>
-  <text x="64" y="732" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return qs.stringify(params, { arrayFormat: 'brackets' })</text>
-  <text x="64" y="764" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
-  <text x="64" y="796" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
-  <text x="64" y="828" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">instance.get('/more/get', { params: { a: 1, b: 2, c: ['a', 'b', 'c'] } })</text>
+  <text x="64" y="728" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return qs.stringify(params, { arrayFormat: 'brackets' })</text>
+  <text x="64" y="756" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="784" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="812" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">instance.get('/more/get', { params: { a: 1, b: 2, c: ['a', 'b', 'c'] } })</text>
   <rect x="40" y="858" width="1040" height="280" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="64" y="898" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 结果与要点总览</text>
   <text x="64" y="936" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">后两种请求的结果主要区别在于</text>

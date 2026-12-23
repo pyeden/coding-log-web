@@ -23,7 +23,7 @@
   <text x="64" y="712" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  // ... 原有的 parts 解析逻辑</text>
   <text x="64" y="744" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
   <text x="64" y="782" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">后面的 ? / &amp; 拼接与 # 截断逻辑保持不变</text>
-  <rect x="40" y="856" width="1040" height="352" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="40" y="856" width="1040" height="362" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
   <text x="64" y="896" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ helpers/util.ts 与 core/dispatchRequest.ts</text>
   <text x="64" y="934" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">helpers/util.ts：新增 isURLSearchParams 判断</text>
   <text x="64" y="968" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export function isURLSearchParams(val: any): val is URLSearchParams {</text>
