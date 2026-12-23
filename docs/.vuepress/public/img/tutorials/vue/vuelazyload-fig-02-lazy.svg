@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1560" width="1120" height="1560" role="img" aria-label="图 2 路由懒加载写法：原文注释「路由懒加载」与 8 行 () => import(...)、一行拆解、Vue.use(Router) 位置与原文数字">
+  <title>图 2 路由懒加载写法：8 行 () =&gt; import(...) 与一行拆解</title>
+  <desc>图 2 分三块：① 原文注释「路由懒加载」与 8 行 const X = () => import('@/components/...') 写法，与图 1 的 8 行注释 import 逐行对应；② 把 const Recommend = () => import('@/components/recommend/recommend') 拆成三段说明；③ 代码块结构：同步段 8 行、空行、Vue.use(Router)、空行、懒加载段 8 行，并列出命令实测原文数字：1342 字节、41 行、1 个围栏代码块（js）、0 张图、0 个二级标题、0 个三级标题、0 个四级标题。</desc>
+  <rect width="1120" height="1560" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 路由懒加载写法：8 行 () =&gt; import(...)</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文下半段：注释「路由懒加载」+ 8 行 const X = () =&gt; import('@/components/...')</text>
+
+    <rect x="40" y="124" width="1040" height="560" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 懒加载段：8 行 const X = () =&gt; import(...)（原文逐字）</text>
+    <rect x="64" y="186" width="992" height="356" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="222">// 路由懒加载</text>
+      <text x="88" y="254">const Recommend = () =&gt; import('@/components/recommend/recommend')</text>
+      <text x="88" y="286">const Singer = () =&gt; import('@/components/singer/singer')</text>
+      <text x="88" y="318">const Rank = () =&gt; import('@/components/rank/rank')</text>
+      <text x="88" y="350">const Search = () =&gt; import('@/components/search/search')</text>
+      <text x="88" y="382">const SingerDetail = () =&gt; import('@/components/singer-detail/singer-detail')</text>
+      <text x="88" y="414">const Disc = () =&gt; import('@/components/disc/disc')</text>
+      <text x="88" y="446">const TopList = () =&gt; import('@/components/top-list/top-list')</text>
+      <text x="88" y="478">const UserCenter = () =&gt; import('@/components/user-center/user-center')</text>
+    </g>
+    <text x="64" y="578" font-size="16" fill="#1E293B">8 行懒加载与图 1 的 8 行 import 逐行对应：组件名相同、路径相同、顺序相同。</text>
+    <text x="64" y="612" font-size="16" fill="#1E293B">写法固定为 const 组件名 = () =&gt; import('路径')，原文 8 行末尾都没有写分号。</text>
+    <text x="64" y="646" font-size="16" fill="#475569">原文注释标题「// 路由懒加载」同样是一行注释，位于这 8 行上方。</text>
+
+    <rect x="40" y="708" width="1040" height="380" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="752" font-size="22" fill="#059669" font-weight="700">② 一行拆解：const Recommend = () =&gt; import('...')</text>
+    <rect x="64" y="772" width="992" height="110" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="836" font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="18" fill="#1E293B">const Recommend = () =&gt; import('@/components/recommend/recommend')</text>
+    <text x="64" y="922" font-size="16" fill="#1E293B">① const Recommend = ：声明常量，名字与图 1 同步 import 的组件名一致。</text>
+    <text x="64" y="956" font-size="16" fill="#1E293B">② () =&gt; ：箭头函数，函数体就是后面的 import('...') 调用。</text>
+    <text x="64" y="990" font-size="16" fill="#1E293B">③ import('@/components/recommend/recommend')：路径与同步 import 完全相同。</text>
+    <text x="64" y="1026" font-size="16" fill="#475569">原文只给出这一行写法，没有额外解释箭头函数或 import() 的返回值。</text>
+
+    <rect x="40" y="1112" width="1040" height="420" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1156" font-size="22" fill="#EA580C" font-weight="700">③ 代码块结构：Vue.use(Router) 夹在两段之间</text>
+    <rect x="64" y="1176" width="992" height="190" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-size="16" fill="#1E293B">
+      <text x="88" y="1214">// 路由同步加载 &#8594; 8 行被注释的 import（图 1 ①）</text>
+      <text x="88" y="1250">（空行）</text>
+      <text x="88" y="1286">Vue.use(Router) &#8594; 原文单独一行，夹在两段之间</text>
+      <text x="88" y="1322">（空行）</text>
+      <text x="88" y="1358">// 路由懒加载 &#8594; 8 行 const X = () =&gt; import(...)（图 2 ①）</text>
+    </g>
+    <text x="64" y="1404" font-size="16" fill="#1E293B">原文：1342 字节、41 行、1 个围栏代码块（js）、0 张图</text>
+    <text x="64" y="1438" font-size="16" fill="#1E293B">0 个 ##、0 个 ###、0 个 ####；只有一级标题 # 路由懒加载</text>
+    <text x="64" y="1478" font-size="16" fill="#475569">原文无小节标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>

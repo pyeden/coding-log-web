@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1520" width="1120" height="1520" role="img" aria-label="图 1 路由同步加载：原文注释「路由同步加载」与 8 行被注释掉的 import、8 个组件与路径，并附原文数字">
+  <title>图 1 路由同步加载：8 行被注释掉的 import 与 8 个组件</title>
+  <desc>图 1 分三块：① 原文注释「路由同步加载」与 8 行被 // 注释掉的 import，组件为 Recommend、Singer、Rank、Search、SingerDetail、Disc、TopList、UserCenter；② 8 个组件与对应路径，与同步 import 一一对应；③ 命令实测的原文数字：1342 字节、41 行、1 个围栏代码块（js）、0 张图、0 个二级标题、0 个三级标题、0 个四级标题，只有一级标题「路由懒加载」。</desc>
+  <rect width="1120" height="1520" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 路由同步加载：8 行被注释掉的 import</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文上半段：注释「路由同步加载」+ 8 行被 // 注释掉的 import（整段不生效）</text>
+
+    <rect x="40" y="124" width="1040" height="560" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 同步加载段：8 行 import 全部被注释（原文逐字）</text>
+    <rect x="64" y="186" width="992" height="356" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="222">// 路由同步加载</text>
+      <text x="88" y="254">// import Recommend from '@/components/recommend/recommend'</text>
+      <text x="88" y="286">// import Singer from '@/components/singer/singer'</text>
+      <text x="88" y="318">// import Rank from '@/components/rank/rank'</text>
+      <text x="88" y="350">// import Search from '@/components/search/search'</text>
+      <text x="88" y="382">// import SingerDetail from '@/components/singer-detail/singer-detail'</text>
+      <text x="88" y="414">// import Disc from '@/components/disc/disc'</text>
+      <text x="88" y="446">// import TopList from '@/components/top-list/top-list'</text>
+      <text x="88" y="478">// import UserCenter from '@/components/user-center/user-center'</text>
+    </g>
+    <text x="64" y="578" font-size="16" fill="#1E293B">8 行 import 每行都以 // 开头，整段被注释掉，原文注释标题「路由同步加载」也是注释。</text>
+    <text x="64" y="612" font-size="16" fill="#1E293B">8 个组件按原文顺序：Recommend、Singer、Rank、Search、SingerDetail、Disc、TopList、UserCenter。</text>
+    <text x="64" y="646" font-size="16" fill="#475569">原文代码块里没有 import Vue 或 import Router，只在中间出现 Vue.use(Router)。</text>
+
+    <rect x="40" y="708" width="1040" height="480" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="752" font-size="22" fill="#059669" font-weight="700">② 8 个组件与路径：同步 import 与懒加载共用同一组路径</text>
+    <rect x="64" y="772" width="992" height="310" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="808">Recommend       @/components/recommend/recommend</text>
+      <text x="88" y="842">Singer          @/components/singer/singer</text>
+      <text x="88" y="876">Rank            @/components/rank/rank</text>
+      <text x="88" y="910">Search          @/components/search/search</text>
+      <text x="88" y="944">SingerDetail    @/components/singer-detail/singer-detail</text>
+      <text x="88" y="978">Disc            @/components/disc/disc</text>
+      <text x="88" y="1012">TopList         @/components/top-list/top-list</text>
+      <text x="88" y="1046">UserCenter      @/components/user-center/user-center</text>
+    </g>
+    <text x="64" y="1118" font-size="16" fill="#1E293B">8 行同步 import 与 8 行懒加载写的是同一组路径，组件名与顺序完全一致。</text>
+    <text x="64" y="1152" font-size="16" fill="#475569">路径共同前缀 @/components/，8 行末尾都没有分号（原文写法）。</text>
+
+    <rect x="40" y="1212" width="1040" height="280" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1256" font-size="22" fill="#EA580C" font-weight="700">③ 原文数字与位置（命令实测）</text>
+    <text x="64" y="1296" font-size="16" fill="#1E293B">原文：1342 字节、41 行、1 个围栏代码块（js）、0 张图</text>
+    <text x="64" y="1330" font-size="16" fill="#1E293B">0 个 ##、0 个 ###、0 个 ####；只有一级标题 # 路由懒加载</text>
+    <text x="64" y="1364" font-size="16" fill="#1E293B">代码块内：8 行被注释的 import、1 行 Vue.use(Router)、8 行懒加载</text>
+    <text x="64" y="1398" font-size="16" fill="#1E293B">代码块之外还有 1 句结尾说明（见 图 3 ①）</text>
+    <text x="64" y="1436" font-size="16" fill="#475569">原文无小节标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>

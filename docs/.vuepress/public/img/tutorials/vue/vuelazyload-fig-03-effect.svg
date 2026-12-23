@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1230" width="1120" height="1230" role="img" aria-label="图 3 效果与注意点：原文结尾句、app.js 变小与按路由加载对应 js 的效果链、总结与原文数字">
+  <title>图 3 效果与注意点：app.js 变小、按路由加载对应 js</title>
+  <desc>图 3 分三块：① 原文结尾句「使用路由懒加载可使app.js文件变小，进入不同路由在分别加载该路由的js。」，其中「在」为原文写法；② 效果链：app.js 文件变小、进入不同路由、分别加载该路由的 js；③ 四条注意点与总结，以及命令实测的原文数字：1342 字节、41 行、1 个围栏代码块（js）、0 张图、0 个二级标题、0 个三级标题、0 个四级标题。</desc>
+  <rect width="1120" height="1230" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 效果与注意点：app.js 变小、按路由加载对应 js</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文结尾句 + 效果拆解 + 总结与原文数字</text>
+
+    <rect x="40" y="124" width="1040" height="290" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文结尾句（逐字保留）</text>
+    <rect x="64" y="186" width="992" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="246" font-size="20" fill="#1E293B">使用路由懒加载可使app.js文件变小，进入不同路由在分别加载该路由的js。</text>
+    <text x="64" y="322" font-size="16" fill="#1E293B">原文只有这 1 句说明，位于 js 代码块之后，没有 ## 小节标题。</text>
+    <text x="64" y="356" font-size="16" fill="#475569">「在分别加载」的「在」为原文写法，未改为「再」。</text>
+
+    <rect x="40" y="438" width="1040" height="320" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="482" font-size="22" fill="#059669" font-weight="700">② 效果链：app.js 变小 &#8594; 按路由加载对应 js</text>
+    <rect x="64" y="506" width="280" height="80" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="204" y="554" font-size="18" fill="#1E293B" text-anchor="middle">app.js 文件变小</text>
+    <text x="392" y="556" font-size="22" fill="#059669" text-anchor="middle">&#8594;</text>
+    <rect x="440" y="506" width="280" height="80" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="580" y="554" font-size="18" fill="#1E293B" text-anchor="middle">进入不同路由</text>
+    <text x="768" y="556" font-size="22" fill="#059669" text-anchor="middle">&#8594;</text>
+    <rect x="816" y="506" width="240" height="80" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="936" y="554" font-size="18" fill="#1E293B" text-anchor="middle">分别加载该路由的 js</text>
+    <text x="64" y="630" font-size="16" fill="#1E293B">第一步：app.js 文件变小（原文说「变小」，不是消失）。</text>
+    <text x="64" y="664" font-size="16" fill="#1E293B">第二步：进入不同路由；第三步：分别加载该路由的 js（原文「在分别加载」）。</text>
+    <text x="64" y="702" font-size="16" fill="#475569">原文未给出打包配置、路由表或路由与文件的对应关系，只写了这一句效果。</text>
+
+    <rect x="40" y="782" width="1040" height="420" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="826" font-size="22" fill="#EA580C" font-weight="700">③ 注意点与总结 + 原文数字</text>
+    <rect x="64" y="846" width="992" height="200" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-size="16" fill="#1E293B">
+      <text x="88" y="884">1. 原文上半段 8 行 import 全部被 // 注释掉，整段不生效（图 1 ①）。</text>
+      <text x="88" y="918">2. 中间单独一行 Vue.use(Router)；原文未写 import Vue / import Router。</text>
+      <text x="88" y="952">3. 下半段 8 行 const X = () =&gt; import('...')，路径与同步写法完全一致（图 2 ①）。</text>
+      <text x="88" y="986">4. 结尾句给出效果：app.js 文件变小，进入不同路由时分别加载该路由的 js。</text>
+    </g>
+    <text x="64" y="1090" font-size="16" fill="#1E293B">原文：1342 字节、41 行、1 个围栏代码块（js）、0 张图</text>
+    <text x="64" y="1124" font-size="16" fill="#1E293B">0 个 ##、0 个 ###、0 个 ####；只有一级标题 # 路由懒加载</text>
+    <text x="64" y="1162" font-size="16" fill="#475569">原文无小节标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>
