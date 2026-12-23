@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 1 需求分析：ts-axios 处理响应结果时认为 HTTP status 在 200 和 300 之间是合法值，区间之外创建错误；有些时候想自定义这个规则，比如认为 304 也是合法状态码，所以希望提供配置允许自定义合法状态码规则；示例 axios.get('/more/304', { validateStatus(status) { return status &gt;= 200 &amp;&amp; status &lt; 400 } })，通过请求配置中的 validateStatus 函数按参数 status 自定义规则。">
+  <title>图 1 需求分析：默认状态码判断与自定义需求</title>
+  <desc>图 1 分三张卡片：默认状态码判断（200 到 300 之间合法，区间外创建错误）；自定义需求（比如认为 304 也是合法状态码，提供配置允许自定义规则）；配置示例（在请求配置中配置 validateStatus 函数，按参数 status 自定义合法状态码规则）。</desc>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析：默认状态码判断与自定义需求</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · 默认认为 200 到 300 之间合法，想自定义规则</text>
+  <rect x="40" y="122" width="1040" height="222" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 当前行为：默认状态码判断</text>
+  <text x="64" y="200" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">处理响应结果的时候，认为 HTTP status 在 200 和 300 之间是一个合法值</text>
+  <text x="64" y="232" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在这个区间之外则创建一个错误</text>
+  <text x="64" y="264" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">落到代码：defaults.ts 的默认 validateStatus 判断 200 &lt;= status &lt; 300</text>
+  <text x="64" y="296" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">例：接口返回 304，按默认规则不在区间内，会被创建成错误</text>
+  <rect x="40" y="372" width="1040" height="222" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="412" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 自定义需求：想改这个规则</text>
+  <text x="64" y="450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">有些时候我们想自定义这个规则</text>
+  <text x="64" y="482" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">比如认为 304 也是一个合法的状态码</text>
+  <text x="64" y="514" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">希望 ts-axios 能提供一个配置，允许我们自定义合法状态码规则</text>
+  <text x="64" y="546" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">这个配置就是请求配置里的 validateStatus 函数</text>
+  <rect x="40" y="622" width="1040" height="318" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="662" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 长什么样：请求配置示例</text>
+  <text x="64" y="700" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/304', {</text>
+  <text x="64" y="732" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  validateStatus(status) {</text>
+  <text x="64" y="764" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return status &gt;= 200 &amp;&amp; status &lt; 400</text>
+  <text x="64" y="796" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="828" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="860" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">通过在请求配置中配置一个 validateStatus 函数</text>
+  <text x="64" y="892" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">它可以根据参数 status 来自定义合法状态码的规则</text>
+</svg>

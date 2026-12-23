@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1192" width="1120" height="1192" role="img" aria-label="图 3 demo 编写：依次用 axios.get('/more/304') 默认规则请求、再传 validateStatus(status) { return status &gt;= 200 &amp;&amp; status &lt; 400 } 请求；server.js 的 router.get('/more/304', function(req, res) { res.status(304); res.end() }) 返回 304；默认请求输出一条错误信息，自定义规则区间在 200 和 400 之间则不报错，正常输出响应对象；至此实现自定义合法状态码功能，结尾引出下一节自定义参数序列化规则功能。">
+  <title>图 3 demo 编写：两次请求 /more/304 与要点总览</title>
+  <desc>图 3 分三张卡片：demo 两次请求 /more/304（默认规则与 validateStatus 自定义规则）；server.js 的 router.get('/more/304') 返回 304；运行结果与要点总览（默认输出错误，自定义区间 200 到 400 正常输出响应对象，改动三个文件，结尾引出自定义参数序列化）。</desc>
+  <rect width="1120" height="1192" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写：两次请求 /more/304 与要点总览</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · 默认规则报错，自定义规则成功</text>
+  <rect x="40" y="122" width="1040" height="414" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① demo：对 /more/304 发两次请求</text>
+  <text x="64" y="200" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/304').then(res =&gt; {</text>
+  <text x="64" y="232" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
+  <text x="64" y="264" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).catch((e: AxiosError) =&gt; {</text>
+  <text x="64" y="296" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(e.message)</text>
+  <text x="64" y="328" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="360" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/304', {</text>
+  <text x="64" y="392" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  validateStatus(status) {</text>
+  <text x="64" y="424" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return status &gt;= 200 &amp;&amp; status &lt; 400</text>
+  <text x="64" y="456" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="488" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; { console.log(res) }).catch(...)</text>
+  <rect x="40" y="564" width="1040" height="254" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="604" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② server.js：编写这个路由接口</text>
+  <text x="64" y="642" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">router.get('/more/304', function(req, res) {</text>
+  <text x="64" y="674" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  res.status(304)</text>
+  <text x="64" y="706" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  res.end()</text>
+  <text x="64" y="738" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="770" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">接口返回 304 状态码（res.status(304) 后 res.end()）</text>
+  <rect x="40" y="846" width="1040" height="286" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="886" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 运行结果与要点总览</text>
+  <text x="64" y="924" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">默认的请求：304 在默认区间之外，我们会输出一条错误信息</text>
+  <text x="64" y="956" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">第二个请求：自定义合法状态码规则区间在 200 和 400 之间</text>
+  <text x="64" y="988" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">这样就不会报错，而是可以正常输出响应对象</text>
+  <text x="64" y="1020" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">改动 3 个文件：types/index.ts、defaults.ts、core/xhr.ts</text>
+  <text x="64" y="1052" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此实现了自定义合法状态码功能，用户可以配置 validateStatus</text>
+  <text x="64" y="1084" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">结尾：质疑请求 url 参数的序列化处理规则，下一节课实现自定义参数序列化规则功能</text>
+</svg>
