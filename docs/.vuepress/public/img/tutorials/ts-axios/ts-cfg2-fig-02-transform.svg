@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1540" viewBox="0 0 1120 1540" role="img" aria-label="图 2 transform 逻辑重构：core/transform.ts 导出 transform(data, headers, fns?)，fns 缺失返回 data，非数组包成数组，forEach 用上一个函数返回的 data 作为下一个函数输入；dispatchRequest.ts 的 processConfig 与 transformResponseData 分别传入 config.transformRequest 与 res.config.transformResponse">
+  <title>图 2 transform 逻辑重构</title>
+  <desc>对应原文「transform 逻辑重构」小节：transform 函数接收 data、headers、fns 3 个参数，遍历 fns 执行转换函数，每个转换函数返回的 data 会作为下一个转换函数的参数 data 传入；processConfig 里 config.data 用 transform(config.data, config.headers, config.transformRequest)，transformResponseData 里 res.data 用 transform(res.data, res.headers, res.config.transformResponse)。</desc>
+  <rect x="0" y="0" width="1120" height="1540" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 transform 逻辑重构</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「transform 逻辑重构」小节</text>
+  <rect x="48" y="116" width="1024" height="600" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① transform 函数：core/transform.ts</text>
+  <text x="80" y="190" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">由于我们可能会编写多个转换函数，我们先定义一个 transform 函数来处理这些转换函数的调用逻辑。</text>
+  <text x="80" y="220" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">core/transform.ts</text>
+  <rect x="72" y="232" width="976" height="460" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="260" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { AxiosTransformer } from '../types'</text>
+  <text x="92" y="284" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="308" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default function transform(</text>
+  <text x="92" y="332" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  data: any,</text>
+  <text x="92" y="356" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  headers: any,</text>
+  <text x="92" y="380" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  fns?: AxiosTransformer | AxiosTransformer[]</text>
+  <text x="92" y="404" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">): any {</text>
+  <text x="92" y="428" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (!fns) {</text>
+  <text x="92" y="452" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return data</text>
+  <text x="92" y="476" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="500" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (!Array.isArray(fns)) {</text>
+  <text x="92" y="524" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    fns = [fns]</text>
+  <text x="92" y="548" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="572" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  fns.forEach(fn =&gt; {</text>
+  <text x="92" y="596" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    data = fn(data, headers)</text>
+  <text x="92" y="620" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  })</text>
+  <text x="92" y="644" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return data</text>
+  <text x="92" y="668" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <rect x="48" y="740" width="1024" height="252" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="780" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 执行流程：fns 依次调用，前者的输出作为后者的输入</text>
+  <text x="80" y="814" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">transform 函数中接收 data、headers、fns 3 个参数，其中 fns 代表一个或者多个转换函数，内部逻辑很简单，</text>
+  <text x="80" y="840" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">遍历 fns，执行这些转换函数，并且把 data 和 headers 作为参数传入，每个转换函数返回的 data 会作为</text>
+  <text x="80" y="866" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">下一个转换函数的参数 data 传入。</text>
+  <rect x="80" y="884" width="210" height="56" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="185" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">data / headers</text>
+  <rect x="320" y="884" width="210" height="56" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="425" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">fn1(data, headers)</text>
+  <rect x="560" y="884" width="210" height="56" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="665" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">fn2(data, headers)</text>
+  <rect x="800" y="884" width="210" height="56" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="905" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">return data</text>
+  <text x="300" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#059669">→</text>
+  <text x="540" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#059669">→</text>
+  <text x="780" y="918" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#059669">→</text>
+  <rect x="48" y="1016" width="1024" height="500" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1056" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 两处调用点：dispatchRequest.ts</text>
+  <text x="80" y="1090" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">接下来修改对请求数据和响应数据的处理逻辑。</text>
+  <text x="80" y="1118" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">dispatchRequest.ts</text>
+  <rect x="72" y="1130" width="976" height="316" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1158" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import transform from './transform'</text>
+  <text x="92" y="1182" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="1206" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function processConfig(config: AxiosRequestConfig): void {</text>
+  <text x="92" y="1230" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.url = transformURL(config)</text>
+  <text x="92" y="1254" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.data = transform(config.data, config.headers, config.transformRequest)</text>
+  <text x="92" y="1278" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.headers = flattenHeaders(config.headers, config.method!)</text>
+  <text x="92" y="1302" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="1326" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="1350" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function transformResponseData(res: AxiosResponse): AxiosResponse {</text>
+  <text x="92" y="1374" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  res.data = transform(res.data, res.headers, res.config.transformResponse)</text>
+  <text x="92" y="1398" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return res</text>
+  <text x="92" y="1422" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="1470" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们把对请求数据的处理和对响应数据的处理改成使用 transform 函数实现，并把配置中的</text>
+  <text x="80" y="1496" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">transformRequest 及 transformResponse 分别传入。</text>
+</svg>

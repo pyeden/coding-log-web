@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1524" viewBox="0 0 1120 1524" role="img" aria-label="图 1 需求分析与修改默认配置：官方 axios 给默认配置添加 transformRequest 与 transformResponse 两个字段，值为数组或函数，数组像管道一样依次执行；types/index.ts 给 AxiosRequestConfig 加两个可选属性与 AxiosTransformer 接口；defaults.ts 把请求数据与响应数据的处理逻辑放进默认配置数组">
+  <title>图 1 需求分析与修改默认配置</title>
+  <desc>对应原文「需求分析」与「修改默认配置」两个小节：transformRequest 在发送前修改请求数据、只适用于 put、post、patch，过程中可修改 headers；transformResponse 在把响应数据交给 then 或 catch 之前修改；数组中的函数像管道一样依次执行。types/index.ts 添加 transformRequest 与 transformResponse 可选属性，并定义 AxiosTransformer 接口。defaults.ts 的 transformRequest 数组先 processHeaders 再 transformRequest(data)，transformResponse 数组返回 transformResponse(data)。</desc>
+  <rect x="0" y="0" width="1120" height="1524" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 需求分析与修改默认配置</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「需求分析」与「修改默认配置」两个小节</text>
+  <rect x="48" y="116" width="1024" height="348" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求分析：给默认配置添加 transformRequest 和 transformResponse 两个字段</text>
+  <text x="80" y="190" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">官方的 axios 库 给默认配置添加了 transformRequest 和 transformResponse 两个字段，</text>
+  <text x="80" y="216" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">它们的值是一个数组或者是一个函数。</text>
+  <text x="80" y="242" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">transformRequest 允许你在将请求数据发送到服务器之前对其进行修改，这只适用于请求方法 put、post 和 patch；</text>
+  <text x="80" y="268" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">如果值是数组，则数组中的最后一个函数必须返回一个字符串或 FormData、URLSearchParams、Blob 等类型</text>
+  <text x="80" y="294" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">作为 xhr.send 方法的参数，而且在 transform 过程中可以修改 headers 对象。</text>
+  <text x="80" y="320" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">transformResponse 允许你在把响应数据传递给 then 或者 catch 之前对它们进行修改。</text>
+  <text x="80" y="346" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">当值为数组的时候，数组的每一个函数都是一个转换函数，数组中的函数就像管道一样依次执行，</text>
+  <text x="80" y="372" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">前者的输出作为后者的输入。</text>
+  <rect x="72" y="392" width="976" height="56" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="426" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">data  →  fn1(data, headers)  →  fn2(data, headers)  →  return data</text>
+  <rect x="48" y="488" width="1024" height="380" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="528" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 修改类型定义：types/index.ts</text>
+  <text x="80" y="562" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">先修改 AxiosRequestConfig 的类型定义，添加 transformRequest 和 transformResponse 俩个可选属性。</text>
+  <text x="80" y="590" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">types/index.ts：</text>
+  <rect x="72" y="602" width="976" height="244" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="630" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosRequestConfig {</text>
+  <text x="92" y="654" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  // ...</text>
+  <text x="92" y="678" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformRequest?: AxiosTransformer | AxiosTransformer[]</text>
+  <text x="92" y="702" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformResponse?: AxiosTransformer | AxiosTransformer[]</text>
+  <text x="92" y="726" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="750" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="774" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosTransformer {</text>
+  <text x="92" y="798" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (data: any, headers?: any): any</text>
+  <text x="92" y="822" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <rect x="48" y="892" width="1024" height="606" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="932" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 修改默认配置：defaults.ts</text>
+  <text x="80" y="966" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">defaults.ts：</text>
+  <rect x="72" y="978" width="976" height="460" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1006" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { processHeaders } from './helpers/headers'</text>
+  <text x="92" y="1030" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { transformRequest, transformResponse } from './helpers/data'</text>
+  <text x="92" y="1054" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="1078" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const defaults: AxiosRequestConfig = {</text>
+  <text x="92" y="1102" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  // ...</text>
+  <text x="92" y="1126" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformRequest: [</text>
+  <text x="92" y="1150" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    function(data: any, headers: any): any {</text>
+  <text x="92" y="1174" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      processHeaders(headers, data)</text>
+  <text x="92" y="1198" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      return transformRequest(data)</text>
+  <text x="92" y="1222" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    }</text>
+  <text x="92" y="1246" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  ],</text>
+  <text x="92" y="1270" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569"></text>
+  <text x="92" y="1294" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformResponse: [</text>
+  <text x="92" y="1318" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    function(data: any): any {</text>
+  <text x="92" y="1342" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      return transformResponse(data)</text>
+  <text x="92" y="1366" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    }</text>
+  <text x="92" y="1390" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  ]</text>
+  <text x="92" y="1414" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="1474" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们把之前对请求数据和响应数据的处理逻辑，放到了默认配置中，也就是默认处理逻辑。</text>
+</svg>

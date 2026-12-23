@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1220" viewBox="0 0 1120 1220" role="img" aria-label="图 3 demo 编写与要点总览：transformRequest 写成以 qs.stringify 函数开头再展开 axios.defaults.transformRequest；transformResponse 在展开默认数组后追加一个给对象 data 添加 data.b = 2 的函数；请求为 url /config/post、method post、data { a: 1 }，then 里 console.log(res.data)">
+  <title>图 3 demo 编写与要点总览</title>
+  <desc>对应原文「demo 编写」小节：对 transformRequest 做了修改，在执行它默认的 transformRequest 之前先用 qs.stringify 对传入的数据 data 做了一层转换；同时也对 transformResponse 做了修改，在执行完默认的 transformResponse 后给响应的 data 对象添加 data.b = 2；因为之前实现了配置的合并，而且传入的这两个字段遵循默认合并策略，它们会覆盖默认的值；结尾指出 axios 目前都是单例，官网提供 axios.create 工厂方法。</desc>
+  <rect x="0" y="0" width="1120" height="1220" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 demo 编写与要点总览</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「demo 编写」小节</text>
+  <rect x="48" y="116" width="1024" height="266" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① demo 的 transformRequest：先用 qs.stringify，再展开默认数组</text>
+  <text x="80" y="190" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们对 transformRequest 做了修改，在执行它默认的 transformRequest 之前，我们先用 qs.stringify 库</text>
+  <text x="80" y="216" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">对传入的数据 data 做了一层转换。代码节选：</text>
+  <rect x="72" y="230" width="976" height="128" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="258" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios({</text>
+  <text x="92" y="282" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformRequest: [(function(data) {</text>
+  <text x="92" y="306" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return qs.stringify(data)</text>
+  <text x="92" y="330" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }), ...(axios.defaults.transformRequest as AxiosTransformer[])],</text>
+  <rect x="48" y="406" width="1024" height="492" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="446" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② demo 的 transformResponse 与请求调用</text>
+  <text x="80" y="480" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">同时也对 transformResponse 做了修改，在执行完默认的 transformResponse 后，会给响应的 data 对象</text>
+  <text x="80" y="506" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">添加一个 data.b = 2。</text>
+  <rect x="72" y="520" width="976" height="364" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="548" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  transformResponse: [...(axios.defaults.transformResponse as AxiosTransformer[]), function(data) {</text>
+  <text x="92" y="572" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    if (typeof data === 'object') {</text>
+  <text x="92" y="596" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      data.b = 2</text>
+  <text x="92" y="620" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    }</text>
+  <text x="92" y="644" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return data</text>
+  <text x="92" y="668" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }],</text>
+  <text x="92" y="692" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  url: '/config/post',</text>
+  <text x="92" y="716" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  method: 'post',</text>
+  <text x="92" y="740" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  data: {</text>
+  <text x="92" y="764" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    a: 1</text>
+  <text x="92" y="788" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="812" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}).then((res) => {</text>
+  <text x="92" y="836" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  console.log(res.data)</text>
+  <text x="92" y="860" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">})</text>
+  <rect x="48" y="922" width="1024" height="272" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="962" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 要点总览与下一节课</text>
+  <text x="80" y="996" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">顺序：默认 transformRequest 之前加 qs.stringify；默认 transformResponse 之后加 data.b = 2。</text>
+  <text x="80" y="1022" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">合并：之前实现了配置的合并，传入的 transformRequest 和 transformResponse 遵循默认合并策略，</text>
+  <text x="80" y="1048" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">它们会覆盖默认的值。</text>
+  <text x="80" y="1074" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">结尾：目前 axios 都是一个单例，官网提供 axios.create 的工厂方法，下一节课实现这个 feature。</text>
+  <text x="80" y="1108" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#C2410C">至此，我们就实现了请求和响应的配置化。</text>
+</svg>
