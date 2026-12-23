@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1744" width="1120" height="1744" role="img" aria-label="图 3 Cancel、额外逻辑与 demo：cancel/Cancel.ts 的 Cancel 类有 message 属性，isCancel 用 value instanceof Cancel 判断；types/index.ts 把 promise 改成 Promise&lt;Cancel&gt;、reason 改成 Cancel，reason = new Cancel(message)；axios.ts 挂上 axios.CancelToken = CancelToken、axios.Cancel = Cancel、axios.isCancel = isCancel；CancelToken 加 throwIfRequested()，有 this.reason 就 throw this.reason；dispatchRequest 首行调用 throwIfCancellationRequested(config)；demo 在 examples/cancel 下用 index.html 与 app.ts，source.cancel('Operation canceled by the user.') 与 cancel() 分别演示两种使用方式，token 已用过时再次携带的请求不会发送。">
+  <title>图 3 Cancel、额外逻辑与 demo：包装取消原因并在发送前拦截</title>
+  <desc>图 3 分三张卡片：Cancel 类、isCancel 与 axios 扩展；throwIfRequested 与 dispatchRequest 的发送前检查；examples/cancel 的 demo 与结尾说明。</desc>
+  <rect width="1120" height="1744" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 Cancel、额外逻辑与 demo：包装取消原因并在发送前拦截</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 Cancel 类实现及 axios 的扩展 · 额外逻辑实现 · demo 编写</text>
+  <rect x="40" y="122" width="1040" height="554" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① Cancel 类、isCancel 与 axios 扩展</text>
+  <text x="64" y="202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export default class Cancel {</text>
+  <text x="64" y="228" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  message?: string</text>
+  <text x="64" y="254" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  constructor(message?: string) {</text>
+  <text x="64" y="280" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    this.message = message</text>
+  <text x="64" y="306" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="64" y="332" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="358" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export function isCancel(value: any): boolean {</text>
+  <text x="64" y="384" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  return value instanceof Cancel</text>
+  <text x="64" y="410" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="436" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// axios.ts</text>
+  <text x="64" y="462" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.CancelToken = CancelToken</text>
+  <text x="64" y="488" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.Cancel = Cancel</text>
+  <text x="64" y="514" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.isCancel = isCancel</text>
+  <text x="64" y="540" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// types/index.ts：reason 改成 Cancel 类型</text>
+  <text x="64" y="566" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface CancelToken {</text>
+  <text x="64" y="592" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  promise: Promise&lt;Cancel&gt;</text>
+  <text x="64" y="618" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  reason?: Cancel</text>
+  <text x="64" y="644" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <rect x="40" y="706" width="1040" height="600" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="746" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 额外逻辑：throwIfRequested 与发送前检查</text>
+  <text x="64" y="786" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// cancel/CancelToken.ts</text>
+  <text x="64" y="812" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">throwIfRequested(): void {</text>
+  <text x="64" y="838" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  if (this.reason) {</text>
+  <text x="64" y="864" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    throw this.reason</text>
+  <text x="64" y="890" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="64" y="916" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="942" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// core/dispatchRequest.ts</text>
+  <text x="64" y="968" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export default function dispatchRequest(config: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="64" y="994" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  throwIfCancellationRequested(config)</text>
+  <text x="64" y="1020" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  processConfig(config)</text>
+  <text x="64" y="1046" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  // ...</text>
+  <text x="64" y="1072" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="1098" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">function throwIfCancellationRequested(config: AxiosRequestConfig): void {</text>
+  <text x="64" y="1124" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  if (config.cancelToken) {</text>
+  <text x="64" y="1150" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    config.cancelToken.throwIfRequested()</text>
+  <text x="64" y="1176" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="64" y="1202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="1228" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">存在 this.reason 说明 token 已被使用过，直接抛错；发送前检查则不再发送请求</text>
+  <rect x="40" y="1336" width="1040" height="370" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1376" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ demo 编写（examples/cancel）与结尾</text>
+  <text x="64" y="1416" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// index.html</text>
+  <text x="64" y="1442" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">&lt;script src="/__build__/cancel.js"&gt;&lt;/script&gt;</text>
+  <text x="64" y="1468" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// app.ts</text>
+  <text x="64" y="1494" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">const source = CancelToken.source()</text>
+  <text x="64" y="1520" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">source.cancel('Operation canceled by the user.')</text>
+  <text x="64" y="1546" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.post('/cancel/post', { a: 1 }, { cancelToken: source.token })</text>
+  <text x="64" y="1572" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">let cancel: Canceler</text>
+  <text x="64" y="1598" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.get('/cancel/get', { cancelToken: new CancelToken(c =&gt; { cancel = c }) })</text>
+  <text x="64" y="1624" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">setTimeout(() =&gt; { cancel() }, 200)</text>
+  <text x="64" y="1650" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// setTimeout(..., 100) 里先 source.cancel，再带同一 token 发 post</text>
+  <text x="64" y="1676" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">// demo 展示 2 种使用方式；token 已用过时再次携带的请求不会发送</text>
+</svg>

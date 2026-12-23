@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1680" width="1120" height="1680" role="img" aria-label="图 2 CancelToken 类与静态 source：types/index.ts 给 AxiosRequestConfig 加 cancelToken?: CancelToken，并定义 CancelToken（promise: Promise&lt;string&gt;、reason?: string）、Canceler（message?: string）与 CancelExecutor；cancel/CancelToken.ts 的构造函数用 resolvePromise 指向 resolve，executor 里先 if (this.reason) return，再 this.reason = message 并 resolvePromise(this.reason)；static source() 里 let cancel!: Canceler，return { cancel, token }；扩展接口 CancelTokenSource 与 CancelTokenStatic；core/xhr.ts 里 if (cancelToken) 时 cancelToken.promise.then 执行 request.abort() 与 reject(reason)。">
+  <title>图 2 CancelToken 类与静态 source：接口定义与代码实现</title>
+  <desc>图 2 分三张卡片：types/index.ts 的接口定义；cancel/CancelToken.ts 的 constructor 与 static source 实现（左右两栏）；CancelTokenSource 与 CancelTokenStatic 类型以及 xhr 的接入代码。</desc>
+  <rect width="1120" height="1680" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 CancelToken 类与静态 source：接口定义与代码实现</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 CancelToken 类实现 · CancelToken 扩展静态接口</text>
+  <rect x="40" y="122" width="1040" height="450" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 接口定义（types/index.ts）</text>
+  <text x="64" y="202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface AxiosRequestConfig {</text>
+  <text x="64" y="228" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  // ...</text>
+  <text x="64" y="254" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  cancelToken?: CancelToken</text>
+  <text x="64" y="280" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="306" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface CancelToken {</text>
+  <text x="64" y="332" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  promise: Promise&lt;string&gt;</text>
+  <text x="64" y="358" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  reason?: string</text>
+  <text x="64" y="384" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="410" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface Canceler {</text>
+  <text x="64" y="436" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  (message?: string): void</text>
+  <text x="64" y="462" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="488" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface CancelExecutor {</text>
+  <text x="64" y="514" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  (cancel: Canceler): void</text>
+  <text x="64" y="540" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <rect x="40" y="602" width="1040" height="534" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="642" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 代码实现（cancel/CancelToken.ts）：constructor 与 static source</text>
+  <text x="64" y="682" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export default class CancelToken {</text>
+  <text x="64" y="708" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  promise: Promise&lt;string&gt;</text>
+  <text x="64" y="734" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  reason?: string</text>
+  <text x="64" y="760" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve"></text>
+  <text x="64" y="786" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  constructor(executor: CancelExecutor) {</text>
+  <text x="64" y="812" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    let resolvePromise: ResolvePromise</text>
+  <text x="64" y="838" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    this.promise = new Promise&lt;string&gt;(resolve =&gt; {</text>
+  <text x="64" y="864" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      resolvePromise = resolve</text>
+  <text x="64" y="890" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    })</text>
+  <text x="64" y="916" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    executor(message =&gt; {</text>
+  <text x="64" y="942" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      if (this.reason) {</text>
+  <text x="64" y="968" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">        return</text>
+  <text x="64" y="994" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      }</text>
+  <text x="64" y="1020" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      this.reason = message</text>
+  <text x="64" y="1046" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      resolvePromise(this.reason)</text>
+  <text x="64" y="1072" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    })</text>
+  <text x="64" y="1098" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="620" y="682" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  static source(): CancelTokenSource {</text>
+  <text x="620" y="708" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    let cancel!: Canceler</text>
+  <text x="620" y="734" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    const token = new CancelToken(c =&gt; {</text>
+  <text x="620" y="760" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      cancel = c</text>
+  <text x="620" y="786" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    })</text>
+  <text x="620" y="812" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    return {</text>
+  <text x="620" y="838" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      cancel,</text>
+  <text x="620" y="864" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      token</text>
+  <text x="620" y="890" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    }</text>
+  <text x="620" y="916" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="620" y="942" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <rect x="40" y="1166" width="1040" height="470" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1206" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 扩展静态接口，并在 xhr 中接入取消逻辑</text>
+  <text x="64" y="1246" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface CancelTokenSource {</text>
+  <text x="64" y="1272" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  token: CancelToken</text>
+  <text x="64" y="1298" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  cancel: Canceler</text>
+  <text x="64" y="1324" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="1350" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface CancelTokenStatic {</text>
+  <text x="64" y="1376" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  new(executor: CancelExecutor): CancelToken</text>
+  <text x="64" y="1402" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  source(): CancelTokenSource</text>
+  <text x="64" y="1428" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="1454" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">CancelTokenSource 是 source 函数的返回值类型</text>
+  <text x="64" y="1486" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">CancelTokenStatic 则作为 CancelToken 类的类类型</text>
+  <text x="64" y="1518" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">if (cancelToken) {</text>
+  <text x="64" y="1544" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  cancelToken.promise.then(reason =&gt; { request.abort(); reject(reason) })</text>
+  <text x="64" y="1570" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 1 需求分析与异步分离：搜索框输入过快用 debounce 200ms 仍可能因后端接口超过 1s 响应而并发多个请求，先发后回会覆盖后发的结果，所以要能取消前面的请求；两种用法是 CancelToken.source() 与 new CancelToken(function executor(c) { cancel = c })；xhr 对象提供了 abort 方法但外部碰不到它，于是在 cancelToken 中保存一个 pending 状态的 Promise，执行 cancel 时把它变成 resolved，在 then 里执行 request.abort() 与 reject(reason)。">
+  <title>图 1 需求分析与异步分离：为什么执行 cancel 能驱动 xhr.abort</title>
+  <desc>图 1 分三张卡片：需求分析（搜索框 debounce 与慢接口导致的多请求）；两种使用方式；异步分离的设计方案（Promise 保存 pending，cancel 时 resolve，then 里 abort）。</desc>
+  <rect width="1120" height="1140" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析与异步分离：为什么执行 cancel 能驱动 xhr.abort</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · 异步分离的设计方案</text>
+  <rect x="40" y="122" width="1040" height="330" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 需求分析：为什么希望主动取消请求</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">用户输入过快：正常每次变化都向服务端发送一次请求</text>
+  <text x="64" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">常用方案：前端 debounce，比如延时 200ms 发送请求</text>
+  <text x="64" y="266" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">极端情况：后端接口很慢，比如超过 1s 才能响应</text>
+  <text x="64" y="298" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">即使做了 200ms debounce，慢慢输入仍可能发出去多个请求</text>
+  <text x="64" y="330" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">先发出的请求响应更久 → 后请求先回来 → 前面的响应覆盖后面的</text>
+  <text x="64" y="362" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">所以希望：后面的请求发出去时，若前面的请求还没有响应，可以取消前面的请求</text>
+  <rect x="40" y="482" width="1040" height="250" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="522" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 两种使用方式（原文需求示例）</text>
+  <text x="64" y="562" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">方式一：source.token 传给配置的 cancelToken，外部调用 source.cancel 取消</text>
+  <text x="64" y="594" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">const source = CancelToken.source()</text>
+  <text x="64" y="620" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">source.cancel('Operation canceled by the user.')</text>
+  <text x="64" y="646" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">方式二：new CancelToken(function executor(c) { cancel = c }) 后调用 cancel()</text>
+  <text x="64" y="678" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">两种方式都在 catch 里用 axios.isCancel(e) 判断是不是取消导致的错误</text>
+  <rect x="40" y="762" width="1040" height="340" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="802" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 异步分离的设计方案：用 Promise 连起外部 cancel 与内部 xhr</text>
+  <text x="64" y="842" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求的发送是一个异步过程，最终会执行 xhr.send 方法</text>
+  <text x="64" y="874" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">xhr 对象提供了 abort 方法，可以把请求取消；但我们外部碰不到 xhr</text>
+  <text x="64" y="906" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">所以想在执行 cancel 的时候，去执行 xhr.abort 方法</text>
+  <text x="64" y="938" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">相当于在 xhr 异步请求过程中插入一段代码，由 cancel 驱动它执行</text>
+  <text x="64" y="970" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">做法：cancelToken 中保存一个 pending 状态的 Promise 对象</text>
+  <text x="64" y="1002" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">执行 cancel 时把它从 pending 变成 resolved，在 then 函数里实现取消逻辑</text>
+  <text x="64" y="1034" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">if (cancelToken) {</text>
+  <text x="64" y="1060" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  cancelToken.promise.then(reason =&gt; { request.abort(); reject(reason) })</text>
+</svg>
