@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1310" width="1120" height="1310" role="img" aria-label="图 2 使自定义事件变为原生事件：原文用 .native 修饰符把自定义事件变为原生事件，写法是 child 标签上的 @click.native，注释写明自定义事件添加了 native 修饰符变原生事件，从而触发 handleClick()；并对照不加 .native 与加 .native 两种写法的差别">
+  <title>图 2 使自定义事件变为原生事件（.native 修饰符）</title>
+  <desc>图 2 分三块：① 原文用法——使用 .native 修饰符把自定义事件变为原生事件，代码为 div id root 里 child 标签 @click.native="handleClick"，注释是自定义事件添加了 native 修饰符变原生事件，结尾说自定义事件 click 添加了 .native 修饰符使其变为原生事件从而触发 handleClick()；② 对照——不加 .native 时子组件 template 只是 button、没有 $emit，点击不触发 handleClick()，加 .native 时直接监听原生点击事件并触发 handleClick()；③ 注意点与速查三行。</desc>
+  <rect width="1120" height="1310" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 使自定义事件变为原生事件：.native 修饰符</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：使用 .native 修饰符把自定义事件变为原生事件</text>
+
+    <rect x="40" y="124" width="1040" height="396" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文：使用 .native 修饰符把自定义事件变为原生事件</text>
+    <text x="64" y="206" font-size="17" fill="#1E293B">使用 .native 修饰符把自定义事件变为原生事件</text>
+    <rect x="64" y="224" width="992" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="260" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;div id="root"&gt;</text>
+    <text x="88" y="292" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;child @click.native="handleClick"&gt;&lt;/child&gt; &lt;!--自定义事件添加了native修饰符变原生事件--&gt;</text>
+    <text x="88" y="324" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;/div&gt;</text>
+    <text x="64" y="370" font-size="16" fill="#475569">与第 1 节第 1 个代码块相比，这一行只在 click 后面多了 .native，注释也跟着改了。</text>
+    <text x="64" y="402" font-size="17" fill="#1E293B">上面代码中，自定义事件 click 添加了 .native 修饰符，使其变为原生事件，</text>
+    <text x="64" y="430" font-size="17" fill="#1E293B">从而触发 handleClick()。</text>
+    <text x="64" y="470" font-size="16" fill="#475569">原文这一节只有 1 个 html 代码块：1 句说明 + 1 个代码块 + 1 句结尾。</text>
+
+    <rect x="40" y="548" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="592" font-size="22" fill="#059669" font-weight="700">② 对照：不加 .native 与加 .native（两节原文并排看）</text>
+    <rect x="64" y="616" width="468" height="246" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="652" font-size="18" fill="#059669" font-weight="700">不加 .native：@click="handleClick"</text>
+    <text x="84" y="688" font-size="16" fill="#1E293B">子组件 template 只是 '&lt;button&gt;Child&lt;/button&gt;'</text>
+    <text x="84" y="718" font-size="16" fill="#1E293B">没有 methods，也没有 this.$emit('click')</text>
+    <text x="84" y="748" font-size="16" fill="#1E293B">结果：点击子组件不会触发 handleClick()</text>
+    <text x="84" y="784" font-size="16" fill="#475569">原文：「当点击子组件时并不会触发</text>
+    <text x="84" y="812" font-size="16" fill="#475569">handleClick()事件」</text>
+    <text x="84" y="844" font-size="16" fill="#475569">→ 要触发得靠子组件 $emit 派发</text>
+    <rect x="588" y="616" width="468" height="246" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="608" y="652" font-size="18" fill="#059669" font-weight="700">加了 .native：@click.native="handleClick"</text>
+    <text x="608" y="688" font-size="16" fill="#1E293B">父组件直接监听组件的原生点击事件</text>
+    <text x="608" y="718" font-size="16" fill="#1E293B">子组件不用写 $emit 派发</text>
+    <text x="608" y="748" font-size="16" fill="#1E293B">结果：点击子组件就触发 handleClick()</text>
+    <text x="608" y="784" font-size="16" fill="#475569">原文：「使其变为原生事件，</text>
+    <text x="608" y="812" font-size="16" fill="#475569">从而触发 handleClick()」</text>
+    <text x="608" y="844" font-size="16" fill="#475569">→ 注释：native 修饰符变原生事件</text>
+    <text x="64" y="900" font-size="16" fill="#475569">左列内容来自原文第 1 节，右列内容来自原文第 2 节；原文没有写「对照」这两个字。</text>
+    <text x="64" y="930" font-size="16" fill="#475569">把两节并排只是帮助看懂 .native 到底省掉了哪一步：省掉子组件 $emit 派发。</text>
+
+    <rect x="40" y="996" width="1040" height="290" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1040" font-size="22" fill="#EA580C" font-weight="700">③ 注意点与速查</text>
+    <circle cx="74" cy="1070" r="5" fill="#EA580C"/>
+    <text x="92" y="1076" font-size="17" fill="#1E293B">写法：.native 挂在事件名后，原文是 &lt;child @click.native="handleClick"&gt;&lt;/child&gt;</text>
+    <circle cx="74" cy="1112" r="5" fill="#EA580C"/>
+    <text x="92" y="1118" font-size="17" fill="#1E293B">作用：把自定义事件变为原生事件，从而触发 handleClick()</text>
+    <circle cx="74" cy="1154" r="5" fill="#EA580C"/>
+    <text x="92" y="1160" font-size="17" fill="#1E293B">这一节的子组件 template 仍只是 '&lt;button&gt;Child&lt;/button&gt;'，没有写 $emit</text>
+    <circle cx="74" cy="1196" r="5" fill="#EA580C"/>
+    <text x="92" y="1202" font-size="17" fill="#1E293B">原文瑕疵：这一节代码块里 el: '#root' 之后没有逗号（原文如此，逐字保留）</text>
+    <text x="64" y="1246" font-size="16" fill="#475569">本图只转述原文第 2 节：1 个 ### 标题 + 1 句说明 + 1 个 html 代码块 + 1 句结尾。</text>
+  </g>
+</svg>

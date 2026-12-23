@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1470" width="1120" height="1470" role="img" aria-label="图 1 组件标签 v-on 绑定的事件是自定义事件：原文注释说明这里 click 是自定义事件，点击子组件并不会触发 handleClick()，必须靠子组件 this.$emit('click') 派发才能触发父组件的 handleClick()">
+  <title>图 1 组件标签 v-on 绑定的事件是自定义事件</title>
+  <desc>图 1 分三块：① 原文要点——在组件标签 v-on 绑定的事件是自定义事件，代码注释写明这里 click 是自定义事件，上面这种情况，当点击子组件时并不会触发 handleClick() 事件，因为此时的 click 并非原生的点击事件，而是一个自定义事件，而这一节的第一个代码块里子组件 template 只是 button；② 要想触发——原文说要想触发组件标签中的 click 事件需要通过子组件 $emit 来派发，第二个代码块里子组件 template 的 @click 是原生事件，handleChildClick() 里执行 this.$emit('click')，父组件的 handleClick() 才被触发；③ 速查三行：点不动、要触发、结果。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1470" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 组件标签 v-on 绑定的事件是自定义事件</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文第 1 节：点击子组件并不会触发 handleClick()，要靠子组件 $emit 派发</text>
+
+    <rect x="40" y="124" width="1040" height="470" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文：在组件标签v-on绑定的事件是自定义事件</text>
+    <text x="64" y="208" font-size="17" fill="#1E293B">上面这种情况，当点击子组件时并不会触发 handleClick() 事件，</text>
+    <text x="64" y="238" font-size="17" fill="#1E293B">因为此时的 click 并非原生的点击事件，而是一个自定义事件。</text>
+    <rect x="64" y="256" width="992" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="292" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;div id="root"&gt;</text>
+    <text x="88" y="324" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;child @click="handleClick"&gt;&lt;/child&gt; &lt;!--这里click是自定义事件--&gt;</text>
+    <text x="88" y="356" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;/div&gt;</text>
+    <rect x="64" y="384" width="992" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="418" font-size="16" fill="#1E293B">这一节的第 1 个 html 代码块里，子组件的 template 只是 '&lt;button&gt;Child&lt;/button&gt;'，</text>
+    <text x="88" y="448" font-size="16" fill="#1E293B">没有 methods，也没有 $emit；父组件 handleClick() 里是 alert('click')。</text>
+    <text x="88" y="478" font-size="16" fill="#475569">所以点子组件只是按钮自己的点击，不会派发 click 这个自定义事件。</text>
+    <text x="64" y="528" font-size="16" fill="#475569">原文这一节开头有一行 [API] 链接，指向 vuejs.org 的「自定义事件」一节。</text>
+    <text x="64" y="558" font-size="16" fill="#475569">这一节共 2 个 html 代码块：第 1 个点不动（本卡），第 2 个用 $emit 派发（下一卡）。</text>
+
+    <rect x="40" y="622" width="1040" height="534" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="666" font-size="22" fill="#059669" font-weight="700">② 要想触发：通过子组件 $emit 来派发（第 2 个 html 代码块）</text>
+    <text x="64" y="706" font-size="17" fill="#1E293B">要想触发组件标签中的 click 事件需要通过子组件 $emit 来派发</text>
+    <rect x="64" y="724" width="992" height="146" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="758" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">template: '&lt;button @click="handleChildClick"&gt;Child&lt;/button&gt;', // 这里的click是原生事件</text>
+    <text x="88" y="790" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">handleChildClick() {</text>
+    <text x="88" y="822" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    this.$emit('click')</text>
+    <text x="88" y="854" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">}</text>
+    <rect x="64" y="892" width="290" height="128" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="928" font-size="18" fill="#059669" font-weight="700">子组件的按钮</text>
+    <text x="84" y="960" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">@click="handleChildClick"</text>
+    <text x="84" y="992" font-size="16" fill="#475569">这里的click是原生事件</text>
+    <line x1="360" y1="956" x2="420" y2="956" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <text x="390" y="1000" font-size="16" fill="#475569" text-anchor="middle">点击</text>
+    <rect x="430" y="892" width="290" height="128" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="450" y="928" font-size="18" fill="#059669" font-weight="700">自定义事件派发</text>
+    <text x="450" y="960" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit('click')</text>
+    <text x="450" y="992" font-size="16" fill="#475569">子组件 handleChildClick()</text>
+    <line x1="726" y1="956" x2="786" y2="956" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <text x="756" y="1000" font-size="16" fill="#475569" text-anchor="middle">派发</text>
+    <rect x="796" y="892" width="260" height="128" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="816" y="928" font-size="18" fill="#059669" font-weight="700">父组件收到</text>
+    <text x="816" y="960" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">handleClick()</text>
+    <text x="816" y="992" font-size="16" fill="#475569">里面是 alert('click')</text>
+    <text x="64" y="1060" font-size="17" fill="#1E293B">上面代码中，子组件内的 click 是原生点击事件，通过 $emit 派发 click</text>
+    <text x="64" y="1090" font-size="17" fill="#1E293B">自定义事件触发父组件的 handleClick()</text>
+    <text x="64" y="1132" font-size="16" fill="#475569">这一节两句话：第 1 句说点不动，第 2 句说「需要通过子组件 $emit 来派发」。</text>
+
+    <rect x="40" y="1184" width="1040" height="262" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1228" font-size="22" fill="#EA580C" font-weight="700">③ 速查：组件标签上的 v-on 事件怎么走</text>
+    <circle cx="74" cy="1258" r="5" fill="#EA580C"/>
+    <text x="92" y="1264" font-size="17" fill="#1E293B">点不动：@click="handleClick" 是自定义事件，子组件里没有 this.$emit('click')</text>
+    <circle cx="74" cy="1296" r="5" fill="#EA580C"/>
+    <text x="92" y="1302" font-size="17" fill="#1E293B">要触发：子组件 template 里的 @click 是原生事件，handleChildClick() 里 this.$emit('click')</text>
+    <circle cx="74" cy="1334" r="5" fill="#EA580C"/>
+    <text x="92" y="1340" font-size="17" fill="#1E293B">结果：父组件的 handleClick() 执行，弹出 alert('click')</text>
+    <text x="64" y="1386" font-size="16" fill="#475569">本图只转述原文第 1 节（1 个 ### 标题 + 2 句说明 + 2 个 html 代码块）。</text>
+    <text x="64" y="1416" font-size="16" fill="#475569">原文这一节标题用 v-on，代码里用 @click，两种写法原文都写了。</text>
+  </g>
+</svg>

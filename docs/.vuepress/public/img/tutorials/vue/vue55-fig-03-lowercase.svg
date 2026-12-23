@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1484" width="1120" height="1484" role="img" aria-label="图 3 自定义事件名会自动变小写：this.$emit 用 camelCase 的 myEvent 派发，而 my-component 上用 v-on:my-event 监听没有任何效果，因为 v-on 事件监听器在 DOM 模板中会被自动转换为全小写，v-on:myEvent 会变成 v-on:myevent，导致 myEvent 不可能被监听到，因此推荐始终使用 kebab-case 的事件名，并汇总三节速记与原文数字">
+  <title>图 3 自定义事件名会自动变小写（含总结）</title>
+  <desc>图 3 分三块：① 现象——当使用 camelCase（驼峰）命名的自定义函数 this.$emit('myEvent')，则监听这个名字的 kebab-case（烤串）版本是不会有任何效果的，代码块注释是没有效果；② 原因——v-on 事件监听器在 DOM 模板中会被自动转换为全小写（因为 HTML 是大小写不敏感的），所以 v-on:myEvent 将会变成 v-on:myevent，导致 myEvent 不可能被监听到，因此推荐始终使用 kebab-case（烤串）的事件名；③ 总结三节速记与原文数字：0 个二级小节、3 个三级小节、5 个代码块、2913 字节、123 行。</desc>
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1484" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 自定义事件名会自动变小写（含总结）</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：this.$emit('myEvent') 用 kebab-case 监听不会有任何效果</text>
+
+    <rect x="40" y="124" width="1040" height="430" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 现象：camelCase（驼峰）命名，kebab-case（烤串）监听没效果</text>
+    <text x="64" y="208" font-size="17" fill="#1E293B">当使用camelCase（驼峰）命名的自定义函数</text>
+    <rect x="64" y="224" width="992" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="272" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit('myEvent')</text>
+    <text x="64" y="340" font-size="17" fill="#1E293B">则监听这个名字的 kebab-case（烤串） 版本是不会有任何效果的：</text>
+    <rect x="64" y="356" width="992" height="100" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="392" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;!-- 没有效果 --&gt;</text>
+    <text x="88" y="426" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;my-component v-on:my-event="doSomething"&gt;&lt;/my-component&gt;</text>
+    <text x="64" y="490" font-size="16" fill="#475569">原文这一节有 2 个代码块：1 个 js 代码块只有一行 this.$emit('myEvent')，</text>
+    <text x="64" y="520" font-size="16" fill="#475569">1 个 html 代码块第一行的注释就是「没有效果」。</text>
+
+    <rect x="40" y="582" width="1040" height="430" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="626" font-size="22" fill="#059669" font-weight="700">② 原因：v-on 监听器在 DOM 模板中会被自动转换为全小写</text>
+    <text x="64" y="666" font-size="17" fill="#1E293B">v-on 事件监听器在 DOM 模板中会被自动转换为全小写</text>
+    <text x="64" y="696" font-size="17" fill="#1E293B">(因为 HTML 是大小写不敏感的)</text>
+    <rect x="64" y="716" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="754" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">v-on:myEvent</text>
+    <text x="84" y="790" font-size="16" fill="#475569">你写的（原文写法）</text>
+    <line x1="412" y1="768" x2="600" y2="768" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+    <text x="506" y="748" font-size="16" fill="#C2410C" text-anchor="middle">自动转换为全小写</text>
+    <text x="506" y="812" font-size="16" fill="#475569" text-anchor="middle">DOM 模板里</text>
+    <rect x="612" y="716" width="336" height="104" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="632" y="754" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">v-on:myevent</text>
+    <text x="632" y="790" font-size="16" fill="#475569">实际监听到的（全小写）</text>
+    <text x="64" y="860" font-size="17" fill="#1E293B">所以 v-on:myEvent 将会变成 v-on:myevent——</text>
+    <text x="64" y="890" font-size="17" fill="#1E293B">导致 myEvent 不可能被监听到。</text>
+    <text x="64" y="930" font-size="17" fill="#1E293B" font-weight="700">因此，我们推荐你始终使用 kebab-case（烤串） 的事件名。</text>
+    <text x="64" y="970" font-size="16" fill="#475569">这一段是原文这一节的结尾说明：先解释原因，再给出推荐。</text>
+
+    <rect x="40" y="1040" width="1040" height="420" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1084" font-size="22" fill="#EA580C" font-weight="700">③ 总结：三节速记与原文数字</text>
+    <circle cx="74" cy="1114" r="5" fill="#EA580C"/>
+    <text x="92" y="1120" font-size="17" fill="#1E293B">自定义事件：组件标签 @click 要子组件 this.$emit('click') 才触发</text>
+    <circle cx="74" cy="1156" r="5" fill="#EA580C"/>
+    <text x="92" y="1162" font-size="17" fill="#1E293B">.native：把自定义事件变为原生事件，点一下就触发 handleClick()</text>
+    <circle cx="74" cy="1198" r="5" fill="#EA580C"/>
+    <text x="92" y="1204" font-size="17" fill="#1E293B">事件名小写：v-on:myEvent 会变成 v-on:myevent，请始终用 kebab-case</text>
+    <rect x="64" y="1232" width="992" height="188" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="88" y="1270" font-size="16" fill="#1E293B">原文数字（命令实测）：0 个 ##、3 个 ###、0 个 ####、5 个代码块、0 张图、2913 字节、123 行。</text>
+    <text x="88" y="1304" font-size="16" fill="#1E293B">3 个 ### 是：在组件标签v-on绑定的事件是自定义事件 / 使自定义事件变为原生事件 /</text>
+    <text x="88" y="1336" font-size="16" fill="#1E293B">自定义事件名会自动变小写。</text>
+    <text x="88" y="1370" font-size="16" fill="#1E293B">5 个代码块 = 4 个 html + 1 个 js（this.$emit('myEvent')）。</text>
+    <text x="88" y="1402" font-size="16" fill="#475569">原文没有 ## 标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>
