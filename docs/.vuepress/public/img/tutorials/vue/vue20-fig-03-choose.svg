@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1020" width="1120" height="1020" role="img" aria-label="图 3 选型建议：同一个功能三者都能实现时，按原文表格的缓存、执行时机、实现复杂度对照，推荐使用计算属性">
+  <title>图 3 选型建议 / 决策流：三者都能实现时优先计算属性</title>
+  <desc>图 3 是决策流：起点是同一个功能计算属性、方法、侦听属性都能实现；然后对照原文表格三列——计算属性基于响应式依赖缓存、侦听属性有缓存但比计算属性复杂很多、方法每当触发重新渲染时总会再次执行函数；结论是原文推荐使用计算属性；最后是原文原句总结与 API 链接指向。</desc>
+  <rect width="1120" height="1020" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 选型建议：三者都能实现时，优先计算属性</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文 1 句推荐结论加 1 个三列表格整理的决策流</text>
+
+    <rect x="40" y="130" width="1040" height="118" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="176" font-size="20" fill="#2563EB" font-weight="700">起点：同一个功能，三种实现都可用</text>
+    <text x="64" y="216" font-size="17" fill="#1E293B">计算属性(computed) · 方法(methods) · 侦听属性(watch) 都能实现它</text>
+
+    <line x1="560" y1="256" x2="560" y2="286" stroke="#475569" stroke-width="2"/>
+    <polygon points="552,284 568,284 560,298" fill="#475569"/>
+
+    <rect x="40" y="302" width="1040" height="236" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="346" font-size="20" fill="#059669" font-weight="700">对照原文表格的三列</text>
+    <text x="64" y="388" font-size="17" fill="#1E293B">· 缓存：计算属性「基于它们的响应式依赖进行缓存」；侦听属性「有缓存」</text>
+    <text x="64" y="424" font-size="17" fill="#1E293B">· 执行时机：方法——「每当触发重新渲染时，调用方法将总会再次执行函数」</text>
+    <text x="64" y="460" font-size="17" fill="#1E293B">· 实现复杂度：侦听属性——「有缓存，但相比计算属性，实现起来要复杂很多」</text>
+    <text x="64" y="506" font-size="16" fill="#475569">原文只给三者都能实现时的选法；其他组合或场景原文没有展开。</text>
+
+    <line x1="560" y1="546" x2="560" y2="576" stroke="#475569" stroke-width="2"/>
+    <polygon points="552,574 568,574 560,588" fill="#475569"/>
+
+    <rect x="40" y="592" width="1040" height="120" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="636" font-size="20" fill="#EA580C" font-weight="700">结论：原文推荐使用计算属性</text>
+    <text x="64" y="676" font-size="17" fill="#1E293B">表格里写了缓存的两种实现（计算属性、侦听属性）中，侦听属性实现起来要复杂很多</text>
+
+    <line x1="560" y1="716" x2="560" y2="746" stroke="#475569" stroke-width="2"/>
+    <polygon points="552,744 568,744 560,758" fill="#475569"/>
+
+    <rect x="40" y="762" width="1040" height="170" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="804" font-size="19" fill="#2563EB" font-weight="700">总结（原文原句）</text>
+    <text x="64" y="842" font-size="17" fill="#1E293B">如果一个功能同时可以使用计算属性(computed)、方法(methods)、侦听属性(watch)</text>
+    <text x="64" y="874" font-size="17" fill="#1E293B">来实现的时候推荐使用计算属性。</text>
+    <text x="64" y="910" font-size="16" fill="#475569">原文 API 链接：Vue 2 文档「计算属性缓存 vs 方法」 · 原文 0 个代码块</text>
+
+    <text x="40" y="980" font-size="16" fill="#C2410C">本图只按原文表格的缓存、执行时机、复杂度三项做选择，不添加原文之外的 API 用法。</text>
+  </g>
+</svg>
