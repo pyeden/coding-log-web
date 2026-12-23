@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1140" viewBox="0 0 1120 1140" role="img" aria-label="图 2 axios 函数重载实现：AxiosInstance 增加两个参数的函数签名，request 函数用 typeof url === 'string' 分流，对外 request 接口不变">
+  <title>图 2 axios 函数重载：重载实现</title>
+  <desc>对应原文「重载实现」小节：AxiosInstance 增加 (url: string, config?: AxiosRequestConfig): AxiosPromise 签名；core/Axios.ts 的 request 改成 (url: any, config?: any)，判断 typeof url === 'string' 分流，对外接口不变。</desc>
+  <rect x="0" y="0" width="1120" height="1140" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 重载实现：接口签名与 request 实现</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「重载实现」小节：改 types/index.ts 与 core/Axios.ts 两处</text>
+  <rect x="48" y="116" width="1024" height="290" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① types/index.ts：AxiosInstance 增加一种函数定义</text>
+  <rect x="72" y="178" width="976" height="156" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="208" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosInstance extends Axios {</text>
+  <text x="92" y="234" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (config: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="286" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (url: string, config?: AxiosRequestConfig): AxiosPromise</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="372" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们增加一种函数的定义，它支持 2 个参数，其中 url 是必选参数，config 是可选参数。</text>
+  <rect x="48" y="422" width="1024" height="490" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="466" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② core/Axios.ts：修改 request 函数的实现</text>
+  <rect x="72" y="484" width="976" height="316" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="516" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">request(url: any, config?: any): AxiosPromise {</text>
+  <text x="92" y="542" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (typeof url === 'string') {</text>
+  <text x="92" y="568" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    if (!config) {</text>
+  <text x="92" y="594" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      config = {}</text>
+  <text x="92" y="620" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    }</text>
+  <text x="92" y="646" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    config.url = url</text>
+  <text x="92" y="672" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  } else {</text>
+  <text x="92" y="698" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    config = url</text>
+  <text x="92" y="724" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="750" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return dispatchRequest(config)</text>
+  <text x="92" y="776" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="836" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">我们把 request 函数的参数改成 2 个，url 和 config 都是 any 类型，config 还是可选参数。</text>
+  <text x="80" y="864" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">判断 url 是否为字符串类型；是则对 config 兜底为 {}，再把 url 添加到 config.url。</text>
+  <text x="80" y="892" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">如果 url 不是字符串类型，说明传入的就是单个参数，url 就是 config。</text>
+  <rect x="48" y="928" width="1024" height="170" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="972" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 要点：按 typeof url 分流，对外接口不变</text>
+  <text x="80" y="1008" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">这里要注意的是，我们虽然修改了 request 的实现，支持了 2 种参数，</text>
+  <text x="80" y="1036" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">但是我们对外提供的 request 接口仍然不变：可以理解为这仅仅是内部的实现的修改，</text>
+  <text x="80" y="1064" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#C2410C">与对外接口不必一致，只要保留实现兼容接口即可。</text>
+</svg>
