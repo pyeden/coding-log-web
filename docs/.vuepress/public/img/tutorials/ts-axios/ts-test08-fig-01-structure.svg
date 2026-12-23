@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1020" width="1120" height="1020" role="img" aria-label="图 1 mergeConfig 模块单元测试的结构：test/mergeConfig.spec.ts 的两条导入、describe('mergeConfig') 下的 9 个 test、断言工具与用例分层">
+  <title>图 1 mergeConfig 模块单元测试的结构</title>
+  <desc>图 1 分三张卡片：test/mergeConfig.spec.ts 的导入与依赖；describe('mergeConfig') 里 const defaults = axios.defaults 与 9 个 test 用例的层级（无 beforeEach / afterEach）；toEqual、toBe、not.toBe、toBeUndefined 等断言工具与用例分层。</desc>
+  <rect width="1120" height="1020" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 mergeConfig 单元测试结构：一个 describe、9 个 test</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · test/mergeConfig.spec.ts</text>
+
+    <rect x="40" y="132" width="1040" height="228" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 测试文件与导入</text>
+    <text x="64" y="208" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test/mergeConfig.spec.ts</text>
+    <text x="64" y="240" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import axios from '../src/index'</text>
+    <text x="64" y="272" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import mergeConfig from '../src/core/mergeConfig'</text>
+    <text x="64" y="304" font-size="18" fill="#1E293B">describe('mergeConfig') 下有 9 个 test 用例</text>
+    <text x="64" y="336" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="376" width="1040" height="386" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="414" font-size="22" fill="#059669" font-weight="700">② describe('mergeConfig') 的层级：无钩子，9 个 test</text>
+    <text x="64" y="448" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">describe('mergeConfig', () => {</text>
+    <text x="84" y="476" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">const defaults = axios.defaults</text>
+    <text x="84" y="502" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should accept undefined for second argument')</text>
+    <text x="84" y="528" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should accept an object for second argument')</text>
+    <text x="84" y="554" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should not leave references')</text>
+    <text x="84" y="580" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should allow setting request options')</text>
+    <text x="84" y="606" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should not inherit request options')</text>
+    <text x="84" y="632" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should return default headers if pass config2 with undefined')</text>
+    <text x="84" y="658" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should merge auth, headers with defaults')</text>
+    <text x="84" y="684" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should overwrite auth, headers with a non-object value')</text>
+    <text x="84" y="710" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test('should allow setting other options')</text>
+    <text x="64" y="736" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">})</text>
+
+    <rect x="40" y="778" width="1040" height="196" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="816" font-size="22" fill="#EA580C" font-weight="700">③ 断言工具与用例分层</text>
+    <text x="64" y="850" font-size="18" fill="#1E293B">断言工具：toEqual / toBe / not.toBe / toBeUndefined，均出自原文 9 个用例</text>
+    <text x="64" y="880" font-size="18" fill="#475569">写法：const merged = mergeConfig(defaults, config) 后逐条 expect(merged.xxx)</text>
+    <text x="64" y="910" font-size="18" fill="#475569">用例 1–5 围绕第二个参数与请求选项，用例 6–9 围绕 headers、auth 与 timeout</text>
+    <text x="64" y="940" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+  </g>
+</svg>
+

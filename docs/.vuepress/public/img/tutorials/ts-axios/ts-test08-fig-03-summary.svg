@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 960" width="1120" height="960" role="img" aria-label="图 3 mergeConfig 模块单元测试的要点总览：测试对象与结构、9 个用例的行为结论、覆盖率收尾与下一篇请求取消模块">
+  <title>图 3 mergeConfig 模块单元测试的要点总览</title>
+  <desc>图 3 分三张卡片：测试对象 mergeConfig、describe('mergeConfig') 的 9 个 test 与断言工具；默认等价、不复用引用、请求选项、非对象覆盖、auth 合并、timeout 六条结论；覆盖率提示与 deepMergeStrat 分支合并，末段引出下一篇取消模块。</desc>
+  <rect width="1120" height="960" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 mergeConfig 单元测试的要点总览：结构、结论与收尾</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · 全页一张图收束</text>
+
+    <rect x="40" y="132" width="1040" height="240" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 测试对象与结构</text>
+    <text x="64" y="208" font-size="17" fill="#1E293B">被测函数：mergeConfig(defaults, 第二个参数)，导入自 ../src/core/mergeConfig</text>
+    <text x="64" y="240" font-size="17" fill="#475569">结构：describe('mergeConfig') 内 const defaults = axios.defaults，9 个 test</text>
+    <text x="64" y="272" font-size="17" fill="#475569">断言工具：toEqual / toBe / not.toBe / toBeUndefined</text>
+    <text x="64" y="304" font-size="17" fill="#475569">原文没有 beforeEach / afterEach，也没有 mock 或异步等待</text>
+
+    <rect x="40" y="388" width="1040" height="290" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="428" font-size="22" fill="#059669" font-weight="700">② 9 个用例的行为结论</text>
+    <text x="64" y="464" font-size="18" fill="#1E293B">等价：第二参数 undefined 与 {} 都与 defaults 深度相等</text>
+    <text x="64" y="494" font-size="18" fill="#475569">引用：合并结果与 defaults、defaults.headers 都不是同一对象</text>
+    <text x="64" y="524" font-size="18" fill="#475569">请求选项：url、params、data 可设置，但不会被继承到合并结果</text>
+    <text x="64" y="554" font-size="18" fill="#475569">非对象覆盖：headers 传 'x-mock-header' 或 null 时整体取第二个值</text>
+    <text x="64" y="584" font-size="18" fill="#475569">auth 合并：一边为 undefined 取有的一边；两边完整取第二个</text>
+    <text x="64" y="614" font-size="18" fill="#475569">其他选项：timeout 123 直接写入合并结果</text>
+
+    <rect x="40" y="694" width="1040" height="210" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="734" font-size="22" fill="#EA580C" font-weight="700">③ 覆盖率收尾与下一步</text>
+    <text x="64" y="770" font-size="18" fill="#1E293B">覆盖率：提示 23 行的最后一个 else 未走到，两个分支合并后达到 100%</text>
+    <text x="64" y="800" font-size="18" fill="#475569">收尾：完成 mergeConfig 模块测试，下一节课测试取消模块相关代码</text>
+    <text x="64" y="830" font-size="18" fill="#475569">下一篇：09.请求取消模块单元测试，permalink /pages/6fa16aee29527032</text>
+    <text x="64" y="860" font-size="16" fill="#C2410C">原文末段与下一篇</text>
+  </g>
+</svg>
+
