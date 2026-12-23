@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1000" viewBox="0 0 1120 1000" role="img" aria-label="图2 transformRequest 函数实现：helpers/data.ts 的 transformRequest 在 isPlainObject 时返回 JSON.stringify(data)，helpers/util.js 的 isPlainObject 用 toString.call 判断 [object Object]，isObject 对 FormData 与 ArrayBuffer 也为 true 所以不用，helpers/url.ts 改用 isPlainObject 并注释 isObject" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 transformRequest 函数实现</title>
+  <desc>在 helpers/data.ts 实现 transformRequest：isPlainObject(data) 为真时返回 JSON.stringify(data)，否则返回 data；helpers/util.js 的 isPlainObject 用 toString.call(val) 等于 [object Object] 判断；不用 isObject 是因为它对 FormData、ArrayBuffer 这些类型也为 true，但这些类型不需要处理；helpers/url.ts 的值判断也改用 isPlainObject，helpers/util.js 的 isObject 被注释。</desc>
+  <rect x="0" y="0" width="1120" height="1000" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 transformRequest 函数实现</text>
+  <text x="40" y="82" font-size="17" fill="#475569">helpers/data.ts 写 transformRequest；helpers/util.js 写 isPlainObject；helpers/url.ts 同步改用 isPlainObject</text>
+
+  <rect x="40" y="104" width="1040" height="236" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="236" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① helpers/data.ts：transformRequest 工具箱</text>
+  <text x="66" y="170" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">import { isPlainObject } from './util'</text>
+  <text x="66" y="196" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function transformRequest (data: any): any {</text>
+  <text x="66" y="222" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  if (isPlainObject(data)) {</text>
+  <text x="66" y="248" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    return JSON.stringify(data)</text>
+  <text x="66" y="274" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  }</text>
+  <text x="66" y="300" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return data</text>
+  <text x="66" y="326" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="356" width="1040" height="180" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="356" width="10" height="180" rx="5" fill="#059669"/>
+  <text x="66" y="390" font-size="20" font-weight="700" fill="#059669">② helpers/util.js：isPlainObject 判断普通 JSON 对象</text>
+  <text x="66" y="422" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function isPlainObject (val: any): val is Object {</text>
+  <text x="66" y="448" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return toString.call(val) === '[object Object]'</text>
+  <text x="66" y="474" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="508" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">isObject（已注释）：// return val !== null &amp;&amp; typeof val === 'object'</text>
+
+  <rect x="40" y="552" width="1040" height="160" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="552" width="10" height="160" rx="5" fill="#EA580C"/>
+  <text x="66" y="586" font-size="20" font-weight="700" fill="#EA580C">③ 为什么不用 isObject？</text>
+  <text x="66" y="618" font-size="16" fill="#475569">isObject 的判断方式，对于 FormData、ArrayBuffer 这些类型判断也为 true</text>
+  <text x="66" y="650" font-size="16" fill="#475569">但是这些类型的数据我们是不需要做处理的</text>
+  <text x="66" y="682" font-size="16" fill="#C2410C">isPlainObject 的判断方式，只有我们定义的普通 JSON 对象才能满足</text>
+
+  <rect x="40" y="728" width="1040" height="140" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="728" width="10" height="140" rx="5" fill="#2563EB"/>
+  <text x="66" y="762" font-size="20" font-weight="700" fill="#2563EB">④ helpers/url.ts 与 helpers/util.js 的改动</text>
+  <text x="66" y="794" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">if (isDate(val)) { val = val.toISOString() } else if (isPlainObject(val)) { ... }</text>
+  <text x="66" y="826" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">// export function isObject (val: any): val is Object { ... }</text>
+
+  <rect x="40" y="884" width="1040" height="72" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="914" font-size="16" fill="#475569">既然现在 isObject 方法不再使用，我们先将其注释；helpers/url.ts 的值判断改用 isPlainObject 更合理</text>
+  <text x="64" y="940" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">transformRequest(config.data) → JSON.stringify(data) 或原样返回</text>
+</svg>

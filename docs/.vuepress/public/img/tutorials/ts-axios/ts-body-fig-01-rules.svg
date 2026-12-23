@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="图1 需求分析：请求 body 处理规则，说明 XMLHttpRequest 的 send 方法参数支持 Document 与 BodyInit（Blob、BufferSource、FormData、URLSearchParams、ReadableStream、USVString）以及无数据时传 null，最常用的是普通对象但需要转成 JSON 字符串" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：请求 body 处理规则</title>
+  <desc>XMLHttpRequest 的 send 方法用参数设置请求 body：参数支持 Document 和 BodyInit，BodyInit 包括 Blob、BufferSource、FormData、URLSearchParams、ReadableStream、USVString，没有数据时可以传 null；最常用的场景是传普通对象，但 data 不能直接传给 send，需要转换成 JSON 字符串。</desc>
+  <rect x="0" y="0" width="1120" height="700" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：请求 body 处理规则</text>
+  <text x="40" y="82" font-size="17" fill="#475569">XMLHttpRequest 的 send 方法用参数设置请求 body；普通对象不能直接传给 send</text>
+
+  <rect x="40" y="104" width="1040" height="160" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="160" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① send 的参数类型：Document 与 BodyInit</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">参数支持 Document 和 BodyInit 类型，没有数据的时候还可以传入 null</text>
+  <text x="66" y="204" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">BodyInit：Blob、BufferSource、FormData、URLSearchParams、ReadableStream、USVString</text>
+  <text x="66" y="236" font-size="16" fill="#475569">send 方法的参数就是请求 body 数据</text>
+
+  <rect x="40" y="280" width="1040" height="170" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="280" width="10" height="170" rx="5" fill="#059669"/>
+  <text x="66" y="314" font-size="20" font-weight="700" fill="#059669">② 最常用场景：传一个普通对象给服务端</text>
+  <text x="66" y="348" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post', data: { a: 1, b: 2 } })</text>
+  <text x="66" y="380" font-size="16" fill="#475569">这个时候 data 是不能直接传给 send 函数的</text>
+  <text x="66" y="412" font-size="16" fill="#059669">→ 我们需要把它转换成 JSON 字符串</text>
+
+  <rect x="40" y="466" width="1040" height="140" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="466" width="10" height="140" rx="5" fill="#EA580C"/>
+  <text x="66" y="500" font-size="20" font-weight="700" fill="#EA580C">③ 结论：对 request 中的 data 做一层转换</text>
+  <text x="66" y="534" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">helpers/data.ts → transformRequest(data)</text>
+  <text x="66" y="566" font-size="16" fill="#C2410C">只有普通对象才 JSON.stringify，其它类型原样返回</text>
+
+  <rect x="40" y="622" width="1040" height="56" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="656" font-size="16" fill="#475569">落点：需求分析之后进入 transformRequest 函数实现，新建 helpers/data.ts</text>
+</svg>

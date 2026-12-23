@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1120" viewBox="0 0 1120 1120" role="img" aria-label="图3 实现请求 body 处理逻辑与编写 demo：index.ts 里 processConfig 调用 transformRequestData 处理 config.data；examples/base/app.ts 有 2 段请求，/base/post 传普通对象、/base/buffer 传 Int32Array；examples/server.js 有 2 个路由；实测 /base/buffer 能拿到数据而 /base/post 返回空对象，因为 Content-Type 是 text/plain;charset=UTF-8" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 实现请求 body 处理逻辑与编写 demo</title>
+  <desc>index.ts 里 processConfig 在 config.url 之后执行 config.data = transformRequestData(config)，transformRequestData 返回 transformRequest(config.data)；examples/base/app.ts 添加 2 段请求：/base/post 的 data 是普通对象，/base/buffer 的 data 是 Int32Array([21, 31])；examples/server.js 添加 router.post('/base/post') 与 router.post('/base/buffer') 两个路由；运行 demo 后 /base/buffer 能拿到数据，/base/post 的 response 返回空对象，原因是请求 header 的 Content-Type 是 text/plain;charset=UTF-8。</desc>
+  <rect x="0" y="0" width="1120" height="1120" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 实现请求 body 处理逻辑与编写 demo</text>
+  <text x="40" y="82" font-size="17" fill="#475569">index.ts 处理 config.data，examples 里写 2 段请求与 2 个路由，最后看实测结果</text>
+
+  <rect x="40" y="104" width="1040" height="268" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="268" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="20" font-weight="700" fill="#2563EB">① index.ts：在 processConfig 里处理 config.data</text>
+  <text x="66" y="170" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">import { transformRequest } from './helpers/data'</text>
+  <text x="66" y="196" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function processConfig (config: AxiosRequestConfig): void {</text>
+  <text x="66" y="222" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config.url = transformURL(config)</text>
+  <text x="66" y="248" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config.data = transformRequestData(config)</text>
+  <text x="66" y="274" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="300" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function transformRequestData (config: AxiosRequestConfig): any {</text>
+  <text x="66" y="326" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return transformRequest(config.data)</text>
+
+  <rect x="40" y="388" width="1040" height="180" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="388" width="10" height="180" rx="5" fill="#059669"/>
+  <text x="66" y="422" font-size="20" font-weight="700" fill="#059669">② examples/base/app.ts：添加 2 段代码</text>
+  <text x="66" y="454" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post', data: { a: 1, b: 2 } })</text>
+  <text x="66" y="482" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">const arr = new Int32Array([21, 31])</text>
+  <text x="66" y="510" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/buffer', data: arr })</text>
+  <text x="66" y="542" font-size="16" fill="#475569">第 1 段 data 是普通对象；第 2 段 data 是 Int32Array，可直接传给 send</text>
+
+  <rect x="40" y="584" width="1040" height="180" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="584" width="10" height="180" rx="5" fill="#EA580C"/>
+  <text x="66" y="618" font-size="20" font-weight="700" fill="#EA580C">③ examples/server.js：添加 2 个路由</text>
+  <text x="66" y="650" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">router.post('/base/post', ...) → res.json(req.body)</text>
+  <text x="66" y="678" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">router.post('/base/buffer', ...) → req.on('data') 收集 chunk</text>
+  <text x="66" y="706" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">req.on('end') → let buf = Buffer.concat(msg) → res.json(buf.toJSON())</text>
+  <text x="66" y="738" font-size="16" fill="#C2410C">两个路由分别针对这两种请求，返回请求传入的数据</text>
+
+  <rect x="40" y="780" width="1040" height="220" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="780" width="10" height="220" rx="5" fill="#2563EB"/>
+  <text x="66" y="814" font-size="20" font-weight="700" fill="#2563EB">④ 实测结果：npm run dev 打开浏览器运行 demo</text>
+  <text x="66" y="846" font-size="16" fill="#059669">/base/buffer 的请求是可以拿到数据</text>
+  <text x="66" y="878" font-size="16" fill="#EA580C">base/post 请求的 response 里却返回的是一个空对象</text>
+  <text x="66" y="910" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">原因：请求 header 的 Content-Type 是 text/plain;charset=UTF-8</text>
+  <text x="66" y="942" font-size="16" fill="#475569">→ 服务端接受到请求并不能正确解析请求 body 的数据</text>
+  <text x="66" y="974" font-size="16" fill="#C2410C">下一节课我们来实现对请求 header 的处理</text>
+
+  <rect x="40" y="1016" width="1040" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1046" font-size="16" fill="#475569">调用链：processConfig → transformRequestData → transformRequest</text>
+  <text x="64" y="1072" font-size="16" fill="#475569">demo 文件：examples/base/app.ts 与 examples/server.js</text>
+</svg>
