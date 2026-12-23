@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1470" width="1120" height="1470" role="img" aria-label="图 2 选项合并：数据递归合并以组件优先、同名钩子合并为数组且混入先调用、对象选项键名冲突取组件键值对">
+  <title>图 2 选项合并：数据、钩子与值为对象的选项</title>
+  <desc>图 2 分三块：① 数据对象递归合并，冲突时以组件数据优先——mixin 的 message 为 hello、foo 为 abc，组件的 message 为 goodbye、bar 为 def，this.$data 输出 message 为 goodbye、foo 为 abc、bar 为 def；② 同名钩子函数合并为一个数组因此都将被调用，混入对象钩子在组件自身钩子之前调用，输出先混入后组件；③ methods、components、directives 合并为同一个对象，键名冲突取组件对象的键值对，vm.foo 为 foo、vm.bar 为 bar、vm.conflicting 为 from self，Vue.extend 同样策略。</desc>
+  <rect width="1120" height="1470" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 选项合并：数据、钩子与值为对象的选项</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：## 选项合并（3 个 js 代码块 + 3 段说明 + 收尾「Vue.extend() 也使用同样的策略」）</text>
+
+    <rect x="40" y="116" width="1040" height="604" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 数据对象：递归合并，冲突时以组件数据优先（代码块 2，23 行）</text>
+    <rect x="64" y="176" width="340" height="250" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="86" y="214">var mixin = {</text>
+      <text x="86" y="244">&#160;&#160;data: function () {</text>
+      <text x="86" y="274">&#160;&#160;&#160;&#160;return {</text>
+      <text x="86" y="304">&#160;&#160;&#160;&#160;&#160;&#160;message: 'hello',</text>
+      <text x="86" y="334">&#160;&#160;&#160;&#160;&#160;&#160;foo: 'abc'</text>
+      <text x="86" y="364">&#160;&#160;&#160;&#160;}</text>
+      <text x="86" y="394">&#160;&#160;}</text>
+      <text x="86" y="424">}</text>
+    </g>
+    <rect x="420" y="176" width="636" height="448" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="442" y="214">new Vue({</text>
+      <text x="442" y="244">&#160;&#160;mixins: [mixin],</text>
+      <text x="442" y="274">&#160;&#160;data: function () {</text>
+      <text x="442" y="304">&#160;&#160;&#160;&#160;return {</text>
+      <text x="442" y="334">&#160;&#160;&#160;&#160;&#160;&#160;message: 'goodbye',</text>
+      <text x="442" y="364">&#160;&#160;&#160;&#160;&#160;&#160;bar: 'def'</text>
+      <text x="442" y="394">&#160;&#160;&#160;&#160;}</text>
+      <text x="442" y="424">&#160;&#160;},</text>
+      <text x="442" y="454">&#160;&#160;created: function () {</text>
+      <text x="442" y="484">&#160;&#160;&#160;&#160;console.log(this.$data)</text>
+      <text x="442" y="514">&#160;&#160;&#160;&#160;// =&gt; { message: "goodbye", foo: "abc", bar: "def" }</text>
+      <text x="442" y="544">&#160;&#160;&#160;&#160;// message同名，组件数据优先，而foo被混入</text>
+      <text x="442" y="574">&#160;&#160;}</text>
+      <text x="442" y="604">})</text>
+    </g>
+    <text x="64" y="664" font-size="16" fill="#1E293B">合并结果：{ message: "goodbye", foo: "abc", bar: "def" } —— message 同名取组件，foo 被混入，bar 来自组件</text>
+    <text x="64" y="694" font-size="16" fill="#1E293B">原文加粗原句：数据对象在内部会进行递归合并，并在发生冲突时以组件数据优先</text>
+
+    <rect x="40" y="744" width="1040" height="368" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="784" font-size="22" fill="#059669" font-weight="700">② 同名钩子：合并为一个数组，混入对象的钩子先调用（代码块 3，15 行）</text>
+    <rect x="64" y="804" width="520" height="220" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="86" y="840">var mixin = {</text>
+      <text x="86" y="870">&#160;&#160;created: function () {</text>
+      <text x="86" y="900">&#160;&#160;&#160;&#160;console.log('混入对象的钩子被调用')</text>
+      <text x="86" y="930">&#160;&#160;}</text>
+      <text x="86" y="960">}</text>
+    </g>
+    <rect x="608" y="804" width="448" height="220" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="630" y="840">new Vue({</text>
+      <text x="630" y="870">&#160;&#160;mixins: [mixin],</text>
+      <text x="630" y="900">&#160;&#160;created: function () {</text>
+      <text x="630" y="930">&#160;&#160;&#160;&#160;console.log('组件钩子被调用')</text>
+      <text x="630" y="960">&#160;&#160;}</text>
+      <text x="630" y="990">})</text>
+    </g>
+    <text x="64" y="1056" font-size="16" fill="#1E293B">原文加粗原句：同名钩子函数将合并为一个数组，因此都将被调用；混入对象的钩子将在组件自身钩子之前调用</text>
+    <text x="64" y="1086" font-size="16" fill="#1E293B">输出顺序（原文两行注释）：先 "混入对象的钩子被调用"，后 "组件钩子被调用"</text>
+
+    <rect x="40" y="1136" width="1040" height="310" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1176" font-size="22" fill="#EA580C" font-weight="700">③ 值为对象的选项：合并为同一对象，键名冲突取组件键值对（代码块 4，26 行节选）</text>
+    <rect x="64" y="1196" width="992" height="130" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="86" y="1232">vm.foo() // =&gt; "foo"</text>
+      <text x="86" y="1262">vm.bar() // =&gt; "bar"</text>
+      <text x="86" y="1292">vm.conflicting() // =&gt; "from self"</text>
+    </g>
+    <text x="64" y="1358" font-size="16" fill="#1E293B">原文正文：methods、components 和 directives，将被合并为同一个对象；两个对象键名冲突时，取组件对象的键值对</text>
+    <text x="64" y="1388" font-size="16" fill="#1E293B">同名方法 conflicting：混入写 console.log('from mixin')，组件写 console.log('from self')，输出 "from self"</text>
+    <text x="64" y="1418" font-size="16" fill="#1E293B">原文收尾：注意：Vue.extend() 也使用同样的策略进行合并（第 134 行）</text>
+  </g>
+</svg>

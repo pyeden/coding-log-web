@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1486" width="1120" height="1486" role="img" aria-label="图 1 Mixin 基础：混入对象的定义、mixins 数组局部混入写法与原文要点">
+  <title>图 1 Mixin 基础：混入对象定义与 mixins 数组混入</title>
+  <desc>图 1 分三块：① 原文代码块 1 逐字 18 行——var myMixin 定义（created 调 this.hello，methods 里 hello 打印 hello from mixin!）与 var Component = Vue.extend({ mixins: [myMixin] })，new Component() 输出 hello from mixin!；② 原文引用块与通俗讲——组件选项指 data、created、methods 等，可用 this.$options 查看，原文只演示 mixins 数组的局部混入、没有全局混入；③ 原文位置与实测数字：3 个 ##、0 个 ###、0 个 ####、6 个围栏代码块（全 js）、0 张图、4018 字节、186 行。</desc>
+  <rect width="1120" height="1486" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 Mixin 基础：混入对象定义与 mixins 数组混入</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：## 基础（混入定义 + 引用块 + 例子 + 通俗讲），代码块 1 共 18 行（第 26–45 行）</text>
+
+    <rect x="40" y="116" width="1040" height="688" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 定义混入对象与混入到组件（原文代码块 1 逐字，18 行）</text>
+    <rect x="64" y="176" width="992" height="356" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="86" y="214">// 定义一个混入对象</text>
+      <text x="86" y="244">var myMixin = {</text>
+      <text x="86" y="274">&#160;&#160;created: function () {</text>
+      <text x="86" y="304">&#160;&#160;&#160;&#160;this.hello()</text>
+      <text x="86" y="334">&#160;&#160;},</text>
+      <text x="86" y="364">&#160;&#160;methods: {</text>
+      <text x="86" y="394">&#160;&#160;&#160;&#160;hello: function () {</text>
+      <text x="86" y="424">&#160;&#160;&#160;&#160;&#160;&#160;console.log('hello from mixin!')</text>
+      <text x="86" y="454">&#160;&#160;&#160;&#160;}</text>
+      <text x="86" y="484">&#160;&#160;}</text>
+      <text x="86" y="514">}</text>
+    </g>
+    <rect x="64" y="548" width="992" height="236" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve">
+      <text x="86" y="586">// 定义一个使用混入对象的组件</text>
+      <text x="86" y="616">var Component = Vue.extend({</text>
+      <text x="86" y="646">&#160;&#160;mixins: [myMixin]</text>
+      <text x="86" y="676">})</text>
+      <text x="86" y="706"> </text>
+      <text x="86" y="736">var component = new Component() // =&gt; "hello from mixin!"</text>
+    </g>
+
+    <rect x="40" y="828" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="868" font-size="22" fill="#059669" font-weight="700">② 原文引用块、通俗讲与用词核对（## 基础 的正文）</text>
+    <rect x="64" y="888" width="488" height="300" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="924" font-size="17" fill="#059669" font-weight="700">原文原句（逐字）</text>
+    <text x="86" y="958" font-size="16" fill="#1E293B">混入 (mixin) 提供了一种非常灵活的方式，</text>
+    <text x="86" y="986" font-size="16" fill="#1E293B">来分发 Vue 组件中的可复用功能。</text>
+    <text x="86" y="1014" font-size="16" fill="#1E293B">一个混入对象可以包含任意组件选项。</text>
+    <text x="86" y="1042" font-size="16" fill="#1E293B">当组件使用混入对象时，所有混入对象</text>
+    <text x="86" y="1070" font-size="16" fill="#1E293B">的选项将被“混合”进入该组件本身的选项。</text>
+    <text x="86" y="1106" font-size="16" fill="#1E293B">通俗讲：把组件的部分代码抽离出来，</text>
+    <text x="86" y="1134" font-size="16" fill="#1E293B">再"混合"进入组件；多个组件有相同选项</text>
+    <text x="86" y="1162" font-size="16" fill="#1E293B">代码时，可抽离到一个文件再混入每个组件。</text>
+    <rect x="576" y="888" width="480" height="300" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="598" y="924" font-size="17" fill="#059669" font-weight="700">用词核对（原文有 / 原文没有）</text>
+    <text x="598" y="958" font-size="16" fill="#1E293B">有：混入 (mixin)、混入对象、组件选项、</text>
+    <text x="598" y="986" font-size="16" fill="#1E293B">this.$options、Vue.extend、mixins: [myMixin]</text>
+    <text x="598" y="1018" font-size="16" fill="#1E293B">组件的 mixins: [myMixin] 在第 41 行</text>
+    <text x="598" y="1050" font-size="16" fill="#1E293B">没有：「全局混入」「局部混入」「Vue.mixin」</text>
+    <text x="598" y="1078" font-size="16" fill="#1E293B">原文只演示 mixins 数组的局部混入写法</text>
+    <text x="598" y="1110" font-size="16" fill="#475569">本图不补写全局混入示例，避免编造</text>
+    <text x="598" y="1142" font-size="16" fill="#475569">标题：# Mixin混入（第 14 行）</text>
+    <text x="64" y="1222" font-size="16" fill="#475569">原文位置：定义段第 18 行紧接 &lt;!-- more --&gt;（第 19 行）；加粗「通俗讲」段第 47 行，之后 3 个空行（第 48–50 行）</text>
+
+    <rect x="40" y="1272" width="1040" height="190" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1312" font-size="22" fill="#EA580C" font-weight="700">③ 原文位置与命令实测数字</text>
+    <text x="64" y="1348" font-size="16" fill="#1E293B">原文：3 个 ##、0 个 ###、0 个 ####、6 个围栏代码块（全 js）、0 张图、4018 字节、186 行</text>
+    <text x="64" y="1378" font-size="16" fill="#1E293B">代码块行数（按原文顺序）：18、23、15、26、25、10；## 基础 = 第 16–47 行，代码块 1 = 第 26–45 行</text>
+    <text x="64" y="1408" font-size="16" fill="#1E293B">## 选项合并 = 第 51–134 行；## 某项目中使用的Mixin示例 = 第 141–186 行</text>
+    <text x="64" y="1438" font-size="16" fill="#C2410C">本页新增：3 张 SVG、9 条读图指引、3 个练习（9 个验收点）、5 题自检、17 条术语表</text>
+  </g>
+</svg>
