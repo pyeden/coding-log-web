@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1288" viewBox="0 0 1120 1288" role="img" aria-label="图 3 解构：解构数组（let [first, second] = input、剩余变量 ...rest、忽略元素）、对象解构（let { a, b } = o、...passthrough）、属性重命名（let { a: newName1, b: newName2 } = o，冒号不是指示类型的）、默认值（let { a, b = 1001 } = wholeObject）。">
+<title>图 3 解构：数组、对象、属性重命名与默认值</title>
+<desc>按原文解构画出四个小节：解构数组的 let input = [1, 2]、let [first, second] = input 输出 1 和 2，以及 let [first, ...rest] = [1, 2, 3, 4]、let [first] = [1, 2, 3, 4]、let [, second, , fourth] = [1, 2, 3, 4]；对象解构 let o = { a: 'foo', b: 12, c: 'bar' } 与 let { a, b } = o，剩余变量 let { a, ...passthrough } = o；属性重命名 let { a: newName1, b: newName2 } = o，冒号不是指示类型的，类型写作 let {a, b}: {a: string, b: number} = o；默认值 function keepWholeObject(wholeObject: { a: string, b?: number }) 与 let { a, b = 1001 } = wholeObject。</desc>
+<rect width="1120" height="1288" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 解构：数组、对象、属性重命名与默认值</text>
+<text x="40" y="88" font-size="17" fill="#475569">原文「解构」中解构数组、对象解构、属性重命名、默认值四节的示例</text>
+<rect x="32" y="106" width="1056" height="344" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">解构数组</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 解构 / 解构数组</text>
+<rect x="56" y="150" width="1008" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="170" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let input = [1, 2]</text>
+<text x="74" y="194" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let [first, second] = input</text>
+<text x="74" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(first) // outputs 1</text>
+<text x="74" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(second) // outputs 2</text>
+<text x="56" y="292" font-size="16" fill="#334155">这创建了 2 个命名变量 first 和 second，相当于使用了索引，但更为方便</text>
+<rect x="56" y="302" width="1008" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="322" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let [first, ...rest] = [1, 2, 3, 4]</text>
+<text x="74" y="346" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let [first] = [1, 2, 3, 4]</text>
+<text x="74" y="370" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let [, second, , fourth] = [1, 2, 3, 4]</text>
+<text x="56" y="420" font-size="16" fill="#334155">在数组里使用 ... 语法创建剩余变量，也可以忽略你不关心的尾随元素或其它元素</text>
+<rect x="32" y="462" width="1056" height="368" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="496" font-size="22" fill="#047857" font-weight="700">对象解构</text>
+<text x="1064" y="496" font-size="16" fill="#475569" text-anchor="end">原文 § 解构 / 对象解构</text>
+<rect x="56" y="506" width="1008" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="526" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let o = {</text>
+<text x="74" y="550" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    a: 'foo',</text>
+<text x="74" y="574" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    b: 12,</text>
+<text x="74" y="598" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    c: 'bar'</text>
+<text x="74" y="622" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="646" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let { a, b } = o</text>
+<text x="56" y="696" font-size="16" fill="#334155">通过 o.a 和 o.b 创建了 a 和 b；如果你不需要 c 你可以忽略它</text>
+<rect x="56" y="706" width="1008" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="726" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let { a, ...passthrough } = o</text>
+<text x="74" y="750" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let total = passthrough.b + passthrough.c.length</text>
+<text x="56" y="800" font-size="16" fill="#334155">在对象里使用 ... 语法创建剩余变量</text>
+<rect x="32" y="842" width="1056" height="224" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="876" font-size="22" fill="#C2410C" font-weight="700">属性重命名</text>
+<text x="1064" y="876" font-size="16" fill="#475569" text-anchor="end">原文 § 解构 / 属性重命名</text>
+<rect x="56" y="886" width="1008" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="906" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let { a: newName1, b: newName2 } = o</text>
+<text x="56" y="956" font-size="16" fill="#334155">把 a: newName1 读做「a 作为 newName1」，方向是从左到右，好像写成了 let newName1 = o.a</text>
+<text x="56" y="978" font-size="16" fill="#334155">这里的冒号不是指示类型的；指定类型仍要在其后写上完整的模式</text>
+<rect x="56" y="988" width="1008" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1008" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let {a, b}: {a: string, b: number} = o</text>
+<rect x="32" y="1078" width="1056" height="192" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1112" font-size="22" fill="#047857" font-weight="700">默认值</text>
+<text x="1064" y="1112" font-size="16" fill="#475569" text-anchor="end">原文 § 解构 / 默认值</text>
+<rect x="56" y="1122" width="1008" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1142" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function keepWholeObject(wholeObject: { a: string, b?: number }) {</text>
+<text x="74" y="1166" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  let { a, b = 1001 } = wholeObject</text>
+<text x="74" y="1190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1240" font-size="16" fill="#334155">默认值可以让你在属性为 undefined 时使用缺省值；即使 b 为 undefined，a 和 b 都会有值</text>
+</g>
+</svg>

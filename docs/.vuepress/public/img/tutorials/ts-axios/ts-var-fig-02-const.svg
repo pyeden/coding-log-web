@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="844" viewBox="0 0 1120 844" role="img" aria-label="图 2 const 声明与 let vs. const：const numLivesForCat = 9 与 const kitty 对象，给 kitty 重新赋值是 Error、kitty.name = 'Jerry' 与 kitty.numLives-- 是 OK；使用最小特权原则，所有变量除了你计划去修改的都应该使用 const。">
+<title>图 2 const 声明与 let vs. const</title>
+<desc>按原文 const 声明与 let vs. const 画出：const numLivesForCat = 9；const kitty = { name: 'Kitty', numLives: numLivesForCat }，重新赋值 kitty = { name: 'Tommy', numLives: numLivesForCat } 是 Error，kitty.name = 'Jerry' 与 kitty.numLives-- 是 OK，const 变量的内部状态是可修改的；最小特权原则：所有变量除了你计划去修改的都应该使用 const，使用 const 更容易推测数据的流动；let 与 const 的写法与能否重新赋值对照。</desc>
+<rect width="1120" height="844" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 const 声明与 let vs. const</text>
+<text x="40" y="88" font-size="17" fill="#475569">原文「const 声明」与「let vs. const」的示例与要点</text>
+<rect x="32" y="106" width="1056" height="474" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">const 声明：赋值后不能再改变</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § const 声明</text>
+<text x="56" y="162" font-size="16" fill="#334155">它们拥有与 let 相同的作用域规则，但是不能对它们重新赋值</text>
+<rect x="56" y="172" width="1008" height="338" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="192" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">const numLivesForCat = 9</text>
+<text x="74" y="216" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">const kitty = {</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  name: 'Kitty',</text>
+<text x="74" y="264" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  numLives: numLivesForCat</text>
+<text x="74" y="288" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="312" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// Error</text>
+<text x="74" y="336" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">kitty = {</text>
+<text x="74" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  name: 'Tommy',</text>
+<text x="74" y="384" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  numLives: numLivesForCat</text>
+<text x="74" y="408" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">};</text>
+<text x="74" y="432" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// OK</text>
+<text x="74" y="456" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">kitty.name = 'Jerry'</text>
+<text x="74" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">kitty.numLives--</text>
+<rect x="56" y="518" width="1008" height="40" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+<text x="74" y="544" font-size="16" fill="#C2410C">实际上 const 变量的内部状态是可修改的；TypeScript 允许你将对象的成员设置成只读的</text>
+<rect x="32" y="592" width="1056" height="234" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="626" font-size="22" fill="#047857" font-weight="700">let vs. const：使用最小特权原则</text>
+<text x="1064" y="626" font-size="16" fill="#475569" text-anchor="end">原文 § let vs. const</text>
+<text x="56" y="648" font-size="16" fill="#334155">所有变量除了你计划去修改的都应该使用 const</text>
+<text x="56" y="670" font-size="16" fill="#334155">如果一个变量不需要对它写入，那么其它使用这些代码的人也不能够写入它们</text>
+<text x="56" y="692" font-size="16" fill="#334155">使用 const 也可以让我们更容易的推测数据的流动</text>
+<rect x="56" y="702" width="1008" height="102" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="56" y="702" width="250" height="34" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="725" font-size="16" fill="#047857" font-weight="700">声明</text>
+<rect x="56" y="736" width="250" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="759" font-size="16" fill="#334155">let</text>
+<rect x="56" y="770" width="250" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="793" font-size="16" fill="#334155">const</text>
+<rect x="306" y="702" width="470" height="34" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="318" y="725" font-size="16" fill="#047857" font-weight="700">写法</text>
+<rect x="306" y="736" width="470" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="318" y="759" font-size="16" fill="#334155">除了名字不同外，let 与 var 的写法一致</text>
+<rect x="306" y="770" width="470" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="318" y="793" font-size="16" fill="#334155">与 let 相同的作用域规则</text>
+<rect x="776" y="702" width="288" height="34" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="788" y="725" font-size="16" fill="#047857" font-weight="700">能否重新赋值</text>
+<rect x="776" y="736" width="288" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="788" y="759" font-size="16" fill="#334155">可以</text>
+<rect x="776" y="770" width="288" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="788" y="793" font-size="16" fill="#334155">不能</text>
+</g>
+</svg>

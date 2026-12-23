@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1766" viewBox="0 0 1120 1766" role="img" aria-label="图 1 var 与 let：var 的函数作用域规则与捕获变量怪异之处（输出十行 10、IIFE 解决），let 的块作用域与暂时性死区、重定义及屏蔽、每次迭代的新作用域（输出 0 到 9）。">
+<title>图 1 var 与 let：作用域规则、怪异捕获、块作用域与屏蔽</title>
+<desc>按原文 var 声明与 let 声明画出：function f(shouldInitialize) 里 if 语句中的 var x 可以从语句外访问，f(true) 返回 10、f(false) 返回 undefined；for (var i = 0; i &lt; 10; i++) 的 setTimeout 输出十行 10，用立即执行的函数表达式（IIFE）捕获每次迭代的 i；let 的块作用域示例 a: 100、b = a + 1、b 在这里不存在；暂时性死区 a++ TS2448；重定义 let x = 10 与 let x = 20 报错，屏蔽示例 f(false, 0) 返回 0、f(true, 0) 返回 100；for (let i = 0; i &lt; 10 ; i++) 输出 0 到 9。</desc>
+<rect width="1120" height="1766" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 var 与 let：作用域规则、怪异捕获、块作用域与屏蔽</text>
+<text x="40" y="88" font-size="17" fill="#475569">示例与要点均取自原文「var 声明」与「let 声明」各小节</text>
+<rect x="32" y="106" width="1056" height="312" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">var 声明：作用域规则（函数作用域）</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § var 声明 / 作用域规则</text>
+<text x="56" y="162" font-size="16" fill="#334155">var 声明的作用域是函数作用域，函数参数也使用函数作用域</text>
+<rect x="56" y="172" width="1008" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="192" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(shouldInitialize) {</text>
+<text x="74" y="216" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  if (shouldInitialize) {</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    var x = 10</text>
+<text x="74" y="264" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="288" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x</text>
+<text x="74" y="312" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="336" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">f(true)  // returns '10'</text>
+<text x="74" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">f(false) // returns 'undefined'</text>
+<rect x="32" y="430" width="1056" height="282" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="464" font-size="22" fill="#1D4ED8" font-weight="700">var 声明：捕获变量怪异之处</text>
+<text x="1064" y="464" font-size="16" fill="#475569" text-anchor="end">原文 § var 声明 / 捕获变量怪异之处</text>
+<rect x="56" y="474" width="1008" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="494" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">for (var i = 0; i &lt; 10; i++) {</text>
+<text x="74" y="518" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  setTimeout(function() {</text>
+<text x="74" y="542" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log(i)</text>
+<text x="74" y="566" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }, 100 * i)</text>
+<text x="74" y="590" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="640" font-size="16" fill="#334155">for 循环结束后 i 的值为 10，所以当函数被调用的时候，它会打印出 10</text>
+<rect x="56" y="650" width="1008" height="40" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+<text x="74" y="676" font-size="16" fill="#C2410C">解决：使用立即执行的函数表达式（IIFE）来捕获每次迭代时 i 的值</text>
+<rect x="32" y="724" width="1056" height="402" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="758" font-size="22" fill="#047857" font-weight="700">let 声明：块作用域</text>
+<text x="1064" y="758" font-size="16" fill="#475569" text-anchor="end">原文 § let 声明 / 块作用域</text>
+<text x="56" y="780" font-size="16" fill="#334155">用 let 声明一个变量，它使用的是块作用域</text>
+<rect x="56" y="790" width="1008" height="266" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="810" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(input: boolean) {</text>
+<text x="74" y="834" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  let a = 100</text>
+<text x="74" y="858" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  if (input) {</text>
+<text x="74" y="882" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    // OK: 仍然能访问到 a</text>
+<text x="74" y="906" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let b = a + 1</text>
+<text x="74" y="930" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return b</text>
+<text x="74" y="954" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="978" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  // Error: 'b' 在这里不存在</text>
+<text x="74" y="1002" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return b</text>
+<text x="74" y="1026" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="56" y="1064" width="1008" height="40" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+<text x="74" y="1090" font-size="16" fill="#C2410C">暂时性死区：a++ // TS2448: Block-scoped variable 'a' used before its declaration.</text>
+<rect x="32" y="1138" width="1056" height="358" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1172" font-size="22" fill="#047857" font-weight="700">let 声明：重定义及屏蔽</text>
+<text x="1064" y="1172" font-size="16" fill="#475569" text-anchor="end">原文 § let 声明 / 重定义及屏蔽</text>
+<text x="56" y="1194" font-size="16" fill="#334155">let x = 10 之后再 let x = 20：错误，不能在 1 个作用域里多次声明 x</text>
+<rect x="56" y="1204" width="1008" height="242" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1224" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(condition, x) {</text>
+<text x="74" y="1248" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  if (condition) {</text>
+<text x="74" y="1272" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let x = 100</text>
+<text x="74" y="1296" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return x</text>
+<text x="74" y="1320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1344" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return x</text>
+<text x="74" y="1368" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1392" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">f(false, 0) // returns 0</text>
+<text x="74" y="1416" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">f(true, 0)  // returns 100</text>
+<text x="56" y="1466" font-size="16" fill="#334155">在一个嵌套作用域里引入一个新名字的行为称做屏蔽</text>
+<rect x="32" y="1508" width="1056" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1542" font-size="22" fill="#047857" font-weight="700">let 声明：块级作用域变量的获取</text>
+<text x="1064" y="1542" font-size="16" fill="#475569" text-anchor="end">原文 § let 声明 / 块级作用域变量的获取</text>
+<rect x="56" y="1552" width="1008" height="146" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1572" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">for (let i = 0; i &lt; 10 ; i++) {</text>
+<text x="74" y="1596" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  setTimeout(function() {</text>
+<text x="74" y="1620" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log(i)</text>
+<text x="74" y="1644" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }, 100 * i)</text>
+<text x="74" y="1668" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1718" font-size="16" fill="#334155">针对每次迭代都会创建这样一个新作用域，会输出与预料一致的结果：0 到 9</text>
+</g>
+</svg>
