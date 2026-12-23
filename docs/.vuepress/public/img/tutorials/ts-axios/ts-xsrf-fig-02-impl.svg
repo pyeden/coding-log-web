@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1440" width="1120" height="1440" role="img" aria-label="图 2 代码实现：types/index.ts 在 AxiosRequestConfig 加 xsrfCookieName?: string 与 xsrfHeaderName?: string，defaults.ts 给默认值 XSRF-TOKEN 与 X-XSRF-TOKEN；helpers/url.ts 的 isURLSameOrigin 对比 protocol 与 host，resolveURL 用 a 标签解析；helpers/cookie.ts 的 cookie.read 用正则读 document.cookie；core/xhr.ts 在 withCredentials 为 true 或同域且 xsrfCookieName 存在时读 cookie，读到值写入 headers[xsrfHeaderName!]。">
+  <title>图 2 代码实现：五个文件里的改动点</title>
+  <desc>图 2 分三张卡片：types/index.ts 给 AxiosRequestConfig 加两个可选字段，defaults.ts 写默认值；helpers/url.ts 的 isURLSameOrigin 用 a 标签解析 URL 并对比 protocol 与 host，helpers/cookie.ts 的 cookie.read 用正则从 document.cookie 解析 name 对应的值；core/xhr.ts 解构两个字段，在 withCredentials 为 true 或同域且 xsrfCookieName 存在时读 cookie，读到值就写入 headers[xsrfHeaderName!]。</desc>
+  <rect width="1120" height="1440" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：五个文件里的改动点</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · 类型、默认值、同域判断、cookie 读取、组装逻辑</text>
+  <rect x="40" y="122" width="1040" height="390" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 类型与默认配置：types/index.ts 与 defaults.ts</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">先修改 AxiosRequestConfig 的类型定义，再修改默认配置</text>
+  <text x="88" y="238" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">export interface AxiosRequestConfig {</text>
+  <text x="88" y="264" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#475569">  // ...</text>
+  <text x="88" y="290" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  xsrfCookieName?: string</text>
+  <text x="88" y="316" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  xsrfHeaderName?: string</text>
+  <text x="88" y="342" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <text x="88" y="378" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const defaults: AxiosRequestConfig = {</text>
+  <text x="88" y="404" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  xsrfCookieName: 'XSRF-TOKEN',</text>
+  <text x="88" y="430" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  xsrfHeaderName: 'X-XSRF-TOKEN',</text>
+  <text x="88" y="456" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <rect x="40" y="536" width="1040" height="520" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="576" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 同域判断与 cookie 读取：helpers/url.ts 与 helpers/cookie.ts</text>
+  <text x="64" y="616" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">三件事：① 判断 withCredentials 为 true 或同域请求才添加 xsrf 字段</text>
+  <text x="64" y="648" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">② 尝试从 cookie 读取 xsrf 的 token 值 ③ 读到就添加到请求 headers</text>
+  <text x="88" y="684" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">interface URLOrigin { protocol: string; host: string }</text>
+  <text x="88" y="710" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">export function isURLSameOrigin(requestURL: string): boolean {</text>
+  <text x="88" y="736" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const parsedOrigin = resolveURL(requestURL)</text>
+  <text x="88" y="762" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  return parsedOrigin.protocol === currentOrigin.protocol &amp;&amp; parsedOrigin.host === currentOrigin.host</text>
+  <text x="88" y="788" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <text x="88" y="824" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const urlParsingNode = document.createElement('a')</text>
+  <text x="88" y="850" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const currentOrigin = resolveURL(window.location.href)</text>
+  <text x="88" y="876" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">urlParsingNode.setAttribute('href', url); const { protocol, host } = urlParsingNode</text>
+  <text x="88" y="912" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">cookie.read(name: string): string | null</text>
+  <text x="88" y="938" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const match = document.cookie.match(new RegExp('(^|;\\s*)(' + name + ')=([^;]*)'))</text>
+  <text x="88" y="964" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  return match ? decodeURIComponent(match[3]) : null</text>
+  <text x="64" y="1004" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">同域：用 a 标签解析 url 取 protocol、host；cookie：用正则解析 name 对应的值</text>
+  <rect x="40" y="1080" width="1040" height="320" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1120" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 组装逻辑与改动点：core/xhr.ts</text>
+  <text x="88" y="1160" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const { /*...*/ xsrfCookieName, xsrfHeaderName } = config</text>
+  <text x="88" y="1186" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">if ((withCredentials || isURLSameOrigin(url!)) &amp;&amp; xsrfCookieName) {</text>
+  <text x="88" y="1212" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const xsrfValue = cookie.read(xsrfCookieName)</text>
+  <text x="88" y="1238" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  if (xsrfValue) {</text>
+  <text x="88" y="1264" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">    headers[xsrfHeaderName!] = xsrfValue</text>
+  <text x="88" y="1290" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+  <text x="88" y="1316" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <text x="64" y="1356" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">改动点：types/index.ts、defaults.ts、helpers/url.ts、helpers/cookie.ts、core/xhr.ts</text>
+  <text x="64" y="1388" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">读取 cookie 后设置 header：cookie.read → if (xsrfValue) → headers[xsrfHeaderName!] = xsrfValue</text>
+</svg>

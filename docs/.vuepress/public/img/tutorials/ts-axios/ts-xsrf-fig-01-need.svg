@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" width="1120" height="1060" role="img" aria-label="图 1 需求分析：XSRF 又名 CSRF，跨站请求伪造，是前端常见攻击方式；验证 referer 可被伪造，服务端要求每次请求带 token，token 不在前端生成，访问站点时生成并通过 set-cookie 种到客户端，客户端从 cookie 读出加到请求 headers，服务端从 headers 读取验证；ts-axios 每次请求自动从 cookie 读 token 加到 headers，xsrfCookieName 默认 XSRF-TOKEN、xsrfHeaderName 默认 X-XSRF-TOKEN，用户可在请求配置中覆盖。">
+  <title>图 1 需求分析：XSRF 攻击与防御思路、token 流转</title>
+  <desc>图 1 分三张卡片：XSRF 又名 CSRF，是前端常见攻击方式，验证 referer 但 referer 可伪造；服务端要求每次请求带 token，token 访问站点时生成并用 set-cookie 种到客户端，客户端从 cookie 读出加到请求 headers，服务端读取验证，token 难以伪造；ts-axios 自动读取 cookie 并加 header，xsrfCookieName 默认 XSRF-TOKEN，xsrfHeaderName 默认 X-XSRF-TOKEN，可在请求配置中覆盖。</desc>
+  <rect width="1120" height="1060" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析：XSRF 攻击与防御思路</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · XSRF 又名 CSRF · token 从 cookie 到请求 headers</text>
+  <rect x="40" y="122" width="1040" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① XSRF 是什么：跨站请求伪造</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">XSRF 又名 CSRF，跨站请求伪造，它是前端常见的一种攻击方式</text>
+  <text x="64" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文先通过一张图来认识它的攻击手段（外链插图）</text>
+  <text x="64" y="266" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">CSRF 的防御手段有很多，比如验证请求的 referer</text>
+  <text x="64" y="298" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">但是 referer 也是可以伪造的</text>
+  <rect x="40" y="346" width="1040" height="360" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="386" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 防御思路：服务端要求每次请求带 token</text>
+  <text x="64" y="426" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">token 不在前端生成，而是每次访问站点时生成</text>
+  <text x="64" y="458" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">服务端通过 set-cookie 的方式把 token 种到客户端</text>
+  <text x="64" y="490" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">客户端发送请求时，从 cookie 中对应字段读取出 token</text>
+  <text x="64" y="522" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">然后添加到请求 headers 中</text>
+  <text x="64" y="554" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">服务端从请求 headers 中读取这个 token 并验证</text>
+  <text x="64" y="586" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">由于这个 token 很难伪造，所以能区分请求是否是用户正常发起的</text>
+  <text x="64" y="630" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#059669">服务端生成 token → set-cookie 种到客户端 → 客户端读 cookie → 加到 headers → 服务端验证</text>
+  <rect x="40" y="730" width="1040" height="290" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="770" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ ts-axios 要做什么与默认配置</text>
+  <text x="64" y="810" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">每次发送请求的时候，从 cookie 中读取对应的 token 值</text>
+  <text x="64" y="842" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">然后添加到请求 headers 中；允许用户配置两个字段：</text>
+  <text x="64" y="874" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">xsrfCookieName：存储 token 的 cookie 名称，默认 XSRF-TOKEN</text>
+  <text x="64" y="906" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">xsrfHeaderName：请求 headers 中 token 对应的 header 名称，默认 X-XSRF-TOKEN</text>
+  <text x="64" y="942" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">axios.get('/more/get',{ xsrfCookieName: 'XSRF-TOKEN', xsrfHeaderName: 'X-XSRF-TOKEN' })</text>
+  <text x="64" y="984" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">用户也可以根据自己的需求在请求配置中覆盖这两个默认值</text>
+</svg>
