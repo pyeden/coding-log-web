@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1720" viewBox="0 0 1120 1720" role="img" aria-label="图 3 flatten headers 与 demo 编写：flattenHeaders(headers, method) 用 deepMerge 合并 headers.common、headers[method] 与 headers，再删除 methodsToDelete 中的键；processConfig 里调用 flattenHeaders；examples/config 的 demo 设置 axios.defaults.headers.common test2 为 123，发 post 请求 /config/post，最终请求 header 带 Content-Type 与 test2">
+  <title>图 3 flatten headers 与 demo 编写</title>
+  <desc>对应原文「flatten headers」与「demo 编写」：合并后的 headers 有 common、post、get 等属性；flattenHeaders 按 method 压成一级并删除方法名键；在 core/dispatchRequest.ts 的 processConfig 里调用；examples/config 的 index.html 与 app.ts 演示默认 headers 与自定义配置合并后带上 Content-Type 与 test2。</desc>
+  <rect x="0" y="0" width="1120" height="1720" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 flatten headers 与 demo 编写</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「flatten headers」与「demo 编写」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="740" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① flatten headers：把合并后的 headers 压成一级</text>
+  <text x="80" y="190" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">经过合并后的配置中的 headers 是一个复杂对象，多了 common、post、get 等属性，</text>
+  <text x="80" y="216" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">而这些属性中的值才是我们要真正添加到请求 header 中的。对于 common 中定义的 header 字段，</text>
+  <text x="80" y="242" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们都要提取，而对于 post、get 这类提取，需要和该次请求的方法对应。</text>
+  <rect x="72" y="260" width="470" height="158" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="288" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#2563EB">合并后的 headers</text>
+  <text x="92" y="314" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">headers: { common: {</text>
+  <text x="92" y="338" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  Accept: 'application/json, text/plain, */*'</text>
+  <text x="92" y="362" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}, post: {</text>
+  <text x="92" y="386" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  'Content-Type':'application/x-www-form-urlencoded'</text>
+  <text x="92" y="410" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">} }</text>
+  <text x="556" y="294" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#475569">→</text>
+  <rect x="578" y="260" width="470" height="158" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="598" y="288" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#2563EB">压成一级的 headers</text>
+  <text x="598" y="314" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">headers: {</text>
+  <text x="598" y="338" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  Accept: 'application/json, text/plain, */*',</text>
+  <text x="598" y="362" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  'Content-Type':'application/x-www-form-urlencoded'</text>
+  <text x="598" y="386" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="456" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">接下来我们实现 flattenHeaders 方法。helpers/header.ts：</text>
+  <rect x="72" y="472" width="976" height="212" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="500" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export function flattenHeaders(headers: any, method: Method): any {</text>
+  <text x="92" y="524" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (!headers) { return headers }</text>
+  <text x="92" y="548" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  headers = deepMerge(headers.common || {}, headers[method] || {}, headers)</text>
+  <text x="92" y="572" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const methodsToDelete = ['delete', 'get', 'head', 'options',</text>
+  <text x="92" y="596" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    'post', 'put', 'patch', 'common']</text>
+  <text x="92" y="620" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  methodsToDelete.forEach(method =&gt; { delete headers[method] })</text>
+  <text x="92" y="644" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return headers</text>
+  <text x="92" y="668" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="714" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们可以通过 deepMerge 的方式把 common、post 的属性拷贝到 headers 这一级，然后再把 common、post 这些属性删掉。</text>
+  <text x="80" y="740" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">然后我们在真正发送请求前执行这个逻辑。core/dispatchRequest.ts：</text>
+  <rect x="72" y="756" width="976" height="84" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="784" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function processConfig(config: AxiosRequestConfig): void {</text>
+  <text x="92" y="808" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  config.headers = flattenHeaders(config.headers, config.method!)</text>
+  <text x="92" y="832" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+
+  <rect x="48" y="876" width="1024" height="520" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="916" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② demo 编写：examples/config</text>
+  <text x="80" y="950" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">在 examples 目录下创建 config 目录，在 config 目录下创建 index.html，接着创建 app.ts 作为入口文件：</text>
+  <rect x="72" y="968" width="976" height="282" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="996" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#059669">examples/config/index.html</text>
+  <text x="92" y="1020" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  &lt;script src="/__build__/config.js"&gt;&lt;/script&gt;</text>
+  <text x="92" y="1044" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#059669">examples/config/app.ts</text>
+  <text x="92" y="1068" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import axios from '../../src/index'</text>
+  <text x="92" y="1092" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import qs from 'qs'</text>
+  <text x="92" y="1116" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.defaults.headers.common['test2'] = 123</text>
+  <text x="92" y="1140" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios({ url: '/config/post', method: 'post',</text>
+  <text x="92" y="1164" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  data: qs.stringify({ a: 1 }), headers: { test: '321' } })</text>
+  <text x="92" y="1188" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  .then((res) =&gt; { console.log(res.data) })</text>
+  <text x="80" y="1278" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">这个例子中我们额外引入了 qs 库，它是一个查询字符串解析和字符串化的库。</text>
+  <text x="80" y="1304" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">比如我们的例子中对于 {a:1} 经过 qs.stringify 变成 a=1。</text>
+  <text x="80" y="1330" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">app.ts 以 post 请求 /config/post，请求配置为 headers: { test: '321' }。</text>
+
+  <rect x="48" y="1416" width="1024" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1456" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 合并结果与下一节</text>
+  <text x="80" y="1490" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">由于我们的例子给默认值添加了 post 和 common 的 headers，我们在请求前做配置合并，</text>
+  <text x="80" y="1516" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">于是请求的 header 就添加了 Content-Type 字段，它的值是 application/x-www-form-urlencoded；</text>
+  <text x="80" y="1542" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">另外我们也添加了 test2 字段，它的值是 123。至此，我们合并配置的逻辑就实现完了。</text>
+  <text x="80" y="1574" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">官方 axios 则把这俩部分逻辑也做到了默认配置中，意味这用户可以去修改这俩部分的逻辑，</text>
+  <text x="80" y="1600" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">实现自己对请求和响应数据处理的逻辑。那么下一节我们就来实现这个 feature。</text>
+  <text x="80" y="1636" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#C2410C">下一节：请求和响应配置化（把请求数据和响应数据的处理做到默认配置中）</text>
+</svg>

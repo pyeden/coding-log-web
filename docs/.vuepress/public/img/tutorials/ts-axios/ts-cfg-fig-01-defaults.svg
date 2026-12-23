@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1760" viewBox="0 0 1120 1760" role="img" aria-label="图 1 需求分析与默认配置：给 axios 对象添加 defaults 属性表示默认配置；defaults.ts 定义 method 为 get、timeout 为 0、headers.common.Accept，并用 methodsNoData 与 methodsWithData 为各请求方法补 headers；Axios 类添加 defaults 成员，构造函数接收 initConfig；createInstance 支持传入 config，const axios = createInstance(defaults)">
+  <title>图 1 需求分析与默认配置</title>
+  <desc>对应原文「需求分析」「默认配置」中的「默认配置定义」与「添加到 axios 对象中」：请求配置可与默认配置合并；axios.defaults 支持直接修改；defaults.ts 定义默认 method、timeout 与 headers；Axios 类加 defaults 成员与 initConfig 构造参数；createInstance 接收 config 并传入默认配置。</desc>
+  <rect x="0" y="0" width="1120" height="1760" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 需求分析与默认配置</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「需求分析」与「默认配置」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="360" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求分析：给 axios 对象添加 defaults，与自定义配置合并</text>
+  <text x="80" y="190" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">在发送请求的时候可以传入一个配置，来决定请求的不同行为。我们也希望 ts-axios 可以有默认配置，</text>
+  <text x="80" y="216" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">定义一些默认的行为。这样在发送每个请求，用户传递的配置可以和默认配置做一层合并。</text>
+  <text x="80" y="242" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">和官网 axios 库保持一致，我们给 axios 对象添加一个 defaults 属性，表示默认配置，你甚至可以直接修改：</text>
+  <rect x="72" y="258" width="976" height="112" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="286" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.defaults.headers.common['test'] = 123</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded'</text>
+  <text x="92" y="338" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.defaults.timeout = 2000</text>
+  <text x="80" y="402" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">其中对于 headers 的默认配置支持 common 和一些请求 method 字段，common 表示对于任何类型的请求都要添加该属性，</text>
+  <text x="80" y="428" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">而 method 表示只有该类型请求方法才会添加对应的属性。</text>
+
+  <rect x="48" y="496" width="1024" height="552" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="536" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 默认配置定义：defaults.ts</text>
+  <text x="80" y="570" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">接下来，我们先实现默认配置。我们定义了 defaults 常量，它包含默认请求的方法、超时时间，以及 headers 配置：</text>
+  <rect x="72" y="588" width="976" height="374" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="616" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { AxiosRequestConfig } from './types'</text>
+  <text x="92" y="640" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const defaults: AxiosRequestConfig = {</text>
+  <text x="92" y="664" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  method: 'get', timeout: 0,</text>
+  <text x="92" y="688" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  headers: { common: { Accept: 'application/json, text/plain, */*' } }</text>
+  <text x="92" y="712" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="736" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const methodsNoData = ['delete', 'get', 'head', 'options']</text>
+  <text x="92" y="760" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">methodsNoData.forEach(method =&gt; { defaults.headers[method] = {} })</text>
+  <text x="92" y="784" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const methodsWithData = ['post', 'put', 'patch']</text>
+  <text x="92" y="808" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">methodsWithData.forEach(method =&gt; {</text>
+  <text x="92" y="832" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  defaults.headers[method] = {</text>
+  <text x="92" y="856" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    'Content-Type': 'application/x-www-form-urlencoded'</text>
+  <text x="92" y="880" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="904" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">})</text>
+  <text x="92" y="928" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default defaults</text>
+  <text x="80" y="990" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们定义了 defaults 常量，它包含默认请求的方法、超时时间，以及 headers 配置。</text>
+  <text x="80" y="1016" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">未来我们会根据新的需求添加更多的默认配置。</text>
+
+  <rect x="48" y="1068" width="1024" height="650" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1108" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 添加到 axios 对象中：Axios 类与 createInstance</text>
+  <text x="80" y="1142" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">我们给 Axios 类添加一个 defaults 成员属性，并且让 Axios 的构造函数接受一个 initConfig 对象，</text>
+  <text x="80" y="1166" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">把 initConfig 赋值给 this.defaults。接着修改 createInstance 方法，支持传入 config 对象：</text>
+  <rect x="72" y="1184" width="976" height="190" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1212" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default class Axios {</text>
+  <text x="92" y="1236" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  defaults: AxiosRequestConfig</text>
+  <text x="92" y="1260" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  interceptors: Interceptors</text>
+  <text x="92" y="1284" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  constructor(initConfig: AxiosRequestConfig) {</text>
+  <text x="92" y="1308" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    this.defaults = initConfig</text>
+  <text x="92" y="1332" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    // ...</text>
+  <text x="92" y="1356" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="80" y="1408" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">这样我们就可以在执行 createInstance 创建 axios 对象的时候，把默认配置传入了。</text>
+  <rect x="72" y="1424" width="976" height="196" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="1452" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function createInstance(config: AxiosRequestConfig): AxiosStatic {</text>
+  <text x="92" y="1476" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const context = new Axios(config)</text>
+  <text x="92" y="1500" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const instance = Axios.prototype.request.bind(context)</text>
+  <text x="92" y="1524" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  extend(instance, context)</text>
+  <text x="92" y="1548" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  return instance as AxiosStatic</text>
+  <text x="92" y="1572" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="1596" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const axios = createInstance(defaults)</text>
+  <text x="80" y="1656" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">构造函数里还初始化了 interceptors（原文代码块中用 // ... 省略）。</text>
+</svg>
