@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" width="1120" height="1060" role="img" aria-label="图 1 子组件 $emit 派发事件和值：子组件用 this.$emit 派发事件 fnX 和值 value 给父组件，值可以有多个，方向是子组件到父组件">
+  <title>图 1 子组件 $emit 派发事件和值（子 → 父）</title>
+  <desc>图 1 分三块：① 原文一句话与代码——子组件通过 $emit 派发事件和值给父组件（值可以有多个），写法是 this.$emit('fnX', value)；② 这一行的两个部分——'fnX' 是事件名，父组件用 @fnX 绑定，value 是传出的值，父组件 fnY(value) 接收；③ 方向——箭头从子组件指向父组件，标注派发事件和值。</desc>
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1060" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 子组件 $emit 派发事件和值（子 → 父）</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：子组件通过 $emit 派发事件和值给父组件（值可以有多个）</text>
+
+    <rect x="40" y="124" width="1040" height="300" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文一句话 + 代码</text>
+    <text x="64" y="206" font-size="17" fill="#1E293B">子组件通过$emit派发事件和值给父组件（值可以有多个）</text>
+    <rect x="64" y="224" width="992" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="268" font-size="20" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit(&apos;fnX&apos;, value)</text>
+    <text x="64" y="340" font-size="16" fill="#475569">原文这一句之前只有一行 [API] 链接，指向 vuejs.org 的「监听子组件事件」一节。</text>
+    <text x="64" y="368" font-size="16" fill="#475569">原文没有展开 $emit 的其他参数与写法，本图同样不补。</text>
+
+    <rect x="40" y="448" width="1040" height="270" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="492" font-size="22" fill="#059669" font-weight="700">② 这一行的两个部分（原文括注：值可以有多个）</text>
+    <rect x="64" y="512" width="470" height="110" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="550" font-size="20" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&apos;fnX&apos;</text>
+    <text x="88" y="586" font-size="17" fill="#059669" font-weight="700">事件名：父组件用 @fnX 绑定</text>
+    <text x="88" y="610" font-size="16" fill="#475569">对应图 2 ③ 的中间一格</text>
+    <rect x="558" y="512" width="498" height="110" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="582" y="550" font-size="20" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">value</text>
+    <text x="582" y="586" font-size="17" fill="#059669" font-weight="700">传出的值：父组件 fnY(value) 接收</text>
+    <text x="582" y="610" font-size="16" fill="#475569">函数体写的是 console.log(value)</text>
+    <text x="64" y="662" font-size="17" fill="#C2410C">原文括注「（值可以有多个）」：值可以不止一个，原文这里只给了一个 value 的示例。</text>
+    <text x="64" y="694" font-size="16" fill="#475569">两个框里的名字都照原文这一行代码 this.$emit(&apos;fnX&apos;, value) 拆出来，没有改写。</text>
+
+    <rect x="40" y="742" width="1040" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="786" font-size="22" fill="#EA580C" font-weight="700">③ 方向：子组件 → 父组件（派发事件和值）</text>
+    <rect x="72" y="806" width="360" height="116" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="92" y="840" font-size="20" fill="#C2410C" font-weight="700">子组件</text>
+    <text x="92" y="874" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit(&apos;fnX&apos;, value)</text>
+    <text x="92" y="902" font-size="16" fill="#475569">派发事件和值的那一行</text>
+    <line x1="444" y1="864" x2="644" y2="864" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+    <text x="544" y="846" font-size="17" fill="#C2410C" text-anchor="middle">派发事件和值</text>
+    <text x="544" y="892" font-size="16" fill="#475569" text-anchor="middle">子 → 父</text>
+    <rect x="660" y="806" width="388" height="116" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="680" y="840" font-size="20" fill="#C2410C" font-weight="700">父组件</text>
+    <text x="680" y="872" font-size="16" fill="#1E293B">用 v-on 绑定子组件派发的事件</text>
+    <text x="680" y="898" font-size="16" fill="#1E293B">新的事件内可以接收传来的值</text>
+    <text x="64" y="972" font-size="16" fill="#C2410C">原文总共只有两句话 + 两个代码块：子组件派发、父组件绑定并接收值；</text>
+    <text x="64" y="1004" font-size="16" fill="#C2410C">本图只转述原文，不补任何原文之外的 API 细节。</text>
+  </g>
+</svg>

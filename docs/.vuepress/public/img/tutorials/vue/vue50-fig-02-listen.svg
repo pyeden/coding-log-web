@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1180" width="1120" height="1180" role="img" aria-label="图 2 父组件 v-on 绑定与接收值：父组件用 @fnX 绑定子组件派发的事件 fnX，触发 methods 里的新事件 fnY，fnY 的参数 value 接收传来的值并打印">
+  <title>图 2 父组件 v-on / @fnX 绑定与接收值（fnY）</title>
+  <desc>图 2 分三块：① 原文一句话——父组件通过 v-on 绑定子组件派发的事件，并触发一个新的事件，新的事件内可以接收传来的值；② 原文第二个 js 代码块——ComponentName 标签上写 @fnX 绑定 fnY，methods 里写 fnY(value) 与 console.log(value)；③ 三处对应——子组件派发 this.$emit 事件 fnX 和值 value，父组件用 @fnX 绑定 fnY，fnY(value) 接收值。</desc>
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1180" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 父组件 v-on / @fnX 绑定与接收值（fnY）</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文：父组件通过 v-on 绑定子组件派发的事件，并触发一个新的事件</text>
+
+    <rect x="40" y="124" width="1040" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 原文一句话</text>
+    <text x="64" y="206" font-size="17" fill="#1E293B">父组件通过v-on绑定子组件派发的事件，</text>
+    <text x="64" y="238" font-size="17" fill="#1E293B">并触发一个新的事件，新的事件内可以接收传来的值</text>
+    <text x="64" y="284" font-size="16" fill="#475569">原文文字写 v-on，紧接着的代码块里写的是 @fnX=&quot;fnY&quot;（原文如此）。</text>
+
+    <rect x="40" y="348" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="392" font-size="22" fill="#059669" font-weight="700">② 原文第二个 js 代码块（标签与 methods 之间原文留了两个空行）</text>
+    <rect x="64" y="414" width="992" height="256" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="88" y="452" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;ComponentName @fnX=&quot;fnY&quot;&gt;&lt;/ComponentName&gt;</text>
+    <text x="88" y="508" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">methods: {</text>
+    <text x="88" y="540" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    fnY(value) {</text>
+    <text x="88" y="572" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">        console.log(value)</text>
+    <text x="88" y="604" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    }</text>
+    <text x="88" y="636" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">}</text>
+    <text x="64" y="706" font-size="16" fill="#475569">原文用制表符缩进，这里用空格按层级对齐；函数名 fnY 与标签上的 @fnX 名字都逐字照原文。</text>
+    <text x="64" y="736" font-size="16" fill="#475569">标签与 methods 之间的两个空行在代码框里以较大的行距示意。</text>
+
+    <rect x="40" y="792" width="1040" height="370" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="836" font-size="22" fill="#EA580C" font-weight="700">③ 三处对应：fnX、fnY、value</text>
+    <rect x="64" y="856" width="290" height="120" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="890" font-size="17" fill="#C2410C" font-weight="700">1 派发</text>
+    <text x="84" y="920" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit(&apos;fnX&apos;, value)</text>
+    <text x="84" y="952" font-size="16" fill="#475569">子组件</text>
+    <line x1="358" y1="916" x2="411" y2="916" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+    <rect x="415" y="856" width="290" height="120" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="435" y="890" font-size="17" fill="#C2410C" font-weight="700">2 绑定</text>
+    <text x="435" y="920" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">@fnX=&quot;fnY&quot;</text>
+    <text x="435" y="952" font-size="16" fill="#475569">父组件模板</text>
+    <line x1="709" y1="916" x2="762" y2="916" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+    <rect x="766" y="856" width="290" height="120" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="786" y="890" font-size="17" fill="#C2410C" font-weight="700">3 接收</text>
+    <text x="786" y="920" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">fnY(value)</text>
+    <text x="786" y="952" font-size="16" fill="#475569">methods 里的新事件</text>
+    <text x="64" y="1016" font-size="16" fill="#1E293B">fnX 两处同名：$emit(&apos;fnX&apos;, ...) 与 @fnX=&quot;fnY&quot; 同名，父组件才绑得上。</text>
+    <text x="64" y="1048" font-size="16" fill="#1E293B">fnY 落在 methods 里；fnY(value) 的参数 value 就是传来的值。</text>
+    <text x="64" y="1080" font-size="16" fill="#1E293B">函数体 console.log(value) 把值打印出来。</text>
+    <text x="64" y="1112" font-size="16" fill="#C2410C">原文文字写 v-on、代码写 @fnX=&quot;fnY&quot;，本图两者都照原样，不改写。</text>
+  </g>
+</svg>

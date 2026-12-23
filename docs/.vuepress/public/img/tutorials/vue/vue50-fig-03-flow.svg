@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1064" width="1120" height="1064" role="img" aria-label="图 3 完整数据传递链路与速查总结：子组件 this.$emit 派发事件 fnX 和值 value，父组件 @fnX 绑定到 fnY，methods 里的 fnY(value) 接收值并 console.log 打印，附原文数字速查">
+  <title>图 3 完整传递链路 + 速查总结</title>
+  <desc>图 3 分三块：① 完整链路——子组件派发 this.$emit 事件 fnX 和值 value，父组件模板上绑定 @fnX 到 fnY，触发的新事件 fnY(value) 用 console.log(value) 打印；② 三行速查——派发、绑定、接收各一行；③ 原文数字——1 个二级小节、0 个三级与四级小节、2 个 js 代码块、1 个 CodePen 嵌入 mdJVqgg、1 条 API 链接、1 个 more 标记、1339 字节、42 行、0 张插图。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1064" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 完整传递链路 + 速查总结</text>
+    <text x="40" y="96" font-size="18" fill="#475569">子组件 $emit 派发 → 父组件 @fnX 绑定 → fnY 接收值 → console.log(value)</text>
+
+    <rect x="40" y="124" width="1040" height="384" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 完整链路：子组件派发 → 父组件绑定 → 新的事件接收</text>
+    <rect x="64" y="186" width="992" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="230" font-size="17" fill="#2563EB" font-weight="700">1 子组件派发</text>
+    <text x="300" y="230" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.$emit(&apos;fnX&apos;, value)</text>
+    <line x1="560" y1="258" x2="560" y2="298" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <text x="580" y="286" font-size="16" fill="#475569">事件名 fnX 和值 value 一起从子组件交给父组件</text>
+    <rect x="64" y="298" width="992" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="342" font-size="17" fill="#2563EB" font-weight="700">2 父组件绑定</text>
+    <text x="300" y="342" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;ComponentName @fnX=&quot;fnY&quot;&gt;&lt;/ComponentName&gt;</text>
+    <line x1="560" y1="370" x2="560" y2="410" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <text x="580" y="398" font-size="16" fill="#475569">绑定的名字是 fnX，触发的方法名是 fnY</text>
+    <rect x="64" y="410" width="992" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="454" font-size="17" fill="#2563EB" font-weight="700">3 新的事件接收</text>
+    <text x="300" y="454" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">fnY(value) { console.log(value) }</text>
+
+    <rect x="40" y="532" width="1040" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="576" font-size="22" fill="#059669" font-weight="700">② 三行速查</text>
+    <text x="64" y="612" font-size="17" fill="#1E293B">派发：子组件 this.$emit(&apos;fnX&apos;, value)（原文括注：值可以有多个）</text>
+    <text x="64" y="648" font-size="17" fill="#1E293B">绑定：父组件 v-on 绑定子组件派发的事件，代码里写 @fnX=&quot;fnY&quot;</text>
+    <text x="64" y="684" font-size="17" fill="#1E293B">接收：新的事件内 fnY(value) 接收传来的值，console.log(value) 打印</text>
+    <text x="64" y="730" font-size="16" fill="#475569">说明：三行速查全部来自原文两句话与两个代码块，没有补充原文之外的内容。</text>
+
+    <rect x="40" y="796" width="1040" height="250" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="840" font-size="22" fill="#EA580C" font-weight="700">③ 原文数字（命令实测）</text>
+    <text x="64" y="878" font-size="17" fill="#1E293B">二级小节 1 个：## 父子组件间传递数据 demo；三级 0 个、四级 0 个</text>
+    <text x="64" y="910" font-size="17" fill="#1E293B">js 代码块 2 个（this.$emit 派发、ComponentName 绑定 + methods）</text>
+    <text x="64" y="942" font-size="17" fill="#1E293B">CodePen 嵌入 1 个（mdJVqgg，作者 xugaoyi）；[API] 链接 1 条</text>
+    <text x="64" y="974" font-size="17" fill="#1E293B">&lt;!-- more --&gt; 1 个，把子组件这一段与父组件这一段隔开</text>
+    <text x="64" y="1006" font-size="17" fill="#1E293B">1339 字节、42 行、0 张插图；本篇新增 3 张自制 SVG（图 1 / 2 / 3）</text>
+  </g>
+</svg>
