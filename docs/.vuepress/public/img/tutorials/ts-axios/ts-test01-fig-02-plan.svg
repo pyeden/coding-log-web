@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" aria-label="图 2 这门课用什么、怎么学：这门课使用开源测试框架 Jest，它是 Facebook 出品的一个测试框架；相对其他测试框架，一大特点就是内置了常用的测试工具，比如自带断言、测试覆盖率工具，实现了开箱即用；由于时间有限，不会带大家一行行手敲测试代码，但会把所有知识点和测试代码都带大家过一遍，希望你自己手敲这些测试代码；学完要能用 Jest 对 JS 库或者是 TS 库编写单元测试，并应用到实际项目中。">
+  <title>图 2 这门课用什么、怎么学</title>
+  <desc>图 2 分三张卡片：工具是开源测试框架 Jest（Facebook 出品，内置断言与测试覆盖率工具，开箱即用）；学习方式（不会一行行手敲，但知识点和测试代码都会过一遍，希望你自己手敲）；学习目标（用 Jest 对 JS 库或 TS 库写单元测试，应用到实际项目）。</desc>
+  <rect width="1120" height="840" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 这门课用什么、怎么学</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 第 3–5 段 · Jest 的特点、学习方式与学习目标</text>
+  <rect x="40" y="122" width="1040" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 工具：开源测试框架 Jest</text>
+  <text x="64" y="200" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">这门课我们会使用开源测试框架 Jest</text>
+  <text x="64" y="230" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">它是 Facebook 出品的一个测试框架</text>
+  <text x="64" y="260" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">相对其他测试框架，一大特点就是内置了常用的测试工具</text>
+  <text x="64" y="290" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文第 3 段 · 接下来看内置的测试工具</text>
+  <rect x="40" y="352" width="1040" height="230" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="392" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② Jest 内置：断言、测试覆盖率工具、开箱即用</text>
+  <text x="64" y="430" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">比如自带断言</text>
+  <text x="64" y="460" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">自带测试覆盖率工具</text>
+  <text x="64" y="490" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">实现了开箱即用</text>
+  <text x="64" y="520" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">→ 不必自己再拼一套测试工具</text>
+  <text x="64" y="550" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文第 3 段 · 这是相对其他测试框架的一大特点</text>
+  <rect x="40" y="602" width="1040" height="220" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="642" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 怎么学：知识点与测试代码都过一遍，你要自己手敲</text>
+  <text x="64" y="680" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">不会带大家一行行手敲测试代码，但会把知识点和测试代码都过一遍</text>
+  <text x="64" y="710" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">希望你们在学习过程中能自己手敲这些测试代码</text>
+  <text x="64" y="740" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">这样有助于学习和巩固，确保大家都能学会</text>
+  <text x="64" y="770" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文第 4 段 · 学完：用 Jest 给 JS 库或 TS 库写单元测试并应用到实际项目</text>
+</svg>
+
