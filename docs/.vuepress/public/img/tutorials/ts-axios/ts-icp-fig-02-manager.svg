@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1430" viewBox="0 0 1120 1430" role="img" aria-label="图 2 拦截器管理类实现：types/index.ts 定义 AxiosInterceptorManager&lt;T&gt;、ResolvedFn&lt;T=any&gt;、RejectedFn 三个接口；InterceptorManager&lt;T&gt; 用 Array&lt;Interceptor&lt;T&gt; | null&gt; 存拦截器，use 返回 length - 1，forEach 跳过 null，eject 置 null">
+  <title>图 2 拦截器管理类实现：接口定义与代码实现</title>
+  <desc>对应原文「拦截器管理类实现」小节下的「接口定义」与「代码实现」：三个接口的签名；InterceptorManager&lt;T&gt; 类的私有数组、use、forEach 与 eject 的实现要点。</desc>
+  <rect x="0" y="0" width="1120" height="1430" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 拦截器管理类实现：接口定义与代码实现</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「拦截器管理类实现」小节下的「接口定义」与「代码实现」</text>
+
+  <rect x="48" y="116" width="1024" height="450" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 接口定义：types/index.ts 的三个接口</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">请求拦截器 resolve 参数是 AxiosRequestConfig，响应拦截器是 AxiosResponse；</text>
+  <text x="80" y="220" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">而 reject 函数的参数类型则是 any。先来定义拦截器管理对象对外的接口：</text>
+  <rect x="72" y="236" width="976" height="286" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="262" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface AxiosInterceptorManager&lt;T&gt; {</text>
+  <text x="92" y="288" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  use(resolved: ResolvedFn&lt;T&gt;, rejected?: RejectedFn): number</text>
+  <text x="92" y="314" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  eject(id: number): void</text>
+  <text x="92" y="340" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="366" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface ResolvedFn&lt;T=any&gt; {</text>
+  <text x="92" y="392" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (val: T): T | Promise&lt;T&gt;</text>
+  <text x="92" y="418" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="444" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export interface RejectedFn {</text>
+  <text x="92" y="470" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  (error: any): any</text>
+  <text x="92" y="496" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="80" y="548" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">这里定义了 AxiosInterceptorManager 泛型接口，因为请求与响应拦截器 resolve 的参数不同。</text>
+
+  <rect x="48" y="586" width="1024" height="588" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="626" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 代码实现：InterceptorManager&lt;T&gt; 类（内部用数组存拦截器）</text>
+  <text x="80" y="662" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">内部维护私有属性 interceptors: Array&lt;Interceptor&lt;T&gt; | null&gt;，用来存储拦截器。</text>
+  <rect x="72" y="678" width="976" height="476" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="702" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { ResolvedFn, RejectedFn } from '../types'</text>
+  <text x="92" y="727" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">interface Interceptor&lt;T&gt; { resolved: ResolvedFn&lt;T&gt;; rejected?: RejectedFn }</text>
+  <text x="92" y="752" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default class InterceptorManager&lt;T&gt; {</text>
+  <text x="92" y="777" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  private interceptors: Array&lt;Interceptor&lt;T&gt; | null&gt;</text>
+  <text x="92" y="802" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  constructor() { this.interceptors = [] }</text>
+  <text x="92" y="827" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  use(resolved: ResolvedFn&lt;T&gt;, rejected?: RejectedFn): number {</text>
+  <text x="92" y="852" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    this.interceptors.push({ resolved, rejected })</text>
+  <text x="92" y="877" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    return this.interceptors.length - 1</text>
+  <text x="92" y="902" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="927" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  forEach(fn: (interceptor: Interceptor&lt;T&gt;) =&gt; void): void {</text>
+  <text x="92" y="952" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    this.interceptors.forEach(interceptor =&gt; {</text>
+  <text x="92" y="977" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      if (interceptor !== null) { fn(interceptor) }</text>
+  <text x="92" y="1002" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    })</text>
+  <text x="92" y="1027" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="1052" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  eject(id: number): void {</text>
+  <text x="92" y="1077" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    if (this.interceptors[id]) { this.interceptors[id] = null }</text>
+  <text x="92" y="1102" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="1127" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+
+  <rect x="48" y="1194" width="1024" height="196" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1234" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 三个方法：use / forEach / eject</text>
+  <text x="80" y="1272" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">use：push { resolved, rejected }，返回 this.interceptors.length - 1 作为 id。</text>
+  <text x="80" y="1302" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">forEach：跳过 null，把每个 interceptor 传给传入的 fn(interceptor)。</text>
+  <text x="80" y="1332" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">eject：this.interceptors[id] = null（置空，数组长度不变）。</text>
+</svg>

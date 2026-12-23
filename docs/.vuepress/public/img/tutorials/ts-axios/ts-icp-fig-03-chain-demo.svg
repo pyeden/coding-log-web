@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1540" viewBox="0 0 1120 1540" role="img" aria-label="图 3 链式调用实现与 demo 编写：Axios 构造器初始化 interceptors；request 里 chain 以 dispatchRequest 起头，请求拦截器 unshift、响应拦截器 push，再用 Promise.resolve(config) 与 while 循环逐个 promise.then；demo 3 个请求拦截器与 3 个响应拦截器删掉第 2 个，header test 为 321，输出 hello13">
+  <title>图 3 链式调用实现与 demo 编写</title>
+  <desc>对应原文「链式调用实现」与「demo 编写」两个小节：Interceptors 接口与 Axios 构造器；request 里的 chain 与 while 循环；demo 的拦截器顺序和最终输出；examples/interceptor 的文件与 eject 提醒。</desc>
+  <rect x="0" y="0" width="1120" height="1540" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 链式调用实现与 demo 编写</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「链式调用实现」与「demo 编写」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="660" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① Axios 的 interceptors 与 request 里的 chain</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">Interceptors 类型拥有 2 个属性：一个请求拦截器管理类实例，一个是响应拦截器管理类实例。</text>
+  <text x="80" y="220" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">在实例化 Axios 类时，在它的构造器去初始化这个 interceptors 实例属性：</text>
+  <rect x="72" y="236" width="976" height="500" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="262" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">interface Interceptors {</text>
+  <text x="92" y="287" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request: InterceptorManager&lt;AxiosRequestConfig&gt;</text>
+  <text x="92" y="312" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  response: InterceptorManager&lt;AxiosResponse&gt;</text>
+  <text x="92" y="337" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="362" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">this.interceptors = {</text>
+  <text x="92" y="387" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  request: new InterceptorManager&lt;AxiosRequestConfig&gt;(),</text>
+  <text x="92" y="412" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  response: new InterceptorManager&lt;AxiosResponse&gt;()</text>
+  <text x="92" y="437" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="462" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const chain: PromiseChain[] = [{</text>
+  <text x="92" y="487" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  resolved: dispatchRequest, rejected: undefined</text>
+  <text x="92" y="512" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}]</text>
+  <text x="92" y="537" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">this.interceptors.request.forEach(i =&gt; { chain.unshift(i) })</text>
+  <text x="92" y="562" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">this.interceptors.response.forEach(i =&gt; { chain.push(i) })</text>
+  <text x="92" y="587" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">let promise = Promise.resolve(config)</text>
+  <text x="92" y="612" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">while (chain.length) {</text>
+  <text x="92" y="637" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  const { resolved, rejected } = chain.shift()!</text>
+  <text x="92" y="662" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  promise = promise.then(resolved, rejected)</text>
+  <text x="92" y="687" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="712" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">return promise</text>
+  <text x="80" y="756" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#C2410C">顺序：请求拦截器先执行后添加的，响应拦截器先执行先添加的。</text>
+
+  <rect x="48" y="796" width="1024" height="390" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="836" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② demo 的链顺序与结果（第 2 个响应拦截器被 eject）</text>
+
+  <rect x="126" y="866" width="250" height="56" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="251" y="900" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="600" fill="#EA580C">Promise.resolve(config)</text>
+  <text x="389" y="902" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="402" y="866" width="180" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="492" y="900" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#2563EB">请求 3</text>
+  <text x="595" y="902" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="608" y="866" width="180" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="698" y="900" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#2563EB">请求 2</text>
+  <text x="801" y="902" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="814" y="866" width="180" height="56" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="904" y="900" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#2563EB">请求 1</text>
+
+  <rect x="106" y="946" width="240" height="56" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="226" y="980" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="600" fill="#EA580C">dispatchRequest</text>
+  <text x="359" y="982" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="372" y="946" width="180" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="462" y="980" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#059669">响应 1</text>
+  <text x="565" y="982" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="578" y="946" width="180" height="56" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="668" y="980" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#059669">响应 3</text>
+  <text x="771" y="982" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="784" y="946" width="250" height="56" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="909" y="980" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="600" fill="#475569">console.log(res.data)</text>
+
+  <text x="80" y="1040" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">demo 加了 3 个请求拦截器（config.headers.test += '1' / '2' / '3'）与 3 个响应拦截器，</text>
+  <text x="80" y="1068" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">并用 axios.interceptors.response.eject(interceptor) 删除了第 2 个响应拦截器。</text>
+  <text x="80" y="1100" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">请求拦截器后添加先执行 → header 的 test 依次加 3、2、1 → 值为 321；</text>
+  <text x="80" y="1128" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">响应拦截器先添加先执行且第 2 个被删 → 数据 hello 依次加 1、加 3 → 输出 hello13。</text>
+
+  <rect x="48" y="1206" width="1024" height="294" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="1246" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ demo 文件与提醒</text>
+  <text x="80" y="1284" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">examples/interceptor/index.html：用 script 引入 /__build__/interceptor.js。</text>
+  <text x="80" y="1312" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">app.ts：import axios from '../../src/index'，然后写拦截器并发送 axios({...})。</text>
+  <text x="80" y="1340" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">let interceptor = axios.interceptors.response.use(...) 接住返回值，作为 eject 的 id。</text>
+  <text x="80" y="1368" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">注意：请求拦截器先执行后添加的，响应拦截器先执行先添加的。</text>
+  <text x="80" y="1396" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">console.log(res.data) 输出 hello13；请求 header 的 test 是 321。</text>
+</svg>

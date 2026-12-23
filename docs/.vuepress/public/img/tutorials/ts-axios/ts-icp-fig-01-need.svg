@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1120" viewBox="0 0 1120 1120" role="img" aria-label="图 1 需求分析与整体设计：在发送请求之前和接收到响应之后做额外逻辑；axios.interceptors 下有 request 与 response，各有 use 与 eject；多个拦截器链式依次执行，请求拦截器后添加先执行、响应拦截器先添加先执行；整体设计用 Promise 链实现整个调用过程">
+  <title>图 1 需求分析与整体设计</title>
+  <desc>对应原文「需求分析」与「整体设计」两个小节：拦截器在发送请求前与接收响应后做额外逻辑；request 与 response 各有 use 方法；可执行同步或异步代码、可 eject 删除；请求拦截器 resolve 处理 config、响应拦截器处理 response；用 Promise 链实现。</desc>
+  <rect x="0" y="0" width="1120" height="1120" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 需求分析与整体设计</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「需求分析」与「整体设计」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="380" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求：在发送请求前与接收响应后做一些额外逻辑</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">在 axios 对象上有一个 interceptors 对象属性，该属性又有 request 和 response 2 个属性，</text>
+  <text x="80" y="220" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">它们都有一个 use 方法，支持 2 个参数：第一个类似 Promise 的 resolve，第二个类似 reject。</text>
+  <rect x="72" y="236" width="976" height="182" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="262" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.interceptors.request.use(function (config) { ... return config })</text>
+  <text x="92" y="288" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.interceptors.response.use(function (response) { ... return response })</text>
+  <text x="92" y="314" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.interceptors.request.use(config =&gt; { config.headers.test += '1' ... })</text>
+  <text x="92" y="340" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.interceptors.request.use(config =&gt; { config.headers.test += '2' ... })</text>
+  <text x="92" y="366" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">const myInterceptor = axios.interceptors.request.use(function () {/*...*/})</text>
+  <text x="92" y="392" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios.interceptors.request.eject(myInterceptor)</text>
+  <text x="80" y="448" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">可执行同步代码或异步代码逻辑；可添加多个拦截器，链式依次执行；也可以 eject 删除某个拦截器。</text>
+  <text x="80" y="476" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">执行顺序：请求拦截器后添加的先执行；响应拦截器先添加的先执行。</text>
+
+  <rect x="48" y="516" width="1024" height="380" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="556" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 整体设计：用 Promise 链实现整个调用过程</text>
+  <text x="80" y="592" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">整个过程是一个链式调用的方式，并且每个拦截器都可以支持同步和异步处理。</text>
+  <text x="80" y="620" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">请求拦截器 resolve 处理 config，响应拦截器 resolve 处理 response。</text>
+  <rect x="90" y="640" width="172" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="176" y="678" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#2563EB">请求 use(2)</text>
+  <text x="272" y="680" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="282" y="640" width="172" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="368" y="678" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#2563EB">请求 use(1)</text>
+  <text x="464" y="680" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="474" y="640" width="172" height="64" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="560" y="677" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="600" fill="#EA580C">dispatchRequest</text>
+  <text x="656" y="680" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="666" y="640" width="172" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="752" y="678" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#059669">响应 use(1)</text>
+  <text x="848" y="680" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#475569">→</text>
+  <rect x="858" y="640" width="172" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="944" y="678" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#059669">响应 use(2)</text>
+  <text x="80" y="748" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">对于 request 拦截器，后添加的拦截器会在请求前的过程中先执行；</text>
+  <text x="80" y="776" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">对于 response 拦截器，先添加的拦截器会在响应后先执行。</text>
+  <text x="80" y="812" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">在了解了拦截器工作流程后，我们先要创建一个拦截器管理类，允许我们去添加、</text>
+  <text x="80" y="840" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">删除和遍历拦截器。</text>
+
+  <rect x="48" y="916" width="1024" height="164" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="956" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 易混点：处理对象不同，执行顺序相反</text>
+  <text x="80" y="994" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">request 与 response 各有 use / eject；eject 用的是 use 返回的 id。</text>
+  <text x="80" y="1024" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400" fill="#475569">请求拦截器 resolve 参数是 AxiosRequestConfig，响应拦截器是 AxiosResponse。</text>
+</svg>
