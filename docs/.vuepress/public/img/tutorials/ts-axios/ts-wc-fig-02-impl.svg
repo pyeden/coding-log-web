@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 2 代码实现：types/index.ts 在 export interface AxiosRequestConfig 里加一行 withCredentials?: boolean；core/xhr.ts 里 const { /*...*/ withCredentials } = config，然后 if (withCredentials) { request.withCredentials = true }；全文代码实现只有这两处改动。">
+  <title>图 2 代码实现：原文的两处改动</title>
+  <desc>图 2 分三张卡片：types/index.ts 给 AxiosRequestConfig 加 withCredentials?: boolean；core/xhr.ts 解构 withCredentials 并在 if 为真时 request.withCredentials = true；改动点小结为类型一处与发送前一处。</desc>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：原文的两处改动</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · types/index.ts 与 core/xhr.ts</text>
+  <rect x="40" y="122" width="1040" height="270" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 类型定义：types/index.ts</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">先修改 AxiosRequestConfig 的类型定义</text>
+  <text x="64" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在接口里增加一个可选字段 withCredentials?: boolean</text>
+  <text x="88" y="272" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface AxiosRequestConfig {</text>
+  <text x="88" y="298" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#475569" xml:space="preserve">  // ...</text>
+  <text x="88" y="324" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  withCredentials?: boolean</text>
+  <text x="88" y="350" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <rect x="40" y="416" width="1040" height="300" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="456" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 发送前逻辑：core/xhr.ts</text>
+  <text x="64" y="496" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">然后修改请求发送前的逻辑</text>
+  <text x="88" y="534" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">const { /*...*/ withCredentials } = config</text>
+  <text x="88" y="566" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve"></text>
+  <text x="88" y="598" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">if (withCredentials) {</text>
+  <text x="88" y="630" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  request.withCredentials = true</text>
+  <text x="88" y="662" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <rect x="40" y="740" width="1040" height="230" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="780" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 改动点：类型一处 + 发送前一处</text>
+  <text x="64" y="820" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">类型：AxiosRequestConfig 加 withCredentials?: boolean（可选布尔）</text>
+  <text x="64" y="852" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">解构：const { /*...*/ withCredentials } = config</text>
+  <text x="64" y="884" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">判断：if (withCredentials) { request.withCredentials = true }</text>
+  <text x="64" y="916" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">注意：/*...*/ 表示原文省略了其余解构字段，request 是 xhr 对象</text>
+</svg>
