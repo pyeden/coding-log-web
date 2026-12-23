@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1040" width="1120" height="1040" role="img" aria-label="图 1 需求分析与编译打包：rollup.config.ts 与 package.json 两处改动和 dist 产物">
+  <title>图 1 需求分析与编译打包：rollup.config.ts 与 package.json</title>
+  <desc>图 1 分三张卡片：一是需求分析，为什么先编译打包再发布、npm login、rollup 与 typescript-library-starter；二是修改 rollup.config.ts，libraryName 与 input 两处改动、output 两种格式、五个配置项与五个插件；三是修改 package.json 的 main、module、typings 与 npm run build 产出的 dist 目录结构。</desc>
+  <rect width="1120" height="1040" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析与编译打包：rollup.config.ts 与 package.json</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「需求分析」「编译和打包」· 两处配置改动与 dist 产物</text>
+    <rect x="40" y="132" width="1040" height="236" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 需求分析：为什么要先编译打包再发布</text>
+    <text x="64" y="212" font-size="17" fill="#1E293B">并不是所有人都会使用 TypeScript 开发，仍然有大量的 JavaScript 用户</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">它们是不能直接引用 TypeScript 代码的 → 先对源码做编译和打包，然后再发布</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">发到公共 npm 源：先到官网注册，再在终端执行 npm login，决定能否发布成功</text>
+    <text x="64" y="308" font-size="17" fill="#1E293B">用 rollup 打包：Vue.js 也用它；相比 webpack 更适合编译打包一些 JS 库</text>
+    <text x="64" y="340" font-size="17" fill="#1E293B">typescript-library-starter 已带 rollup 配置与插件的安装，只需对 rollup.config.ts 做小小的修改</text>
+    <rect x="40" y="392" width="1040" height="332" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="434" font-size="22" fill="#059669" font-weight="700">② 修改 rollup.config.ts：两处改动与五个配置项</text>
+    <text x="84" y="472" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">const libraryName = 'axios'</text>
+    <text x="324" y="472" font-size="16" fill="#C2410C">libraryName 修改为 axios</text>
+    <text x="84" y="504" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">input: `src/index.ts`</text>
+    <text x="324" y="504" font-size="16" fill="#C2410C">input 修改为 src/index.ts</text>
+    <text x="84" y="536" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">{ file: pkg.main, format: 'umd', sourcemap: true }</text>
+    <text x="84" y="568" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">{ file: pkg.module, format: 'es', sourcemap: true }</text>
+    <text x="64" y="600" font-size="17" fill="#1E293B">五个配置项：input 打包入口文件；output 输出的目标文件，对象数组，可指定 umd、es 等格式</text>
+    <text x="64" y="632" font-size="17" fill="#1E293B">external 声明外部依赖（可不被打包进去）；watch 监听变化，编译时开 --watch 才生效</text>
+    <text x="64" y="664" font-size="17" fill="#1E293B">plugins 编译插件：json()、typescript()、commonjs()、resolve()、sourceMaps()</text>
+    <text x="64" y="696" font-size="16" fill="#C2410C">rollup-plugin-typescript2 编译 TS 文件；useTsconfigDeclarationDir 用 tsconfig.json 的 declarationDir</text>
+    <rect x="40" y="744" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="786" font-size="22" fill="#EA580C" font-weight="700">③ 修改 package.json 与 npm run build 的 dist 产物</text>
+    <text x="84" y="824" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">"main": "dist/axios.umd.js"</text>
+    <text x="404" y="824" font-size="16" fill="#C2410C">umd 模式的入口文件</text>
+    <text x="84" y="856" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">"module": "dist/axios.es5.js"</text>
+    <text x="404" y="856" font-size="16" fill="#C2410C">es 模式的入口文件</text>
+    <text x="84" y="888" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">"typings": "dist/types/index.d.ts"</text>
+    <text x="64" y="920" font-size="17" fill="#1E293B">npm run build 会编译输出 dist 目录：</text>
+    <text x="64" y="952" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">dist/lib 单个 .ts 编译后的 .js ；dist/types 全部 .d.ts 声明文件</text>
+    <text x="64" y="984" font-size="16" fill="#C2410C">axios.es5.js 用在 package.json 的 module 字段，axios.umd.js 用在 main 字段</text>
+  </g>
+</svg>

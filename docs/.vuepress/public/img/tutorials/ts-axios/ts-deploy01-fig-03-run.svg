@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" width="1120" height="1060" role="img" aria-label="图 3 运行部署脚本：tslint 拦在 core/xhr.ts 的 processCancel，补 catch 后重跑并完成发布">
+  <title>图 3 运行部署脚本：tslint 失败、补 catch 与重跑发布</title>
+  <desc>图 3 分三张卡片：一是第一次 npm run pub 在 prepub 的 tslint 阶段失败，原因是 core/xhr.ts 的 processCancel 对 promise 没有异常处理；二是给这个 promise 加上带 istanbul ignore next 注释的 catch；三是重跑 npm run pub 的顺序与收尾总结。</desc>
+  <rect width="1120" height="1060" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 运行部署脚本：tslint 失败、补 catch 与重跑发布</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「运行部署脚本」· npm run pub 的一次失败与重跑顺序</text>
+    <rect x="40" y="132" width="1040" height="208" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 第一次 npm run pub：停在 prepub 的 tslint</text>
+    <text x="64" y="212" font-size="17" fill="#1E293B">prepub 阶段执行 tslint --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">失败原因：core/xhr.ts 的 processCancel 对 promise 没有对异常情况处理</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">原文：我们有代码不符合 lint 规范 → 要给 promise 加上 catch 的逻辑</text>
+    <text x="64" y="308" font-size="16" fill="#C2410C">lint 过不了，后面的 test、build 与 release.sh 都走不到</text>
+    <rect x="40" y="362" width="1040" height="414" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="404" font-size="22" fill="#059669" font-weight="700">② 给 promise 加 catch（原文代码片段）</text>
+    <text x="84" y="442" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">cancelToken.promise</text>
+    <text x="84" y="472" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  .then(reason =&gt; {</text>
+    <text x="84" y="502" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    request.abort()</text>
+    <text x="84" y="532" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    reject(reason)</text>
+    <text x="84" y="562" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  })</text>
+    <text x="84" y="592" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  .catch(</text>
+    <text x="84" y="622" font-size="16" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace">    /* istanbul ignore next */</text>
+    <text x="84" y="652" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    () =&gt; {</text>
+    <text x="84" y="682" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    // do nothing</text>
+    <text x="84" y="712" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  })</text>
+    <text x="64" y="750" font-size="16" fill="#C2410C">不会走到 catch 逻辑，所以用注释 /* istanbul ignore next */ 忽略该代码分支的测试</text>
+    <rect x="40" y="796" width="1040" height="236" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="838" font-size="22" fill="#EA580C" font-weight="700">③ 重跑 npm run pub 与本章收尾</text>
+    <text x="64" y="876" font-size="17" fill="#1E293B">重跑 npm run pub：先执行 test，然后运行 build 编译代码，再执行 release.sh 脚本</text>
+    <text x="64" y="908" font-size="17" fill="#1E293B">输入要发布的版本，它就可以完成了整个代码的发布流程</text>
+    <text x="64" y="940" font-size="17" fill="#1E293B">部署脚本一行命令发布：不只能用于 JS 库，也用于平时项目开发，大大提高生产率</text>
+    <text x="64" y="972" font-size="17" fill="#1E293B">也是前端工程化中必不可少的一个环节</text>
+    <text x="64" y="1004" font-size="16" fill="#C2410C">至此完成部署和发布，npm 官网上能看到我们发布的包；下一节创建实际项目引用 ts-axios</text>
+  </g>
+</svg>
