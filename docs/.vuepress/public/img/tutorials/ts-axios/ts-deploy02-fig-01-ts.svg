@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1132" width="1120" height="1132" role="img" aria-label="图 1 在 TS 项目中引用：vue-cli 创建项目、npm install ts-axios-new、HelloWorld.vue 的 import 与请求链、webpack 按 module 字段解析到 dist/axios.es5.js">
+  <title>图 1 在 TS 项目中引用：安装 ts-axios-new 与 HelloWorld.vue</title>
+  <desc>图 1 分三张卡片：一是用 vue-cli 创建 TypeScript 的 Vue 项目、npm install ts-axios-new、HelloWorld.vue 中 import axios from 'ts-axios-new'；二是 HelloWorld.vue 的请求链，input 与 watch question 触发 debounce 的 getAnswer，axios.create() 后请求拦截器加 _t 时间戳再 instance.get；三是 import 实际加载 node_modules/ts-axios-new/dist/axios.es5.js，因为 package.json 的 module 字段是 dist/axios.es5.js，webpack 中 import 优先 module 其次 main，demo 无类型问题说明打包代码与类型声明文件没问题。</desc>
+  <rect width="1120" height="1132" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 在 TS 项目中引用：安装 ts-axios-new 与 HelloWorld.vue</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「在 TS 项目中引用」· vue-cli 创建项目 · import 解析到 module 字段</text>
+    <rect x="40" y="132" width="1040" height="206" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 引用步骤：vue-cli 项目 + 安装 ts-axios 库</text>
+    <text x="64" y="212" font-size="17" fill="#1E293B">1. 用 vue-cli 脚手架创建一个 TypeScript 的 Vue 项目</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">2. 把 Vue 官网上一段使用 axios 发请求的 demo 抄过来</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">3. 先执行 npm install ts-axios-new 安装 ts-axios 库</text>
+    <text x="64" y="308" font-size="17" fill="#1E293B">4. HelloWorld.vue：import axios from 'ts-axios-new'</text>
+    <rect x="40" y="362" width="1040" height="460" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="404" font-size="22" fill="#059669" font-weight="700">② HelloWorld.vue：从输入到发请求</text>
+    <text x="84" y="442" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">import Vue from 'vue'</text>
+    <text x="84" y="472" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">import _ from 'lodash'</text>
+    <text x="84" y="502" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Consolas, monospace">import axios from 'ts-axios-new'</text>
+    <text x="84" y="532" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">const instance = axios.create()</text>
+    <text x="84" y="562" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">instance.interceptors.request.use((config) =&gt; {</text>
+    <text x="84" y="592" font-size="16" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace">  config.params = { _t: +new Date() }</text>
+    <text x="84" y="622" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  return config</text>
+    <text x="84" y="652" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">})</text>
+    <text x="84" y="682" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Consolas, monospace">instance.get('https://yesno.wtf/api')</text>
+    <text x="64" y="724" font-size="17" fill="#1E293B">input 绑定 question；输入触发 watch question → this.debouncedGetAnswer</text>
+    <text x="64" y="756" font-size="17" fill="#1E293B">实际是 _.debounce(this.getAnswer, 500) 执行 getAnswer 发送请求</text>
+    <text x="64" y="788" font-size="16" fill="#C2410C">成功：answer = _.capitalize(response.data.answer)；失败：'Error! Could not reach the API. ' + error</text>
+    <rect x="40" y="846" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="888" font-size="22" fill="#EA580C" font-weight="700">③ import 实际引入哪个文件：module 字段优先</text>
+    <text x="64" y="926" font-size="17" fill="#1E293B">import axios from 'ts-axios-new' → node_modules/ts-axios-new/dist/axios.es5.js</text>
+    <text x="64" y="958" font-size="17" fill="#1E293B">因为 package.json 的 module 字段是 dist/axios.es5.js</text>
+    <text x="64" y="990" font-size="17" fill="#1E293B">webpack 中 import 优先找 module 字段，其次是 main 字段</text>
+    <text x="64" y="1022" font-size="17" fill="#1E293B">小技巧：引入某个库运行时出现问题，调试 node_modules 中对应引入的代码</text>
+    <text x="64" y="1054" font-size="17" fill="#1E293B">demo 正常运行，没有任何类型相关的问题</text>
+    <text x="64" y="1086" font-size="16" fill="#C2410C">说明：打包后的代码和类型声明文件都没有问题</text>
+  </g>
+</svg>

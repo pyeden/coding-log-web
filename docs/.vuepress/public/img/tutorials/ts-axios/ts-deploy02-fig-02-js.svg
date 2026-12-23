@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1386" width="1120" height="1386" role="img" aria-label="图 2 在 JS 项目中引用：修改 vue-sell 的 api/helpers.js，npm install ts-axios-new 后把 import axios from 'axios' 改成 import axios from 'ts-axios-new' 即可运行">
+  <title>图 2 在 JS 项目中引用：vue-sell 只改一行 import</title>
+  <desc>图 2 分三张卡片：一是修改 vue-sell 课程源码、npm install ts-axios-new；二是 api/helpers.js 全文要点，import axios from 'ts-axios-new'、urlMap、baseUrl、ERR_OK、get(url) 返回 function(params = {}) 并调用 axios.get；三是只需把 import axios from 'axios' 修改为 import axios from 'ts-axios-new'，项目成功运行因为实现了 axios 在浏览器端的所有功能。</desc>
+  <rect width="1120" height="1386" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 在 JS 项目中引用：vue-sell 只改一行 import</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「在 JS 项目中引用」· 《Vue.js2.5+cube-ui重构饿了么App》· api/helpers.js</text>
+    <rect x="40" y="132" width="1040" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 准备：改 vue-sell 课程源码，先装 ts-axios-new</text>
+    <text x="64" y="212" font-size="17" fill="#1E293B">把之前对 axios 的引用改成对 ts-axios-new 的引用</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">课程源码是开源的：GitHub 上的 ustbhuangyi/vue-sell</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">先执行 npm install ts-axios-new 安装 ts-axios 库</text>
+    <text x="64" y="308" font-size="17" fill="#1E293B">然后修改代码：只需要替换 import 这一行</text>
+    <rect x="40" y="356" width="1040" height="800" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="398" font-size="22" fill="#059669" font-weight="700">② api/helpers.js（原文代码）</text>
+    <text x="84" y="436" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Consolas, monospace">import axios from 'ts-axios-new'</text>
+    <text x="84" y="494" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">const urlMap = {</text>
+    <text x="84" y="523" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  development: '/',</text>
+    <text x="84" y="552" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  production: 'http://ustbhuangyi.com/sell/'</text>
+    <text x="84" y="581" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">}</text>
+    <text x="84" y="610" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">const baseUrl = urlMap[process.env.NODE_ENV]</text>
+    <text x="84" y="639" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">const ERR_OK = 0</text>
+    <text x="84" y="697" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">export function get(url) {</text>
+    <text x="84" y="726" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  return function(params = {}) {</text>
+    <text x="84" y="755" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    return axios.get(baseUrl + url, {</text>
+    <text x="84" y="784" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">      params</text>
+    <text x="84" y="813" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    }).then((res) =&gt; {</text>
+    <text x="84" y="842" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">      const {errno, data} = res.data</text>
+    <text x="84" y="871" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">      if (errno === ERR_OK) {</text>
+    <text x="84" y="900" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">        return data</text>
+    <text x="84" y="929" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">      }</text>
+    <text x="84" y="958" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    }).catch((e) =&gt; {</text>
+    <text x="84" y="987" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">    })</text>
+    <text x="84" y="1016" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">  }</text>
+    <text x="84" y="1045" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, monospace">}</text>
+    <text x="64" y="1086" font-size="16" fill="#C2410C">urlMap 按 process.env.NODE_ENV 选 baseUrl；ERR_OK = 0；errno === ERR_OK 时返回 data</text>
+    <text x="64" y="1118" font-size="16" fill="#C2410C">末尾的 .catch((e) =&gt; {}) 是空 catch 分支，原文如此</text>
+    <rect x="40" y="1180" width="1040" height="190" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1222" font-size="22" fill="#EA580C" font-weight="700">③ 改动与验证：一行 import 替换</text>
+    <text x="64" y="1260" font-size="17" fill="#1E293B">只需要把 import axios from 'axios' 修改为 import axios from 'ts-axios-new' 即可</text>
+    <text x="64" y="1292" font-size="17" fill="#1E293B">接着运行项目，项目可以成功运行</text>
+    <text x="64" y="1324" font-size="16" fill="#C2410C">因为实现了 axios 在浏览器端的所有功能，所以可以放心的做替换</text>
+  </g>
+</svg>
