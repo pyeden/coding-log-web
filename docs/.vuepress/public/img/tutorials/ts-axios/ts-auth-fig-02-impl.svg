@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 2 代码实现：types/index.ts 在 AxiosRequestConfig 中新增 auth?: AxiosBasicCredentials，并定义 AxiosBasicCredentials 接口含 username: string 与 password: string；core/mergeConfig.ts 写 const stratKeysDeepMerge = ['headers', 'auth']，因为 auth 是对象格式所以合并规则是 deepMergeStrat；core/xhr.ts 解构 auth，在 if (auth) 时写 headers['Authorization'] = 'Basic ' + btoa(auth.username + ':' + auth.password)。">
+  <title>图 2 代码实现：类型定义、合并规则与发送请求前的逻辑</title>
+  <desc>图 2 分三张卡片：types/index.ts 修改类型定义，AxiosRequestConfig 增加 auth?: AxiosBasicCredentials，AxiosBasicCredentials 含 username 与 password 两个 string 字段；core/mergeConfig.ts 把 auth 加入 stratKeysDeepMerge，走 deepMergeStrat 合并；core/xhr.ts 解构 auth，if (auth) 时用 btoa 拼接 Basic 前缀的 Authorization 头。</desc>
+  <rect width="1120" height="1140" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：类型、合并规则与请求头拼接</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · types/index.ts · core/mergeConfig.ts · core/xhr.ts</text>
+  <rect x="40" y="122" width="1040" height="350" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 类型定义（types/index.ts）</text>
+  <text x="64" y="200" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">首先修改一下类型定义。</text>
+  <text x="64" y="240" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">export interface AxiosRequestConfig {</text>
+  <text x="64" y="268" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  // ...</text>
+  <text x="64" y="296" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  auth?: AxiosBasicCredentials</text>
+  <text x="64" y="324" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <text x="64" y="356" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">export interface AxiosBasicCredentials {</text>
+  <text x="64" y="384" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  username: string</text>
+  <text x="64" y="412" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  password: string</text>
+  <text x="64" y="440" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <rect x="40" y="496" width="1040" height="230" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="536" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 合并规则（core/mergeConfig.ts）</text>
+  <text x="64" y="574" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">接着修改合并规则，因为 auth 也是一个对象格式，所以它的合并规则是 deepMergeStrat。</text>
+  <text x="64" y="620" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const stratKeysDeepMerge = ['headers', 'auth']</text>
+  <text x="64" y="664" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#C2410C">auth 与 headers 一同列入深入合并的键，按 deepMergeStrat 合并</text>
+  <rect x="40" y="750" width="1040" height="350" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="790" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 发送请求前的逻辑（core/xhr.ts）</text>
+  <text x="64" y="828" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">然后修改发送请求前的逻辑。</text>
+  <text x="64" y="868" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const {</text>
+  <text x="64" y="896" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  /*...*/</text>
+  <text x="64" y="924" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  auth</text>
+  <text x="64" y="952" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">} = config</text>
+  <text x="64" y="988" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">if (auth) {</text>
+  <text x="64" y="1016" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  headers['Authorization'] = 'Basic ' + btoa(auth.username + ':' + auth.password)</text>
+  <text x="64" y="1044" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+</svg>

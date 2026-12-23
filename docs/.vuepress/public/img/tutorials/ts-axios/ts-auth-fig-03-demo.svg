@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1220" width="1120" height="1220" role="img" aria-label="图 3 demo 编写与要点总览：前端 axios.post('/more/post', { a: 1 }, { auth: { username: 'Yee', password: '123456' } })；服务端 server.js 取 req.headers.authorization，split 空格得 type 与 credentials，console.log(atob(credentials))，atob 解码后 split 冒号得 username 与 password，判断 type === 'Basic' 且 username === 'Yee' 且 password === '123456' 则 res.json(req.body)，否则 res.end('UnAuthorization')；要点：需安装第三方库 atob，至此支持 HTTP 授权功能，下一节课实现自定义合法状态码。">
+  <title>图 3 demo 编写：请求示例、server.js 校验与要点总览</title>
+  <desc>图 3 分三张卡片：demo 前端的 axios.post('/more/post', ...) 携带 auth 对象；server.js 中 router.post('/more/post', ...) 读取 req.headers.authorization，split(' ') 得到 type 与 credentials，atob 解码并 split(':') 得到 username 与 password，校验 Basic、Yee、123456，成功返回 req.body，失败 res.end('UnAuthorization')；要点总览列出安装第三方库 atob、支持 HTTP 授权功能与下一节课自定义合法状态码。</desc>
+  <rect width="1120" height="1220" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写：请求示例、服务端校验与要点</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · 前端请求示例 · server.js 校验 · 要点总览</text>
+  <rect x="40" y="122" width="1040" height="368" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① demo 请求（原文代码）</text>
+  <text x="64" y="200" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">axios.post('/more/post', {</text>
+  <text x="64" y="228" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  a: 1</text>
+  <text x="64" y="256" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}, {</text>
+  <text x="64" y="284" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  auth: {</text>
+  <text x="64" y="312" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">    username: 'Yee',</text>
+  <text x="64" y="340" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">    password: '123456'</text>
+  <text x="64" y="368" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+  <text x="64" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}).then(res =&gt; {</text>
+  <text x="64" y="424" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  console.log(res)</text>
+  <text x="64" y="452" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">})</text>
+  <rect x="40" y="514" width="1040" height="450" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="554" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 服务端校验（server.js）</text>
+  <text x="64" y="592" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">另外，我们在 server.js 中对于这个路由接口写了一段小逻辑：</text>
+  <text x="64" y="632" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">router.post('/more/post', function(req, res) {</text>
+  <text x="64" y="660" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const auth = req.headers.authorization</text>
+  <text x="64" y="688" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const [type, credentials] = auth.split(' ')</text>
+  <text x="64" y="716" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  console.log(atob(credentials))</text>
+  <text x="64" y="744" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  const [username, password] = atob(credentials).split(':')</text>
+  <text x="64" y="772" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  if (type === 'Basic' &amp;&amp; username === 'Yee' &amp;&amp; password === '123456') {</text>
+  <text x="64" y="800" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">    res.json(req.body)</text>
+  <text x="64" y="828" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  } else {</text>
+  <text x="64" y="856" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">    res.end('UnAuthorization')</text>
+  <text x="64" y="884" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+  <text x="64" y="912" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">})</text>
+  <rect x="40" y="988" width="1040" height="200" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1028" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 要点总览</text>
+  <text x="64" y="1066" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">注意：这里我们需要安装第三方库 atob 实现 base64 串的解码</text>
+  <text x="64" y="1098" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此，ts-axios 支持了 HTTP 授权功能</text>
+  <text x="64" y="1130" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下一节课我们来实现自定义合法状态码功能</text>
+</svg>

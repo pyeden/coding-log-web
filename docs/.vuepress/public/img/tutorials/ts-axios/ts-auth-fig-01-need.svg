@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 990" width="1120" height="990" role="img" aria-label="图 1 需求分析：HTTP 协议中的 Authorization 请求 header 会包含服务器用于验证用户代理身份的凭证，通常会在服务器返回 401 Unauthorized 状态码以及 WWW-Authenticate 消息头之后在后续请求中发送此消息头；axios 库允许你在请求配置中配置 auth 属性，auth 是对象结构，包含 username 和 password 2 个属性，配置后自动往请求 header 中添加 Authorization 属性，值为 Basic 加密串；加密串是 username:password base64 加密后的结果。">
+  <title>图 1 需求分析：Authorization 请求 header 与 auth 配置项</title>
+  <desc>图 1 分三张卡片：第一张说明 HTTP 协议中的 Authorization 请求 header 包含用于验证用户代理身份的凭证，以及 401 Unauthorized 与 WWW-Authenticate 之后发送的时机；第二张说明 axios 请求配置中的 auth 对象含 username 与 password 两个属性，配置后自动添加 Authorization，值为 Basic 加密串；第三张说明加密串是 username:password base64 加密后的结果并给出示例。</desc>
+  <rect width="1120" height="990" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析：Authorization header 与 auth 配置项</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · auth 配置对象（username / password）· Basic 加密串</text>
+  <rect x="40" y="122" width="1040" height="330" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① Authorization 请求 header</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">HTTP 协议中的 Authorization 请求 header 会包含</text>
+  <text x="64" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">服务器用于验证用户代理身份的凭证</text>
+  <text x="64" y="266" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">通常会在服务器返回 401 Unauthorized 状态码</text>
+  <text x="64" y="298" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">以及 WWW-Authenticate 消息头之后</text>
+  <text x="64" y="330" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在后续请求中发送此消息头</text>
+  <rect x="40" y="476" width="1040" height="260" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="516" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② axios 的 auth 配置对象</text>
+  <text x="64" y="556" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">axios 库也允许你在请求配置中配置 auth 属性</text>
+  <text x="64" y="588" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">auth 是一个对象结构，包含 username 和 password 2 个属性</text>
+  <text x="64" y="620" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">一旦用户在请求的时候配置这俩属性</text>
+  <text x="64" y="652" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">我们就会自动往 HTTP 的请求 header 中添加 Authorization 属性</text>
+  <text x="64" y="684" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">它的值为 Basic 加密串</text>
+  <rect x="40" y="760" width="1040" height="190" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="800" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ Basic 加密串</text>
+  <text x="64" y="838" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">这里的加密串是 username:password base64 加密后的结果。</text>
+  <text x="64" y="876" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">auth: { username: 'Yee', password: '123456' }</text>
+  <text x="64" y="904" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">'Basic ' + btoa(auth.username + ':' + auth.password)</text>
+</svg>
