@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1220" width="1120" height="1220" role="img" aria-label="图 2 静态方法扩展：types/index.ts 中 AxiosStatic extends AxiosInstance 并声明 create(config?: AxiosRequestConfig): AxiosInstance；axios.ts 中 createInstance 使用 new Axios(config)、request.bind(context)、extend(instance, context)、return instance as AxiosStatic；axios.create 调用 createInstance(mergeConfig(defaults, config))。">
+  <title>图 2 静态方法扩展：类型定义与 axios.create 实现</title>
+  <desc>图 2 分三张卡片：修改 types/index.ts 类型定义；axios.ts 里 createInstance 与 axios.create 的实现；四条实现要点。</desc>
+  <rect width="1120" height="1220" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 静态方法扩展：类型定义与 axios.create 实现</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 静态方法扩展 · types/index.ts 与 axios.ts</text>
+  <rect x="40" y="122" width="1040" height="300" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 修改接口类型定义（types/index.ts）</text>
+  <text x="64" y="202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">export interface AxiosStatic extends AxiosInstance {</text>
+  <text x="64" y="228" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  create(config?: AxiosRequestConfig): AxiosInstance</text>
+  <text x="64" y="254" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="294" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">create 函数可以接受一个 AxiosRequestConfig 类型的配置</text>
+  <text x="64" y="324" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">作为默认配置的扩展，也可以接受不传参数</text>
+  <text x="64" y="362" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#C2410C">注意：原文该代码块写作 AxiosInstance{，缺少空格</text>
+  <rect x="40" y="446" width="1040" height="470" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="486" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② axios.ts：createInstance 与 axios.create</text>
+  <text x="64" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">function createInstance(config: AxiosRequestConfig): AxiosStatic {</text>
+  <text x="64" y="552" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  const context = new Axios(config)</text>
+  <text x="64" y="578" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  const instance = Axios.prototype.request.bind(context)</text>
+  <text x="64" y="604" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  extend(instance, context)</text>
+  <text x="64" y="630" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  return instance as AxiosStatic</text>
+  <text x="64" y="656" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="682" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">axios.create = function create(config) {</text>
+  <text x="64" y="708" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  return createInstance(mergeConfig(defaults, config))</text>
+  <text x="64" y="734" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}</text>
+  <text x="64" y="782" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">内部调用了 createInstance 函数，把参数 config 与 defaults 合并</text>
+  <text x="64" y="812" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">作为新的默认配置；createInstance 的返回值类型为 AxiosStatic</text>
+  <rect x="40" y="940" width="1040" height="240" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="980" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 实现要点速记</text>
+  <text x="64" y="1020" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">类型：AxiosStatic extends AxiosInstance，create 返回 AxiosInstance</text>
+  <text x="64" y="1054" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">实例：new Axios(config) → request.bind(context) → extend(instance, context)</text>
+  <text x="64" y="1088" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">合并：createInstance(mergeConfig(defaults, config))</text>
+  <text x="64" y="1122" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">返回：instance as AxiosStatic</text>
+</svg>

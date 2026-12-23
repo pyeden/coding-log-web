@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 980" width="1120" height="980" role="img" aria-label="图 1 需求分析：为什么扩展 axios.create。axios 是单例，一旦修改默认配置会影响所有请求；希望提供 axios.create 静态接口创建新的 axios 实例，传入新配置与默认配置合并作为新的默认配置；示例用 axios.create 传入 transformRequest 与 transformResponse 并用 instance 发送请求。">
+  <title>图 1 需求分析：为什么扩展 axios.create</title>
+  <desc>图 1 分三张卡片：现状 axios 为单例、修改默认配置影响全部请求；目标提供 axios.create 静态接口创建新实例并把新配置与默认配置合并；需求示例用 axios.create 创建 instance 并发送请求。</desc>
+  <rect width="1120" height="980" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 需求分析：为什么扩展 axios.create</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 需求分析 · 从单例到 axios.create 静态接口</text>
+  <rect x="40" y="122" width="1040" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 现状：axios 是一个单例</text>
+  <text x="64" y="200" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">目前为止，我们的 axios 都是一个单例</text>
+  <text x="64" y="230" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">一旦修改了 axios 的默认配置，会影响所有的请求</text>
+  <rect x="64" y="258" width="250" height="80" rx="12" fill="#ffffff" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="189" y="292" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">axios（单例）</text>
+  <text x="189" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">默认配置一份</text>
+  <text x="352" y="306" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="26" fill="#2563EB">→</text>
+  <rect x="420" y="258" width="250" height="80" rx="12" fill="#ffffff" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="545" y="292" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">修改默认配置</text>
+  <text x="545" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">全局生效</text>
+  <text x="708" y="306" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="26" fill="#2563EB">→</text>
+  <rect x="772" y="258" width="284" height="80" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="914" y="292" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C" text-anchor="middle">所有请求受影响</text>
+  <text x="914" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">单例难以隔离配置</text>
+  <rect x="40" y="396" width="1040" height="250" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="436" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 目标：提供 axios.create 静态接口</text>
+  <text x="64" y="474" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">希望提供了一个 axios.create 的静态接口</text>
+  <text x="64" y="504" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">允许创建一个新的 axios 实例，传入新的配置和默认配置合并</text>
+  <rect x="64" y="532" width="230" height="80" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="179" y="566" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">新配置 config</text>
+  <text x="179" y="592" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">调用时传入</text>
+  <text x="310" y="580" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669">+</text>
+  <rect x="340" y="532" width="270" height="80" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="475" y="566" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">默认配置 defaults</text>
+  <text x="475" y="592" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">原有默认配置</text>
+  <text x="626" y="580" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="26" fill="#059669">→</text>
+  <rect x="672" y="532" width="384" height="80" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="864" y="566" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">mergeConfig(defaults, config)</text>
+  <text x="864" y="592" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569" text-anchor="middle">作为新的默认配置</text>
+  <rect x="40" y="670" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="710" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 需求示例：创建实例并发送请求</text>
+  <text x="64" y="746" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">const instance = axios.create({</text>
+  <text x="64" y="772" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  transformRequest: [(function(data) { return qs.stringify(data) }),</text>
+  <text x="64" y="798" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    ...(axios.defaults.transformRequest as AxiosTransformer[])],</text>
+  <text x="64" y="824" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  transformResponse: [...(axios.defaults.transformResponse as AxiosTransformer[]), ...]</text>
+  <text x="64" y="850" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">})</text>
+  <text x="64" y="876" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">instance({ url: &#x27;/config/post&#x27;, method: &#x27;post&#x27;, data: { a: 1 } })</text>
+  <text x="64" y="914" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">新实例以合并后的配置作为默认配置</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1330" width="1120" height="1330" role="img" aria-label="图 3 demo 编写与要点总览。用 axios.create 传入 transformRequest 与 transformResponse 创建 instance；transformResponse 展开默认数组后追加给 data 加 data.b = 2 的函数；用 instance 请求 /config/post、method 为 post、data 为 { a: 1 } 并在 then 中 console.log(res.data)；要点包括创建新实例、修改默认配置、效果和之前一样、配置化告一段落、下一章取消功能。">
+  <title>图 3 demo 编写与要点总览</title>
+  <desc>图 3 分三张卡片：用 axios.create 创建新实例的完整代码；用新实例发送请求的代码；demo 要点总览。</desc>
+  <rect width="1120" height="1330" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写与要点总览</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · axios.create 创建 instance 并发送请求</text>
+  <rect x="40" y="122" width="1040" height="420" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 用 axios.create 创建新实例</text>
+  <text x="64" y="200" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">const instance = axios.create({</text>
+  <text x="64" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  transformRequest: [(function(data) {</text>
+  <text x="64" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    return qs.stringify(data)</text>
+  <text x="64" y="278" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }), ...(axios.defaults.transformRequest as AxiosTransformer[])],</text>
+  <text x="64" y="304" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  transformResponse: [...(axios.defaults.transformResponse as AxiosTransformer[]), function(data) {</text>
+  <text x="64" y="330" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    if (typeof data === &#x27;object&#x27;) {</text>
+  <text x="64" y="356" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">      data.b = 2</text>
+  <text x="64" y="382" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    }</text>
+  <text x="64" y="408" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    return data</text>
+  <text x="64" y="434" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }]</text>
+  <text x="64" y="460" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">})</text>
+  <rect x="40" y="566" width="1040" height="350" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="606" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 用新实例发送请求</text>
+  <text x="64" y="644" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">instance({</text>
+  <text x="64" y="670" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  url: &#x27;/config/post&#x27;,</text>
+  <text x="64" y="696" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  method: &#x27;post&#x27;,</text>
+  <text x="64" y="722" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  data: {</text>
+  <text x="64" y="748" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">    a: 1</text>
+  <text x="64" y="774" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  }</text>
+  <text x="64" y="800" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">}).then((res) =&gt; {</text>
+  <text x="64" y="826" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">  console.log(res.data)</text>
+  <text x="64" y="852" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B" xml:space="preserve">})</text>
+  <rect x="40" y="940" width="1040" height="350" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="980" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 要点总览</text>
+  <text x="64" y="1018" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">对上一节课的示例做了小小的修改</text>
+  <text x="64" y="1052" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">通过 axios.create 方法创建一个新的实例 instance</text>
+  <text x="64" y="1086" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">传入 transformRequest 和 transformResponse 的配置修改了默认配置</text>
+  <text x="64" y="1120" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">通过 instance 发送请求，效果和之前是一样的</text>
+  <text x="64" y="1154" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此实现了 axios.create 静态接口的扩展，配置化也告一段落</text>
+  <text x="64" y="1188" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下一章：请求取消能力（发送前及请求发出未响应前）</text>
+</svg>
