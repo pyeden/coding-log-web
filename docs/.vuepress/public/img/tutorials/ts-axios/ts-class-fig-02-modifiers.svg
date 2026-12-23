@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1732" viewBox="0 0 1120 1732" role="img" aria-label="图 2 公共、私有与受保护的修饰符、readonly 与参数属性：成员默认为 public；private 成员不能在类外访问；protected 成员在派生类中仍可访问；animal = employee 报错而 animal = rhino 兼容；readonly name: string 与构造函数的参数属性 constructor(readonly name: string)。">
+<title>图 2 公共、私有与受保护的修饰符、readonly 与参数属性</title>
+<desc>按原文画出：默认为 public 的 Animal 示例；private name 与 new Animal('Cat').name 的错误；理解 protected 的 Person / Employee 示例以及不能在 Person 类外使用 name 的说明；结构性类型系统下带有 private 或 protected 成员必须来自同一处声明；readonly 修饰符与参数属性 constructor(readonly name: string)，把声明和赋值合并至一处。</desc>
+<rect width="1120" height="1732" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 公共、私有与受保护的修饰符、readonly 与参数属性</text>
+<text x="40" y="88" font-size="17" fill="#475569">默认 public、private、protected、readonly 与构造函数的参数属性</text>
+<rect x="32" y="104" width="1056" height="324" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="138" font-size="22" fill="#1D4ED8" font-weight="700">默认为 public</text>
+<text x="1064" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § 默认为 public</text>
+<text x="56" y="164" font-size="16" fill="#334155">在 TypeScript 里，成员都默认为 public；也可以明确的将一个成员标记成 public</text>
+<rect x="56" y="178" width="1008" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Animal {</text>
+<text x="74" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  public name: string</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  public constructor(name: string) {</text>
+<text x="74" y="260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.name = name</text>
+<text x="74" y="280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="300" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  public move(distance: number) {</text>
+<text x="74" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log(`${this.name} moved ${distance}m.`)</text>
+<text x="74" y="340" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="402" font-size="16" fill="#334155">如果你对其它语言中的类比较了解，就会注意到之前的代码里并没有使用 public 来做修饰</text>
+<rect x="32" y="444" width="1056" height="304" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="478" font-size="22" fill="#047857" font-weight="700">理解 private</text>
+<text x="1064" y="478" font-size="16" fill="#475569" text-anchor="end">原文 § 理解 private</text>
+<text x="56" y="504" font-size="16" fill="#334155">当成员被标记成 private 时，它就不能在声明它的类的外部访问</text>
+<rect x="56" y="518" width="1008" height="176" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Animal {</text>
+<text x="74" y="560" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  private name: string</text>
+<text x="74" y="580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="600" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.name = name</text>
+<text x="74" y="620" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="640" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="680" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">new Animal('Cat').name // 错误: 'name' 是私有的.</text>
+<text x="56" y="722" font-size="16" fill="#334155">TypeScript 使用的是结构性类型系统：带有 private 或 protected 成员时，必须来自同一处声明</text>
+<rect x="32" y="764" width="1056" height="604" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="798" font-size="22" fill="#C2410C" font-weight="700">理解 protected</text>
+<text x="1064" y="798" font-size="16" fill="#475569" text-anchor="end">原文 § 理解 protected</text>
+<text x="56" y="824" font-size="16" fill="#334155">protected 修饰符与 private 修饰符的行为很相似，但 protected 成员在派生类中仍然可以访问</text>
+<rect x="56" y="838" width="1008" height="476" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="860" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Person {</text>
+<text x="74" y="880" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  protected name: string</text>
+<text x="74" y="900" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="920" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.name = name</text>
+<text x="74" y="940" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="960" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1000" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Employee extends Person {</text>
+<text x="74" y="1020" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  private department: string</text>
+<text x="74" y="1060" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string, department: string) {</text>
+<text x="74" y="1080" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    super(name)</text>
+<text x="74" y="1100" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.department = department</text>
+<text x="74" y="1120" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1160" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  getElevatorPitch() {</text>
+<text x="74" y="1180" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return `Hello, my name is ${this.name} and I work in ${this.department}.`</text>
+<text x="74" y="1200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let howard = new Employee('Howard', 'Sales')</text>
+<text x="74" y="1280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(howard.getElevatorPitch())</text>
+<text x="74" y="1300" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(howard.name) // error</text>
+<text x="56" y="1342" font-size="16" fill="#334155">我们不能在 Person 类外使用 name，但是仍然可以通过 Employee 类的实例方法访问</text>
+<rect x="32" y="1384" width="1056" height="324" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="56" y="1418" font-size="22" fill="#334155" font-weight="700">readonly 修饰符与参数属性</text>
+<text x="1064" y="1418" font-size="16" fill="#475569" text-anchor="end">原文 § readonly 修饰符 / 参数属性</text>
+<text x="56" y="1444" font-size="16" fill="#334155">readonly 关键字将属性设置为只读的；参数属性把声明和赋值合并至一处</text>
+<rect x="56" y="1458" width="480" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Person {</text>
+<text x="74" y="1500" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  readonly name: string</text>
+<text x="74" y="1520" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="1540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.name = name</text>
+<text x="74" y="1560" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1620" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let john = new Person('John')</text>
+<text x="74" y="1640" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">john.name = 'peter'</text>
+<rect x="560" y="1458" width="504" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="578" y="1480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Person {</text>
+<text x="578" y="1500" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(readonly name: string) {</text>
+<text x="578" y="1520" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="578" y="1540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="560" y="1582" font-size="16" fill="#334155">构造函数参数前加访问限定符</text>
+<text x="560" y="1610" font-size="16" fill="#334155">舍弃参数 name，仅用 readonly name: string</text>
+<text x="560" y="1638" font-size="16" fill="#334155">来创建和初始化 name 成员</text>
+<text x="560" y="1666" font-size="16" fill="#334155">private / public / protected 都适用</text>
+<text x="56" y="1682" font-size="16" fill="#334155">只读属性必须在声明时或构造函数里被初始化</text>
+</g>
+</svg>
+

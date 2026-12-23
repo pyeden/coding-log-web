@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1796" viewBox="0 0 1120 1796" role="img" aria-label="图 3 存取器、静态属性、抽象类与高级技巧：get fullName 与 set fullName 的密码检查、只带 get 自动推断为 readonly、static origin 与 Grid.origin.x、abstract class 与 abstract printMeeting、let greeterMaker: typeof Greeter = Greeter、interface Point3d extends Point。">
+<title>图 3 存取器、静态属性、抽象类与高级技巧</title>
+<desc>按原文画出：存取器示例 let passcode = 'secret passcode' 与 Employee 的 get fullName / set fullName，以及没有存取器的旧版本；存取器要求编译器输出 ECMAScript 5 或更高、只带有 get 不带有 set 的存取器自动被推断为 readonly；静态属性 static origin 与 Grid.origin.x；抽象类 Animal 与 Department 的 abstract makeSound / abstract printMeeting；高级技巧中 greeterMaker: typeof Greeter 与 greeter2 的实例化；把类当做接口使用的 Point / Point3d。</desc>
+<rect width="1120" height="1796" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 存取器、静态属性、抽象类与高级技巧</text>
+<text x="40" y="88" font-size="17" fill="#475569">存取器、静态属性、抽象类、构造函数的值与把类当做接口使用（代码为原文节选）</text>
+<rect x="32" y="104" width="1056" height="596" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="138" font-size="22" fill="#1D4ED8" font-weight="700">存取器：get 与 set</text>
+<text x="1064" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § 存取器</text>
+<text x="56" y="164" font-size="16" fill="#334155">TypeScript 支持通过 getters/setters 来截取对对象成员的访问</text>
+<rect x="56" y="178" width="620" height="496" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let passcode = 'secret passcode'</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Employee {</text>
+<text x="74" y="260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  private _fullName: string</text>
+<text x="74" y="300" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  get fullName(): string {</text>
+<text x="74" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return this._fullName</text>
+<text x="74" y="340" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="380" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  set fullName(newName: string) {</text>
+<text x="74" y="400" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    if (passcode &amp;&amp; passcode == 'secret passcode') {</text>
+<text x="74" y="420" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">      this._fullName = newName</text>
+<text x="74" y="440" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    }</text>
+<text x="74" y="460" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    else {</text>
+<text x="74" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">      console.log('Error: Unauthorized update of employee!')</text>
+<text x="74" y="500" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    }</text>
+<text x="74" y="520" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let employee = new Employee()</text>
+<text x="74" y="600" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">employee.fullName = 'Bob Smith'</text>
+<text x="74" y="620" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">if (employee.fullName) {</text>
+<text x="74" y="640" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(employee.fullName)</text>
+<text x="74" y="660" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="704" y="206" font-size="16" fill="#334155">没有使用存取器的版本：</text>
+<rect x="704" y="220" width="360" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="722" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Employee {</text>
+<text x="722" y="262" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  fullName: string</text>
+<text x="722" y="282" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="722" y="322" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let employee = new Employee()</text>
+<text x="722" y="342" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">employee.fullName = 'Bob Smith'</text>
+<text x="722" y="362" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">if (employee.fullName) {</text>
+<text x="722" y="382" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(employee.fullName)</text>
+<text x="722" y="402" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="704" y="450" font-size="16" fill="#334155">我们可以设置 fullName，因为它是 public 的</text>
+<text x="704" y="478" font-size="16" fill="#334155">存取器要求编译器输出 ECMAScript 5 或更高</text>
+<text x="704" y="506" font-size="16" fill="#334155">不支持降级到 ECMAScript 3</text>
+<text x="704" y="534" font-size="16" fill="#334155">只带有 get 不带有 set 的存取器</text>
+<text x="704" y="562" font-size="16" fill="#334155">自动被推断为 readonly</text>
+<text x="704" y="590" font-size="16" fill="#334155">当密码不对时，会提示我们没有权限去修改员工</text>
+<rect x="32" y="716" width="1056" height="536" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="750" font-size="22" fill="#047857" font-weight="700">静态属性：static origin</text>
+<text x="1064" y="750" font-size="16" fill="#475569" text-anchor="end">原文 § 静态属性</text>
+<text x="56" y="776" font-size="16" fill="#334155">这些属性存在于类本身上面而不是类的实例上；使用 Grid.xxx 来访问静态属性</text>
+<rect x="56" y="790" width="660" height="436" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="812" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Grid {</text>
+<text x="74" y="832" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  static origin = {x: 0, y: 0}</text>
+<text x="74" y="872" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  scale: number</text>
+<text x="74" y="912" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor (scale: number) {</text>
+<text x="74" y="932" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.scale = scale</text>
+<text x="74" y="952" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  calculateDistanceFromOrigin(point: {x: number; y: number}) {</text>
+<text x="74" y="1012" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let xDist = point.x - Grid.origin.x</text>
+<text x="74" y="1032" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    let yDist = point.y - Grid.origin.y</text>
+<text x="74" y="1052" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return Math.sqrt(xDist * xDist + yDist * yDist) * this.scale</text>
+<text x="74" y="1072" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1092" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1132" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let grid1 = new Grid(1.0)  // 1x scale</text>
+<text x="74" y="1152" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let grid2 = new Grid(5.0)  // 5x scale</text>
+<text x="74" y="1192" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(grid1.calculateDistanceFromOrigin({x: 3, y: 4}))</text>
+<text x="74" y="1212" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(grid2.calculateDistanceFromOrigin({x: 3, y: 4}))</text>
+<text x="744" y="812" font-size="16" fill="#334155">static origin = {x: 0, y: 0}</text>
+<text x="744" y="840" font-size="16" fill="#334155">所有网格都会用到的属性</text>
+<text x="744" y="868" font-size="16" fill="#334155">每个实例访问时都要在 origin</text>
+<text x="744" y="896" font-size="16" fill="#334155">前面加上类名</text>
+<text x="744" y="924" font-size="16" fill="#334155">如同 this.xxx，这里用 Grid.xxx</text>
+<text x="744" y="952" font-size="16" fill="#334155">grid1 = new Grid(1.0)  // 1x scale</text>
+<text x="744" y="980" font-size="16" fill="#334155">grid2 = new Grid(5.0)  // 5x scale</text>
+<rect x="32" y="1262" width="536" height="514" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="1296" font-size="22" fill="#C2410C" font-weight="700">抽象类</text>
+<text x="56" y="1322" font-size="16" fill="#334155">抽象类做为其它派生类的基类使用，一般不会直接被实例化</text>
+<rect x="52" y="1336" width="500" height="416" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="70" y="1358" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">abstract class Animal {</text>
+<text x="70" y="1378" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  abstract makeSound(): void</text>
+<text x="70" y="1398" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  move(): void {</text>
+<text x="70" y="1418" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log('roaming the earth...')</text>
+<text x="70" y="1438" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="70" y="1458" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="70" y="1498" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">abstract class Department {</text>
+<text x="70" y="1518" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  name: string</text>
+<text x="70" y="1558" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="70" y="1578" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">     this.name = name</text>
+<text x="70" y="1598" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="70" y="1638" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  printName(): void {</text>
+<text x="70" y="1658" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log('Department name: ' + this.name)</text>
+<text x="70" y="1678" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="70" y="1718" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  abstract printMeeting(): void // 必须在派生类中实现</text>
+<text x="70" y="1738" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="592" y="1262" width="496" height="496" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="616" y="1296" font-size="22" fill="#334155" font-weight="700">高级技巧：构造函数与把类当做接口使用</text>
+<text x="616" y="1322" font-size="16" fill="#334155">类具有实例部分与静态部分；类可以创建出类型</text>
+<text x="616" y="1352" font-size="16" fill="#334155">构造函数的值：让 greeterMaker 保存类构造函数</text>
+<rect x="616" y="1362" width="456" height="116" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="634" y="1384" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let greeterMaker: typeof Greeter = Greeter</text>
+<text x="634" y="1404" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">greeterMaker.standardGreeting = 'Hey there'</text>
+<text x="634" y="1444" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let greeter2: Greeter = new greeterMaker()</text>
+<text x="634" y="1464" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">console.log(greeter2.greet())</text>
+<text x="616" y="1508" font-size="16" fill="#334155">把类当做接口使用：interface Point3d extends Point</text>
+<rect x="616" y="1518" width="456" height="216" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="634" y="1540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Point {</text>
+<text x="634" y="1560" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  x: number</text>
+<text x="634" y="1580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  y: number</text>
+<text x="634" y="1600" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="634" y="1640" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Point3d extends Point {</text>
+<text x="634" y="1660" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  z: number</text>
+<text x="634" y="1680" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="634" y="1720" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let point3d: Point3d = {x: 1, y: 2, z: 3}</text>
+</g>
+</svg>
+

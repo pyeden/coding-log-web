@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1432" viewBox="0 0 1120 1432" role="img" aria-label="图 1 基本示例与继承：class Greeter 的 greeting 属性、构造函数与 greet 方法，let greeter = new Greeter('world')；class Animal 与 Dog extends Animal；Animal / Snake / Horse 的 super(name)、super.move(distance)、重写 move，tom: Animal = new Horse('Tommy') 与四行运行输出。">
+<title>图 1 基本示例与继承</title>
+<desc>按原文画出：基本示例 Greeter 类的 3 个成员（greeting 属性、构造函数、greet 方法）与 new Greeter('world') 实例化；简单继承与 Dog extends Animal 的 dog.bark()、dog.move(10)；更加复杂的例子中 Snake 与 Horse 的 super(name)、super.move(distance)、重写 move，以及 tom: Animal = new Horse('Tommy') 与运行输出 Slithering...、Sammy moved 5m.、Galloping...、Tommy moved 34m.。</desc>
+<rect width="1120" height="1432" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 基本示例与继承</text>
+<text x="40" y="88" font-size="17" fill="#475569">class Greeter、Animal / Dog 与 Snake / Horse：extends、super()、重写与输出</text>
+<rect x="32" y="104" width="452" height="420" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="138" font-size="22" fill="#1D4ED8" font-weight="700">基本示例：Greeter</text>
+<text x="460" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § 基本示例</text>
+<text x="56" y="164" font-size="16" fill="#334155">声明一个 Greeter 类，并用 new 构造实例</text>
+<rect x="56" y="178" width="404" height="236" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Greeter {</text>
+<text x="74" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  greeting: string</text>
+<text x="74" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(message: string) {</text>
+<text x="74" y="260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.greeting = message</text>
+<text x="74" y="280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="300" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  greet() {</text>
+<text x="74" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return 'Hello, ' + this.greeting</text>
+<text x="74" y="340" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="400" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let greeter = new Greeter('world')</text>
+<text x="56" y="442" font-size="16" fill="#334155">3 个成员：greeting 属性、构造函数、greet 方法</text>
+<text x="56" y="470" font-size="16" fill="#334155">引用任何一个类成员的时候都用了 this</text>
+<text x="56" y="498" font-size="16" fill="#334155">new Greeter('world') 调用构造函数初始化它</text>
+<rect x="500" y="104" width="588" height="472" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="524" y="138" font-size="22" fill="#047857" font-weight="700">继承：Dog extends Animal</text>
+<text x="1064" y="138" font-size="16" fill="#475569" text-anchor="end">原文 § 继承</text>
+<text x="524" y="164" font-size="16" fill="#334155">类从基类中继承了属性和方法</text>
+<rect x="524" y="178" width="540" height="316" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="542" y="200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Animal {</text>
+<text x="542" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  move(distance: number = 0) {</text>
+<text x="542" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log(`Animal moved ${distance}m.`)</text>
+<text x="542" y="260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="542" y="280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="542" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Dog extends Animal {</text>
+<text x="542" y="340" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  bark() {</text>
+<text x="542" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log('Woof! Woof!')</text>
+<text x="542" y="380" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="542" y="400" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="542" y="440" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">const dog = new Dog()</text>
+<text x="542" y="460" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">dog.bark()</text>
+<text x="542" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">dog.move(10)</text>
+<text x="524" y="522" font-size="16" fill="#334155">Dog 是派生类（子类），Animal 是基类（超类）</text>
+<text x="524" y="550" font-size="16" fill="#334155">dog.bark() 与 dog.move(10) 都能调用</text>
+<rect x="32" y="592" width="1056" height="816" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="626" font-size="22" fill="#C2410C" font-weight="700">继承：更加复杂的例子（Snake / Horse）</text>
+<text x="1064" y="626" font-size="16" fill="#475569" text-anchor="end">原文 § 继承</text>
+<text x="56" y="652" font-size="16" fill="#334155">派生类包含构造函数时必须调用 super()；Snake 和 Horse 都重写了 move</text>
+<rect x="56" y="666" width="620" height="716" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="688" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Animal {</text>
+<text x="74" y="708" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  name: string</text>
+<text x="74" y="728" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="748" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.name = name</text>
+<text x="74" y="768" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="788" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  move(distance: number = 0) {</text>
+<text x="74" y="808" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log(`${this.name} moved ${distance}m.`)</text>
+<text x="74" y="828" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="848" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="888" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Snake extends Animal {</text>
+<text x="74" y="908" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="928" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    super(name)</text>
+<text x="74" y="948" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="968" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  move(distance: number = 5) {</text>
+<text x="74" y="988" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log('Slithering...')</text>
+<text x="74" y="1008" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    super.move(distance)</text>
+<text x="74" y="1028" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1048" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1088" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Horse extends Animal {</text>
+<text x="74" y="1108" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(name: string) {</text>
+<text x="74" y="1128" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    super(name)</text>
+<text x="74" y="1148" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1168" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  move(distance: number = 45) {</text>
+<text x="74" y="1188" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    console.log('Galloping...')</text>
+<text x="74" y="1208" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    super.move(distance)</text>
+<text x="74" y="1228" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="74" y="1248" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1288" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let sam = new Snake('Sammy')</text>
+<text x="74" y="1308" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let tom: Animal = new Horse('Tommy')</text>
+<text x="74" y="1348" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">sam.move()</text>
+<text x="74" y="1368" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">tom.move(34)</text>
+<text x="700" y="700" font-size="16" fill="#334155">· 使用 extends 创建了 Animal 的两个子类</text>
+<text x="700" y="730" font-size="16" fill="#334155">  Horse 和 Snake</text>
+<text x="700" y="760" font-size="16" fill="#334155">· 派生类包含了一个构造函数</text>
+<text x="700" y="790" font-size="16" fill="#334155">· 它必须调用 super()，执行基类构造函数</text>
+<text x="700" y="820" font-size="16" fill="#334155">· 在构造函数里访问 this 的属性之前</text>
+<text x="700" y="850" font-size="16" fill="#334155">  一定要调用 super()</text>
+<text x="700" y="880" font-size="16" fill="#334155">· Snake 和 Horse 都重写了 move 方法</text>
+<text x="700" y="910" font-size="16" fill="#334155">· super.move(distance) 调用基类的方法</text>
+<text x="700" y="940" font-size="16" fill="#334155">· tom: Animal = new Horse('Tommy')</text>
+<text x="700" y="970" font-size="16" fill="#334155">  调用 tom.move(34) 时调用 Horse 重写的方法</text>
+<text x="700" y="1006" font-size="16" fill="#C2410C">原文运行输出：</text>
+<rect x="700" y="1016" width="372" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="718" y="1038" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Slithering...</text>
+<text x="718" y="1058" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Sammy moved 5m.</text>
+<text x="718" y="1078" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Galloping...</text>
+<text x="718" y="1098" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">Tommy moved 34m.</text>
+</g>
+</svg>
+
