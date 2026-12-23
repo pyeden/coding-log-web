@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 916" width="1120" height="916" role="img" aria-label="图 2 cookie、data 与 error 模块测试：原文「cookie 模块测试」「data 模块测试」「error 模块测试」小节 · 共 8 个 test">
+  <title>图 2 cookie、data 与 error 模块测试</title>
+  <desc>图 2 分三张卡片：cookie 模块测试（document.cookie 设置后 cookie.read 读值，不存在返回 null）；data 模块测试（transformRequest 与 transformResponse 对 JSON 字符串、普通对象与其他类型的处理）；error 模块测试（createError 的 7 项断言，分支覆盖率 50% 来自 super(message) 的坑）。</desc>
+  <rect width="1120" height="916" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 cookie、data 与 error 模块测试</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「cookie 模块测试」「data 模块测试」「error 模块测试」小节 · 共 8 个 test</text>
+  <rect x="40" y="132" width="1040" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① cookie 模块测试：test/helpers/cookie.spec.ts（2 个 test）</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">should read cookies：document.cookie = 'foo=baz'，cookie.read('foo') 是 'baz'</text>
+  <text x="64" y="240" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">should return null if cookie name is not exist：cookie.read('bar') 是 null</text>
+  <text x="64" y="270" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文：通过 document.cookie 去设置 cookie，就像在浏览器里一样操作</text>
+  <text x="64" y="304" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「cookie 模块测试」代码块与第 2 段</text>
+  <rect x="40" y="364" width="1040" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="404" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② data 模块测试：test/helpers/data.spec.ts（2 组 describe，5 个 test）</text>
+  <text x="64" y="442" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">transformRequest：PlainObject 转 JSON 字符串，{ a: 1 } 得 '{"a":1}'</text>
+  <text x="64" y="472" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  new URLSearchParams('a=b') 不是 PlainObject，expect(...).toBe(a) 原样返回</text>
+  <text x="64" y="508" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">transformResponse：JSON 字符串转对象，'{"a": 2}' 得 { a: 2 }</text>
+  <text x="64" y="538" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  '{a: 2}' 不是 JSON 字符串，原样返回；{ a: 2 } 不是字符串也原样返回</text>
+  <text x="64" y="572" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「data 模块测试」代码块 · 共 5 个 test</text>
+  <rect x="40" y="636" width="1040" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="676" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ error 模块测试：test/helpers/error.spec.ts（1 个 test）</text>
+  <text x="64" y="714" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">createError('Boom!', config, 'SOMETHING', request, response)</text>
+  <text x="64" y="744" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">断言 error instanceof Error 与 message、config、code、request、response</text>
+  <text x="64" y="774" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">  还有 error.isAxiosError 为真</text>
+  <text x="64" y="810" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">分支覆盖率 50%：因为第十七行代码 super(message)</text>
+  <text x="64" y="840" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文说这个是 super 继承对测试覆盖率支持的坑，目前没有好的解决方案，可以先忽略</text>
+  <text x="64" y="876" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「error 模块测试」代码块与第 2 段</text>
+</svg>

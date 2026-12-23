@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1056" width="1120" height="1056" role="img" aria-label="图 1 准备工作与 util 模块测试：原文「准备工作」与「util 模块测试」小节 · helpers 目录下 6 个模块各写一个 .spec.ts">
+  <title>图 1 准备工作与 util 模块测试</title>
+  <desc>图 1 分三张卡片：准备工作（test 下建 helpers 目录与空的 boot.ts，npm test 报没有匹配的测试文件）；util 模块测试的三组 describe（isXX 4 个、extend 2 个、deepMerge 5 个，共 11 个 test）；describe、test、expect 三个 Jest API 的含义。</desc>
+  <rect width="1120" height="1056" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 1 准备工作与 util 模块测试</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「准备工作」与「util 模块测试」小节 · helpers 目录下 6 个模块各写一个 .spec.ts</text>
+  <rect x="40" y="132" width="1040" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 准备工作：先建目录，再建一个空的 boot.ts</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在 test 目录下创建一个 helpers 目录</text>
+  <text x="64" y="240" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">创建一个 boot.ts 空文件（test/helpers/boot.ts）</text>
+  <text x="64" y="270" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">上节课给 Jest 配置了 setupFilesAfterEnv 指向了这个文件</text>
+  <text x="64" y="300" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">npm test 实际上是执行了 jest --coverage 来跑单元测试</text>
+  <text x="64" y="330" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">它会报错：没有匹配的测试文件，因为还没有 .spec.ts 测试文件</text>
+  <text x="64" y="360" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「准备工作」第 1–2 段</text>
+  <rect x="40" y="414" width="1040" height="400" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="454" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② util 模块测试：test/helpers/util.spec.ts（3 组 describe，11 个 test）</text>
+  <text x="64" y="492" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">isXX（4 个）：isDate / isPlainObject / isFormData / isURLSearchParams</text>
+  <text x="64" y="522" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  真值用 new Date()、{}、new FormData()、new URLSearchParams()</text>
+  <text x="64" y="552" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  假值各给一个：Date.now()、new Date()、{}、'foo=1&amp;bar=2'</text>
+  <text x="64" y="588" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">extend（2 个）：should be mutable / should extend properties</text>
+  <text x="64" y="618" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  a = Object.create(null) 也能被 extend，expect(a.foo) 是 123</text>
+  <text x="64" y="654" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">deepMerge（5 个）：immutable / properties / recursively /</text>
+  <text x="64" y="684" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  remove all references / should handle null and undefined</text>
+  <text x="64" y="714" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  不改 a、b、c；d.foo 是 789；递归合并；c.foo 不是 a.foo</text>
+  <text x="64" y="744" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  deepMerge(undefined, undefined) 与 deepMerge(null, null) 都得 {}</text>
+  <text x="64" y="782" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「util 模块测试」代码块 · 写好后运行 npm test 看通过情况与覆盖率</text>
+  <rect x="40" y="846" width="1040" height="190" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="886" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 三个 Jest API：describe / test / expect</text>
+  <text x="64" y="924" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">describe：定义一组测试，它可以支持嵌套</text>
+  <text x="64" y="954" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">test：用来定义单个测试用例，它是测试的最小单元</text>
+  <text x="64" y="984" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">expect：断言函数，实际执行结果与预期结果不一致就抛出错误</text>
+  <text x="64" y="1014" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「util 模块测试」第 2 段</text>
+</svg>

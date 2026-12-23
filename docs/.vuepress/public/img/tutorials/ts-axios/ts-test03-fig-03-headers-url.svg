@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1156" width="1120" height="1156" role="img" aria-label="图 3 headers、url 模块测试与总结：原文「headers 模块测试」「url 模块测试」小节 · 含 parseHeaders 的漏洞与修复">
+  <title>图 3 headers、url 模块测试与总结</title>
+  <desc>图 3 分三张卡片：headers 模块测试（parseHeaders、processHeaders、flattenHeaders 共 9 个 test，以及 date 断言失败与 parseHeaders 的修复）；url 模块测试（buildURL 12 个、isAbsoluteURL 4 个、combineURL 5 个、isURLSameOrigin 2 个，共 23 个 test）；总结（helpers 目录覆盖率近乎 100%，下一步测核心流程）。</desc>
+  <rect width="1120" height="1156" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 headers、url 模块测试与总结</text>
+  <text x="40" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文「headers 模块测试」「url 模块测试」小节 · 含 parseHeaders 的漏洞与修复</text>
+  <rect x="40" y="132" width="1040" height="410" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="172" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① headers 模块测试：test/helpers/headers.spec.ts（3 组 describe，9 个 test）</text>
+  <text x="64" y="210" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">parseHeaders（2 个）：解析 Content-Type、Connection、Transfer-Encoding、Date 等</text>
+  <text x="64" y="240" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  空字符串时返回空对象 {}</text>
+  <text x="64" y="276" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">processHeaders（4 个）：归一化 Content-Type 名称，conTenT-Type 变 Content-Type</text>
+  <text x="64" y="306" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  data 是 PlainObject 且未设置时补 application/json;charset=utf-8，否则不设</text>
+  <text x="64" y="336" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  headers 为 undefined 或 null 时原样返回</text>
+  <text x="64" y="372" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">flattenHeaders（3 个）：带 common 拍平 / 不带 common / undefined 与 null 原样</text>
+  <text x="64" y="408" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">运行后 should parse headers 没通过：date 实际只有 Tue, 21 May 2019 09</text>
+  <text x="64" y="438" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  原因：代码只考虑了第一个 ":"，后半部分字符串内部的 ":" 被截断了</text>
+  <text x="64" y="468" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  修复：let [key, ...vals] = line.split(':')，val = vals.join(':').trim()</text>
+  <text x="64" y="500" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  文件末尾是修改后的 parseHeaders 实现，重跑测试就会通过</text>
+  <text x="64" y="530" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「headers 模块测试」代码块与第 3 段</text>
+  <rect x="40" y="574" width="1040" height="300" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="614" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② url 模块测试：test/helpers/url.spec.ts（4 组 describe，23 个 test）</text>
+  <text x="64" y="652" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">buildURL（12 个）：null 参数、参数、null 值忽略、object、date、array、特殊字符</text>
+  <text x="64" y="682" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  已有参数、丢弃 hash、serializer、URLSearchParams 等</text>
+  <text x="64" y="718" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">isAbsoluteURL（4 个）：https://、custom-scheme-v1.0://、HTTP:// 为真，123:// 为假</text>
+  <text x="64" y="748" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">  协议相对 //example.com/ 为真；相对路径 /foo 与 foo 为假</text>
+  <text x="64" y="784" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">combineURL（5 个）：合并、去重复斜杠、补斜杠、相对地址为空、单独的 /</text>
+  <text x="64" y="820" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#1E293B">isURLSameOrigin（2 个）：与 window.location.href 同源为真、github.com 为假</text>
+  <text x="64" y="852" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「url 模块测试」代码块 · 第 2 段提醒 jest.fn 是常用 API</text>
+  <rect x="40" y="906" width="1040" height="230" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="946" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 总结与下一步</text>
+  <text x="64" y="984" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此，我们就实现了 ts-axios 库 helpers 目录下所有模块的测试</text>
+  <text x="64" y="1014" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">并把该目录下的测试覆盖率达到了近乎 100% 的覆盖率</text>
+  <text x="64" y="1050" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下面的章节开始测试核心流程，针对不同的 feature 去编写单元测试</text>
+  <text x="64" y="1086" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16" fill="#475569">原文「url 模块测试」第 2 段（全文结尾）</text>
+</svg>
