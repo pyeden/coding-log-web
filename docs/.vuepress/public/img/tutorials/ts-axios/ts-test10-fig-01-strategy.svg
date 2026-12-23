@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1216" width="1120" height="1216" role="img" aria-label="图 1 defaults 与 transform 模块单元测试：defaults 的 13 个用例与 transform 的 5 个用例">
+  <title>图 1 defaults 与 transform 模块单元测试：13 + 5 个用例</title>
+  <desc>图 1 分三张卡片：测试文件、导入与 Ajax 钩子；defaults 的 13 个用例断言（transformRequest、transformResponse、baseURL、实例与 headers）；transform 的 5 个用例与要点。</desc>
+  <rect width="1120" height="1216" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 defaults 与 transform 模块单元测试：13 + 5 个用例</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「defaults 模块单元测试」「transform 模块单元测试」· test/defaults.spec.ts 与 transform 代码块</text>
+    <rect x="40" y="132" width="1040" height="264" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 两个测试文件、导入与钩子</text>
+    <text x="64" y="212" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test/defaults.spec.ts</text>
+    <text x="84" y="244" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import axios, { AxiosTransformer } from '../src/index'</text>
+    <text x="84" y="276" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import { getAjaxRequest } from './helper'</text>
+    <text x="84" y="308" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import { deepMerge } from '../src/helpers/util'</text>
+    <text x="64" y="340" font-size="17" fill="#1E293B">describe('defaults') 下 13 个 test，describe('transform') 下 5 个 test</text>
+    <text x="64" y="372" font-size="17" fill="#1E293B">两个文件都用 beforeEach 装 jasmine.Ajax、afterEach 卸载</text>
+    <rect x="40" y="418" width="1040" height="456" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="460" font-size="22" fill="#059669" font-weight="700">② defaults 的 13 个用例断言</text>
+    <text x="84" y="498" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformRequest[0]({ foo: 'bar' }) 断言 '{"foo":"bar"}'</text>
+    <text x="84" y="530" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformRequest[0]('foo=bar') 断言 'foo=bar'（字符串原样）</text>
+    <text x="84" y="562" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformResponse[0]('{"foo":"bar"}') 返回 object，data.foo 为 'bar'</text>
+    <text x="84" y="594" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformResponse[0]('foo=bar') 断言 'foo=bar'</text>
+    <text x="64" y="626" font-size="17" fill="#1E293B">全局 defaults：axios('/foo') 后 request.url 为 '/foo'</text>
+    <text x="64" y="658" font-size="17" fill="#1E293B">改 defaults.baseURL 为 'http://example.com/' → url 为 'http://example.com/foo'</text>
+    <text x="64" y="690" font-size="17" fill="#1E293B">请求配置 baseURL 'http://www.example.com' 优先 → 'http://www.example.com/foo'</text>
+    <text x="64" y="722" font-size="17" fill="#1E293B">自定义实例的 xsrfCookieName / xsrfHeaderName：cookie 值写进对应请求头</text>
+    <text x="64" y="754" font-size="17" fill="#1E293B">headers.get 与 headers.post 各配一个 'X-CUSTOM-HEADER'，用完 delete</text>
+    <text x="64" y="786" font-size="17" fill="#1E293B">headers 的 common / get / post 与请求 headers 用 deepMerge 的结果比较</text>
+    <text x="64" y="818" font-size="17" fill="#1E293B">实例创建前设 baseURL 生效、创建后设不生效（各一个用例）</text>
+    <text x="64" y="850" font-size="16" fill="#C2410C">原文 13 个 test 覆盖 transformRequest / transformResponse、baseURL 与 headers</text>
+    <rect x="40" y="896" width="1040" height="296" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="938" font-size="22" fill="#EA580C" font-weight="700">③ transform 的 5 个用例与要点</text>
+    <text x="84" y="976" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios.post('/foo', data) → request.params 为 '{"foo":"bar"}'</text>
+    <text x="84" y="1008" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">respondWith responseText '{"foo": "bar"}'，100ms 后 response.data 为 object</text>
+    <text x="84" y="1040" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformRequest(data) 直接 return data → params 等于 { foo: 'bar' }</text>
+    <text x="84" y="1072" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">用 defaults 数组 concat 一个 replace('bar', 'baz') → '{"foo":"baz"}'</text>
+    <text x="84" y="1104" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">transformRequest: (data, headers) 里写 headers['X-Authorization'] = token</text>
+    <text x="64" y="1136" font-size="17" fill="#1E293B">第二个用例用 done 加 setTimeout 100ms 等响应，其余 4 个 return getAjaxRequest()</text>
+    <text x="64" y="1168" font-size="16" fill="#C2410C">原文段落：transform 模块用来定义请求和响应的转换方法</text>
+  </g>
+</svg>

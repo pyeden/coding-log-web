@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 928" width="1120" height="928" role="img" aria-label="图 2 xsrf、上传下载与 HTTP 授权模块单元测试：xsrf 的 4 个用例、progress 的 2 个用例与 auth 的 2 个用例">
+  <title>图 2 xsrf、上传下载与 HTTP 授权模块单元测试</title>
+  <desc>图 2 分三张卡片：xsrf 的 4 个用例与 afterEach 清 cookie；上传下载的 2 个用例与 jasmine-ajax 不派发 upload 事件的说明；HTTP 授权 2 个用例的 Basic 头与非 Latin1 字符校验。</desc>
+  <rect width="1120" height="928" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 xsrf、上传下载与 HTTP 授权模块单元测试</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文三节 · test/xsrf.spec.ts、test/progress.spec.ts、test/auth.spec.ts，共 8 个用例</text>
+    <rect x="40" y="132" width="1040" height="264" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① xsrf 的 4 个用例（test/xsrf.spec.ts）</text>
+    <text x="84" y="212" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">afterEach 先 uninstall，再写 xsrfCookieName + '=;expires=' + 昨天</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">cookie 为 null：请求头里取 xsrfHeaderName 为 undefined</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">cookie 设为 12345：请求头顶上 xsrfHeaderName 的值为 '12345'</text>
+    <text x="64" y="308" font-size="17" fill="#1E293B">跨域 axios('http://example.com/')：不设 xsrf 请求头</text>
+    <text x="64" y="340" font-size="17" fill="#1E293B">跨域但传 withCredentials: true：请求头值为 '12345'</text>
+    <text x="64" y="372" font-size="16" fill="#C2410C">原文提示：在 afterEach 函数中我们清空了 xsrf 相关的 cookie</text>
+    <rect x="40" y="418" width="1040" height="232" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="460" font-size="22" fill="#059669" font-weight="700">② 上传下载模块 2 个用例（test/progress.spec.ts）</text>
+    <text x="84" y="498" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">const progressSpy = jest.fn() 作 onDownloadProgress 传入</text>
+    <text x="64" y="530" font-size="17" fill="#1E293B">respondWith 200 与 responseText 后 expect(progressSpy).toHaveBeenCalled()</text>
+    <text x="64" y="562" font-size="17" fill="#1E293B">第二个用例把 jest.fn() 传给 onUploadProgress</text>
+    <text x="64" y="594" font-size="17" fill="#1E293B">断言被整行注释：Jasmine AJAX doesn't trigger upload events</text>
+    <text x="64" y="626" font-size="16" fill="#C2410C">原文：这个未来可以通过我们自己编写的 jest-ajax 插件来解决</text>
+    <rect x="40" y="672" width="1040" height="232" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="714" font-size="22" fill="#EA580C" font-weight="700">③ HTTP 授权模块 2 个用例（test/auth.spec.ts）</text>
+    <text x="84" y="752" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">axios('/foo', { auth: { username: 'Aladdin', password: 'open sesame' } })</text>
+    <text x="64" y="784" font-size="17" fill="#1E293B">断言 Authorization 请求头为 'Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ=='</text>
+    <text x="64" y="816" font-size="17" fill="#1E293B">非 Latin1 凭证 username 'Aladßç£☃din'：then 里 throw new Error</text>
+    <text x="64" y="848" font-size="17" fill="#1E293B">catch 里 expect(/character/i.test(error.message)).toBeTruthy()</text>
+    <text x="64" y="880" font-size="16" fill="#C2410C">describe('auth') · 文件路径按原文写作 test/auth.spec.ts</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 928" width="1120" height="928" role="img" aria-label="图 3 静态方法模块、补充未覆盖的代码测试与本章总结：axios.all 与 axios.spread、core/xhr.ts 三处补测、覆盖率与 istanbul ignore next">
+  <title>图 3 静态方法、补充未覆盖代码测试与本章总结</title>
+  <desc>图 3 分三张卡片：静态方法 2 个用例；core/xhr.ts 第 43、13、66 行三处补充；覆盖率收尾与 istanbul ignore next 的用法提醒。</desc>
+  <rect width="1120" height="928" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 静态方法、补充未覆盖代码测试与本章总结</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「静态方法模块单元测试」「补充未覆盖的代码测试」· 全文 7 个二级小节的收尾</text>
+    <rect x="40" y="132" width="1040" height="232" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="174" font-size="22" fill="#2563EB" font-weight="700">① 静态方法 2 个用例（test/static.spec.ts）</text>
+    <text x="84" y="212" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">describe('promise') 下 2 个 test，都在 setTimeout 100ms 后 done()</text>
+    <text x="64" y="244" font-size="17" fill="#1E293B">axios.all([true, false]) → arg[0] 赋给 fulfilled，toBeTruthy()</text>
+    <text x="64" y="276" font-size="17" fill="#1E293B">axios.all([123, 456]).then(axios.spread((a, b) =&gt; { sum = a + b; ... }))</text>
+    <text x="64" y="308" font-size="17" fill="#1E293B">spread 回调返回 'hello world'，断言 sum 为 579、result 为 'hello world'</text>
+    <text x="64" y="340" font-size="16" fill="#C2410C">原文：静态方法模块为 axios 对象添加了 2 个静态方法</text>
+    <rect x="40" y="386" width="1040" height="264" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="428" font-size="22" fill="#059669" font-weight="700">② 补充未覆盖的代码（core/xhr.ts 三处）</text>
+    <text x="84" y="466" font-size="16" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">第 43 行 if (responseType) { request.responseType = responseType }</text>
+    <text x="64" y="498" font-size="17" fill="#1E293B">在 test/requests.spect.ts 补 array buffer 用例（原文路径照抄 spect）</text>
+    <text x="64" y="530" font-size="17" fill="#1E293B">str2ab 用 Uint16Array 逐字符写入，responseType 为 arraybuffer，byteLength 22</text>
+    <text x="64" y="562" font-size="17" fill="#1E293B">第 13 行 method = 'get' 分支未覆盖 → 删默认值，改用 method!.toUpperCase()</text>
+    <text x="64" y="594" font-size="17" fill="#1E293B">第 66 行 responseData 前加 responseType &amp;&amp; ，再与 'text' 比较</text>
+    <text x="64" y="626" font-size="16" fill="#C2410C">原文：这样再次跑测试，就覆盖了所有的分支</text>
+    <rect x="40" y="672" width="1040" height="232" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="714" font-size="22" fill="#EA580C" font-weight="700">③ 本章收尾：覆盖率与 istanbul ignore next 技巧</text>
+    <text x="64" y="752" font-size="17" fill="#1E293B">helpers/error.ts 对 super 的分支覆盖率没到 100%，其它模块均 100%</text>
+    <text x="64" y="784" font-size="17" fill="#1E293B">/* istanbul ignore next */ 加在 constructor 上方可忽略整个构造函数</text>
+    <text x="64" y="816" font-size="17" fill="#1E293B">原文态度：这个技巧不可滥用，滥用就失去了单元测试的意义</text>
+    <text x="64" y="848" font-size="17" fill="#1E293B">至此完成整个 ts-axios 库的测试，测试覆盖率达到目标 99% 以上</text>
+    <text x="64" y="880" font-size="16" fill="#C2410C">下一章：如果打包构建和发布我们的 ts-axios 库</text>
+  </g>
+</svg>
