@@ -58,7 +58,7 @@
 <rect x="32" y="736" width="472" height="414" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
 <text x="56" y="770" font-size="22" fill="#047857" font-weight="700">继承接口：接口可以相互继承</text>
 <text x="56" y="794" font-size="16" fill="#334155">一个接口可以继承多个接口，创建出合成接口</text>
-<rect x="52" y="808" width="432" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="52" y="808" width="440" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
 <text x="68" y="834" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Shape {</text>
 <text x="68" y="858" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  color: string</text>
 <text x="68" y="882" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
