@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" width="1120" height="1060" role="img" aria-label="图 2 父子组件间传递数据 demo：父组件用 v-bind 绑定属性传入值，子组件用 props 对象接收，原文 demo 只有 CodePen 嵌入 mdJVqgg">
+  <title>图 2 父子组件间传递数据 demo：父组件绑定 / 子组件 props 声明</title>
+  <desc>图 2 分三块：① 父组件——通过给子组件标签 v-bind 绑定属性的方式传入值，示例为 ComponentName 标签的 v-bind:name=value，引用块说明不用 v-bind 传入的值为字符串、使用 v-bind 绑定传入的值为表达式；② 子组件——通过 props 对象接收值，六行代码取自原文，注释是接收父组件传入值，type 为 String 后跟省略号、default 为空字符串；③ 对照与 demo——父组件 v-bind:name=value 对应子组件 props 里的 name，原文 demo 一节只有一个 CodePen 嵌入，slug 为 mdJVqgg，作者 xugaoyi，没有贴 demo 源码。</desc>
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1060" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 父子组件间传递数据：父绑定、子 props 接收</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文开头两段与第二节 demo：父组件绑定 → 子组件 props 声明 → 对照与 demo</text>
+
+    <rect x="40" y="124" width="1040" height="228" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 父组件：给子组件标签 v-bind 绑定属性</text>
+    <rect x="64" y="186" width="992" height="64" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="84" y="226" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;ComponentName v-bind:name=&quot;value&quot;&gt;&lt;/ComponentName&gt;</text>
+    <text x="64" y="284" font-size="17" fill="#1E293B">父组件中，通过给子组件标签v-bind绑定属性的方式传入值</text>
+    <text x="64" y="318" font-size="17" fill="#1E293B">原文引用块：「如果不使用v-bind传入的值为字符串，使用v-bind绑定传入的值为表达式。」</text>
+
+    <rect x="40" y="380" width="1040" height="320" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="424" font-size="22" fill="#059669" font-weight="700">② 子组件：通过 props 对象接收值</text>
+    <rect x="64" y="442" width="992" height="206" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="84" y="476" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve"> props: {</text>
+    <text x="84" y="508" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve">    name: { // 接收父组件传入值</text>
+    <text x="84" y="540" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve">        type: String || ...,</text>
+    <text x="84" y="572" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve">        default: ''</text>
+    <text x="84" y="604" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve">    }</text>
+    <text x="84" y="636" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace" xml:space="preserve"> }</text>
+    <text x="64" y="682" font-size="17" fill="#1E293B">注释「// 接收父组件传入值」与 type: String || ..., 是原文写法（原文如此）。</text>
+
+    <rect x="40" y="726" width="1040" height="296" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="770" font-size="22" fill="#EA580C" font-weight="700">③ 传值与接收对照 + demo</text>
+    <rect x="64" y="788" width="430" height="96" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="818" font-size="17" fill="#EA580C" font-weight="700">父组件</text>
+    <text x="84" y="850" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">v-bind:name=&quot;value&quot;</text>
+    <text x="84" y="874" font-size="16" fill="#475569">给子组件标签绑定属性</text>
+    <line x1="500" y1="836" x2="620" y2="836" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+    <text x="560" y="824" font-size="16" fill="#EA580C" text-anchor="middle">传入</text>
+    <rect x="626" y="788" width="430" height="96" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="646" y="818" font-size="17" fill="#EA580C" font-weight="700">子组件</text>
+    <text x="646" y="850" font-size="17" fill="#1E293B">props 对象里的 name</text>
+    <text x="646" y="874" font-size="16" fill="#475569">注释：// 接收父组件传入值</text>
+    <text x="64" y="920" font-size="17" fill="#1E293B">原文第二节只有一个 CodePen 嵌入，没有贴 demo 源码：</text>
+    <text x="64" y="952" font-size="17" fill="#1E293B">data-slug-hash=&quot;mdJVqgg&quot;、data-pen-title=&quot;mdJVqgg&quot;、作者 xugaoyi。</text>
+    <text x="64" y="990" font-size="16" fill="#C2410C">说明：本图只转述原文文字与代码块；demo 完整示例要点开 CodePen 查看。</text>
+  </g>
+</svg>

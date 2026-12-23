@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 1 单向数据流：父组件通过 v-bind 绑定属性传值，子组件通过 props 接收，父级 prop 的更新只能向下流动，子组件不能直接修改父组件传入的值">
+  <title>图 1 单向数据流：父组件 → 子组件只能下行</title>
+  <desc>图 1 分三块：① 传递方向——父组件通过给子组件标签写 v-bind:name=value 传入值，子组件通过 props 对象接收值，不用 v-bind 传入的值为字符串、用 v-bind 绑定传入的值为表达式；② 为什么单向——所有的 prop 都使得其父子 prop 之间形成了一个单向下行绑定，父级 prop 的更新会向下流动到子组件中，但是反过来则不行，这样会防止从子组件意外改变父级组件的状态，子组件不能直接修改父组件传入的值；③ 两种情形——传递初始值就用本地 data 属性，原始值需要转换就定义一个计算属性。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1140" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 单向数据流：父 → 子只能下行</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文第一节：传递方向 → 为什么单向 → 两种情形</text>
+
+    <rect x="40" y="124" width="1040" height="296" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 传递方向：父组件 → 子组件（v-bind 绑定属性传入）</text>
+    <rect x="72" y="190" width="380" height="150" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="92" y="220" font-size="20" fill="#2563EB" font-weight="700">父组件</text>
+    <text x="92" y="248" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;ComponentName</text>
+    <text x="92" y="274" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">v-bind:name=&quot;value&quot;&gt;</text>
+    <text x="92" y="300" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;/ComponentName&gt;</text>
+    <text x="92" y="328" font-size="16" fill="#475569">父组件中，通过给子组件标签</text>
+    <line x1="470" y1="265" x2="640" y2="265" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <text x="555" y="242" font-size="17" fill="#2563EB" text-anchor="middle">v-bind 绑定属性传值</text>
+    <text x="555" y="296" font-size="16" fill="#475569" text-anchor="middle">父 → 子 下行</text>
+    <rect x="668" y="190" width="386" height="150" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="688" y="220" font-size="20" fill="#059669" font-weight="700">子组件</text>
+    <text x="688" y="248" font-size="17" fill="#1E293B">子组件中，通过props对象接收值</text>
+    <text x="688" y="276" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">props: { name: {</text>
+    <text x="688" y="300" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  type: String || ...,</text>
+    <text x="688" y="324" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  default: '' } }</text>
+    <text x="72" y="388" font-size="17" fill="#1E293B">原文引用块：「如果不使用v-bind传入的值为字符串，使用v-bind绑定传入的值为表达式。」</text>
+
+    <rect x="40" y="448" width="1040" height="264" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="492" font-size="22" fill="#059669" font-weight="700">② 为什么单向：单向下行绑定</text>
+    <text x="64" y="530" font-size="17" fill="#1E293B">所有的 prop 都使得其父子 prop 之间形成了一个单向下行绑定：</text>
+    <text x="64" y="562" font-size="17" fill="#1E293B">父级 prop 的更新会向下流动到子组件中，但是反过来则不行。</text>
+    <text x="64" y="594" font-size="17" fill="#1E293B">这样会防止从子组件意外改变父级组件的状态，</text>
+    <text x="64" y="626" font-size="17" fill="#1E293B">从而导致你的应用的数据流向难以理解。</text>
+    <text x="64" y="686" font-size="18" fill="#059669" font-weight="700">原文加粗句：子组件不能直接修改父组件传入的值</text>
+
+    <rect x="40" y="740" width="1040" height="364" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="784" font-size="22" fill="#EA580C" font-weight="700">③ 子组件想改变一个 prop：原文两种情形</text>
+    <rect x="64" y="804" width="992" height="116" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="832" font-size="17" fill="#1E293B">情形 1：这个 prop 用来传递一个初始值；这个子组件接下来希望将其作为一个本地的 prop 数据来使用。</text>
+    <text x="84" y="860" font-size="17" fill="#1E293B">在这种情况下，最好定义一个本地的 data 属性并将这个 prop 用作其初始值：</text>
+    <text x="84" y="894" font-size="16" fill="#C2410C" font-family="'SFMono-Regular', Menlo, Consolas, monospace">props: ['initialCounter'], data: function () { return { counter: this.initialCounter } }</text>
+    <rect x="64" y="934" width="992" height="116" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="962" font-size="17" fill="#1E293B">情形 2：这个 prop 以一种原始的值传入且需要进行转换。在这种情况下，最好使用这个 prop 的值来定义一个计算属性：</text>
+    <text x="84" y="996" font-size="16" fill="#C2410C" font-family="'SFMono-Regular', Menlo, Consolas, monospace">props: ['size'], computed: { normalizedSize: function () {</text>
+    <text x="104" y="1022" font-size="16" fill="#C2410C" font-family="'SFMono-Regular', Menlo, Consolas, monospace">return this.size.trim().toLowerCase()</text>
+    <text x="64" y="1084" font-size="16" fill="#C2410C">说明：本图只转述原文文字与代码；两种情形对应原文「## 单向数据流」小节里的 1. 与 2. 两个列表项。</text>
+  </g>
+</svg>
