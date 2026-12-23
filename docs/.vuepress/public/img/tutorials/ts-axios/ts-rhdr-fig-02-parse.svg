@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="图2 parseHeaders 函数实现：Object.create(null) 建 parsed，if (!headers) 直接返回，headers.split('\r\n').forEach 逐行，line.split(':') 得 key 与 val，key 去空白转小写，空 key 跳过，if (val) 去空白，parsed[key] = val，最后 return parsed" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 parseHeaders 函数实现（helpers/headers.ts）</title>
+  <desc>parseHeaders(headers: string): any 先 let parsed = Object.create(null)，if (!headers) 直接 return parsed；再 headers.split('\r\n').forEach 逐行，let [key, val] = line.split(':')；然后 key = key.trim().toLowerCase()，if (!key) return 跳过空 key，if (val) val = val.trim()，parsed[key] = val；最后 return parsed。</desc>
+  <rect x="0" y="0" width="1120" height="820" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 parseHeaders 函数实现（helpers/headers.ts）</text>
+  <text x="40" y="82" font-size="17" fill="#475569">Object.create(null) 建结果对象 → 按 \r\n 拆行 → 按 : 拆 key 与 val → 规范化后写入</text>
+
+  <rect x="40" y="104" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="200" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 入口与空值：Object.create(null) 与 if (!headers)</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function parseHeaders(headers: string): any {</text>
+  <text x="66" y="200" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  let parsed = Object.create(null)</text>
+  <text x="66" y="228" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  if (!headers) {</text>
+  <text x="66" y="256" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    return parsed</text>
+  <text x="66" y="288" font-size="16" fill="#C2410C">→ 用 Object.create(null) 建结果对象；入参为空串时直接返回空对象</text>
+
+  <rect x="40" y="324" width="1040" height="176" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="324" width="10" height="176" rx="5" fill="#059669"/>
+  <text x="66" y="358" font-size="22" font-weight="700" fill="#059669">② 逐行拆分：split('\r\n') 与 forEach</text>
+  <text x="66" y="392" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  headers.split('\r\n').forEach(line => {</text>
+  <text x="66" y="420" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    let [key, val] = line.split(':')</text>
+  <text x="66" y="456" font-size="16" fill="#475569">→ 先按 \r\n 把整串切成行，再把每行按 : 切成 [key, val] 两段</text>
+  <text x="66" y="486" font-size="16" fill="#C2410C">→ 每行以回车符和换行符 \r\n 结束，是每个 header 属性的分隔符</text>
+
+  <rect x="40" y="520" width="1040" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="520" width="10" height="272" rx="5" fill="#EA580C"/>
+  <text x="66" y="554" font-size="22" font-weight="700" fill="#EA580C">③ 规范化、写回与返回</text>
+  <text x="66" y="588" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    key = key.trim().toLowerCase()</text>
+  <text x="66" y="616" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (!key) { return }</text>
+  <text x="66" y="644" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (val) { val = val.trim() }</text>
+  <text x="66" y="672" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    parsed[key] = val</text>
+  <text x="66" y="700" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  })</text>
+  <text x="66" y="728" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return parsed</text>
+  <text x="66" y="764" font-size="16" fill="#C2410C">→ 空 key 跳过；val 存在才 trim；写回 parsed 后 return parsed</text>
+</svg>

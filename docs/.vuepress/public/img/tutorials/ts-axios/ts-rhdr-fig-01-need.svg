@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" role="img" aria-label="图1 需求分析：getAllResponseHeaders 返回一段字符串，每一行以回车符和换行符 \r\n 结束，它们是每个 header 属性的分隔符；希望最终解析成一个含 date、etag、connection、x-powered-by、content-length、content-type 的对象结构" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：响应头字符串与解析目标</title>
+  <desc>我们通过 XMLHttpRequest 对象的 getAllResponseHeaders 方法获取到的值是如下一段字符串，每一行都是以回车符和换行符 \r\n 结束，它们是每个 header 属性的分隔符；对于上面这串字符串，希望最终解析成一个对象结构，包含 date、etag、connection、x-powered-by、content-length、content-type 六个属性。</desc>
+  <rect x="0" y="0" width="1120" height="780" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：响应头字符串与解析目标</text>
+  <text x="40" y="82" font-size="17" fill="#475569">getAllResponseHeaders 返回一段字符串；每行以 \r\n 结束；最终希望解析成对象结构</text>
+
+  <rect x="40" y="104" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="200" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 现状：getAllResponseHeaders 返回一段字符串</text>
+  <text x="66" y="172" font-size="16" fill="#475569">我们通过 XMLHttpRequest 对象的 getAllResponseHeaders 方法获取到的值是如下一段字符串：</text>
+  <text x="66" y="204" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">date: Fri, 05 Apr 2019 12:40:49 GMT</text>
+  <text x="66" y="232" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">connection: keep-alive　x-powered-by: Express</text>
+  <text x="66" y="260" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">content-length: 13　content-type: application/json; charset=utf-8</text>
+  <text x="66" y="288" font-size="16" fill="#C2410C">→ 示例共 6 行，另含 etag: W/"d-Ssxx4FRxEutDLwo2+xkkKc4y0k"</text>
+
+  <rect x="40" y="324" width="1040" height="190" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="324" width="10" height="190" rx="5" fill="#059669"/>
+  <text x="66" y="358" font-size="22" font-weight="700" fill="#059669">② 解析规则：每行以 \r\n 结束，是 header 属性的分隔符</text>
+  <text x="66" y="392" font-size="16" fill="#475569">每一行都是以回车符和换行符 \r\n 结束，它们是每个 header 属性的分隔符。</text>
+  <text x="66" y="422" font-size="16" fill="#475569">→ 拆行用 headers.split('\r\n')，一行再按 ':' 拆出属性名与属性值</text>
+  <text x="66" y="452" font-size="16" fill="#C2410C">→ 键名要 trim 并 toLowerCase、空 key 跳过；值有才 trim（见 parseHeaders）</text>
+  <text x="66" y="480" font-size="16" fill="#475569">原文：对于上面这串字符串，我们希望最终解析成一个对象结构</text>
+
+  <rect x="40" y="534" width="1040" height="218" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="534" width="10" height="218" rx="5" fill="#EA580C"/>
+  <text x="66" y="568" font-size="22" font-weight="700" fill="#EA580C">③ 目标：解析成一个对象结构</text>
+  <text x="66" y="604" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">date: 'Fri, 05 Apr 2019 12:40:49 GMT'</text>
+  <text x="66" y="632" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">etag: 'W/"d-Ssxx4FRxEutDLwo2+xkkKc4y0k"'</text>
+  <text x="66" y="660" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">connection: 'keep-alive'　'x-powered-by': 'Express'</text>
+  <text x="66" y="688" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">'content-length': '13'　'content-type': 'application/json; charset=utf-8'</text>
+  <text x="66" y="722" font-size="16" fill="#475569">6 个属性：date / etag / connection / x-powered-by / content-length / content-type</text>
+</svg>

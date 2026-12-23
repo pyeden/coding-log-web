@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图3 parseHeaders 的应用与要点总览：xhr.ts 里 const responseHeaders = parseHeaders(request.getAllResponseHeaders())，demo 里响应的 headers 字段从字符串解析成对象结构，遗留的第二个问题是响应 data 字段的处理" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 parseHeaders 的应用与要点总览</title>
+  <desc>xhr.ts 里写 const responseHeaders = parseHeaders(request.getAllResponseHeaders())；再去看刚才的 demo，发现已经把响应的 headers 字段从字符串解析成对象结构了；那么接下来要解决之前遗留的第二个问题：对响应 data 字段的处理。要点：每行以 \r\n 结束是 header 属性分隔符，parseHeaders 按 Object.create(null) 建对象、split('\r\n') 拆行、split(':') 拆键值、trim 与 toLowerCase、空 key 跳过、if (val) 去空白、写回 parsed 后返回。</desc>
+  <rect x="0" y="0" width="1120" height="800" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 parseHeaders 的应用与要点总览</text>
+  <text x="40" y="82" font-size="17" fill="#475569">xhr.ts 一行调用 → demo 里 headers 从字符串变对象 → 要点回顾</text>
+
+  <rect x="40" y="104" width="1040" height="160" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="160" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 应用：xhr.ts 里调用 parseHeaders</text>
+  <text x="66" y="174" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">const responseHeaders = parseHeaders(request.getAllResponseHeaders())</text>
+  <text x="66" y="212" font-size="16" fill="#475569">→ 先用 getAllResponseHeaders() 取原始字符串，再交给 parseHeaders 解析</text>
+  <text x="66" y="242" font-size="16" fill="#C2410C">→ 解析结果存进变量 responseHeaders</text>
+
+  <rect x="40" y="284" width="1040" height="210" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="284" width="10" height="210" rx="5" fill="#059669"/>
+  <text x="66" y="318" font-size="22" font-weight="700" fill="#059669">② demo：响应的 headers 字段解析成对象结构</text>
+  <text x="66" y="352" font-size="16" fill="#475569">接着我们再去看刚才的 demo，发现我们已经把响应的 headers 字段</text>
+  <text x="66" y="382" font-size="16" fill="#475569">从字符串解析成对象结构了。</text>
+  <text x="66" y="416" font-size="16" fill="#C2410C">那么接下来，我们在解决之前遗留的第二个问题：</text>
+  <text x="66" y="446" font-size="16" fill="#475569">对响应 data 字段的处理。</text>
+  <text x="66" y="480" font-size="16" fill="#475569">→ 本节只处理响应 header；响应 data 是下一篇的内容</text>
+
+  <rect x="40" y="514" width="1040" height="250" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="514" width="10" height="250" rx="5" fill="#EA580C"/>
+  <text x="66" y="548" font-size="22" font-weight="700" fill="#EA580C">③ 要点总览：2 条规则 + 4 步实现 + 1 行调用</text>
+  <text x="66" y="582" font-size="16" fill="#475569">规则：每行以 \r\n 结束，是每个 header 属性分隔符；每行形如 key: value</text>
+  <text x="66" y="612" font-size="16" fill="#475569">实现：① Object.create(null) 建 parsed，空串直接返回</text>
+  <text x="66" y="642" font-size="16" fill="#475569">　　　② headers.split('\r\n').forEach 逐行，line.split(':') 得 [key, val]</text>
+  <text x="66" y="672" font-size="16" fill="#475569">　　　③ key.trim().toLowerCase()，空 key 跳过，if (val) 才 trim</text>
+  <text x="66" y="702" font-size="16" fill="#475569">　　　④ parsed[key] = val，循环后 return parsed</text>
+  <text x="66" y="736" font-size="16" fill="#C2410C">接入：xhr.ts 里 const responseHeaders = parseHeaders(request.getAllResponseHeaders())</text>
+</svg>
