@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1580" width="1120" height="1580" role="img" aria-label="图 2 对象变更检测注意事项：Vue 不能检测对象属性的添加或删除，用 Vue.set 或 vm.$set 添加响应式属性，多个新属性要替换对象引用">
+  <title>图 2 对象变更检测注意事项：Vue.set / 新增属性 / 数组索引</title>
+  <desc>图 2 分三块：① 还是由于 JavaScript 的限制，Vue 不能检测对象属性的添加或删除，vm.a 现在是响应式的而 vm.b 不是响应式的，对于已经创建的实例，Vue 不允许动态添加根级别的响应式属性；② 可以用 Vue.set(object, propertyName, value) 向嵌套对象添加响应式属性（例 userProfile 加 age），vm.$set 是它的别名，数组侧同样用 Vue.set(vm.items, indexOfItem, newValue)；③ 一次赋多个新属性时不要 Object.assign(vm.userProfile, {...})，应该 vm.userProfile = Object.assign({}, vm.userProfile, {...})。</desc>
+  <rect width="1120" height="1580" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 对象变更检测注意事项：Vue.set / 新增属性 / 数组索引</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文「对象变更检测注意事项」一节的三块要点：能不能检测、怎么加属性、一次加多个属性</text>
+
+    <rect x="40" y="124" width="1040" height="440" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="164" font-size="22" fill="#2563EB" font-weight="700">① Vue 不能检测对象属性的添加或删除</text>
+    <text x="64" y="200" font-size="17" fill="#1E293B">还是由于 JavaScript 的限制，Vue 不能检测对象属性的添加或删除：</text>
+    <rect x="64" y="216" width="992" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="250" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">var vm = new Vue({</text>
+    <text x="84" y="280" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  data: {</text>
+    <text x="84" y="310" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    a: 1</text>
+    <text x="84" y="340" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  }</text>
+    <text x="84" y="370" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+    <text x="84" y="400" font-size="17" fill="#475569" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// `vm.a` 现在是响应式的</text>
+    <text x="84" y="430" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">vm.b = 2</text>
+    <text x="84" y="460" font-size="17" fill="#C2410C" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// `vm.b` 不是响应式的</text>
+    <text x="64" y="522" font-size="17" fill="#1E293B">对于已经创建的实例，Vue 不允许动态添加根级别的响应式属性。</text>
+
+    <rect x="40" y="584" width="1040" height="570" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="624" font-size="22" fill="#059669" font-weight="700">② 用 Vue.set / vm.$set 向嵌套对象添加响应式属性</text>
+    <text x="64" y="660" font-size="17" fill="#1E293B">但是，可以使用 Vue.set(object, propertyName, value) 方法向嵌套对象添加响应式属性。例如，对于：</text>
+    <rect x="64" y="676" width="992" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="708" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">var vm = new Vue({</text>
+    <text x="84" y="736" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  data: {</text>
+    <text x="84" y="764" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    userProfile: {</text>
+    <text x="84" y="792" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">      name: 'Anika'</text>
+    <text x="84" y="820" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    }</text>
+    <text x="84" y="848" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  }</text>
+    <text x="84" y="876" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+    <text x="64" y="938" font-size="17" fill="#1E293B">你可以添加一个新的 age 属性到嵌套的 userProfile 对象：</text>
+    <rect x="64" y="954" width="992" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="990" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.set(vm.userProfile, 'age', 27)</text>
+    <text x="84" y="1020" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">vm.$set(vm.userProfile, 'age', 27)</text>
+    <text x="84" y="1050" font-size="16" fill="#475569" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// vm.$set 实例方法，它只是全局 Vue.set 的别名</text>
+    <text x="84" y="1082" font-size="16" fill="#475569" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// 数组侧同理：Vue.set(vm.items, indexOfItem, newValue)</text>
+
+    <rect x="40" y="1174" width="1040" height="348" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1214" font-size="22" fill="#EA580C" font-weight="700">③ 一次赋多个新属性：不要这样 / 应该这样</text>
+    <text x="64" y="1250" font-size="17" fill="#1E293B">有时你可能需要为已有对象赋值多个新属性，比如使用 Object.assign() 或 _.extend()。</text>
+    <text x="64" y="1280" font-size="17" fill="#1E293B">在这种情况下，你应该用两个对象的属性创建一个新的对象。所以，如果你想添加新的响应式属性，不要像这样：</text>
+    <rect x="64" y="1298" width="430" height="190" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="80" y="1330" font-size="17" fill="#C2410C" font-weight="700">不要这样</text>
+    <text x="80" y="1364" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Object.assign(vm.userProfile, {</text>
+    <text x="80" y="1394" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  age: 27,</text>
+    <text x="80" y="1424" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  favoriteColor: 'Vue Green'</text>
+    <text x="80" y="1454" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+    <rect x="514" y="1298" width="542" height="190" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="530" y="1330" font-size="17" fill="#059669" font-weight="700">你应该这样做</text>
+    <text x="530" y="1364" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">vm.userProfile = Object.assign({}, vm.userProfile, {</text>
+    <text x="530" y="1394" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  age: 27,</text>
+    <text x="530" y="1424" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">  favoriteColor: 'Vue Green'</text>
+    <text x="530" y="1454" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+
+    <text x="40" y="1552" font-size="16" fill="#C2410C">说明：列表循环对象示例（原文）：v-for="(item, key, index) in obj"；本图只转述原文文字，不含原文之外的 API。</text>
+  </g>
+</svg>

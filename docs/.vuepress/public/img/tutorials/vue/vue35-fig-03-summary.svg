@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1400" width="1120" height="1400" role="img" aria-label="图 3 总结与速查：数组响应式三办法、对象属性响应式两办法、Vue.set 两种语法与场景速查表">
+  <title>图 3 总结与速查：数组 / 对象 / Vue.set() 语法</title>
+  <desc>图 3 复述原文「总结」一节：一、使数组更新具有响应式可使用的办法是使用变异方法、替换数组引用、使用 Vue.set() 方法；二、使对象属性的添加或删除具有响应式可使用的办法是替换对象引用、使用 Vue.set() 方法；三、Vue.set() 语法为 Vue.set(vm.items, indexOfItem, newValue) 即 Vue.set(原数组, 索引, 新数据) 与 Vue.set(object, propertyName, value) 即 Vue.set(原对象, 属性名, 值)；vm.$set() 实例方法是 Vue.set() 全局方法的别名。底部按原文正文归纳场景速查表。</desc>
+  <rect width="1120" height="1400" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 总结与速查：数组 / 对象 / Vue.set() 语法</text>
+    <text x="40" y="96" font-size="18" fill="#475569">上半部分是原文「总结」的三段清单，下半部分是按原文正文归纳的场景速查表</text>
+
+    <rect x="40" y="124" width="1040" height="180" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="164" font-size="22" fill="#2563EB" font-weight="700">一、使数组更新具有响应式可使用的办法</text>
+    <text x="64" y="198" font-size="17" fill="#1E293B">1. 使用变异方法 （push、pop、unshift、shift、splice、sort、reverse）</text>
+    <text x="64" y="230" font-size="17" fill="#1E293B">2. 替换数组引用 （对不改变原数组的方法可使用替换数组）</text>
+    <text x="64" y="262" font-size="17" fill="#1E293B">3. 使用Vue.set()方法</text>
+
+    <rect x="40" y="324" width="1040" height="150" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="364" font-size="22" fill="#059669" font-weight="700">二、使对象属性的添加或删除具有响应式可使用的办法</text>
+    <text x="64" y="398" font-size="17" fill="#1E293B">1. 替换对象引用</text>
+    <text x="64" y="430" font-size="17" fill="#1E293B">2. 使用Vue.set()方法</text>
+
+    <rect x="40" y="494" width="1040" height="350" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="534" font-size="22" fill="#EA580C" font-weight="700">三、Vue.set() 语法</text>
+    <rect x="64" y="550" width="992" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="588" font-size="17" fill="#475569" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// 向数组更新数据</text>
+    <text x="84" y="620" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.set(vm.items, indexOfItem, newValue)</text>
+    <text x="84" y="652" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">即 Vue.set(原数组, 索引, 新数据)</text>
+    <text x="84" y="684" font-size="17" fill="#475569" font-family="'SFMono-Regular', Menlo, Consolas, monospace">// 向对象更新数据</text>
+    <text x="84" y="716" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.set(object, propertyName, value)</text>
+    <text x="84" y="748" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">即 Vue.set(原对象, 属性名, 值)</text>
+
+    <rect x="40" y="864" width="1040" height="64" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="904" font-size="18" fill="#C2410C" font-weight="700">vm.$set() 实例方法是 Vue.set() 全局方法的别名</text>
+
+    <text x="40" y="976" font-size="22" fill="#1E293B" font-weight="700">速查表：场景 → 做法</text>
+    <rect x="40" y="990" width="380" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1022" font-size="18" fill="#475569" font-weight="700">场景</text>
+    <rect x="420" y="990" width="660" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="436" y="1022" font-size="18" fill="#475569" font-weight="700">按原文正文该怎么做</text>
+
+    <rect x="40" y="1040" width="380" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1084" font-size="17" fill="#1E293B" font-weight="700">数组变异方法（7 个）</text>
+    <rect x="420" y="1040" width="660" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="436" y="1070" font-size="16" fill="#1E293B">push()、pop()、shift()、unshift()、splice()、sort()、reverse() 这 7 个</text>
+    <text x="436" y="1100" font-size="16" fill="#1E293B">Vue 已将被侦听的数组的变异方法包裹，所以它们也会触发视图更新</text>
+
+    <rect x="40" y="1116" width="380" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1160" font-size="17" fill="#1E293B" font-weight="700">数组非变异方法</text>
+    <rect x="420" y="1116" width="660" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="436" y="1146" font-size="16" fill="#1E293B">filter()、concat()、slice() 不会改变原始数组，而总是返回一个新数组</text>
+    <text x="436" y="1176" font-size="16" fill="#1E293B">→ 用新数组替换旧数组（替换数组引用）</text>
+
+    <rect x="40" y="1192" width="380" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1236" font-size="17" fill="#1E293B" font-weight="700">索引赋值 / 改数组长度</text>
+    <rect x="420" y="1192" width="660" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="436" y="1222" font-size="16" fill="#1E293B">vm.items[indexOfItem] = newValue、vm.items.length = newLength 检测不到</text>
+    <text x="436" y="1252" font-size="16" fill="#C2410C">→ Vue.set / vm.$set；或 splice(indexOfItem, 1, newValue)、splice(newLength)</text>
+
+    <rect x="40" y="1268" width="380" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1312" font-size="17" fill="#1E293B" font-weight="700">对象新增属性（含嵌套）</text>
+    <rect x="420" y="1268" width="660" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="436" y="1298" font-size="16" fill="#1E293B">Vue.set(vm.userProfile, 'age', 27) / vm.$set 向嵌套对象添加响应式属性</text>
+    <text x="436" y="1328" font-size="16" fill="#1E293B">→ 多个新属性：vm.userProfile = Object.assign({}, vm.userProfile, {...})</text>
+
+    <text x="40" y="1376" font-size="16" fill="#475569">说明：三段清单与 Vue.set() 语法逐字取自原文「总结」一节；速查表按原文正文要点归纳，未添加原文之外的 API。</text>
+  </g>
+</svg>
