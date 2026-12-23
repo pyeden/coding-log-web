@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1120" viewBox="0 0 1120 1120" role="img" aria-label="图1 需求分析：params 拼接到 url 的 7 条处理规则，含数组、对象、Date、特殊字符、空值忽略、hash 丢弃与保留已有参数的输入输出示例" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：7 条 url 参数处理规则</title>
+  <desc>把 params 的 key 与 value 拼到 url 上：数组 key 加 []，对象 JSON.stringify，Date 用 toISOString，被允许的特殊字符不 encode 且空格转加号，null 与 undefined 忽略，丢弃 url 中的 hash，保留 url 中已有参数。</desc>
+  <rect x="0" y="0" width="1120" height="1120" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：7 条 url 参数处理规则</text>
+  <text x="40" y="82" font-size="17" fill="#475569">把 params 的 key 与 value 拼接到 url 上；7 种取值各有输入与最终 url（示例来自原文）</text>
+  <rect x="40" y="104" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="112" rx="5" fill="#2563EB"/>
+  <text x="66" y="136" font-size="20" font-weight="700" fill="#2563EB">① 参数值为数组：展开数组，key 后加 []</text>
+  <text x="66" y="166" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">params: { foo: ['bar', 'baz'] }</text>
+  <text x="66" y="194" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo[]=bar&amp;foo[]=baz</text>
+  <rect x="40" y="232" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="232" width="10" height="112" rx="5" fill="#2563EB"/>
+  <text x="66" y="264" font-size="20" font-weight="700" fill="#2563EB">② 参数值为对象：JSON.stringify 后再 encode</text>
+  <text x="66" y="294" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">params: { foo: { bar: 'baz' } }</text>
+  <text x="66" y="322" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo=%7B%22bar%22:%22baz%22%7D</text>
+  <rect x="40" y="360" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="360" width="10" height="112" rx="5" fill="#059669"/>
+  <text x="66" y="392" font-size="20" font-weight="700" fill="#059669">③ 参数值为 Date 类型：取 date.toISOString()</text>
+  <text x="66" y="422" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">const date = new Date(); params: { date }</text>
+  <text x="66" y="450" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?date=2019-04-01T05:55:39.030Z</text>
+  <rect x="40" y="488" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="488" width="10" height="112" rx="5" fill="#059669"/>
+  <text x="66" y="520" font-size="20" font-weight="700" fill="#059669">④ 特殊字符支持：@ : $ , 空格 [ ] 允许出现在 url，不 encode；空格转 +</text>
+  <text x="66" y="550" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">params: { foo: '@:$, ' }</text>
+  <text x="66" y="578" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ 原文示例：/base/get?foo=@:$+</text>
+  <rect x="40" y="616" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="616" width="10" height="112" rx="5" fill="#EA580C"/>
+  <text x="66" y="648" font-size="20" font-weight="700" fill="#EA580C">⑤ 空值忽略：值为 null 或 undefined 的属性不添加</text>
+  <text x="66" y="678" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">params: { foo: 'bar', baz: null }</text>
+  <text x="66" y="706" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo=bar</text>
+  <rect x="40" y="744" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="744" width="10" height="112" rx="5" fill="#EA580C"/>
+  <text x="66" y="776" font-size="20" font-weight="700" fill="#EA580C">⑥ 丢弃 url 中的哈希标记</text>
+  <text x="66" y="806" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">url: '/base/get#hash', params: { foo: 'bar' }</text>
+  <text x="66" y="834" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo=bar</text>
+  <rect x="40" y="872" width="1040" height="112" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="872" width="10" height="112" rx="5" fill="#2563EB"/>
+  <text x="66" y="904" font-size="20" font-weight="700" fill="#2563EB">⑦ 保留 url 中已存在的参数</text>
+  <text x="66" y="934" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">url: '/base/get?foo=bar', params: { bar: 'baz' }</text>
+  <text x="66" y="962" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">→ /base/get?foo=bar&amp;bar=baz</text>
+  <rect x="40" y="1000" width="1040" height="76" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1030" font-size="16" fill="#475569">落点：helpers/url.ts 的 bulidURL(url, params)；原文函数名拼写为 bulidURL，正文文字写作 buildURL。</text>
+  <text x="64" y="1058" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">parts.push(encode(key)=encode(val)) → join('&amp;') 得到 serializedParams</text>
+
+</svg>

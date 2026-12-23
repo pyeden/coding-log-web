@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1110" viewBox="0 0 1120 1110" role="img" aria-label="图3 实现 url 参数处理逻辑与 demo 编写：index.ts 的 processConfig 与 transformUrl 调 bulidURL，examples/base 下的 app.ts 七个请求与 server.js 的 /base/get 路由，npm run dev 后在 network 观察 url" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 实现 url 参数处理逻辑 + demo 编写</title>
+  <desc>index.ts 在 axios 里先 processConfig，再 xhr；processConfig 用 transformUrl 修改 config.url，transformUrl 调用 bulidURL(url, params)。demo 在 examples/base 下创建 index.html 与 app.ts，server.js 添加 router.get(/base/get) 用 res.json(req.query) 回显，npm run dev 后访问 localhost:8080 在 network 查看最终 url。</desc>
+  <rect x="0" y="0" width="1120" height="1110" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 实现 url 参数处理逻辑 + demo 编写与验证</text>
+  <text x="40" y="82" font-size="17" fill="#475569">index.ts 里 processConfig 调 transformUrl，transformUrl 调 bulidURL；examples/base 下用 app.ts 发 7 个请求</text>
+  <rect x="40" y="104" width="1040" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="140" font-size="20" font-weight="700" fill="#2563EB">① 实现 url 参数处理逻辑（index.ts）</text>
+  <text x="64" y="172" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios: processConfig(config) → xhr(config)</text>
+  <text x="64" y="200" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">processConfig: config.url = transformUrl(config)</text>
+  <text x="64" y="228" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">transformUrl: const { url, params } = config ; return bulidURL(url, params)</text>
+  <text x="64" y="264" font-size="16" fill="#475569">在执行 xhr 前先 processConfig，除 url 与 params 外未来还会处理其它属性。</text>
+  <rect x="40" y="316" width="1040" height="556" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="352" font-size="20" font-weight="700" fill="#059669">② demo 编写：examples/base 的 index.html、app.ts 与 server.js 路由</text>
+  <text x="64" y="386" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">examples/base/index.html</text>
+  <text x="64" y="412" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  &lt;script src="/__build__/base.js"&gt;&lt;/script&gt;</text>
+  <text x="64" y="448" font-size="17" font-weight="700" fill="#059669">examples/base/app.ts：7 个 axios 调用（params 与 url 逐一对应规则）</text>
+  <text x="64" y="480" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">1) params: { foo: ['bar', 'baz'] }</text>
+  <text x="64" y="516" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">2) params: { foo: { bar: 'baz' } }</text>
+  <text x="64" y="552" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3) const date = new Date(); params: { date }</text>
+  <text x="64" y="588" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">4) params: { foo: '@:$, ' }</text>
+  <text x="64" y="624" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">5) params: { foo: 'bar', baz: null }</text>
+  <text x="64" y="660" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">6) url: '/base/get#hash', params: { foo: 'bar' }</text>
+  <text x="64" y="696" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">7) url: '/base/get?foo=bar', params: { bar: 'baz' }</text>
+  <text x="64" y="770" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">server.js: router.get('/base/get', function(req, res) {</text>
+  <text x="64" y="796" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  res.json(req.query)</text>
+  <text x="64" y="822" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">})</text>
+  <text x="64" y="854" font-size="16" fill="#475569">接口用 res.json(req.query) 回显，便于在 network 里核对最终 url。</text>
+  <rect x="40" y="888" width="1040" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="924" font-size="20" font-weight="700" fill="#EA580C">③ 运行与验证</text>
+  <text x="64" y="958" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">npm run dev → 打开 chrome 访问 http://localhost:8080/ → 点进 Base 目录</text>
+  <text x="64" y="986" font-size="16" fill="#475569">开发者工具 network 里看到成功发送的多条请求，观察最终请求的 url 已如期添加参数。</text>
+  <text x="64" y="1014" font-size="16" fill="#475569">源码由 webpack 构建到 /__build__/base.js，app.ts 是入口文件。</text>
+
+</svg>

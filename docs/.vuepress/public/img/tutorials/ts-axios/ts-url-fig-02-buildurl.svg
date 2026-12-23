@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1140" viewBox="0 0 1120 1140" role="img" aria-label="图2 buildURL 函数实现：encode 的 7 条 replace 白名单、bulidURL 的 10 步流程与 helpers/util.ts 的 isDate 与 isObject" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 buildURL 函数实现</title>
+  <desc>encode 用 encodeURIComponent 后按 7 条 replace 还原白名单字符；bulidURL 依次判断 params、遍历 key、忽略空值、数组加 []、Date 转 toISOString、对象 JSON.stringify、encode 后 push、join 成 serializedParams、截掉 hash、按 ? 或 &amp; 拼接；util.ts 提供 isDate 与 isObject。</desc>
+  <rect x="0" y="0" width="1120" height="1140" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 buildURL 函数实现：encode 白名单与 bulidURL 流程</text>
+  <text x="40" y="82" font-size="17" fill="#475569">helpers/url.ts：import { isDate, isObject } from './util'；helpers/util.ts：isDate 与 isObject</text>
+  <rect x="40" y="104" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="140" font-size="20" font-weight="700" fill="#2563EB">① encode：先 encodeURIComponent，再把 7 个白名单字符还原</text>
+  <rect x="64" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="124" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%40 → @</text>
+  <rect x="196" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="256" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%3A → :</text>
+  <rect x="328" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="388" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%24 → $</text>
+  <rect x="460" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="520" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%2C → ,</text>
+  <rect x="592" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="652" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%20 → +</text>
+  <rect x="724" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="784" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%5B → [</text>
+  <rect x="856" y="158" width="120" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="916" y="187" font-size="16" font-weight="700" fill="#2563EB" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">%5D → ]</text>
+  <text x="64" y="234" font-size="16" fill="#475569">原文 .replace 顺序：%40→@、%3A/gi→:、%24→$、%2C/gi→,、%20→+、%5B/gi→[、%5D/gi→]</text>
+  <text x="64" y="262" font-size="16" fill="#475569">注意 .replace(/%20/g, '+')：空格变 +，这正是 demo 里 foo=@:$, 的结果</text>
+  <rect x="40" y="320" width="1040" height="580" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="358" font-size="20" font-weight="700" fill="#059669">② bulidURL(url, params)：按原文代码顺序的 10 步</text>
+  <circle cx="78" cy="392" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="398" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">1</text>
+  <text x="104" y="398" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">if (!params) { return url }</text>
+  <circle cx="78" cy="443" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="449" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">2</text>
+  <text x="104" y="449" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Object.keys(params).forEach((key) =&gt; {</text>
+  <circle cx="78" cy="494" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="500" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">3</text>
+  <text x="104" y="500" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">let val = params[key]; if (val === null || typeof val === 'undefined') return</text>
+  <circle cx="78" cy="545" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="551" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">4</text>
+  <text x="104" y="551" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">let values: string[]; if (Array.isArray(val)) { values = val; key += '[]' } else { values = [val] }</text>
+  <circle cx="78" cy="596" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="602" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">5</text>
+  <text x="104" y="602" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">if (isDate(val)) val = val.toISOString() else if (isObject(val)) val = JSON.stringify(val)</text>
+  <circle cx="78" cy="647" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="653" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">6</text>
+  <text x="104" y="653" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">parts.push(`${encode(key)}=${encode(val)}`)</text>
+  <circle cx="78" cy="698" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="704" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">7</text>
+  <text x="104" y="704" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">let serializedParams = parts.join('&amp;')</text>
+  <circle cx="78" cy="749" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="755" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">8</text>
+  <text x="104" y="755" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">const markIndex = url.indexOf('#'); if (markIndex !== -1) url = url.slice(0, markIndex)</text>
+  <circle cx="78" cy="800" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="806" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">9</text>
+  <text x="104" y="806" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">url += (url.indexOf('?') === -1 ? '?' : '&amp;') + serializedParams</text>
+  <circle cx="78" cy="851" r="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="78" y="857" font-size="16" font-weight="700" fill="#059669" text-anchor="middle">10</text>
+  <text x="104" y="857" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">return url</text>
+  <rect x="40" y="916" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="950" font-size="20" font-weight="700" fill="#EA580C">③ helpers/util.ts：isDate 与 isObject（被 url.ts 引入）</text>
+  <text x="64" y="984" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">const toString = Object.prototype.toString</text>
+  <text x="64" y="1012" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function isDate (val: any): val is Date {</text>
+  <text x="64" y="1038" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return toString.call(val) === '[object Date]' }</text>
+  <text x="64" y="1066" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function isObject (val: any): val is Object {</text>
+  <text x="64" y="1092" font-size="16" fill="#0F172A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return val !== null &amp;&amp; typeof val === 'object' }</text>
+
+</svg>
