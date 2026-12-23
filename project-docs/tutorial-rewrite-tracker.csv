@@ -307,7 +307,7 @@
 306,P4,书稿/《Vue》笔记,docs/《Vue》笔记/03.过渡&动画/112.使用animate库.md,/pages/3b0a20e70805fcea,使用animate库,0,277,已上线,pm,c2d959a,2026-12-24-tutorial-vue-animate-css-c2d959a,2026-12-24,3新图(vue/customclass 1120×1200/animatecss 1140/demo 1120)+骨架; 原文3##+1代码块逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/0aa92922ace6bb5e 200
 307,P4,书稿/《Vue》笔记,docs/《Vue》笔记/03.过渡&动画/120.transition-group列表过渡.md,/pages/0aa92922ace6bb5e,transition-group列表过渡,0,329,已上线,pm,9d607b1,2026-12-24-tutorial-vue-transition-group-9d607b1,2026-12-24,3新图(vue/list 1120×1260/sort 1016/summary 1084)+骨架; 原文2##+3代码块逐字保留; ui PASS未改图; QA首验FAIL(图内代码行数4/8/4→实为3/7/3)→coder 9d607b1修15处→复核6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/bd36a3c1bc3e0821 200; Vue 03 过渡&动画章收官
 308,P4,书稿/《Vue》笔记,docs/《Vue》笔记/04.可复用性&组合/01.Mixin混入.md,/pages/bd36a3c1bc3e0821,Mixin混入,0,686,已上线,pm,469f423,2026-12-24-tutorial-vue-mixin-469f423,2026-12-24,3新图(vue/mixin basic 1120×1486/merge 1470/demo 1650)+骨架; ui改图2 `469f423`; 原文3##+6代码块逐字保留; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/d00311f8174119b2 200
-309,P4,书稿/《Vue》笔记,docs/《Vue》笔记/05.工具/10.Vue CLi v3 创建项目使用记录.md,/pages/d00311f8174119b2,Vue CLi v3 创建项目使用记录,0,850,待改造,,,,,
+309,P4,书稿/《Vue》笔记,docs/《Vue》笔记/05.工具/10.Vue CLi v3 创建项目使用记录.md,/pages/d00311f8174119b2,Vue CLi v3 创建项目使用记录,0,850,开发中,coder,,,,
 310,P4,书稿/《Vue》笔记,docs/《Vue》笔记/06.规模化/100.vuex操作相关.md,/pages/d9d62d6ab8ff99a6,vuex操作相关,0,112,待改造,,,,,
 311,P4,书稿/《Vue》笔记,docs/《Vue》笔记/06.规模化/140.路由懒加载.md,/pages/38ecac9a9b92f037,路由懒加载,0,155,待改造,,,,,
 312,P4,书稿/《Vue》笔记,docs/《Vue》笔记/10.Vuex/01.Vuex.md,/pages/b30620/,Vuex,0,3127,待改造,,,,,
