@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1210" viewBox="0 0 1120 1210" role="img" aria-label="图 2 泛型类型：myIdentity 的泛型函数类型 &lt;T&gt;(arg: T) =&gt; T 与 &lt;U&gt;(arg: U) =&gt; U、调用签名对象字面量 {&lt;T&gt;(arg: T): T}、泛型接口 GenericIdentityFn、把泛型参数当作整个接口的一个参数 GenericIdentityFn&lt;number&gt;，以及无法创建泛型枚举和泛型命名空间。">
+<title>图 2 泛型类型</title>
+<desc>按原文画出：泛型函数的类型与非泛型函数的类型没什么不同，只是有一个类型参数在最前面，let myIdentity: &lt;T&gt;(arg: T) =&gt; T = identity 与参数名换成 U 的版本；带有调用签名的对象字面量 {&lt;T&gt;(arg: T): T} 与 interface GenericIdentityFn；把泛型参数当作整个接口的一个参数 interface GenericIdentityFn&lt;T&gt; 并使用 GenericIdentityFn&lt;number&gt;；注意无法创建泛型枚举和泛型命名空间。</desc>
+<rect width="1120" height="1210" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 泛型类型</text>
+<text x="40" y="88" font-size="17" fill="#475569">myIdentity 的泛型函数类型、调用签名对象字面量、GenericIdentityFn 与泛型参数的位置</text>
+
+<rect x="32" y="104" width="1056" height="320" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">泛型函数类型：类型参数写在最前面</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 泛型类型</text>
+<rect x="56" y="160" width="560" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="184" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function identity&lt;T&gt;(arg: T): T {</text>
+<text x="74" y="208" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="232" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="256" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myIdentity: &lt;T&gt;(arg: T) =&gt; T = identity</text>
+<text x="648" y="196" font-size="16" fill="#475569">泛型函数的类型与非泛型函数</text>
+<text x="648" y="222" font-size="16" fill="#475569">的类型没什么不同</text>
+<text x="648" y="258" font-size="16" fill="#334155">只是有一个类型参数在最前面</text>
+<text x="648" y="284" font-size="16" fill="#334155">像函数声明一样</text>
+<rect x="56" y="300" width="560" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="332" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myIdentity: &lt;U&gt;(arg: U) =&gt; U = identity</text>
+<text x="648" y="378" font-size="16" fill="#475569">不同的泛型参数名，只要在数量上</text>
+<text x="648" y="404" font-size="16" fill="#475569">和使用方式上能对应上就可以</text>
+
+<rect x="32" y="440" width="1056" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="476" font-size="22" fill="#047857" font-weight="700">调用签名的对象字面量与泛型接口</text>
+<text x="1064" y="476" font-size="16" fill="#475569" text-anchor="end">原文 § 泛型类型</text>
+<rect x="56" y="496" width="560" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="528" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myIdentity: {&lt;T&gt;(arg: T): T} = identity</text>
+<rect x="56" y="560" width="560" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="584" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface GenericIdentityFn {</text>
+<text x="74" y="608" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  &lt;T&gt;(arg: T): T</text>
+<text x="74" y="632" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="648" y="512" font-size="16" fill="#475569">还可以使用带有调用签名的对象字面量</text>
+<text x="648" y="538" font-size="16" fill="#475569">来定义泛型函数</text>
+<text x="648" y="578" font-size="16" fill="#475569">把上面例子里的对象字面量</text>
+<text x="648" y="604" font-size="16" fill="#475569">拿出来做为一个接口</text>
+
+<rect x="32" y="696" width="1056" height="400" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="732" font-size="22" fill="#C2410C" font-weight="700">把泛型参数当作整个接口的一个参数</text>
+<text x="1064" y="732" font-size="16" fill="#475569" text-anchor="end">原文 § 泛型类型</text>
+<rect x="56" y="752" width="560" height="220" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="776" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface GenericIdentityFn&lt;T&gt; {</text>
+<text x="74" y="800" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  (arg: T): T</text>
+<text x="74" y="824" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="872" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function identity&lt;T&gt;(arg: T): T {</text>
+<text x="74" y="896" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="920" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="944" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myIdentity: GenericIdentityFn&lt;number&gt; = identity</text>
+<text x="648" y="786" font-size="16" fill="#475569">这样能清楚知道使用的具体是哪个</text>
+<text x="648" y="812" font-size="16" fill="#475569">泛型类型（比如 Dictionary&lt;string&gt;）</text>
+<text x="648" y="838" font-size="16" fill="#475569">而不只是 Dictionary</text>
+<text x="648" y="870" font-size="16" fill="#475569">接口里的其它成员也能知道</text>
+<text x="648" y="896" font-size="16" fill="#475569">这个参数的类型了</text>
+<text x="648" y="932" font-size="16" fill="#334155">不再描述泛型函数，而是把</text>
+<text x="648" y="958" font-size="16" fill="#334155">非泛型函数签名作为泛型类型一部分</text>
+<text x="648" y="994" font-size="16" fill="#475569">使用 GenericIdentityFn 时得传入</text>
+<text x="648" y="1020" font-size="16" fill="#475569">类型参数（这里是 number）</text>
+<text x="648" y="1046" font-size="16" fill="#475569">锁定之后代码里使用的类型</text>
+
+<rect x="32" y="1112" width="1056" height="80" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1158" font-size="18" fill="#334155">除了泛型接口，我们还可以创建泛型类。注意，无法创建泛型枚举和泛型命名空间。</text>
+</g>
+</svg>

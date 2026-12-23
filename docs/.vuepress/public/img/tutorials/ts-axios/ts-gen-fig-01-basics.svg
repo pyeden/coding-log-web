@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1100" viewBox="0 0 1120 1100" role="img" aria-label="图 1 基础示例与使用泛型变量：identity 的 number 与 any 版本、泛型版本 identity&lt;T&gt;(arg: T): T 及类型变量 T；两种调用方式 identity&lt;string&gt; 与 identity；使用泛型变量时 loggingIdentity&lt;T&gt;(arg: T): T 报错，改成 loggingIdentity&lt;T&gt;(arg: T[]): T[] 正常。">
+<title>图 1 基础示例与使用泛型变量</title>
+<desc>按原文画出：identity 的 number、any 与泛型版本，类型变量 T 捕获用户传入的类型并用作返回值类型；identity&lt;string&gt;('myString') 明确指定 T 是 string，identity('myString') 利用类型推论；loggingIdentity&lt;T&gt;(arg: T): T 里 console.log(arg.length) 报错，改成 arg: T[] 后 .length 属性应该存在，T 当做类型的一部分使用。</desc>
+<rect width="1120" height="1100" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 基础示例与使用泛型变量</text>
+<text x="40" y="88" font-size="17" fill="#475569">identity 的三个版本、两种调用方式、类型变量 T 与 T[] 的区别</text>
+
+<rect x="32" y="104" width="1056" height="344" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">基础示例：从 number / any 到类型变量 T</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 基础示例</text>
+<rect x="56" y="160" width="540" height="248" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="184" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function identity(arg: number): number {</text>
+<text x="74" y="208" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="232" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="256" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function identity(arg: any): any {</text>
+<text x="74" y="280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="304" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="328" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function identity&lt;T&gt;(arg: T): T {</text>
+<text x="74" y="352" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="376" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="628" y="190" font-size="16" fill="#475569">不用泛型：这个函数只能是 number</text>
+<text x="628" y="216" font-size="16" fill="#475569">用 any：能接收任何类型，但丢失信息</text>
+<text x="628" y="242" font-size="16" fill="#475569">传入的类型与返回的类型应该相同</text>
+<text x="628" y="282" font-size="16" fill="#334155">类型变量 T：只用于表示类型而不是值</text>
+<text x="628" y="308" font-size="16" fill="#334155">T 捕获用户传入的类型（比如 number）</text>
+<text x="628" y="334" font-size="16" fill="#475569">参数类型与返回值类型相同</text>
+<text x="628" y="360" font-size="16" fill="#475569">可以跟踪函数里使用的类型的信息</text>
+
+<rect x="32" y="464" width="1056" height="240" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="500" font-size="22" fill="#047857" font-weight="700">两种调用方式：显式传入类型参数与类型推论</text>
+<text x="1064" y="500" font-size="16" fill="#475569" text-anchor="end">原文 § 基础示例</text>
+<rect x="56" y="520" width="540" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="552" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let output = identity&lt;string&gt;('myString')</text>
+<rect x="56" y="584" width="540" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="616" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let output = identity('myString')</text>
+<text x="628" y="548" font-size="16" fill="#475569">第一种：明确指定 T 是 string 类型</text>
+<text x="628" y="574" font-size="16" fill="#475569">使用 &lt;&gt; 括起来而不是 ()</text>
+<text x="628" y="610" font-size="16" fill="#475569">第二种：类型推论更普遍</text>
+<text x="628" y="636" font-size="16" fill="#475569">编译器根据传入参数自动确定 T 的类型</text>
+<text x="628" y="662" font-size="16" fill="#475569">没必要使用尖括号明确地传入类型</text>
+
+<rect x="32" y="720" width="1056" height="360" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="756" font-size="22" fill="#C2410C" font-weight="700">使用泛型变量：把参数当做任意或所有类型</text>
+<text x="1064" y="756" font-size="16" fill="#475569" text-anchor="end">原文 § 使用泛型变量</text>
+<rect x="56" y="776" width="540" height="240" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="800" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function loggingIdentity&lt;T&gt;(arg: T): T {</text>
+<text x="74" y="824" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(arg.length) // 报错</text>
+<text x="74" y="848" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="872" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="920" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function loggingIdentity&lt;T&gt;(arg: T[]): T[] {</text>
+<text x="74" y="944" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  console.log(arg.length)</text>
+<text x="74" y="968" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return arg</text>
+<text x="74" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="628" y="812" font-size="16" fill="#475569">arg: T 时报错：没有地方指明</text>
+<text x="628" y="838" font-size="16" fill="#475569">  arg 具有这个属性</text>
+<text x="628" y="874" font-size="16" fill="#475569">类型变量代表的是任意类型</text>
+<text x="628" y="900" font-size="16" fill="#475569">使用的人可能传入数字</text>
+<text x="628" y="926" font-size="16" fill="#475569">而数字没有 .length 属性</text>
+<text x="628" y="962" font-size="16" fill="#475569">arg: T[] 时操作的是数组</text>
+<text x="628" y="988" font-size="16" fill="#475569">.length 属性是应该存在的</text>
+<text x="628" y="1024" font-size="16" fill="#334155">T 当做类型的一部分使用</text>
+<text x="628" y="1050" font-size="16" fill="#334155">  而不是整个类型，增加了灵活性</text>
+</g>
+</svg>
