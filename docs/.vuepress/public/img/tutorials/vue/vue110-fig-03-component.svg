@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="图 3 组件中使用的示例与全篇总结：transition name 为 slide 包住 add-song 的 html 代码块，带 &.slide 两对规则的 css 代码块，四条总结与原文实测数字">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="图 3 组件中使用的示例与全篇总结：transition name 为 slide 包住 add-song 的 html 代码块，带 &amp;.slide 两对规则的 css 代码块，四条总结与原文实测数字">
   <title>图 3 组件中使用的示例与全篇总结</title>
-  <desc>图 3 分三块：① 组件中使用的示例的 html 代码块——template、transition name 为 slide、div class 为 add-song、省略号、div 与 transition 闭合，最后一行原文写作 template；② css 代码块——.add-song 下 &.slide-enter-active, &.slide-leave-active 写 transition: all 0.3s，&.slide-enter, &.slide-leave-to 写 transform: translate3d(100%, 0, 0)；③ 总结——包裹并设 name、进入与离开各三个类名、前缀 v- 或由 name 替换、组件示例两对规则，以及原文数字 4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块、2827 字节、80 行。</desc>
+  <desc>图 3 分三块：① 组件中使用的示例的 html 代码块——template、transition name 为 slide、div class 为 add-song、省略号、div 与 transition 闭合，最后一行原文写作 template；② css 代码块——.add-song 下 &amp;.slide-enter-active, &amp;.slide-leave-active 写 transition: all 0.3s，&amp;.slide-enter, &amp;.slide-leave-to 写 transform: translate3d(100%, 0, 0)；③ 总结——包裹并设 name、进入与离开各三个类名、前缀 v- 或由 name 替换、组件示例两对规则，以及原文数字 4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块、2827 字节、80 行。</desc>
   <rect width="1120" height="1160" fill="#ffffff"/>
   <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
     <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 组件中使用的示例与全篇总结</text>
