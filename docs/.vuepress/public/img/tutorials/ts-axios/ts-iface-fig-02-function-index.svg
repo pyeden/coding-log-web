@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1054" viewBox="0 0 1120 1054" role="img" aria-label="图 2 函数类型与可索引的类型：SearchFunc 的调用签名 (source: string, subString: string): boolean，StringArray 的 [index: number]: string，数组索引 myArray[0]，数字索引与字符串索引的关系，NumberDictionary 与 ReadonlyStringArray 的索引签名。">
+<title>图 2 函数类型与可索引的类型</title>
+<desc>按原文画出：函数类型接口 SearchFunc 的调用签名，let mySearch: SearchFunc 的赋值与参数名 src / sub 的重命名、未指定类型时由类型系统推断；可索引的类型 StringArray 的索引签名 [index: number]: string 与 let myStr: string = myArray[0]；两种索引签名，数字索引的返回值必须是字符串索引返回值类型的子类型，示例 NotOkay；字符串索引描述 dictionary 模式与 NumberDictionary 里 name 的 error；只读索引签名 ReadonlyStringArray。</desc>
+<rect width="1120" height="1054" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 函数类型与可索引的类型</text>
+<text x="40" y="88" font-size="17" fill="#475569">原文「函数类型」与「可索引的类型」的示例与要点</text>
+<rect x="32" y="106" width="1056" height="440" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">函数类型：给接口定义一个调用签名</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 函数类型</text>
+<text x="56" y="166" font-size="16" fill="#334155">接口也可以描述函数类型：就像是一个只有参数列表和返回值类型的函数定义</text>
+<rect x="56" y="180" width="1008" height="300" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="206" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface SearchFunc {</text>
+<text x="74" y="230" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  (source: string, subString: string): boolean</text>
+<text x="74" y="254" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="278" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let mySearch: SearchFunc</text>
+<text x="74" y="302" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">mySearch = function(src: string, sub: string): boolean {</text>
+<text x="74" y="326" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  let result = src.search(sub);</text>
+<text x="74" y="350" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return result > -1</text>
+<text x="74" y="374" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="398" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">mySearch = function(src, sub) {</text>
+<text x="74" y="422" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  let result = src.search(sub)</text>
+<text x="74" y="446" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return result > -1</text>
+<text x="74" y="470" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<rect x="56" y="504" width="1008" height="34" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+<text x="74" y="527" font-size="16" fill="#C2410C">函数的参数名不需要与接口里定义的名字相匹配；参数逐个检查，对应位置类型兼容</text>
+<rect x="32" y="570" width="1056" height="460" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="604" font-size="22" fill="#047857" font-weight="700">可索引的类型：索引签名</text>
+<text x="1064" y="604" font-size="16" fill="#475569" text-anchor="end">原文 § 可索引的类型</text>
+<text x="56" y="630" font-size="16" fill="#334155">它描述了对象索引的类型，还有相应的索引返回值类型</text>
+<rect x="56" y="644" width="1008" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="670" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface StringArray {</text>
+<text x="74" y="694" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  [index: number]: string</text>
+<text x="74" y="718" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="742" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myArray: StringArray</text>
+<text x="74" y="766" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">myArray = ['Bob', 'Fred']</text>
+<text x="74" y="790" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let myStr: string = myArray[0]</text>
+<rect x="56" y="828" width="1008" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="852" font-size="16" fill="#334155">数字索引的返回值必须是字符串索引返回值类型的子类型</text>
+<text x="74" y="876" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface NotOkay { [x: number]: Animal; [x: string]: Dog }</text>
+<rect x="56" y="894" width="1008" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="918" font-size="16" fill="#334155">字符串索引签名描述 dictionary 模式，所有属性要与其返回值类型相匹配</text>
+<text x="74" y="942" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface NumberDictionary { [index: string]: number; name: string // 错误 }</text>
+<rect x="56" y="960" width="1008" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="984" font-size="16" fill="#334155">索引签名可以设置为只读，这样就防止了给索引赋值</text>
+<text x="74" y="1008" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface ReadonlyStringArray { readonly [index: number]: string; }</text>
+</g>
+</svg>

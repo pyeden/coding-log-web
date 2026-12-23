@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1668" viewBox="0 0 1120 1668" role="img" aria-label="图 3 类类型、继承接口、混合类型与接口继承类：Clock implements ClockInterface 与 setTime，静态部分与实例部分的区别及 createClock，Square extends Shape, PenStroke，Counter 同时做为函数和对象使用，SelectableControl extends Control 与私有成员 state。">
+<title>图 3 类类型、继承接口、混合类型与接口继承类</title>
+<desc>按原文画出：类类型实现接口 ClockInterface 的 currentTime 与 setTime，Clock implements ClockInterface；类静态部分与实例部分的区别，ClockConstructor 的 new (hour: number, minute: number) 构造器签名，class Clock implements ClockConstructor 的 error，createClock(ctor: ClockConstructor, hour: number, minute: number): ClockInterface 与 DigitalClock、AnalogClock；接口相互继承 Square extends Shape 与 extends Shape, PenStroke 的合成接口；混合类型 Counter 同时做为函数和对象使用，带 interval 与 reset()；接口继承类 Control 的 private state 与 SelectableControl，Button、TextBox 可实现而 ImageC 报错。</desc>
+<rect width="1120" height="1668" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 类类型、继承接口、混合类型与接口继承类</text>
+<text x="40" y="88" font-size="17" fill="#475569">原文「类类型」「继承接口」「混合类型」「接口继承类」的示例与要点</text>
+<rect x="32" y="106" width="464" height="606" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">类类型：实现接口</text>
+<text x="56" y="166" font-size="16" fill="#334155">用接口明确的强制一个类去符合某种契约</text>
+<rect x="52" y="180" width="424" height="432" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="202" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface ClockInterface {</text>
+<text x="68" y="224" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  currentTime: Date</text>
+<text x="68" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="68" y="268" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Clock implements ClockInterface {</text>
+<text x="68" y="290" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  currentTime: Date</text>
+<text x="68" y="312" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(h: number, m: number) { }</text>
+<text x="68" y="334" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="68" y="356" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface ClockInterface {</text>
+<text x="68" y="378" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  currentTime: Date</text>
+<text x="68" y="400" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  setTime(d: Date)</text>
+<text x="68" y="422" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="68" y="444" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Clock implements ClockInterface {</text>
+<text x="68" y="466" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  currentTime: Date</text>
+<text x="68" y="488" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  setTime(d: Date) {</text>
+<text x="68" y="510" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    this.currentTime = d</text>
+<text x="68" y="532" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }</text>
+<text x="68" y="554" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(h: number, m: number) { }</text>
+<text x="68" y="576" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="640" font-size="16" fill="#475569">接口描述了类的公共部分，而不是公共和私有两部分</text>
+<rect x="520" y="106" width="568" height="606" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="544" y="140" font-size="22" fill="#C2410C" font-weight="700">类静态部分与实例部分的区别</text>
+<text x="544" y="166" font-size="16" fill="#334155">类具有两个类型：静态部分的类型和实例的类型</text>
+<rect x="540" y="180" width="528" height="470" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="556" y="200" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface ClockConstructor {</text>
+<text x="556" y="220" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  new (hour: number, minute: number)</text>
+<text x="556" y="240" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="260" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// error</text>
+<text x="556" y="280" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Clock implements ClockConstructor {</text>
+<text x="556" y="300" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  constructor(h: number, m: number) { }</text>
+<text x="556" y="320" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="340" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface ClockConstructor {</text>
+<text x="556" y="360" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  new (hour: number, minute: number): ClockInterface</text>
+<text x="556" y="380" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="400" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function createClock(</text>
+<text x="556" y="420" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  ctor: ClockConstructor,</text>
+<text x="556" y="440" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  hour: number, minute: number</text>
+<text x="556" y="460" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">): ClockInterface {</text>
+<text x="556" y="480" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return new ctor(hour, minute)</text>
+<text x="556" y="500" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="520" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class DigitalClock implements ClockInterface {</text>
+<text x="556" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  tick() { console.log('beep beep') }</text>
+<text x="556" y="560" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="580" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let digital = createClock(DigitalClock, 12, 17)</text>
+<text x="556" y="600" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let analog = createClock(AnalogClock, 7, 32)</text>
+<text x="544" y="678" font-size="16" fill="#334155">constructor 存在于类的静态部分，所以不在检查的范围内</text>
+<text x="544" y="700" font-size="16" fill="#334155">createClock 会检查 AnalogClock 是否符合构造函数签名</text>
+<rect x="32" y="736" width="472" height="414" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="770" font-size="22" fill="#047857" font-weight="700">继承接口：接口可以相互继承</text>
+<text x="56" y="794" font-size="16" fill="#334155">一个接口可以继承多个接口，创建出合成接口</text>
+<rect x="52" y="808" width="432" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="834" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Shape {</text>
+<text x="68" y="858" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  color: string</text>
+<text x="68" y="882" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="68" y="906" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Square extends Shape, PenStroke {</text>
+<text x="68" y="930" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  sideLength: number</text>
+<text x="68" y="954" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="68" y="978" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let square = {} as Square</text>
+<text x="68" y="1002" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">square.color = 'blue'</text>
+<text x="68" y="1026" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">square.sideLength = 10</text>
+<text x="56" y="1064" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">square.penWidth = 5.0</text>
+<text x="56" y="1094" font-size="16" fill="#475569">一个接口可以继承多个接口，创建出多</text>
+<text x="56" y="1116" font-size="16" fill="#475569">个接口的合成接口</text>
+<rect x="520" y="736" width="568" height="414" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="544" y="770" font-size="22" fill="#1D4ED8" font-weight="700">混合类型：对象同时做为函数和对象使用</text>
+<text x="544" y="794" font-size="16" fill="#334155">一个对象可以同时做为函数和对象使用，并带有额外的属性</text>
+<rect x="540" y="808" width="528" height="334" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="556" y="830" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface Counter {</text>
+<text x="556" y="850" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  (start: number): string</text>
+<text x="556" y="870" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  interval: number</text>
+<text x="556" y="890" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  reset(): void</text>
+<text x="556" y="910" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="930" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function getCounter(): Counter {</text>
+<text x="556" y="950" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  let counter = (function (start: number) {</text>
+<text x="556" y="970" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  }) as Counter</text>
+<text x="556" y="990" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  counter.interval = 123</text>
+<text x="556" y="1010" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  counter.reset = function () { }</text>
+<text x="556" y="1030" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  return counter</text>
+<text x="556" y="1050" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="556" y="1070" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let c = getCounter()</text>
+<text x="556" y="1090" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">c(10)</text>
+<text x="556" y="1110" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">c.reset()</text>
+<text x="556" y="1130" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">c.interval = 5.0</text>
+<rect x="32" y="1174" width="1056" height="470" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="1208" font-size="22" fill="#047857" font-weight="700">接口继承类：继承类的成员但不包括其实现</text>
+<text x="1064" y="1208" font-size="16" fill="#475569" text-anchor="end">原文 § 接口继承类</text>
+<text x="56" y="1234" font-size="16" fill="#334155">接口同样会继承到类的 private 和 protected 成员；这个接口类型只能被这个类或其子类所实现</text>
+<rect x="56" y="1248" width="1008" height="336" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1270" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Control {</text>
+<text x="74" y="1290" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  private state: any</text>
+<text x="74" y="1310" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1330" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">interface SelectableControl extends Control {</text>
+<text x="74" y="1350" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  select(): void</text>
+<text x="74" y="1370" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1390" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Button extends Control implements SelectableControl {</text>
+<text x="74" y="1410" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  select() { }</text>
+<text x="74" y="1430" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1450" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class TextBox extends Control {</text>
+<text x="74" y="1470" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  select() { }</text>
+<text x="74" y="1490" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="74" y="1510" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">// Error：“ImageC”类型缺少“state”属性。</text>
+<text x="74" y="1530" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class ImageC implements SelectableControl {</text>
+<text x="74" y="1550" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">  select() { }</text>
+<text x="74" y="1570" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+<text x="56" y="1608" font-size="16" fill="#475569">SelectableControl 包含了 Control 的所有成员，包括私有成员 state</text>
+<text x="56" y="1630" font-size="16" fill="#475569">Button 和 TextBox 是 SelectableControl 的子类，但 ImageC 不是</text>
+</g>
+</svg>
