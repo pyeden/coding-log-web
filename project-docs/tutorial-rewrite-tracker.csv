@@ -293,7 +293,7 @@
 292,P4,书稿/《TypeScript 从零实现 axios》,docs/《TypeScript 从零实现 axios》/12.ts-axios 部署与发布/02.引用 ts-axios 库.md,/pages/c6bdbd5bd60adf5a,引用 ts-axios 库,0,794,已上线,pm,4704cd9,2026-12-24-tutorial-ts-axios-import-guide-4704cd9,2026-12-24,3新图(ts 1120×1132/js 1386/check 946)+教程骨架; 原文2节+2代码块逐字保留(瑕疵照抄并注明); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/351f72ecd9c41129 200; TS-axios 书收官 51/51
 293,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/00.MVVM模式.md,/pages/114158caa9e96df0,MVVM模式,1,187,已图文,,,,,
 294,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/10.生命周期.md,/pages/176808a1b5f843b8,生命周期,1,442,已图文,,,,,
-295,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/20.计算属性 vs 方法 vs 侦听属性.md,/pages/351f72ecd9c41129,计算属性 vs 方法 vs 侦听属性,0,136,待改造,,,,,
+295,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/20.计算属性 vs 方法 vs 侦听属性.md,/pages/351f72ecd9c41129,计算属性 vs 方法 vs 侦听属性,0,136,开发中,coder,,,,
 296,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/35.列表渲染之数组、对象更新检测.md,/pages/04783a6691cc9d06,列表渲染之数组、对象更新检测,0,941,待改造,,,,,
 297,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/36.使用组件的细节点.md,/pages/83a1ab785e7fd70c,使用组件的细节点,0,586,待改造,,,,,
 298,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/40.父组件给子组件传值.md,/pages/07b384c2e6232e07,父组件给子组件传值,0,419,待改造,,,,,
