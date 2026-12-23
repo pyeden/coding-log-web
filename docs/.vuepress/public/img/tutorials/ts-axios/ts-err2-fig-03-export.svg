@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1180" viewBox="0 0 1120 1180" role="img" aria-label="图 3 导出类型定义：TypeScript 不能把 e 推断为 AxiosError 所以要手动指明；创建 axios.ts 拷贝原 index.ts 代码，index.ts 里 import axios from axios、export * from types、export default axios；demo 用 import axios, AxiosError 并标注 catch 参数；底部汇总需求、AxiosError 类、createError 三处应用与导出">
+  <title>图 3 导出类型定义：让外部能引入 AxiosError</title>
+  <desc>对应原文「导出类型定义」小节与全篇要点：types/index.ts 通过 index.ts 的 export * from './types' 导出；axios.ts 拷贝原 index.ts 代码；demo 中手动标注 AxiosError；文末汇总四个要点。</desc>
+  <rect x="0" y="0" width="1120" height="1180" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 导出类型定义：让外部能引入 AxiosError</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「导出类型定义」小节与全篇要点</text>
+  <rect x="48" y="116" width="1024" height="176" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 为什么导出：demo 里 TypeScript 推断不出 AxiosError</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">在 demo 中，TypeScript 并不能把 e 参数推断为 AxiosError 类型，于是需要手动指明类型。</text>
+  <text x="80" y="222" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">为了让外部应用能引入 AxiosError 类型，我们也需要把它们导出。</text>
+  <text x="80" y="254" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">做法：创建 axios.ts（拷贝原来 index.ts 的代码），然后修改 index.ts 的代码。</text>
+  <rect x="48" y="312" width="1024" height="280" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="352" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② index.ts：统一出口，导出 types 里的类型</text>
+  <rect x="72" y="368" width="976" height="158" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="394" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import axios from './axios'</text>
+  <text x="92" y="446" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export * from './types'</text>
+  <text x="92" y="498" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">export default axios</text>
+  <text x="80" y="562" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">这样我们在 demo 中就可以引入 AxiosError 类型了。</text>
+  <rect x="48" y="612" width="1024" height="316" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="652" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ demo 用法：examples/error/app.ts 手动标注 AxiosError</text>
+  <rect x="72" y="668" width="976" height="234" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="694" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import axios, { AxiosError } from '../../src/index'</text>
+  <text x="92" y="746" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">axios({ method: 'get', url: '/error/timeout', timeout: 2000 })</text>
+  <text x="92" y="772" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  .then((res) =&gt; { console.log(res) })</text>
+  <text x="92" y="798" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  .catch((e: AxiosError) =&gt; {</text>
+  <text x="92" y="824" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    console.log(e.message)</text>
+  <text x="92" y="850" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    console.log(e.code)</text>
+  <text x="92" y="876" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  })</text>
+  <rect x="48" y="948" width="1024" height="200" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="988" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">④ 要点总览：这一篇的四个动作</text>
+  <text x="80" y="1024" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">• 需求：错误对象要带上 config、code、request、response 等详细信息。</text>
+  <text x="80" y="1054" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">• AxiosError 类：继承 Error，补字段，setPrototypeOf 修正原型。</text>
+  <text x="80" y="1084" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">• createError：网络错误、超时、非 200-300 状态码三处统一构造错误。</text>
+  <text x="80" y="1114" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">• 导出：index.ts 导出 types，demo 里 import axios, { AxiosError }。</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1050" viewBox="0 0 1120 1050" role="img" aria-label="图 2 createError 方法应用：xhr.ts 引入 createError；网络错误用 Network Error，超时用 Timeout of config.timeout ms exceeded 与 ECONNABORTED，状态码不在 200-300 时用状态码文本，三处都把 config、request、response 传给 createError">
+  <title>图 2 createError 方法应用：三类错误统一交给工厂</title>
+  <desc>对应原文「createError 方法应用」小节：xhr.ts 引入 createError，在 request.onerror、request.ontimeout 与 handleResponse 的 else 分支用 createError 创建 AxiosError。</desc>
+  <rect x="0" y="0" width="1120" height="1050" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 createError 方法应用：三类错误统一交给工厂</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">对应原文「createError 方法应用」小节（xhr.ts）</text>
+  <rect x="48" y="116" width="1024" height="230" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 引入：在 xhr.ts 里从 helpers/error 引入 createError</text>
+  <rect x="72" y="172" width="976" height="58" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="208" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">import { createError } from './helpers/error'</text>
+  <text x="80" y="262" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">修改关于错误对象创建部分的逻辑：把错误文本、config 与 request / response</text>
+  <text x="80" y="294" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="400" fill="#475569">一起交给 createError，由它返回 AxiosError 实例。</text>
+  <rect x="48" y="366" width="1024" height="316" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="406" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 网络错误与超时：request.onerror / request.ontimeout</text>
+  <rect x="72" y="422" width="976" height="240" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="448" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">request.onerror = function handleError() {</text>
+  <text x="92" y="474" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  reject(createError('Network Error', config, null, request))</text>
+  <text x="92" y="500" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <text x="92" y="552" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">request.ontimeout = function handleTimeout() {</text>
+  <text x="92" y="578" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  reject(createError(`Timeout of ${config.timeout} ms exceeded`,</text>
+  <text x="92" y="604" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    config, 'ECONNABORTED', request))</text>
+  <text x="92" y="630" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+  <rect x="48" y="702" width="1024" height="316" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="742" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 状态码不在 200-300 时：handleResponse 的 else 分支也走 createError</text>
+  <rect x="72" y="758" width="976" height="234" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="784" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">function handleResponse(response: AxiosResponse) {</text>
+  <text x="92" y="810" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  if (response.status &gt;= 200 &amp;&amp; response.status &lt; 300) {</text>
+  <text x="92" y="836" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    resolve(response)</text>
+  <text x="92" y="862" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  } else {</text>
+  <text x="92" y="888" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">    reject(createError(`Request failed with status code ${response.status}`,</text>
+  <text x="92" y="914" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">      config, null, request, response))</text>
+  <text x="92" y="940" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">  }</text>
+  <text x="92" y="966" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#475569">}</text>
+</svg>
