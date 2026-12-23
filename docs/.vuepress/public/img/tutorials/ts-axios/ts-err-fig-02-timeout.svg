@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-label="图 2 处理超时错误：请求默认的超时时间是 0 即永不超时；AxiosRequestConfig 新增 timeout?: number；xhr 函数里解构 timeout，if (timeout) 时设置 request.timeout，request.ontimeout 回调里 reject 超时文本 Timeout of ${timeout} ms exceeded">
+  <title>图 2 处理超时错误</title>
+  <desc>对应原文「处理超时错误」小节：可以先设置某个请求的超时时间 timeout，超过时间仍没收到响应则请求自动终止并触发 timeout 事件；默认超时时间是 0 即永不超时；先在 AxiosRequestConfig 允许配置 timeout?: number，再在 xhr 函数里 if (timeout) 设置 request.timeout，并在 request.ontimeout 回调中 reject(new Error(`Timeout of ${timeout} ms exceeded`))。</desc>
+  <rect x="0" y="0" width="1120" height="870" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 2 超时错误：配置 timeout 并在 ontimeout 中 reject</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">对应原文「处理超时错误」小节</text>
+
+  <rect x="48" y="116" width="1024" height="196" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 什么是超时</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">可以设置某个请求的超时时间 timeout：</text>
+  <text x="80" y="222" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">当请求发送后超过某个时间后仍然没收到响应，则请求自动终止，</text>
+  <text x="80" y="252" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">并触发 timeout 事件。</text>
+  <text x="80" y="282" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">请求默认的超时时间是 0，即永不超时。</text>
+
+  <rect x="48" y="336" width="1024" height="184" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="376" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 先允许程序配置超时时间</text>
+  <rect x="72" y="392" width="976" height="112" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="418" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">export interface AxiosRequestConfig {</text>
+  <text x="92" y="442" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  // ...</text>
+  <text x="92" y="466" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  timeout?: number</text>
+  <text x="92" y="490" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">}</text>
+
+  <rect x="48" y="544" width="1024" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="584" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 在 xhr 函数中添加如下代码</text>
+  <rect x="72" y="600" width="976" height="232" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="626" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">const { /*...*/ timeout } = config</text>
+  <text x="92" y="650" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569"> </text>
+  <text x="92" y="674" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">if (timeout) {</text>
+  <text x="92" y="698" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  request.timeout = timeout</text>
+  <text x="92" y="722" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">}</text>
+  <text x="92" y="746" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569"> </text>
+  <text x="92" y="770" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">request.ontimeout = function handleTimeout() {</text>
+  <text x="92" y="794" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  reject(new Error(`Timeout of ${timeout} ms exceeded`))</text>
+  <text x="92" y="818" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">}</text>
+</svg>
+

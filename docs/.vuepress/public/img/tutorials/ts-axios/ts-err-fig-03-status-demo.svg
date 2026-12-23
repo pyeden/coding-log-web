@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1080" viewBox="0 0 1120 1080" role="img" aria-label="图 3 处理非 200 状态码与 demo 编写：onreadystatechange 里 readyState !== 4 与 request.status === 0 都直接 return；handleResponse 判断 response.status 是否在 200-300 之间，是则 resolve(response) 否则 reject；demo 在 examples/error 下建 index.html、app.ts，server.js 加 /error/get 与 /error/timeout，npm run dev 后在 chrome 的 network 面板看到不同的错误情况">
+  <title>图 3 处理非 200 状态码与 demo 编写</title>
+  <desc>对应原文「处理非 200 状态码」与「demo 编写」两个小节：正常请求返回 200-300 之间的状态码；onreadystatechange 里 readyState !== 4 与 request.status === 0（网络错误或超时错误时都为 0）都 return，组装 response 后调用 handleResponse；handleResponse 里 response.status >= 200 且小于 300 时 resolve(response)，否则 reject 带状态码文本；demo 文件与路由以及 npm run dev 的查看方式。</desc>
+  <rect x="0" y="0" width="1120" height="1080" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 3 非 200 状态码判断与 demo 运行</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">对应原文「处理非 200 状态码」与「demo 编写」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="286" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① onreadystatechange：先挡住非完成与 status 0</text>
+  <text x="80" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">对于一个正常的请求，往往会返回 200-300 之间的 HTTP 状态码，</text>
+  <text x="80" y="222" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">对于不在这个区间的状态码，也把它们认为是一种错误的情况做处理。</text>
+  <text x="80" y="252" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">if (request.readyState !== 4) 直接 return</text>
+  <text x="80" y="282" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">if (request.status === 0) 直接 return：网络错误或超时错误时该值都为 0</text>
+  <text x="80" y="312" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">再组装 response（data / status / statusText / headers / config / request）</text>
+  <text x="80" y="342" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">并调用 handleResponse(response)</text>
+
+  <rect x="48" y="426" width="1024" height="264" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="466" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② handleResponse：2xx 才 resolve，否则 reject</text>
+  <rect x="72" y="486" width="976" height="134" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="92" y="512" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">if (response.status &gt;= 200 &amp;&amp; response.status &lt; 300) {</text>
+  <text x="92" y="536" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  resolve(response)</text>
+  <text x="92" y="560" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">} else {</text>
+  <text x="92" y="584" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  reject(new Error(`Request failed with status code ${response.status}`))</text>
+  <text x="92" y="608" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">}</text>
+  <text x="80" y="656" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">200-300 区间内 resolve(response)，否则 reject 状态码错误。</text>
+
+  <rect x="48" y="714" width="1024" height="330" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="754" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ demo 编写：examples/error 与 server.js</text>
+  <text x="80" y="790" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">examples 下创建 error 目录与 index.html，创建 app.ts 作为入口文件</text>
+  <text x="80" y="820" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">app.ts：请求 /error/get1、/error/get（5 秒后再发一次）、</text>
+  <text x="80" y="850" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">/error/timeout（timeout: 2000）</text>
+  <text x="80" y="880" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">server.js 加 /error/get（Math.random() &gt; 0.5 返回 msg，</text>
+  <text x="80" y="910" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">否则 res.status(500) 并 res.end()）与 /error/timeout</text>
+  <text x="80" y="940" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">（setTimeout 3000 毫秒后返回 msg）</text>
+  <text x="80" y="970" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">运行 npm run dev，打开 chrome 访问 http://localhost:8080/，</text>
+  <text x="80" y="1000" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">点到 Error 目录，通过开发者工具的 network 部分看到不同的错误情况。</text>
+</svg>
+

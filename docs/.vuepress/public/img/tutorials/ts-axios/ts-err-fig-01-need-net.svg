@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-label="图 1 错误处理的需求分析与网络异常：上一章只处理了正常接收请求的逻辑，这一章要对 AJAX 各种错误情况做处理；错误分成了几类分别处理；网络异常触发 XMLHttpRequest 实例的 error 事件，在 onerror 回调中 reject(new Error('Network Error'))">
+  <title>图 1 需求分析与网络异常处理</title>
+  <desc>对应《TypeScript 从零实现 axios》05.ts-axios 异常情况处理 01.错误处理 的「需求分析」与「处理网络异常错误」两个小节：需求是把错误情况也管起来并在 reject 回调捕获；错误分成几类分别处理；网络异常在 request.onerror 回调中 reject(new Error('Network Error'))。</desc>
+  <rect x="0" y="0" width="1120" height="840" fill="#FFFFFF"/>
+  <text x="56" y="62" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#475569">图 1 错误处理：需求分析与网络异常</text>
+  <text x="56" y="96" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">对应原文「需求分析」与「处理网络异常错误」两个小节</text>
+
+  <rect x="48" y="116" width="1024" height="290" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="80" y="156" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#2563EB">① 需求：把错误情况也管起来</text>
+  <text x="80" y="194" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">上一章节实现了 ts-axios 的基础功能，但只处理了正常接收请求的逻辑，</text>
+  <text x="80" y="224" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">没有考虑任何错误情况的处理，这对程序健壮性而言是远不够的；</text>
+  <text x="80" y="254" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">这一章要对 AJAX 各种错误情况做处理，并希望程序也能捕获这些错误。</text>
+  <rect x="72" y="272" width="976" height="66" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="92" y="300" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">axios({ method: 'get', url: '/error/get' }).then((res) =&gt; { console.log(res) })</text>
+  <text x="92" y="326" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">.catch((e) =&gt; { console.log(e) })</text>
+  <text x="80" y="368" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">请求过程中发生任何错误，都可以在 reject 回调函数中捕获到。</text>
+
+  <rect x="48" y="430" width="1024" height="150" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="80" y="470" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#059669">② 分类：把错误分成了几类，分别处理</text>
+  <rect x="80" y="492" width="296" height="42" rx="21" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="112" y="520" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">网络异常</text>
+  <rect x="400" y="492" width="296" height="42" rx="21" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="432" y="520" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">超时</text>
+  <rect x="720" y="492" width="320" height="42" rx="21" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="752" y="520" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">非 200 状态码</text>
+  <text x="80" y="564" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">接下来我们就来分别处理这些错误情况。</text>
+
+  <rect x="48" y="604" width="1024" height="220" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="80" y="644" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#EA580C">③ 网络异常：在 onerror 回调中 reject</text>
+  <text x="80" y="682" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">网络出现异常（比如不通）时，发送请求会触发 XMLHttpRequest 对象实例的 error 事件，</text>
+  <text x="80" y="712" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#475569">于是可以在 onerror 的事件回调函数中捕获此类错误，在 xhr 函数中添加如下代码：</text>
+  <rect x="72" y="726" width="976" height="84" rx="10" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+  <text x="92" y="752" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">request.onerror = function handleError() {</text>
+  <text x="92" y="778" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">  reject(new Error('Network Error'))</text>
+  <text x="92" y="804" font-family="SFMono-Regular, Consolas, 'Courier New', monospace" font-size="16" fill="#475569">}</text>
+</svg>
+
