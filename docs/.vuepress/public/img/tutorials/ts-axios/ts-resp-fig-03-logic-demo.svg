@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1340" viewBox="0 0 1120 1340" role="img" aria-label="图3 实现获取响应数据逻辑与 demo 编写：xhr 函数返回 AxiosPromise，onreadystatechange 在 readyState 为 4 时构造 response 并 resolve，axios 函数 return xhr(config)，demo 两段请求能 log 出 res 但留下 headers 是字符串与 data 是 JSON 字符串两个小问题" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 实现获取响应数据逻辑与 demo 编写</title>
+  <desc>xhr 函数返回 AxiosPromise，new Promise 里解构 data、url、method、headers、responseType，配置了 responseType 就设置到 request.responseType；onreadystatechange 里 readyState 不等于 4 就 return，取 getAllResponseHeaders()，按 responseType 与是否为 text 选 request.response 或 request.responseText，构造 response 对象并 resolve；index.ts 的 axios 函数 processConfig 之后 return xhr(config)；demo 在 examples/base/app.ts 加两段请求，能 log 出 res，但 headers 是字符串、第一个请求得到的数据是 JSON 字符串。</desc>
+  <rect x="0" y="0" width="1120" height="1340" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 实现获取响应数据逻辑与 demo 编写</text>
+  <text x="40" y="82" font-size="17" fill="#475569">xhr 加 onreadystatechange 并返回 AxiosPromise；axios 返回 xhr(config)；demo 两段请求</text>
+
+  <rect x="40" y="104" width="1040" height="276" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="276" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① xhr.ts：返回 AxiosPromise，设置 responseType</text>
+  <text x="66" y="170" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export default function xhr(config: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="66" y="200" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return new Promise((resolve) =&gt; {</text>
+  <text x="66" y="230" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    const { data = null, url, method = 'get', headers, responseType } = config</text>
+  <text x="66" y="260" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    const request = new XMLHttpRequest()</text>
+  <text x="66" y="290" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    if (responseType) { request.responseType = responseType }</text>
+  <text x="66" y="320" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    request.open(method.toUpperCase(), url, true)</text>
+  <text x="66" y="350" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    request.onreadystatechange = function handleLoad() {</text>
+
+  <rect x="40" y="404" width="1040" height="354" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="404" width="10" height="354" rx="5" fill="#059669"/>
+  <text x="66" y="438" font-size="22" font-weight="700" fill="#059669">② onreadystatechange：readyState 为 4 时构造 response 并 resolve</text>
+  <text x="66" y="470" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      if (request.readyState !== 4) { return }</text>
+  <text x="66" y="498" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      const responseHeaders = request.getAllResponseHeaders()</text>
+  <text x="66" y="526" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      const responseData = responseType &amp;&amp; responseType !== 'text'</text>
+  <text x="66" y="554" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">        ? request.response : request.responseText</text>
+  <text x="66" y="582" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      const response: AxiosResponse = {</text>
+  <text x="66" y="610" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">        data: responseData, status: request.status, statusText: request.statusText,</text>
+  <text x="66" y="638" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">        headers: responseHeaders, config, request</text>
+  <text x="66" y="666" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      }</text>
+  <text x="66" y="694" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      resolve(response)</text>
+  <text x="66" y="728" font-size="16" fill="#C2410C">→ config 里配置了 responseType，就把它设置到 request.responseType 中</text>
+
+  <rect x="40" y="782" width="1040" height="216" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="782" width="10" height="216" rx="5" fill="#2563EB"/>
+  <text x="66" y="816" font-size="22" font-weight="700" fill="#2563EB">③ index.ts：axios 函数返回 xhr(config)</text>
+  <text x="66" y="850" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function axios(config: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="66" y="878" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  processConfig(config)</text>
+  <text x="66" y="906" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return xhr(config)</text>
+  <text x="66" y="934" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="968" font-size="16" fill="#475569">这样我们就实现了 axios 函数的 Promise 化。</text>
+
+  <rect x="40" y="1022" width="1040" height="290" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="1022" width="10" height="290" rx="5" fill="#EA580C"/>
+  <text x="66" y="1056" font-size="22" font-weight="700" fill="#EA580C">④ demo：examples/base/app.ts 加 2 段请求</text>
+  <text x="66" y="1090" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post',</text>
+  <text x="66" y="1118" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  data: { a: 1, b: 2 } }).then((res) =&gt; { console.log(res) })</text>
+  <text x="66" y="1146" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post',</text>
+  <text x="66" y="1174" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  responseType: 'json', data: { a: 3, b: 4 } }).then((res) =&gt; { console.log(res) })</text>
+  <text x="66" y="1210" font-size="16" fill="#475569">能正常 log 出 res，包含 AxiosResponse 中定义的属性；但有 2 个小问题：</text>
+  <text x="66" y="1240" font-size="16" fill="#C2410C">① headers 属性是一个字符串，需要把它解析成对象类型</text>
+  <text x="66" y="1270" font-size="16" fill="#C2410C">② 第一个请求中，得到的数据是一个 JSON 字符串，需要转换成对象类型</text>
+</svg>
+

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1000" viewBox="0 0 1120 1000" role="img" aria-label="图2 定义接口类型：types/index.ts 里的 AxiosResponse 六个字段、继承 Promise 泛型接口的 AxiosPromise、以及 AxiosRequestConfig 的可选属性 responseType，取值为六个字符串字面量" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 定义接口类型：AxiosResponse、AxiosPromise 与 responseType</title>
+  <desc>根据需求定义 AxiosResponse 接口类型，包含 data: any、status: number、statusText: string、headers: any、config: AxiosRequestConfig、request: any 六个字段；再定义 AxiosPromise 接口，它继承于 Promise 泛型接口 Promise&lt;AxiosResponse&gt;，这样 resolve 函数中的参数就是一个 AxiosResponse 类型；最后给 AxiosRequestConfig 添加可选属性 responseType?: XMLHttpRequestResponseType，它的定义是六个字符串字面量类型。</desc>
+  <rect x="0" y="0" width="1120" height="1000" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 定义接口类型：AxiosResponse、AxiosPromise 与 responseType</text>
+  <text x="40" y="82" font-size="17" fill="#475569">三个接口写在 types/index.ts：响应对象、Promise 化返回值、可选的响应数据类型</text>
+
+  <rect x="40" y="104" width="1040" height="292" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="292" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① AxiosResponse：响应对象的 6 个字段</text>
+  <text x="66" y="172" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export interface AxiosResponse {</text>
+  <text x="66" y="200" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  data: any</text>
+  <text x="66" y="228" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  status: number</text>
+  <text x="66" y="256" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  statusText: string</text>
+  <text x="66" y="284" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  headers: any</text>
+  <text x="66" y="312" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  config: AxiosRequestConfig</text>
+  <text x="66" y="340" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  request: any</text>
+  <text x="66" y="368" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="420" width="1040" height="190" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="420" width="10" height="190" rx="5" fill="#059669"/>
+  <text x="66" y="454" font-size="22" font-weight="700" fill="#059669">② AxiosPromise：继承 Promise&lt;AxiosResponse&gt; 的泛型接口</text>
+  <text x="66" y="488" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export interface AxiosPromise extends Promise&lt;AxiosResponse&gt; {</text>
+  <text x="66" y="516" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="550" font-size="16" fill="#475569">axios 函数返回的是 AxiosPromise 类型时，resolve 函数中的参数就是一个</text>
+  <text x="66" y="580" font-size="16" fill="#C2410C">AxiosResponse 类型 → then 回调里的 res 就是 AxiosResponse</text>
+
+  <rect x="40" y="634" width="1040" height="282" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="634" width="10" height="282" rx="5" fill="#EA580C"/>
+  <text x="66" y="668" font-size="22" font-weight="700" fill="#EA580C">③ responseType：给 AxiosRequestConfig 加的可选属性</text>
+  <text x="66" y="702" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export interface AxiosRequestConfig {</text>
+  <text x="66" y="730" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  // ...</text>
+  <text x="66" y="758" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  responseType?: XMLHttpRequestResponseType</text>
+  <text x="66" y="786" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="820" font-size="16" fill="#475569">给 XMLHttpRequest 对象设置 responseType 属性，可以指定响应数据的类型</text>
+  <text x="66" y="852" font-size="16" fill="#475569">XMLHttpRequestResponseType 是字符串字面量类型：</text>
+  <text x="66" y="886" font-size="17" font-weight="700" fill="#C2410C" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">"" | "arraybuffer" | "blob" | "document" | "json" | "text"</text>
+</svg>
+

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图1 需求分析：请求能从网络层面接收到服务端返回的数据，但代码层面没有做任何返回数据的处理；目标是处理响应数据并支持 Promise 链式调用，让 res 包含 data、status、statusText、headers、config、request 六个属性" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：获取响应数据与 res 的 6 个属性</title>
+  <desc>前面的章节中，发送的请求可以从网络层面接收到服务端返回的数据，但是代码层面并没有做任何关于返回数据的处理；我们希望能处理服务端响应的数据，并支持 Promise 链式调用，拿到 res 对象，希望该对象包括服务端返回的数据 data、HTTP 状态码 status、状态消息 statusText、响应头 headers、请求配置对象 config 以及请求的 XMLHttpRequest 对象实例 request。</desc>
+  <rect x="0" y="0" width="1120" height="900" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：获取响应数据与 res 的 6 个属性</text>
+  <text x="40" y="82" font-size="17" fill="#475569">现状：能从网络层面收到返回数据，代码层面却没处理；目标：Promise 链式调用拿到 res</text>
+
+  <rect x="40" y="104" width="1040" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="196" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 现状：能从网络层面收到数据，代码层面没有处理</text>
+  <text x="66" y="172" font-size="16" fill="#475569">在前面的章节中，我们发送的请求都可以从网络层面接收到服务端</text>
+  <text x="66" y="202" font-size="16" fill="#475569">返回的数据，但是代码层面并没有做任何关于返回数据的处理。</text>
+  <text x="66" y="238" font-size="16" fill="#475569">我们希望能处理服务端响应的数据，并支持 Promise 链式调用的方式：</text>
+  <text x="66" y="268" font-size="16" fill="#C2410C">→ 不只是收到，还要在代码层面把返回的数据交给调用方</text>
+
+  <rect x="40" y="324" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="324" width="10" height="200" rx="5" fill="#059669"/>
+  <text x="66" y="358" font-size="22" font-weight="700" fill="#059669">② 目标：支持 Promise 链式调用的方式</text>
+  <text x="66" y="392" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">axios({ method: 'post', url: '/base/post',</text>
+  <text x="66" y="420" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  data: { a: 1, b: 2 } }).then((res) =&gt; {</text>
+  <text x="66" y="448" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  console.log(res)</text>
+  <text x="66" y="476" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">})</text>
+  <text x="66" y="506" font-size="16" fill="#475569">在 then 回调里拿到 res，处理服务端响应的数据</text>
+
+  <rect x="40" y="548" width="1040" height="286" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="548" width="10" height="286" rx="5" fill="#EA580C"/>
+  <text x="66" y="582" font-size="22" font-weight="700" fill="#EA580C">③ 希望 res 对象包括的 6 个属性</text>
+  <text x="66" y="616" font-size="16" fill="#475569">服务端返回的数据 data　　　　HTTP 状态码 status</text>
+  <text x="66" y="648" font-size="16" fill="#475569">状态消息 statusText　　　　　响应头 headers</text>
+  <text x="66" y="680" font-size="16" fill="#475569">请求配置对象 config　　　　　请求的 XMLHttpRequest 对象实例 request</text>
+  <text x="66" y="718" font-size="16" fill="#C2410C">→ 之后两节会分别定义 AxiosResponse 接口与 xhr 里的响应逻辑</text>
+  <text x="66" y="748" font-size="16" fill="#475569">原话：我们可以拿到 res 对象，并且我们希望该对象包括上面这些属性</text>
+  <text x="66" y="786" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">data / status / statusText / headers / config / request</text>
+</svg>
+
