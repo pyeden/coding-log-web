@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-label="图1 需求分析：不设置 responseType 时，服务端返回的数据是字符串类型，我们可以尝试把它转换成一个 JSON 对象；要做的是实现 transformResponse 工具函数" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 1 需求分析：响应 data 的转换条件与目标</title>
+  <desc>在我们不去设置 responseType 的情况下，当服务端返回给我们的数据是字符串类型，我们可以尝试去把它转换成一个 JSON 对象；示例是 data 字段里的一段字符串，转换后是 a、b 两个属性的 JSON 对象；根据需求分析，我们要实现一个 transformResponse 工具函数。</desc>
+  <rect x="0" y="0" width="1120" height="760" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 1 需求分析：响应 data 的转换条件与目标</text>
+  <text x="40" y="82" font-size="17" fill="#475569">不设置 responseType 时，服务端返回的数据是字符串类型；目标是把它转成 JSON 对象</text>
+
+  <rect x="40" y="104" width="1040" height="176" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="176" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 现状：不设置 responseType，返回的数据是字符串类型</text>
+  <text x="66" y="172" font-size="16" fill="#475569">原文：在我们不去设置 responseType 的情况下，当服务端返回给我们的数据是字符串类型</text>
+  <text x="66" y="204" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">data: "{"a":1,"b":2}"</text>
+  <text x="66" y="238" font-size="16" fill="#C2410C">→ 示例里的 data 是一段字符串，不是 JSON 对象</text>
+
+  <rect x="40" y="300" width="1040" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="300" width="10" height="196" rx="5" fill="#059669"/>
+  <text x="66" y="334" font-size="22" font-weight="700" fill="#059669">② 目标：我们可以尝试去把它转换成一个 JSON 对象</text>
+  <text x="66" y="368" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">data: {</text>
+  <text x="66" y="396" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  a: 1,</text>
+  <text x="66" y="424" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  b: 2</text>
+  <text x="66" y="452" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="482" font-size="16" fill="#C2410C">→ 转换后 data 是含 a、b 两个属性的 JSON 对象</text>
+
+  <rect x="40" y="516" width="1040" height="210" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="516" width="10" height="210" rx="5" fill="#EA580C"/>
+  <text x="66" y="550" font-size="22" font-weight="700" fill="#EA580C">③ 要做的事：实现 transformResponse 工具函数</text>
+  <text x="66" y="584" font-size="16" fill="#475569">原文：根据需求分析，我们要实现一个 transformResponse 工具函数。</text>
+  <text x="66" y="614" font-size="16" fill="#475569">→ 工具函数放在 helpers/data.ts，入参 data，返回处理后的 data</text>
+  <text x="66" y="644" font-size="16" fill="#475569">→ 再在 index.ts 的 axios 里调用（见后文「transformResponse 函数实现及应用」）</text>
+  <text x="66" y="686" font-size="16" fill="#C2410C">→ 两步：先判断是不是字符串，再决定要不要 JSON.parse</text>
+</svg>

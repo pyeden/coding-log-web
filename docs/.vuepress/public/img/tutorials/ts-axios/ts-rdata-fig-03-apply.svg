@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-label="图3 transformResponse 的应用与要点总览：index.ts 里 axios 的 xhr(config).then 回调调用 transformResponseData(res)，该函数把 res.data 替换为 transformResponse(res.data) 后 return res；demo 中 data 字段已从字符串解析成 JSON 对象结构；基础功能实现完毕，下一章处理异常情况" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 3 transformResponse 的应用与要点总览</title>
+  <desc>index.ts 里 axios 执行 processConfig 后 return xhr(config).then((res) => { return transformResponseData(res) })；transformResponseData(res: AxiosResponse): AxiosResponse 里 res.data = transformResponse(res.data)，再 return res；再去看 demo，响应的 data 字段已经从字符串解析成 JSON 对象结构；至此 ts-axios 的基础功能实现完毕，下一章处理异常情况。</desc>
+  <rect x="0" y="0" width="1120" height="820" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 3 transformResponse 的应用与要点总览</text>
+  <text x="40" y="82" font-size="17" fill="#475569">index.ts 里用 transformResponseData(res) 把 res.data 换掉并返回 res；demo 中 data 已解析成 JSON 对象</text>
+
+  <rect x="40" y="104" width="1040" height="206" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="206" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 在 axios 里调用 transformResponseData</text>
+  <text x="66" y="174" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function axios(config: AxiosRequestConfig): AxiosPromise {</text>
+  <text x="66" y="202" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  processConfig(config)</text>
+  <text x="66" y="230" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return xhr(config).then((res) => {</text>
+  <text x="66" y="258" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    return transformResponseData(res)</text>
+  <text x="66" y="286" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  })</text>
+
+  <rect x="40" y="330" width="1040" height="188" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="330" width="10" height="188" rx="5" fill="#059669"/>
+  <text x="66" y="364" font-size="22" font-weight="700" fill="#059669">② transformResponseData 替换 res.data</text>
+  <text x="66" y="400" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">function transformResponseData(res: AxiosResponse): AxiosResponse {</text>
+  <text x="66" y="428" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  res.data = transformResponse(res.data)</text>
+  <text x="66" y="456" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return res</text>
+  <text x="66" y="484" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+
+  <rect x="40" y="538" width="1040" height="246" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="538" width="10" height="246" rx="5" fill="#EA580C"/>
+  <text x="66" y="572" font-size="22" font-weight="700" fill="#EA580C">③ demo 结果与要点总览</text>
+  <text x="66" y="608" font-size="16" fill="#475569">→ 再去看刚才的 demo，响应的 data 字段已从字符串解析成 JSON 对象结构了</text>
+  <text x="66" y="638" font-size="16" fill="#475569">→ 至此，我们的 ts-axios 的基础功能已经实现完毕</text>
+  <text x="66" y="668" font-size="16" fill="#475569">→ 目前只实现正常情况的逻辑，下一章要处理各种异常情况的逻辑</text>
+  <text x="66" y="706" font-size="16" fill="#C2410C">要点：判断 typeof data === 'string' → try JSON.parse → catch do nothing → return data</text>
+  <text x="66" y="736" font-size="16" fill="#C2410C">再在 index.ts 把 res.data 换回并 return res</text>
+</svg>

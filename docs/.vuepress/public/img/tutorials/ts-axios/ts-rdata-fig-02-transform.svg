@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-label="图2 transformResponse 函数实现：export function transformResponse(data: any): any，若是 typeof data === 'string' 则 try 里 data = JSON.parse(data)，catch (e) 里 do nothing，最后 return data" font-family="'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <title>图 2 transformResponse 函数实现（helpers/data.ts）</title>
+  <desc>helpers/data.ts 里 export function transformResponse(data: any): any，先 if (typeof data === 'string') 判断，是字符串才进入 try 里的 data = JSON.parse(data)，catch (e) 里只写 do nothing，if 之外最后 return data。</desc>
+  <rect x="0" y="0" width="1120" height="800" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#2563EB">图 2 transformResponse 函数实现（helpers/data.ts）</text>
+  <text x="40" y="82" font-size="17" fill="#475569">只有字符串才尝试解析：typeof data === 'string' → try JSON.parse → catch 里什么也不做 → return data</text>
+
+  <rect x="40" y="104" width="1040" height="190" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="104" width="10" height="190" rx="5" fill="#2563EB"/>
+  <text x="66" y="138" font-size="22" font-weight="700" fill="#2563EB">① 函数签名与类型判断</text>
+  <text x="66" y="174" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">export function transformResponse(data: any): any {</text>
+  <text x="66" y="204" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  if (typeof data === 'string') {</text>
+  <text x="66" y="242" font-size="16" fill="#C2410C">→ 只有 data 是字符串时才进入解析分支，其余直接到最后一行</text>
+
+  <rect x="40" y="314" width="1040" height="176" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="314" width="10" height="176" rx="5" fill="#059669"/>
+  <text x="66" y="348" font-size="22" font-weight="700" fill="#059669">② 尝试解析：try 里执行 data = JSON.parse(data)</text>
+  <text x="66" y="386" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    try {</text>
+  <text x="66" y="416" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      data = JSON.parse(data)</text>
+  <text x="66" y="456" font-size="16" fill="#C2410C">→ 解析成功就把原来的字符串换成 JSON 对象</text>
+
+  <rect x="40" y="510" width="1040" height="272" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="40" y="510" width="10" height="272" rx="5" fill="#EA580C"/>
+  <text x="66" y="544" font-size="22" font-weight="700" fill="#EA580C">③ 失败兜底与返回：catch 与 return data</text>
+  <text x="66" y="580" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    } catch (e) {</text>
+  <text x="66" y="608" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">      // do nothing</text>
+  <text x="66" y="636" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">    }</text>
+  <text x="66" y="664" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  }</text>
+  <text x="66" y="692" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">  return data</text>
+  <text x="66" y="720" font-size="16" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">}</text>
+  <text x="66" y="760" font-size="16" fill="#C2410C">→ 解析失败不抛错、什么都不做；非字符串跳过 if，最后都会 return data</text>
+</svg>
