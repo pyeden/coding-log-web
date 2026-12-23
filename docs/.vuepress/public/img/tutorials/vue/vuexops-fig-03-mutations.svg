@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1380" width="1120" height="1380" role="img" aria-label="图 3 mapMutations 在 methods 中的用法：对象写法与重命名映射、调用方式、三个辅助函数总结与原文数字">
+  <title>图 3 mapMutations：在 methods 里用对象提交 mutations（重命名映射）与总结</title>
+  <desc>图 3 分三块：① methods 里展开 ...mapMutations 的原文代码片段，注释为提交mutations，内部为对象，以及 setFullScreen 映射到 SET_FULL_SCREEN 的注释；② 调用 this.setFullScreen(传入值) 与对象映射读法：键是 methods 方法名，值是 mutation 名；③ 三个辅助函数总结（mapGetters 在 computed 用数组、mapActions 在 methods 用数组、mapMutations 在 methods 用对象）与命令实测的原文数字：958 字节、41 行、1 个围栏代码块（js）、0 张图、0 个二级标题、0 个三级标题、0 个四级标题。</desc>
+  <rect width="1120" height="1380" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 mapMutations：在 methods 里用对象提交 mutations</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文写法：...mapMutations({ setFullScreen: 'SET_FULL_SCREEN' })，注释「提交mutations，内部为对象」</text>
+
+    <rect x="40" y="124" width="1040" height="410" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① methods 里的写法（对象、重命名映射）</text>
+    <rect x="64" y="186" width="992" height="204" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="222">methods: {</text>
+      <text x="88" y="254"> ...mapMutations({ // 提交mutations，内部为对象</text>
+      <text x="88" y="286">      setFullScreen: 'SET_FULL_SCREEN' // 相当于在methods绑定了事件setFullScreen</text>
+      <text x="88" y="318">    })</text>
+      <text x="88" y="350">}</text>
+    </g>
+    <text x="64" y="420" font-size="17" fill="#1E293B">键 setFullScreen 是 methods 里绑定的方法名；值 'SET_FULL_SCREEN' 是映射的 mutation 名。</text>
+    <text x="64" y="452" font-size="17" fill="#1E293B">原文注释：「提交mutations，内部为对象」与「相当于在methods绑定了事件setFullScreen」。</text>
+    <text x="64" y="484" font-size="16" fill="#475569">原文这一行前有一个空格： ...mapMutations({ ，逐字保留。</text>
+
+    <rect x="40" y="564" width="1040" height="360" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="608" font-size="22" fill="#059669" font-weight="700">② 调用与对象映射怎么读</text>
+    <rect x="64" y="630" width="460" height="120" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="17" fill="#1E293B">
+      <text x="88" y="668">某方法() {</text>
+      <text x="88" y="700">    this.setFullScreen(传入值)</text>
+      <text x="88" y="732">},</text>
+    </g>
+    <rect x="548" y="630" width="508" height="120" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="568" y="674" font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="18" fill="#059669">setFullScreen → 'SET_FULL_SCREEN'</text>
+    <text x="568" y="712" font-size="16" fill="#1E293B">键（methods 方法名） → 值（mutation 名）</text>
+    <text x="64" y="798" font-size="17" fill="#1E293B">组件里调用 this.setFullScreen(传入值)，原文把它写在第二个 某方法 里。</text>
+    <text x="64" y="832" font-size="17" fill="#1E293B">对象写法用 键: 值 把一个本地方法名映射到一个 mutation 名。</text>
+    <text x="64" y="866" font-size="16" fill="#475569">原文没有给出 mutations 定义，只写了这一行映射与注释。</text>
+
+    <rect x="40" y="954" width="1040" height="380" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="998" font-size="22" fill="#EA580C" font-weight="700">③ 三个辅助函数总结 + 原文数字（命令实测）</text>
+    <rect x="64" y="1018" width="992" height="150" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="1058">mapGetters   → computed → ...mapGetters([...])   获取数据，内部为数组</text>
+      <text x="88" y="1098">mapActions   → methods  → ...mapActions([...])   提交actions修改数据，内部为数组</text>
+      <text x="88" y="1138">mapMutations → methods  → ...mapMutations({...}) 提交mutations，内部为对象</text>
+    </g>
+    <text x="64" y="1210" font-size="16" fill="#1E293B">原文：958 字节、41 行、1 个围栏代码块（js）、0 张图</text>
+    <text x="64" y="1242" font-size="16" fill="#1E293B">0 个 ##、0 个 ###、0 个 ####；只有一级标题 # vuex操作相关</text>
+    <text x="64" y="1288" font-size="16" fill="#475569">原文无小节标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>

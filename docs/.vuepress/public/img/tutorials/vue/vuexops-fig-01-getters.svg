@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1230" width="1120" height="1230" role="img" aria-label="图 1 mapGetters 在 computed 中的用法：数组写法、映射结果与 import，并附原文数字">
+  <title>图 1 mapGetters：在 computed 里用数组读取数据</title>
+  <desc>图 1 分三块：① computed 里展开 ...mapGetters 的原文代码片段，注释为获取数据，内部为数组，以及相当于在data插入searchHistory和获取到的数据；② 数组写法示意，参数是一个数组，元素是字符串 searchHistory；③ 原文 import 行同时引入 mapGetters、mapActions、mapMutations，并列出命令实测的原文数字：958 字节、41 行、1 个围栏代码块（js）、0 张图、0 个二级标题、0 个三级标题、0 个四级标题。</desc>
+  <rect width="1120" height="1230" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 mapGetters：在 computed 里用数组读取数据</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文写法：computed 里展开 ...mapGetters([ ... ])，注释「获取数据，内部为数组」</text>
+
+    <rect x="40" y="124" width="1040" height="380" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 位置：computed 里展开 ...mapGetters</text>
+    <rect x="64" y="186" width="992" height="200" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+      <text x="88" y="222">computed: {</text>
+      <text x="88" y="254">    ...mapGetters([ // 获取数据，内部为数组</text>
+      <text x="88" y="286">        'searchHistory' // 相当于在data插入searchHistory和获取到的数据</text>
+      <text x="88" y="318">    ])</text>
+      <text x="88" y="350">},</text>
+    </g>
+    <text x="64" y="420" font-size="17" fill="#1E293B">原文注释：「获取数据，内部为数组」。</text>
+    <text x="64" y="452" font-size="17" fill="#1E293B">映射结果：相当于在 data 插入 searchHistory 和获取到的数据。</text>
+    <text x="64" y="484" font-size="16" fill="#475569">写法要点：括号里是数组，元素用字符串写出名字。</text>
+
+    <rect x="40" y="534" width="1040" height="330" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="578" font-size="22" fill="#059669" font-weight="700">② 数组写法：mapGetters 的参数是一个数组</text>
+    <rect x="64" y="600" width="992" height="136" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="18" fill="#1E293B">
+      <text x="88" y="640">...mapGetters([</text>
+      <text x="88" y="674">    'searchHistory'</text>
+      <text x="88" y="708">])</text>
+    </g>
+    <text x="64" y="772" font-size="17" fill="#1E293B">原文注释：「获取数据，内部为数组」。</text>
+    <text x="64" y="806" font-size="17" fill="#1E293B">数组里写 'searchHistory'，原文注释说相当于在 data 插入它和获取到的数据。</text>
+    <text x="64" y="838" font-size="16" fill="#475569">computed 是原文里 mapGetters 出现的位置（图 1 ①）。</text>
+
+    <rect x="40" y="894" width="1040" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="938" font-size="22" fill="#EA580C" font-weight="700">③ import 与原文数字（命令实测）</text>
+    <rect x="64" y="958" width="992" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="88" y="996" font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">import { mapActions, mapMutations, mapGetters } from 'vuex'</text>
+    <text x="88" y="1036" font-size="16" fill="#1E293B">第一行同时引入三个辅助函数：mapGetters、mapActions、mapMutations。</text>
+    <text x="64" y="1104" font-size="16" fill="#1E293B">原文：958 字节、41 行、1 个围栏代码块（js）、0 张图</text>
+    <text x="64" y="1136" font-size="16" fill="#1E293B">0 个 ##、0 个 ###、0 个 ####；只有一级标题 # vuex操作相关</text>
+    <text x="64" y="1178" font-size="16" fill="#475569">原文无小节标题，本页只为承接新增 1 个 ## 标题，原文文字未改。</text>
+  </g>
+</svg>
