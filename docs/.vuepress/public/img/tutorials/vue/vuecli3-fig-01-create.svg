@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1420" width="1120" height="1420" role="img" aria-label="图 1 vue create 流程与关键选择：运行 vue create hello-world，选取 preset，手动选择 9 项特性，并依次回答 history mode、CSS 预处理器、ESLint、lint 特性、配置位置与保存 preset">
+  <title>图 1 vue create 流程与关键选择</title>
+  <desc>图 1 分三块：① 创建项目与 preset——vue create hello-world，提示 default (babel, eslint) 与 Manually select features (手动选择特性)，默认预设只包含 Babel + ESLint；② 手动选择特性——9 项列表，示例勾选 Babel 与 Linter / Formatter，按键提示 space、a、i；③ 后续关键选择——history mode 为 Yes，CSS 预处理器选 Stylus，ESLint 选 ESLint + Standard config (标准配置)，lint 选 Lint on save，配置位置选 In dedicated config files (在专用的配置文件)，保存 preset 写入 ~/.vuerc。</desc>
+  <rect width="1120" height="1420" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 vue create 流程与关键选择</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：以下使用的CLi版本是 v3.11.0；共 2 个二级小节、10 个 sh 代码块</text>
+
+    <rect x="40" y="116" width="1040" height="360" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① vue create：创建项目与选取 preset</text>
+    <text x="64" y="188" font-size="17" fill="#475569">运行 vue create hello-world，会被提示选取一个 preset (预设)</text>
+    <rect x="64" y="204" width="488" height="228" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="236" font-size="17" fill="#1E293B" font-weight="700">原文输出（Vue CLI v3.11.0）</text>
+    <text x="86" y="272" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace">Vue CLI v3.11.0</text>
+    <text x="86" y="304" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace">? Please pick a preset: (Use arrow keys)</text>
+    <text x="86" y="336" font-size="16" fill="#C2410C" font-weight="600" font-family="'SFMono-Regular', 'Menlo', monospace">&gt; default (babel, eslint)</text>
+    <text x="86" y="368" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve">  Manually select features (手动选择特性)</text>
+    <text x="86" y="408" font-size="16" fill="#475569">默认预设只包含 Babel + ESLint</text>
+    <rect x="568" y="204" width="488" height="228" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="590" y="236" font-size="17" fill="#1E293B" font-weight="700">两种 preset 选法</text>
+    <text x="590" y="276" font-size="16" fill="#C2410C" font-weight="600">default (babel, eslint)</text>
+    <text x="590" y="306" font-size="16" fill="#1E293B">基本的 Babel + ESLint 设置</text>
+    <text x="590" y="350" font-size="16" fill="#C2410C" font-weight="600">Manually select features</text>
+    <text x="590" y="380" font-size="16" fill="#1E293B">手动选择特性</text>
+    <text x="590" y="414" font-size="16" fill="#475569">需要 Router、CSS Pre-processors 等时选它</text>
+    <text x="64" y="458" font-size="16" fill="#475569">官方文档：https://cli.vuejs.org/zh/；原文：以下使用的CLi版本是 v3.11.0</text>
+
+    <rect x="40" y="492" width="1040" height="440" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="532" font-size="22" fill="#059669" font-weight="700">② 手动选择特性：9 项特性列表</text>
+    <text x="64" y="564" font-size="16" fill="#1E293B">? Check the features needed for your project:</text>
+    <text x="64" y="592" font-size="16" fill="#475569">(Press &lt;space&gt; to select, &lt;a&gt; to toggle all, &lt;i&gt; to invert selection)</text>
+    <rect x="64" y="608" width="680" height="276" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="640" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace">&gt;(*) Babel # 将现代JS转成旧版本（出于兼容性考虑）</text>
+    <text x="86" y="668" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) TypeScript # 添加对TS的支持</text>
+    <text x="86" y="696" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) Progressive Web App (PWA) Support # 渐进式Web应用程序（PWA）的支持</text>
+    <text x="86" y="724" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) Router # 路由</text>
+    <text x="86" y="752" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) Vuex # 状态管理</text>
+    <text x="86" y="780" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) CSS Pre-processors # css预处理器</text>
+    <text x="86" y="808" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> (*) Linter / Formatter # 使用ESLint检查代码质量</text>
+    <text x="86" y="836" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) Unit Testing # 单元测试</text>
+    <text x="86" y="864" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', 'Menlo', monospace" xml:space="preserve"> ( ) E2E Testing  # E2E测试</text>
+    <rect x="760" y="608" width="320" height="276" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="782" y="642" font-size="17" fill="#1E293B" font-weight="700">示例中已勾选</text>
+    <text x="782" y="676" font-size="16" fill="#C2410C" font-weight="600">(*) Babel</text>
+    <text x="782" y="704" font-size="16" fill="#C2410C" font-weight="600">(*) Linter / Formatter</text>
+    <text x="782" y="742" font-size="16" fill="#475569">键位提示：</text>
+    <text x="782" y="770" font-size="16" fill="#1E293B">space 选择、a 全选、i 反选</text>
+    <text x="782" y="806" font-size="16" fill="#475569">原文提到：</text>
+    <text x="782" y="836" font-size="16" fill="#059669" font-weight="600">图形化界面有对</text>
+    <text x="782" y="864" font-size="16" fill="#059669" font-weight="600">特性的介绍</text>
+    <text x="64" y="912" font-size="16" fill="#475569">原文列表共 9 项；示例中勾选 (*) Babel 与 (*) Linter / Formatter</text>
+
+    <rect x="40" y="948" width="1040" height="430" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="988" font-size="22" fill="#EA580C" font-weight="700">③ 后续关键选择（示例里的答案）</text>
+    <text x="64" y="1018" font-size="16" fill="#475569">按原文顺序：history mode → CSS 预处理器 → ESLint → lint 特性 → 配置位置 → 保存 preset</text>
+    <rect x="64" y="1036" width="488" height="296" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="86" y="1070" font-size="17" fill="#1E293B" font-weight="700">路由历史模式 / CSS 预处理器</text>
+    <text x="86" y="1104" font-size="16" fill="#1E293B">Use history mode for router? → Yes</text>
+    <text x="86" y="1132" font-size="16" fill="#475569">（需要适当的服务器设置；HTML5历史记录</text>
+    <text x="86" y="1160" font-size="16" fill="#475569">API，URL不再需要'＃'字符）</text>
+    <text x="86" y="1198" font-size="16" fill="#C2410C" font-weight="600">Pick a CSS pre-processor → Stylus</text>
+    <text x="86" y="1226" font-size="16" fill="#1E293B">可选：Sass/SCSS (with dart-sass)、</text>
+    <text x="86" y="1254" font-size="16" fill="#1E293B">Sass/SCSS (with node-sass)、Less</text>
+    <text x="86" y="1292" font-size="16" fill="#EA580C" font-weight="700">示例输出：&gt; Stylus</text>
+    <rect x="568" y="1036" width="488" height="296" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="590" y="1070" font-size="17" fill="#1E293B" font-weight="700">ESLint / lint 特性 / 配置位置</text>
+    <text x="590" y="1104" font-size="16" fill="#1E293B">Pick a linter / formatter config →</text>
+    <text x="590" y="1132" font-size="16" fill="#C2410C" font-weight="600">ESLint + Standard config (标准配置)</text>
+    <text x="590" y="1164" font-size="16" fill="#1E293B">Pick additional lint features →</text>
+    <text x="590" y="1192" font-size="16" fill="#1E293B">Lint on save （保存时检查lint）</text>
+    <text x="590" y="1224" font-size="16" fill="#1E293B">Where do you prefer placing config →</text>
+    <text x="590" y="1252" font-size="16" fill="#C2410C" font-weight="600">In dedicated config files</text>
+    <text x="590" y="1280" font-size="16" fill="#1E293B">(在专用的配置文件)</text>
+    <text x="64" y="1352" font-size="16" fill="#1E293B">Save this as a preset for future projects? (y/N) → 已保存的 preset 存在 ~/.vuerc（JSON）</text>
+  </g>
+</svg>
