@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1140" width="1120" height="1140" role="img" aria-label="图 2 引入 Animate.css 库并用在 transition 上：7 行 html 示例、两个类都要有 animated 类、动画类名在 Animate官网获取，附原文实测数字">
+  <title>图 2 引入 Animate.css 并搭配自定义过渡类名</title>
+  <desc>图 2 分三块：① 使用Animate.css库——逐字复现 7 行 html 示例：transition 上写 name=custom-classes-transition、enter-active-class=animated tada、leave-active-class=animated bounceOutRight，内部是 p v-if=show hello；② 引入与类名规则——按官方文档引入Animate.css库，指定 enter-active-class 和 leave-active-class 的自定义类，两者都要有 animated 类，再根据需求定义另外一个动画类名，动画类名在 Animate官网获取；③ 拼装检查与命令实测数字：3 个 ##、0 个 ###、0 个 ####、1 个 html 代码块（7 行）、0 张图、1982 字节、58 行。</desc>
+  <rect width="1120" height="1140" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 引入 Animate.css 并用在 &lt;transition&gt; 上</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：按 官方文档 引入Animate.css库，再配合vue的自定义过渡类名</text>
+    <rect x="40" y="116" width="1040" height="316" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">① ## 使用Animate.css库：html 示例（原文逐字，7 行）</text>
+    <rect x="64" y="170" width="992" height="244" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', 'Menlo', 'Consolas', monospace" font-size="16" fill="#1E293B" xml:space="preserve" style="white-space: pre">
+      <text x="86" y="208">&lt;transition</text>
+      <text x="86" y="238">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;name="custom-classes-transition"</text>
+      <text x="86" y="268">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;enter-active-class="animated tada"</text>
+      <text x="86" y="298">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;leave-active-class="animated bounceOutRight"</text>
+      <text x="86" y="328">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&gt;</text>
+      <text x="86" y="358">&#160;&#160;&#160;&#160;&lt;p v-if="show"&gt;hello&lt;/p&gt;</text>
+      <text x="86" y="388">&lt;/transition&gt;</text>
+    </g>
+    <rect x="40" y="452" width="1040" height="380" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="492" font-size="22" fill="#059669" font-weight="700">② 引入 Animate.css 库：两个类都要有 animated</text>
+    <text x="64" y="530" font-size="17" fill="#1E293B">原文：按 官方文档 引入Animate.css库，再配合vue的自定义过渡类名，</text>
+    <text x="64" y="560" font-size="17" fill="#1E293B">指定 enter-active-class 和 leave-active-class 的自定义类，</text>
+    <text x="64" y="590" font-size="17" fill="#1E293B">两者都要有 animated 类，用于说明其使用的是Animate.css库，</text>
+    <text x="64" y="620" font-size="17" fill="#1E293B">再根据需求定义另外一个 动画类名。动画类名：在 Animate官网 获取。</text>
+    <rect x="64" y="640" width="488" height="164" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="674" font-size="17" fill="#1E293B" font-weight="700">两个类的分工（示例）</text>
+    <text x="86" y="708" font-size="16" fill="#C2410C" font-weight="600">enter-active-class="animated tada"</text>
+    <text x="86" y="736" font-size="16" fill="#C2410C" font-weight="600">leave-active-class="animated bounceOutRight"</text>
+    <text x="86" y="764" font-size="16" fill="#1E293B">animated：说明使用的是 Animate.css 库</text>
+    <text x="86" y="790" font-size="16" fill="#1E293B">tada / bounceOutRight：另一个 动画类名</text>
+    <rect x="568" y="640" width="488" height="164" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="590" y="674" font-size="17" fill="#1E293B" font-weight="700">引入与获取</text>
+    <text x="590" y="708" font-size="16" fill="#1E293B">按 官方文档 引入Animate.css库</text>
+    <text x="590" y="736" font-size="16" fill="#1E293B">官方文档：github.com/daneden/animate.css</text>
+    <text x="590" y="764" font-size="16" fill="#1E293B">动画类名：在 Animate官网 获取。</text>
+    <text x="590" y="790" font-size="16" fill="#1E293B">Animate官网：daneden.github.io/animate.css</text>
+    <rect x="40" y="852" width="1040" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="892" font-size="22" fill="#EA580C" font-weight="700">③ 拼装检查与原文数字</text>
+    <text x="64" y="932" font-size="17" fill="#1E293B">✓ name="custom-classes-transition" 是示例中 &lt;transition&gt; 的 name 值</text>
+    <text x="64" y="964" font-size="17" fill="#1E293B">✓ 两个类都带 animated：animated tada / animated bounceOutRight</text>
+    <text x="64" y="996" font-size="17" fill="#1E293B">✓ 原文给 enter-to-class 与 leave-to-class 标注 (2.1.8+)</text>
+    <text x="64" y="1028" font-size="17" fill="#1E293B">✓ 原文：3 个 ##、0 个 ###、0 个 ####、1 个 html 代码块（7 行）、0 张图</text>
+    <text x="64" y="1060" font-size="17" fill="#1E293B">✓ 原文 1982 字节、58 行；本页新增 3 张 SVG、9 条指引、3 个练习、5 题自检、15 条术语</text>
+  </g>
+</svg>
