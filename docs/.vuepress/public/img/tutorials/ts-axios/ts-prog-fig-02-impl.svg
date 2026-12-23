@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1300" width="1120" height="1300" role="img" aria-label="图 2 代码实现：types/index.ts 的 AxiosRequestConfig 新增 onDownloadProgress 与 onUploadProgress 两个可选字段；core/xhr.ts 解构后 if (onDownloadProgress) 时 request.onprogress = onDownloadProgress，if (onUploadProgress) 时 request.upload.onprogress = onUploadProgress；helpers/util.ts 的 isFormData 判断 FormData，processHeaders 里删除 headers['Content-Type']，让浏览器自动设置为 multipart/form-data；重构把 xhr 拆成创建 request 实例、request.open、configureRequest、addEvents、processHeaders、processCancel、request.send 7 步。">
+  <title>图 2 代码实现：类型定义、xhr 进度回调赋值、FormData 处理与 7 步重构</title>
+  <desc>图 2 分三张卡片：types/index.ts 给 AxiosRequestConfig 加两个可选回调字段，core/xhr.ts 解构后按是否存在分别赋给 request.onprogress 与 request.upload.onprogress；FormData 请求先由 helpers/util.ts 的 isFormData 判断，再在 processHeaders 删除 headers['Content-Type']，浏览器会自动设为 multipart/form-data；xhr 内部重构为创建 request 实例、request.open、configureRequest、addEvents、processHeaders、processCancel、request.send 7 步，进度赋值在 addEvents 内。</desc>
+  <rect width="1120" height="1300" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：类型、进度回调赋值与 xhr 重构</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · types/index.ts → core/xhr.ts → helpers/util.ts → 7 步流程</text>
+  <rect x="40" y="122" width="1040" height="330" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 类型定义与 xhr 赋值</text>
+  <text x="64" y="202" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">types/index.ts：AxiosRequestConfig 新增两个可选字段</text>
+  <text x="64" y="234" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">onDownloadProgress?: (e: ProgressEvent) => void</text>
+  <text x="64" y="262" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">onUploadProgress?: (e: ProgressEvent) => void</text>
+  <text x="64" y="302" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">core/xhr.ts：解构后按配置是否存在挂到 request 上</text>
+  <text x="64" y="334" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">if (onDownloadProgress) { request.onprogress = onDownloadProgress }</text>
+  <text x="64" y="362" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">if (onUploadProgress) { request.upload.onprogress = onUploadProgress }</text>
+  <text x="64" y="402" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下载监听 xhr 的 progress 事件，上传监听 xhr.upload 的 progress 事件</text>
+  <rect x="40" y="480" width="1040" height="390" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="520" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② FormData 与 Content-Type</text>
+  <text x="64" y="560" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">如果请求的数据是 FormData 类型，应该主动删除请求 headers 中的 Content-Type 字段</text>
+  <text x="64" y="592" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">让浏览器自动根据请求数据设置 Content-Type</text>
+  <text x="64" y="624" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">比如通过 FormData 上传文件时，浏览器会把它设置为 multipart/form-data</text>
+  <text x="64" y="662" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#059669">helpers/util.ts：判断 FormData 的方法</text>
+  <text x="64" y="690" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">export function isFormData(val: any): boolean {</text>
+  <text x="64" y="718" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">  return typeof val !== 'undefined' &amp;&amp; val instanceof FormData</text>
+  <text x="64" y="746" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">}</text>
+  <text x="64" y="784" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#059669">core/xhr.ts：在 processHeaders 里删除</text>
+  <text x="64" y="816" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">if (isFormData(data)) { delete headers['Content-Type'] }</text>
+  <rect x="40" y="898" width="1040" height="360" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="938" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 重构 xhr：7 步流程</text>
+  <text x="64" y="978" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">① 创建一个 request 实例　② 执行 request.open 方法初始化</text>
+  <text x="64" y="1010" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">③ 执行 configureRequest 配置 request 对象</text>
+  <text x="64" y="1042" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">④ 执行 addEvents 给 request 添加事件处理函数</text>
+  <text x="64" y="1074" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">⑤ 执行 processHeaders 处理请求 headers</text>
+  <text x="64" y="1106" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">⑥ 执行 processCancel 处理请求取消逻辑　⑦ 执行 request.send 方法发送请求</text>
+  <text x="64" y="1146" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">addEvents() 内：if (onDownloadProgress) { request.onprogress = onDownloadProgress }</text>
+  <text x="64" y="1174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">               if (onUploadProgress) { request.upload.onprogress = onUploadProgress }</text>
+  <text x="64" y="1202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">processHeaders() 内：if (isFormData(data)) { delete headers['Content-Type'] }</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 3 demo 编写与要点总览：examples/more/index.html 新增下载按钮与上传表单；examples/more/app.ts 引入 nprogress，calculatePercentage 用 Math.floor(loaded * 1.0) / total，update 里 NProgress.set(calculatePercentage(e.loaded, e.total)) 并赋给 instance.defaults.onDownloadProgress 与 onUploadProgress，拦截器执行 NProgress.start() 与 NProgress.done()；下载按钮请求图片，上传按钮用 FormData 装文件 post 到 /more/upload；服务端 example/server.js 用 connect-multiparty 的 multipart 设置 uploadDir 为 upload-file，router.post('/more/upload') 返回 upload success!；在 examples 下建 upload-file 空目录，webpack.config.js 添加 css-loader 和 css-loader（原文重复）。">
+  <title>图 3 demo 编写与要点总览：index.html、app.ts 的 nprogress、server.js 上传中间件</title>
+  <desc>图 3 分三张卡片：index.html 新增 file download 按钮与 file upload 表单，加载 /__build__/more.js；app.ts 引入 nprogress，calculatePercentage 用 Math.floor(loaded * 1.0) / total，update 中 NProgress.set(calculatePercentage(e.loaded, e.total))，赋给 instance.defaults 的两个进度回调，拦截器 NProgress.start() 与 NProgress.done()，下载按钮 GET 图片，上传按钮 new FormData 后 post 到 /more/upload；server.js 用 connect-multiparty 的 multipart 中间件设置 uploadDir 为 upload-file，router.post('/more/upload') 返回 upload success!，需建 upload-file 空目录并在 webpack.config.js 添加 css-loader 和 css-loader，结尾引出 HTTP 授权。</desc>
+  <rect width="1120" height="1260" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写与要点总览：按钮、进度条与上传中间件</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · index.html → app.ts（nprogress）→ server.js（connect-multiparty）</text>
+  <rect x="40" y="122" width="1040" height="210" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① examples/more/index.html：新增交互按钮</text>
+  <text x="64" y="202" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">&lt;h1&gt;file download&lt;/h1&gt;</text>
+  <text x="64" y="230" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">&lt;button id="download" class="btn btn-primary"&gt;Download&lt;/button&gt;</text>
+  <text x="64" y="258" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">&lt;h1&gt;file upload&lt;/h1&gt; + &lt;input id="file" type="file" /&gt; + button#upload</text>
+  <text x="64" y="286" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">&lt;script src="/__build__/more.js"&gt;&lt;/script&gt;</text>
+  <rect x="40" y="360" width="1040" height="430" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="400" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② examples/more/app.ts：用 nprogress 展示进度</text>
+  <text x="64" y="440" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">引入开源库 nprogress，它可以在页面的顶部展示进度条</text>
+  <text x="64" y="472" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">calculatePercentage：Math.floor(loaded * 1.0) / total</text>
+  <text x="64" y="500" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">update(e)：console.log(e); NProgress.set(calculatePercentage(e.loaded, e.total))</text>
+  <text x="64" y="528" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">instance.defaults.onDownloadProgress = update</text>
+  <text x="64" y="556" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">instance.defaults.onUploadProgress = update</text>
+  <text x="64" y="584" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">loadProgressBar：请求拦截器 NProgress.start()；响应成功/失败都 NProgress.done()</text>
+  <text x="64" y="612" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">下载按钮：instance.get('https://img.mukewang.com/5cc01a7b0001a33718720632.jpg')</text>
+  <text x="64" y="640" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">上传按钮：const data = new FormData(); data.append('file', fileEl.files[0])</text>
+  <text x="64" y="668" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">instance.post('/more/upload', data)</text>
+  <text x="64" y="706" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">要点：progress 事件参数 e 有 e.total 和 e.loaded，据此算出当前进度</text>
+  <rect x="40" y="818" width="1040" height="400" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="858" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 服务端与收尾要点</text>
+  <text x="64" y="898" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">const multipart = require('connect-multiparty')</text>
+  <text x="64" y="926" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">app.use(multipart({ uploadDir: path.resolve(__dirname, 'upload-file') }))</text>
+  <text x="64" y="954" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" fill="#1E293B">router.post('/more/upload', function(req, res) { res.end('upload success!') })</text>
+  <text x="64" y="994" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">example/server.js（原文写法，实为 examples/server.js）：下载安装 connect-multiparty 中间件并使用</text>
+  <text x="64" y="1026" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">在 examples 目录下创建 upload-file 的空目录，用于存放上传的文件</text>
+  <text x="64" y="1058" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">examples/webpack.config.js 中添加 css-loader 和 css-loader（原文重复），不要忘记先安装</text>
+  <text x="64" y="1098" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">结尾：至此，ts-axios 支持了上传下载进度事件的回调函数的配置</text>
+  <text x="64" y="1130" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下一节课我们来实现 http 的认证授权功能（下一篇：04.HTTP 授权）</text>
+</svg>
