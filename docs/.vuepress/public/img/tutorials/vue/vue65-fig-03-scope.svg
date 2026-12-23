@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1340" width="1120" height="1340" role="img" aria-label="图 3 适用范围与注意事项：原文引用块说此方法传值不限于兄弟组件之间，其他关系组件间都适用；并列出原文可逐句核对的三处写法与三行总结、原文数字">
+  <title>图 3 适用范围与注意事项：不限于兄弟组件，三处写法与总结</title>
+  <desc>图 3 分三块：① 适用范围——原文引用块「此方法传值，不限于兄弟组件之间，其他关系组件间都适用。」，配示意图：任意组件 A 与任意组件 B 连到中间的 Bus（同一个 Vue 实例），兄弟、父子、其他关系都适用，图只作示意；② 原文里可逐句核对的三处写法——Vue.prototype.bus = new Vue() 连注释，this.bus.$emit('change', '我是组件1过来的~') 连注释「触发change事件，传出值」，this.bus.$on('change', (msg) => { this.childVal = msg }) 连注释「绑定change事件，执行函数接收值」；③ 总结与原文数字——为什么用 Bus、怎么传、适用于哪些组件关系，以及 0 个二级标题、0 个三级标题、0 个四级标题、1 个围栏代码块（html）、1 段未加围栏 html、1 条引用块、1 个 CodePen 嵌入 wvaGwEj、0 张图、2467 字节、78 行。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1340" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 适用范围与注意事项：不限于兄弟组件，三处写法与总结</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文引用块：此方法传值，不限于兄弟组件之间，其他关系组件间都适用。</text>
+
+    <rect x="40" y="124" width="1040" height="390" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 适用范围：原文引用块</text>
+    <rect x="64" y="188" width="992" height="104" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="88" y="232" font-size="19" fill="#1E293B">此方法传值，不限于兄弟组件之间，其他关系组件间都适用。</text>
+    <text x="88" y="268" font-size="16" fill="#475569">—— 原文引用块（全文唯一一条 &gt; 引用）</text>
+    <rect x="64" y="320" width="290" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="84" y="352" font-size="18" fill="#2563EB" font-weight="700">任意组件 A</text>
+    <text x="84" y="382" font-size="16" fill="#475569">其他关系组件间</text>
+    <line x1="360" y1="358" x2="422" y2="358" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <rect x="430" y="316" width="260" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="450" y="352" font-size="20" fill="#2563EB" font-weight="700">Bus</text>
+    <text x="450" y="382" font-size="16" fill="#1E293B">同一个 Vue 实例</text>
+    <line x1="698" y1="358" x2="758" y2="358" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <rect x="766" y="320" width="290" height="76" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="786" y="352" font-size="18" fill="#2563EB" font-weight="700">任意组件 B</text>
+    <text x="786" y="382" font-size="16" fill="#475569">兄弟 / 父子 / 其他</text>
+    <text x="560" y="440" font-size="17" fill="#1E293B" text-anchor="middle">兄弟 / 父子 / 其他关系都适用</text>
+    <text x="64" y="474" font-size="16" fill="#475569">图里只是示意：原文只写了「不限于兄弟组件之间」，没有画组件关系图。</text>
+
+    <rect x="40" y="544" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="588" font-size="22" fill="#059669" font-weight="700">② 原文里可逐句核对的三处写法</text>
+    <circle cx="74" cy="622" r="5" fill="#059669"/>
+    <text x="92" y="628" font-size="17" fill="#1E293B">共享总线：Vue.prototype.bus = new Vue()，注释「每个Vue原型上都会有bus属性,而且指向同一个Vue实例」</text>
+    <rect x="92" y="648" width="960" height="46" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="112" y="678" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.prototype.bus = new Vue() // 每个Vue原型上都会有bus属性,而且指向同一个Vue实例</text>
+    <circle cx="74" cy="724" r="5" fill="#059669"/>
+    <text x="92" y="730" font-size="17" fill="#1E293B">发送：child1 的 handleClick() 里 $emit('change', ...)，注释「触发change事件，传出值」</text>
+    <rect x="92" y="750" width="960" height="46" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="112" y="780" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.bus.$emit('change', '我是组件1过来的~') // 触发change事件，传出值</text>
+    <circle cx="74" cy="826" r="5" fill="#059669"/>
+    <text x="92" y="832" font-size="17" fill="#1E293B">接收：child2 在 mounted() 里 $on('change', ...) 接收，注释「绑定change事件，执行函数接收值」</text>
+    <rect x="92" y="852" width="960" height="46" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="112" y="882" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">this.bus.$on('change', (msg) =&gt; { this.childVal = msg }) // 绑定change事件，执行函数接收值</text>
+    <text x="64" y="926" font-size="16" fill="#475569">原文把 $on 写在 child2 的 mounted() 里，没有进一步解释时机；以上三处都来自原文代码与注释。</text>
+
+    <rect x="40" y="994" width="1040" height="320" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1038" font-size="22" fill="#EA580C" font-weight="700">③ 总结：三行速记 + 原文数字（命令实测）</text>
+    <circle cx="74" cy="1074" r="5" fill="#EA580C"/>
+    <text x="92" y="1080" font-size="17" fill="#1E293B">为什么：除了 vuex，还可以用 Bus（总线/发布订阅模式/观察者模式）</text>
+    <circle cx="74" cy="1110" r="5" fill="#EA580C"/>
+    <text x="92" y="1116" font-size="17" fill="#1E293B">怎么传：Vue.prototype.bus = new Vue()，$emit('change', ...) 发、$on('change', ...) 收</text>
+    <circle cx="74" cy="1146" r="5" fill="#EA580C"/>
+    <text x="92" y="1152" font-size="17" fill="#1E293B">适用于：不限于兄弟组件之间，其他关系组件间都适用</text>
+    <rect x="64" y="1168" width="992" height="110" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="88" y="1198" font-size="16" fill="#1E293B">原文结构（实测）：0 个 ##、0 个 ###、0 个 ####、1 个围栏代码块（html）</text>
+    <text x="88" y="1228" font-size="16" fill="#1E293B">另有 1 段未加围栏 html、1 条 &lt;!-- more --&gt;、1 条引用块、1 个 CodePen 嵌入（wvaGwEj）</text>
+    <text x="88" y="1258" font-size="16" fill="#1E293B">0 张图、2467 字节、78 行；原文只有一级标题 # 非父子组件间传值</text>
+  </g>
+</svg>
