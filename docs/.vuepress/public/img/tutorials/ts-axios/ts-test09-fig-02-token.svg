@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1020" width="1120" height="1020" role="img" aria-label="图 2 CancelToken 类单元测试：reason、promise、throwIfRequested 与 source 四组 7 个用例的断言要点">
+  <title>图 2 CancelToken 类单元测试的用例与断言要点</title>
+  <desc>图 2 分三张卡片：cancel/CancelToken.spec.ts 的三条导入与 describe 分组；reason 组 3 个用例与 promise 组 1 个用例的断言；throwIfRequested 组 2 个用例、source 组 1 个用例以及 fail 的原文提示。</desc>
+  <rect width="1120" height="1020" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 CancelToken 单元测试：四组 describe、7 个 test</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「CancelToken 类单元测试」 · cancel/CancelToken.spec.ts</text>
+
+    <rect x="40" y="132" width="1040" height="236" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 测试文件、导入与分组</text>
+    <text x="64" y="208" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">cancel/CancelToken.spec.ts</text>
+    <text x="64" y="240" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import CancelToken from '../../src/cancel/CancelToken'</text>
+    <text x="64" y="268" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import Cancel from '../../src/cancel/Cancel'</text>
+    <text x="64" y="296" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import { Canceler } from '../../src/types'</text>
+    <text x="64" y="330" font-size="17" fill="#1E293B">describe('CancelToken') 下四组：reason（3）、promise（1）、throwIfRequested（2）、source（1）</text>
+
+    <rect x="40" y="388" width="1040" height="348" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="426" font-size="22" fill="#059669" font-weight="700">② reason（3 个）与 promise（1 个）</text>
+    <text x="64" y="458" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">let cancel: Canceler</text>
+    <text x="64" y="484" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">const token = new CancelToken(c => { cancel = c })</text>
+    <text x="64" y="510" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">cancel!('Operation has been canceled.')</text>
+    <text x="64" y="542" font-size="17" fill="#1E293B">① 已取消：expect(token.reason).toEqual(expect.any(Cancel))</text>
+    <text x="84" y="568" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">expect(token.reason!.message).toBe('Operation has been canceled.')</text>
+    <text x="64" y="600" font-size="17" fill="#1E293B">② 连续取消两次：结果同 ①，无副作用</text>
+    <text x="64" y="630" font-size="17" fill="#1E293B">③ 未调用取消：expect(token.reason).toBeUndefined()</text>
+    <text x="64" y="668" font-size="17" fill="#1E293B">promise：token.promise.then(value => { ... done() })，随后再 cancel!('...')</text>
+    <text x="84" y="696" font-size="17" fill="#475569">断言 value 是 Cancel 实例且 message 正确，回调末尾调用 done()</text>
+
+    <rect x="40" y="752" width="1040" height="252" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="790" font-size="22" fill="#EA580C" font-weight="700">③ throwIfRequested（2 个）与 source（1 个）</text>
+    <text x="64" y="824" font-size="17" fill="#1E293B">已取消：try 调用 token.throwIfRequested()，未抛则 fail('Expected throwIfRequested to throw.')</text>
+    <text x="64" y="852" font-size="17" fill="#475569">catch 里不是 Cancel 实例则 fail('Expected throwIfRequested to throw a Cancel.')</text>
+    <text x="64" y="880" font-size="17" fill="#1E293B">未取消：new CancelToken(() => { /* do nothing */ }) 后直接调用，不抛错</text>
+    <text x="64" y="908" font-size="17" fill="#1E293B">source：CancelToken.source() 得到 token 与 cancel，分别是 CancelToken 与 Function</text>
+    <text x="64" y="936" font-size="17" fill="#475569">取消前 source.token.reason 为 undefined，cancel(...) 后为 Cancel 且 message 正确</text>
+    <text x="64" y="964" font-size="16" fill="#C2410C">原文提示：fail 未在 Jest 文档中体现，但是一个可以用的 API</text>
+  </g>
+</svg>
