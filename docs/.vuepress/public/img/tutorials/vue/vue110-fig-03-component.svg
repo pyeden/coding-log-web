@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" width="1120" height="1160" role="img" aria-label="图 3 组件中使用的示例与全篇总结：transition name 为 slide 包住 add-song 的 html 代码块，带 &.slide 两对规则的 css 代码块，四条总结与原文实测数字">
+  <title>图 3 组件中使用的示例与全篇总结</title>
+  <desc>图 3 分三块：① 组件中使用的示例的 html 代码块——template、transition name 为 slide、div class 为 add-song、省略号、div 与 transition 闭合，最后一行原文写作 template；② css 代码块——.add-song 下 &.slide-enter-active, &.slide-leave-active 写 transition: all 0.3s，&.slide-enter, &.slide-leave-to 写 transform: translate3d(100%, 0, 0)；③ 总结——包裹并设 name、进入与离开各三个类名、前缀 v- 或由 name 替换、组件示例两对规则，以及原文数字 4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块、2827 字节、80 行。</desc>
+  <rect width="1120" height="1160" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 组件中使用的示例与全篇总结</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文 ### 组件中使用的示例：一个 html 代码块 + 一个 css 代码块</text>
+    <rect x="40" y="116" width="1040" height="336" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ### 组件中使用的示例：html 代码块（逐字）</text>
+    <rect x="64" y="172" width="992" height="228" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+      <text x="86" y="204" font-size="16" fill="#1E293B">&lt;template&gt;</text>
+      <text x="86" y="232" font-size="16" fill="#1E293B">    &lt;transition name="slide"&gt;</text>
+      <text x="86" y="260" font-size="16" fill="#1E293B">         &lt;div class="add-song"&gt;</text>
+      <text x="86" y="288" font-size="16" fill="#1E293B">             ...</text>
+      <text x="86" y="316" font-size="16" fill="#1E293B">        &lt;/div&gt;</text>
+      <text x="86" y="344" font-size="16" fill="#1E293B">    &lt;/transition&gt;</text>
+      <text x="86" y="372" font-size="16" fill="#1E293B">&lt;template&gt;</text>
+    </g>
+    <text x="64" y="428" font-size="16" fill="#C2410C">注：最后一行原文写作 &lt;template&gt;（不是 &lt;/template&gt;），缩进与省略号照原文逐字保留。</text>
+    <rect x="40" y="476" width="1040" height="332" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="516" font-size="22" fill="#059669" font-weight="700">② css 代码块（逐字）：&amp;.slide 的两对规则</text>
+    <rect x="64" y="532" width="992" height="192" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+      <text x="86" y="564" font-size="16" fill="#1E293B"> .add-song</text>
+      <text x="86" y="592" font-size="16" fill="#1E293B">    &amp;.slide-enter-active, &amp;.slide-leave-active</text>
+      <text x="86" y="620" font-size="16" fill="#1E293B">      transition: all 0.3s</text>
+      <text x="86" y="648" font-size="16" fill="#1E293B">    &amp;.slide-enter, &amp;.slide-leave-to</text>
+      <text x="86" y="676" font-size="16" fill="#1E293B">      transform: translate3d(100%, 0, 0)</text>
+    </g>
+    <text x="64" y="752" font-size="16" fill="#1E293B">第一对：&amp;.slide-enter-active, &amp;.slide-leave-active → transition: all 0.3s（给时长）</text>
+    <text x="64" y="780" font-size="16" fill="#1E293B">第二对：&amp;.slide-enter, &amp;.slide-leave-to → transform: translate3d(100%, 0, 0)（给位移）</text>
+    <rect x="40" y="832" width="1040" height="288" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="872" font-size="22" fill="#EA580C" font-weight="700">③ 总结：一句话流程 + 原文数字（命令实测）</text>
+    <text x="64" y="912" font-size="17" fill="#1E293B">1. 包裹：需要设置动画的元素或组件在外边包裹一个 &lt;transition&gt;，并设置 name。</text>
+    <text x="64" y="944" font-size="17" fill="#1E293B">2. 进入类名：v-enter、v-enter-active、v-enter-to；离开类名：v-leave、v-leave-active、v-leave-to。</text>
+    <text x="64" y="976" font-size="17" fill="#1E293B">3. 前缀：没有 name 默认 v-；name="slide" 时类名变成 slide-enter-active 等。</text>
+    <text x="64" y="1008" font-size="17" fill="#1E293B">4. 示例：&lt;transition name="slide"&gt; 包 &lt;div class="add-song"&gt;；css 写两对规则。</text>
+    <text x="64" y="1040" font-size="17" fill="#1E293B">原文数字：4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块（1 html + 1 css）、0 张图</text>
+    <text x="64" y="1072" font-size="17" fill="#1E293B">原文 2827 字节、80 行；本页新增 3 张 SVG、读图指引 9 条、练习 3 个、自检 5 题、术语表 16 条</text>
+  </g>
+</svg>

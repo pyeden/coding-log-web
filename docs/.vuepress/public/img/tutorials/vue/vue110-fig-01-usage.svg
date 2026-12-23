@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1200" width="1120" height="1200" role="img" aria-label="图 1 transition 使用与过渡的类名：包裹 transition 并设置 name，进入与离开共 6 个 class 的生命周期，v- 与 fade- 前缀规则，附原文实测数字">
+  <title>图 1 transition 的使用与过渡的类名</title>
+  <desc>图 1 分三块：① 使用——需要设置动画的元素或组件要在外边包裹一个 transition 标签并设置自定义 name，vue 会根据进入/离开过程添加 css 类名，没有 name 默认前缀 v-，name 为 fade 时替换为 fade-；② 过渡的类名——进入 v-enter / v-enter-active / v-enter-to 与离开 v-leave / v-leave-active / v-leave-to 共 6 个 class，分别只存在于第一帧、第一帧到最后一帧、第二帧到最后一帧（后两者结束后移除）；③ 前缀规则与命令实测的原文数字：4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块（1 html + 1 css）、0 张图、2827 字节、80 行。</desc>
+  <rect width="1120" height="1200" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 &lt;transition&gt; 使用与过渡的类名</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：vue会根据元素的切换（进入/离开）过程添加相应的css类名</text>
+    <rect x="40" y="116" width="1040" height="300" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ## 使用：包裹 &lt;transition&gt; 并设置 name</text>
+    <text x="64" y="196" font-size="17" fill="#1E293B">需要设置动画的元素或组件要在外边包裹一个 &lt;transition&gt; 标签，设置自定义的 name，</text>
+    <text x="64" y="224" font-size="17" fill="#1E293B">vue 会根据元素的切换（进入/离开）过程添加相应的 css 类名，</text>
+    <text x="64" y="252" font-size="17" fill="#1E293B">你可以自由地使用 css 类名来设置 css 过渡 &amp; 动画。</text>
+    <rect x="64" y="274" width="484" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="304" font-size="17" fill="#1E293B" font-weight="700">没有 name 的 &lt;transition&gt;</text>
+    <text x="86" y="334" font-size="16" fill="#1E293B">&lt;transition&gt; ... &lt;/transition&gt;</text>
+    <text x="86" y="364" font-size="16" fill="#475569">v- 是这些类名的默认前缀</text>
+    <rect x="574" y="274" width="482" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="596" y="304" font-size="17" fill="#1E293B" font-weight="700">name="fade" 时</text>
+    <text x="596" y="334" font-size="16" fill="#1E293B">&lt;transition name="fade"&gt; ... &lt;/transition&gt;</text>
+    <text x="596" y="364" font-size="16" fill="#475569">v- 前缀会替换为 fade-</text>
+    <rect x="40" y="440" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="480" font-size="22" fill="#059669" font-weight="700">② ## 过渡的类名：进入 / 离开共 6 个 class</text>
+    <text x="64" y="514" font-size="17" fill="#1E293B">原文：在进入/离开的过渡中，会有 6 个 class 切换。</text>
+    <rect x="64" y="532" width="484" height="304" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="562" font-size="18" fill="#059669" font-weight="700">进入</text>
+    <text x="86" y="598" font-size="16" fill="#C2410C" font-weight="600">v-enter</text>
+    <text x="250" y="598" font-size="16" fill="#1E293B">只存在于第一帧</text>
+    <text x="86" y="636" font-size="16" fill="#C2410C" font-weight="600">v-enter-active</text>
+    <text x="250" y="636" font-size="16" fill="#1E293B">第一帧到最后一帧，结束后移除</text>
+    <text x="86" y="674" font-size="16" fill="#C2410C" font-weight="600">v-enter-to</text>
+    <text x="250" y="674" font-size="16" fill="#1E293B">第二帧到最后一帧，结束后移除</text>
+    <text x="86" y="712" font-size="16" fill="#475569">帧条：第一帧 → 第二帧 → … → 最后一帧</text>
+    <rect x="86" y="730" width="40" height="12" rx="4" fill="#EA580C"/>
+    <text x="376" y="742" font-size="16" fill="#1E293B">只占第一帧</text>
+    <rect x="86" y="752" width="280" height="12" rx="4" fill="#2563EB"/>
+    <text x="376" y="764" font-size="16" fill="#1E293B">第一帧到最后一帧</text>
+    <rect x="136" y="774" width="230" height="12" rx="4" fill="#059669"/>
+    <text x="376" y="786" font-size="16" fill="#1E293B">第二帧到最后一帧</text>
+    <rect x="572" y="532" width="484" height="304" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="594" y="562" font-size="18" fill="#059669" font-weight="700">离开</text>
+    <text x="594" y="598" font-size="16" fill="#C2410C" font-weight="600">v-leave</text>
+    <text x="758" y="598" font-size="16" fill="#1E293B">只存在于第一帧</text>
+    <text x="594" y="636" font-size="16" fill="#C2410C" font-weight="600">v-leave-active</text>
+    <text x="758" y="636" font-size="16" fill="#1E293B">第一帧到最后一帧，结束后移除</text>
+    <text x="594" y="674" font-size="16" fill="#C2410C" font-weight="600">v-leave-to</text>
+    <text x="758" y="674" font-size="16" fill="#1E293B">第二帧到最后一帧，结束后移除</text>
+    <text x="594" y="712" font-size="16" fill="#475569">帧条：第一帧 → 第二帧 → … → 最后一帧</text>
+    <rect x="594" y="730" width="40" height="12" rx="4" fill="#EA580C"/>
+    <text x="884" y="742" font-size="16" fill="#1E293B">只占第一帧</text>
+    <rect x="594" y="752" width="280" height="12" rx="4" fill="#2563EB"/>
+    <text x="884" y="764" font-size="16" fill="#1E293B">第一帧到最后一帧</text>
+    <rect x="644" y="774" width="230" height="12" rx="4" fill="#059669"/>
+    <text x="884" y="786" font-size="16" fill="#1E293B">第二帧到最后一帧</text>
+    <rect x="40" y="884" width="1040" height="280" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="924" font-size="22" fill="#EA580C" font-weight="700">③ name 决定前缀 + 原文数字（命令实测）</text>
+    <text x="64" y="964" font-size="17" fill="#1E293B">默认前缀：如果你使用一个没有 name 的 &lt;transition&gt; ，则 v- 是这些类名的默认前缀。</text>
+    <text x="64" y="996" font-size="17" fill="#1E293B">替换前缀：如果你使用了 name="fade"，那么 v- 前缀会替换为 fade-。</text>
+    <text x="64" y="1028" font-size="17" fill="#1E293B">原文数字：4 个 ##、1 个 ###、0 个 ####、2 个围栏代码块（1 html + 1 css）、0 张图</text>
+    <text x="64" y="1060" font-size="17" fill="#1E293B">原文 2827 字节、80 行；小节顺序：使用 → 过渡的类名 → css过渡 demo → css动画 demo</text>
+    <text x="64" y="1092" font-size="17" fill="#1E293B">（css动画 demo 下还有 ### 组件中使用的示例）</text>
+  </g>
+</svg>

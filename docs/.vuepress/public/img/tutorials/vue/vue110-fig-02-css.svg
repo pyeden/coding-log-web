@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1190" width="1120" height="1190" role="img" aria-label="图 2 css 过渡 demo 与 css 动画 demo 对比：两个 CodePen 嵌入的属性和脚本完全相同，只有 slug jOPqxvm 与 qBdZyRR 及 pen 标题 vue的过渡动画 与 vue的动画 不同">
+  <title>图 2 css 过渡 demo 与 css 动画 demo 对比</title>
+  <desc>图 2 分三块：① css过渡 demo——CodePen 嵌入 data-slug-hash 为 jOPqxvm、data-pen-title 为 vue的过渡动画，链接 https://codepen.io/xugaoyi/pen/jOPqxvm；② css动画 demo——data-slug-hash 为 qBdZyRR、data-pen-title 为 vue的动画，链接 https://codepen.io/xugaoyi/pen/qBdZyRR；③ 对比与原文数字——两者都是 class 为 codepen、data-height 为 265、data-theme-id 为 light、data-default-tab 为 css,result、data-user 为 xugaoyi，并带同一个 ei.js 脚本，只有 slug 与标题不同；原文 2 个 ##、2 个 CodePen 嵌入、1 个 ###、2827 字节、80 行。</desc>
+  <rect width="1120" height="1190" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 css 过渡 demo 与 css 动画 demo 对比</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文两个 ## 小节各嵌一个 CodePen，属性结构相同、只有 slug 与标题不同</text>
+    <rect x="40" y="116" width="1040" height="292" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① ## css过渡 demo：CodePen jOPqxvm</text>
+    <text x="64" y="196" font-size="17" fill="#1E293B">原文标题：data-pen-title="vue的过渡动画"；链接：https://codepen.io/xugaoyi/pen/jOPqxvm</text>
+    <text x="64" y="224" font-size="17" fill="#1E293B">说明行：vue的过渡动画 by xugaoyi (@xugaoyi) on CodePen.</text>
+    <text x="64" y="252" font-size="17" fill="#1E293B">嵌入开头（class="codepen"，style 里 height: 265px、border: 2px solid）：</text>
+    <rect x="64" y="270" width="992" height="112" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+      <text x="86" y="298" font-size="16" fill="#1E293B">&lt;p class="codepen" data-height="265" data-theme-id="light" data-default-tab="css,result"</text>
+      <text x="86" y="324" font-size="16" fill="#1E293B">  data-user="xugaoyi" data-slug-hash="jOPqxvm" data-pen-title="vue的过渡动画"&gt;</text>
+      <text x="86" y="350" font-size="16" fill="#1E293B">&lt;span&gt;See the Pen &lt;a href="https://codepen.io/xugaoyi/pen/jOPqxvm"&gt;vue的过渡动画&lt;/a&gt; ...</text>
+    </g>
+    <rect x="40" y="432" width="1040" height="292" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="472" font-size="22" fill="#059669" font-weight="700">② ## css动画 demo：CodePen qBdZyRR</text>
+    <text x="64" y="512" font-size="17" fill="#1E293B">原文标题：data-pen-title="vue的动画"；链接：https://codepen.io/xugaoyi/pen/qBdZyRR</text>
+    <text x="64" y="540" font-size="17" fill="#1E293B">说明行：vue的动画 by xugaoyi (@xugaoyi) on CodePen.</text>
+    <text x="64" y="568" font-size="17" fill="#1E293B">嵌入开头（class="codepen"，style 里 height: 265px、border: 2px solid）：</text>
+    <rect x="64" y="586" width="992" height="112" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+      <text x="86" y="614" font-size="16" fill="#1E293B">&lt;p class="codepen" data-height="265" data-theme-id="light" data-default-tab="css,result"</text>
+      <text x="86" y="640" font-size="16" fill="#1E293B">  data-user="xugaoyi" data-slug-hash="qBdZyRR" data-pen-title="vue的动画"&gt;</text>
+      <text x="86" y="666" font-size="16" fill="#1E293B">&lt;span&gt;See the Pen &lt;a href="https://codepen.io/xugaoyi/pen/qBdZyRR"&gt;vue的动画&lt;/a&gt; ...</text>
+    </g>
+    <rect x="40" y="748" width="1040" height="400" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="788" font-size="22" fill="#EA580C" font-weight="700">③ 对比：结构完全相同，只换 slug 与标题 + 原文数字（命令实测）</text>
+    <text x="64" y="828" font-size="17" fill="#1E293B">相同（两处都一样）：class="codepen"、data-height="265"、data-theme-id="light"、</text>
+    <text x="64" y="860" font-size="17" fill="#1E293B">data-default-tab="css,result"、data-user="xugaoyi"、style 里的 height: 265px 与 border: 2px solid、</text>
+    <text x="64" y="892" font-size="17" fill="#1E293B">结尾同一个 &lt;script async src="https://static.codepen.io/assets/embed/ei.js"&gt;&lt;/script&gt;</text>
+    <text x="64" y="932" font-size="17" fill="#1E293B">不同：data-slug-hash="jOPqxvm"（data-pen-title="vue的过渡动画"）</text>
+    <text x="64" y="964" font-size="17" fill="#1E293B">不同：data-slug-hash="qBdZyRR"（data-pen-title="vue的动画"）</text>
+    <text x="64" y="1004" font-size="17" fill="#1E293B">原文数字：2 个 ##（css过渡 demo、css动画 demo）、2 个 CodePen 嵌入、2 个 ei.js 脚本标签</text>
+    <text x="64" y="1036" font-size="17" fill="#1E293B">原文 2827 字节、80 行、0 张图；1 个 ###（组件中使用的示例，位于 css动画 demo 下）</text>
+  </g>
+</svg>
