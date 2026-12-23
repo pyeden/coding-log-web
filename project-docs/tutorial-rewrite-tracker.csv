@@ -296,7 +296,7 @@
 295,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/20.计算属性 vs 方法 vs 侦听属性.md,/pages/351f72ecd9c41129,计算属性 vs 方法 vs 侦听属性,0,136,已上线,pm,b8e44e5,2026-12-24-tutorial-vue-computed-vs-methods-b8e44e5,2026-12-24,极短文1020字节; 3新图(vue/compare 1120×860/cache 1136/choose 1020)+精简骨架; 新增1个承接##标题并声明; 原文逐字保留; ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/04783a6691cc9d06 200
 296,P4,书稿/《Vue》笔记,docs/《Vue》笔记/01.基础/35.列表渲染之数组、对象更新检测.md,/pages/04783a6691cc9d06,列表渲染之数组、对象更新检测,0,941,已上线,pm,e88ef6e,2026-12-24-tutorial-vue-array-object-reactivity-e88ef6e,2026-12-24,3新图(vue/array 1120×1280/object 1580/summary 1400)+骨架; 原文3##+3####+12代码块逐字保留(##跳####照抄并注明; 空行归并已声明); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/83a1ab785e7fd70c 200
 297,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/36.使用组件的细节点.md,/pages/83a1ab785e7fd70c,使用组件的细节点,0,586,已上线,pm,91fd3e9,2026-12-24-tutorial-vue-component-details-91fd3e9,2026-12-24,3新图(vue/dom 1120×1320/data 1130/ref 1260)+骨架; 原文3##+4代码块逐字保留(瑕疵照抄并注明); ui PASS未改图; QA 6/6 PASS; 线上200/5details/3SVG 200; 下一篇/pages/07b384c2e6232e07 200
-298,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/40.父组件给子组件传值.md,/pages/07b384c2e6232e07,父组件给子组件传值,0,419,待改造,,,,,
+298,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/40.父组件给子组件传值.md,/pages/07b384c2e6232e07,父组件给子组件传值,0,419,开发中,coder,,,,
 299,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/50.子组件派发事件和值给父组件.md,/pages/0f19a1bcac14fd41,子组件派发事件和值给父组件,0,182,待改造,,,,,
 300,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/52.Prop 验证 与 非 Prop 的 Attribute.md,/pages/a3080f60f6596eb4,Prop 验证 与 非 Prop 的 Attribute,0,323,待改造,,,,,
 301,P4,书稿/《Vue》笔记,docs/《Vue》笔记/02.组件/55.自定义事件.md,/pages/9651417d08d1779d,自定义事件,0,448,待改造,,,,,
