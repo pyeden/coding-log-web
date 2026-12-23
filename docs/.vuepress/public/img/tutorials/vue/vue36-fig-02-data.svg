@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1130" width="1120" height="1130" role="img" aria-label="图 2 子组件内的 data 要使用函数返回：为什么、怎么写、关键句速记">
+  <title>图 2 子组件内的 data 要使用函数返回：为什么、怎么写、关键句速记</title>
+  <desc>图 2 分三块：① 为什么——之所以这样设计是因为子组件有可能会被调用多次，而每次调用时的 data 数据都应该是独立的，因此需要通过一个函数来实现，每个实例可以维护一份被返回对象的独立的拷贝，这样才不会出现每个子组件数据相互影响的情况；② 怎么写——Vue.component 注册 row 组件，data 写成函数，return 出 content: 'this is content'，template 是 tr 里放 td 与 content；③ 关键句速记——四句原文句子依次排列。</desc>
+  <rect width="1120" height="1130" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 子组件内的 data 要使用函数返回</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文第二节：为什么用函数 → 怎么写 → 关键句速记</text>
+    <rect x="40" y="124" width="1040" height="222" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 为什么：子组件可能被调用多次，每次 data 都要独立</text>
+    <text x="64" y="204" font-size="17" fill="#1E293B">之所以这样设计是因为子组件有可能会被调用多次，</text>
+    <text x="64" y="234" font-size="17" fill="#1E293B">而每次调用时的 data 数据都应该是独立的。</text>
+    <text x="64" y="264" font-size="17" fill="#1E293B">因此需要通过一个函数来实现，每个实例可以维护一份被返回对象的独立的拷贝。</text>
+    <text x="64" y="294" font-size="17" fill="#1E293B">这样才不会出现每个子组件数据相互影响的情况。</text>
+    <rect x="40" y="370" width="1040" height="398" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="414" font-size="22" fill="#059669" font-weight="700">② 怎么写：data() { return { ... } }</text>
+    <rect x="64" y="436" width="992" height="250" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="468" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">Vue.component('row', {</text>
+    <text x="84" y="496" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    data() {</text>
+    <text x="84" y="524" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">        return {</text>
+    <text x="84" y="552" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">            content: 'this is content'</text>
+    <text x="84" y="580" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">        }</text>
+    <text x="84" y="608" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    },</text>
+    <text x="84" y="636" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    template: '&lt;tr&gt;&lt;td&gt;{{content}}&lt;/td&gt;&lt;/tr&gt;'</text>
+    <text x="84" y="664" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">})</text>
+    <text x="64" y="716" font-size="17" fill="#1E293B">原文示例：组件名 row，data 返回 content: 'this is content'，template 为 &lt;tr&gt;&lt;td&gt;{{content}}&lt;/td&gt;&lt;/tr&gt;。</text>
+    <rect x="40" y="792" width="1040" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="836" font-size="22" fill="#EA580C" font-weight="700">③ 关键句速记（原文句子）</text>
+    <text x="64" y="872" font-size="17" fill="#1E293B">· 子组件有可能会被调用多次</text>
+    <text x="64" y="902" font-size="17" fill="#1E293B">· 而每次调用时的 data 数据都应该是独立的</text>
+    <text x="64" y="932" font-size="17" fill="#1E293B">· 每个实例可以维护一份被返回对象的独立的拷贝</text>
+    <text x="64" y="962" font-size="17" fill="#1E293B">· 这样才不会出现每个子组件数据相互影响的情况</text>
+    <text x="64" y="998" font-size="16" fill="#C2410C">原文落点：## 子组件内的data要使用函数返回（标题 data 后无空格，逐字保留）</text>
+    <text x="40" y="1100" font-size="16" fill="#C2410C">说明：本图只转述原文文字与代码；「调用多次」「独立的拷贝」均取自原文。</text>
+  </g>
+</svg>

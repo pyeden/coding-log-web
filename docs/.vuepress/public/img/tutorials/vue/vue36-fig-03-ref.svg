@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1260" width="1120" height="1260" role="img" aria-label="图 3 通过 ref 引用操作 DOM 与三节速查：什么时候用、怎么用、三节速查表">
+  <title>图 3 通过 ref 引用操作 DOM 与三节速查：什么时候用、怎么用、三节速查表</title>
+  <desc>图 3 分三块：① 什么时候用——虽然并不推荐我们在使用 vue 的时候操作 DOM，但是某些情况下我们必须要操作 DOM 来实现一些功能，因此可以通过 ref 引用的形式来获取到 DOM 节点；② 怎么用——p 标签写 ref=p 对应 vm.$refs.p 指向 DOM 元素节点，child-component 写 ref=child 对应 vm.$refs.child 指向组件实例，ref 被用来给元素或子组件注册引用信息，引用信息将会注册在父组件的 $refs 对象上，用在子组件上指向组件实例；③ 三节速查——DOM 模板用 tr 加 is 属性，子组件 data 用函数返回，ref 注册在父组件 $refs 上。</desc>
+  <rect width="1120" height="1260" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 通过 ref 引用操作 DOM 与三节速查</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文第三节：什么时候用 → 怎么用 → 三节速查</text>
+    <rect x="40" y="124" width="1040" height="222" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 什么时候用：必须操作 DOM 时用 ref 引用</text>
+    <text x="64" y="204" font-size="17" fill="#1E293B">虽然并不推荐我们在使用 vue 的时候操作 DOM，</text>
+    <text x="64" y="234" font-size="17" fill="#1E293B">但是某些情况下我们必须要操作 DOM 来实现一些功能，</text>
+    <text x="64" y="264" font-size="17" fill="#1E293B">因此可以通过 ref 引用的形式来获取到 DOM 节点。</text>
+    <text x="64" y="294" font-size="17" fill="#1E293B">原文在标题下只给了一个链接：[ref] https://cn.vuejs.org/v2/api/#ref</text>
+    <rect x="40" y="370" width="1040" height="452" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="414" font-size="22" fill="#059669" font-weight="700">② 怎么用：vm.$refs.p 与 vm.$refs.child</text>
+    <rect x="64" y="436" width="992" height="174" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="468" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;!-- vm.$refs.p 指向DOM元素节点 --&gt;</text>
+    <text x="84" y="496" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;p ref=&quot;p&quot;&gt;hello&lt;/p&gt;</text>
+    <text x="84" y="552" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;!-- vm.$refs.child 指向组件实例 --&gt;</text>
+    <text x="84" y="580" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;child-component ref=&quot;child&quot;&gt;&lt;/child-component&gt;</text>
+    <text x="64" y="646" font-size="17" fill="#1E293B">ref 被用来给元素或子组件注册引用信息。引用信息将会注册在父组件的 $refs 对象上。</text>
+    <text x="64" y="676" font-size="17" fill="#1E293B">如果在普通的 DOM 元素上使用，引用指向的就是 DOM 元素；</text>
+    <text x="64" y="706" font-size="17" fill="#1E293B">如果用在子组件上，引用就指向组件实例。</text>
+    <text x="64" y="736" font-size="17" fill="#1E293B">原文另起一行小标题「组件实例对象 VueComponent」，并给了一句引用：</text>
+    <text x="64" y="766" font-size="17" fill="#1E293B">打开控制台，点击demo中的按钮可查看组件实例</text>
+    <rect x="40" y="846" width="1040" height="336" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="890" font-size="22" fill="#EA580C" font-weight="700">③ 三节速查：DOM 模板 / data / ref</text>
+    <rect x="64" y="908" width="992" height="54" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="942" font-size="17" fill="#EA580C" font-weight="700">DOM 模板</text>
+    <text x="280" y="942" font-size="16" fill="#1E293B">tbody 里只能放 tr → 用 tr 加 is=&quot;row&quot;；ul&gt;li、ol&gt;li、select &gt; option 同理</text>
+    <rect x="64" y="970" width="992" height="54" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1004" font-size="17" fill="#EA580C" font-weight="700">子组件 data</text>
+    <text x="280" y="1004" font-size="16" fill="#1E293B">用函数返回，每个实例一份被返回对象的独立的拷贝</text>
+    <rect x="64" y="1032" width="992" height="54" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1066" font-size="17" fill="#EA580C" font-weight="700">ref</text>
+    <text x="280" y="1066" font-size="16" fill="#1E293B">注册在父组件 $refs 上；元素 → DOM 元素，子组件 → 组件实例</text>
+    <text x="64" y="1130" font-size="17" fill="#1E293B">原文的 CodePen demo：data-slug-hash 为 VwLeMoM，说明是「打开控制台，点击demo中的按钮可查看组件实例」。</text>
+    <text x="40" y="1230" font-size="16" fill="#C2410C">说明：本图只转述原文文字与代码；三行速查分别对应原文的 3 个二级小节。</text>
+  </g>
+</svg>

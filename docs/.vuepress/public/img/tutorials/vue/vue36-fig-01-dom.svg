@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1320" width="1120" height="1320" role="img" aria-label="图 1 解析 DOM 模板时的注意事项：is 属性与模板来源">
+  <title>图 1 解析 DOM 模板时的注意事项：is 属性与模板来源</title>
+  <desc>图 1 分三块：① 现象——row 组件的模板是 tr 里放 td，页面里写成 table 套 tbody 再写三个 row，渲染时 tr 并不会渲染到 tbody 里面，而是被提升到了和 table 同一个级别的地方；② 原因与正确做法——原因是在 html 编码规范中 tbody 里面只能放 tr，正确的做法是使用 tr 标签添加 is 属性等于组件名称 row，ul>li、ol>li、select > option 标签也要注意，同样的问题；③ 这条限制不存在的模板来源——字符串例如 template: '...'、单文件组件 .vue、script type=text/x-template。</desc>
+  <rect width="1120" height="1320" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 解析 DOM 模板时的注意事项：is 属性与模板来源</text>
+    <text x="40" y="96" font-size="18" fill="#475569">按原文第一节：现象 → 原因与正确做法 → 这条限制不存在的模板来源</text>
+    <rect x="40" y="124" width="1040" height="412" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 现象：row 组件的 tr 被提升到了和 table 同一级别</text>
+    <text x="64" y="204" font-size="17" fill="#1E293B">页面里是 table 套 tbody，tbody 里写三个 &lt;row&gt;&lt;/row&gt;；而 row 组件的模板是：</text>
+    <rect x="64" y="218" width="992" height="204" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="250" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;table&gt;</text>
+    <text x="84" y="278" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;tbody&gt;</text>
+    <text x="84" y="306" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;row&gt;&lt;/row&gt;</text>
+    <text x="84" y="334" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;row&gt;&lt;/row&gt;</text>
+    <text x="84" y="362" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;row&gt;&lt;/row&gt;</text>
+    <text x="84" y="390" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;/tbody&gt;</text>
+    <text x="64" y="452" font-size="17" fill="#1E293B">上面代码中，row 组件在渲染页面时，并不会把 tr 节点渲染到 tbody 里面，</text>
+    <text x="64" y="482" font-size="17" fill="#1E293B">而是被提升到了和 table 同一个级别的地方。</text>
+    <rect x="40" y="560" width="1040" height="382" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="604" font-size="22" fill="#059669" font-weight="700">② 原因与正确做法：给 tr 标签加 is 属性</text>
+    <text x="64" y="640" font-size="17" fill="#1E293B">原因是在 html 编码规范中，tbody 里面只能放 tr。</text>
+    <text x="64" y="670" font-size="17" fill="#1E293B">正确的做法是使用 tr 标签添加 is 属性等于组件名称 row :</text>
+    <rect x="64" y="684" width="992" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="716" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;tbody&gt;</text>
+    <text x="84" y="744" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;tr is=&quot;row&quot;&gt;&lt;/tr&gt;</text>
+    <text x="84" y="772" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;tr is=&quot;row&quot;&gt;&lt;/tr&gt;</text>
+    <text x="84" y="800" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">    &lt;tr is=&quot;row&quot;&gt;&lt;/tr&gt;</text>
+    <text x="84" y="828" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Menlo, Consolas, monospace">&lt;/tbody&gt;</text>
+    <text x="64" y="886" font-size="17" fill="#1E293B">同样，ul&gt;li、ol&gt;li、select &gt; option 标签也要注意这样的问题。</text>
+    <rect x="40" y="966" width="1040" height="284" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1010" font-size="22" fill="#EA580C" font-weight="700">③ 这条限制不存在的模板来源</text>
+    <text x="64" y="1046" font-size="17" fill="#1E293B">需要注意的是如果我们从以下来源使用模板的话，这条限制是不存在的：</text>
+    <rect x="64" y="1062" width="992" height="44" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1091" font-size="17" fill="#1E293B">字符串 (例如：template: '...')</text>
+    <rect x="64" y="1116" width="992" height="44" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1145" font-size="17" fill="#1E293B">单文件组件 (.vue)</text>
+    <rect x="64" y="1170" width="992" height="44" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="84" y="1199" font-size="17" fill="#1E293B">&lt;script type=&quot;text/x-template&quot;&gt;（原文链接到 X-Templates）</text>
+    <text x="40" y="1290" font-size="16" fill="#C2410C">说明：本图只转述原文文字与代码；is 属性、受限制的标签与三种模板来源均出自原文。</text>
+  </g>
+</svg>
