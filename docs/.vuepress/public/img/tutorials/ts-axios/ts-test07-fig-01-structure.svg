@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000" role="img" aria-label="图 1 拦截器模块单元测试的结构：test/interceptor.spec.ts 的导入、describe 层级与 9 个用例的分组">
+  <title>图 1 拦截器模块单元测试的结构</title>
+  <desc>图 1 分三张卡片：test/interceptor.spec.ts 的导入与依赖；describe('interceptors') 的 beforeEach 与 afterEach 钩子、9 个 test 用例；4 个请求拦截器用例与 5 个响应拦截器用例的写法差异。</desc>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 拦截器单元测试的结构：一个 describe、两个钩子、9 个用例</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · test/interceptor.spec.ts</text>
+
+    <rect x="40" y="132" width="1040" height="250" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 测试文件与依赖</text>
+    <text x="64" y="208" font-size="18" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test/interceptor.spec.ts</text>
+    <text x="64" y="240" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import axios, { AxiosRequestConfig, AxiosResponse } from '../src/index'</text>
+    <text x="64" y="272" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">import { getAjaxRequest } from './helper'</text>
+    <text x="64" y="310" font-size="18" fill="#1E293B">describe('interceptors') 下有 9 个 test 用例</text>
+    <text x="64" y="352" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="414" width="1040" height="300" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="454" font-size="22" fill="#059669" font-weight="700">② describe('interceptors') 的层级</text>
+    <text x="64" y="494" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">describe('interceptors')</text>
+    <text x="80" y="528" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">beforeEach → jasmine.Ajax.install()</text>
+    <text x="80" y="560" font-size="17" fill="#475569" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">afterEach → jasmine.Ajax.uninstall()</text>
+    <text x="80" y="592" font-size="18" fill="#1E293B">9 个 test：4 个请求拦截器 + 5 个响应拦截器</text>
+    <text x="64" y="628" font-size="18" fill="#475569">请求用例：request.use(...) → getAjaxRequest().then(request =&gt; …)</text>
+    <text x="64" y="660" font-size="18" fill="#475569">响应用例：response.use(...) → respondWith(...) → 断言 response.data</text>
+    <text x="64" y="696" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+
+    <rect x="40" y="746" width="1040" height="232" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="786" font-size="22" fill="#EA580C" font-weight="700">③ 两组用例的写法差异</text>
+    <text x="64" y="820" font-size="18" fill="#1E293B">请求拦截器（4 个）：改 config.headers、返回新 config、返回 Promise、多个 use</text>
+    <text x="64" y="852" font-size="18" fill="#475569">响应拦截器（5 个）：改 response.data、返回新响应对象、返回 Promise、多个 use、eject</text>
+    <text x="64" y="884" font-size="18" fill="#475569">请求用例直接 return getAjaxRequest().then(...)；响应用例用 done + setTimeout(100)</text>
+    <text x="64" y="916" font-size="18" fill="#1E293B">每个用例先 const instance = axios.create()，再 instance('/foo')</text>
+    <text x="64" y="948" font-size="16" fill="#475569">原文「测试代码编写」代码块</text>
+  </g>
+</svg>

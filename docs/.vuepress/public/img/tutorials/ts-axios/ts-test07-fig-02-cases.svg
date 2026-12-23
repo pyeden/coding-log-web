@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1240" width="1120" height="1240" role="img" aria-label="图 2 拦截器模块单元测试的用例与断言要点：4 个请求拦截器用例、5 个响应拦截器用例，以及 returned new config 用例的 headers 默认值修复">
+  <title>图 2 拦截器模块单元测试的用例与断言要点</title>
+  <desc>图 2 分三张卡片：4 个请求拦截器的设置与断言；5 个响应拦截器的设置与断言（含 OK123 与 OK13）；第 2 个用例的运行时报错原因与 headers = {} 修复。</desc>
+  <rect width="1120" height="1240" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 用例与断言要点：4 个请求拦截器、5 个响应拦截器、1 次排错</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「测试代码编写」 · 9 个 test 与报错修复</text>
+
+    <rect x="40" y="132" width="1040" height="360" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="172" font-size="22" fill="#2563EB" font-weight="700">① 请求拦截器 4 个用例</text>
+    <text x="64" y="212" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 1 · should add a request interceptor</text>
+    <text x="64" y="240" font-size="16" fill="#475569">request.use 里 config.headers.test = 'added by interceptor'；断言 requestHeaders.test</text>
+    <text x="64" y="282" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 2 · ... that returns a new config object</text>
+    <text x="64" y="310" font-size="16" fill="#475569">request.use 返回 { url: '/bar', method: 'post' }；断言 method 为 POST、url 为 /bar</text>
+    <text x="64" y="352" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 3 · ... that returns a promise</text>
+    <text x="64" y="380" font-size="16" fill="#475569">Promise + setTimeout 10ms 里设 config.headers.async = 'promise'；done + 100ms 断言</text>
+    <text x="64" y="422" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 4 · should add multiple request interceptors</text>
+    <text x="64" y="450" font-size="16" fill="#475569">连续三次 request.use 设 test1 / test2 / test3；断言 requestHeaders 的三个值</text>
+
+    <rect x="40" y="514" width="1040" height="420" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="554" font-size="22" fill="#059669" font-weight="700">② 响应拦截器 5 个用例</text>
+    <text x="64" y="592" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 5 · should add a response interceptor</text>
+    <text x="64" y="620" font-size="16" fill="#475569">data.data = data.data + ' - modified by interceptor'；响应 OK 后断言该串</text>
+    <text x="64" y="662" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 6 · ... that returns a new data object</text>
+    <text x="64" y="690" font-size="16" fill="#475569">返回 data / headers / status / statusText / request / config；断言 stuff、null、500、ERR、null、{}</text>
+    <text x="64" y="732" font-size="16" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 7 · ... that returns a promise</text>
+    <text x="64" y="760" font-size="16" fill="#475569">Promise + setTimeout 10ms 里 data.data = 'you have been promised!'；断言 response.data</text>
+    <text x="64" y="802" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 8 · should add multiple response interceptors</text>
+    <text x="64" y="830" font-size="16" fill="#475569">三次 response.use 依次追加 '1' '2' '3'；响应 'OK' → 断言 'OK123'</text>
+    <text x="64" y="872" font-size="17" fill="#1E293B" font-family="'SFMono-Regular', Consolas, 'PingFang SC', monospace">test 9 · should allow removing interceptors</text>
+    <text x="64" y="900" font-size="16" fill="#475569">intercept = response.use 追加 '2'；eject(intercept) 与 eject(5) 后断言 'OK13'</text>
+
+    <rect x="40" y="956" width="1040" height="260" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="996" font-size="22" fill="#EA580C" font-weight="700">③ 第 2 个用例的报错与修复</text>
+    <text x="64" y="1032" font-size="17" fill="#1E293B">现象：test 2 报运行时报错，而不是测试期望结果的报错</text>
+    <text x="64" y="1066" font-size="17" fill="#475569">原因：core/xhr.ts 的 processHeaders 中 Object.keys(headers).forEach 报错，headers 为空</text>
+    <text x="64" y="1100" font-size="17" fill="#1E293B">修复：解构 headers 时给默认值 headers = {}（const { // ... headers = {} } = config）</text>
+    <text x="64" y="1134" font-size="17" fill="#475569">结果：再次运行测试，发现全部测试通过</text>
+    <text x="64" y="1176" font-size="16" fill="#C2410C">原文「测试代码编写」代码块之后的排错段落与修复代码块</text>
+  </g>
+</svg>
