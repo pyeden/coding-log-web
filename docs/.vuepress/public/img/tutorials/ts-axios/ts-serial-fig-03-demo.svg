@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1158" width="1120" height="1158" role="img" aria-label="图 3 demo 编写：请求 1 的 params 是 URLSearchParams 对象；请求 2 的 params 是对象，数组 c 为 a、b、c 三项；请求 3 用 axios.create 配置 paramsSerializer，用 qs.stringify 的 brackets 格式；后两种请求的结果主要区别在于前者并没有对 [] 转义，而后者会转义；至此 ts-axios 实现了自定义参数序列化功能，下一节课实现 baseURL 支持。">
+  <title>图 3 demo 编写：三种请求写法与要点总览</title>
+  <desc>图 3 分三张卡片：请求 1 用 URLSearchParams；请求 2 传数组参数、请求 3 在 axios.create 里配置 paramsSerializer；结果与要点总览（[] 转义差别、实现完成、四个改动文件、下一节 baseURL）。</desc>
+  <rect width="1120" height="1158" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 3 demo 编写：三种请求写法与要点总览</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 demo 编写 · URLSearchParams、数组参数、axios.create 配置 paramsSerializer</text>
+  <rect x="40" y="122" width="1040" height="238" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① 请求 1：params 是 URLSearchParams 对象</text>
+  <text x="64" y="200" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/get', {</text>
+  <text x="64" y="232" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  params: new URLSearchParams('a=b&amp;c=d')</text>
+  <text x="64" y="264" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; {</text>
+  <text x="64" y="296" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
+  <text x="64" y="328" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <rect x="40" y="390" width="1040" height="440" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="430" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② 请求 2 与请求 3：数组参数 c: ['a', 'b', 'c']</text>
+  <text x="64" y="468" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 2：params 直接传对象，数组 c 由默认解析规则处理</text>
+  <text x="64" y="500" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">axios.get('/more/get', {</text>
+  <text x="64" y="532" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  params: { a: 1, b: 2, c: ['a', 'b', 'c'] }</text>
+  <text x="64" y="564" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}).then(res =&gt; {</text>
+  <text x="64" y="596" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  console.log(res)</text>
+  <text x="64" y="628" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="636" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">请求 3：axios.create 里配置 paramsSerializer，用 qs.stringify 的 brackets 格式</text>
+  <text x="64" y="668" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">const instance = axios.create({</text>
+  <text x="64" y="700" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  paramsSerializer(params) {</text>
+  <text x="64" y="732" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">    return qs.stringify(params, { arrayFormat: 'brackets' })</text>
+  <text x="64" y="764" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  }</text>
+  <text x="64" y="796" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">})</text>
+  <text x="64" y="828" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">instance.get('/more/get', { params: { a: 1, b: 2, c: ['a', 'b', 'c'] } })</text>
+  <rect x="40" y="858" width="1040" height="280" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="898" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ 结果与要点总览</text>
+  <text x="64" y="936" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">后两种请求的结果主要区别在于</text>
+  <text x="64" y="968" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">前者并没有对 [] 转义，而后者会转义</text>
+  <text x="64" y="1006" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">至此，ts-axios 实现了自定义参数序列化功能</text>
+  <text x="64" y="1038" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">改动：types/index.ts、helpers/url.ts、helpers/util.ts、core/dispatchRequest.ts</text>
+  <text x="64" y="1070" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">下一节课我们来实现 ts-axios 对 baseURL 的支持</text>
+</svg>

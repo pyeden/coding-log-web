@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1228" width="1120" height="1228" role="img" aria-label="图 2 代码实现：types/index.ts 在 AxiosRequestConfig 里加 paramsSerializer 可选函数字段；helpers/url.ts 的 buildURL 新增 paramsSerializer 可选参数，if (paramsSerializer) 用 paramsSerializer(params)，else if (isURLSearchParams(params)) 用 params.toString()，else 走原有的 parts 解析逻辑；helpers/util.ts 新增 isURLSearchParams；core/dispatchRequest.ts 的 transformURL 解构 paramsSerializer 并传给 buildURL。">
+  <title>图 2 代码实现：paramsSerializer 处理逻辑与四个改动点</title>
+  <desc>图 2 分三张卡片：types/index.ts 新增 paramsSerializer；helpers/url.ts 的 buildURL 第三个参数与三个分支；helpers/util.ts 的 isURLSearchParams 与 core/dispatchRequest.ts 的 transformURL 传参。</desc>
+  <rect width="1120" height="1228" fill="#ffffff"/>
+  <text x="40" y="58" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="30" fill="#1E293B" font-weight="700">图 2 代码实现：paramsSerializer 的处理逻辑</text>
+  <text x="40" y="94" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文 代码实现 · 类型定义、buildURL 分支、isURLSearchParams、transformURL</text>
+  <rect x="40" y="122" width="1040" height="222" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="162" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#2563EB" font-weight="700">① types/index.ts：先改类型定义</text>
+  <text x="64" y="200" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export interface AxiosRequestConfig {</text>
+  <text x="64" y="232" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  // ...</text>
+  <text x="64" y="264" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  paramsSerializer?: (params: any) =&gt; string</text>
+  <text x="64" y="300" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">原文：首先修改一下类型定义。请求配置多了一个可选函数字段</text>
+  <rect x="40" y="372" width="1040" height="456" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="412" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#059669" font-weight="700">② helpers/url.ts：buildURL 新增参数与三个分支</text>
+  <text x="64" y="450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">给 buildURL 新增 paramsSerializer 可选参数；另外新增了对 params 类型判断</text>
+  <text x="64" y="482" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">如果它是一个 URLSearchParams 对象实例，直接返回它 toString 后的结果</text>
+  <text x="64" y="514" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#475569">优先用 paramsSerializer；没有时依次看 isURLSearchParams 与原有逻辑</text>
+  <text x="64" y="552" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">if (paramsSerializer) {</text>
+  <text x="64" y="584" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  serializedParams = paramsSerializer(params)</text>
+  <text x="64" y="616" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">} else if (isURLSearchParams(params)) {</text>
+  <text x="64" y="648" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  serializedParams = params.toString()</text>
+  <text x="64" y="680" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">} else {</text>
+  <text x="64" y="712" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  // ... 原有的 parts 解析逻辑</text>
+  <text x="64" y="744" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="782" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">后面的 ? / &amp; 拼接与 # 截断逻辑保持不变</text>
+  <rect x="40" y="856" width="1040" height="352" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="896" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22" fill="#EA580C" font-weight="700">③ helpers/util.ts 与 core/dispatchRequest.ts</text>
+  <text x="64" y="934" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">helpers/util.ts：新增 isURLSearchParams 判断</text>
+  <text x="64" y="968" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">export function isURLSearchParams(val: any): val is URLSearchParams {</text>
+  <text x="64" y="1000" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return typeof val !== 'undefined' &amp;&amp; val instanceof URLSearchParams</text>
+  <text x="64" y="1032" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+  <text x="64" y="1072" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#C2410C">core/dispatchRequest.ts：最后修改 buildURL 调用的逻辑</text>
+  <text x="64" y="1106" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">function transformURL(config: AxiosRequestConfig): string {</text>
+  <text x="64" y="1138" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  const { url, params, paramsSerializer } = config</text>
+  <text x="64" y="1170" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">  return buildURL(url!, params, paramsSerializer)</text>
+  <text x="64" y="1202" font-family="'SF Mono', 'Menlo', 'Consolas', monospace" font-size="16" fill="#475569">}</text>
+</svg>
