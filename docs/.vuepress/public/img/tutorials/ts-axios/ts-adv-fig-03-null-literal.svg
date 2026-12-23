@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1790" viewBox="0 0 1120 1790" role="img" aria-label="图 3 可以为 null 的类型、字符串字面量类型与总结：--strictNullChecks 让变量不自动包含 null 或 undefined，可选参数和可选属性自动加上 undefined，类型保护和感叹号后缀用来去除 null，字符串字面量类型把参数限定为三种允许的值。">
+<title>图 3 可以为 null 的类型、字符串字面量类型与总结</title>
+<desc>按原文画出「可以为 null 的类型」（可选参数和可选属性、类型保护和类型断言）、「字符串字面量类型」与「总结」：--strictNullChecks 下 string 与 null 的联合赋 undefined 会报错；可选参数与可选属性自动加上 undefined；用 if (sn === null)、return sn || 'default' 与 identifier! 去除 null；type Easing 只有 ease-in、ease-out、ease-in-out 三个允许值，传入 uneasy 会报错；最后用 TypeScript 重构 axios。</desc>
+<rect width="1120" height="1790" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 3 可以为 null 的类型、字符串字面量类型与总结</text>
+<text x="40" y="88" font-size="17" fill="#475569">null 与 undefined 是两个特殊类型；--strictNullChecks 让变量不自动包含它们</text>
+
+<rect x="32" y="104" width="1056" height="336" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">可以为 null 的类型：null 与 undefined</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 可以为 null 的类型</text>
+<text x="56" y="172" font-size="16" fill="#475569">默认情况下，类型检查器认为 null 与 undefined 可以赋值给任何类型。</text>
+<text x="56" y="200" font-size="16" fill="#475569">--strictNullChecks 标记可以解决此错误：当你声明一个变量时，它不会自动地包含它们。</text>
+<rect x="56" y="212" width="1040" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="242" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let s = 'foo'</text>
+<text x="74" y="270" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">s = null // 错误, 'null'不能赋值给'string'</text>
+<text x="74" y="298" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let sn: string &#124; null = 'bar'</text>
+<text x="74" y="326" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">sn = null // 可以</text>
+<text x="74" y="352" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">sn = undefined // error, 'undefined'不能赋值给'string | null'</text>
+<text x="56" y="392" font-size="16" fill="#475569">null 的发明者，Tony Hoare，称它为价值亿万美金的错误。</text>
+<text x="56" y="418" font-size="16" fill="#475569">按照 JavaScript 的语义，TypeScript 会把 null 和 undefined 区别对待。</text>
+
+<rect x="32" y="456" width="1056" height="378" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="492" font-size="22" fill="#047857" font-weight="700">可选参数和可选属性</text>
+<text x="1064" y="492" font-size="16" fill="#475569" text-anchor="end">原文 § 可选参数和可选属性</text>
+<text x="56" y="524" font-size="16" fill="#475569">使用了 --strictNullChecks，可选参数会被自动地加上 &#124; undefined：</text>
+<rect x="56" y="538" width="520" height="160" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="570" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(x: number, y?: number) {</text>
+<text x="74" y="596" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  return x + (y || 0)</text>
+<text x="74" y="622" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="74" y="648" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">f(1, 2)   f(1)   f(1, undefined)</text>
+<text x="74" y="674" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">f(1, null) // error</text>
+<rect x="596" y="538" width="500" height="242" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="614" y="570" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class C {</text>
+<text x="614" y="596" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  a: number</text>
+<text x="614" y="622" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  b?: number</text>
+<text x="614" y="648" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="614" y="674" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let c = new C()</text>
+<text x="614" y="700" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">c.a = 12   c.a = undefined // error</text>
+<text x="614" y="726" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">c.b = 13   c.b = undefined // ok</text>
+<text x="614" y="752" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">c.b = null // error</text>
+<text x="56" y="812" font-size="16" fill="#475569">可选属性也会有同样的处理：c.a = undefined 与 c.b = null 报错，c.b = undefined 通过。</text>
+
+<rect x="32" y="852" width="1056" height="524" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="888" font-size="22" fill="#C2410C" font-weight="700">类型保护和类型断言：去除 null</text>
+<text x="1064" y="888" font-size="16" fill="#475569" text-anchor="end">原文 § 类型保护和类型断言</text>
+<text x="56" y="920" font-size="16" fill="#475569">由于可以为 null 的类型能和其它类型定义为联合类型，那么你需要使用类型保护来去除 null。</text>
+<rect x="56" y="934" width="520" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="966" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(sn: string &#124; null): string {</text>
+<text x="74" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  if (sn === null) { return 'default' }</text>
+<text x="74" y="1018" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  else { return sn }</text>
+<text x="74" y="1044" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<rect x="596" y="934" width="500" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="614" y="966" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function f(sn: string &#124; null): string {</text>
+<text x="614" y="992" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  return sn || 'default'</text>
+<text x="614" y="1018" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="614" y="1044" font-size="16" fill="#475569">你也可以使用短路运算符</text>
+<text x="56" y="1092" font-size="16" fill="#475569">如果编译器不能够去除 null 或 undefined，你可以使用类型断言手动去除。语法是添加 ! 后缀：</text>
+<text x="56" y="1118" font-size="16" fill="#475569">identifier! 从 identifier 的类型里去除了 null 和 undefined。</text>
+<rect x="56" y="1132" width="1040" height="188" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1162" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function fixed(name: string &#124; null): string {</text>
+<text x="74" y="1186" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  function postfix(epithet: string) {</text>
+<text x="74" y="1210" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">    return name!.charAt(0) + '.  the ' + epithet // ok</text>
+<text x="74" y="1234" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  }</text>
+<text x="74" y="1258" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  name = name || 'Bob'</text>
+<text x="74" y="1282" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  return postfix('great')</text>
+<text x="74" y="1306" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="56" y="1354" font-size="16" fill="#475569">本例使用了嵌套函数，因为编译器无法去除嵌套函数的 null（除非是立即调用的函数表达式）。</text>
+
+<rect x="32" y="1394" width="1056" height="292" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1430" font-size="22" fill="#1D4ED8" font-weight="700">字符串字面量类型：指定字符串必须具有的确切值</text>
+<text x="1064" y="1430" font-size="16" fill="#475569" text-anchor="end">原文 § 字符串字面量类型</text>
+<text x="56" y="1462" font-size="16" fill="#475569">字符串字面量类型可以与联合类型，类型保护很好的配合，实现类似枚举类型的字符串。</text>
+<rect x="56" y="1476" width="1040" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1508" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">type Easing = 'ease-in' &#124; 'ease-out' &#124; 'ease-in-out'</text>
+<text x="74" y="1536" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">button.animate(0, 0, 'ease-in')</text>
+<text x="74" y="1564" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">button.animate(0, 0, 'uneasy') // error</text>
+<text x="56" y="1602" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">Argument of type '&quot;uneasy&quot;' is not assignable to parameter of type</text>
+<text x="56" y="1630" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#C2410C">'&quot;ease-in&quot; | &quot;ease-out&quot; | &quot;ease-in-out&quot;'</text>
+<text x="56" y="1664" font-size="16" fill="#475569">你只能从三种允许的字符中选择其一来做为参数传递，传入其它值则会产生错误。</text>
+
+<rect x="32" y="1702" width="1056" height="72" rx="16" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="56" y="1734" font-size="22" fill="#334155" font-weight="700">总结：把理论转换为实践</text>
+<text x="56" y="1760" font-size="16" fill="#475569">TypeScript 常用语法学习告一段落，下面我们开始用 TypeScript 重构 axios 吧！</text>
+</g>
+</svg>

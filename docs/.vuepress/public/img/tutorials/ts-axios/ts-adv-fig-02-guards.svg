@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1550" viewBox="0 0 1120 1550" role="img" aria-label="图 2 类型保护：检查成员是否存在与类型断言，用户自定义类型保护用 pet is Fish 类型谓词，typeof 类型保护识别 number、string、boolean、symbol，instanceof 类型保护通过构造函数细化类型。">
+<title>图 2 类型保护：用户自定义、typeof 与 instanceof</title>
+<desc>按原文画出「类型保护」「用户自定义的类型保护」「typeof 类型保护」「instanceof 类型保护」四节：联合类型中检查成员存在的写法每一个成员访问都会报错，要用类型断言；用户自定义类型保护是返回值类型谓词的函数 isFish，pet is Fish 是类型谓词；typeof 类型保护只识别 typeof v === typename 与 typeof v !== typename 两种形式，typename 限于 number、string、boolean、symbol；instanceof 类型保护通过构造函数来细化类型。</desc>
+<rect width="1120" height="1550" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 2 类型保护：用户自定义、typeof 与 instanceof</text>
+<text x="40" y="88" font-size="17" fill="#475569">类型保护会在运行时检查以确保某个作用域里的类型，再在分支里把变量缩减为具体类型</text>
+
+<rect x="32" y="104" width="1056" height="262" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">类型保护：检查成员是否存在与类型断言</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 类型保护</text>
+<rect x="56" y="158" width="500" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let pet = getSmallPet()</text>
+<text x="74" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">if (pet.swim) { pet.swim() }   // 报错</text>
+<text x="74" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">else if (pet.fly) { pet.fly() } // 报错</text>
+<text x="74" y="274" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">// 每一个成员访问都会报错</text>
+<rect x="580" y="158" width="452" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="598" y="190" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">if ((pet as Fish).swim) {</text>
+<text x="598" y="218" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  (pet as Fish).swim()</text>
+<text x="598" y="246" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">} else { (pet as Bird).fly() }</text>
+<text x="598" y="274" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">// 使用类型断言</text>
+<text x="56" y="318" font-size="16" fill="#475569">联合类型里我们只能访问共同拥有的成员；要区分 Fish 和 Bird，</text>
+<text x="56" y="346" font-size="16" fill="#475569">JavaScript 里常用来区分这 2 个可能值的方法是检查成员是否存在，这里要用类型断言。</text>
+
+<rect x="32" y="386" width="1056" height="404" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="422" font-size="22" fill="#047857" font-weight="700">用户自定义的类型保护：返回类型谓词的函数</text>
+<text x="1064" y="422" font-size="16" fill="#475569" text-anchor="end">原文 § 用户自定义的类型保护</text>
+<rect x="56" y="442" width="1040" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="474" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1E293B">function isFish(pet: Fish &#124; Bird): pet is Fish {</text>
+<text x="74" y="504" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  return (pet as Fish).swim !== undefined</text>
+<text x="74" y="534" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="56" y="576" font-size="16" fill="#475569">定义一个类型保护，只要简单地定义一个函数，它的返回值是一个类型谓词：</text>
+<rect x="56" y="590" width="280" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1"/>
+<text x="196" y="620" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#065F46" font-weight="700" text-anchor="middle">pet is Fish</text>
+<text x="370" y="620" font-size="16" fill="#475569">谓词为 parameterName is Type 这种形式</text>
+<text x="56" y="664" font-size="16" fill="#475569">parameterName 必须是来自于当前函数签名里的一个参数名。</text>
+<rect x="56" y="680" width="460" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="712" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">if (isFish(pet)) { pet.swim() }</text>
+<text x="74" y="742" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">else { pet.fly() }</text>
+<text x="560" y="712" font-size="16" fill="#475569">TypeScript 不仅知道在 if 分支里 pet 是 Fish 类型；</text>
+<text x="560" y="740" font-size="16" fill="#475569">它还清楚在 else 分支里，一定不是 Fish 类型</text>
+<text x="560" y="768" font-size="16" fill="#475569">而是 Bird 类型。</text>
+
+<rect x="32" y="810" width="1056" height="366" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<text x="56" y="846" font-size="22" fill="#C2410C" font-weight="700">typeof 类型保护：直接在代码里检查类型</text>
+<text x="1064" y="846" font-size="16" fill="#475569" text-anchor="end">原文 § typeof 类型保护</text>
+<rect x="56" y="866" width="1040" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="898" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">function padLeft (value: string, padding: string &#124; number) {</text>
+<text x="74" y="928" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  if (typeof padding === 'number') {</text>
+<text x="74" y="958" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">    return Array(padding + 1).join(' ') + value</text>
+<text x="74" y="988" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  }</text>
+<text x="74" y="1018" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  if (typeof padding === 'string') { return padding + value }</text>
+<text x="74" y="1048" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">  throw new Error(`Expected string or number, got '&#36;{padding}'.`)</text>
+<text x="56" y="1098" font-size="16" fill="#475569">这些 typeof 类型保护只有两种形式能被识别：typeof v === &quot;typename&quot; 和 typeof v !== &quot;typename&quot;</text>
+<text x="56" y="1126" font-size="16" fill="#475569">&quot;typename&quot; 必须是 &quot;number&quot;、&quot;string&quot;、&quot;boolean&quot; 或 &quot;symbol&quot;。</text>
+<text x="56" y="1154" font-size="16" fill="#475569">TypeScript 并不会阻止你与其它字符串比较，只是不会把那些表达式识别为类型保护。</text>
+
+<rect x="32" y="1196" width="1056" height="338" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="1232" font-size="22" fill="#1D4ED8" font-weight="700">instanceof 类型保护：通过构造函数来细化类型</text>
+<text x="1064" y="1232" font-size="16" fill="#475569" text-anchor="end">原文 § instanceof 类型保护</text>
+<rect x="56" y="1252" width="1040" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="1284" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Bird { fly () { console.log('bird fly') }  layEggs () { ... } }</text>
+<text x="74" y="1314" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">class Fish { swim () { console.log('fish swim') }  layEggs () { ... } }</text>
+<text x="74" y="1344" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">function getRandomPet () {</text>
+<text x="74" y="1374" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">  return Math.random() &gt; 0.5 ? new Bird() : new Fish()</text>
+<text x="74" y="1404" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">}</text>
+<text x="74" y="1434" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">let pet = getRandomPet()</text>
+<text x="74" y="1464" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">if (pet instanceof Bird) { pet.fly() }   if (pet instanceof Fish) { pet.swim() }</text>
+<text x="56" y="1512" font-size="16" fill="#475569">instanceof 类型保护是通过构造函数来细化类型的一种方式。</text>
+</g>
+</svg>

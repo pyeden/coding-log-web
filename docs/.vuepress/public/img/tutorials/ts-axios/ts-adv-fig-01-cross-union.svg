@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900" role="img" aria-label="图 1 交叉类型与联合类型：交叉类型把多个类型合并为一个类型，Person 和 Loggable 的交叉同时生效；联合类型表示一个值可以是几种类型之一，padLeft 的 padding 从 any 改成 string 或 number 后编译阶段报错；Fish 和 Bird 的联合只能访问共有的 layEggs。">
+<title>图 1 交叉类型与联合类型</title>
+<desc>按原文画出「交叉类型」与「联合类型」两节：交叉类型用 Person &amp; Loggable 把多个类型合并为一个类型、extend&lt;T, U&gt; 返回 T &amp; U，多用于混入（mixins）；联合类型里 padLeft 的 padding 从 any 改成 string 或 number，编译阶段就会报错；Fish 与 Bird 的联合只能访问共有的 layEggs，pet.swim() 会报错。</desc>
+<rect width="1120" height="900" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+<text x="40" y="54" font-size="26" fill="#2563EB" font-weight="700">图 1 交叉类型与联合类型</text>
+<text x="40" y="88" font-size="17" fill="#475569">交叉类型把多个类型合并为一个类型；联合类型表示一个值可以是几种类型之一</text>
+
+<rect x="32" y="104" width="1056" height="258" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="56" y="140" font-size="22" fill="#1D4ED8" font-weight="700">交叉类型：把多个类型合并为一个类型</text>
+<text x="1064" y="140" font-size="16" fill="#475569" text-anchor="end">原文 § 交叉类型</text>
+<rect x="56" y="160" width="520" height="112" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="194" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="19" fill="#1E293B">Person &amp; Loggable</text>
+<text x="74" y="228" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">function extend&lt;T, U&gt;(...): T &amp; U</text>
+<text x="74" y="256" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#64748B">// 返回 T &amp; U</text>
+<text x="600" y="186" font-size="17" fill="#334155">这个类型的对象同时拥有了</text>
+<text x="600" y="214" font-size="17" fill="#334155">这两种类型的成员</text>
+<text x="600" y="248" font-size="16" fill="#475569">多用于混入（mixins）或其它</text>
+<text x="600" y="276" font-size="16" fill="#475569">不适合典型面向对象模型的地方</text>
+<text x="56" y="310" font-size="16" fill="#475569">交叉类型是将多个类型合并为一个类型。这让我们可以把现有的多种类型</text>
+<text x="56" y="338" font-size="16" fill="#475569">叠加到一起成为一种类型，它包含了所需的所有类型的特性。</text>
+
+<rect x="32" y="394" width="1056" height="482" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="56" y="430" font-size="22" fill="#047857" font-weight="700">联合类型：一个值可以是几种类型之一</text>
+<text x="1064" y="430" font-size="16" fill="#475569" text-anchor="end">原文 § 联合类型</text>
+<text x="56" y="466" font-size="18" fill="#065F46" font-weight="700">问题：padding 的类型指定成了 any</text>
+<rect x="56" y="476" width="1040" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="508" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1E293B">function padLeft(value: string, padding: any)</text>
+<text x="74" y="540" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">let indentedString = padLeft('Hello world', true) // 编译阶段通过，运行时报错</text>
+<text x="56" y="602" font-size="18" fill="#065F46" font-weight="700">解决：联合类型做为 padding 的参数</text>
+<rect x="56" y="612" width="1040" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="644" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#1E293B">function padLeft(value: string, padding: string &#124; number)</text>
+<text x="74" y="676" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">let indentedString = padLeft('Hello world', true) // 编译阶段报错</text>
+<text x="56" y="728" font-size="16" fill="#475569">联合类型表示一个值可以是几种类型之一。我们用竖线（&#124;）分隔每个类型，</text>
+<text x="56" y="756" font-size="16" fill="#475569">所以 number &#124; string 表示一个值可以是 number 或 string。</text>
+<rect x="56" y="776" width="600" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="808" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#1E293B">let pet = getSmallPet() // Fish &#124; Bird</text>
+<text x="74" y="838" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="16" fill="#334155">pet.layEggs() // okay   pet.swim() // error</text>
+<text x="676" y="812" font-size="16" fill="#475569">只能访问此联合类型的所有</text>
+<text x="676" y="840" font-size="16" fill="#475569">类型里共有的成员</text>
+</g>
+</svg>
