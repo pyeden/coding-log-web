@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1608" width="1120" height="1608" role="img" aria-label="图 3：实战课程部分（二）：《音乐》页面开发、自定义组件与组件传值、wx:key 与 async/await、云函数的使用与数据库操作、查询数据库与云函数调试、原文后续小节一览。">
+  <title>小程序笔记（三）：实战课程部分（二）</title>
+  <desc>内容取自原文「《音乐》页面开发」「自定义组件」「wx:key 的使用」「async/await 语法」「云函数的使用」「数据库操作」「查询数据库」「云函数调试」等小节，末卡为后续小节总结。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1608" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">小程序笔记（三）：实战课程部分（二）</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文《音乐》页面开发、自定义组件、wx:key、async/await、云函数与数据库操作、查询数据库，并附后续小节总结</text>
+  <rect x="40" y="112" width="1040" height="166" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">《音乐》页面开发</text>
+  <text x="64" y="192" font-size="16" fill="#0F172A">swiper 参数：indicator-dots 小圆点、autoplay 自动播放、interval 间隔时间、duration 动画时长</text>
+  <text x="64" y="222" font-size="16" fill="#0F172A">block wx:for 渲染 swiperImgUrls、wx:key 为 index（注释：空节点）</text>
+  <text x="64" y="252" font-size="16" fill="#0F172A">swiper-item 内 image：src 取 item.url、mode=widthFix、class=img</text>
+  <rect x="40" y="302" width="1040" height="256" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="346" font-size="22" fill="#059669" font-weight="700">自定义组件与组件传值</text>
+  <text x="64" y="382" font-size="16" fill="#0F172A">创建组件：components &gt; 组件目录名称 &gt; 右键 新建Component</text>
+  <text x="64" y="412" font-size="16" fill="#0F172A">引入组件：page 的 json 里 usingComponents 写 x-playlist 指向 /components/playlist/playlist</text>
+  <text x="64" y="442" font-size="16" fill="#0F172A">page 的 wxml 里用 x-playlist 标签；页面引入组件与组件内部引用子组件方法一样，同样需要设置json</text>
+  <text x="64" y="472" font-size="16" fill="#0F172A">父组件：引入组件的时候自定义属性名称，并把数据传入子组件（playlist 自定义名称）</text>
+  <text x="64" y="502" font-size="16" fill="#0F172A">子组件 js：properties 里 playlist: { type: Object } 接收父组件传输的数据</text>
+  <text x="64" y="532" font-size="16" fill="#0F172A">子组件的 wxml 文件可直接引入数据（原文写作 playlist 双大括号）</text>
+  <rect x="40" y="582" width="1040" height="226" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="626" font-size="22" fill="#EA580C" font-weight="700">wx:key 与 async/await</text>
+  <text x="64" y="662" font-size="16" fill="#0F172A">wx:key：key 的值不建议使用 index，数据变化引起 dom 结构变化时 index 处不会随之变化</text>
+  <text x="64" y="692" font-size="16" fill="#0F172A">可以使用数据内部每项不一样的一个数值，如 id；原文示例 wx:key=url、wx:key=_id</text>
+  <text x="64" y="722" font-size="16" fill="#0F172A">原文注释：url 不需要双大括号，如使用 index 则需要双大括号</text>
+  <text x="64" y="752" font-size="16" fill="#0F172A">async/await：云函数里 Node 版本最低是 8.9，因此是天然支持的</text>
+  <text x="64" y="782" font-size="16" fill="#0F172A">小程序端 iOS 较低版本不支持，需引入 runtime.js，import regeneratorRuntime（必须命名为 regeneratorRuntime）</text>
+  <rect x="40" y="832" width="1040" height="286" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="876" font-size="22" fill="#2563EB" font-weight="700">云函数的使用与数据库操作</text>
+  <text x="64" y="912" font-size="16" fill="#0F172A">新建云函数：cloudfunctions 右键 新建 Node.js 云函数 &gt; 输入目录名 getPlaylist</text>
+  <text x="64" y="942" font-size="16" fill="#0F172A">装依赖：npm install --save request；npm install --save request-promise</text>
+  <text x="64" y="972" font-size="16" fill="#0F172A">上传并部署：云端安装依赖（不上传node_modules）；打开云开发控制台即可看到并测试</text>
+  <text x="64" y="1002" font-size="16" fill="#0F172A">数据库 &gt; 创建集合 &gt; playlist；db.collection('playlist')；MAX_LIMIT = 10</text>
+  <text x="64" y="1032" font-size="16" fill="#0F172A">单次获取有条数限制：云函数端最多 100 条，小程序端最多 20 条</text>
+  <text x="64" y="1062" font-size="16" fill="#0F172A">count() 取总条数 → Math.ceil(total/MAX_LIMIT) 批次 → skip/limit 取数 → Promise.all + reduce 拼接</text>
+  <text x="64" y="1092" font-size="16" fill="#0F172A">插入：playlistCollection.add，createTime 用 db.serverDate() 获取服务器时间；需要单条插入</text>
+  <rect x="40" y="1142" width="1040" height="196" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="1186" font-size="22" fill="#059669" font-weight="700">查询数据库与云函数调试</text>
+  <text x="64" y="1222" font-size="16" fill="#0F172A">云函数里用 TcbRouter({ event }) 初始化；app.router('list', async (ctx, next) 中查询</text>
+  <text x="64" y="1252" font-size="16" fill="#0F172A">skip(event.start).limit(event.count).orderBy('createTime','desc').get() 降序分页</text>
+  <text x="64" y="1282" font-size="16" fill="#0F172A">return app.serve() 必需返回</text>
+  <text x="64" y="1312" font-size="16" fill="#0F172A">云函数调试：云控制台中可对云函数进行云端测试；小程序调用后可查看云函数日志</text>
+  <rect x="40" y="1362" width="1040" height="226" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1406" font-size="22" fill="#EA580C" font-weight="700">原文后续小节一览（总结）</text>
+  <text x="64" y="1442" font-size="16" fill="#0F172A">定时触发云函数：云函数目录下新建 config.json 写 triggers（type 为 timer）；编辑后 上传触发器</text>
+  <text x="64" y="1472" font-size="16" fill="#0F172A">配置云函数超时时间：默认的超时时间 3 秒；云开发控制台 &gt; 云函数 &gt; 配置 &gt; 超时时间</text>
+  <text x="64" y="1502" font-size="16" fill="#0F172A">上拉加载与下拉刷新：enablePullDownRefresh、onPullDownRefresh、onReachBottom</text>
+  <text x="64" y="1532" font-size="16" fill="#0F172A">云函数路由优化 tcb-router：一个用户在一个云环境只能创建 50 个云函数；koa 风格路由库</text>
+  <text x="64" y="1562" font-size="16" fill="#0F172A">后续还覆盖 本地存储、背景播放音、组件生命周期、插槽slot 与《发现》《我的》页面、后台管理系统</text>
+</svg>

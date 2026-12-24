@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1388" width="1120" height="1388" role="img" aria-label="图 2：实战课程部分（一）：serverless 与云开发优势、云开发提供能力、appID、云开发项目默认目录结构、云开发环境与开发前的准备、project.config.json、app.json、代码规范。">
+  <title>小程序笔记（二）：实战课程部分（一）</title>
+  <desc>内容取自原文「serverless（无服务）」「云开发优势」「云开发提供能力」「appID」「云开发项目默认目录结构」「云开发环境」「开发前的准备」「project.config.json 文件说明」「app.json」「代码规范」小节。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1388" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">小程序笔记（二）：实战课程部分（一）</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「实战课程部分」前半：serverless、云开发能力、appID、默认目录结构、环境准备、app.json、代码规范</text>
+  <rect x="40" y="112" width="1040" height="196" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">serverless 与云开发优势</text>
+  <text x="64" y="192" font-size="16" fill="#0F172A">serverless（无服务）：函数即服务，不需要关心后端的IP地址、域名</text>
+  <text x="64" y="222" font-size="16" fill="#0F172A">只需要像调用普通函数一样既可以实现调用（原文用字）</text>
+  <text x="64" y="252" font-size="16" fill="#0F172A">云开发优势：快速上线、专注核心业务、独立开发一个完整的微信小程序</text>
+  <text x="64" y="282" font-size="16" fill="#0F172A">不需要学习新的语言，只需要会javascript、无需运维、节约成本、数据安全</text>
+  <rect x="40" y="332" width="1040" height="256" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="376" font-size="22" fill="#059669" font-weight="700">云开发提供能力</text>
+  <text x="64" y="412" font-size="16" fill="#0F172A">云函数：在云端运行的代码，微信私有协议天然鉴权（理解：相当于后端部分）</text>
+  <text x="64" y="442" font-size="16" fill="#0F172A">云数据库：一个既可以在小程序端操作又可以在云函数中操作的JSON数据库</text>
+  <text x="64" y="472" font-size="16" fill="#0F172A">云存储：在云端存储文件，可以在云端控制台可视化管理</text>
+  <text x="64" y="502" font-size="16" fill="#0F172A">云调用：基于云函数免鉴权使用小程序开放接口的能力（比如给用户推送消息等）</text>
+  <text x="64" y="532" font-size="16" fill="#0F172A">HTTP API：开发者可在已有服务器上访问云资源，实现与云开发的互通</text>
+  <text x="64" y="562" font-size="16" fill="#0F172A">原文补充作用：对原有传统模式下开发的小程序，可以与云开发进行互通</text>
+  <rect x="40" y="612" width="1040" height="256" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="656" font-size="22" fill="#2563EB" font-weight="700">appID 与云开发项目默认目录结构</text>
+  <text x="64" y="692" font-size="16" fill="#0F172A">appID：每个小程序唯一的id</text>
+  <text x="64" y="722" font-size="16" fill="#0F172A">cloudfunctions：云函数；callback 下有 config.json、index.js、package.json</text>
+  <text x="64" y="752" font-size="16" fill="#0F172A">其余云函数目录：echo、login、openapi</text>
+  <text x="64" y="782" font-size="16" fill="#0F172A">miniprogram：小程序；images 图片、pages 页面、style 样式</text>
+  <text x="64" y="812" font-size="16" fill="#0F172A">miniprogram 根目录：app.js 项目js、app.json 全局配置、app.wxss 项目样式</text>
+  <text x="64" y="842" font-size="16" fill="#0F172A">sitemap.json（小程序SEO相关）；project.config.json 项目配置</text>
+  <rect x="40" y="892" width="1040" height="196" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="936" font-size="22" fill="#059669" font-weight="700">云开发环境与开发前的准备</text>
+  <text x="64" y="972" font-size="16" fill="#0F172A">云开发可创建两个环境，建议一个为开发环境，一个为生产环境</text>
+  <text x="64" y="1002" font-size="16" fill="#0F172A">开发工具 &gt; 右上角详情 &gt; 本地设置 &gt; 调试基础库 设置为最新版本</text>
+  <text x="64" y="1032" font-size="16" fill="#0F172A">app.js &gt; wx.cloud.init &gt; env 设置环境ID</text>
+  <text x="64" y="1062" font-size="16" fill="#0F172A">project.config.json：miniprogramRoot 小程序前端代码目录、cloudfunctionRoot 云函数代码目录</text>
+  <rect x="40" y="1112" width="1040" height="256" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1156" font-size="22" fill="#EA580C" font-weight="700">app.json 与代码规范</text>
+  <text x="64" y="1192" font-size="16" fill="#0F172A">pages 设置页面，设置后会自动在pages目录下生成相应的目录和文件</text>
+  <text x="64" y="1222" font-size="16" fill="#0F172A">tabBar：color 文字颜色、selectedColor 文字选中颜色、list 按钮列表（2-5项）</text>
+  <text x="64" y="1252" font-size="16" fill="#0F172A">list 每项：pagePath 按钮对应页面、text 文字、iconPath、selectedIconPath 选中图标</text>
+  <text x="64" y="1282" font-size="16" fill="#0F172A">三个按钮：音乐 pages/playlist/playlist、发现 pages/blog/blog、我的 pages/profile/profile</text>
+  <text x="64" y="1312" font-size="16" fill="#0F172A">图标来自于 iconfont.cn：阿里巴巴图标库，包含矢量图标、字体图标、字体等</text>
+  <text x="64" y="1342" font-size="16" fill="#0F172A">代码规范：很多公司借鉴的代码规范 https://github.com/airbnb/javascript</text>
+</svg>
