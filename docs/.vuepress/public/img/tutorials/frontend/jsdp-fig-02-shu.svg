@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 750" width="1120" height="750" role="img" aria-label="图 2：设计模式之「术」按创建型、结构型、行为型三类划分，原文共列出 22 种模式。">
+  <title>JS 设计模式笔记（二）：设计模式之「术」三类</title>
+  <desc>内容取自原文「设计模式之“术”」一节：即最经典的 23种设计模式，按创建型、结构型、行为型划分；创建型 5 个、结构型 7 个、行为型 10 个，逐条合计 22 个。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="750" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">JS 设计模式笔记（二）：设计模式之「术」三类</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「设计模式之“术”」：最经典的 23种设计模式，按创建型、结构型、行为型划分</text>
+  <rect x="40" y="120" width="336" height="420" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="160" font-size="22" fill="#2563EB" font-weight="700">创建型（5 个）</text>
+  <text x="64" y="196" font-size="18" fill="#0F172A">1. 单例模式</text>
+  <text x="64" y="230" font-size="18" fill="#0F172A">2. 原型模式</text>
+  <text x="64" y="264" font-size="18" fill="#0F172A">3. 构造器模式</text>
+  <text x="64" y="298" font-size="18" fill="#0F172A">4. 工厂模式</text>
+  <text x="64" y="332" font-size="18" fill="#0F172A">5. 抽象工厂模式</text>
+  <rect x="392" y="120" width="336" height="420" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="416" y="160" font-size="22" fill="#059669" font-weight="700">结构型（7 个）</text>
+  <text x="416" y="196" font-size="18" fill="#0F172A">1. 桥接模式</text>
+  <text x="416" y="230" font-size="18" fill="#0F172A">2. 外观模式</text>
+  <text x="416" y="264" font-size="18" fill="#0F172A">3. 组合模式</text>
+  <text x="416" y="298" font-size="18" fill="#0F172A">4. 装饰器模式</text>
+  <text x="416" y="332" font-size="18" fill="#0F172A">5. 适配器模式</text>
+  <text x="416" y="366" font-size="18" fill="#0F172A">6. 代理模式</text>
+  <text x="416" y="400" font-size="18" fill="#0F172A">7. 享元模式</text>
+  <rect x="744" y="120" width="336" height="420" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="768" y="160" font-size="22" fill="#C2410C" font-weight="700">行为型（10 个）</text>
+  <text x="768" y="196" font-size="18" fill="#0F172A">1. 迭代器模式</text>
+  <text x="768" y="230" font-size="18" fill="#0F172A">2. 解释器模式</text>
+  <text x="768" y="264" font-size="18" fill="#0F172A">3. 观察者模式</text>
+  <text x="768" y="298" font-size="18" fill="#0F172A">4. 访问者模式</text>
+  <text x="768" y="332" font-size="18" fill="#0F172A">5. 状态模式</text>
+  <text x="768" y="366" font-size="18" fill="#0F172A">6. 备忘录模式</text>
+  <text x="768" y="400" font-size="18" fill="#0F172A">7. 策略模式</text>
+  <text x="768" y="434" font-size="18" fill="#0F172A">8. 模板方法模式</text>
+  <text x="768" y="468" font-size="18" fill="#0F172A">9. 职责链模式</text>
+  <text x="768" y="502" font-size="18" fill="#0F172A">10. 命令模式</text>
+  <rect x="40" y="564" width="1040" height="168" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="604" font-size="22" fill="#475569" font-weight="700">原文口径与数量核对</text>
+  <text x="64" y="638" font-size="16" fill="#0F172A">原文：即最经典的 23种设计模式。按创建型、结构型、行为型划分。</text>
+  <text x="64" y="668" font-size="16" fill="#0F172A">逐条数：创建型 5 + 结构型 7 + 行为型 10 = 22 个</text>
+  <text x="64" y="698" font-size="16" fill="#0F172A">原文字面写「23种」，三节实际列出 22 个（按原文保留，并对照注释）</text>
+</svg>

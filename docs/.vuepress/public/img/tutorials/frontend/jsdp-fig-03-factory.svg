@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-label="图 3：创建型工厂模式之简单工厂，从构造器模式的变与不变，到简单工厂把变的部分抽离成工厂函数，以及三类模式的小结与总结。">
+  <title>JS 设计模式笔记（三）：创建型的工厂模式与简单工厂</title>
+  <desc>内容取自原文「创建型：工厂模式-简单工厂——区分“变与不变”」与「小结：」：构造器模式、简单工厂模式、三类模式各自封装的变化，以及工厂模式就是将创建对象的过程单独封装。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="860" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">JS 设计模式笔记（三）：创建型的工厂模式与简单工厂</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「创建型：工厂模式-简单工厂——区分“变与不变”」与「小结：」</text>
+  <rect x="40" y="112" width="1040" height="198" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">构造器模式</text>
+  <text x="64" y="186" font-size="16" fill="#0F172A">先了解构造器模式：在 JS 中的构造函数即构造器，使用构造函数即使用构造器模式。</text>
+  <text x="64" y="216" font-size="16" fill="#0F172A">function User(name, age, career){ this.name = name; this.age = age; this.career = career }</text>
+  <text x="64" y="246" font-size="16" fill="#0F172A">const user = New User('张三', 18, '前端工程师')  // 原文首字母大写 New</text>
+  <text x="64" y="276" font-size="16" fill="#0F172A">变与不变：user 的属性(name, age, car)不变，即共性；变的是属性值，即个性。</text>
+  <rect x="40" y="334" width="1040" height="288" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="374" font-size="22" fill="#059669" font-weight="700">简单工厂模式</text>
+  <text x="64" y="408" font-size="16" fill="#0F172A">给 User 再加一个 work 字段：this.work = work</text>
+  <text x="64" y="438" font-size="16" fill="#0F172A">工厂函数 Factory(name, age, career)：将变的部分抽离出一个函数</text>
+  <text x="64" y="468" font-size="16" fill="#0F172A">switch(career) 分派职责：'coder' 写代码 / 写系分 / 修Bug</text>
+  <text x="64" y="498" font-size="16" fill="#0F172A">'product manager' 订会议室 / 写PRD / 催更；'boss' 喝茶 / 看报 / 见客户</text>
+  <text x="64" y="528" font-size="16" fill="#0F172A">其它工种的职责分配在原文里以注释占位（//case 'xxx': ...）</text>
+  <text x="64" y="558" font-size="16" fill="#0F172A">最后 return new User(name, age, career, work)</text>
+  <text x="64" y="588" font-size="16" fill="#0F172A">工厂模式就是将创建对象的过程单独封装。</text>
+  <rect x="40" y="646" width="1040" height="198" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="686" font-size="22" fill="#C2410C" font-weight="700">小结与总结</text>
+  <text x="64" y="720" font-size="16" fill="#0F172A">创建型模型封装了创建对象过程中的变化。</text>
+  <text x="64" y="750" font-size="16" fill="#0F172A">结构型模式封装了对象之间组合方式的变化。目的在于灵活的表达对象间的配合与依赖关系。</text>
+  <text x="64" y="780" font-size="16" fill="#0F172A">行为型模式将对象千变万化的行为进行抽离，确保安全、方便的更改。</text>
+  <text x="64" y="810" font-size="16" fill="#0F172A">总结：工厂模式就是将创建对象的过程单独封装。</text>
+</svg>

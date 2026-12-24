@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="图 1：前端工程师的成长论与设计模式之「道」的核心思想——封装变化，将变与不变分离。">
+  <title>JS 设计模式笔记（一）：成长论与设计模式之「道」</title>
+  <desc>内容取自原文「开篇：前端工程师的成长论」与「设计模式之“道”」两节：不变的东西是驾驭技术的能力（三个层次），设计模式是拿来主义，核心思想是封装变化，保证可维护性、可扩展性。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="800" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">JS 设计模式笔记（一）：成长论与设计模式之「道」</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「开篇：前端工程师的成长论」与「设计模式之“道”」</text>
+  <rect x="40" y="112" width="1040" height="288" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">开篇：前端工程师的成长论</text>
+  <text x="64" y="186" font-size="16" fill="#0F172A">决定一个前端工程师本质的，不是瞬息万变的技术点，而是「不变的东西」</text>
+  <text x="64" y="216" font-size="16" fill="#0F172A">「不变的东西」就是驾驭技术的能力，分为以下三个层次：</text>
+  <text x="64" y="246" font-size="16" fill="#0F172A">· 能用健壮的代码去解决具体的问题</text>
+  <text x="64" y="276" font-size="16" fill="#0F172A">· 能用抽象的思维去应对复杂的系统</text>
+  <text x="64" y="306" font-size="16" fill="#0F172A">· 能用工程化的思想去规划更大规模的业务</text>
+  <text x="64" y="336" font-size="16" fill="#475569">吴军：基础理论知识是一个人的基线，理论越强基线越高</text>
+  <text x="64" y="366" font-size="16" fill="#475569">很多绞尽脑汁得出的高深学问，不过是正规工程师看起来很自然的东西</text>
+  <rect x="40" y="424" width="1040" height="138" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="464" font-size="22" fill="#059669" font-weight="700">设计模式之「道」：拿来主义</text>
+  <text x="64" y="498" font-size="16" fill="#0F172A">设计模式是「拿来主义」。</text>
+  <text x="64" y="528" font-size="16" fill="#0F172A">如使用数学公式，不会从头推导一个公式。</text>
+  <rect x="40" y="586" width="1040" height="198" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="626" font-size="22" fill="#C2410C" font-weight="700">核心思想：封装变化</text>
+  <text x="64" y="660" font-size="16" fill="#0F172A">设计模式的核心思想——封装变化</text>
+  <text x="64" y="690" font-size="16" fill="#0F172A">保证可维护性、可扩展性</text>
+  <text x="64" y="720" font-size="16" fill="#0F172A">将变与不变分离，确保变化的部分灵活，不变的部分稳定</text>
+  <text x="64" y="750" font-size="16" fill="#0F172A">——这就是所谓的「健壮」的代码</text>
+</svg>
