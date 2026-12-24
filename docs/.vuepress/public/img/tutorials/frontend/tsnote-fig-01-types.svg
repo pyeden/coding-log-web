@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1558" width="1120" height="1558" role="img" aria-label="图 1：基础类型注解、类型推断与断言、对象函数数组类型、元组与接口要点。">
+  <title>TypeScript 笔记（一）：基础类型注解、元组与接口</title>
+  <desc>内容取自原文「类型注解」「元组」「接口」三节，包含基础类型注解、类型推断、类型断言、对象/函数/数组类型注解、元组与接口的写法。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1558" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">TypeScript 笔记（一）：基础类型注解、元组与接口</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「类型注解」「元组」「接口」三节；内容、代码与数字均来自原文，按原文顺序整理</text>
+  <rect x="40" y="112" width="1040" height="300" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">类型注解：基础类型、引用类型与其他</text>
+  <text x="64" y="186" font-size="16" fill="#0F172A">原文开篇：TypeScript 的类型校验是给程序员看的，在编译后不会存在 TS 代码</text>
+  <text x="64" y="216" font-size="16" fill="#0F172A">基础类型注解：:string、:number、:boolean、:null（只能是null值）、:undefined、:symbol</text>
+  <text x="64" y="246" font-size="16" fill="#0F172A">引用类型：:object（不常用，多使用接口来给对象进行类型注解）</text>
+  <text x="64" y="276" font-size="16" fill="#0F172A">其他：:any 任意类型；:void 空，用于函数的无返回值的注解</text>
+  <text x="64" y="306" font-size="16" fill="#0F172A">      :never 用于标注函数代码永远执行不完（如抛出错误的函数，死循环函数）</text>
+  <text x="64" y="336" font-size="16" fill="#0F172A">对象/函数/数组：对象字面量、object、接口、class、函数返回值五种检查写法</text>
+  <text x="64" y="366" font-size="16" fill="#0F172A">函数：返回值/void/never、参数对象、类型别名与接口函数类型、this 类型、函数重载</text>
+  <text x="64" y="396" font-size="16" fill="#0F172A">数组：number[]、联合类型数组、类型别名数组、class 数组；元组见下方卡片</text>
+  <rect x="40" y="428" width="1040" height="230" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="468" font-size="22" fill="#2563EB" font-weight="700">类型注解、类型推断、类型断言</text>
+  <text x="64" y="502" font-size="16" fill="#0F172A">类型注解：显式的标注类型；const myNumber: number = 123</text>
+  <text x="64" y="532" font-size="16" fill="#0F172A">类型推断：编辑器根据值来自动推断出类型（鼠标移到变量会显示类型的提示）</text>
+  <text x="64" y="562" font-size="16" fill="#0F172A">类型断言：告诉编译器「相信我，它就是这个类型」</text>
+  <text x="64" y="592" font-size="16" fill="#0F172A">const strLength: number = (someValue as string).length // 断言 someValue 是字符串类型</text>
+  <text x="64" y="622" font-size="16" fill="#0F172A">对象内断言：&lt;TestObj&gt;{ a: 'aaa' } 或 { a: 'aaa' } as TestObj</text>
+  <rect x="40" y="674" width="1040" height="250" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="714" font-size="22" fill="#059669" font-weight="700">对象的类型、函数的类型注解、数组的类型注解</text>
+  <text x="64" y="748" font-size="16" fill="#0F172A">对象的类型检查：对象字面量、:object、接口 Person、class Parson、函数返回值</text>
+  <text x="64" y="778" font-size="16" fill="#0F172A">函数的类型注解：getTotal2(...): number；sayHello(): void；setTimer(): never</text>
+  <text x="64" y="808" font-size="16" fill="#0F172A">参数对象：function add({ one, two }: {one: number, two: number})</text>
+  <text x="64" y="838" font-size="16" fill="#0F172A">函数类型：type Callback = (a: string) =&gt; string；interface ICallBack { (a: string): string }</text>
+  <text x="64" y="868" font-size="16" fill="#0F172A">this 类型：fn(this: TestObj, x: number)（this 非参数，只是给 this 类型注解）</text>
+  <text x="64" y="898" font-size="16" fill="#0F172A">函数重载：同名函数多套约定，实现用 any；interface Fn 也可声明重载</text>
+  <rect x="40" y="940" width="1040" height="140" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="980" font-size="22" fill="#059669" font-weight="700">类型断言的两种写法</text>
+  <text x="64" y="1014" font-size="16" fill="#0F172A">元素断言：(el as HTMLImageElement).src = 'xx' // 断言 el 就是图片元素类型</text>
+  <text x="64" y="1044" font-size="16" fill="#0F172A">对象断言：const obj = { test: &lt;TestObj&gt;{ a: 'aaa' } } 或 { a: 'aaa' } as TestObj</text>
+  <rect x="40" y="1096" width="1040" height="210" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="1136" font-size="22" fill="#C2410C" font-weight="700">元组：已知元素数量和类型的数组</text>
+  <text x="64" y="1170" font-size="16" fill="#0F172A">const xjj:(string | number)[] = ['a',22,'b'] // 规定整个数组当中可以有 string 或 number</text>
+  <text x="64" y="1200" font-size="16" fill="#0F172A">const xjj1: [string, number, number] = ['a', 22, 33] // 规定了数组每个元素对应位置的类型</text>
+  <text x="64" y="1230" font-size="16" fill="#0F172A">const xjj2: [string, number, number][] = [['a', 22, 33], ['a', 22, 33]] // CSV 方式，二维数组</text>
+  <text x="64" y="1260" font-size="16" fill="#0F172A">Note: 在开发中元祖的使用在相对少（原文「元祖」逐字保留）</text>
+  <rect x="40" y="1322" width="1040" height="220" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1362" font-size="22" fill="#475569" font-weight="700">接口：对象属性的类型描述</text>
+  <text x="64" y="1396" font-size="16" fill="#0F172A">接口必须是一个对象；类型别名可以直接是一个类型，如 type Girl = string</text>
+  <text x="64" y="1426" font-size="16" fill="#0F172A">readonly name: string 只读属性；waistline?: number 加问号表示是可选值</text>
+  <text x="64" y="1456" font-size="16" fill="#0F172A">[propname: string]: any 可以有不限制属性名的属性；say(): string 函数类型</text>
+  <text x="64" y="1486" font-size="16" fill="#0F172A">继承：interface Teacher extends Girl；class xiaojjj implements Girl</text>
+  <text x="64" y="1516" font-size="16" fill="#0F172A">可索引的类型：interface Arr { [index: number]: string }；myArr[1] 返回 string</text>
+</svg>

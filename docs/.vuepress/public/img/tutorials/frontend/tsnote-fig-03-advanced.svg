@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1700" width="1120" height="1700" role="img" aria-label="图 3：联合类型与类型保护、枚举、泛型、五种类型保护、类型操作与 tsconfig 要点及原文结构总结。">
+  <title>TypeScript 笔记（三）：联合类型、枚举、泛型与类型保护</title>
+  <desc>内容取自原文「联合类型和类型保护」「枚举」「泛型」「类型保护」「类型操作」「配置文件tsconfig.json」各节，并汇总原文小节与代码块数量。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }</style>
+  <rect width="1120" height="1700" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">TypeScript 笔记（三）：联合类型、枚举、泛型与类型保护</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文「联合类型和类型保护」「枚举」「泛型」「类型保护」「类型操作」与 tsconfig.json；末尾为结构总结</text>
+  <rect x="40" y="112" width="1040" height="170" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="152" font-size="22" fill="#2563EB" font-weight="700">联合类型和类型保护</text>
+  <text x="64" y="186" font-size="16" fill="#0F172A">联合类型：某个参数可以是多种类型；类型保护：参数属于某个类型才有相应的操作</text>
+  <text x="64" y="216" font-size="16" fill="#0F172A">interface Waiter / Teacher；function judgeWho(animal: (Waiter | Teacher))</text>
+  <text x="64" y="246" font-size="16" fill="#0F172A">断言 (animal as Teacher).skill()；'skill' in animal；first instanceof NumberObj</text>
+  <rect x="40" y="298" width="1040" height="200" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="338" font-size="22" fill="#C2410C" font-weight="700">枚举 Enum</text>
+  <text x="64" y="372" font-size="16" fill="#0F172A">enum Status { MASSAGE, SPA, DABAOJIAN } // 默认赋值 0、1、2；MASSAGE = 1 可从 1 开始</text>
+  <text x="64" y="402" font-size="16" fill="#0F172A">console.log(Status.MASSAGE, Status[0]) // 0, MASSAGE，可以通过下标反查</text>
+  <text x="64" y="432" font-size="16" fill="#0F172A">getStatus(status) 按 Status.MASSAGE / SPA / DABAOJIAN 返回 massage / spa / dabaojian</text>
+  <text x="64" y="462" font-size="16" fill="#0F172A">个人理解：约定一组可选的常量，使用常量名表示某个值的含义，增强可读性</text>
+  <rect x="40" y="514" width="1040" height="240" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="64" y="554" font-size="22" fill="#059669" font-weight="700">泛型：函数与 class 中使用</text>
+  <text x="64" y="588" font-size="16" fill="#0F172A">泛型最简单的理解：泛指的类型（类似函数中的形参与实参）</text>
+  <text x="64" y="618" font-size="16" fill="#0F172A">function join&lt;JSPang&gt;(first: JSPang, second: JSPang)；join&lt;string&gt;('jspang', '123')</text>
+  <text x="64" y="648" font-size="16" fill="#0F172A">function join2&lt;T,P&gt;(first: T, second: P)；join2(11, '22') // 泛型也支持类型推断</text>
+  <text x="64" y="678" font-size="16" fill="#0F172A">class SelectGirl&lt;T&gt; { constructor(private girls: T[]) { } getGirl(index: number): T }</text>
+  <text x="64" y="708" font-size="16" fill="#0F172A">class SelectGirl2&lt;T extends Girl&gt; // 泛型 T 中必须有一个 name 属性</text>
+  <text x="64" y="738" font-size="16" fill="#0F172A">注释：泛型的约束 &lt;T extends number | string&gt;；private 私有的参数，外部无法修改</text>
+  <rect x="40" y="770" width="1040" height="410" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="810" font-size="22" fill="#2563EB" font-weight="700">类型保护：触发条件与五种写法</text>
+  <text x="64" y="844" font-size="16" fill="#0F172A">触发条件：逻辑条件语句块 if、else、elseif；特定关键字 typeof、instanceof、in</text>
+  <text x="64" y="874" font-size="16" fill="#0F172A">typeof：function fn(a: string|number)；if (typeof a === 'string') a.substring(1)；else a.toFixed(1)</text>
+  <text x="64" y="904" font-size="16" fill="#0F172A">instanceof：function fn(a: Date|Array&lt;any&gt;)；if (a instanceof Array) a.push(1)；else a.getFullYear()</text>
+  <text x="64" y="934" font-size="16" fill="#0F172A">in：interface IA { x: string; y: string }、IB { a: string; b: string }；if ('x' in arg) 判断 IA</text>
+  <text x="64" y="964" font-size="16" fill="#0F172A">字面量：interface IA { type: 'IA' }、IB { type: 'IB' }；if (arg.type === 'IA') 缩窄类型</text>
+  <text x="64" y="994" font-size="16" fill="#0F172A">自定义：function canEach(data: any): data is Element[]|NodeList { return data.forEach !== undefined; }</text>
+  <text x="64" y="1024" font-size="16" fill="#0F172A">data is Element[]|NodeList 是一种类型谓词，格式为 xx is XX；返回这种类型的函数被识别为类型保护</text>
+  <text x="64" y="1054" font-size="16" fill="#0F172A">原文提醒：在 TypeScript 中条件语句块根据判断逻辑的结果缩小类型范围（有点类似断言）</text>
+  <rect x="40" y="1196" width="1040" height="260" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1236" font-size="22" fill="#475569" font-weight="700">类型操作：typeof、keyof、in 与 tsconfig.json</text>
+  <text x="64" y="1270" font-size="16" fill="#0F172A">typeof：获取数据的类型；let str = 'kkk'；type myType = typeof str（TS 的 typeof）</text>
+  <text x="64" y="1300" font-size="16" fill="#0F172A">keyof：获取类型的所有 key 的集合；type PersonKeys = keyof Person 等同 'name' | 'age'</text>
+  <text x="64" y="1330" font-size="16" fill="#0F172A">keyof typeof p1：先 typeof 将 p1 对象的类型取出，keyof 再取出 key 集合</text>
+  <text x="64" y="1360" font-size="16" fill="#0F172A">in：内部使用 for...in 对类型进行遍历；type NewPerson = { [k in PersonKeys]: string }</text>
+  <text x="64" y="1390" font-size="16" fill="#0F172A">tsconfig.json：此文件由命令 tsc -init 生成；target 指定 ECMAScript 目标版本</text>
+  <text x="64" y="1420" font-size="16" fill="#0F172A">module 指定模块代码生成；strict 启用所有严格类型检查选项；outDir/rootDir 指定输入输出目录</text>
+  <rect x="40" y="1472" width="1040" height="210" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1512" font-size="22" fill="#475569" font-weight="700">原文结构总结（命令实测）</text>
+  <text x="64" y="1546" font-size="16" fill="#0F172A">原文共 10 个 ## 级小节、13 个 ### 级小节、10 个 #### 级小节</text>
+  <text x="64" y="1576" font-size="16" fill="#0F172A">原文共 32 个代码块（31 个 typescript、1 个 json），代码块正文合计 753 行</text>
+  <text x="64" y="1606" font-size="16" fill="#0F172A">原文 1035 行 / 25393 字节，无图；三张图分别对应基础类型、class、联合/枚举/泛型/类型保护</text>
+  <text x="64" y="1636" font-size="16" fill="#0F172A">全篇主线：类型注解 → 元组/接口 → class → 联合/枚举/泛型 → 类型保护/类型操作 → tsconfig</text>
+</svg>
