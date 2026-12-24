@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1426" width="1120" height="1426" role="img" aria-label="图 3 Action 与 mapActions：context 与 store.dispatch 分发、mapActions 映射、Promise 与 async await 组合 Action，以及全节总结与原文数字">
+  <title>图 3 Action 与 mapActions / 组合 Action + 总结</title>
+  <desc>图 3 分三块：① Action 两点不同、context 对象、store.dispatch 分发与载荷/对象形式、购物车示例；② mapActions 映射、store.dispatch 返回 Promise、actionB 与 async/await 组合 Action、跨模块触发多个 action 的引用块；③ 总结 state 到 getter 到 mutation 到 action 的链路，并列出原文 16531 字节、635 行、39 个代码块、3 个二级标题、4 个三级标题、16 个四级标题、0 张图，下一篇为 Vue中的防抖函数封装和使用。</desc>
+  <rect width="1120" height="1426" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 Action 与 mapActions / 组合 Action + 总结</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「Action」一节：context、dispatch、mapActions、Promise 与 async/await</text>
+    <rect x="40" y="124" width="1040" height="510" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① Action 与分发：提交 mutation、可异步、context、store.dispatch</text>
+    <rect x="64" y="188" width="992" height="324" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="218">actions: {</text>
+    <text x="88" y="248">  increment (context) { context.commit('increment') },</text>
+    <text x="88" y="278">  increment ({ commit }) { commit('increment') },</text>
+    <text x="88" y="308">  incrementAsync ({ commit }) {</text>
+    <text x="88" y="338">    setTimeout(() =&gt; { commit('increment') }, 1000)</text>
+    <text x="88" y="368">  }</text>
+    <text x="88" y="398">}</text>
+    <text x="88" y="428">store.dispatch('increment')</text>
+    <text x="88" y="458">store.dispatch('incrementAsync', { amount: 10 })</text>
+    <text x="88" y="488">store.dispatch({ type: 'incrementAsync', amount: 10 })</text>
+    </g>
+    <text x="64" y="554" font-size="16" fill="#1E293B">不同点：Action 提交的是 mutation，而不是直接变更状态；Action 可以包含任意异步操作。</text>
+    <text x="64" y="582" font-size="16" fill="#1E293B">Action 函数接受与 store 实例具有相同方法和属性的 context 对象（commit / state / getters）。</text>
+    <text x="64" y="610" font-size="16" fill="#475569">购物车示例涉及调用异步 API 和分发多重 mutation：checkout ({ commit, state }, products)。</text>
+    <rect x="40" y="658" width="1040" height="510" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="702" font-size="22" fill="#059669" font-weight="700">② mapActions 与组合 Action：Promise / .then / async-await</text>
+    <rect x="64" y="722" width="992" height="324" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="752">...mapActions(['increment', 'incrementBy'])</text>
+    <text x="88" y="782">...mapActions({ add: 'increment' })</text>
+    <text x="88" y="812">store.dispatch('actionA').then(() =&gt; { /* ... */ })</text>
+    <text x="88" y="842">actionB ({ dispatch, commit }) {</text>
+    <text x="88" y="872">  return dispatch('actionA').then(() =&gt; { commit('someOtherMutation') })</text>
+    <text x="88" y="902">}</text>
+    <text x="88" y="932">async actionB ({ dispatch, commit }) {</text>
+    <text x="88" y="962">  await dispatch('actionA')</text>
+    <text x="88" y="992">  commit('gotOtherData', await getOtherData())</text>
+    <text x="88" y="1022">}</text>
+    </g>
+    <text x="64" y="1088" font-size="16" fill="#1E293B">mapActions 将组件的 methods 映射为 store.dispatch 调用（需要先在根节点注入 store）。</text>
+    <text x="64" y="1116" font-size="16" fill="#1E293B">store.dispatch 可以处理 action 返回的 Promise，并且仍旧返回 Promise；async/await 可组合 action。</text>
+    <text x="64" y="1144" font-size="16" fill="#C2410C">引用块：store.dispatch 在不同模块中可触发多个 action，全部完成后返回的 Promise 才会执行。</text>
+    <rect x="40" y="1192" width="1040" height="214" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1236" font-size="22" fill="#EA580C" font-weight="700">③ 总结：state → getter → mutation → action + 原文数字</text>
+    <text x="64" y="1298" font-size="16" fill="#1E293B">State 单一状态树 → Getter 派生并缓存 → Mutation 唯一改状态且同步 → Action 提交 mutation 可异步 → dispatch 分发。</text>
+    <text x="64" y="1326" font-size="16" fill="#1E293B">组件侧：computed 读 state / getters；methods 用 commit 提交、用 dispatch 分发；mapX 辅助函数负责映射。</text>
+    <text x="64" y="1354" font-size="16" fill="#1E293B">原文数字：16531 字节、635 行、39 个代码块（36 js / 1 sh / 1 bash / 1 vue）、0 张图、3 个 ## / 4 个 ### / 16 个 ####</text>
+    <text x="64" y="1382" font-size="16" fill="#475569">下一篇：Vue中的防抖函数封装和使用 /pages/fb08e252dfd8fdfd</text>
+  </g>
+</svg>

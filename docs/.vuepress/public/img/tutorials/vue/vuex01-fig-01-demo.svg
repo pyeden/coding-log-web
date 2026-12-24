@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1516" width="1120" height="1516" role="img" aria-label="图 1 Vuex 使用过程演示：创建项目与安装 vuex、store/index.js 的 state 与 mutations、main.js 注入 store、组件 commit 提交与 computed 读取，并附原文数字">
+  <title>图 1 Vuex 使用过程演示：创建项目 → 注入 store → 提交与读取</title>
+  <desc>图 1 分三块：① 创建项目 vue create vuex-test、cd vuex-test、npm run serve 与安装 npm i vuex -S；② store/index.js 中 Vue.use(Vuex)、new Vuex.Store 的 state count: 0 与 mutations increment、export default store；③ main.js 注入 store 后组件 this.$store.commit(increment) 与 computed 读取 this.$store.state.count，引用块说 state 状态的改变会触发 computed 的重新计算；原文 16531 字节、635 行、39 个代码块、3 个二级标题、4 个三级标题、16 个四级标题、0 张图。</desc>
+  <rect width="1120" height="1516" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 Vuex 使用过程演示：创建项目 → 注入 store → 提交与读取</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「Vuex使用过程演示」的链路：store/index.js、main.js、组件三段代码</text>
+    <rect x="40" y="124" width="1040" height="302" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① 创建项目与安装 vuex（原文前两个代码块）</text>
+    <rect x="64" y="188" width="992" height="144" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="218">vue create vuex-test</text>
+    <text x="88" y="248">cd vuex-test</text>
+    <text x="88" y="278">npm run serve</text>
+    <text x="88" y="308">npm i vuex -S</text>
+    </g>
+    <text x="64" y="374" font-size="16" fill="#1E293B">前三行是「创建项目:」的 sh 代码块，第四行是「安装 vuex:」的 bash 代码块。</text>
+    <text x="64" y="402" font-size="16" fill="#475569">原文：以 vue-cli3 新创建出来的项目为例，演示Vuex的使用过程。</text>
+    <rect x="40" y="450" width="1040" height="602" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="494" font-size="22" fill="#059669" font-weight="700">② store/index.js：Vuex.Store 容器里的 state 与 mutations</text>
+    <rect x="64" y="514" width="992" height="444" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="544">import Vue from 'vue'</text>
+    <text x="88" y="574">import Vuex from 'vuex'</text>
+    <text x="88" y="604">Vue.use(Vuex)</text>
+    <text x="88" y="634">const store = new Vuex.Store({ // 容器</text>
+    <text x="88" y="664">    state: { // 状态</text>
+    <text x="88" y="694">        count: 0</text>
+    <text x="88" y="724">    },</text>
+    <text x="88" y="754">    mutations: { // 变化</text>
+    <text x="88" y="784">        increment (state){</text>
+    <text x="88" y="814">            state.count++</text>
+    <text x="88" y="844">        }</text>
+    <text x="88" y="874">    }</text>
+    <text x="88" y="904">})</text>
+    <text x="88" y="934">export default store // 导出</text>
+    </g>
+    <text x="64" y="1000" font-size="16" fill="#1E293B">原文注释：容器（构造函数Store开头大写）、状态、变化（使用mutations提交改变是为了方便追踪变化记录）。</text>
+    <text x="64" y="1028" font-size="16" fill="#475569">state 里只有 count: 0；mutations 里只有 increment (state){ state.count++ }；最后导出 store。</text>
+    <rect x="40" y="1076" width="1040" height="420" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1120" font-size="22" fill="#EA580C" font-weight="700">③ main.js 注入 store → 组件 commit 提交 → computed 读取</text>
+    <rect x="64" y="1140" width="992" height="234" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="1170">import store from './store'</text>
+    <text x="88" y="1200">new Vue({ router, store, render: h =&gt; h(App) }).$mount('#app')</text>
+    <text x="88" y="1230">this.$store.commit('increment')</text>
+    <text x="88" y="1260">console.log(this.$store.state.count)</text>
+    <text x="88" y="1290">computed: {</text>
+    <text x="88" y="1320">  count() { return this.$store.state.count }</text>
+    <text x="88" y="1350">}</text>
+    </g>
+    <text x="64" y="1416" font-size="16" fill="#1E293B">main.js 注入 store，使所有 vue 组件能够使用 vuex；组件方法里 commit，模板里用 count。</text>
+    <text x="64" y="1444" font-size="16" fill="#C2410C">引用块原文：state状态的改变会触发computed的重新计算</text>
+    <text x="64" y="1472" font-size="16" fill="#475569">原文数字：16531 字节、635 行、39 个代码块（36 js / 1 sh / 1 bash / 1 vue）、0 张图、3 个 ## / 4 个 ### / 16 个 ####</text>
+  </g>
+</svg>

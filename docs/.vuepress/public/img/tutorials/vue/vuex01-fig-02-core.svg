@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1630" width="1120" height="1630" role="img" aria-label="图 2 核心概念 State Getter Mutation：单一状态树与 mapState、Getter 的属性访问与方法访问及 mapGetters、Mutation 的提交载荷与响应规则及 mapMutations">
+  <title>图 2 核心概念：State / Getter / Mutation（配合辅助函数要点）</title>
+  <desc>图 2 分三块：① State 单一状态树与 mapState 的箭头函数、字符串别名、常规函数、字符串数组与对象展开；② Getter 是 store 的计算属性，属性访问缓存、方法访问不缓存，mapGetters 可对象改名；③ Mutation 用 store.commit 提交，含载荷、对象风格、Vue.set 与新对象替换的响应规则、常量事件类型、必须同步与 mapMutations。</desc>
+  <rect width="1120" height="1630" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 核心概念：State / Getter / Mutation（配合辅助函数要点）</text>
+    <text x="40" y="96" font-size="18" fill="#475569">原文「核心概念」下三节：State、Getter、Mutation 与其 mapX 辅助函数</text>
+    <rect x="40" y="124" width="1040" height="480" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="168" font-size="22" fill="#2563EB" font-weight="700">① State：单一状态树 + mapState 的取值写法与对象展开</text>
+    <rect x="64" y="188" width="992" height="294" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="218">computed: mapState({</text>
+    <text x="88" y="248">  count: state =&gt; state.count,</text>
+    <text x="88" y="278">  countAlias: 'count',</text>
+    <text x="88" y="308">  countPlusLocalState (state) {</text>
+    <text x="88" y="338">    return state.count + this.localCount</text>
+    <text x="88" y="368">  }</text>
+    <text x="88" y="398">})</text>
+    <text x="88" y="428">computed: mapState(['count'])</text>
+    <text x="88" y="458">...mapState({ /* 混入到外部对象中 */ })</text>
+    </g>
+    <text x="64" y="524" font-size="16" fill="#1E293B">原文：Vuex 使用单一状态树，每个应用将仅仅包含一个 store 实例。</text>
+    <text x="64" y="552" font-size="16" fill="#1E293B">mapState 参数内三种方式都是获取 count 的值；也可传字符串数组；对象展开运算符把返回对象混入外部对象。</text>
+    <text x="64" y="580" font-size="16" fill="#475569">组件仍然保有局部状态：严格属于单个组件的状态，最好还是作为组件的局部状态。</text>
+    <rect x="40" y="628" width="1040" height="480" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="672" font-size="22" fill="#059669" font-weight="700">② Getter：store 的计算属性 + 属性/方法访问 + mapGetters</text>
+    <rect x="64" y="692" width="992" height="294" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="722">getters: {</text>
+    <text x="88" y="752">  doneTodos: state =&gt; state.todos.filter(todo =&gt; todo.done),</text>
+    <text x="88" y="782">  doneTodosCount: (state, getters) =&gt; getters.doneTodos.length,</text>
+    <text x="88" y="812">  getTodoById: (state) =&gt; (id) =&gt; state.todos.find(todo =&gt; todo.id === id)</text>
+    <text x="88" y="842">}</text>
+    <text x="88" y="872">store.getters.doneTodos</text>
+    <text x="88" y="902">store.getters.getTodoById(2)</text>
+    <text x="88" y="932">...mapGetters(['doneTodosCount', 'anotherGetter'])</text>
+    <text x="88" y="962">...mapGetters({ doneCount: 'doneTodosCount' })</text>
+    </g>
+    <text x="64" y="1028" font-size="16" fill="#1E293B">属性访问：getter 作为 Vue 的响应式系统的一部分缓存其中的。</text>
+    <text x="64" y="1056" font-size="16" fill="#1E293B">方法访问：每次都会去进行调用，而不会缓存结果；返回一个函数即可给 getter 传参。</text>
+    <text x="64" y="1084" font-size="16" fill="#475569">mapGetters 仅仅是将 store 中的 getter 映射到局部计算属性；对象形式可另取名字。</text>
+    <rect x="40" y="1132" width="1040" height="478" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="1176" font-size="22" fill="#EA580C" font-weight="700">③ Mutation：store.commit + 载荷/对象/响应规则/常量/同步 + mapMutations</text>
+    <rect x="64" y="1196" width="992" height="264" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+    <g font-family="'SFMono-Regular', Menlo, Consolas, 'PingFang SC', monospace" font-size="16" fill="#1E293B">
+    <text x="88" y="1226">store.commit('increment')</text>
+    <text x="88" y="1256">store.commit('increment', { amount: 10 })</text>
+    <text x="88" y="1286">store.commit({ type: 'increment', amount: 10 })</text>
+    <text x="88" y="1316">Vue.set(obj, 'newProp', 123)</text>
+    <text x="88" y="1346">state.obj = { ...state.obj, newProp: 123 }</text>
+    <text x="88" y="1376">mutations: { [SOME_MUTATION] (state) { /* mutate state */ } }</text>
+    <text x="88" y="1406">...mapMutations(['increment', 'incrementBy'])</text>
+    <text x="88" y="1436">...mapMutations({ add: 'increment' })</text>
+    </g>
+    <text x="64" y="1502" font-size="16" fill="#1E293B">Mutation 是更改 store 中状态的唯一方法；要唤醒 handler，需以相应 type 调用 store.commit。</text>
+    <text x="64" y="1530" font-size="16" fill="#1E293B">载荷通常是对象；对象风格提交时整个对象作为载荷传给 mutation 函数；mutation 必须是同步函数。</text>
+    <text x="64" y="1558" font-size="16" fill="#1E293B">响应规则：提前初始化所有属性；加新属性用 Vue.set 或以新对象替换老对象；常量替代事件类型。</text>
+    <text x="64" y="1586" font-size="16" fill="#475569">mapMutations 把组件 methods 映射为 store.commit 调用（需要在根节点注入 store）。</text>
+  </g>
+</svg>
