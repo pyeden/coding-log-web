@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1030" width="1120" height="1030" role="img" aria-label="图 1 为什么需要防抖：搜索框中每改变一个数值就请求一次搜索接口，快速改变数值时并不需要多次请求接口，这就需要一个防抖函数，附原文实测数字">
+  <title>图 1 为什么需要防抖</title>
+  <desc>图 1 分三块：① 问题——搜索框每改变一个数值就请求一次搜索接口，连续输入会连发多次请求；② 想要的效果——用 debounce 把 this.$emit 包起来，原文示例传 200，注释说明因为要做防抖处理，防止在快速输入时多次请求接口；③ 原文数字——0 个 ##、1 个 ###、1 个 js 围栏代码块、0 张图、1113 字节、54 行。</desc>
+  <rect width="1120" height="1030" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 1 为什么需要防抖：搜索框每改一个数值就请求一次接口</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：如搜索框中，每改变一个数值就请求一次搜索接口</text>
+    <rect x="40" y="116" width="1040" height="310" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 问题：快速改变数值时，每次输入都触发一次请求</text>
+    <text x="64" y="199" font-size="17" fill="#1E293B">原文举例：如搜索框中，每改变一个数值就请求一次搜索接口</text>
+    <rect x="64" y="211" width="992" height="106" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="241" font-size="16" fill="#1E293B">输入「a」   → 请求搜索接口（第 1 次）</text>
+    <text x="86" y="269" font-size="16" fill="#1E293B">输入「ab」  → 请求搜索接口（第 2 次）</text>
+    <text x="86" y="297" font-size="16" fill="#1E293B">输入「abc」 → 请求搜索接口（第 3 次）</text>
+    <text x="64" y="349" font-size="17" fill="#1E293B">原文：当快速的改变数值时并不需要多次请求接口</text>
+    <text x="64" y="383" font-size="17" fill="#1E293B">结论：这就需要一个防抖函数</text>
+    <rect x="40" y="450" width="1040" height="330" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="490" font-size="22" fill="#059669" font-weight="700">② 想要的效果：连续输入只在停下来后请求一次</text>
+    <text x="64" y="533" font-size="17" fill="#1E293B">用 debounce 把请求函数包起来：每次输入都会调用被包装的函数，</text>
+    <text x="64" y="564" font-size="17" fill="#1E293B">但只有最后一次会在间隔时间到后执行。</text>
+    <rect x="64" y="580" width="992" height="100" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="610" font-size="16" fill="#1E293B">this.$watch('query', debounce((newQuery) =&gt; {</text>
+    <text x="86" y="638" font-size="16" fill="#1E293B">  this.$emit('query', newQuery)</text>
+    <text x="86" y="666" font-size="16" fill="#1E293B">}, 200))</text>
+    <text x="64" y="718" font-size="17" fill="#1E293B">注释：因为要做防抖处理，防止在快速输入时多次请求接口</text>
+    <text x="64" y="750" font-size="17" fill="#1E293B">200 就是 delay：原文使用示例里传给 debounce 的间隔时间。</text>
+    <rect x="40" y="804" width="1040" height="206" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="844" font-size="22" fill="#EA580C" font-weight="700">③ 原文数字（命令实测）与本页安排</text>
+    <text x="64" y="887" font-size="17" fill="#1E293B">原文 0 个 ## 标题、1 个 ###（相关文章）、1 个 js 围栏代码块、0 张图</text>
+    <text x="64" y="918" font-size="17" fill="#1E293B">1113 字节、54 行、1 条外链；本页新增 3 张 SVG、1 个承接用 ## 标题</text>
+    <text x="64" y="949" font-size="17" fill="#1E293B">读图顺序：图 1 问题 → 图 2 debounce 封装原理 → 图 3 在 Vue 中使用与总结</text>
+    <text x="64" y="980" font-size="17" fill="#1E293B">原文文字与代码块逐字保留，只插入图与骨架。</text>
+  </g>
+</svg>

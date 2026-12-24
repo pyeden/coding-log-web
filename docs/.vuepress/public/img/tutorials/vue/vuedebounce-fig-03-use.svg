@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120" role="img" aria-label="图 3 在 Vue 中使用防抖：import debounce，在 created 里 this.$watch query 套 debounce 200ms 后 emit，附全篇总结与原文实测数字">
+  <title>图 3 在 Vue 中的使用与总结</title>
+  <desc>图 3 分三块：① 引入——import { debounce } from 工具文件；② 使用——created 里 this.$watch('query', debounce((newQuery) =&gt; { this.$emit('query', newQuery) }, 200))，注释回答为什么不直接在 watch 里面写；③ 总结与原文数字——0 个 ##、1 个 ###（相关文章）、1 个 js 围栏代码块、0 张图、1113 字节、54 行，以及本页新增数量。</desc>
+  <rect width="1120" height="1120" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 3 在 Vue 中使用防抖：created + $watch + debounce(..., 200)</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：this.$watch('query', debounce((newQuery) =&gt; { this.$emit('query', newQuery) }, 200))</text>
+    <rect x="40" y="116" width="1040" height="196" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 引入：从工具文件引入 debounce</text>
+    <rect x="64" y="172" width="992" height="58" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="208" font-size="16" fill="#1E293B">import { debounce } from '@/common/js/util'</text>
+    <text x="64" y="262" font-size="17" fill="#1E293B">原文用「//使用：」把封装与用法接在同一个代码块里，中间留了 4 个空行。</text>
+    <rect x="40" y="336" width="1040" height="440" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="376" font-size="22" fill="#059669" font-weight="700">② 使用：created 里 $watch 一个防抖后的回调</text>
+    <rect x="64" y="392" width="992" height="284" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="420" font-size="16" fill="#1E293B">created() {</text>
+    <text x="86" y="448" font-size="16" fill="#1E293B">    /**</text>
+    <text x="86" y="476" font-size="16" fill="#1E293B">     * 为什么不直接在watch里面写？？？</text>
+    <text x="86" y="504" font-size="16" fill="#1E293B">     * 因为要做防抖处理，防止在快速输入时多次请求接口</text>
+    <text x="86" y="532" font-size="16" fill="#1E293B">     */</text>
+    <text x="86" y="560" font-size="16" fill="#1E293B">    this.$watch('query', debounce((newQuery) =&gt; {</text>
+    <text x="86" y="588" font-size="16" fill="#1E293B">      this.$emit('query', newQuery)</text>
+    <text x="86" y="616" font-size="16" fill="#1E293B">    }, 200))</text>
+    <text x="86" y="644" font-size="16" fill="#1E293B">  }</text>
+    <text x="64" y="712" font-size="17" fill="#1E293B">为什么不直接在 watch 里面写？原文注释回答：因为要做防抖处理，防止在快速输入时多次请求接口。</text>
+    <text x="64" y="744" font-size="17" fill="#1E293B">query 变化时调用 debounce 返回的函数，200ms 后 this.$emit('query', newQuery)。</text>
+    <rect x="40" y="800" width="1040" height="300" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="840" font-size="22" fill="#EA580C" font-weight="700">③ 全篇总结 + 原文数字（命令实测）</text>
+    <text x="64" y="882" font-size="17" fill="#1E293B">防抖：原文「如搜索框中，每改变一个数值就请求一次搜索接口」→「这就需要一个防抖函数」。</text>
+    <text x="64" y="913" font-size="17" fill="#1E293B">封装：debounce(func, delay) 用 timer；if (timer) clearTimeout(timer)；再 setTimeout。</text>
+    <text x="64" y="944" font-size="17" fill="#1E293B">执行：到 delay 后 func.apply(this, args)；使用示例里 delay 传的是 200。</text>
+    <text x="64" y="975" font-size="17" fill="#1E293B">使用：created 里 this.$watch('query', debounce(..., 200))，再 this.$emit('query', newQuery)。</text>
+    <text x="64" y="1006" font-size="17" fill="#1E293B">原文数字：0 个 ##、1 个 ###（相关文章）、1 个 js 围栏代码块、0 张图、1113 字节、54 行</text>
+    <text x="64" y="1037" font-size="17" fill="#1E293B">本页新增：1 个承接用 ## 标题、3 张 SVG、读图指引 9 条、练习 3 个、自检 5 题、术语表 16 条</text>
+    <text x="64" y="1068" font-size="17" fill="#1E293B">相关文章：防抖与节流函数（xugaoyi.com）；下一篇：《JavaScript高级程序设计》笔记</text>
+  </g>
+</svg>

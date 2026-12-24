@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1164" width="1120" height="1164" role="img" aria-label="图 2 debounce 封装原理：let timer 在返回的函数外面，每次调用先用 clearTimeout 取消上一次，再用 setTimeout 到 delay 后执行 func.apply(this, args)，附原文实测数字">
+  <title>图 2 debounce 封装原理</title>
+  <desc>图 2 分三块：① 外层——debounce(func, delay) 里 let timer 与 return function (...args)，timer 每次调用共用；② 内层——if (timer) clearTimeout(timer) 再 timer = setTimeout 到 delay 后 func.apply(this, args)；③ 连续输入时序——第一次输入直接 setTimeout，快速再输入时 clearTimeout 重新计时，最后停下来 200ms 才执行，附原文数字 0 个 ##、1 个 ###、1 个 js 围栏代码块、0 张图、1113 字节、54 行。</desc>
+  <rect width="1120" height="1164" fill="#ffffff"/>
+  <g font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="58" font-size="30" fill="#1E293B" font-weight="700">图 2 debounce 封装原理：闭包里的 timer 与 clearTimeout</text>
+    <text x="40" y="94" font-size="18" fill="#475569">原文：export function debounce(func, delay) { // func 函数 delay间隔时间</text>
+    <rect x="40" y="116" width="1040" height="350" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="64" y="156" font-size="22" fill="#2563EB" font-weight="700">① 外层：参数与返回的函数（共用一个 timer）</text>
+    <rect x="64" y="172" width="992" height="190" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="86" y="200" font-size="16" fill="#1E293B">export function debounce(func, delay) { // func 函数 delay间隔时间</text>
+    <text x="86" y="228" font-size="16" fill="#1E293B">  let timer</text>
+    <text x="86" y="256" font-size="16" fill="#1E293B">  return function (...args) {</text>
+    <text x="86" y="284" font-size="16" fill="#1E293B">    // 每次调用都从这里进来</text>
+    <text x="86" y="312" font-size="16" fill="#1E293B">  }</text>
+    <text x="86" y="340" font-size="16" fill="#1E293B">}</text>
+    <text x="64" y="394" font-size="17" fill="#1E293B">原文注释：func 函数 delay间隔时间 —— func 是要执行的函数，delay 是间隔时间。</text>
+    <text x="64" y="426" font-size="17" fill="#1E293B">let timer 写在 return 的函数外面：每次调用返回的函数，用的都是同一个 timer。</text>
+    <rect x="40" y="490" width="1040" height="360" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="64" y="530" font-size="22" fill="#059669" font-weight="700">② 内层：每次调用先清掉上一次，再重新计时</text>
+    <rect x="64" y="546" width="992" height="196" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <text x="86" y="576" font-size="16" fill="#1E293B">  if (timer) {</text>
+    <text x="86" y="604" font-size="16" fill="#1E293B">    clearTimeout(timer)</text>
+    <text x="86" y="632" font-size="16" fill="#1E293B">  }</text>
+    <text x="86" y="660" font-size="16" fill="#1E293B">  timer = setTimeout(() =&gt; {</text>
+    <text x="86" y="688" font-size="16" fill="#1E293B">    func.apply(this, args)</text>
+    <text x="86" y="716" font-size="16" fill="#1E293B">  }, delay)</text>
+    <text x="64" y="776" font-size="17" fill="#1E293B">timer 有值就 clearTimeout(timer)，把上一次还没执行的定时取消。</text>
+    <text x="64" y="808" font-size="17" fill="#1E293B">然后 setTimeout 重新计时：到 delay 毫秒后执行 func.apply(this, args)。</text>
+    <rect x="40" y="874" width="1040" height="270" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="64" y="914" font-size="22" fill="#EA580C" font-weight="700">③ 一次连续输入的时序（delay = 200ms）</text>
+    <text x="64" y="952" font-size="17" fill="#1E293B">第 1 次输入：timer 还是空 → 直接 setTimeout，200ms 后执行</text>
+    <text x="64" y="982" font-size="17" fill="#1E293B">t=0ms    记下 timer = setTimeout(..., 200)</text>
+    <text x="64" y="1012" font-size="17" fill="#1E293B">t=120ms  第 2 次输入（快速）：timer 有值 → clearTimeout(timer)，再重新计时</text>
+    <text x="64" y="1042" font-size="17" fill="#1E293B">t=320ms  不再输入 → 最后一次的 200ms 到 → func.apply(this, args)</text>
+    <text x="64" y="1072" font-size="17" fill="#1E293B">结果：快速改变数值时只有最后一次执行，不会多次请求接口</text>
+    <text x="64" y="1104" font-size="17" fill="#1E293B">原文数字：0 个 ##、1 个 ###、1 个 js 围栏代码块、0 张图、1113 字节、54 行</text>
+  </g>
+</svg>
