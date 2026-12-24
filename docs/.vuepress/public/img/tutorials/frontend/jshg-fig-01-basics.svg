@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1552" width="1120" height="1552" role="img" aria-label="图 1：第 1–4 章核心速览，包含 JavaScript 组成、script 属性、基本概念与变量作用域内存。">
+  <title>《JavaScript高级程序设计》笔记（一）：第 1–4 章核心速览</title>
+  <desc>内容取自原文第 1–4 章：JavaScript 简介、在 HTML 中使用 JavaScript、基本概念、变量、作用域和内存问题；数字与示例按原文记录。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1552" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">《JavaScript高级程序设计》笔记（一）：第 1–4 章核心速览</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文第 1–4 章；图中内容、数字与代码均来自原文，按原文顺序整理</text>
+
+  <rect x="40" y="112" width="1040" height="190" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="156" font-size="22" fill="#1D4ED8" font-weight="700">第 1 章  JavaScript 简介</text>
+  <text x="64" y="190" font-size="16" fill="#0F172A">1995 年诞生；完整 JavaScript = ECMAScript（核心）+ DOM + BOM</text>
+  <text x="64" y="220" font-size="16" fill="#0F172A">DOM = 文档对象模型；BOM = 浏览器对象模型</text>
+  <text x="64" y="250" font-size="16" fill="#0F172A">宿主环境：浏览器、Node、flash</text>
+  <text x="64" y="280" font-size="16" fill="#0F172A">ECMAScript 规定：语法、类型、语句、关键字、保留字、操作符、对象</text>
+  <rect x="40" y="318" width="1040" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="362" font-size="22" fill="#1D4ED8" font-weight="700">第 2 章 在 HTML 中使用 JavaScript：script 的常见属性</text>
+  <text x="64" y="396" font-size="16" fill="#0F172A">async：立即下载脚本，不妨碍页面的其他操作（异步下载）</text>
+  <text x="64" y="426" font-size="16" fill="#0F172A">  无法保证每个 js 的顺序；用于互不依赖的 js；主要目的是不让页面等 js</text>
+  <text x="64" y="456" font-size="16" fill="#0F172A">defer：延迟到文档完全解析和显示之后再执行，在 &lt;/html&gt; 标签之后执行</text>
+  <text x="64" y="486" font-size="16" fill="#0F172A">src：外部文件链接；type：编写代码使用的脚本语言的内容类型</text>
+  <text x="64" y="516" font-size="16" fill="#0F172A">  type 常见值：text/javascript</text>
+  <rect x="40" y="554" width="1040" height="490" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="598" font-size="22" fill="#1D4ED8" font-weight="700">第 3 章 基本概念</text>
+  <text x="64" y="632" font-size="16" fill="#0F172A">语法借鉴 C 语言；区分大小写；标识符是变量、函数、属性的名字</text>
+  <text x="64" y="662" font-size="16" fill="#0F172A">标识符首字符：字母、下划线或美元符号；其他字符可含数字；严格模式："use strict"</text>
+  <text x="64" y="692" font-size="16" fill="#0F172A">基本数据类型：Undefined、Null、Boolean、Number、String；复杂数据类型：Object</text>
+  <text x="64" y="722" font-size="16" fill="#0F172A">typeof 返回："undefined"、"boolean"、"string"、"number"、"object"、"function"</text>
+  <text x="64" y="752" font-size="16" fill="#0F172A">Null 表示空对象指针；undefined 派生自 null，因此用 == 比较返回 true</text>
+  <text x="64" y="782" font-size="16" fill="#0F172A">N&#97;N：任何涉及 N&#97;N 的操作都返回 N&#97;N；N&#97;N 与任何值都不相等，包括 N&#97;N 本身</text>
+  <text x="64" y="812" font-size="16" fill="#0F172A">数值转换：Number() 可用于任何数据类型；parseInt() 解析整数；parseFloat() 解析浮点数</text>
+  <text x="64" y="842" font-size="16" fill="#0F172A">字符串：数值、布尔值、对象、字符串值本身有 toString()；undefined 和 null 用 String()</text>
+  <text x="64" y="872" font-size="16" fill="#0F172A">Object() 构造函数：var obj = new Object(); // 同 obj = {}</text>
+  <text x="64" y="902" font-size="16" fill="#0F172A">对象实例方法：constructor、hasOwnProperty()、isPrototypeOf()、propertyIsEnumerable()</text>
+  <text x="64" y="932" font-size="16" fill="#0F172A">  toLocaleString()、toString()、valueOf()；所有对象都有以上属性和方法</text>
+  <text x="64" y="962" font-size="16" fill="#0F172A">操作符：++ / --（前置先增减再运算，后置先运算再增减）；&amp;&amp; 与 || 是短路操作；! 先 Boolean() 再取反</text>
+  <text x="64" y="992" font-size="16" fill="#0F172A">语句：if-else、do-while（后测试，至少执行一次）、while（前测试）、for、break、continue、for-in</text>
+  <text x="64" y="1022" font-size="16" fill="#0F172A">函数：可随时返回任何值；未指定返回值返回 undefined；通过 arguments 访问参数，它是类数组</text>
+  <rect x="40" y="1060" width="1040" height="310" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="1104" font-size="22" fill="#1D4ED8" font-weight="700">第 4 章 变量、作用域和内存问题</text>
+  <text x="64" y="1138" font-size="16" fill="#0F172A">变量两种值：基本类型值（简单数据段）、引用类型值（可能由多个值构成的对象）</text>
+  <text x="64" y="1168" font-size="16" fill="#0F172A">复制：基本类型复制值副本；引用类型复制指向堆中同一个对象的指针，两个变量指向同一对象</text>
+  <text x="64" y="1198" font-size="16" fill="#0F172A">传递参数：所有函数的参数都是按值传递的</text>
+  <text x="64" y="1228" font-size="16" fill="#0F172A">检测类型：typeof 检测基础类型；instanceof 检测引用类型（所有引用类型值都是 Object 实例）</text>
+  <text x="64" y="1258" font-size="16" fill="#0F172A">执行环境：浏览器中全局执行环境是 window 对象；每个函数都有自己的执行环境</text>
+  <text x="64" y="1288" font-size="16" fill="#0F172A">作用域链：前端始终是当前环境的变量对象，逐级来自包含（外部）环境</text>
+  <text x="64" y="1318" font-size="16" fill="#0F172A">  全局执行环境的变量对象始终都是作用域链中的最后一个对象</text>
+  <text x="64" y="1348" font-size="16" fill="#0F172A">垃圾收集：JavaScript 具有自动垃圾收集机制；对不再使用的变量打上标记，回收时清除并释放内存空间</text>
+  <rect x="40" y="1386" width="1040" height="130" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1430" font-size="22" fill="#475569" font-weight="700">第 1–4 章速记</text>
+  <text x="64" y="1464" font-size="16" fill="#0F172A">原文第 1–4 章共 5 个代码块：严格模式 1 行、new Object() 1 行、do-while 4 行、while 4 行、for 3 行</text>
+  <text x="64" y="1494" font-size="16" fill="#0F172A">一条主线：JavaScript 组成与用法 → 基本概念 → 变量、作用域和内存问题</text>
+</svg>

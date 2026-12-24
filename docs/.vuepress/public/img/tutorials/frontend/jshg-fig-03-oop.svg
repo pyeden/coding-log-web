@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1700" width="1120" height="1700" role="img" aria-label="图 3：第 6 章面向对象要点、第 7–25 章路线速览与原文结构总结。">
+  <title>《JavaScript高级程序设计》笔记（三）：第 6 章面向对象与第 7–25 章路线</title>
+  <desc>内容取自原文第 6 章面向对象的程序设计（理解对象、属性、创建对象）与第 7–25 章章标题，并汇总原文篇幅结构。</desc>
+  <style>text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }</style>
+  <rect width="1120" height="1700" fill="#FFFFFF"/>
+  <text x="48" y="52" font-size="26" fill="#0F172A" font-weight="700">《JavaScript高级程序设计》笔记（三）：第 6 章面向对象与第 7–25 章路线</text>
+  <text x="48" y="88" font-size="16" fill="#475569">对应原文第 6 章与第 7–25 章；第 7–25 章原文均只有章标题</text>
+
+  <rect x="40" y="112" width="496" height="880" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="64" y="156" font-size="22" fill="#C2410C" font-weight="700">6.1 理解对象：属性、定义与读取</text>
+  <text x="64" y="190" font-size="16" fill="#0F172A">对象定义：无序属性的集合，其属性可以包含</text>
+  <text x="64" y="220" font-size="16" fill="#0F172A">  基本值、对象或者函数；一组键值对</text>
+  <text x="64" y="250" font-size="17" fill="#C2410C" font-weight="700">6.1.1 对象的属性：包含两种</text>
+  <text x="64" y="280" font-size="16" fill="#0F172A">数据属性：configurable 可配置性，默认 true</text>
+  <text x="64" y="310" font-size="16" fill="#0F172A">  enumerable 可列举性，默认 true</text>
+  <text x="64" y="340" font-size="16" fill="#0F172A">  writable 可写性，默认 true</text>
+  <text x="64" y="370" font-size="16" fill="#0F172A">  value 值，默认 undefined</text>
+  <text x="64" y="400" font-size="16" fill="#0F172A">Object.defineProperty() 接收三个值：</text>
+  <text x="64" y="430" font-size="16" fill="#0F172A">  属性所在的对象、属性名、描述符对象</text>
+  <text x="64" y="460" font-size="16" fill="#0F172A">使用此方法定义属性如未指定 configurable、</text>
+  <text x="64" y="490" font-size="16" fill="#0F172A">  enumerable、writable 将默认 false</text>
+  <text x="64" y="520" font-size="17" fill="#C2410C" font-weight="700">访问器属性：getter 函数和 setter 函数</text>
+  <text x="64" y="550" font-size="16" fill="#0F172A">  两个函数都是非必需；读取时调用 getter，</text>
+  <text x="64" y="580" font-size="16" fill="#0F172A">  访问时调用 setter</text>
+  <text x="64" y="610" font-size="16" fill="#0F172A">  只指定其中一个时，另外一个将不能用</text>
+  <text x="64" y="640" font-size="17" fill="#C2410C" font-weight="700">6.1.2 定义多个属性</text>
+  <text x="64" y="670" font-size="16" fill="#0F172A">Object.defineProperties() 接收两个参数：</text>
+  <text x="64" y="700" font-size="16" fill="#0F172A">  要添加或修改属性的对象、与第一个参数中</text>
+  <text x="64" y="730" font-size="16" fill="#0F172A">  属性一一对应的对象</text>
+  <text x="64" y="760" font-size="17" fill="#C2410C" font-weight="700">6.1.3 读取属性的特性（描述符对象）</text>
+  <text x="64" y="790" font-size="16" fill="#0F172A">Object.getOwnPropertyDescriptor() 接收：</text>
+  <text x="64" y="820" font-size="16" fill="#0F172A">  属性所在的对象、属性名</text>
+  <text x="64" y="850" font-size="17" fill="#C2410C" font-weight="700">6.2 创建对象</text>
+  <text x="64" y="880" font-size="16" fill="#0F172A">Object 构造函数或对象字面量；缺点：同一个</text>
+  <text x="64" y="910" font-size="16" fill="#0F172A">  接口创建很多对象时会产生大量重复代码</text>
+  <text x="64" y="940" font-size="16" fill="#0F172A">解决方案：使用工厂模式的一种变体</text>
+  <text x="64" y="970" font-size="16" fill="#0F172A">6.2.1 工厂模式（原文仅有标题，正文为空）</text>
+  <rect x="584" y="112" width="496" height="880" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="608" y="156" font-size="22" fill="#C2410C" font-weight="700">6.1.1 / 6.1.2 / 6.1.3 代码与输出</text>
+  <text x="608" y="190" font-size="17" fill="#C2410C" font-weight="700">6.1.1 数据属性示例</text>
+  <text x="608" y="220" font-size="16" fill="#0F172A">var person = {}</text>
+  <text x="608" y="250" font-size="16" fill="#0F172A">Object.defineProperty(person,'name',{</text>
+  <text x="608" y="280" font-size="16" fill="#0F172A">  writable: false, value: 'xu' })</text>
+  <text x="608" y="310" font-size="16" fill="#0F172A">person.name // xu</text>
+  <text x="608" y="340" font-size="16" fill="#0F172A">person.name = 'gao' // 修改无效</text>
+  <text x="608" y="370" font-size="16" fill="#0F172A">person.name // xu</text>
+  <text x="608" y="400" font-size="17" fill="#C2410C" font-weight="700">6.1.1 访问器属性示例</text>
+  <text x="608" y="430" font-size="16" fill="#0F172A">var book = { _year: 2020, edition: 1 };</text>
+  <text x="608" y="460" font-size="16" fill="#0F172A">Object.defineProperty(book, 'year', {</text>
+  <text x="608" y="490" font-size="16" fill="#0F172A">  get: function() { return this._year },</text>
+  <text x="608" y="520" font-size="16" fill="#0F172A">  set: function(newValue){ ... } })</text>
+  <text x="608" y="550" font-size="16" fill="#0F172A">book.year = 2021</text>
+  <text x="608" y="580" font-size="16" fill="#0F172A">book.edition // 2</text>
+  <text x="608" y="610" font-size="17" fill="#C2410C" font-weight="700">6.1.3 getOwnPropertyDescriptor 输出</text>
+  <text x="608" y="640" font-size="16" fill="#0F172A">_year → {value: 2020, writable: true,</text>
+  <text x="608" y="670" font-size="16" fill="#0F172A">  enumerable: false, configurable: false}</text>
+  <text x="608" y="700" font-size="16" fill="#0F172A">year → {enumerable: false, configurable: false,</text>
+  <text x="608" y="730" font-size="16" fill="#0F172A">  get: ƒ, set: ƒ}</text>
+  <text x="608" y="760" font-size="16" fill="#0F172A">注：原文 _year 定义为 value: 2004，</text>
+  <text x="608" y="790" font-size="16" fill="#0F172A">  注释输出为 value: 2020，逐字保留</text>
+  <text x="608" y="820" font-size="17" fill="#C2410C" font-weight="700">原文第 6 章代码块行数（实测）</text>
+  <text x="608" y="850" font-size="16" fill="#0F172A">6.1.1 数据属性 9 行、访问器属性 19 行；</text>
+  <text x="608" y="880" font-size="16" fill="#0F172A">6.1.2 定义多个属性 24 行；6.1.3 读取描述符 28 行</text>
+  <rect x="40" y="1008" width="1040" height="440" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="64" y="1052" font-size="22" fill="#1D4ED8" font-weight="700">第 7–25 章路线速览：原文均只有章标题（共 19 章）</text>
+  <rect x="64" y="1072" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="76" y="1098" font-size="16" fill="#1D4ED8" font-weight="700">第 7 章</text>
+  <text x="76" y="1122" font-size="16" fill="#0F172A">函数表达式</text>
+  <rect x="316" y="1072" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="328" y="1098" font-size="16" fill="#1D4ED8" font-weight="700">第 8 章</text>
+  <text x="328" y="1122" font-size="16" fill="#0F172A">BOM</text>
+  <rect x="568" y="1072" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="580" y="1098" font-size="16" fill="#1D4ED8" font-weight="700">第 9 章</text>
+  <text x="580" y="1122" font-size="16" fill="#0F172A">客户端检测</text>
+  <rect x="820" y="1072" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="832" y="1098" font-size="16" fill="#1D4ED8" font-weight="700">第 10 章</text>
+  <text x="832" y="1122" font-size="16" fill="#0F172A">DOM</text>
+  <rect x="64" y="1146" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="76" y="1172" font-size="16" fill="#1D4ED8" font-weight="700">第 11 章</text>
+  <text x="76" y="1196" font-size="16" fill="#0F172A">DOM扩展</text>
+  <rect x="316" y="1146" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="328" y="1172" font-size="16" fill="#1D4ED8" font-weight="700">第 12 章</text>
+  <text x="328" y="1196" font-size="16" fill="#0F172A">DOM2和DOM3</text>
+  <rect x="568" y="1146" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="580" y="1172" font-size="16" fill="#1D4ED8" font-weight="700">第 13 章</text>
+  <text x="580" y="1196" font-size="16" fill="#0F172A">事件</text>
+  <rect x="820" y="1146" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="832" y="1172" font-size="16" fill="#1D4ED8" font-weight="700">第 14 章</text>
+  <text x="832" y="1196" font-size="16" fill="#0F172A">表单脚本</text>
+  <rect x="64" y="1220" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="76" y="1246" font-size="16" fill="#1D4ED8" font-weight="700">第 15 章</text>
+  <text x="76" y="1270" font-size="16" fill="#0F172A">使用Canvas绘图</text>
+  <rect x="316" y="1220" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="328" y="1246" font-size="16" fill="#1D4ED8" font-weight="700">第 16 章</text>
+  <text x="328" y="1270" font-size="16" fill="#0F172A">HTML5脚本编程</text>
+  <rect x="568" y="1220" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="580" y="1246" font-size="16" fill="#1D4ED8" font-weight="700">第 17 章</text>
+  <text x="580" y="1270" font-size="16" fill="#0F172A">错误处理与调试</text>
+  <rect x="820" y="1220" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="832" y="1246" font-size="16" fill="#1D4ED8" font-weight="700">第 18 章</text>
+  <text x="832" y="1270" font-size="16" fill="#0F172A">JavaScript与XML</text>
+  <rect x="64" y="1294" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="76" y="1320" font-size="16" fill="#1D4ED8" font-weight="700">第 19 章</text>
+  <text x="76" y="1344" font-size="16" fill="#0F172A">E4X</text>
+  <rect x="316" y="1294" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="328" y="1320" font-size="16" fill="#1D4ED8" font-weight="700">第 20 章</text>
+  <text x="328" y="1344" font-size="16" fill="#0F172A">JSON</text>
+  <rect x="568" y="1294" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="580" y="1320" font-size="16" fill="#1D4ED8" font-weight="700">第 21 章</text>
+  <text x="580" y="1344" font-size="16" fill="#0F172A">Ajax与Comet</text>
+  <rect x="820" y="1294" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="832" y="1320" font-size="16" fill="#1D4ED8" font-weight="700">第 22 章</text>
+  <text x="832" y="1344" font-size="16" fill="#0F172A">高级技巧</text>
+  <rect x="64" y="1368" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="76" y="1394" font-size="16" fill="#1D4ED8" font-weight="700">第 23 章</text>
+  <text x="76" y="1418" font-size="16" fill="#0F172A">离线应用与客户端存储</text>
+  <rect x="316" y="1368" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="328" y="1394" font-size="16" fill="#1D4ED8" font-weight="700">第 24 章</text>
+  <text x="328" y="1418" font-size="16" fill="#0F172A">最佳实践</text>
+  <rect x="568" y="1368" width="240" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="580" y="1394" font-size="16" fill="#1D4ED8" font-weight="700">第 25 章</text>
+  <text x="580" y="1418" font-size="16" fill="#0F172A">新兴的API</text>
+  <rect x="40" y="1464" width="1040" height="220" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="64" y="1508" font-size="22" fill="#475569" font-weight="700">总结：原文篇幅与结构</text>
+  <text x="64" y="1542" font-size="16" fill="#0F172A">25 章：第 1–6 章有正文；第 7–25 章共 19 章只有标题，6.2.1 工厂模式也只有标题</text>
+  <text x="64" y="1572" font-size="16" fill="#0F172A">第 5 章 Array：明确标注改变原数组 7 个方法、不改原数组 8 个方法（按原文标题与加粗标注）</text>
+  <text x="64" y="1602" font-size="16" fill="#0F172A">全篇 25 个代码块、无图；主线：基本概念 → 变量/作用域/内存 → 引用类型与 Array → 面向对象</text>
+  <text x="64" y="1632" font-size="16" fill="#0F172A">对象属性：数据属性 4 项、访问器属性 getter/setter；defineProperty / defineProperties / getOwnPropertyDescriptor</text>
+  <text x="64" y="1662" font-size="16" fill="#0F172A">原文 6.2：Object 构造函数或对象字面量批量创建对象会产生大量重复代码，解决方案是工厂模式的一种变体</text>
+</svg>
